@@ -1,0 +1,68 @@
+id: kvs
+name: KVS
+metadata:
+  description: Scene and performer metadata for KVS tube sites (KVS flashvars).
+  performer_urls:
+  - porntrex.com/models/
+  - xozilla.com/models/
+  - sexvid.xxx/pornstars/
+  - pornicom.com/pornstars/
+  - 3movs.com/pornstars/
+  - vikiporn.com/pornstars/
+  - avexxx.com/models/
+  - babestube.com/models/
+  - sleazyneasy.com/pornstars/
+  - porngem.com/pornstars/
+  - bdsmhole.com/pornstar/
+  - rat.xxx/models/
+  - trahkino.cc/models/
+  - trahkino.net/models/
+  scene_urls:
+  - porntrex.com/video/
+  - porntrex.com/embed/
+  - xozilla.com/videos/
+  - xozilla.com/embed/
+  - sexvid.xxx/
+  - pornicom.com/videos/
+  - pornicom.com/embed/
+  - 3movs.com/videos/
+  - 3movs.com/embed/
+  - vikiporn.com/videos/
+  - vikiporn.com/embed/
+  - avexxx.com/video/
+  - avexxx.com/embed/
+  - babestube.com/videos/
+  - babestube.com/embed/
+  - sleazyneasy.com/videos/
+  - sleazyneasy.com/embed/
+  - porngem.com/videos/
+  - porngem.com/embed/
+  - bdsmhole.com/video/
+  - bdsmhole.com/embed/
+  - rat.xxx/videos/
+  - trahkino.cc/video/
+  - trahkino.net/video/
+# First 8 characters of SHA-256() over every file listed below, so changes to
+# any site YAML or the shared script bump the version.
+version: 4a2a176e
+date: "2026-12-07 10:44:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- porntrex.yml
+- xozilla.yml
+- sexvid.yml
+- pornicom.yml
+- 3movs.yml
+- vikiporn.yml
+- avexxx.yml
+- babestube.yml
+- sleazyneasy.yml
+- porngem.yml
+- ratxxx.yml
+- trahkino.yml
+- bdsmhole.yml
+- kvs_scraper.py

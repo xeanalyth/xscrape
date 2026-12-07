@@ -1,0 +1,54 @@
+name: Hot Guys Fuck
+
+# HotGuysFuck is a Next.js front end for api.hotguysfuck.com. The API requires
+# a SITE header (2 selects Hot Guys Fuck). Search results omit the year from
+# their release date and have no description, so the script fetches the full
+# video record after choosing a result. That also prevents the empty/invalid
+# parseDate warnings seen with the community scraper.
+#
+# Install hotguysfuck.yml and hotguysfuck_scraper.py in the same Stash
+# scrapers directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - hotguysfuck.com/video/
+    script:
+      - python3
+      - hotguysfuck_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hotguysfuck_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - hotguysfuck_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hotguysfuck_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.hotguysfuck.com/'
+    - Key: SITE
+      Value: "2"

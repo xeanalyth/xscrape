@@ -1,0 +1,15 @@
+id: wapbold
+name: WapBold
+metadata:
+  description: Scene metadata for wapbold.com / wapbold.net (JSON-LD, XVideos embeds).
+  performer_urls: []
+  scene_urls:
+  - wapbold.com/download-sex-videos/
+  - wapbold.net/download-sex-videos/
+version: 920d78ab
+date: "2026-12-06 14:40:00"
+requires: []
+source_repository: ""
+files:
+- wapbold.yml
+- wapbold_scraper.py

@@ -1,0 +1,79 @@
+name: RAT.XXX
+
+# RAT.XXX runs KVS flashvars on /videos/<id>/<slug>/ and uses /models/<slug>/
+# for performers. Categories/tags come from the player config.
+
+sceneByURL:
+  - action: script
+    url:
+      - rat.xxx/videos/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - ratxxx
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - ratxxx
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - ratxxx
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - ratxxx
+
+performerByURL:
+  - action: script
+    url:
+      - rat.xxx/models/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - ratxxx
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - ratxxx
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - ratxxx

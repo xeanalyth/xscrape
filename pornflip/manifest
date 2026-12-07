@@ -1,0 +1,20 @@
+id: pornflip
+name: PornFlip
+metadata:
+  description: Scene and performer metadata for pornflip.com (HTML pages, JSON-LD, HLS/DASH players).
+  performer_urls:
+  - pornflip.com/pornstar/
+  scene_urls:
+  - pornflip.com/
+# First 8 characters of SHA-256(pornflip.yml + pornflip_scraper.py), so script
+# changes also bump the package version.
+version: 2ce66547
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- pornflip.yml
+- pornflip_scraper.py

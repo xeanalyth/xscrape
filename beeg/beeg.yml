@@ -1,0 +1,40 @@
+name: Beeg
+
+# Beeg is a Vue SPA backed by store.externulls.com. Scene IDs live in the URL
+# as /<id> or /-<id>; the fact API supplies title, duration, date, tags,
+# studio/owner, performers and thumbnail.
+#
+# Keep beeg_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - beeg.com/
+    script:
+      - python3
+      - beeg_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - beeg_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - beeg_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://beeg.com/'

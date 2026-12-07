@@ -1,0 +1,209 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+SCRAPER = Path(__file__).parents[1] / 'pornzog_scraper.py'
+SPEC = importlib.util.spec_from_file_location('pornzog_scraper', SCRAPER)
+pornzog = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(pornzog)
+
+FIXTURES = Path(__file__).parent / 'fixtures'
+VIDEO_HTML = (FIXTURES / 'video.html').read_text(encoding='utf-8')
+SEARCH_HTML = (FIXTURES / 'search.html').read_text(encoding='utf-8')
+PERFORMER_HTML = (FIXTURES / 'performer.html').read_text(encoding='utf-8')
+PORNSTARS_HTML = (FIXTURES / 'pornstars.html').read_text(encoding='utf-8')
+
+VIDEO_URL = 'https://pornzog.com/video/27793390/threesome-sensual-tickle-challenge/'
+PERFORMER_URL = 'https://pornzog.com/pornstar/dani-daniels/'
+
+
+def test_parse_scene():
+    scene = pornzog.parse_scene(VIDEO_HTML, VIDEO_URL)
+
+    assert scene['title'] == 'Threesome Sensual Tickle Challenge'
+    assert scene['url'] == VIDEO_URL
+    assert scene['date'] == '2026-06-03'
+    assert scene['image'] == (
+        'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+    assert scene['duration'] == 120
+    assert scene['studio'] == {
+        'name': 'PornL',
+        'url': 'https://pornzog.com/search/?site=pornl',
+    }
+    assert scene['performers'] == [
+        {'name': 'Laura Erotic'}, {'name': 'Bamby Doll'}]
+    assert scene['tags'] == [
+        {'name': 'challenge'}, {'name': 'lesbian'},
+        {'name': 'masturbation'}, {'name': 'sensual'},
+        {'name': 'tattoo'}, {'name': 'threesome'}, {'name': 'tickle'},
+    ]
+
+
+def test_parse_scene_list():
+    scenes = pornzog.parse_scene_list(SEARCH_HTML)
+
+    assert len(scenes) == 2
+    first = scenes[0]
+    assert first['title'] == 'Threesome Sensual Tickle Challenge'
+    assert first['url'] == VIDEO_URL
+    assert first['date'] == '2026-06-03'
+    assert first['image'] == (
+        'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+    assert first['duration'] == 120
+    assert first['studio'] == {'name': 'PornL'}
+    assert [tag['name'] for tag in first['tags']] == [
+        'lesbian', 'masturbation', 'tattoo', 'threesome',
+        'sensual', 'tickle', 'challenge',
+    ]
+    assert scenes[1]['studio'] == {'name': 'TXXX'}
+
+
+@pytest.mark.parametrize('value,expected', [
+    ('Threesome Sensual Tickle Challenge - PornZog.com - XXX Videos',
+     'Threesome Sensual Tickle Challenge'),
+    ('Scene [PornZog]', 'Scene'),
+    ('Scene - Free Porn Clips.mp4', 'Scene'),
+    ('Scene.Name.XXX.1080p.mp4', 'Scene Name XXX'),
+])
+def test_clean_title(value, expected):
+    assert pornzog.clean_title(value) == expected
+
+
+def test_pick_best_scene():
+    scenes = pornzog.parse_scene_list(SEARCH_HTML)
+
+    exact = pornzog.pick_best_scene(scenes, 'threesome sensual tickle challenge')
+    assert exact is scenes[0]
+
+    prefix = pornzog.pick_best_scene(
+        scenes, 'threesome sensual tickle challenge extended cut')
+    assert prefix is scenes[0]
+
+    assert pornzog.pick_best_scene([], 'anything') is None
+
+
+def test_parse_performer():
+    performer = pornzog.parse_performer(PERFORMER_HTML, PERFORMER_URL)
+
+    assert performer['name'] == 'Dani Daniels'
+    assert performer['url'] == PERFORMER_URL
+    assert performer['image'] == (
+        'https://tn1.pornzog.com/media/pornstars/14917.jpg')
+    assert performer['aliases'] == 'Dani D, Dani Daniels, Kira Lee'
+    assert performer['birthdate'] == '1989-09-23'
+    assert performer['country'] == 'US'
+    assert performer['ethnicity'] == 'Caucasian'
+    assert performer['hair_color'] == 'Brunette'
+    assert performer['eye_color'] == 'Blue'
+    assert performer['height'] == '170'
+    assert performer['weight'] == '55'
+    assert performer['measurements'] == '86C-64-97'
+    assert performer['tattoos'] == (
+        'Small heart on lower stomach; script on right shoulder blade')
+    assert 'piercings' not in performer
+    assert performer['details'].startswith('Dani Daniels (born September 23, 1989)')
+
+
+def test_performer_index(monkeypatch):
+    monkeypatch.setattr(pornzog, 'http_text', lambda *args, **kwargs: PORNSTARS_HTML)
+
+    entries = pornzog.performer_index()
+
+    assert len(entries) == 6
+    assert {'name': 'Lana Rhoades',
+            'url': 'https://pornzog.com/pornstar/anna-kiriyama/'} in entries
+    assert {'name': 'Dani Jensen',
+            'url': 'https://pornzog.com/pornstar/anna-kishi/'} in entries
+
+
+def test_search_performers(monkeypatch):
+    monkeypatch.setattr(pornzog, 'http_text', lambda *args, **kwargs: PORNSTARS_HTML)
+
+    results = pornzog.search_performers('dani')
+
+    assert results[0]['name'] == 'Dani Daniels'
+    names = [item['name'] for item in results]
+    assert 'Dani Jensen' in names
+    assert 'Bree Daniels' in names
+
+
+def test_stash_scene_by_url(monkeypatch):
+    monkeypatch.setattr(pornzog, 'http_text', lambda *args, **kwargs: VIDEO_HTML)
+
+    scene = pornzog.stash_action('sceneByURL', {'url': VIDEO_URL})
+
+    assert scene['title'] == 'Threesome Sensual Tickle Challenge'
+    assert scene['performers'][0]['name'] == 'Laura Erotic'
+
+
+def test_stash_scene_by_fragment(monkeypatch):
+    def fake_http(url, *args, **kwargs):
+        return SEARCH_HTML if '/search/' in url else VIDEO_HTML
+
+    monkeypatch.setattr(pornzog, 'http_text', fake_http)
+
+    scene = pornzog.stash_action('sceneByFragment', {
+        'files': [{
+            'path': '/data/media/'
+                    'Threesome Sensual Tickle Challenge - PornZog.com - XXX Videos.mp4',
+        }],
+    })
+
+    assert scene['title'] == 'Threesome Sensual Tickle Challenge'
+    assert scene['url'] == VIDEO_URL
+    assert scene['performers'] == [
+        {'name': 'Laura Erotic'}, {'name': 'Bamby Doll'}]
+
+
+def test_stash_scene_by_fragment_no_match(monkeypatch):
+    monkeypatch.setattr(
+        pornzog, 'http_text', lambda *args, **kwargs: '<html></html>')
+
+    assert pornzog.stash_action('sceneByFragment', {'title': 'nothing'}) == {}
+
+
+def test_stash_performer_by_url(monkeypatch):
+    monkeypatch.setattr(pornzog, 'http_text', lambda *args, **kwargs: PERFORMER_HTML)
+
+    performer = pornzog.stash_action('performerByURL', {'url': PERFORMER_URL})
+
+    assert performer['name'] == 'Dani Daniels'
+    assert performer['birthdate'] == '1989-09-23'
+
+
+def test_stash_performer_by_fragment_name(monkeypatch):
+    def fake_http(url, *args, **kwargs):
+        return PORNSTARS_HTML if '/pornstars/' in url else PERFORMER_HTML
+
+    monkeypatch.setattr(pornzog, 'http_text', fake_http)
+
+    performer = pornzog.stash_action(
+        'performerByFragment', {'name': 'Dani Daniels'})
+
+    assert performer['name'] == 'Dani Daniels'
+
+
+def test_stash_performer_by_name(monkeypatch):
+    monkeypatch.setattr(pornzog, 'http_text', lambda *args, **kwargs: PORNSTARS_HTML)
+
+    performers = pornzog.stash_action('performerByName', {'name': 'dani'})
+
+    assert performers[0] == {
+        'name': 'Dani Daniels',
+        'url': 'https://pornzog.com/pornstar/dani-daniels/',
+    }
+
+
+def test_video_id_and_url_helpers():
+    assert pornzog.video_id_from(VIDEO_URL) == 27793390
+    assert pornzog.video_id_from('27793390') == 27793390
+    assert pornzog.video_id_from(
+        'https://pornzog.com/embed.php?id=27793390') == 27793390
+    assert pornzog.video_url_from('27793390') == 'https://pornzog.com/video/27793390/'
+
+
+def test_invalid_video_raises():
+    with pytest.raises(pornzog.ScraperError):
+        pornzog.video_url_from('https://example.com/video/1/')

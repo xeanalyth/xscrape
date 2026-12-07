@@ -1,0 +1,51 @@
+name: MyVidster
+
+# MyVidster is a video bookmarking site, not a video host. Scene pages expose
+# a schema.org VideoObject plus the original source/embed URL. Search results
+# use /vsearch/ URLs which render the same bookmark page as /video/.
+#
+# Keep myvidster_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - myvidster.com/video/
+      - myvidster.com/vsearch/
+      - myvidster.com/mobile/video/
+    script:
+      - python3
+      - myvidster_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - myvidster_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - myvidster_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - myvidster_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.myvidster.com/'

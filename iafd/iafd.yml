@@ -1,0 +1,50 @@
+name: IAFD
+
+# IAFD title pages map to Stash groups and can also populate a scene. Performer
+# pages provide biography metadata. The script scraper performs the requests in
+# Python so the WAF-safe browser UA is used.
+
+groupByURL:
+  - action: script
+    url:
+      - iafd.com/title.rme/
+    script:
+      - python3
+      - iafd_scraper.py
+      - --stash
+      - groupByURL
+
+sceneByURL:
+  - action: script
+    url:
+      - iafd.com/title.rme/
+    script:
+      - python3
+      - iafd_scraper.py
+      - --stash
+      - sceneByURL
+
+performerByURL:
+  - action: script
+    url:
+      - iafd.com/person.rme/
+    script:
+      - python3
+      - iafd_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - iafd_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.iafd.com/'

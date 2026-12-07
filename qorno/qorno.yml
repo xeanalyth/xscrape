@@ -1,0 +1,85 @@
+name: Qorno
+
+# Qorno is an aggregator: scene cards link to /out/?l=<base64> redirects to
+# partner sites.  The script resolves those redirects for sceneByURL and reads
+# the partner page's schema.org/OpenGraph metadata.  Performer and search pages
+# are parsed directly from Qorno.
+#
+# From some regions (Australia, the UK, ...) Qorno redirects every content
+# request to /age-verification.  That gate is server-side and cannot be
+# unlocked with a cookie or header.  Set QORNO_PROXY to an HTTP/SOCKS proxy in
+# a region where Qorno serves content if Stash runs in a gated region.
+#
+# The script needs curl_cffi in the Python that Stash uses
+# (pip install curl_cffi).  It is not a Stash package dependency.
+
+sceneByURL:
+  - action: script
+    url:
+      - qorno.com/out/
+    script:
+      - python3
+      - qorno_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - qorno_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - qorno_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - qorno_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - qorno.com/pornstar/
+    script:
+      - python3
+      - qorno_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - qorno_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - qorno_scraper.py
+    - --stash
+    - performerByFragment
+
+# Qorno performs its own Cloudflare/bot checks.  These headers are used by
+# Stash only for the XPath driver (this package is script-only), but keeping
+# them documents the browser profile the script impersonates.
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.qorno.com/'

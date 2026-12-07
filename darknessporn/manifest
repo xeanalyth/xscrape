@@ -1,0 +1,19 @@
+id: darknessporn
+name: Darknessporn
+metadata:
+  description: Scene and performer metadata for darknessporn.com (JSON-LD).
+  performer_urls:
+  - darknessporn.com/actor/
+  scene_urls:
+  - darknessporn.com/
+  - darknessporn.com/embed/
+version: 59d70e10
+date: "2026-12-06 15:05:00"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- darknessporn.yml
+- darknessporn_scraper.py

@@ -1,0 +1,86 @@
+name: IcePorn
+
+# IcePorn shares DrTuber's player backend. The watch page supplies the channel,
+# relative publish date, duration, categories and pornstar links, while the
+# player configuration endpoint supplies the canonical URL, poster, duration
+# and MP4 qualities. That endpoint only returns JSON when the player's Accept
+# header is sent, so a script is used instead of XPath. Install iceporn.yml and
+# iceporn_scraper.py together (or make the script path absolute below).
+
+sceneByURL:
+  - action: script
+    url:
+      - iceporn.com/video/
+      - iceporn.com/embed/
+      - iceporn.club/video/
+      - iceporn.net/video/
+      - iceporn.tv/video/
+    script:
+      - python3
+      - iceporn_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - iceporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - iceporn_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping. The script strips site/downloader noise, searches IcePorn for
+# the remaining title, then fetches the best match for full metadata.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - iceporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - iceporn.com/pornstar/
+      - iceporn.club/pornstar/
+      - iceporn.net/pornstar/
+      - iceporn.tv/pornstar/
+    script:
+      - python3
+      - iceporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - iceporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - iceporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.iceporn.com/'

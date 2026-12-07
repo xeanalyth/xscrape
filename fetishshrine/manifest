@@ -1,0 +1,18 @@
+id: fetishshrine
+name: FetishShrine
+metadata:
+  description: Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search).
+  performer_urls:
+  - fetishshrine.com/pornstars/
+  scene_urls:
+  - fetishshrine.com/videos/
+  - fetishshrine.com/embed/
+# First 8 characters of SHA-256(fetishshrine.yml + fetishshrine_scraper.py).
+version: 69c49ccb
+date: "2026-12-05 05:41:34"
+requires: []
+# URL of the source index.yml this package is published from.
+source_repository: ""
+files:
+- fetishshrine.yml
+- fetishshrine_scraper.py

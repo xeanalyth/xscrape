@@ -1,0 +1,65 @@
+# Package publishing configuration for xscrape.
+#
+# The build tool discovers packages from manifests and publishes everything
+# except the exclusions below. Family packages are added as `requires` only
+# when the family package directory exists in the repository.
+
+[release]
+repository = "xeanalyth/xscrape"
+branch = "main"
+index_path = "index.yml"
+catalog_path = "catalog.json"
+
+[build]
+include_license = true
+include_requirements = true
+zip_compression = "deflated"
+
+[exclude]
+directories = [
+  "disabled",
+  "docs",
+  "logs",
+  "plugins",
+  "tools",
+  "__pycache__",
+  ".git",
+  ".community-backup",
+  "hotguysfuck-legacy",
+  "kink-legacy",
+  "manyvids-legacy",
+  "torrent",
+  "iporntv",
+  "search-helper",
+]
+ids = [
+  "HotGuysFuck",
+  "Kink",
+  "ManyVids",
+  "torrent",
+  "iporntv",
+]
+
+[families]
+spa = "_xscrape_spa"
+kvs = "_xscrape_kvs"
+aylo = "_xscrape_aylo"
+shared = "_xscrape_shared"
+
+# Site package id -> family key. Packages not listed here have no family
+# requirement yet.
+[site_family]
+"01tube" = "spa"
+"bdsmx" = "spa"
+"fuxxx" = "spa"
+"inporn" = "spa"
+"keporn" = "spa"
+"teen21" = "spa"
+"uanal" = "spa"
+"vxxx" = "spa"
+
+"pornhub" = "aylo"
+"thumbzilla" = "aylo"
+"SexyHub" = "aylo"
+"stiefmutter" = "aylo"
+"faphouse" = "aylo"

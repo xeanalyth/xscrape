@@ -1,0 +1,69 @@
+name: Sexy Hub
+# requires: py_common, AyloAPI
+# scrapes: Dane Jones, Fitness Rooms, Girlfriends, Lesbea, Massage Rooms, Mom XXX
+galleryByURL:
+  - action: script
+    url:
+      - danejones.com/scene/
+      - sexyhub.com/scene/
+      - lesbea.com/scene/
+    script:
+      - python
+      - sexyhub_scraper.py
+      - gallery-by-url
+galleryByFragment:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - gallery-by-fragment
+sceneByURL:
+  - action: script
+    url:
+      - danejones.com/scene/
+      - sexyhub.com/scene/
+      - lesbea.com/scene/
+    script:
+      - python
+      - sexyhub_scraper.py
+      - scene-by-url
+sceneByFragment:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - scene-by-fragment
+sceneByName:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - scene-by-name
+sceneByQueryFragment:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - scene-by-query-fragment
+performerByName:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - performer-by-name
+performerByURL:
+  - action: script
+    url:
+      - danejones.com/modelprofile/
+      - sexyhub.com/modelprofile/
+      - lesbea.com/modelprofile/
+    script:
+      - python
+      - sexyhub_scraper.py
+      - performer-by-url
+performerByFragment:
+  action: script
+  script:
+    - python
+    - sexyhub_scraper.py
+    - performer-by-fragment

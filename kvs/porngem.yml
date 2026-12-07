@@ -1,0 +1,80 @@
+name: PornGem
+
+# PornGem runs classic KVS flashvars. The script lives in the shared kvs
+# package, so keep both packages installed together.
+
+sceneByURL:
+  - action: script
+    url:
+      - porngem.com/videos/
+      - porngem.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - porngem
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - porngem
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - porngem
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - porngem
+
+performerByURL:
+  - action: script
+    url:
+      - porngem.com/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - porngem
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - porngem
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - porngem

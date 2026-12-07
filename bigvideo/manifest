@@ -1,0 +1,14 @@
+id: bigvideo
+name: BigVideo
+metadata:
+  description: Scene metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).
+  scene_urls:
+  - bigvideo.net/video-
+  - bigvideo.net/embed/
+version: 170a4d17
+date: "2026-12-06 14:21:18"
+requires: []
+source_repository: ""
+files:
+- bigvideo.yml
+- bigvideo_scraper.py

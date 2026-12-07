@@ -1,0 +1,70 @@
+name: PornZog
+
+# PornZog is server-rendered, but Stash does not support the xpath action for
+# performerByFragment. This scraper therefore uses the Python script for every
+# action so all scene and performer query types behave consistently.
+#
+# Install pornzog.yml and pornzog_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornzog.com/video/
+      - pornzog.com/embed.php
+    script:
+      - python3
+      - pornzog_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - pornzog_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornzog_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornzog_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - pornzog.com/pornstar/
+    script:
+      - python3
+      - pornzog_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornzog_scraper.py
+    - --stash
+    - performerByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornzog_scraper.py
+    - --stash
+    - performerByName

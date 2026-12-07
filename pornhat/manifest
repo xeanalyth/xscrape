@@ -1,0 +1,21 @@
+id: pornhat
+name: PornHat
+metadata:
+  description: Scene and performer metadata for pornhat.com (schema.org JSON-LD).
+  performer_urls:
+  - pornhat.com/models/
+  scene_urls:
+  - pornhat.com/video/
+  - pornhat.com/embed/
+# First 8 characters of SHA-256(pornhat.yml + pornhat_scraper.py), so script
+# changes also bump the package version.
+version: 36577c80
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- pornhat.yml
+- pornhat_scraper.py

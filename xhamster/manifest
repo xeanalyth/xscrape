@@ -1,0 +1,23 @@
+id: xhamster
+name: xHamster
+metadata:
+  description: Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback).
+  performer_urls:
+  - xhamster
+  - xhaccess.com
+  - xhms.pro
+  - xhday.com
+  - xhvid.com
+  scene_urls:
+  - xhamster
+  - xhaccess.com
+  - xhms.pro
+  - xhday.com
+  - xhvid.com
+version: ea5c1fff
+date: "2026-12-05 00:19:17"
+requires: []
+source_repository: ""
+files:
+- xhamster.yml
+- xhamster_scraper.py

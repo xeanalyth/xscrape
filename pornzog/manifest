@@ -1,0 +1,21 @@
+id: pornzog
+name: PornZog
+metadata:
+  description: Scene and performer metadata for pornzog.com (HTML pages and partner players).
+  performer_urls:
+  - pornzog.com/pornstar/
+  scene_urls:
+  - pornzog.com/video/
+  - pornzog.com/embed.php
+# First 8 characters of SHA-256(pornzog.yml + pornzog_scraper.py), so script
+# changes also bump the package version.
+version: 173966a6
+date: "2026-12-05 07:41:25"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- pornzog.yml
+- pornzog_scraper.py

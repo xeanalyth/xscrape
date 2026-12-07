@@ -1,0 +1,74 @@
+name: TPorn
+
+# TPorn is an aggregator: video pages are server-rendered, but the player is
+# an embed from a partner site.  The script reads the page and the yt-dlp
+# plugin delegates the embed.  Install tporn.yml and tporn_scraper.py together.
+sceneByURL:
+  - action: script
+    url:
+      - tporn.xxx/en/video/
+      - tporn.xxx/video/
+    script:
+      - python3
+      - tporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - tporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - tporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - tporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - tporn.xxx/en/pornstars/
+      - tporn.xxx/pornstars/
+    script:
+      - python3
+      - tporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - tporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - tporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://tporn.xxx/'

@@ -1,0 +1,48 @@
+name: BabesTube
+
+# BabesTube runs the classic KVS player. The script lives in the shared kvs
+# package, so keep both packages installed together.
+
+sceneByURL:
+  - action: script
+    url:
+      - babestube.com/videos/
+      - babestube.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - babestube
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - babestube
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - babestube
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - babestube

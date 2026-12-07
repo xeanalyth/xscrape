@@ -1,0 +1,86 @@
+name: FapHouse
+
+# FapHouse and FHChannel are the same catalogue on twin domains.  Video pages
+# are server-rendered and embed a view-state-data JSON blob (video id, studio,
+# performers, duration, publish date) plus a signed free-trailer preload URL.
+# A script scraper keeps JSON parsing, search, performer search and the
+# FapHouse/FHChannel domain fallback in one place.
+#
+# Install faphouse.yml and faphouse_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.  curl_cffi is recommended
+# for Chrome impersonation; a curl fallback covers SOCKS proxies.
+
+sceneByURL:
+  - action: script
+    url:
+      - faphouse.com/videos/
+      - fhchannel.com/videos/
+    script:
+      - python3
+      - faphouse_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - faphouse_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - faphouse_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping.  The script strips FapHouse/FHChannel and downloader noise
+# from the filename, searches /search/videos?q=, then fetches the best match.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - faphouse_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - faphouse.com/pornstars/
+      - faphouse.com/models/
+      - fhchannel.com/pornstars/
+      - fhchannel.com/models/
+    script:
+      - python3
+      - faphouse_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - faphouse_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - faphouse_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://faphouse.com/'

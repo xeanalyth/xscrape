@@ -1,0 +1,209 @@
+name: ManyVids
+
+# ManyVids has a public BFF/API behind the storefront. This package follows
+# the community scraper, with one fix: scene search no longer returns image
+# URLs. Stash eagerly downloads images for every search result, and ManyVids
+# thumbnails are split across several CDNs; the downloads were timing out and
+# being cancelled with "context canceled". The selected result is re-fetched
+# by sceneByQueryFragment and gets the full image then.
+#
+# All requests use Stash's HTTP client, so the proxy configured in the Stash
+# container (HTTPS_PROXY/HTTP_PROXY) is used automatically.
+performerByName:
+  action: scrapeJson
+  queryURL: https://www.manyvids.com/bff/search/autocomplete?keywords={}&contentPref=0
+  scraper: performerSearch
+performerByURL:
+  - action: scrapeJson
+    url:
+      - manyvids.com/Profile
+    scraper: performerScraper
+    queryURL: "{url}"
+    queryURLReplace:
+      url:
+        - regex: .*/Profile/(\d+)/.*
+          with: https://api.manyvids.com/profile/profile/$1
+sceneByName:
+  action: scrapeJson
+  queryURL: https://www.manyvids.com/bff/search/results?keywords={}&contentPref=0
+  scraper: sceneSearch
+sceneByQueryFragment:
+  action: scrapeJson
+  scraper: sceneFirst
+  queryURL: 'https://www.manyvids.com/bff/search/results?keywords={title}&contentPref=0'
+  queryURLReplace:
+    title:
+      - regex: '%'
+        with: '%25'
+      - regex: '\s+'
+        with: '%20'
+      - regex: '&'
+        with: '%26'
+      - regex: '\+'
+        with: '%2B'
+      - regex: '#'
+        with: '%23'
+      - regex: '\?'
+        with: '%3F'
+      - regex: '/'
+        with: '%2F'
+      - regex: '='
+        with: '%3D' 
+sceneByFragment:
+  action: scrapeJson
+  scraper: sceneScraper
+  queryURL: "https://api.manyvids.com/store/video/{filename}"
+  queryURLReplace:
+    filename:
+      - regex: .*?(\d{6,8}).*
+        with: $1
+sceneByURL:
+  - action: scrapeJson
+    url:
+      - manyvids.com/Video/
+    scraper: sceneScraper
+    queryURL: "{url}"
+    queryURLReplace:
+      url:
+        - regex: .*?(\d+).*
+          with: https://api.manyvids.com/store/video/$1
+jsonScrapers:
+  performerSearch:
+    performer:
+      Name: models.#.username
+      URLs:
+        selector: models.#.url
+        postProcess:
+          - replace:
+              - regex: ^
+                with: https://www.manyvids.com
+      Images: models.#.avatar.url
+  sceneSearch:
+    scene:
+      Title: vids.#.title
+      Code: vids.#.id
+      URLs:
+        selector: "vids.#.{id,slug}.@values"
+        postProcess:
+          - replace:
+              - regex: '\["(\d+)",\s*"([^"]+)"\]'
+                with: $1/$2
+              - regex: ^
+                with: https://www.manyvids.com/Video/
+      # Search results intentionally omit Image. Stash tries to download every
+      # result thumbnail while the result list is open, and ManyVids serves
+      # them from several slow CDNs; those requests were being cancelled
+      # ("context canceled") and spammed the log. The chosen result is fetched
+      # again by sceneByQueryFragment, which supplies the full scene image.
+  sceneFirst:
+    scene:
+      Title: vids.0.title
+      Code: vids.0.id
+      URLs:
+        selector: "vids.0.{id,slug}.@values"
+        postProcess:
+          - replace:
+              - regex: '\["(\d+)",\s*"([^"]+)"\]'
+                with: $1/$2
+              - regex: ^
+                with: https://www.manyvids.com/Video/
+  sceneScraper:
+    scene:
+      Title:
+        selector: data.title
+        postProcess:
+          - &decodeEntities
+            javascript: |
+              const entities = { "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">" };
+              return value.replace(/&(?:amp|quot|lt|gt);/g, (e) => entities[e]);
+      Details:
+        selector: data.description
+        postProcess:
+          - *decodeEntities
+      Code: data.id
+      URLs:
+        selector: data.url
+        postProcess:
+          - replace:
+              - regex: ^
+                with: https://www.manyvids.com
+      Date:
+        selector: data.launchDate
+        postProcess:
+          - parseDate: 2006-01-02T15:04:05.000Z
+      Image: data.screenshot
+      Tags:
+        Name: data.tagList.#.label
+      Performers:
+        Name: data.model.displayName
+        URLs:
+          selector: data.model.profileUrl
+          postProcess:
+            - replace:
+                - regex: ^
+                  with: https://www.manyvids.com
+      Studio:
+        Name: data.model.displayName
+        URLs:
+          selector: data.model.profileUrl
+          postProcess:
+            - replace:
+                - regex: ^
+                  with: https://www.manyvids.com
+  performerScraper:
+    performer:
+      Name: displayName
+      URLs:
+        selector: '{"id":legacyUserId,"handle":urlHandle,"insta":socLinkInstagram,"tw":socLinkTwitter}'
+        postProcess:
+          - javascript: |
+              const { id, handle, insta, tw } = JSON.parse(value);
+              const norm = (raw, host) => {
+                if (!raw) return "";
+                const s = String(raw)
+                  .trim()
+                  .replace(/^https?:\/\//i, "")
+                  .replace(/^www\./i, "")
+                  .replace(/\/+$/, "");
+                if (!s) return "";
+                const slash = s.indexOf("/");
+                if (slash > 0 && s.slice(0, slash).includes(".")) {
+                  return "https://" + s.slice(0, slash).toLowerCase() + s.slice(slash);
+                }
+                return `https://${host}/${s.replace(/^@/, "")}`;
+              };
+              return [
+                `https://www.manyvids.com/Profile/${id}/${handle}/Store/Videos`,
+                norm(insta, "instagram.com"),
+                norm(tw, "twitter.com"),
+              ]
+                .filter(Boolean)
+                .join("\n");
+        split: "\n"
+      Country: location
+      HairColor: hairColor
+      CareerStart:
+        selector: createdAt
+        postProcess:
+          - javascript: return value.slice(0, 4);
+      Images: portrait
+      Details:
+        selector: description
+        postProcess:
+          - javascript: |
+              return value
+                .replace(/\r/g, "")
+                .replace(/\\(['"])/g, "$1")
+                .replace(/<\/p>\s*<p>/g, "\n")
+                .replace(/<br\s*\/?>/g, "\n")
+                .replace(/<[^>]+>/g, "")
+                .replace(/&amp;/g, "&")
+                .replace(/&quot;/g, '"')
+                .replace(/&#0?39;/g, "'")
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .trim();
+driver:
+  headers:
+    - Key: User-Agent
+      Value: stash-scraper/1.0

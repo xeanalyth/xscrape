@@ -1,0 +1,29 @@
+id: SexyHub
+name: Sexy Hub
+metadata:
+  gallery_urls:
+  - danejones.com/scene/
+  - lesbea.com/scene/
+  - sexyhub.com/scene/
+  performer_urls:
+  - danejones.com/modelprofile/
+  - lesbea.com/modelprofile/
+  - sexyhub.com/modelprofile/
+  scene_urls:
+  - danejones.com/scene/
+  - lesbea.com/scene/
+  - sexyhub.com/scene/
+  scrapes:
+  - Dane Jones
+  - Fitness Rooms
+  - Girlfriends
+  - Lesbea
+  - Massage Rooms
+  - Mom XXX
+version: df186bf5
+date: "2026-12-05 00:48:13"
+requires: []
+source_repository: ""
+files:
+- sexyhub.yml
+- sexyhub_scraper.py

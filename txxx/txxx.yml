@@ -1,0 +1,50 @@
+name: Txxx
+
+# Txxx uses a client-rendered KVS shell. The script calls the public JSON API
+# directly. Keep txxx_scraper.py next to this file (or make the script path
+# absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - txxx.com/videos/
+      - txxx.com/embed/
+      - txxx.tube/videos/
+      - txxx.tube/embed/
+    script:
+      - python3
+      - txxx_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - txxx_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - txxx_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - txxx_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://txxx.com/'

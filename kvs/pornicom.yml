@@ -1,0 +1,80 @@
+name: Pornicom
+
+# Pornicom runs KVS flashvars and includes the current cast, categories and
+# tags in the player config.  Keep kvs_scraper.py in the same directory.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornicom.com/videos/
+      - pornicom.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - pornicom
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - pornicom
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - pornicom
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - pornicom
+
+performerByURL:
+  - action: script
+    url:
+      - pornicom.com/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - pornicom
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - pornicom
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - pornicom

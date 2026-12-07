@@ -1,0 +1,76 @@
+name: xcavy
+
+# xcavy.com uses a KVS backend with a newer template. The HTML contains the
+# player source, Open Graph metadata and a schema.org VideoObject JSON-LD block,
+# so this package uses the Python script scraper for reliable parsing.
+#
+# Keep xcavy_scraper.py next to this file, or make the script path absolute.
+
+sceneByURL:
+  - action: script
+    url:
+      - xcavy.com/videos/
+      - xcavy.com/embed/
+    script:
+      - python3
+      - xcavy_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xcavy_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xcavy_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xcavy_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - xcavy.com/models/
+    script:
+      - python3
+      - xcavy_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xcavy_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xcavy_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://xcavy.com/'

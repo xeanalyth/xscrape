@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "error": false,
+  "service": {
+    "code": 200,
+    "message": "Found",
+    "loading": 0.0153
+  },
+  "payload": {
+    "roll": {
+      "before": "https://ad.twinrdengine.com/adraw?zone=01DXF6DT004000000000000M22&kw=COMMA_SEPARATED_KEYWORDS",
+      "after": "https://ad.twinrdengine.com/adraw?zone=01DXF6DT004000000000001S16&kw=COMMA_SEPARATED_KEYWORDS"
+    },
+    "video": {
+      "link": "https://porndoe.com/watch/pd5i7y7s1h5a?utm_campaign=embed&utm_medium=embed&utm_source=porndoe",
+      "home": "https://porndoe.com/?utm_campaign=embed&utm_medium=embed&utm_source=porndoe",
+      "title": "Everything Lana - The Definitive Lana Compilation",
+      "poster": "https://p.cdnc.porndoe.com/image/movie/crop/390x219/1/5/7/9/4/2/1/62288686bfa43-190_1646823393_22.jpg",
+      "preview": "https://p.cdnc.porndoe.com/movie/1/5/7/9/4/2/1/62288686bfa43-190-preview.mp4",
+      "source": {
+        "mp4": {
+          "path": "movie/1/5/7/9/4/2/1/62288686bfa43-190-480p-1000.mp4",
+          "auto": false,
+          "name": "480p",
+          "height": 480,
+          "width": 854,
+          "bitrate": 1000,
+          "default": true,
+          "link": "https://pr.cdnc.porndoe.com/movie/1/5/7/9/4/2/1/62288686bfa43-190-480p-1000.mp4?l=52&ip=27.33.161.222&expires=1796318151&token=eb52b3e15ac5513704946be3c79b1b1f",
+          "type": "video"
+        },
+        "hls": false
+      }
+    },
+    "banner": {
+      "desktop": "<iframe title=\"News\" src=\"https://p.cdnc.porndoe.com/static/banners/twinred/desktop_300x250_video.html\" width=\"300\" height=\"250\" scrolling=\"no\" marginwidth=\"0\" marginheight=\"0\" frameborder=\"0\"></iframe>",
+      "tablet": "<iframe title=\"News\" src=\"https://p.cdnc.porndoe.com/static/banners/twinred/desktop_300x250_video.html\" width=\"300\" height=\"250\" scrolling=\"no\" marginwidth=\"0\" marginheight=\"0\" frameborder=\"0\"></iframe>",
+      "mobile": "<iframe title=\"News\" src=\"https://p.cdnc.porndoe.com/static/banners/twinred/mobile_300x100_video.html\" width=\"300\" height=\"100\" scrolling=\"no\" marginwidth=\"0\" marginheight=\"0\" frameborder=\"0\"></iframe>"
+    }
+  }
+}

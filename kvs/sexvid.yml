@@ -1,0 +1,83 @@
+name: SexVid
+
+# SexVid uses classic KVS flashvars too, but one field contains a JavaScript
+# expression; the shared tolerant parser skips it.  Scene pages have an
+# absolute release date in og:video:release_date and a channel/sponsor block.
+#
+# SexVid scene URLs are slug-only (<slug>.html), so the sceneByURL filter is
+# intentionally broad; kvs_scraper.py validates the path before parsing.
+
+sceneByURL:
+  - action: script
+    url:
+      - sexvid.xxx/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - sexvid
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - sexvid
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - sexvid
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - sexvid
+
+performerByURL:
+  - action: script
+    url:
+      - sexvid.xxx/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - sexvid
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - sexvid
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - sexvid

@@ -1,0 +1,18 @@
+id: kinkytom
+name: Kinky Tom
+metadata:
+  description: Scene and performer metadata for kinkytom.com (JSON-LD and page metadata).
+  performer_urls:
+  - kinkytom.com/model/
+  scene_urls:
+  - kinkytom.com/20
+version: 4da1c2eb
+date: "2026-12-07 12:35:50"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- kinkytom.yml
+- kinkytom_scraper.py

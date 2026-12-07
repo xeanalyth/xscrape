@@ -1,0 +1,22 @@
+id: keporn
+name: KePorn
+metadata:
+  description: Scene and performer metadata for keporn.com (JSON API based).
+  performer_urls:
+  - keporn.com/model/
+  - f1.keporn.com/model/
+  scene_urls:
+  - keporn.com/videos/
+  - keporn.com/video/
+  - f1.keporn.com/videos/
+  - keporn.com/embed/
+version: 68ebdab1
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- keporn.yml
+- keporn_scraper.py

@@ -1,0 +1,19 @@
+id: xcavy
+name: xcavy
+metadata:
+  description: Scene and performer metadata for xcavy.com (KVS HTML).
+  performer_urls:
+  - xcavy.com/models/
+  scene_urls:
+  - xcavy.com/videos/
+  - xcavy.com/embed/
+version: a8952ba5
+date: "2026-12-06 14:08:57"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- xcavy.yml
+- xcavy_scraper.py

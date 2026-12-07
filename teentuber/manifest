@@ -1,0 +1,15 @@
+id: teentuber
+name: TeenTuber
+metadata:
+  description: Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards).
+  scene_urls:
+  - teentuber.xxx/v-nook/
+  - teentuber.xxx/v/
+  - teentuber.xxx/embed/
+version: c709d2bf
+date: "2026-12-07 04:16:45"
+requires: []
+source_repository: ""
+files:
+- teentuber.yml
+- teentuber_scraper.py

@@ -1,0 +1,14 @@
+id: alohatube
+name: Aloha Tube
+metadata:
+  description: Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).
+  scene_urls:
+  - alohatube.com/ktm/view.cgi
+# First 8 characters of SHA-256(alohatube.yml + alohatube_scraper.py).
+version: 3b5c0e58
+date: "2026-12-06 21:53:37"
+requires: []
+source_repository: ""
+files:
+- alohatube.yml
+- alohatube_scraper.py

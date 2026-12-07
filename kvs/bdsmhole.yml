@@ -1,0 +1,81 @@
+name: BDSMhole
+
+# BDSMhole runs KVS flashvars on /video/<slug>/ and /embed/<id>. Performer
+# pages are /pornstar/<slug>/; channel and tag lists come from the page's
+# datalist blocks.
+
+sceneByURL:
+  - action: script
+    url:
+      - bdsmhole.com/video/
+      - bdsmhole.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - bdsmhole
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - bdsmhole
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - bdsmhole
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - bdsmhole
+
+performerByURL:
+  - action: script
+    url:
+      - bdsmhole.com/pornstar/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - bdsmhole
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - bdsmhole
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - bdsmhole

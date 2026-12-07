@@ -1,0 +1,16 @@
+id: pornslash
+name: PornSlash
+metadata:
+  description: Scene and performer metadata for pornslash.com (JSON-LD, HLS).
+  performer_urls:
+  - pornslash.com/pornstar/
+  scene_urls:
+  - pornslash.com/watch/
+  - pornslash.com/embed/
+version: 0f9676b3
+date: "2026-12-06 16:25:00"
+requires: []
+source_repository: ""
+files:
+- pornslash.yml
+- pornslash_scraper.py

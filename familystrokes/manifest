@@ -1,0 +1,15 @@
+id: familystrokes
+name: FamilyStrokes
+metadata:
+  description: Scene and performer metadata for familystrokes.com (JSON-LD and site search).
+  performer_urls:
+  - familystrokes.com/models/
+  scene_urls:
+  - familystrokes.com/movies/
+version: 956a9448
+date: "2026-12-06 22:25:30"
+requires: []
+source_repository: ""
+files:
+- familystrokes.yml
+- familystrokes_scraper.py

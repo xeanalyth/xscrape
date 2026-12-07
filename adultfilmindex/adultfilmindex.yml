@@ -1,0 +1,40 @@
+name: AdultFilmIndex
+
+# AdultFilmIndex exposes a Stash-oriented JSON API for movies. Movie pages map to
+# Stash groups; performer pages are ordinary HTML. Keep the scraper script next
+# to this file.
+
+groupByURL:
+  - action: script
+    url:
+      - adultfilmindex.com/movie/
+    script:
+      - python3
+      - adultfilmindex_scraper.py
+      - --stash
+      - groupByURL
+
+performerByURL:
+  - action: script
+    url:
+      - adultfilmindex.com/actor/
+    script:
+      - python3
+      - adultfilmindex_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - adultfilmindex_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'stashjson/1.0.0'
+    - Key: Authorization
+      Value: 'Bearer 4vY0iwSUVPH5cGAX1AUZarJ8pbuDUK53'

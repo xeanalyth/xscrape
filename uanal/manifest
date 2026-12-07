@@ -1,0 +1,20 @@
+id: uanal
+name: UAnal
+metadata:
+  description: Scene and performer metadata for uanal.com (JSON API based).
+  performer_urls:
+  - uanal.com/model/
+  scene_urls:
+  - uanal.com/videos/
+  - uanal.com/video/
+  - uanal.com/embed/
+version: d4085060
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- uanal.yml
+- uanal_scraper.py

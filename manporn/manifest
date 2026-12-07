@@ -1,0 +1,15 @@
+id: manporn
+name: ManPorn
+metadata:
+  description: Scene and performer metadata for manporn.xxx (JSON-LD, KVS player).
+  performer_urls:
+  - manporn.xxx/models/
+  scene_urls:
+  - manporn.xxx/videos/
+version: de2d6ff8
+date: "2026-12-06 16:00:00"
+requires: []
+source_repository: ""
+files:
+- manporn.yml
+- manporn_scraper.py

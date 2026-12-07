@@ -1,0 +1,31 @@
+id: spankbang
+name: SpankBang
+metadata:
+  description: Scene, performer and channel metadata for spankbang.com (Cloudflare-safe curl_cffi script).
+  performer_urls:
+  - spankbang.com/pornstar/
+  - spankbang.com/channel/
+  - spankbang.com/creator/
+  - spankbang.party/pornstar/
+  - spankbang.studio/pornstar/
+  - spankbang.site/pornstar/
+  - spankbang.porn/pornstar/
+  scene_urls:
+  - spankbang.com/
+  - spankbang.party/
+  - spankbang.studio/
+  - spankbang.site/
+  - spankbang.porn/
+# First 8 characters of SHA-256(spankbang.yml + spankbang_scraper.py).
+version: cf6381e0
+date: "2026-12-04 23:52:15"
+# SpankBang needs curl_cffi in the Python environment Stash runs
+# (pip install curl_cffi). It is not a Stash package dependency.
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- spankbang.yml
+- spankbang_scraper.py

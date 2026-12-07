@@ -1,0 +1,15 @@
+id: nuvid
+name: Nuvid
+metadata:
+  description: Scene and performer metadata for nuvid.com (player config JSON and site search).
+  performer_urls:
+  - nuvid.com/pornstar/
+  scene_urls:
+  - nuvid.com/video/
+version: 957414b6
+date: "2026-12-06 22:29:28"
+requires: []
+source_repository: ""
+files:
+- nuvid.yml
+- nuvid_scraper.py

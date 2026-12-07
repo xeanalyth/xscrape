@@ -1,0 +1,83 @@
+name: Some.Porn
+
+# Some.Porn scene pages carry a schema.org VideoObject JSON-LD block plus
+# regular links for the cast and categories. Performer pages use a Person
+# JSON-LD block and an avatar. Site search is plain HTML and performer name
+# search uses the search box's JSON /suggestion endpoint.
+#
+# Install someporn.yml and someporn_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - some.porn/video/
+      - some.porn/embed/
+    script:
+      - python3
+      - someporn_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - someporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - someporn_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping. The script strips site/downloader noise and searches
+# Some.Porn for the remaining title, then fetches the best match.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - someporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - some.porn/pornmodels/
+      - some.porn/gay/pornmodels/
+      - some.porn/shemale/pornmodels/
+    script:
+      - python3
+      - someporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - someporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - someporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://some.porn/'

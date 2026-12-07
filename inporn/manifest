@@ -1,0 +1,20 @@
+id: inporn
+name: InPorn
+metadata:
+  description: Scene and performer metadata for inporn.com (JSON API based).
+  performer_urls:
+  - inporn.com/pornstar/
+  scene_urls:
+  - inporn.com/video/
+  - inporn.com/videos/
+  - inporn.com/embed/
+version: 78a5601b
+date: "2026-12-06 23:24:03"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- inporn.yml
+- inporn_scraper.py

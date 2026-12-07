@@ -1,0 +1,83 @@
+name: Stiefmutter
+
+# Stiefmutter is a white-label Aylo/YouPorn tube. Watch pages are
+# server-rendered and contain the title, poster, duration, uploader, tagged
+# pornstars, categories/porntags and the player's mediaDefinitions. The en.
+# host is an English language alias; the site geo-blocks some regions, so set a
+# proxy (STIEFMUTTER_PROXY or HTTPS_PROXY) when scraping from such a region.
+#
+# Only /watch/<id>/ is a valid watch URL; a slug after the id returns 404.
+
+sceneByURL:
+  - action: script
+    url:
+      - stiefmutter.com/watch/
+      - stiefmutter.com/embed/
+    script:
+      - python3
+      - stiefmutter_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - stiefmutter_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - stiefmutter_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping. The script strips site/downloader noise, searches Stiefmutter
+# for the remaining title, then fetches the best match for full metadata.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - stiefmutter_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - stiefmutter.com/pornstar/
+    script:
+      - python3
+      - stiefmutter_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - stiefmutter_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - stiefmutter_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Accept-Language
+      Value: 'en-US,en;q=0.9'
+    - Key: Referer
+      Value: 'https://www.stiefmutter.com/'

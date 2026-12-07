@@ -1,0 +1,15 @@
+id: xfeed
+name: Xfeed
+metadata:
+  description: Scene metadata for xfeed.com (VIDEO_INFO globals and site search).
+  scene_urls:
+  - xfeed.com/video/
+# First 8 characters of SHA-256(xfeed.yml + xfeed_scraper.py).
+version: 2e21178a
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from.
+source_repository: ""
+files:
+- xfeed.yml
+- xfeed_scraper.py

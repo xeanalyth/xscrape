@@ -1,0 +1,43 @@
+id: vip4k
+name: VIP4K
+metadata:
+  description: Scene metadata and free trailer extraction for the VIP4K network.
+  performer_urls: []
+  scene_urls:
+  - vip4k.com/en/videos/
+  - black4k.com/en/videos/
+  - bride4k.com/en/videos/
+  - bufu.xxx/en/videos/
+  - cuck4k.com/en/videos/
+  - daddy4k.com/en/videos/
+  - debt4k.com/en/videos/
+  - dyke4k.com/en/videos/
+  - fist4k.com/en/videos/
+  - hunt4k.com/en/videos/
+  - ignore4k.com/en/videos/
+  - loan4k.com/en/videos/
+  - mature4k.com/en/videos/
+  - mommy4k.com/en/videos/
+  - noir4k.com/en/videos/
+  - old4k.com/en/videos/
+  - pie4k.com/en/videos/
+  - pinhole.xxx/en/videos/
+  - rim4k.com/en/videos/
+  - serve4k.com/en/videos/
+  - shame4k.com/en/videos/
+  - sis.porn/en/videos/
+  - stuck4k.com/en/videos/
+  - swap4k.com/en/videos/
+  - tutor4k.com/en/videos/
+# First 8 characters of SHA-256(vip4k.yml + vip4k_scraper.py), so script
+# changes also bump the package version.
+version: 012fcf14
+date: "2026-12-05 00:20:44"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- vip4k.yml
+- vip4k_scraper.py

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+logs/
+.community-backup/
+.env
+.env.*
+!.env.example
+dist/
+build/
+*.egg-info/
+*.zip
+.coverage
+.mypy_cache/
+.ruff_cache/

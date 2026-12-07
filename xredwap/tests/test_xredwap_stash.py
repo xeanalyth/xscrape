@@ -1,0 +1,100 @@
+import importlib.util
+from pathlib import Path
+
+SCRAPER = Path(__file__).parents[1] / "xredwap_scraper.py"
+SPEC = importlib.util.spec_from_file_location("xredwap_scraper", SCRAPER)
+xr = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(xr)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
+
+
+def fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_parse_scene():
+    scene = xr.parse_scene(fixture("scene.html"), SCENE_URL)
+    assert scene["title"] == "Lesbian 2"
+    assert scene["url"] == SCENE_URL
+    assert scene["image"].endswith(".30.jpg")
+
+
+def test_parse_scene_list():
+    scenes = xr.parse_scene_list(fixture("search.html"))
+    assert scenes[0]["title"] == "Swathi naidu sexy while shoot latest part-3"
+    assert scenes[0]["url"].endswith(
+        "/51850815/swathi_naidu_sexy_while_shoot_latest_part-3")
+    assert scenes[0]["duration"] == 660
+    assert scenes[0]["image"].startswith("https://img-l3.xvideos-cdn.com/")
+
+
+def test_clean_title():
+    assert xr.clean_title(
+        "Lesbian 2 - XRedWap.CoM 3gp mp4 hd sex video") == "Lesbian 2"
+
+
+def test_pick_best():
+    items = [{"title": "Lesbian 2 HD"}, {"title": "Lesbian 2"}]
+    assert xr.pick_best(items, "Lesbian 2") is items[1]
+
+
+def test_proxy_env_priority(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy_override", None)
+    monkeypatch.setenv("XREDWAP_PROXY", "http://site-proxy:8080")
+    monkeypatch.setenv("HTTPS_PROXY", "http://standard-proxy:3128")
+    assert xr._proxy() == "http://site-proxy:8080"
+    monkeypatch.delenv("XREDWAP_PROXY")
+    assert xr._proxy() == "http://standard-proxy:3128"
+
+
+def test_http_text_uses_standard_proxy(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy_override", None)
+    monkeypatch.delenv("XREDWAP_PROXY", raising=False)
+    monkeypatch.setenv("HTTPS_PROXY", "http://standard-proxy:3128")
+    monkeypatch.setattr(xr.shutil, "which", lambda name: "/usr/bin/curl")
+    captured = {}
+
+    def fake_curl(url, proxy):
+        captured["url"] = url
+        captured["proxy"] = proxy
+        return "<html></html>"
+
+    monkeypatch.setattr(xr, "_curl_text", fake_curl)
+    assert xr.http_text("https://xredwap.com/xvid/video/1/x") == "<html></html>"
+    assert captured["proxy"] == "http://standard-proxy:3128"
+
+
+def test_http_text_honours_no_proxy(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy_override", None)
+    monkeypatch.delenv("XREDWAP_PROXY", raising=False)
+    monkeypatch.setenv("HTTPS_PROXY", "http://standard-proxy:3128")
+    monkeypatch.setattr(xr, "_bypass_proxy", lambda url: True)
+    captured = {}
+
+    def fake_urllib(url, proxy):
+        captured["proxy"] = proxy
+        return "<html></html>"
+
+    monkeypatch.setattr(xr, "_urllib_text", fake_urllib)
+    assert xr.http_text("https://xredwap.com/xvid/video/1/x") == "<html></html>"
+    assert captured["proxy"] is None
+
+
+def test_explicit_proxy_overrides_no_proxy(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy_override", None)
+    monkeypatch.setattr(xr, "_bypass_proxy", lambda url: True)
+    monkeypatch.setattr(xr.shutil, "which", lambda name: "/usr/bin/curl")
+    captured = {}
+
+    def fake_curl(url, proxy):
+        captured["proxy"] = proxy
+        return "<html></html>"
+
+    monkeypatch.setattr(xr, "_curl_text", fake_curl)
+    assert xr.http_text(
+        "https://xredwap.com/xvid/video/1/x",
+        proxy="socks5h://user:pass@proxy:1080",
+    ) == "<html></html>"
+    assert captured["proxy"] == "socks5h://user:pass@proxy:1080"

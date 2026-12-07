@@ -1,0 +1,185 @@
+# requires: py_common
+name: Pornhub
+performerByURL:
+  - action: scrapeXPath
+    url:
+      - pornhub.com/pornstar/
+      - pornhub.org/pornstar/
+      - pornhub.com/model/
+      - pornhub.org/model/
+    scraper: performerScraper
+sceneByURL:
+  - action: scrapeXPath
+    url:
+      - pornhub.com/view_video.php?viewkey=
+      - pornhub.org/view_video.php?viewkey=
+    scraper: sceneScraper
+  - action: scrapeXPath
+    url:
+      - pornhub.com/shorties/
+      - pornhub.org/shorties/
+    queryURL: "{url}"
+    queryURLReplace:
+      url:
+        - regex: .*/shorties/([a-zA-Z\d]+).*
+          with: https://www.pornhub.com/view_video.php?viewkey=$1
+    scraper: sceneScraper
+sceneByFragment:
+  action: scrapeXPath
+  queryURL: https://www.pornhub.com/view_video.php?viewkey={filename}
+  queryURLReplace:
+    filename:
+      - regex: (?:.*[^a-zA-Z\d])?((?:ph)?(?:[a-zA-Z\d]{13})).+
+        with: $1
+      - regex: .*\.[^\.]+$ # if no ph id is found in the filename
+        with: # clear the filename so that it doesn't leak to ph
+  scraper: sceneScraper
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - pornhub_scraper.py
+    - scene-by-name
+# Stash may call this without a URL during fragment scraping. Search by title
+# instead of leaving the literal "{url}" template in the query.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornhub_scraper.py
+    - scene-by-query-fragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornhub_scraper.py
+    - performer-by-name
+
+xPathScrapers:
+  performerScraper:
+    common:
+      $infoPiece: //div[@class="infoPiece"]
+      $infoContainer: //div[@class="infoContainer"]
+      $smallInfo: span[@class="smallInfo"]
+
+    performer:
+      Name: //h1[@itemprop="name"]|$infoContainer//h1
+      Birthdate:
+        selector: //span[@itemprop="birthDate"]|$infoPiece[contains(span,"Born:")]/text()
+        postProcess:
+          - parseDate: Jan 2, 2006
+          - parseDate: 2006-01-02
+      Country:
+        selector: $infoPiece[contains(span,"Birthplace:")]/text()|$infoPiece[contains(span,"City and Country:")]/$smallInfo|$infoPiece[contains(span,"Birth Place:")]/$smallInfo
+        postProcess:
+          - replace:
+              - regex: .+,\s?([^,]+$)
+                with: $1
+          - map:
+              US: "USA"
+              United States of America: "USA"
+      Gender:
+        selector: $infoPiece[contains(span,"Gender:")]/$smallInfo
+        postProcess:
+          - map:
+              Trans Man: transgender_male
+              Trans Woman: transgender_female
+      Measurements: $infoPiece[contains(span,"Measurements:")]/$smallInfo|$infoPiece[contains(span,"Measurements:")]/text()
+      Weight:
+        selector: $infoPiece[contains(span,"Weight:")]/$smallInfo|$infoPiece[contains(span,"Weight:")]/text()
+        postProcess:
+          - replace:
+              - regex: .*\((\d+)\s*kg\)
+                with: $1
+      Height:
+        selector: $infoPiece[contains(span,"Height:")]/$smallInfo|$infoPiece[contains(span,"Height:")]/text()
+        postProcess:
+          - replace:
+              - regex: .*\((\d+)\s*cm\)
+                with: $1
+      Details: //div[@itemprop="description" or starts-with(@class,"text longBio")]
+      Ethnicity: $infoPiece[contains(span,"Ethnicity:")]/$smallInfo|$infoPiece[contains(span,"Ethnicity:")]/text()
+      FakeTits: $infoPiece[contains(span,"Fake Boobs:")]/$smallInfo
+      Piercings: $infoPiece[contains(span,"Piercings:")]/$smallInfo
+      Tattoos: $infoPiece[contains(span,"Tattoos:")]/$smallInfo
+      HairColor: $infoPiece[contains(span,"Hair Color:")]/$smallInfo
+      CareerStart:
+        selector: $infoPiece[contains(span,"Career Start and End:")]/$smallInfo
+        postProcess:
+          - replace:
+              - regex: \s+to\s+
+                with: "-"
+          - javascript: |
+              const m = value.match(/\d{4}/);
+              return m ? m[0] : "";
+      CareerEnd:
+        selector: $infoPiece[contains(span,"Career Start and End:")]/$smallInfo
+        postProcess:
+          - replace:
+              - regex: \s+to\s+
+                with: "-"
+          - javascript: |
+              // only a real second year counts as an end - "Present"/"-" mean ongoing
+              const years = value.match(/\d{4}/g) || [];
+              return years.length > 1 ? years[years.length - 1] : "";
+      URLs: >
+        //link[@rel="canonical"][1]/@href
+        | //ul[contains(@class,"socialList")]//a[contains(@href,"instagram.com/")]/@href
+        | //ul[contains(@class,"socialList")]//a[contains(@href,"twitter.com/")]/@href
+      Images: //div[@class="thumbImage"]/img/@src|//img[@id="getAvatar"]/@src
+  sceneScraper:
+    common:
+      $datablob: //script[contains(., 'VideoObject')]/text()
+      $videowrap: //div[@class="video-wrapper"]
+      $videoDetails: //div[contains(@class,"video-detailed-info")]
+      # Check that the button does not appear inside a "From:" div because then you'll get the studio
+      # as a performer if it's an affiliate channel, for example https://www.pornhub.com/view_video.php?viewkey=67e19227400d2
+      $studioButton: //div[contains(@class,"video-actions-tabs")]//span[not(ancestor::div[@class="from"])][contains(concat(" ",normalize-space(@class)," ")," usernameBadgesWrapper ")]//a
+      # datalayer for unlisted-proof videos #2385
+      $dataLayer: //script[@type="text/javascript"][contains(.,'window.dataLayer.push')]
+    scene:
+      Title:
+        # we use the meta property first because it has not undergone
+        # any mangling by Pornhub, it's most likely the original
+        # title the uploader typed in, including casing
+        selector: //meta[@property="og:title"]/@content | //h1
+        postProcess:
+          - replace:
+              # This scraper can be misused and end up pulling its information
+              # from https://www.pornhub.com/view_video.php?viewkey=
+              # that is, a page without a proper Pornhub scene code:
+              # this will make it return an empty result instead of an erroneous title
+              - regex: ^Recently Featured Porn Videos$
+                with: ""
+      URLs: //meta[@property="og:url"]/@content
+      Date:
+        selector: $dataLayer
+        postProcess:
+          - replace:
+              - regex: .*(?:'video_date_published'\s*:\s*')(\d+)'.+
+                with: $1
+          - parseDate: "20060102"
+      Code:
+        selector: //meta[@property="og:url"]/@content
+        postProcess:
+          - replace:
+              - regex: .*[=/]
+                with:
+      Tags:
+        Name: $videoDetails//a[@data-label="category"] | $videoDetails//a[@data-label="tag"]
+      Performers:
+        Name: $videoDetails//a[@data-label="pornstar"] | $studioButton
+      Image: //meta[@property="og:image"]/@content
+      Studio:
+        Name: $videoDetails//a[@data-label="channel"] | $studioButton
+
+driver:
+  cookies:
+    - CookieURL: "https://www.pornhub.com"
+      Cookies:
+        - Name: "accessAgeDisclaimerPH"
+          Domain: ".pornhub.com"
+          Value: "1"
+          Path: "/"

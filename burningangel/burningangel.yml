@@ -1,0 +1,67 @@
+name: Burning Angel
+
+# Burning Angel is a Gamma/Adult Time freetour backed by Algolia. The script
+# reads the current search key from the page and queries all_scenes /
+# all_actors_latest_desc directly. Keep burningangel_scraper.py next to this
+# file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - burningangel.com/en/video/
+    script:
+      - python3
+      - burningangel_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - burningangel_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - burningangel_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - burningangel_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - burningangel.com/en/pornstar/
+    script:
+      - python3
+      - burningangel_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - burningangel_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - burningangel_scraper.py
+    - --stash
+    - performerByFragment

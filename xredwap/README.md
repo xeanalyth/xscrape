@@ -1,0 +1,66 @@
+# xRedWap scraper
+
+Stash scene metadata, a yt-dlp extractor and a standalone Python CLI/script
+scraper for **xredwap.com**.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `xredwap.yml` | Stash script scraper. |
+| `xredwap_scraper.py` | Standalone CLI, batch tool and Stash script scraper. |
+| `yt_dlp_plugins/extractor/xredwap.py` | yt-dlp plugin (`XRedWapIE`). |
+| `manifest` | Stash package manifest. |
+| `tests/` | Offline unit tests and fixtures. |
+
+## Install
+
+Copy `xredwap.yml` and `xredwap_scraper.py` into your Stash scrapers directory,
+then reload scrapers in **Settings → Metadata Providers**.
+
+Scenes work from `/xvid/video/<id>/<slug>` URLs or by title/filename. The site
+has no performer catalogue, so performer actions are not provided.
+
+## yt-dlp
+
+```bash
+mkdir -p ~/.config/yt-dlp/plugins/xredwap
+ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xredwap/yt_dlp_plugins
+yt-dlp "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
+```
+
+The plugin returns the 3GP and MP4 XVideos CDN sources exposed on the page.
+
+## CLI
+
+```bash
+python3 xredwap_scraper.py scene "https://xredwap.com/xvid/video/..."
+python3 xredwap_scraper.py search "lesbian"
+python3 xredwap_scraper.py batch urls.txt --out scenes.jsonl
+```
+
+## Proxy and availability
+
+Proxy order: `--proxy`, `XREDWAP_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
+`ALL_PROXY`. `NO_PROXY` is honoured for environment proxies. `curl` handles
+HTTP(S) and SOCKS proxies.
+
+xredwap.com is unreachable from some networks and at times returned connection
+timeouts or proxy `CONNECT 503` during development. The parser was built and
+tested against recorded pages; it will work whenever the site is reachable from
+your Stash host.
+
+## Tests
+
+```bash
+python3 -m pytest -q
+```
+
+Fixtures are recorded pages and tests never touch the network.
+
+## Limitations
+
+- Scene pages do not expose duration, tags, performers or upload date.
+- Search results provide duration and thumbnail, but the scene page is fetched
+  for the full title and poster.
+- xRedWap is an adult site (18+). Respect its terms of service.

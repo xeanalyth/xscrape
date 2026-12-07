@@ -1,0 +1,19 @@
+id: pornbaker
+name: PornBaker
+metadata:
+  description: Scene and performer metadata for pornbaker.com (JSON-LD).
+  performer_urls:
+  - pornbaker.com/actor/
+  scene_urls:
+  - pornbaker.com/
+  - pornbaker.com/embed/
+version: 531b6a0a
+date: "2026-12-06 17:10:00"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- pornbaker.yml
+- pornbaker_scraper.py

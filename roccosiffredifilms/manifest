@@ -1,0 +1,20 @@
+id: roccosiffredifilms
+name: Rocco Siffredi Films
+metadata:
+  description: Scene and performer metadata for roccosiffredifilms.com (Next.js RSC and JSON-LD).
+  performer_urls:
+  - roccosiffredifilms.com/actor/
+  - roccosiffredi.fr/actor/
+  scene_urls:
+  - roccosiffredifilms.com/watch/
+  - roccosiffredi.fr/watch/
+version: ec676c6d
+date: "2026-12-07 10:22:59"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- roccosiffredifilms.yml
+- roccosiffredifilms_scraper.py

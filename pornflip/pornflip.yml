@@ -1,0 +1,70 @@
+name: PornFlip
+
+# PornFlip is server-rendered, but a Python script is used for every action so
+# that scene searches, filename lookups and performer suggestions all use the
+# same HTTP/proxy/Chrome-UA handling.  Install pornflip.yml and
+# pornflip_scraper.py in the same Stash scrapers directory, or make the script
+# path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      # Covers canonical /<id>/<slug>, /<id>/pc/<slug>, /v/<id>, /sv/<id>
+      # and /embed/<id>.  The script validates that the URL contains an id.
+      - pornflip.com/
+    script:
+      - python3
+      - pornflip_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - pornflip_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornflip_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornflip_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - pornflip.com/pornstar/
+    script:
+      - python3
+      - pornflip_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornflip_scraper.py
+    - --stash
+    - performerByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornflip_scraper.py
+    - --stash
+    - performerByName

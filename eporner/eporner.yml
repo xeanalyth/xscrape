@@ -1,0 +1,50 @@
+name: Eporner
+
+# Eporner's HTML pages are behind an age-verification gate for plain HTTP
+# clients, so the script uses the public Eporner API v2. The API is also what
+# fixes sceneByName: /search/<query>/ now redirects to /tag/<query>/ and then to
+# the age gate, while /api/v2/video/search/ keeps returning JSON.
+
+sceneByURL:
+  - action: script
+    url:
+      - eporner.com/video-
+      - eporner.com/embed/
+      - eporner.com/porno-video/
+    script:
+      - python3
+      - eporner_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - eporner_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - eporner_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - eporner_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.eporner.com/'

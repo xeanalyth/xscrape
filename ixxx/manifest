@@ -1,0 +1,26 @@
+id: ixxx
+name: iXXX
+metadata:
+  description: Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD).
+  performer_urls:
+  - ixxx.com/pornstar/
+  - ixxx.com/pornstar-gay/
+  - ixxx.com/pornstar-shemale/
+  scene_urls:
+  - ixxx.com/out/
+  - ixxx.com/video/
+  - ixxx.com/videos/
+  - ixxx.com/v/
+  - ixxx.com/watch/
+  - ixxx.com/embed/
+# First 8 characters of SHA-256(ixxx.yml + ixxx_scraper.py).
+version: 26ac8c4c
+date: "2026-12-05 00:20:44"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- ixxx.yml
+- ixxx_scraper.py

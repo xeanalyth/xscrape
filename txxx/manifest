@@ -1,0 +1,16 @@
+id: txxx
+name: Txxx
+metadata:
+  description: Scene metadata for txxx.com and txxx.tube (KVS JSON API and search).
+  scene_urls:
+  - txxx.com/videos/
+  - txxx.com/embed/
+  - txxx.tube/videos/
+  - txxx.tube/embed/
+version: 9bdb17f2
+date: "2026-12-06 23:24:03"
+requires: []
+source_repository: ""
+files:
+- txxx.yml
+- txxx_scraper.py

@@ -1,0 +1,22 @@
+id: xnxx
+name: XNXX
+metadata:
+  description: Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based).
+  performer_urls:
+  - xnxx.com/pornstar/
+  - xnxx.es/pornstar/
+  - xnxx.gold/pornstar/
+  scene_urls:
+  - xnxx.com/video
+  - xnxx.es/video
+  - xnxx.gold/video
+  - xnxx.com/embedframe/
+version: 2e6d6da9
+date: "2026-12-05 03:40:22"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- xnxx.yml

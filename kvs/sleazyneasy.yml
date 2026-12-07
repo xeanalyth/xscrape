@@ -1,0 +1,80 @@
+name: Sleazyneasy
+
+# Sleazyneasy runs KVS flashvars on /videos/<id>/<slug>/ and uses
+# /pornstars/<slug>/ for performers. Categories and tags come from flashvars.
+
+sceneByURL:
+  - action: script
+    url:
+      - sleazyneasy.com/videos/
+      - sleazyneasy.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - sleazyneasy
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - sleazyneasy
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - sleazyneasy
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - sleazyneasy
+
+performerByURL:
+  - action: script
+    url:
+      - sleazyneasy.com/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - sleazyneasy
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - sleazyneasy
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - sleazyneasy

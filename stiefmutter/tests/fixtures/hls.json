@@ -1,0 +1,34 @@
+[
+  {
+    "defaultQuality": true,
+    "format": "hls",
+    "height": 404,
+    "width": 720,
+    "videoUrl": "https://ev-h-ph.ypncdn.com/hls/c6251/videos/202607/30/57235175/720P_4000K_57235175.mp4/master.m3u8?validfrom=1796235188&validto=1796242388&hdl=-1&hash=KDLe2j1zYsafQyrApaU%2FH%2BjJRpw%3D",
+    "quality": "720"
+  },
+  {
+    "defaultQuality": false,
+    "format": "hls",
+    "height": 404,
+    "width": 720,
+    "videoUrl": "https://ev-h-ph.ypncdn.com/hls/c6251/videos/202607/30/57235175/480P_2000K_57235175.mp4/master.m3u8?validfrom=1796235188&validto=1796242388&hdl=-1&hash=VLrtwuF9JGyRlCoRXPwJO%2BLnn0M%3D",
+    "quality": "480"
+  },
+  {
+    "defaultQuality": false,
+    "format": "hls",
+    "height": 404,
+    "width": 720,
+    "videoUrl": "https://ev-h-ph.ypncdn.com/hls/c6251/videos/202607/30/57235175/240P_1000K_57235175.mp4/master.m3u8?validfrom=1796235188&validto=1796242388&hdl=-1&hash=NO6hpPKKbeq%2BFWNwE6Ev2j8zvE8%3D",
+    "quality": "240"
+  },
+  {
+    "defaultQuality": false,
+    "format": "hls",
+    "height": 404,
+    "width": 720,
+    "videoUrl": "https://ev-h-ph.ypncdn.com/hls/c6251/videos/202607/30/57235175/1080P_4000K_57235175.mp4/master.m3u8?validfrom=1796235188&validto=1796242388&hdl=-1&hash=cU%2FJ9fHj5EcQHt60NmsVlyeUw%2F4%3D",
+    "quality": "1080"
+  }
+]

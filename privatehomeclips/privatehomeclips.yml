@@ -1,0 +1,41 @@
+name: PrivateHomeClips
+
+# PrivateHomeClips uses a client-rendered KVS shell. The script calls the
+# public JSON API directly. Keep privatehomeclips_scraper.py next to this file
+# (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - privatehomeclips.com/videos/
+      - privatehomeclips.com/embed/
+    script:
+      - python3
+      - privatehomeclips_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - privatehomeclips_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - privatehomeclips_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - privatehomeclips_scraper.py
+    - --stash
+    - sceneByFragment

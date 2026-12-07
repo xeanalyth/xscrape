@@ -1,0 +1,132 @@
+name: Sugar Daddy Porn
+sceneByURL:
+  - action: scrapeJson
+    url:
+      - sugardaddyporn.com/video/
+    queryURL: https://api.hotguysfuck.com/api/video?slug={url}
+    queryURLReplace:
+      url:
+        - regex: .+/video/([^?#]+).*
+          with: $1
+    scraper: sceneScraper
+sceneByName:
+  action: scrapeJson
+  queryURL: https://api.hotguysfuck.com/api/search-all?searchType=videos&s={}
+  scraper: sceneSearch
+# Stash may call this without a URL during fragment scraping. Search by the
+# fragment title instead of leaving a literal {url} template in the query.
+sceneByQueryFragment:
+  action: scrapeJson
+  queryURL: 'https://api.hotguysfuck.com/api/search-all?searchType=videos&s={title}'
+  queryURLReplace:
+    title:
+      - regex: '%'
+        with: '%25'
+      - regex: '\s+'
+        with: '%20'
+      - regex: '&'
+        with: '%26'
+      - regex: '\+'
+        with: '%2B'
+      - regex: '#'
+        with: '%23'
+      - regex: '\?'
+        with: '%3F'
+      - regex: '/'
+        with: '%2F'
+      - regex: '='
+        with: '%3D'
+  scraper: sceneFirst
+
+# Filename search: the API has no filename endpoint, so clean the downloader
+# name and search the title index.
+sceneByFragment:
+  action: scrapeJson
+  queryURL: 'https://api.hotguysfuck.com/api/search-all?searchType=videos&s={filename}'
+  queryURLReplace:
+    filename:
+      - regex: '(?i)\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\bsugardaddyporn\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*'
+        with: ' '
+      - regex: '(?i)\s*[\(\[\{]*\s*xxx\s+videos?\b\s*[\)\]\}]*\s*'
+        with: ' '
+      - regex: '(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$'
+        with: ''
+      - regex: '\s+'
+        with: ' '
+      - regex: '^[\s\-–—_|:]+|[\s\-–—_|:]+$'
+        with: ''
+      - regex: '%'
+        with: '%25'
+      - regex: '\s+'
+        with: '%20'
+      - regex: '&'
+        with: '%26'
+      - regex: '\+'
+        with: '%2B'
+      - regex: '#'
+        with: '%23'
+      - regex: '\?'
+        with: '%3F'
+      - regex: '/'
+        with: '%2F'
+      - regex: '='
+        with: '%3D'
+  scraper: sceneFirst
+
+jsonScrapers:
+  sceneSearch:
+    scene:
+      Title: videos.data.#.title
+      Image: videos.data.#.mainPhoto
+      URL:
+        selector: videos.data.#.slug
+        postProcess: &makeURL
+          - replace:
+              - regex: ^
+                with: https://www.sugardaddyporn.com/video/
+  # Single best result for a title / filename search.
+  sceneFirst:
+    scene:
+      Title: videos.data.0.title
+      Image: videos.data.0.mainPhoto
+      URL:
+        selector: videos.data.0.slug
+        postProcess:
+          - replace:
+              - regex: ^
+                with: https://www.sugardaddyporn.com/video/
+
+  sceneScraper:
+    scene:
+      Title: video.title
+      Code: video.id
+      Date: video.dateRelease
+      Details: video.description
+      Tags:
+        Name: tags.#.name
+      Performers:
+        Name: video.models.#.name
+        Image: video.models.#.avatar
+      Image: video.mainPhoto
+      # Duration in HH:MM:SS
+      # Duration: video.duration
+      URL:
+        selector: video.slug
+        postProcess: *makeURL
+      Studio:
+        Name:
+          fixed: Sugar Daddy Porn
+
+driver:
+  headers:
+    # All of Blurred media is hosted at api.hotguysfuck.com
+    # but the site number determines what scenes it can return
+    # 1 - GAYHOOPLA
+    # 2 - Hot Guys Fuck
+    # 3 - Fatal error:  Uncaught UnhandledMatchError: Unhandled match case '3' in /home/httpd/html/hotguysfuck.com/bootstrap/app.php:55
+    # 4 - Sugar Daddy Porn
+    # 5 - Bi Guys Fuck
+    # 9 - Hot Guys House (sub only?)
+    - Key: SITE
+      Value: "4"
+# Last Updated January 15, 2025

@@ -1,0 +1,15 @@
+id: burningangel
+name: Burning Angel
+metadata:
+  description: Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs).
+  performer_urls:
+  - burningangel.com/en/pornstar/
+  scene_urls:
+  - burningangel.com/en/video/
+version: 64c66afe
+date: "2026-12-06 15:20:12"
+requires: []
+source_repository: ""
+files:
+- burningangel.yml
+- burningangel_scraper.py

@@ -1,0 +1,84 @@
+name: iXXX
+
+# iXXX is an aggregator: scene cards link through /out/?l=... to the source
+# site, and legacy /video/, /v/, /watch/ and /embed/ pages carry JSON-LD and
+# player markup.  The site enforces a server-side age gate (AgeGO, AgeVerif or
+# Yoti); see README.md.  The Python script uses curl_cffi Chrome impersonation.
+#
+# Install ixxx.yml and ixxx_scraper.py in the same Stash scrapers directory,
+# or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - ixxx.com/out/
+      - ixxx.com/video/
+      - ixxx.com/videos/
+      - ixxx.com/v/
+      - ixxx.com/watch/
+      - ixxx.com/embed/
+    script:
+      - python3
+      - ixxx_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - ixxx_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - ixxx_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - ixxx_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - ixxx.com/pornstar/
+      - ixxx.com/pornstar-gay/
+      - ixxx.com/pornstar-shemale/
+    script:
+      - python3
+      - ixxx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - ixxx_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - ixxx_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.ixxx.com/'

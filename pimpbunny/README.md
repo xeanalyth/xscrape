@@ -1,0 +1,71 @@
+# PimpBunny package
+
+Stash script scraper and yt-dlp extractor for `pimpbunny.com`.
+
+## Files
+
+- `pimpbunny.yml` / `pimpbunny_scraper.py` — Stash script scraper.
+- `manifest` — Stash package metadata. `version` is the first 8 characters of
+  `SHA-256(pimpbunny.yml + pimpbunny_scraper.py)`.
+- `yt_dlp_plugins/extractor/pimpbunny.py` — yt-dlp extractor plugin.
+- `tests/` — offline tests using recovered live HTML fixtures.
+
+## Stash
+
+Copy `pimpbunny.yml` and `pimpbunny_scraper.py` into the Stash scrapers
+directory, then reload scrapers. The script supports:
+
+- Scenes: `sceneByURL`, `sceneByName`, `sceneByFragment`,
+  `sceneByQueryFragment`
+- Performers: `performerByURL`, `performerByName`, `performerByFragment`
+
+Extracted scene fields: title, details (when the page provides one), date,
+image, canonical URL, studio (`PimpBunny`), performers with URLs, categories +
+tags, and duration. Performer fields: name, canonical/showcase URLs, social
+profile URLs, image, biography, and top-list tags.
+
+The Stash container needs `curl_cffi` (the host and the `stash` container in
+this environment already have it) and a working proxy. The script checks
+`PIMPBUNNY_PROXY`, then the standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY`
+variables; `socks5://` is rewritten to `socks5h://`. If `curl_cffi` is
+unavailable, a `curl` CLI fallback handles SOCKS proxies.
+
+## yt-dlp
+
+Install the plugin folder as usual:
+
+```sh
+mkdir -p ~/.config/yt-dlp/plugins/pimpbunny
+ln -s "$PWD/yt_dlp_plugins" \
+  ~/.config/yt-dlp/plugins/pimpbunny/yt_dlp_plugins
+```
+
+The extractor reads the KVS flashvars object and JSON-LD. It exposes every
+progressive MP4 rendition (360p through 1440p when present) and sets title,
+description when available, upload date, duration, thumbnail, model/uploader,
+categories, tags, and age limit.
+
+For a run directly from this checkout:
+
+```sh
+PIMPBUNNY_PROXY='socks5h://user:pass@host:1080' \
+  python3 -m yt_dlp --plugin-dirs /path/to/scraper \
+  --skip-download --print '%(title)s' \
+  'https://pimpbunny.com/videos/<slug>/'
+```
+
+## BunnyShield
+
+A direct datacenter request is usually answered with a 403 BunnyShield
+proof-of-work page (`Establishing a secure connection ...`, `data-pow`,
+`shield-challenge.js`). With the configured SOCKS proxy and `curl_cffi`
+Chrome impersonation, the live pages return 200 without solving the challenge.
+The script does not ship a challenge solver; if a proxy is unavailable and the
+page is challenged, it raises an explicit error explaining how to configure
+`curl_cffi` and the proxy.
+
+## Tests
+
+```sh
+python3 -m pytest pimpbunny/tests -q
+```

@@ -1,0 +1,70 @@
+name: VIP4K
+
+# VIP4K is a network of tour sites that share one video catalogue.  Each member
+# site serves the same scene paths under /en/videos/<id>, with one of several
+# server-rendered templates (player-description, player-info, video-full,
+# video-details, player-item).  The script handles all of them.
+#
+# The tour has no public performer profile pages: model names on a scene link
+# to the signup form, so only scene actions are advertised here.
+
+sceneByURL:
+  - action: script
+    url:
+      - vip4k.com
+      - black4k.com
+      - bride4k.com
+      - bufu.xxx
+      - cuck4k.com
+      - daddy4k.com
+      - debt4k.com
+      - dyke4k.com
+      - fist4k.com
+      - hunt4k.com
+      - ignore4k.com
+      - loan4k.com
+      - mature4k.com
+      - mommy4k.com
+      - noir4k.com
+      - old4k.com
+      - pie4k.com
+      - pinhole.xxx
+      - rim4k.com
+      - serve4k.com
+      - shame4k.com
+      - sis.porn
+      - stuck4k.com
+      - swap4k.com
+      - tutor4k.com
+    script:
+      - python3
+      - vip4k_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - vip4k_scraper.py
+    - --stash
+    - sceneByName
+    - --domain
+    - vip4k.com
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - vip4k_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - vip4k_scraper.py
+    - --stash
+    - sceneByFragment

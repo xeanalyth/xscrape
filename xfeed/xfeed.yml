@@ -1,0 +1,47 @@
+name: Xfeed
+
+# Xfeed exposes its metadata and HLS media URL as JavaScript globals on the
+# watch page, and search results as window.VIDEOS_JSON on /s/?q= pages.
+# Install xfeed.yml and xfeed_scraper.py together.
+
+sceneByURL:
+  - action: script
+    url:
+      - xfeed.com/video/
+    script:
+      - python3
+      - xfeed_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xfeed_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xfeed_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xfeed_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://xfeed.com/'

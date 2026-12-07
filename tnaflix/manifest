@@ -1,0 +1,15 @@
+id: tnaflix
+name: TNAFlix
+metadata:
+  description: Scene and performer metadata for tnaflix.com (JSON-LD).
+  performer_urls:
+  - tnaflix.com/profile/
+  scene_urls:
+  - tnaflix.com/
+version: cb61c4ba
+date: "2026-12-06 16:10:00"
+requires: []
+source_repository: ""
+files:
+- tnaflix.yml
+- tnaflix_scraper.py

@@ -1,0 +1,14 @@
+id: thefantazy
+name: TheFantazy
+metadata:
+  description: Scene metadata for thefantazy.com (Next.js JSON-LD + media API).
+  performer_urls: []
+  scene_urls:
+  - thefantazy.com/video/
+version: bef29e7f
+date: "2026-12-06 16:50:00"
+requires: []
+source_repository: ""
+files:
+- thefantazy.yml
+- thefantazy_scraper.py

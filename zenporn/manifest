@@ -1,0 +1,15 @@
+id: zenporn
+name: ZenPorn
+metadata:
+  description: Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search).
+  performer_urls:
+  - zenporn.com/pornstar/
+  scene_urls:
+  - zenporn.com/video/
+version: 1d4333c7
+date: "2026-12-06 14:19:43"
+requires: []
+source_repository: ""
+files:
+- zenporn.yml
+- zenporn_scraper.py

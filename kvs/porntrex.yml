@@ -1,0 +1,83 @@
+name: Porntrex
+
+# Porntrex runs classic KVS flashvars.  The script also parses the visible
+# model, category, tag and description blocks, because flashvars on this site
+# carries no model list and only a relative upload date.
+#
+# Keep kvs_scraper.py next to this file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - porntrex.com/video/
+      - porntrex.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - porntrex
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - porntrex
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - porntrex
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - porntrex
+
+performerByURL:
+  - action: script
+    url:
+      - porntrex.com/models/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - porntrex
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - porntrex
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - porntrex

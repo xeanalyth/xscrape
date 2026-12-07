@@ -1,0 +1,20 @@
+id: 12milf
+name: 12MILF
+metadata:
+  description: Scene and performer metadata for 12milf.com (schema.org VideoObject, Clean Tube Player base64 sources and WordPress actors taxonomy).
+  performer_urls:
+  - 12milf.com/actor/
+  scene_urls:
+  - 12milf.com/
+# First 8 characters of SHA-256(12milf.yml + 12milf_scraper.py), so script
+# changes also bump the package version.
+version: 6e887123
+date: "2026-12-05 05:59:48"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- 12milf.yml
+- 12milf_scraper.py

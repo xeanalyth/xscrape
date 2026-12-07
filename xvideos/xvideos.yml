@@ -1,0 +1,77 @@
+name: XVideos
+
+# XVideos is server-rendered HTML.  The script reads the VideoObject JSON-LD
+# block and the window.xv.conf JavaScript object (performers and tags), so no
+# browser, Chrome driver or CDP is required.
+#
+# Keep xvideos.yml and xvideos_scraper.py together, or make the script path
+# below absolute.
+
+sceneByURL:
+  - action: script
+    url:
+      - xvideos.com/video
+      - xvideos.com/embedframe/
+      - xvideos.es/video
+      - xvideos2.com/video
+      - xvideos.red/video
+    script:
+      - python3
+      - xvideos_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xvideos_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xvideos_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xvideos_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - xvideos.com/models/
+      - xvideos.com/profiles/
+      - xvideos.es/models/
+      - xvideos2.com/models/
+      - xvideos.red/models/
+    script:
+      - python3
+      - xvideos_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xvideos_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xvideos_scraper.py
+    - --stash
+    - performerByFragment

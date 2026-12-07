@@ -1,0 +1,46 @@
+id: pornmegaload
+name: PornMegaload
+metadata:
+  description: Scene and performer metadata for Porn Mega Load and the Score Group network.
+  performer_urls:
+  - pornmegaload.com
+  - scoreland.com
+  - scoreland2.com
+  - scoreclassics.com
+  - scorevideos.com
+  - 18eighteen.com
+  - 40somethingmag.com
+  - 50plusmilfs.com
+  - 60plusmilfs.com
+  - analqts.com
+  - bootyliciousmag.com
+  - legsex.com
+  - naughtymag.com
+  - xlgirls.com
+  scene_urls:
+  - pornmegaload.com
+  - scoreland.com
+  - scoreland2.com
+  - scoreclassics.com
+  - scorevideos.com
+  - 18eighteen.com
+  - 40somethingmag.com
+  - 50plusmilfs.com
+  - 60plusmilfs.com
+  - analqts.com
+  - bootyliciousmag.com
+  - legsex.com
+  - naughtymag.com
+  - xlgirls.com
+# First 8 characters of SHA-256(pornmegaload.yml + pornmegaload_scraper.py),
+# so script changes also bump the package version.
+version: 4d958ea6
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- pornmegaload.yml
+- pornmegaload_scraper.py

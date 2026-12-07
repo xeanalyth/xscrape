@@ -1,0 +1,76 @@
+name: Porn300
+
+# Porn300 marks scenes up with schema.org microdata and exposes performer
+# listing pages.  The script reads that markup directly and implements all
+# scene/performer query actions, including performerByFragment.
+#
+# Install porn300.yml and porn300_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - porn300.com/video/
+    script:
+      - python3
+      - porn300_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - porn300_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - porn300_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - porn300_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - porn300.com/pornstar/
+    script:
+      - python3
+      - porn300_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - porn300_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - porn300_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.porn300.com/'

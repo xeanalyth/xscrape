@@ -1,0 +1,13 @@
+id: _xscrape_shared
+name: xscrape shared
+metadata:
+  description: Shared runtime, dependency discovery and Stash protocol helpers for xscrape.
+  scene_urls: []
+  performer_urls: []
+version: 0.1.0
+date: "2026-12-08 00:00:00"
+requires: []
+source_repository: ""
+files:
+- xscrape_common/__init__.py
+- xscrape_common/deps.py

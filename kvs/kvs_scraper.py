@@ -1,0 +1,2852 @@
+#!/usr/bin/env python3
+"""Scrape scene and performer metadata from KVS tube sites.
+
+The sites in this package (porntrex.com, xozilla.com and sexvid.xxx) all run
+Kernel Video Sharing (KVS).  Video pages expose a JavaScript ``flashvars``
+object and a server-rendered metadata block; model pages are ordinary HTML.
+
+Two ways to use the script:
+
+* Standalone CLI (``scene``, ``search``, ``performer``, ``performers``,
+  ``batch``).
+* Stash script scraper mode (``--stash <action>``) which reads a JSON fragment
+  from stdin and writes a JSON fragment (or array of fragments) to stdout.
+
+No third-party Python packages are required.  Proxy support follows the
+environment Stash runs in: ``KVS_PROXY`` (or ``--proxy``) overrides, then the
+standard ``HTTPS_PROXY``/``HTTP_PROXY``/``ALL_PROXY`` variables (upper or lower
+case).  SOCKS proxies are supported through ``curl``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from typing import Any, Dict, Iterable, List, Optional
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+PROXY_ENV_VARS = (
+    "KVS_PROXY",
+    "HTTPS_PROXY",
+    "https_proxy",
+    "HTTP_PROXY",
+    "http_proxy",
+    "ALL_PROXY",
+    "all_proxy",
+)
+TIMEOUT = 30
+
+EXTENSION_RE = re.compile(
+    r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
+TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
+EDGE_SEPARATORS_RE = re.compile(r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
+
+SITES: Dict[str, Dict[str, Any]] = {
+    "porntrex": {
+        "name": "Porntrex",
+        "base": "https://www.porntrex.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?porntrex\.com/(?:video|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?porntrex\.com/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.porntrex.com/search/{query}/",
+        "performer_index": "https://www.porntrex.com/models/",
+    },
+    "xozilla": {
+        "name": "Xozilla",
+        "base": "https://www.xozilla.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?xozilla\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?xozilla\.com/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.xozilla.com/search/{query}/",
+        "performer_index": "https://www.xozilla.com/models/",
+    },
+    "sexvid": {
+        "name": "SexVid",
+        "base": "https://www.sexvid.xxx",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?sexvid\.xxx/(?P<id>[^/?#]+\.html)(?:[?#].*)?$",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?sexvid\.xxx/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.sexvid.xxx/s/{query}/",
+        "performer_index": "https://www.sexvid.xxx/pornstars/",
+    },
+    "babestube": {
+        "name": "BabesTube",
+        "base": "https://www.babestube.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?babestube\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?babestube\.com/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.babestube.com/search/?q={query}",
+        "performer_index": "https://www.babestube.com/models/",
+    },
+    "pornicom": {
+        "name": "Pornicom",
+        "base": "https://www.pornicom.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?pornicom\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?pornicom\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.pornicom.com/search/?q={query}",
+        "performer_index": "https://www.pornicom.com/pornstars/",
+    },
+    "3movs": {
+        "name": "3Movs",
+        "base": "https://www.3movs.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?3movs\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?3movs\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.3movs.com/search_videos/?q={query}",
+        "performer_index": "https://www.3movs.com/pornstars/",
+    },
+    "vikiporn": {
+        "name": "Vikiporn",
+        "base": "https://www.vikiporn.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?vikiporn\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?vikiporn\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.vikiporn.com/search/?q={query}",
+        "performer_index": "https://www.vikiporn.com/pornstars/",
+    },
+    "avexxx": {
+        "name": "Avexxx",
+        "base": "https://avexxx.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?avexxx\.com/(?:video|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?avexxx\.com/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://avexxx.com/search/?q={query}",
+        "performer_index": "https://avexxx.com/models/",
+    },
+    "sleazyneasy": {
+        "name": "Sleazyneasy",
+        "base": "https://www.sleazyneasy.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?sleazyneasy\.com/videos/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?sleazyneasy\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.sleazyneasy.com/search/?q={query}",
+        "performer_index": "https://www.sleazyneasy.com/pornstars/",
+    },
+    "ratxxx": {
+        "name": "RAT.XXX",
+        "base": "https://www.rat.xxx",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?rat\.xxx/videos/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?rat\.xxx/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.rat.xxx/search/{query}/",
+        "performer_index": "https://www.rat.xxx/models/",
+    },
+    "trahkino": {
+        "name": "TrahKino",
+        "base": "https://trahkino.cc",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?trahkino\.(?:cc|net)/video/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?trahkino\.(?:cc|net)/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://trahkino.cc/search/{query}/",
+        "performer_index": "https://trahkino.cc/models/",
+    },
+    "bdsmhole": {
+        "name": "BDSMhole",
+        "base": "https://www.bdsmhole.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?bdsmhole\.com/(?:video/[^/?#]+|embed/\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?bdsmhole\.com/pornstar/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstar/{slug}/",
+        "search_url": "https://www.bdsmhole.com/search/?q={query}",
+        "performer_index": "https://www.bdsmhole.com/pornstars/",
+    },
+    "porngem": {
+        "name": "PornGem",
+        "base": "https://www.porngem.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?porngem\.com/(?:videos/[^/?#]+-|embed/)"
+            r"(?P<id>\d+)(?:[/?#]|$)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?porngem\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.porngem.com/search/{query}/",
+        "performer_index": "https://www.porngem.com/pornstars/",
+    },
+}
+
+FLASHVARS_SITES = {
+    "babestube", "pornicom", "3movs", "vikiporn", "avexxx",
+    "sleazyneasy", "porngem", "bdsmhole",
+}
+
+HOSTS = {
+    "porntrex.com": "porntrex",
+    "xozilla.com": "xozilla",
+    "sexvid.xxx": "sexvid",
+    "babestube.com": "babestube",
+    "pornicom.com": "pornicom",
+    "3movs.com": "3movs",
+    "vikiporn.com": "vikiporn",
+    "avexxx.com": "avexxx",
+    "sleazyneasy.com": "sleazyneasy",
+    "rat.xxx": "ratxxx",
+    "trahkino.cc": "trahkino",
+    "trahkino.net": "trahkino",
+    "bdsmhole.com": "bdsmhole",
+    "porngem.com": "porngem",
+}
+
+GENERIC_DESCRIPTIONS = {
+    "xozilla": frozenset({"xozilla hd free porn videos and sex movies"}),
+}
+
+COUNTRY_MAP = {
+    "united states": "US",
+    "united states of america": "US",
+    "usa": "US",
+    "united kingdom": "GB",
+    "england": "GB",
+    "scotland": "GB",
+    "wales": "GB",
+    "northern ireland": "GB",
+    "canada": "CA",
+    "australia": "AU",
+    "new zealand": "NZ",
+    "france": "FR",
+    "germany": "DE",
+    "italy": "IT",
+    "spain": "ES",
+    "brazil": "BR",
+    "japan": "JP",
+    "south korea": "KR",
+    "china": "CN",
+    "russia": "RU",
+    "ukraine": "UA",
+    "czech republic": "CZ",
+    "czechia": "CZ",
+    "hungary": "HU",
+    "poland": "PL",
+    "romania": "RO",
+    "mexico": "MX",
+    "colombia": "CO",
+    "argentina": "AR",
+    "venezuela": "VE",
+    "netherlands": "NL",
+    "belgium": "BE",
+    "sweden": "SE",
+    "norway": "NO",
+    "denmark": "DK",
+    "finland": "FI",
+    "switzerland": "CH",
+    "austria": "AT",
+    "ireland": "IE",
+    "portugal": "PT",
+    "greece": "GR",
+    "turkey": "TR",
+    "india": "IN",
+    "philippines": "PH",
+    "thailand": "TH",
+    "vietnam": "VN",
+    "south africa": "ZA",
+    "nigeria": "NG",
+    "kenya": "KE",
+    "lebanon": "LB",
+    "israel": "IL",
+    "egypt": "EG",
+    "morocco": "MA",
+    "iran": "IR",
+    "iraq": "IQ",
+    "syria": "SY",
+    "jordan": "JO",
+    "saudi arabia": "SA",
+    "united arab emirates": "AE",
+    "pakistan": "PK",
+    "bangladesh": "BD",
+    "sri lanka": "LK",
+    "nepal": "NP",
+    "indonesia": "ID",
+    "malaysia": "MY",
+    "singapore": "SG",
+    "hong kong": "HK",
+    "taiwan": "TW",
+    "croatia": "HR",
+    "serbia": "RS",
+    "slovakia": "SK",
+    "slovenia": "SI",
+    "bulgaria": "BG",
+    "estonia": "EE",
+    "latvia": "LV",
+    "lithuania": "LT",
+    "belarus": "BY",
+    "kazakhstan": "KZ",
+    "chile": "CL",
+    "peru": "PE",
+    "ecuador": "EC",
+    "uruguay": "UY",
+    "paraguay": "PY",
+    "cuba": "CU",
+    "dominican republic": "DO",
+    "puerto rico": "PR",
+}
+
+SOCKS_HINT = "curl is required for SOCKS proxies; install curl or unset the proxy variables."
+
+
+class ScraperError(RuntimeError):
+    """Raised when a site cannot be read or returns unexpected data."""
+
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+_proxy_override: Optional[str] = None
+
+
+def _normalize_proxy(value):
+    """Use remote DNS for SOCKS proxies (curl/socks5h) inside containers."""
+    text = str(value or "").strip()
+    if text.casefold().startswith("socks5://"):
+        return "socks5h://" + text[len("socks5://"):]
+    if text.casefold().startswith("socks4://"):
+        return "socks4a://" + text[len("socks4://"):]
+    return text
+
+
+def _proxy() -> Optional[str]:
+    if _proxy_override:
+        return _normalize_proxy(_proxy_override)
+    for name in PROXY_ENV_VARS:
+        value = os.environ.get(name)
+        if value and value.strip():
+            return _normalize_proxy(value.strip())
+    return None
+
+
+def _curl_text(url: str, proxy: str) -> str:
+    cmd = [
+        "curl",
+        "-sSL",
+        "--max-time",
+        str(TIMEOUT),
+        "--proxy",
+        proxy,
+        "-A",
+        USER_AGENT,
+        "-H",
+        "Accept: text/html,application/xhtml+xml",
+        "-H",
+        "Accept-Language: en-US,en;q=0.9",
+        "-w",
+        "\n__HTTP_STATUS__%{http_code}",
+        url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError as exc:  # pragma: no cover - environment specific
+        raise ScraperError(
+            "curl is required when a proxy is configured; install curl or unset "
+            "KVS_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+        ) from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.strip() or f"exit code {proc.returncode}"
+        raise ScraperError(f"Request failed for {url}: {detail}")
+
+    body, _, status_text = proc.stdout.rpartition("\n__HTTP_STATUS__")
+    try:
+        status = int(status_text or 0)
+    except ValueError:
+        status = 0
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body
+
+
+def _urllib_text(url: str, proxy: Optional[str]) -> str:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+        )
+        open_request = opener.open
+    else:
+        open_request = urllib.request.urlopen
+
+    try:
+        with open_request(request, timeout=TIMEOUT) as response:
+            body = response.read()
+            charset = response.headers.get_content_charset() or "utf-8"
+    except urllib.error.HTTPError as exc:
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise ScraperError(
+            f"Request failed for {url}: {exc.reason}. "
+            "Set KVS_PROXY, HTTPS_PROXY or HTTP_PROXY if the site is blocked "
+            "in your region."
+        ) from exc
+    return body.decode(charset, "replace")
+
+
+def _bypass_proxy(url: str) -> bool:
+    host = urllib.parse.urlsplit(url).hostname
+    if not host:
+        return False
+    try:
+        return urllib.request.proxy_bypass(host)
+    except (OSError, ValueError):
+        return False
+
+
+def http_text(url: str, proxy: Optional[str] = None) -> str:
+    """GET *url* and return the decoded HTML, using the configured proxy."""
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit and _bypass_proxy(url):
+        proxy = None
+    if proxy:
+        if shutil.which("curl"):
+            return _curl_text(url, proxy)
+        if proxy.lower().startswith("socks"):
+            raise ScraperError(SOCKS_HINT)
+        return _urllib_text(url, proxy)
+    return _urllib_text(url, None)
+
+
+# ---------------------------------------------------------------------------
+# URL / site helpers
+# ---------------------------------------------------------------------------
+
+
+def site_from_url(value: Any) -> str:
+    text = str(value or "").strip()
+    if text.startswith("//"):
+        text = "https:" + text
+    parsed = urllib.parse.urlsplit(text if "://" in text else f"https://{text}")
+    host = (parsed.hostname or "").casefold()
+    if host.startswith("www."):
+        host = host[4:]
+    for suffix, site in HOSTS.items():
+        if host == suffix or host.endswith("." + suffix):
+            return site
+    raise ScraperError(f"Unsupported KVS site in {value!r}")
+
+
+def _site_or_raise(site: Optional[str], url: Any) -> str:
+    if site:
+        if site not in SITES:
+            raise ScraperError(f"Unsupported KVS site: {site!r}")
+        return site
+    return site_from_url(url)
+
+
+def is_scene_url(site: str, url: Any) -> bool:
+    return bool(SITES[site]["scene_url"].match(str(url or "").strip()))
+
+
+def is_model_url(site: str, url: Any) -> bool:
+    match = SITES[site]["model_url"].match(str(url or "").strip())
+    if not match:
+        return False
+    return len(match.group("slug")) > 1
+
+
+def _absolute_url(base: str, value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    text = html.unescape(str(value)).strip()
+    if not text:
+        return None
+    if text.startswith("//"):
+        scheme = urllib.parse.urlsplit(base).scheme or "https"
+        text = f"{scheme}:{text}"
+    return urllib.parse.urljoin(base, text)
+
+
+def _slugify(value: Any) -> str:
+    text = str(value or "").replace("&", " and ")
+    text = re.sub(r"['\u2019]", "", text)
+    return re.sub(r"[^a-z0-9]+", "-", text.casefold()).strip("-")
+
+
+def performer_url_from(site: str, value: Any) -> str:
+    """Accept a performer URL, a model slug or a name."""
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer target is empty")
+
+    cfg = SITES[site]
+    if "://" in text or text.startswith("//"):
+        absolute = _absolute_url(cfg["base"] + "/", text)
+        try:
+            target_site = site_from_url(absolute)
+        except ScraperError as exc:
+            raise ScraperError(f"Not a {cfg['name']} performer URL: {value!r}") from exc
+        if target_site != site or not is_model_url(site, absolute):
+            raise ScraperError(f"Not a {cfg['name']} performer URL: {value!r}")
+        return absolute
+
+    # A bare value is either an already-slugged directory name or a model
+    # name.  Do not let spaces slip through as a URL slug.
+    if re.fullmatch(r"[A-Za-z0-9._-]+", text.strip("/")):
+        slug = text.strip("/")
+        if len(slug) > 1:
+            return f"{cfg['base']}{cfg['model_path'].format(slug=slug)}"
+
+    slug = _slugify(text)
+    if not slug:
+        raise ScraperError(f"Could not find a {cfg['name']} performer in {value!r}")
+    return f"{cfg['base']}{cfg['model_path'].format(slug=slug)}"
+
+
+# ---------------------------------------------------------------------------
+# Small parsing helpers
+# ---------------------------------------------------------------------------
+
+
+def _now() -> _dt.datetime:
+    return _dt.datetime.now(_dt.timezone.utc)
+
+
+def _clean_text(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    text = re.sub(r"(?is)<br\s*/?>", "\n", str(value))
+    text = re.sub(r"(?is)</p\s*>", "\n", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line).strip() or None
+
+
+def _clean_details(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    text = str(value)
+    text = re.sub(r"(?is)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?is)</p\s*>", "\n\n", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n\n".join(line for line in lines if line).strip() or None
+
+
+def _match(text: str, pattern: str, flags: int = re.S | re.I) -> Optional[str]:
+    match = re.search(pattern, text, flags)
+    return match.group(1) if match else None
+
+
+def _attr(tag: str, name: str) -> Optional[str]:
+    match = re.search(
+        rf'\b{re.escape(name)}\s*=\s*(["\'])(.*?)\1', tag, re.S | re.I)
+    return html.unescape(match.group(2)).strip() if match else None
+
+
+def _img_src(block: str) -> Optional[str]:
+    for tag in re.findall(r"<img\b[^>]*>", block, re.I | re.S):
+        for name in ("data-original", "data-src", "src"):
+            value = _attr(tag, name)
+            if value and not value.startswith("data:"):
+                return value
+    return None
+
+
+def _anchors(block: str, href_part: str, base: str) -> List[Dict[str, str]]:
+    results: List[Dict[str, str]] = []
+    seen = set()
+    for match in re.finditer(
+            r"<a\b([^>]*)>(.*?)</a>", block, re.S | re.I):
+        href = None
+        attrs = match.group(1)
+        attr_match = re.search(r'\bhref\s*=\s*(["\'])(.*?)\1', attrs, re.I | re.S)
+        if attr_match:
+            href = html.unescape(attr_match.group(2)).strip()
+        if not href or href_part not in href:
+            continue
+        name = _clean_text(match.group(2))
+        if not name or name.casefold() in {"suggest", "+ | suggest"}:
+            continue
+        url = _absolute_url(base, href)
+        if not url:
+            continue
+        key = url.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({"name": name, "url": url})
+    return results
+
+
+def _og(html_text: str, prop: str) -> Optional[str]:
+    wanted = prop.casefold()
+    for tag in re.findall(r"<meta\b[^>]*>", html_text, re.I | re.S):
+        name = (_attr(tag, "property") or _attr(tag, "name") or "").casefold()
+        if name == wanted:
+            value = _attr(tag, "content")
+            if value is not None:
+                return value
+    return None
+
+
+def _meta(html_text: str, name: str) -> Optional[str]:
+    wanted = name.casefold()
+    for tag in re.findall(r"<meta\b[^>]*>", html_text, re.I | re.S):
+        tag_name = (_attr(tag, "name") or _attr(tag, "property") or "").casefold()
+        if tag_name == wanted:
+            value = _attr(tag, "content")
+            if value is not None:
+                return value
+    return None
+
+
+def _canonical_url(html_text: str, fallback: str) -> str:
+    for tag in re.findall(r"<link\b[^>]*>", html_text, re.I):
+        if re.search(r"\brel\s*=\s*[\"']?canonical\b", tag, re.I):
+            href = _attr(tag, "href")
+            if href:
+                return _absolute_url(fallback, href) or fallback
+    og_url = _og(html_text, "og:url")
+    if og_url:
+        return _absolute_url(fallback, og_url) or fallback
+    return fallback
+
+
+def _document_title(html_text: str) -> Optional[str]:
+    return _clean_text(_match(html_text, r"(?is)<title\b[^>]*>(.*?)</title>"))
+
+
+def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
+    if not title:
+        return None
+    text = str(title)
+    patterns = {
+        "porntrex": r"\s*\|\s*Porntrex\.com.*$",
+        "xozilla": r"\s*/\s*Xozilla\.com\s*$",
+        "sexvid": r"\s*-\s*SexVid\.xxx\s*$",
+        "babestube": r"\s*@\s*BabesTube\.com\s*$",
+        "pornicom": r"\s*-\s*pornicom\.com.*$",
+        "3movs": r"\s*-\s*(?:Porn Movies\s*-\s*)?3Movs.*$",
+        "vikiporn": r"\s*-\s*vikiporn\.com.*$",
+        "avexxx": r"\s*-\s*Avexxx.*$",
+        "porngem": r"\s*\|\s*PornGem.*$",
+        "bdsmhole": r"\s*\|\s*BDSMhole.*$",
+    }
+    pattern = patterns.get(site)
+    if pattern:
+        text = re.sub(pattern, "", text, flags=re.I)
+    return _clean_text(text)
+
+
+def _split_list(value: Any) -> List[str]:
+    if isinstance(value, str):
+        raw = re.split(r",", value)
+    elif isinstance(value, (list, tuple)):
+        raw = list(value)
+    elif isinstance(value, dict):
+        raw = list(value.values())
+    else:
+        raw = []
+    result: List[str] = []
+    seen = set()
+    for item in raw:
+        if isinstance(item, dict):
+            item = item.get("name") or item.get("title")
+        name = _clean_text(item)
+        if not name:
+            continue
+        key = name.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(name)
+    return result
+
+
+def _tags_from(groups: Iterable[Iterable[str]]) -> List[Dict[str, str]]:
+    result: List[Dict[str, str]] = []
+    seen = set()
+    for group in groups:
+        for item in group:
+            name = _clean_text(item)
+            if not name or not re.search(r"[A-Za-z0-9]", name):
+                continue
+            key = name.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            result.append({"name": name})
+    return result
+
+
+def _performers_from(groups: Iterable[Iterable[Dict[str, str]]]) -> List[Dict[str, str]]:
+    result: List[Dict[str, str]] = []
+    seen = set()
+    for group in groups:
+        for item in group:
+            name = _clean_text(item.get("name"))
+            if not name:
+                continue
+            key = name.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            performer = {"name": name}
+            if item.get("url"):
+                performer["url"] = item["url"]
+            result.append(performer)
+    return result
+
+
+def _names(items: Iterable[Dict[str, str]]) -> List[str]:
+    return [item["name"] for item in items if item.get("name")]
+
+
+def _without_empty(data: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        key: value for key, value in data.items()
+        if value not in (None, "", [], {})
+    }
+
+
+# ---------------------------------------------------------------------------
+# Duration / date helpers
+# ---------------------------------------------------------------------------
+
+
+def _parse_duration(value: Any) -> Optional[int]:
+    """Parse seconds, ``MM:SS``/``HH:MM:SS`` or ``33min 52sec`` text."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        return int(value) or None
+
+    text = _clean_text(value)
+    if not text:
+        return None
+    if re.fullmatch(r"\d+(?:\.\d+)?", text):
+        return int(float(text)) or None
+
+    if ":" in text:
+        numbers = []
+        for part in text.split(":"):
+            digits = re.search(r"\d+", part)
+            if not digits:
+                return None
+            numbers.append(int(digits.group(0)))
+        total = 0
+        for number in numbers:
+            total = total * 60 + number
+        return total or None
+
+    units = {
+        "h": 3600, "hr": 3600, "hrs": 3600, "hour": 3600, "hours": 3600,
+        "m": 60, "min": 60, "mins": 60, "minute": 60, "minutes": 60,
+        "s": 1, "sec": 1, "secs": 1, "second": 1, "seconds": 1,
+    }
+    parts = re.findall(
+        r"(\d+(?:\.\d+)?)\s*"
+        r"(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b",
+        text,
+        re.I,
+    )
+    if parts:
+        total = sum(float(amount) * units[unit.lower()] for amount, unit in parts)
+        return int(total) or None
+    return None
+
+
+_DATE_FORMATS = (
+    "%d %B %Y",
+    "%d %b %Y",
+    "%d %B, %Y",
+    "%d %b, %Y",
+    "%B %d, %Y",
+    "%b %d, %Y",
+    "%Y/%m/%d",
+    "%Y.%m.%d",
+    "%d/%m/%Y",
+)
+
+
+def _relative_date(value: Any, now: Optional[_dt.datetime] = None) -> Optional[str]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    text = text.casefold()
+    now = now or _now()
+    if text in {"today", "just now"}:
+        return now.date().isoformat()
+    if text == "yesterday":
+        return (now.date() - _dt.timedelta(days=1)).isoformat()
+
+    match = re.search(
+        r"\b(\d+|an?|one)\s+"
+        r"(second|minute|hour|day|week|month|year)s?\s+ago\b",
+        text,
+    )
+    if not match:
+        return None
+    amount_text, unit = match.groups()
+    amount = 1 if amount_text in {"a", "an", "one"} else int(amount_text)
+    moments = {
+        "second": _dt.timedelta(seconds=amount),
+        "minute": _dt.timedelta(minutes=amount),
+        "hour": _dt.timedelta(hours=amount),
+        "day": _dt.timedelta(days=amount),
+        "week": _dt.timedelta(weeks=amount),
+        "month": _dt.timedelta(days=30 * amount),
+        "year": _dt.timedelta(days=365 * amount),
+    }
+    return (now - moments[unit]).date().isoformat()
+
+
+def _date(value: Any, now: Optional[_dt.datetime] = None) -> Optional[str]:
+    text = _clean_text(value)
+    if not text or text.upper() in {"N/A", "UNKNOWN"}:
+        return None
+
+    match = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", text)
+    if match:
+        year, month, day = match.groups()
+        try:
+            return _dt.date(int(year), int(month), int(day)).isoformat()
+        except ValueError:
+            pass
+
+    match = re.search(r"\b(\d{4})(\d{2})(\d{2})\b", text)
+    if match:
+        year, month, day = match.groups()
+        try:
+            return _dt.date(int(year), int(month), int(day)).isoformat()
+        except ValueError:
+            pass
+
+    match = re.match(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})$", text)
+    if match:
+        day, month, year = match.groups()
+        try:
+            return _dt.date(int(year), int(month), int(day)).isoformat()
+        except ValueError:
+            pass
+
+    for fmt in _DATE_FORMATS:
+        try:
+            return _dt.datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            continue
+
+    return _relative_date(text, now)
+
+
+def _country_code(value: Any) -> Optional[str]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    parts = [part.strip() for part in text.split(",") if part.strip()]
+    candidates = [text] + list(reversed(parts))
+    for candidate in candidates:
+        mapped = COUNTRY_MAP.get(candidate.casefold())
+        if mapped:
+            return mapped
+    if parts and len(parts[0]) == 2 and parts[0].isalpha():
+        return parts[0].upper()
+    return None
+
+
+def _as_int(value: Any) -> Optional[int]:
+    match = re.search(r"\d+", str(value or ""))
+    if not match:
+        return None
+    number = int(match.group(0))
+    return number if number > 0 else None
+
+
+def _height_cm(value: Any) -> Optional[int]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    metric = re.search(r"\(\s*(\d+(?:\.\d+)?)\s*m\s*\)", text, re.I)
+    if metric:
+        return round(float(metric.group(1)) * 100)
+    imperial = re.search(
+        r"(\d+)\s*(?:ft|feet|foot|')\s*(\d+)?\s*(?:in|inch|inches|\")?",
+        text, re.I)
+    if imperial:
+        feet = int(imperial.group(1))
+        inches = int(imperial.group(2) or 0)
+        return round((feet * 12 + inches) * 2.54)
+    centimetres = re.search(r"(\d+(?:\.\d+)?)\s*cm", text, re.I)
+    if centimetres:
+        return round(float(centimetres.group(1)))
+    return None
+
+
+def _weight_kg(value: Any) -> Optional[int]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    metric = re.search(r"\(\s*(\d+(?:\.\d+)?)\s*kg\s*\)", text, re.I)
+    if metric:
+        return round(float(metric.group(1)))
+    pounds = re.search(r"(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)", text, re.I)
+    if pounds:
+        return round(float(pounds.group(1)) * 0.45359237)
+    kilograms = re.search(r"(\d+(?:\.\d+)?)\s*kg", text, re.I)
+    if kilograms:
+        return round(float(kilograms.group(1)))
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Tolerant flashvars parser (mirrors the yt-dlp KVS plugin)
+# ---------------------------------------------------------------------------
+
+_SKIP = object()
+
+
+def _skip_js_string(text, index):
+    quote = text[index]
+    index += 1
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == quote:
+            return index + 1
+        index += 1
+    return index
+
+
+def _parse_js_string(text, index):
+    quote = text[index]
+    index += 1
+    out = []
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text):
+            escaped = text[index + 1]
+            replacements = {
+                "n": "\n", "r": "\r", "t": "\t", "b": "\b", "f": "\f",
+                "v": "\v", "0": "\0", "\n": "",
+            }
+            if escaped in replacements:
+                out.append(replacements[escaped])
+                index += 2
+            elif escaped == "x" and index + 3 < len(text):
+                try:
+                    out.append(chr(int(text[index + 2:index + 4], 16)))
+                except ValueError:
+                    out.append(escaped)
+                index += 4
+            elif escaped == "u" and index + 5 < len(text):
+                try:
+                    out.append(chr(int(text[index + 2:index + 6], 16)))
+                except ValueError:
+                    out.append(escaped)
+                index += 6
+            else:
+                out.append(escaped)
+                index += 2
+        elif char == quote:
+            return "".join(out), index + 1
+        else:
+            out.append(char)
+            index += 1
+    return "".join(out), index
+
+
+def _skip_ws(text, index):
+    while index < len(text):
+        if text[index].isspace():
+            index += 1
+        elif text.startswith("//", index):
+            newline = text.find("\n", index + 2)
+            if newline < 0:
+                return len(text)
+            index = newline + 1
+        elif text.startswith("/*", index):
+            end = text.find("*/", index + 2)
+            if end < 0:
+                return len(text)
+            index = end + 2
+        else:
+            break
+    return index
+
+
+def _skip_expression(text, index):
+    depth = 0
+    while index < len(text):
+        char = text[index]
+        if char in "\"'":
+            index = _skip_js_string(text, index)
+            continue
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            if depth == 0:
+                return index
+            depth -= 1
+        elif char == "," and depth == 0:
+            return index
+        index += 1
+    return index
+
+
+def _parse_js_value(text, index):
+    index = _skip_ws(text, index)
+    if index >= len(text):
+        return _SKIP, index
+
+    char = text[index]
+    if char in "\"'":
+        value, index = _parse_js_string(text, index)
+        after = _skip_ws(text, index)
+        if after < len(text) and (
+            text[after] in "+-*/%&|^?(["
+            or text.startswith(("//", "/*"), after)
+        ):
+            return _SKIP, _skip_expression(text, after)
+        return value, index
+
+    if char in "[{":
+        return _SKIP, _skip_expression(text, index)
+
+    number = re.match(
+        r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", text[index:])
+    if number:
+        raw = number.group(0)
+        after = _skip_ws(text, index + len(raw))
+        if after < len(text) and text[after] in "+-*/%&|^?([":
+            return _SKIP, _skip_expression(text, after)
+        try:
+            value = int(raw) if re.fullmatch(r"-?\d+", raw) else float(raw)
+        except ValueError:
+            value = raw
+        return value, index + len(raw)
+
+    for literal, value in (("true", True), ("false", False), ("null", None)):
+        if text.startswith(literal, index):
+            after = index + len(literal)
+            if after >= len(text) or not (
+                text[after].isalnum() or text[after] in "_$"
+            ):
+                return value, after
+
+    return _SKIP, _skip_expression(text, index)
+
+
+def _parse_flashvars(block: str) -> Dict[str, Any]:
+    """Parse a KVS flashvars object into a dict of scalar values."""
+    block = block.strip()
+    if block.startswith("{") and block.endswith("}"):
+        block = block[1:-1]
+
+    data: Dict[str, Any] = {}
+    index = 0
+    length = len(block)
+    while index < length:
+        index = _skip_ws(block, index)
+        if index >= length:
+            break
+
+        if block[index] in "\"'":
+            key, index = _parse_js_string(block, index)
+        else:
+            key_match = re.match(r"[A-Za-z_$][\w$]*", block[index:])
+            if not key_match:
+                index = _skip_expression(block, index)
+                if index < length and block[index] == ",":
+                    index += 1
+                continue
+            key = key_match.group(0)
+            index += len(key)
+
+        index = _skip_ws(block, index)
+        if index >= length or block[index] != ":":
+            index = _skip_expression(block, index)
+            if index < length and block[index] == ",":
+                index += 1
+            continue
+
+        value, index = _parse_js_value(block, index + 1)
+        if value is not _SKIP:
+            data[key] = value
+
+        index = _skip_ws(block, index)
+        if index < length and block[index] == ",":
+            index += 1
+        elif index < length:
+            index = _skip_expression(block, index)
+            if index < length and block[index] == ",":
+                index += 1
+    return data
+
+
+def _extract_balanced(text: str, start: int) -> Optional[str]:
+    depth = 0
+    index = start
+    while index < len(text):
+        char = text[index]
+        if char in "\"'":
+            index = _skip_js_string(text, index)
+            continue
+        if text.startswith("//", index):
+            newline = text.find("\n", index + 2)
+            if newline < 0:
+                return None
+            index = newline + 1
+            continue
+        if text.startswith("/*", index):
+            end = text.find("*/", index + 2)
+            if end < 0:
+                return None
+            index = end + 2
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:index + 1]
+        index += 1
+    return None
+
+
+def _find_flashvars(webpage: str) -> Optional[Dict[str, Any]]:
+    best = None
+    best_score = -1
+    for match in re.finditer(
+            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
+            webpage):
+        block = _extract_balanced(webpage, match.end() - 1)
+        if not block:
+            continue
+        parsed = _parse_flashvars(block)
+        score = sum(
+            1 for key in parsed
+            if re.fullmatch(r"video_(?:url|alt_url\d*)", str(key)))
+        if score > best_score:
+            best, best_score = parsed, score
+    return best
+
+
+# ---------------------------------------------------------------------------
+# Scene parsing
+# ---------------------------------------------------------------------------
+
+
+def _scene_duration(site: str, html_text: str) -> Optional[int]:
+    value = _meta(html_text, "video:duration")
+    if value:
+        parsed = _parse_duration(value)
+        if parsed:
+            return parsed
+    if site == "porntrex":
+        value = _match(
+            html_text,
+            r"fa-clock-o[^>]*>\s*</i>\s*<em[^>]*>(.*?)</em>",
+        )
+        if value:
+            return _parse_duration(value)
+    if site == "xozilla":
+        value = _match(html_text, r"Duration:\s*<em[^>]*>(.*?)</em>")
+        if value:
+            return _parse_duration(value)
+    if site == "sexvid":
+        value = _match(html_text, r"<span>Duration:</span>\s*([^<]+)")
+        if value:
+            return _parse_duration(value)
+    if site == "porngem":
+        value = _match(
+            html_text,
+            r'<div class="duration-ttl">\s*[-–]?\s*([^<]+)',
+        )
+        if value:
+            return _parse_duration(value)
+    value = _match(
+        html_text,
+        r"fa-clock-o[^>]*>(?:\s*</i>)?\s*(?:<[^>]+>\s*)*([^<]+)",
+    )
+    return _parse_duration(value) if value else None
+
+
+def _scene_date(site: str, html_text: str, flashvars: Dict[str, Any]) -> Optional[str]:
+    for key in ("video_date", "date", "post_date", "release_date"):
+        value = flashvars.get(key)
+        if value:
+            parsed = _date(value)
+            if parsed:
+                return parsed
+
+    for prop in (
+            "og:video:release_date", "video:release_date",
+            "ya:ovs:upload_date"):
+        value = _og(html_text, prop)
+        if value:
+            parsed = _date(value)
+            if parsed:
+                return parsed
+
+    for pattern in (
+        r'"datePublished"\s*:\s*"([^"]+)"',
+        r'"uploadDate"\s*:\s*"([^"]+)"',
+        r'itemprop="datePublished"\s+content="([^"]+)"',
+    ):
+        value = _match(html_text, pattern)
+        if value:
+            parsed = _date(value)
+            if parsed:
+                return parsed
+
+    if site == "porntrex":
+        value = _match(
+            html_text,
+            r"fa-calendar[^>]*>\s*</i>\s*<em[^>]*>(.*?)</em>",
+        )
+    elif site == "xozilla":
+        value = _match(
+            html_text,
+            r"(?:Submitted|Added):\s*<em[^>]*>(.*?)</em>",
+        )
+    else:
+        value = _match(
+            html_text,
+            r"<span>Added:</span>\s*([^<]+)",
+        )
+    return _date(value) if value else None
+
+
+def _porntrex_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    block = _match(
+        html_text,
+        r'<span class="title-item">Models:</span>\s*'
+        r'<div class="items-holder">(.*?)</div>',
+    )
+    return _anchors(block or "", "/models/", base)
+
+
+def _porntrex_categories(html_text: str, base: str) -> List[str]:
+    block = _match(
+        html_text,
+        r'<span class="title-item">Categories:</span>\s*'
+        r'<div class="items-holder[^"]*">(.*?)</div>',
+    )
+    return _names(_anchors(block or "", "/categories/", base))
+
+
+def _porntrex_tags(html_text: str, base: str) -> List[str]:
+    block = _match(
+        html_text,
+        r'<span class="title-item">Tags:</span>\s*'
+        r'<div class="items-holder">(.*?)</div>',
+    )
+    return _names(_anchors(block or "", "/tags/", base))
+
+
+def _xozilla_list(html_text: str, marker: str, base: str) -> List[str]:
+    pattern = (
+        rf"{re.escape(marker)}\s*:?\s*"
+        rf"((?:<a\b[^>]*href=\"[^\"]*/{re.escape(marker.lower())}/[^\"]*\"[^>]*>.*?</a>\s*)+)"
+    )
+    block = _match(html_text, pattern)
+    if not block:
+        # The live markup is "Categories:" followed by anchors, without a
+        # wrapping container.  Fall back to scanning only the next few KB.
+        start = html_text.lower().find(marker.lower() + ":")
+        if start < 0:
+            return []
+        segment = html_text[start:start + 20000]
+        return _names(_anchors(segment.split("</div>")[0], f"/{marker.lower()}/", base))
+    return _names(_anchors(block, f"/{marker.lower()}/", base))
+
+
+def _xozilla_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    start = html_text.find("Models:")
+    if start < 0:
+        return []
+    segment = html_text[start:start + 20000]
+    return _anchors(segment.split("</div>")[0], "/models/", base)
+
+
+def _xozilla_categories(html_text: str, base: str) -> List[str]:
+    return _xozilla_list(html_text, "Categories", base)
+
+
+def _xozilla_tags(html_text: str, base: str) -> List[str]:
+    return _xozilla_list(html_text, "Tags", base)
+
+
+def _sexvid_categories(html_text: str, base: str) -> List[str]:
+    block = _match(
+        html_text,
+        r"<span>Categories:</span>\s*<div class=\"wrap_cell\">(.*?)</li>",
+    )
+    return _names(_anchors(block or "", "/c/", base))
+
+
+def _sexvid_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    block = _match(
+        html_text,
+        r"<span>Pornstars:</span>\s*<div class=\"wrap_cell\">(.*?)</li>",
+    )
+    return _anchors(block or "", "/pornstars/", base)
+
+
+def _sexvid_tags(html_text: str, base: str) -> List[str]:
+    # SexVid currently has no separate tag list; categories are the tags.
+    return []
+
+
+def _bdsmhole_datalist(
+        html_text: str, title: str, href_part: str, base: str
+) -> List[Dict[str, str]]:
+    block = _match(
+        html_text,
+        rf'<div class="datalist_title">\s*{re.escape(title)}\s*</div>\s*'
+        r'<div class="datalist_content">(.*?)</div>',
+    )
+    return _anchors(block or "", href_part, base)
+
+
+def _bdsmhole_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    return _bdsmhole_datalist(html_text, "Pornstars", "/pornstar/", base)
+
+
+def _bdsmhole_tags(html_text: str, base: str) -> List[str]:
+    return _names(_bdsmhole_datalist(html_text, "Tags", "/tag/", base))
+
+
+def _studio(site: str, html_text: str, base: str) -> Optional[Dict[str, str]]:
+    if site == "xozilla":
+        match = re.search(
+            r"Sponsored by:\s*<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I)
+        if match:
+            attrs, inner = match.groups()
+            href = None
+            attr_match = re.search(
+                r'\bhref\s*=\s*(["\'])(.*?)\1', attrs, re.I | re.S)
+            if attr_match:
+                href = attr_match.group(2)
+            name = _clean_text(inner)
+            if name:
+                studio = {"name": name}
+                if href:
+                    url = _absolute_url(base, href)
+                    if url:
+                        studio["url"] = url
+                return studio
+
+        match = re.search(
+            r'Presented by:\s*(?:<[^>]+>\s*)*<span>(.*?)</span>',
+            html_text,
+            re.S | re.I,
+        )
+        if match:
+            name = _clean_text(match.group(1))
+            if name:
+                return {"name": name}
+        return None
+
+    if site == "sexvid":
+        block = _match(
+            html_text,
+            r"<span>Channel:</span>\s*<div class=\"wrap_cell\">(.*?)</li>",
+        )
+        anchors = _anchors(block or "", "/group/", base)
+        if anchors:
+            return {"name": anchors[0]["name"], "url": anchors[0]["url"]}
+        anchors = _anchors(block or "", "/sponsor/", base)
+        if anchors:
+            return {"name": anchors[0]["name"], "url": anchors[0]["url"]}
+        return None
+
+    if site == "bdsmhole":
+        channel = _bdsmhole_datalist(
+            html_text, "Channel", "/studio/", base)
+        if channel:
+            return {"name": channel[0]["name"], "url": channel[0]["url"]}
+        return None
+
+    return None
+
+
+def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Optional[str]:
+    description = _clean_details(
+        flashvars.get("video_description") or flashvars.get("description"))
+    if not description:
+        description = _clean_details(_og(html_text, "og:description"))
+    if not description:
+        description = _clean_details(_meta(html_text, "description"))
+    if description and description.casefold() in GENERIC_DESCRIPTIONS.get(site, set()):
+        description = None
+    if site == "sleazyneasy" and description and re.match(
+            r"(?i)^watch\s.+?\s+porn movie at sleazyneasy", description):
+        description = None
+    if site == "trahkino" and description and re.match(
+            r"(?i)^watch online porn video\s", description):
+        description = None
+
+    if site == "porntrex" and not description:
+        description = _clean_details(_match(
+            html_text,
+            r'<div class="videodesc item">.*?<em[^>]*>(.*?)</em>',
+        ))
+    elif site == "sexvid" and not description:
+        description = _clean_details(_match(
+            html_text,
+            r'<div class="holder_desc">\s*<p>(.*?)</p>',
+        ))
+    return description
+
+
+def parse_scene(
+        html_text: str, url: str, site: Optional[str] = None) -> Dict[str, Any]:
+    """Convert a KVS video page into a Stash scene fragment."""
+    site = _site_or_raise(site, url)
+    cfg = SITES[site]
+    base = cfg["base"]
+    flashvars = _find_flashvars(html_text) or {}
+    canonical = _canonical_url(html_text, url)
+
+    title = _clean_text(flashvars.get("video_title"))
+    if not title:
+        title = _strip_site_suffix(_og(html_text, "og:title"), site)
+    if not title:
+        title = _strip_site_suffix(_document_title(html_text), site)
+    if not title:
+        raise ScraperError("Video has no title")
+
+    image = None
+    for key in (
+        "preview_url", "poster", "poster_url", "thumbnail", "thumbnail_url",
+        "thumb", "image_url", "preview_url1",
+    ):
+        value = flashvars.get(key)
+        if value:
+            image = _absolute_url(canonical, value)
+            if image:
+                break
+    if not image:
+        image = _absolute_url(canonical, _og(html_text, "og:image"))
+    if not image:
+        image = _absolute_url(canonical, _img_src(html_text))
+
+    duration = _parse_duration(
+        flashvars.get("duration")
+        or flashvars.get("video_duration")
+        or flashvars.get("length")
+    )
+    if not duration:
+        duration = _parse_duration(_og(html_text, "og:video:duration"))
+    if not duration:
+        duration = _scene_duration(site, html_text)
+
+    upload_date = _scene_date(site, html_text, flashvars)
+    details = _scene_details(site, html_text, flashvars)
+    if details and normalize_title(details) == normalize_title(title):
+        details = None
+
+    if site == "porntrex":
+        models = _porntrex_models(html_text, canonical)
+        categories = _porntrex_categories(html_text, canonical)
+        tags = _porntrex_tags(html_text, canonical)
+    elif site == "xozilla":
+        models = _xozilla_models(html_text, canonical)
+        categories = _xozilla_categories(html_text, canonical)
+        tags = _xozilla_tags(html_text, canonical)
+    elif site == "bdsmhole":
+        models = _bdsmhole_models(html_text, canonical)
+        categories = []
+        tags = _bdsmhole_tags(html_text, canonical)
+    elif site in FLASHVARS_SITES:
+        # These templates carry the cast/categories/tags in flashvars.
+        models = []
+        categories = []
+        tags = []
+    else:
+        models = _sexvid_models(html_text, canonical)
+        categories = _sexvid_categories(html_text, canonical)
+        tags = _sexvid_tags(html_text, canonical)
+
+    if not models:
+        models = [
+            {"name": name}
+            for name in _split_list(flashvars.get("video_models"))
+        ]
+    if not categories:
+        categories = _split_list(flashvars.get("video_categories"))
+    if not tags:
+        tags = _split_list(flashvars.get("video_tags"))
+
+    all_tags = _tags_from((categories, tags))
+    performers = _performers_from((models,))
+
+    fragment = {
+        "title": title,
+        "url": canonical,
+        "date": upload_date,
+        "image": image,
+        "duration": duration,
+        "details": details,
+        "studio": _studio(site, html_text, canonical),
+        "performers": performers,
+        "tags": all_tags,
+    }
+    return _without_empty(fragment)
+
+
+# ---------------------------------------------------------------------------
+# Search listing parsing
+# ---------------------------------------------------------------------------
+
+
+def _parse_porntrex_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(
+        r'(?=<div class="video-preview-screen video-item)', html_text)
+    for chunk in chunks:
+        if 'video-preview-screen video-item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?porntrex\.com/video/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _match(chunk, r'<p class="inf">\s*<a\b[^>]*>(.*?)</a>')
+        if not title:
+            title = _match(
+                chunk, r'<a\b[^>]*class="thumb[^"]*"[^>]*>\s*<img[^>]+alt="([^"]*)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<div class="durations">.*?</i>\s*([^<]+)</div>'))
+        date = _date(_match(
+            chunk, r'<ul class="list-unstyled">\s*<li>([^<]+)</li>'))
+        scene = {
+            "title": title,
+            "url": _absolute_url("https://www.porntrex.com/", href),
+            "image": _absolute_url("https://www.porntrex.com/", image),
+            "duration": duration,
+            "date": date,
+        }
+        scenes.append(_without_empty(scene))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_xozilla_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    for match in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+        attrs, inner = match.groups()
+        if not re.search(r'class="[^"]*\bitem\b', attrs, re.I):
+            continue
+        attr_match = re.search(r'\bhref\s*=\s*(["\'])(.*?)\1', attrs, re.I | re.S)
+        if not attr_match:
+            continue
+        href = html.unescape(attr_match.group(2)).strip()
+        if not re.search(r"/videos/\d+/", href):
+            continue
+        title = _clean_text(_match(inner, r'<strong class="title">(.*?)</strong>'))
+        if not title:
+            title = _clean_text(_attr(match.group(0), "title"))
+        if not title:
+            image_tag = re.search(r"<img\b[^>]*>", inner, re.S | re.I)
+            if image_tag:
+                title = _clean_text(_attr(image_tag.group(0), "alt"))
+        if not title:
+            continue
+        image = _img_src(inner)
+        if not image:
+            thumb = _attr(match.group(0), "thumb")
+            image = thumb
+        duration = _parse_duration(_match(
+            inner, r'<div class="duration">(.*?)</div>'))
+        scene = {
+            "title": title,
+            "url": _absolute_url("https://www.xozilla.com/", href),
+            "image": _absolute_url("https://www.xozilla.com/", image),
+            "duration": duration,
+        }
+        scenes.append(_without_empty(scene))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_sexvid_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    for match in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+        attrs, inner = match.groups()
+        if not re.search(r'class="[^"]*\bthumb\b[^"]*\bth\b', attrs, re.I):
+            continue
+        attr_match = re.search(r'\bhref\s*=\s*(["\'])(.*?)\1', attrs, re.I | re.S)
+        if not attr_match:
+            continue
+        href = html.unescape(attr_match.group(2)).strip()
+        if not re.search(r"\.html(?:[?#].*)?$", href, re.I):
+            continue
+        title = _clean_text(_attr(match.group(0), "title"))
+        if not title:
+            title = _clean_text(_match(
+                inner, r'<span class="title_thumb">(.*?)</span>'))
+        if not title:
+            continue
+        image = _img_src(inner)
+        duration = _parse_duration(_match(
+            inner, r'<span class="time">.*?<span>([^<]+)</span>'))
+        date = _date(_match(inner, r'<span class="date">\s*(.*?)\s*</span>'))
+        scene = {
+            "title": title,
+            "url": _absolute_url("https://www.sexvid.xxx/", href),
+            "image": _absolute_url("https://www.sexvid.xxx/", image),
+            "duration": duration,
+            "date": date,
+        }
+        scenes.append(_without_empty(scene))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_pornicom_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="item video-thumb)', html_text)
+    for chunk in chunks:
+        if 'item video-thumb' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'<a\s+href="(https?://(?:www\.)?pornicom\.com/videos/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _match(
+            chunk,
+            r'<span class="title"[^>]*>\s*<a\b[^>]*>(.*?)</a>',
+        )
+        if not title:
+            title = _match(chunk, r'<img\b[^>]*class="[^"]*\bthumb\b[^"]*"[^>]*alt="([^"]*)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<span class="time">\s*([^<]+?)\s*</span>'))
+        date = _date(_match(
+            chunk, r'<meta\s+itemprop="datePublished"\s+content="([^"]+)"'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url("https://www.pornicom.com/", href),
+            "image": _absolute_url("https://www.pornicom.com/", image),
+            "duration": duration,
+            "date": date,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_vikiporn_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="thumb"\s+itemscope)', html_text)
+    for chunk in chunks:
+        href = _match(
+            chunk,
+            r'<a\b[^>]*href="(https?://(?:www\.)?vikiporn\.com/videos/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _match(chunk, r'<meta\s+itemprop="name"\s+content="([^"]*)"')
+        if not title:
+            title = _match(chunk, r'<span class="title">\s*<a\b[^>]*>(.*?)</a>')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<span class="length">\s*([^<]+?)\s*</span>'))
+        if duration is None:
+            duration = _parse_duration(_match(
+                chunk, r'<meta\s+itemprop="duration"\s+content="([^"]+)"'))
+        date = _date(_match(
+            chunk, r'<meta\s+itemprop="uploadDate"\s+content="([^"]+)"'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url("https://www.vikiporn.com/", href),
+            "image": _absolute_url("https://www.vikiporn.com/", image),
+            "duration": duration,
+            "date": date,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_3movs_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="item thumb)', html_text)
+    for chunk in chunks:
+        if 'item thumb' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'<a\b[^>]*href="(https?://(?:www\.)?3movs\.com/videos/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _match(chunk, r'<a\b[^>]*class="title"[^>]*>(.*?)</a>')
+        if not title:
+            title = _match(chunk, r'<img\b[^>]*alt="([^"]*)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<div class="time">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url("https://www.3movs.com/", href),
+            "image": _absolute_url("https://www.3movs.com/", image),
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_avexxx_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="thumb thumb_rel item)', html_text)
+    for chunk in chunks:
+        if 'thumb_rel item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'<a\b[^>]*href="(https?://(?:www\.)?avexxx\.com/video/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _attr(
+            _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?avexxx\.com/video/\d+/[^"]+"[^>]*>)') or "",
+            "title",
+        )
+        if not title:
+            title = _match(chunk, r'<img\b[^>]*alt="([^"]*)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<div class="time">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url("https://avexxx.com/", href),
+            "image": _absolute_url("https://avexxx.com/", image),
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_babestube_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="item thumb")', html_text)
+    for chunk in chunks:
+        if 'item thumb' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'<a\s+href="(https?://(?:www\.)?babestube\.com/videos/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _match(chunk, r'<div class="title">(.*?)</div>')
+        if not title:
+            title = _match(chunk, r'<a\b[^>]*title="([^"]*)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<div class="time">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url("https://www.babestube.com/", href),
+            "image": _absolute_url("https://www.babestube.com/", image),
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_sleazyneasy_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="item\s*")', html_text)
+    for chunk in chunks:
+        if 'class="item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?sleazyneasy\.com/videos/\d+/[^"]*)"',
+        )
+        if not href:
+            continue
+        title = _clean_text(_match(
+            chunk, r'<span class="title">(.*?)</span>'))
+        if not title:
+            title = _clean_text(_attr(
+                _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?sleazyneasy\.com/videos/\d+/[^"]*"[^>]*>)') or "",
+                "title"))
+        if not title:
+            continue
+        image = _match(chunk, r'data-original="([^"]+)"')
+        if not image:
+            image = _match(chunk, r'<img\b[^>]*\bsrc="([^"]+)"')
+        duration = _parse_duration(_match(
+            chunk, r'<span class="duration">\s*([^<]+?)\s*</span>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url(SITES["sleazyneasy"]["base"], href),
+            "image": _absolute_url(SITES["sleazyneasy"]["base"], image) if image else None,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_porngem_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    marker = 'id="list_videos_videos_list_search_result_items"'
+    if marker in html_text:
+        html_text = html_text.split(marker, 1)[1]
+        for end_marker in ('<div class="pagination', "<footer"):
+            if end_marker in html_text:
+                html_text = html_text.split(end_marker, 1)[0]
+                break
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(r'(?=<div class="grid-item item)', html_text):
+        if 'grid-item item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?porngem\.com/videos/[^"]+-\d+/)"',
+        )
+        if not href:
+            continue
+        title = _match(chunk, r'<a\b[^>]*\btitle="([^"]*)"')
+        if not title:
+            title = _match(chunk, r'<span class="video-title">(.*?)</span>')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _match(chunk, r'\bdata-original="([^"]+)"')
+        if not image:
+            image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<span class="duration-value">\s*([^<]+?)\s*</span>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url(SITES["porngem"]["base"], href),
+            "image": _absolute_url(SITES["porngem"]["base"], image) if image else None,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_ratxxx_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="th")', html_text)
+    for chunk in chunks:
+        if 'class="th"' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?rat\.xxx/videos/\d+/[^"]+)"',
+        )
+        if not href:
+            continue
+        title = _clean_text(_attr(
+            _match(chunk, r'(<a\b[^>]*class="[^"]*th-image-link[^"]*"[^>]*>)')
+            or "", "title"))
+        if not title:
+            title = _clean_text(_match(chunk, r'<img\b[^>]*alt="([^"]+)"'))
+        if not title:
+            continue
+        image = _match(chunk, r'<img\b[^>]*\bsrc="([^"]+)"')
+        duration = _parse_duration(_match(
+            chunk, r'<span class="th-duration">\s*([^<]+?)\s*</span>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": href,
+            "image": image,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_trahkino_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    chunks = re.split(r'(?=<div class="item\s*")', html_text)
+    for chunk in chunks:
+        if 'class="item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?trahkino\.cc/video/\d+/[^"]*)"',
+        )
+        if not href:
+            continue
+        title = _clean_text(_match(chunk, r'<strong class="title">(.*?)</strong>'))
+        if not title:
+            title = _clean_text(_attr(
+                _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?trahkino\.cc/video/\d+/[^"]*"[^>]*>)')
+                or "", "title"))
+        if not title:
+            continue
+        image = _match(chunk, r'data-original="([^"]+)"')
+        if not image:
+            image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk, r'<div class="duration">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": href,
+            "image": image,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def _parse_bdsmhole_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    base = SITES["bdsmhole"]["base"]
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(r'(?=<div class="catalog_item")', html_text):
+        if 'class="catalog_item' not in chunk:
+            continue
+        href = _match(chunk, r'href="(/video/[^"]+/)"')
+        if not href:
+            continue
+        title = _match(chunk, r'<div class="media-card_title">(.*?)</div>')
+        if not title:
+            title = _match(chunk, r'<img\b[^>]*\balt="([^"]+)"')
+        title = _clean_text(title)
+        if not title:
+            continue
+        image = _match(chunk, r'\bdata-original="([^"]+)"')
+        if not image:
+            image = _img_src(chunk)
+        duration = _parse_duration(_match(
+            chunk,
+            r'#i-clock.*?<span class="stats_item_value">\s*([^<]+?)\s*</span>',
+        ))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url(base, href),
+            "image": _absolute_url(base, image) if image else None,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
+def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[str, Any]]:
+    """Parse video result items from a search or model listing."""
+    if site == "porntrex":
+        return _parse_porntrex_list(html_text, limit)
+    if site == "xozilla":
+        return _parse_xozilla_list(html_text, limit)
+    if site == "sexvid":
+        return _parse_sexvid_list(html_text, limit)
+    if site == "babestube":
+        return _parse_babestube_list(html_text, limit)
+    if site == "pornicom":
+        return _parse_pornicom_list(html_text, limit)
+    if site == "vikiporn":
+        return _parse_vikiporn_list(html_text, limit)
+    if site == "3movs":
+        return _parse_3movs_list(html_text, limit)
+    if site == "avexxx":
+        return _parse_avexxx_list(html_text, limit)
+    if site == "sleazyneasy":
+        return _parse_sleazyneasy_list(html_text, limit)
+    if site == "porngem":
+        return _parse_porngem_list(html_text, limit)
+    if site == "ratxxx":
+        return _parse_ratxxx_list(html_text, limit)
+    if site == "trahkino":
+        return _parse_trahkino_list(html_text, limit)
+    if site == "bdsmhole":
+        return _parse_bdsmhole_list(html_text, limit)
+    raise ScraperError(f"Unsupported KVS site: {site!r}")
+
+
+def _clean_title(value: str, site: Optional[str] = None) -> str:
+    """Strip site branding and downloader suffix noise from a title."""
+    text = EXTENSION_RE.sub("", (value or "").strip())
+    text = re.sub(
+        r"(?i)^\s*(?:[\[(]\s*\d{3,}\s*[\])]\s*|\d{5,}\s*[-_. ]+)", "", text)
+    text = re.sub(
+        r"(?i)(?:\s*[-_. ]*\b(?:2160p|1440p|1080p|720p|480p|360p|240p|4k|uhd)\b)+\s*$",
+        "", text)
+    noise = (
+        r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\b"
+        r"(?:porntrex\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|xozilla\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|sexvid\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
+        r"|babestube\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|sleazyneasy\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|porngem\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|bdsmhole\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|xxx\s+videos?\b)"
+        r"\s*[\)\]\}]*\s*"
+    )
+    text = re.sub(noise, " ", text, flags=re.I)
+    text = re.sub(r"[._]+", " ", text)
+    text = " ".join(text.split())
+    text = EDGE_SEPARATORS_RE.sub("", text)
+    return text.strip()
+
+
+def normalize_title(value: str) -> str:
+    cleaned = (value or "").casefold().replace("&", " and ")
+    return " ".join(TITLE_NOISE_RE.sub(" ", cleaned).split())
+
+
+def pick_best(
+        items: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
+    candidates = [item for item in items if isinstance(item, dict)]
+    if not candidates:
+        return None
+    wanted = normalize_title(title)
+    if not wanted:
+        return candidates[0]
+    for item in candidates:
+        if normalize_title(str(item.get("title") or item.get("name") or "")) == wanted:
+            return item
+    for item in candidates:
+        candidate = normalize_title(
+            str(item.get("title") or item.get("name") or ""))
+        if candidate.startswith(wanted) or wanted.startswith(candidate):
+            return item
+    return candidates[0]
+
+
+def search_scenes(site: str, title: str, limit: int = 20) -> List[Dict[str, Any]]:
+    """Search a site by title and return scene fragments."""
+    cleaned = _clean_title(title, site) or title
+    if not cleaned.strip():
+        return []
+    url = SITES[site]["search_url"].format(
+        query=urllib.parse.quote(cleaned.strip(), safe=""))
+    return parse_scene_list(http_text(url), site, limit=limit)
+
+
+def fetch_scene(value: Any, site: Optional[str] = None) -> Dict[str, Any]:
+    """Fetch and parse a scene from a URL."""
+    url = str(value or "").strip()
+    if not url:
+        raise ScraperError("Scene URL is empty")
+    site = _site_or_raise(site, url)
+    if not is_scene_url(site, url):
+        raise ScraperError(f"Not a {SITES[site]['name']} scene URL: {value!r}")
+    return parse_scene(http_text(url), url, site)
+
+
+def scene_for_title(
+        site: str, title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
+    cleaned = _clean_title(title, site)
+    if not cleaned:
+        return None
+    results = search_scenes(site, cleaned, limit=limit)
+    best = pick_best(results, cleaned)
+    if not best:
+        return None
+    url = best.get("url")
+    if url:
+        try:
+            return fetch_scene(url, site)
+        except ScraperError:
+            pass
+    return best
+
+
+# ---------------------------------------------------------------------------
+# Performer parsing
+# ---------------------------------------------------------------------------
+
+
+def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
+    info: Dict[str, str] = {}
+    if site == "porntrex":
+        for match in re.finditer(
+            r"<p>\s*(?:<i[^>]*>\s*</i>\s*)?<span>([^<:]+):</span>\s*(.*?)</p>",
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(match.group(2))
+            if label and value:
+                info[label.casefold()] = value
+    elif site == "sexvid":
+        for match in re.finditer(
+            r'<div class="item_specifics">\s*'
+            r'<div class="item_key">([^<]+)</div>\s*'
+            r'<div class="item_value">(.*?)</div>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(match.group(2))
+            if label and value:
+                info[label.casefold()] = value
+    elif site == "trahkino":
+        for match in re.finditer(
+            r"<li>\s*([^:<]+):\s*<span>(.*?)</span>\s*</li>",
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if label and value:
+                info[label.casefold()] = value
+    elif site in {"sleazyneasy", "ratxxx"}:
+        for match in re.finditer(
+            r'<div class="row(?:-item)?">\s*<span class="label">([^<]+):</span>\s*'
+            r'<span class="text">(.*?)</span>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if label and value:
+                info[label.casefold()] = value
+        if site == "sleazyneasy":
+            for match in re.finditer(
+                r'<div class="row(?:-item)?">\s*<span class="label">([^<]+):</span>\s*'
+                r'<span class="text">(.*?)</span>',
+                html_text,
+                re.S | re.I,
+            ):
+                label = _clean_text(match.group(1))
+                value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+                if label and value:
+                    info[label.casefold()] = value
+        for match in re.finditer(
+            r'<div class="row">\s*([^<:]+):\s*<span>(.*?)</span>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(match.group(2))
+            if label and value:
+                info[label.casefold()] = value
+    elif site == "porngem":
+        for match in re.finditer(
+            r'<p class="sb-par">\s*<small>([^<:]+):</small>\s*'
+            r'<span[^>]*>(.*?)</span>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(match.group(2))
+            if label and value:
+                info[label.casefold()] = value
+    return info
+
+
+def _performer_name(site: str, html_text: str) -> Optional[str]:
+    if site == "porntrex":
+        name = _match(
+            html_text,
+            r'<div class="profile-model-info">.*?<h1>\s*<a[^>]*>(.*?)</a>',
+        )
+        if name:
+            return _clean_text(name)
+    if site == "sexvid":
+        name = _match(
+            html_text, r'<h1 class="title_person[^"]*"[^>]*>(.*?)</h1>')
+        if name:
+            return _clean_text(name)
+    if site == "sleazyneasy":
+        name = _match(
+            html_text,
+            r'<h1 class="title">\s*PornStar\s+(.*?)\s*(?:<|$)',
+        )
+        if name:
+            return _clean_text(name)
+    if site == "ratxxx":
+        name = _match(
+            html_text,
+            r'<div class="model-title">\s*<h1>(.*?)</h1>',
+        )
+        if name:
+            return _clean_text(name)
+    if site == "trahkino":
+        name = _match(
+            html_text,
+            r'<div class="info-model">\s*<div class="headline">\s*<h2>(.*?)</h2>',
+        )
+        if name:
+            return _clean_text(name)
+    if site == "porngem":
+        name = _match(
+            html_text, r'<h1 class="profile-name">(.*?)</h1>')
+        if name:
+            return _clean_text(name)
+    if site == "bdsmhole":
+        name = _match(html_text, r'<h1 class="title">\s*(.*?)</h1>')
+        if name:
+            name = re.sub(
+                r"'s\s+Porn Videos\s*$", "", _clean_text(name) or "",
+                flags=re.I)
+            if name:
+                return name
+
+    name = _strip_site_suffix(_document_title(html_text), site)
+    if not name:
+        return None
+    if site == "xozilla":
+        name = re.sub(r"\s*-\s*\d+\s+Porn Movies\s*$", "", name, flags=re.I)
+        name = re.sub(r"'s New Videos\s*$", "", name, flags=re.I)
+    if site == "porntrex":
+        name = re.sub(r"\s+New Porn Videos.*$", "", name, flags=re.I)
+    if site in {"pornicom", "vikiporn"}:
+        name = re.sub(
+            r"^Most Recent\s+(.+?)\s+Porn Videos$", r"\1", name, flags=re.I)
+    if site == "3movs":
+        name = re.sub(r"'s\s+(?:new\s+)?Porn Videos.*$", "", name, flags=re.I)
+    return _clean_text(name)
+
+
+def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
+    if site == "porntrex":
+        block = _match(
+            html_text,
+            r'<div class="profile-model-info">(.*?)(?:<div class="model-btns">|</div>\s*</div>)',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "sexvid":
+        block = _match(
+            html_text,
+            r'<div class="avatar_profile">.*?<div class="img_holder">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "sleazyneasy":
+        block = _match(
+            html_text,
+            r'<div class="block-member block-model">.*?<div class="avatar">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "ratxxx":
+        block = _match(
+            html_text,
+            r'<div class="model-avatar no-center">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "trahkino":
+        block = _match(
+            html_text,
+            r'<div class="block-model">.*?<div class="img-holder">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "porngem":
+        block = _match(
+            html_text,
+            r'<div class="big-av-block">(.*?)</div>\s*</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    return None
+
+
+def _performer_details(site: str, html_text: str) -> Optional[str]:
+    if site == "sexvid":
+        return _clean_details(_match(
+            html_text,
+            r'<div class="specifics">.*?<div class="text">(.*?)</div>',
+        ))
+    if site == "sleazyneasy":
+        return _clean_details(_match(
+            html_text,
+            r'Bio:\s*<span>(.*?)</span>',
+        ))
+    if site == "porngem":
+        return _clean_details(_match(
+            html_text,
+            r'<p class="sb-par description">(.*?)</p>',
+        ))
+    return None
+
+
+def parse_performer(
+        html_text: str, url: str, site: Optional[str] = None) -> Dict[str, Any]:
+    """Convert a KVS model page into a Stash performer fragment."""
+    site = _site_or_raise(site, url)
+    base = SITES[site]["base"]
+    name = _performer_name(site, html_text)
+    if not name:
+        raise ScraperError("Performer has no name")
+
+    info = _parse_info_rows(html_text, site)
+    aliases = info.get("aliases")
+    gender = info.get("gender")
+    birthdate = _date(info.get("birthday") or info.get("birth date"))
+    country = _country_code(info.get("place of birth") or info.get("country"))
+    ethnicity = info.get("ethnicity")
+    hair_color = info.get("hair color")
+    eye_color = info.get("eye color")
+
+    if site == "porngem":
+        height = _height_cm(info.get("height"))
+        weight = _weight_kg(info.get("weight"))
+    else:
+        height = _as_int(info.get("height")) if info.get("height") else None
+        weight = _as_int(info.get("weight")) if info.get("weight") else None
+
+    fragment = {
+        "name": name,
+        "url": _canonical_url(html_text, url),
+        "image": _performer_image(site, html_text, base),
+        "aliases": aliases,
+        "gender": gender,
+        "birthdate": birthdate,
+        "country": country,
+        "ethnicity": ethnicity,
+        "hair_color": hair_color,
+        "eye_color": eye_color,
+        "height": str(height) if height else None,
+        "weight": str(weight) if weight else None,
+        "measurements": info.get("measurements"),
+        "tattoos": info.get("tattoos"),
+        "piercings": info.get("piercings"),
+        "details": _performer_details(site, html_text),
+    }
+    return _without_empty(fragment)
+
+
+def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
+    base = SITES[site]["base"]
+    entries: List[Dict[str, str]] = []
+    if site in {"porntrex", "xozilla"}:
+        for match in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+            attrs, inner = match.groups()
+            if not re.search(r'class="[^"]*\bitem\b', attrs, re.I):
+                continue
+            href = _attr(match.group(0), "href")
+            if not href or "/models/" not in href:
+                continue
+            if is_model_url(site, _absolute_url(base, href) or ""):
+                name = _clean_text(_attr(match.group(0), "title")) or _clean_text(inner)
+                url = _absolute_url(base, href)
+                if name and url:
+                    entries.append({"name": name, "url": url})
+    elif site == "trahkino":
+        for match in re.finditer(
+            r"<li>\s*([^:<]+):\s*<span>(.*?)</span>\s*</li>",
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if label and value:
+                info[label.casefold()] = value
+    elif site in {"sleazyneasy", "ratxxx", "bdsmhole"}:
+        if site == "sleazyneasy":
+            pattern = r'<a\b([^>]*href="[^"]*/pornstars/[^"/?#]+/"[^>]*)>(.*?)</a>'
+        elif site == "bdsmhole":
+            pattern = r'<a\b([^>]*href="[^"]*/pornstar/[^"/?#]+/"[^>]*)>(.*?)</a>'
+        else:
+            pattern = r'<a\b([^>]*href="[^"]*/models/[^"/?#]+/"[^>]*)>(.*?)</a>'
+        for match in re.finditer(pattern, html_text, re.S | re.I):
+            href = _attr(match.group(0), "href")
+            if not href or not is_model_url(site, _absolute_url(base, href) or ""):
+                continue
+            name = _clean_text(_attr(match.group(0), "title"))
+            if not name:
+                name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            url = _absolute_url(base, href)
+            if name and url:
+                entries.append({"name": name, "url": url})
+    else:
+        for match in re.finditer(
+            r'<a\b([^>]*class="[^"]*\btitle_thumb\b[^"]*"[^>]*)>(.*?)</a>',
+            html_text,
+            re.S | re.I,
+        ):
+            href = _attr(match.group(0), "href")
+            if not href or "/pornstars/" not in href:
+                continue
+            if is_model_url(site, _absolute_url(base, href) or ""):
+                name = _clean_text(_attr(match.group(0), "title")) or _clean_text(match.group(2))
+                url = _absolute_url(base, href)
+                if name and url:
+                    entries.append({"name": name, "url": url})
+
+    results: List[Dict[str, str]] = []
+    seen = set()
+    for entry in entries:
+        key = entry["url"].casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append(entry)
+    return results
+
+
+def search_performers(site: str, name: str, limit: int = 20) -> List[Dict[str, str]]:
+    """Return model index entries matching *name*, best matches first."""
+    wanted = normalize_title(name)
+    if not wanted:
+        return []
+    entries = _parse_model_index(http_text(SITES[site]["performer_index"]), site)
+
+    matches = []
+    for entry in entries:
+        normalized = normalize_title(entry["name"])
+        if wanted == normalized:
+            rank = 0
+        elif normalized.startswith(wanted):
+            rank = 1
+        elif wanted in normalized:
+            rank = 2
+        elif normalized in wanted:
+            rank = 3
+        else:
+            continue
+        matches.append((rank, entry["name"].casefold(), entry))
+    matches.sort(key=lambda item: (item[0], item[1]))
+    results = [entry for _, _, entry in matches[:limit]]
+
+    if not results:
+        # Model indexes are often paginated.  Try the direct slug as a
+        # fallback, but only return it if the page actually exists.
+        try:
+            performer = fetch_performer(
+                performer_url_from(site, name), site)
+        except ScraperError as exc:
+            if exc.status == 404:
+                return []
+            raise
+        if normalize_title(performer.get("name", "")) == wanted:
+            return [{"name": performer["name"], "url": performer["url"]}]
+    return results
+
+
+def fetch_performer(value: Any, site: Optional[str] = None) -> Dict[str, Any]:
+    """Fetch and parse a performer from a model URL or slug."""
+    site = _site_or_raise(site, value)
+    url = performer_url_from(site, value)
+    return parse_performer(http_text(url), url, site)
+
+
+def performer_for_name(
+        site: str, name: str) -> Optional[Dict[str, Any]]:
+    cleaned = (name or "").strip()
+    if not cleaned:
+        return None
+
+    entries = search_performers(site, cleaned)
+    for entry in entries[:5]:
+        try:
+            performer = fetch_performer(entry["url"], site)
+        except ScraperError as exc:
+            if exc.status == 404:
+                continue
+            raise
+        if normalize_title(performer.get("name", "")) == normalize_title(cleaned):
+            return performer
+
+    if entries:
+        try:
+            return fetch_performer(entries[0]["url"], site)
+        except ScraperError as exc:
+            if exc.status != 404:
+                raise
+
+    try:
+        performer = fetch_performer(cleaned, site)
+    except ScraperError as exc:
+        if exc.status == 404:
+            return None
+        raise
+    if normalize_title(performer.get("name", "")) == normalize_title(cleaned):
+        return performer
+    return performer
+
+
+# ---------------------------------------------------------------------------
+# Stash script scraper entry point
+# ---------------------------------------------------------------------------
+
+
+def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url:
+        try:
+            site = site_from_url(url)
+        except ScraperError:
+            site = None
+        if site and is_scene_url(site, url):
+            return fetch_scene(url, site)
+
+    title = str(payload.get("title") or "")
+    if not title:
+        files = payload.get("files")
+        if isinstance(files, list) and files and isinstance(files[0], dict):
+            title = os.path.basename(str(files[0].get("path") or ""))
+    if not title:
+        return {}
+
+    site = None
+    if payload.get("site") in SITES:
+        site = payload["site"]
+    if not site:
+        for candidate in SITES:
+            if re.search(candidate, title, re.I):
+                site = candidate
+                break
+    if not site:
+        raise ScraperError(
+            "Could not determine the KVS site from the fragment; pass a URL "
+            "or include the site name in the title")
+
+    fragment = scene_for_title(site, title)
+    return fragment or {}
+
+
+def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url:
+        try:
+            site = site_from_url(url)
+        except ScraperError:
+            site = None
+        if site and is_model_url(site, url):
+            return fetch_performer(url, site)
+
+    name = str(payload.get("name") or "")
+    if not name:
+        return {}
+
+    site = None
+    if payload.get("site") in SITES:
+        site = payload["site"]
+    if not site:
+        for candidate in SITES:
+            if re.search(candidate, name, re.I):
+                site = candidate
+                break
+    if not site:
+        raise ScraperError(
+            "Could not determine the KVS site from the fragment; pass a URL "
+            "or include the site name in the name")
+
+    performer = performer_for_name(site, name)
+    return performer or {}
+
+
+def _payload_site(payload: Dict[str, Any]) -> Optional[str]:
+    site = payload.get("site")
+    if site in SITES:
+        return str(site)
+    url = str(payload.get("url") or "").strip()
+    if url:
+        try:
+            return site_from_url(url)
+        except ScraperError:
+            return None
+    return None
+
+
+def stash_action(action: str, payload: Dict[str, Any]) -> Any:
+    if action == "sceneByURL":
+        return fetch_scene(payload.get("url", ""))
+
+    if action == "sceneByName":
+        name = str(payload.get("name") or payload.get("title") or "")
+        site = _payload_site(payload)
+        if not site:
+            raise ScraperError("sceneByName requires a site hint in the fragment")
+        return search_scenes(site, name, limit=20)
+
+    if action in ("sceneByFragment", "sceneByQueryFragment"):
+        return _scene_from_fragment(payload)
+
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+
+    if action == "performerByName":
+        site = _payload_site(payload)
+        if not site:
+            raise ScraperError("performerByName requires a site hint in the fragment")
+        return search_performers(site, str(payload.get("name") or ""), limit=20)
+
+    if action == "performerByFragment":
+        return _performer_from_fragment(payload)
+
+    raise ScraperError(f"Unsupported Stash action: {action}")
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def _cmd_scene(args: argparse.Namespace) -> int:
+    site = args.site or site_from_url(args.target)
+    print(json.dumps(fetch_scene(args.target, site), indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    site = args.site or site_from_url(args.target)
+    results = search_scenes(site, args.target, limit=args.limit)
+    if not results:
+        print("No matches.", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performer(args: argparse.Namespace) -> int:
+    site = args.site or site_from_url(args.target)
+    print(json.dumps(fetch_performer(args.target, site), indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performers(args: argparse.Namespace) -> int:
+    site = args.site or site_from_url(args.target)
+    results = search_performers(site, args.target, limit=args.limit)
+    if not results:
+        print("No matches.", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_batch(args: argparse.Namespace) -> int:
+    try:
+        with open(args.input, "r", encoding="utf-8") as handle:
+            targets = [line.strip() for line in handle if line.strip()]
+    except OSError as exc:
+        raise ScraperError(f"Could not read {args.input}: {exc}") from exc
+
+    out = sys.stdout if args.out in (None, "-") else open(args.out, "w", encoding="utf-8")
+    ok = 0
+    failed = 0
+    try:
+        for target in targets:
+            if target.startswith("#"):
+                continue
+            try:
+                fragment = fetch_scene(target)
+            except ScraperError as exc:
+                failed += 1
+                print(f"skip {target}: {exc}", file=sys.stderr)
+                continue
+            out.write(json.dumps(fragment, ensure_ascii=False) + "\n")
+            ok += 1
+    finally:
+        if out is not sys.stdout:
+            out.close()
+    print(f"wrote {ok} scene(s), skipped {failed}", file=sys.stderr)
+    return 0 if ok else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Scrape KVS tube metadata (Stash-compatible fragments)."
+    )
+    parser.add_argument(
+        "--proxy",
+        help=(
+            "Proxy URL, e.g. socks5h://user:pass@host:1080 "
+            "(default: KVS_PROXY, HTTPS_PROXY, HTTP_PROXY or ALL_PROXY)"
+        ),
+    )
+    parser.add_argument(
+        "--site",
+        choices=sorted(SITES),
+        help="Site key (normally detected from the URL)",
+    )
+    parser.add_argument(
+        "--stash",
+        choices=[
+            "sceneByURL",
+            "sceneByName",
+            "sceneByFragment",
+            "sceneByQueryFragment",
+            "performerByURL",
+            "performerByName",
+            "performerByFragment",
+        ],
+        help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout",
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    scene = sub.add_parser("scene", help="Print a scene fragment for a URL")
+    scene.add_argument("target")
+    scene.set_defaults(func=_cmd_scene)
+
+    search = sub.add_parser("search", help="Search scenes by title")
+    search.add_argument("target")
+    search.add_argument("--limit", type=int, default=20)
+    search.set_defaults(func=_cmd_search)
+
+    performer = sub.add_parser("performer", help="Print a performer fragment for a URL/name")
+    performer.add_argument("target")
+    performer.set_defaults(func=_cmd_performer)
+
+    performers = sub.add_parser("performers", help="Search performers by name")
+    performers.add_argument("target")
+    performers.add_argument("--limit", type=int, default=20)
+    performers.set_defaults(func=_cmd_performers)
+
+    batch = sub.add_parser("batch", help="Scrape many scene URLs into JSONL")
+    batch.add_argument("input", help="Text file with one URL per line")
+    batch.add_argument("--out", help="Output JSONL file (default: stdout)")
+    batch.set_defaults(func=_cmd_batch)
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    global _proxy_override  # noqa: PLW0603 - simple module-level option
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    _proxy_override = args.proxy
+
+    try:
+        if args.stash:
+            payload = json.load(sys.stdin)
+            if not isinstance(payload, dict):
+                raise ScraperError("Stash input must be a JSON object")
+            if args.site and not payload.get("site"):
+                payload["site"] = args.site
+            search_action = args.stash.endswith("ByName")
+            try:
+                result = stash_action(args.stash, payload)
+            except Exception as exc:  # keep Stash batches alive on scraper failures
+                print(f"error: {exc}", file=sys.stderr)
+                result = [] if search_action else {}
+            if result is None:
+                result = [] if search_action else {}
+            print(json.dumps(result, ensure_ascii=False))
+            return 0
+
+        if not getattr(args, "func", None):
+            parser.print_help()
+            return 2
+
+        return args.func(args)
+    except ScraperError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except json.JSONDecodeError as exc:
+        print(f"error: invalid JSON input: {exc}", file=sys.stderr)
+        return 1
+    except BrokenPipeError:  # e.g. piped into head
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

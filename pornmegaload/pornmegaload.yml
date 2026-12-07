@@ -1,0 +1,95 @@
+name: PornMegaload
+
+# Porn Mega Load is the flagship tour of the Score Group network.  The member
+# sites share the same server-rendered page furniture; only the scene/model
+# path prefixes differ.  The script reads the shared markup, not the paths.
+#
+# The sites set a "tsg_verified" cookie from a small JavaScript challenge.  The
+# script sends that cookie directly, so no browser is required.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornmegaload.com
+      - scoreland.com
+      - scoreland2.com
+      - scoreclassics.com
+      - scorevideos.com
+      - 18eighteen.com
+      - 40somethingmag.com
+      - 50plusmilfs.com
+      - 60plusmilfs.com
+      - analqts.com
+      - bootyliciousmag.com
+      - legsex.com
+      - naughtymag.com
+      - xlgirls.com
+    script:
+      - python3
+      - pornmegaload_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - pornmegaload_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornmegaload_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornmegaload_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - pornmegaload.com
+      - scoreland.com
+      - scoreland2.com
+      - scoreclassics.com
+      - scorevideos.com
+      - 18eighteen.com
+      - 40somethingmag.com
+      - 50plusmilfs.com
+      - 60plusmilfs.com
+      - analqts.com
+      - bootyliciousmag.com
+      - legsex.com
+      - naughtymag.com
+      - xlgirls.com
+    script:
+      - python3
+      - pornmegaload_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornmegaload_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornmegaload_scraper.py
+    - --stash
+    - performerByFragment

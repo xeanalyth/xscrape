@@ -1,0 +1,20 @@
+id: stiefmutter
+name: Stiefmutter
+metadata:
+  description: Scene and performer metadata for stiefmutter.com (Aylo/YouPorn watch pages, player mediaDefinitions and site search).
+  performer_urls:
+  - stiefmutter.com/pornstar/
+  scene_urls:
+  - stiefmutter.com/watch/
+  - stiefmutter.com/embed/
+# First 8 characters of SHA-256(stiefmutter.yml + stiefmutter_scraper.py).
+version: 1e5c4356
+date: "2026-12-05 05:59:48"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- stiefmutter.yml
+- stiefmutter_scraper.py

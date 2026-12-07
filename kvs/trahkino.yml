@@ -1,0 +1,81 @@
+name: TrahKino
+
+# TrahKino runs KVS flashvars on /video/<id>/ and uses /models/<slug>/ for
+# performers. Both trahkino.cc and trahkino.net are supported.
+
+sceneByURL:
+  - action: script
+    url:
+      - trahkino.cc/video/
+      - trahkino.net/video/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - trahkino
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - trahkino
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - trahkino
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - trahkino
+
+performerByURL:
+  - action: script
+    url:
+      - trahkino.cc/models/
+      - trahkino.net/models/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - trahkino
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - trahkino
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - trahkino

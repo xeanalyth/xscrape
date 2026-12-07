@@ -1,0 +1,20 @@
+id: Pornhub
+name: Pornhub
+metadata:
+  performer_urls:
+  - pornhub.com/model/
+  - pornhub.com/pornstar/
+  - pornhub.org/model/
+  - pornhub.org/pornstar/
+  scene_urls:
+  - pornhub.com/shorties/
+  - pornhub.com/view_video.php?viewkey=
+  - pornhub.org/shorties/
+  - pornhub.org/view_video.php?viewkey=
+version: f4d5a4a0
+date: "2026-12-05 06:06:10"
+requires: []
+source_repository: ""
+files:
+- pornhub.yml
+- pornhub_scraper.py

@@ -1,0 +1,20 @@
+id: drtuber
+name: DrTuber
+metadata:
+  description: Scene and performer metadata for drtuber.com (player JSON, HTML and site search).
+  performer_urls:
+  - drtuber.com/pornstar/
+  scene_urls:
+  - drtuber.com/video/
+  - drtuber.com/embed/
+# First 8 characters of SHA-256(drtuber.yml + drtuber_scraper.py).
+version: 07c91034
+date: "2026-12-05 05:59:48"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- drtuber.yml
+- drtuber_scraper.py

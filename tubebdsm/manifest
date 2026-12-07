@@ -1,0 +1,18 @@
+id: tubebdsm
+name: Tube BDSM
+metadata:
+  description: Scene and performer metadata for the tubebdsm.com aggregator.
+  performer_urls:
+  - tubebdsm.com/pornstar/
+  scene_urls:
+  - tubebdsm.com/out/
+version: 575b3fb7
+date: "2026-12-06 14:08:57"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- tubebdsm.yml
+- tubebdsm_scraper.py

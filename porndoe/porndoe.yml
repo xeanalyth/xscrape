@@ -1,0 +1,99 @@
+name: PornDoe
+
+# PornDoe watch pages are server-rendered but the player manifest is loaded
+# from /service/index.json, and performer profiles expose JSON-LD plus a small
+# HTML profile table.  A Python script keeps scene search, performer search and
+# the embed/watch fallbacks in one place.
+#
+# Install porndoe.yml and porndoe_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.  The scraper needs
+# curl_cffi for Chrome impersonation; a curl fallback covers SOCKS proxies.
+
+sceneByURL:
+  - action: script
+    url:
+      - porndoe.com/watch/
+      - porndoe.com/embed/
+      # Path-based locale variants, normalised to the matching subdomain.
+      - porndoe.com/br/watch/
+      - porndoe.com/br/embed/
+      - porndoe.com/de/watch/
+      - porndoe.com/de/embed/
+      - porndoe.com/es/watch/
+      - porndoe.com/es/embed/
+      - porndoe.com/fr/watch/
+      - porndoe.com/fr/embed/
+      - porndoe.com/it/watch/
+      - porndoe.com/it/embed/
+    script:
+      - python3
+      - porndoe_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - porndoe_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+# Search across PornDoe's straight, trans and gay sections.
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - porndoe_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping. The script strips site/downloader noise and searches PornDoe
+# for the remaining title, then fetches the best match for full metadata.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - porndoe_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - porndoe.com/pornstars-profile/
+      - porndoe.com/br/pornstars-profile/
+      - porndoe.com/de/pornstars-profile/
+      - porndoe.com/es/pornstars-profile/
+      - porndoe.com/fr/pornstars-profile/
+      - porndoe.com/it/pornstars-profile/
+    script:
+      - python3
+      - porndoe_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - porndoe_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - porndoe_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://porndoe.com/'

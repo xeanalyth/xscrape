@@ -1,0 +1,76 @@
+name: DefineBabe (script)
+
+# Optional alternative to definebabe.yml. Install only one of the two YAML
+# files: both declare the same URLs and Stash will report a conflict.
+#
+# The script adds scene duration, a computed model height/weight, and
+# performerByFragment. Keep definebabe_scraper.py next to this file, or make
+# the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - definebabe.com/video/
+    script:
+      - python3
+      - definebabe_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - definebabe_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - definebabe_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - definebabe_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - definebabe.com/models/
+    script:
+      - python3
+      - definebabe_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - definebabe_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - definebabe_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.definebabe.com/'

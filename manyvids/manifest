@@ -1,0 +1,14 @@
+id: manyvids
+name: ManyVids
+metadata:
+  description: Scene and performer metadata for manyvids.com (BFF search API and store API).
+  performer_urls:
+  - manyvids.com/Profile
+  scene_urls:
+  - manyvids.com/Video/
+version: 71fb0d1f
+date: "2026-12-05 00:09:08"
+requires: []
+source_repository: ""
+files:
+- manyvids.yml

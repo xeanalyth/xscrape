@@ -1,0 +1,18 @@
+id: tporn
+name: TPorn
+metadata:
+  description: Scene and performer metadata for tporn.xxx (video pages, search cards, model pages).
+  performer_urls:
+  - tporn.xxx/en/pornstars/
+  - tporn.xxx/pornstars/
+  scene_urls:
+  - tporn.xxx/en/video/
+  - tporn.xxx/video/
+# First 8 characters of SHA-256(tporn.yml + tporn_scraper.py).
+version: 0c65434b
+date: "2026-12-07 04:17:36"
+requires: []
+source_repository: ""
+files:
+- tporn.yml
+- tporn_scraper.py

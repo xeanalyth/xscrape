@@ -1,0 +1,14 @@
+id: xredwap
+name: xRedWap
+metadata:
+  description: Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN).
+  performer_urls: []
+  scene_urls:
+  - xredwap.com/xvid/video/
+version: 081dc31d
+date: "2026-12-06 15:00:00"
+requires: []
+source_repository: ""
+files:
+- xredwap.yml
+- xredwap_scraper.py

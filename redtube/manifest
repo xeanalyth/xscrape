@@ -1,0 +1,15 @@
+id: redtube
+name: RedTube
+metadata:
+  description: Scene and performer metadata for redtube.com (JSON-LD).
+  performer_urls:
+  - redtube.com/pornstar/
+  scene_urls:
+  - redtube.com/
+version: 2e53b2f7
+date: "2026-12-06 15:50:00"
+requires: []
+source_repository: ""
+files:
+- redtube.yml
+- redtube_scraper.py

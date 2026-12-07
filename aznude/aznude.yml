@@ -1,0 +1,55 @@
+name: Aznude
+
+# Aznude is scene-only: it has celebrity and movie pages but no performer
+# pages. Scene pages are server-rendered, but the upload time is relative
+# ("5 days ago") and search is a token-gated JSON endpoint, so a Python script
+# is used for every action instead of pure XPath.
+#
+# Install aznude.yml and aznude_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - aznude.com/azncdn/
+      - aznude.com/embed/
+    script:
+      - python3
+      - aznude_scraper.py
+      - --stash
+      - sceneByURL
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - aznude_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - aznude_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping: strip the extension/site noise, search Aznude, then fetch the
+# best match for the full cast, date and tags.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - aznude_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.aznude.com/'

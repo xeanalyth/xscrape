@@ -1,0 +1,83 @@
+name: Xozilla
+
+# Xozilla runs classic KVS flashvars.  Scene pages also carry a sponsored-by
+# channel, a model list, and separate category/tag lists.  Upload dates are
+# relative; the script converts them from the scrape time.
+#
+# Keep kvs_scraper.py next to this file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - xozilla.com/videos/
+      - xozilla.com/embed/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - xozilla
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - xozilla
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - xozilla
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - xozilla
+
+performerByURL:
+  - action: script
+    url:
+      - xozilla.com/models/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - xozilla
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - xozilla
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - xozilla

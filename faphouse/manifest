@@ -1,0 +1,24 @@
+id: faphouse
+name: FapHouse
+metadata:
+  description: Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search).
+  performer_urls:
+  - faphouse.com/pornstars/
+  - faphouse.com/models/
+  - fhchannel.com/pornstars/
+  - fhchannel.com/models/
+  scene_urls:
+  - faphouse.com/videos/
+  - fhchannel.com/videos/
+# First 8 characters of SHA-256(faphouse.yml + faphouse_scraper.py), so
+# script changes also bump the package version.
+version: ccf14f15
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- faphouse.yml
+- faphouse_scraper.py

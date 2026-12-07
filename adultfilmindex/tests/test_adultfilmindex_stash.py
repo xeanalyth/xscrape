@@ -1,0 +1,51 @@
+import json
+import importlib.util
+from pathlib import Path
+
+SCRAPER = Path(__file__).parents[1] / "adultfilmindex_scraper.py"
+SPEC = importlib.util.spec_from_file_location("adultfilmindex_scraper", SCRAPER)
+afi = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(afi)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+MOVIE_URL = (
+    "https://www.adultfilmindex.com/movie/698585/"
+    "swingers-party-14-swinging-bi-couples"
+)
+ACTOR_URL = "https://www.adultfilmindex.com/actor/14776/mike"
+
+
+def fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_movie_id_from():
+    assert afi.movie_id_from(MOVIE_URL) == "698585"
+    assert afi.movie_id_from("698585") == "698585"
+
+
+def test_group_fragment():
+    movie = json.loads(fixture("movie.json"))["data"]
+    group = afi.group_fragment(movie)
+    assert group["name"] == 'Swingers Party 14: "swinging Bi Couples"'
+    assert group["duration"] == 5105
+    assert group["date"] == "2010-11-29"
+    assert group["studio"] == {"name": "Trix Productions"}
+    assert group["front_image"].endswith("698585_front.jpg")
+    assert group["back_image"].endswith("698585_back.jpg")
+    assert group["url"] == MOVIE_URL
+
+
+def test_parse_performer():
+    performer = afi.parse_performer(fixture("actor.html"), ACTOR_URL)
+    assert performer["name"] == "Mike"
+    assert performer["url"] == ACTOR_URL
+    assert performer["image"].endswith("/silhouette.png")
+    assert performer["gender"] == "Male"
+    assert performer["ethnicity"] == "Caucasian"
+
+
+def test_clean_title():
+    assert afi.clean_title(
+        "Swingers Party 14 - AdultFilmIndex.com - XXX Videos [1080p].mp4"
+    ) == "Swingers Party 14"

@@ -1,0 +1,72 @@
+name: xHamster
+
+# xHamster is server-rendered, but the useful metadata lives in the large
+# `window.initials` JavaScript object. A Python script parses it directly and
+# also falls back to the mobile page when the desktop page is age-gated.
+#
+# Install xhamster.yml and xhamster_scraper.py in the same Stash scrapers
+# directory, or make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    # Stash matches these as literal substrings.  "xhamster" covers all numeric
+    # mirror domains (xhamster46.desi, xhamster19.com, ...); the scraper itself
+    # validates the host and path.
+    url:
+      - xhamster
+      - xhaccess.com
+      - xhms.pro
+      - xhday.com
+      - xhvid.com
+    script:
+      - python3
+      - xhamster_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xhamster_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xhamster_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xhamster_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - xhamster
+      - xhaccess.com
+      - xhms.pro
+      - xhday.com
+      - xhvid.com
+    script:
+      - python3
+      - xhamster_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xhamster_scraper.py
+    - --stash
+    - performerByFragment

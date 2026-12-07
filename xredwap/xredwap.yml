@@ -1,0 +1,46 @@
+name: xRedWap
+
+# xRedWap is a mobile/WAP site linking to XVideos CDN files. There are no
+# performer pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - xredwap.com/xvid/video/
+    script:
+      - python3
+      - xredwap_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xredwap_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xredwap_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xredwap_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://xredwap.com/'

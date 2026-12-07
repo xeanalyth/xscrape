@@ -1,0 +1,55 @@
+# xscrape
+
+A collection of Stash scrapers and yt-dlp extractors, plus the shared
+`xscrape_common` runtime.
+
+## Layout
+
+```text
+xscrape_common/       shared runtime, parsing and Stash protocol helpers
+<site>/               individual scraper packages
+tools/                build, release and maintenance tooling
+docs/                 feature and classification documentation
+```
+
+## Stash installation
+
+The published package index is:
+
+```text
+https://xeanalyth.github.io/xscrape/index.yml
+```
+
+Install either:
+
+- **xscrape-all** to install every published scraper
+- individual site packages
+
+Shared and family packages are installed automatically as dependencies.
+
+Remove or disable older xscrape/community scraper directories before switching,
+so Stash does not load duplicate scrapers.
+
+## yt-dlp
+
+yt-dlp extractor plugins are distributed separately from the Stash packages.
+Use the provided post-install script to copy them to:
+
+- the getdown plugin directory
+- `~/.config/yt-dlp/plugins`
+
+## Dependencies
+
+Stash script dependencies use the installed PythonToolsInstaller venv where
+available. If it is missing or lacks a package, xscrape falls back to its own
+virtualenv under the shared package.
+
+No dependencies are installed into system site-packages.
+
+## Licence
+
+xscrape is licensed under the **GNU Affero General Public License v3.0 or
+later**. See `LICENSE`.
+
+Some packages are derived from or based on CommunityScrapers code. Their
+original notices and attribution are retained in the relevant package files.

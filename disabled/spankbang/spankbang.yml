@@ -1,0 +1,97 @@
+name: SpankBang
+
+# SpankBang is protected by Cloudflare.  This scraper runs the Python script
+# with curl_cffi TLS impersonation; install curl_cffi in the Python that Stash
+# uses (pip install curl_cffi).  If the normal request is challenged, it retries
+# through FlareSolverr; the SPANKBANG_FLARESOLVERR_URL below enables that and
+# the configured outbound proxy is passed through to the browser.  Remove the
+# env lines to disable the fallback.
+#
+# Keep spankbang.yml and spankbang_scraper.py together, or make the script
+# path below absolute.
+
+sceneByURL:
+  - action: script
+    url:
+      - spankbang.com/
+      - spankbang.party/
+      - spankbang.studio/
+      - spankbang.site/
+      - spankbang.porn/
+    script:
+      - env
+      - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+      - python3
+      - spankbang_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - env
+    - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - spankbang_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - env
+    - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - python3
+    - spankbang_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - env
+    - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - python3
+    - spankbang_scraper.py
+    - --stash
+    - sceneByFragment
+
+# Pornstar, channel and creator pages all live under a short id prefix, e.g.
+# /1f/pornstar/dani+daniels/ or /47/channel/vixen/.  A host-level pattern is
+# used because the prefix is not predictable; the script validates the path.
+performerByURL:
+  - action: script
+    url:
+      - spankbang.com/
+      - spankbang.party/
+      - spankbang.studio/
+      - spankbang.site/
+      - spankbang.porn/
+    script:
+      - env
+      - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+      - python3
+      - spankbang_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - env
+    - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - python3
+    - spankbang_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - env
+    - SPANKBANG_FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - python3
+    - spankbang_scraper.py
+    - --stash
+    - performerByFragment

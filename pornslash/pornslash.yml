@@ -1,0 +1,74 @@
+name: PornSlash
+
+# PornSlash watch pages publish schema.org VideoObject JSON-LD, visible models
+# and tags, and the current HLS master playlist. The HLS playlist is resolved by
+# the matching yt-dlp plugin.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornslash.com/watch/
+      - pornslash.com/embed/
+    script:
+      - python3
+      - pornslash_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - pornslash_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornslash_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornslash_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - pornslash.com/pornstar/
+    script:
+      - python3
+      - pornslash_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornslash_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornslash_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.pornslash.com/'

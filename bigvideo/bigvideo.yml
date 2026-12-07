@@ -1,0 +1,41 @@
+name: BigVideo
+
+# BigVideo indexes videos from other tubes. Scene pages expose schema.org
+# JSON-LD plus the source tube and categories. Keep bigvideo_scraper.py next to
+# this file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - bigvideo.net/video-
+      - bigvideo.net/embed/
+    script:
+      - python3
+      - bigvideo_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - bigvideo_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - bigvideo_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - bigvideo_scraper.py
+    - --stash
+    - sceneByFragment

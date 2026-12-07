@@ -1,0 +1,21 @@
+id: porndoe
+name: PornDoe
+metadata:
+  description: Scene and performer metadata for porndoe.com (JSON-LD, player API and site search).
+  performer_urls:
+  - pornstars-profile/
+  scene_urls:
+  - porndoe.com/watch/
+  - porndoe.com/embed/
+# First 8 characters of SHA-256(porndoe.yml + porndoe_scraper.py), so script
+# changes also bump the package version.
+version: 67389008
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- porndoe.yml
+- porndoe_scraper.py

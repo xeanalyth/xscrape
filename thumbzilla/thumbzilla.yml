@@ -1,0 +1,48 @@
+name: Thumbzilla
+
+# Thumbzilla is part of the Pornhub network. Current scene pages use
+# /watch/<numeric-id>/; older links used /video/<viewkey>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - thumbzilla.com/watch/
+      - thumbzilla.com/embed/
+      - thumbzilla.com/video/
+    script:
+      - python3
+      - thumbzilla_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - thumbzilla_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - thumbzilla_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - thumbzilla_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.thumbzilla.com/'

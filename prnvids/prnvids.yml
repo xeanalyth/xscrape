@@ -1,0 +1,48 @@
+name: PRNVIDS
+
+# PRNVIDS is a WordPress tube: scene pages are /<category>/<slug>/. They expose
+# schema.org VideoObject microdata and either a direct MP4 or an external embed.
+#
+# Keep prnvids_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - prnvids.com/
+    script:
+      - python3
+      - prnvids_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - prnvids_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - prnvids_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - prnvids_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://prnvids.com/'

@@ -1,0 +1,14 @@
+id: xxxbunker
+name: XXXBunker
+metadata:
+  description: Scene metadata for xxxbunker.com (JSON-LD and player page).
+  performer_urls: []
+  scene_urls:
+  - xxxbunker.com/
+version: 9c3faac9
+date: "2026-12-06 14:50:00"
+requires: []
+source_repository: ""
+files:
+- xxxbunker.yml
+- xxxbunker_scraper.py

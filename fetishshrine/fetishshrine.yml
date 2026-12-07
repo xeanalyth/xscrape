@@ -1,0 +1,74 @@
+name: FetishShrine
+
+# FetishShrine is a KVS site. The watch page carries a schema.org VideoObject
+# block plus a flashvars object with the title, categories, tags, models and
+# media URL. Install fetishshrine.yml and fetishshrine_scraper.py together.
+
+sceneByURL:
+  - action: script
+    url:
+      - fetishshrine.com/videos/
+      - fetishshrine.com/embed/
+    script:
+      - python3
+      - fetishshrine_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - fetishshrine_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - fetishshrine_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - fetishshrine_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - fetishshrine.com/pornstars/
+    script:
+      - python3
+      - fetishshrine_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - fetishshrine_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - fetishshrine_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.fetishshrine.com/'

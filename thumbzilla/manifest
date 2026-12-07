@@ -1,0 +1,15 @@
+id: thumbzilla
+name: Thumbzilla
+metadata:
+  description: Scene metadata for thumbzilla.com (Pornhub network JSON-LD and HTML).
+  scene_urls:
+  - thumbzilla.com/watch/
+  - thumbzilla.com/embed/
+  - thumbzilla.com/video/
+version: ee4f86b0
+date: "2026-12-06 13:54:19"
+requires: []
+source_repository: ""
+files:
+- thumbzilla.yml
+- thumbzilla_scraper.py

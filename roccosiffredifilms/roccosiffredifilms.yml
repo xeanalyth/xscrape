@@ -1,0 +1,86 @@
+name: Rocco Siffredi Films
+
+# roccosiffredifilms.com is a Next.js site. Scene pages embed a schema.org
+# VideoObject plus a React Server Components clip object; actor pages embed a
+# schema.org Person. Site search is a Next.js server action, which the script
+# calls directly.
+#
+# Keep roccosiffredifilms_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - roccosiffredifilms.com/watch/
+      - roccosiffredifilms.com/it/watch/
+      - roccosiffredifilms.com/fr/watch/
+      - roccosiffredi.fr/watch/
+      - roccosiffredi.fr/it/watch/
+      - roccosiffredi.fr/fr/watch/
+    script:
+      - python3
+      - roccosiffredifilms_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - roccosiffredifilms.com/actor/
+      - roccosiffredifilms.com/it/actor/
+      - roccosiffredifilms.com/fr/actor/
+      - roccosiffredi.fr/actor/
+      - roccosiffredi.fr/it/actor/
+      - roccosiffredi.fr/fr/actor/
+    script:
+      - python3
+      - roccosiffredifilms_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.roccosiffredifilms.com/'

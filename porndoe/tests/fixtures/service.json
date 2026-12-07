@@ -1,0 +1,118 @@
+{
+  "payload": {
+    "player": {
+      "link": "/watch/pd0e9i5x1l3x",
+      "poster": "https://p.cdnc.porndoe.com/image/movie/crop/0x1080/2/3/9/2/9/9/7/video_1795657897_15.jpg",
+      "sources": {
+        "hls": [
+          {
+            "path": "movie/2/3/9/2/9/9/7/hls/video-1080p-hd-6000.m3u8",
+            "auto": false,
+            "name": "1080p HD",
+            "height": 1080,
+            "width": 1920,
+            "bitrate": 6000,
+            "default": false,
+            "link": "/signup?utm_campaign=porndoe&utm_medium=desktop&utm_source=player_1080p",
+            "type": "link"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/hls/video-720p-hd-2500.m3u8",
+            "auto": false,
+            "name": "720p HD",
+            "height": 720,
+            "width": 1280,
+            "bitrate": 2500,
+            "default": false,
+            "link": "https://prhls.cdnc.porndoe.com/ZpIeY44C1MfP_XiK18Y72A==,1796318150/movie/2/3/9/2/9/9/7/hls/video-720p-hd-2500.m3u8",
+            "type": "video"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/hls/video-480p-1000.m3u8",
+            "auto": false,
+            "name": "480p",
+            "height": 480,
+            "width": 854,
+            "bitrate": 1000,
+            "default": true,
+            "link": "https://prhls.cdnc.porndoe.com/ZpIeY44C1MfP_XiK18Y72A==,1796318150/movie/2/3/9/2/9/9/7/hls/video-480p-1000.m3u8",
+            "type": "video"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/hls/video-240p-400.m3u8",
+            "auto": false,
+            "name": "240p",
+            "height": 240,
+            "width": 428,
+            "bitrate": 400,
+            "default": false,
+            "link": "https://prhls.cdnc.porndoe.com/ZpIeY44C1MfP_XiK18Y72A==,1796318150/movie/2/3/9/2/9/9/7/hls/video-240p-400.m3u8",
+            "type": "video"
+          }
+        ],
+        "mp4": [
+          {
+            "path": "movie/2/3/9/2/9/9/7/video-1080p-hd-6000.mp4",
+            "auto": false,
+            "name": "1080p HD",
+            "height": 1080,
+            "width": 1920,
+            "bitrate": 6000,
+            "default": false,
+            "link": "/signup?utm_campaign=porndoe&utm_medium=desktop&utm_source=player_1080p",
+            "type": "link"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/video-720p-hd-2500.mp4",
+            "auto": false,
+            "name": "720p HD",
+            "height": 720,
+            "width": 1280,
+            "bitrate": 2500,
+            "default": false,
+            "link": "https://pr.cdnc.porndoe.com/movie/2/3/9/2/9/9/7/video-720p-hd-2500.mp4?l=43&ip=27.33.161.222&expires=1796318150&token=52cb5ef059a680edaca83c41d491068b",
+            "type": "video"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/video-480p-1000.mp4",
+            "auto": false,
+            "name": "480p",
+            "height": 480,
+            "width": 854,
+            "bitrate": 1000,
+            "default": true,
+            "link": "https://pr.cdnc.porndoe.com/movie/2/3/9/2/9/9/7/video-480p-1000.mp4?l=40&ip=27.33.161.222&expires=1796318150&token=174595506f8f01a4cb709f5e073ea210",
+            "type": "video"
+          },
+          {
+            "path": "movie/2/3/9/2/9/9/7/video-240p-400.mp4",
+            "auto": false,
+            "name": "240p",
+            "height": 240,
+            "width": 428,
+            "bitrate": 400,
+            "default": false,
+            "link": "https://pr.cdnc.porndoe.com/movie/2/3/9/2/9/9/7/video-240p-400.mp4?l=39&ip=27.33.161.222&expires=1796318150&token=7f9c7cc44467f1c849d5a9232e497490",
+            "type": "video"
+          }
+        ],
+        "deo": [
+          {
+            "path": "movie/2/3/9/2/9/9/7/video-1080p-hd-6000.mp4",
+            "auto": false,
+            "name": "1080p HD",
+            "height": 1080,
+            "width": 1920,
+            "bitrate": 6000,
+            "default": false,
+            "link": "https://pr.cdnc.porndoe.com/movie/2/3/9/2/9/9/7/video-1080p-hd-6000.mp4?l=44&ip=27.33.161.222&expires=1796318150&token=7a45e2fb3963592bee271756cc3050ef",
+            "type": "video"
+          }
+        ]
+      }
+    },
+    "video": {
+      "id": 2392997
+    }
+  }
+}

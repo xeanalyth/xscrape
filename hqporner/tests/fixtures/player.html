@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="/fluid-player-3.9.0/fluidplayer-m.js"></script>
+</head>
+<body>
+<div id="jwd" style="display:none;"><div id="jw"></div></div>
+<script>
+function do_pl(){
+  if(!oldIE&&hasMP4Video){
+    if(hasAdblock){
+      $("#jw").html("<video id=\"flvv\" preload=\"none\" poster=\"//s88.bigcdn.cc/pubs/6b102b3aac00d2.16195920/main.jpg\" controls style=\"width:100%; height:100%;\" src=\"\"><source src=\"//s88.bigcdn.cc/pubs/6b102b3aac00d2.16195920/360.mp4\" title=\"360p\" type=\"video/mp4\" /></video>");
+    } else {
+      $("#jw").html("<video id=\"flvv\" preload=\"none\" poster=\"//s88.bigcdn.cc/pubs/6b102b3aac00d2.16195920/main.jpg\" controls style=\"width:100%; height:100%;\" src=\"\"><source src=\"//s88.bigcdn.cc/pubs/6b102b3aac00d2.16195920/360.mp4\" title=\"360p\" type=\"video/mp4\" /><source src=\"//s88.bigcdn.cc/pubs/6b102b3aac00d2.16195920/720.mp4\" title=\"720p60\" type=\"video/mp4\" /></video>");
+    }
+  }
+};
+do_pl();
+</script>
+</body>
+</html>

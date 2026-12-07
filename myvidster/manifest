@@ -1,0 +1,18 @@
+id: myvidster
+name: MyVidster
+metadata:
+  description: Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata).
+  scene_urls:
+  - myvidster.com/video/
+  - myvidster.com/vsearch/
+  - myvidster.com/mobile/video/
+version: 6e0831f9
+date: "2026-12-07 11:27:58"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- myvidster.yml
+- myvidster_scraper.py

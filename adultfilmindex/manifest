@@ -1,0 +1,16 @@
+id: adultfilmindex
+name: AdultFilmIndex
+metadata:
+  description: Group and performer metadata for adultfilmindex.com (Stash JSON API).
+  performer_urls:
+  - adultfilmindex.com/actor/
+  scene_urls: []
+  group_urls:
+  - adultfilmindex.com/movie/
+version: 6e9638e7
+date: "2026-12-06 17:20:00"
+requires: []
+source_repository: ""
+files:
+- adultfilmindex.yml
+- adultfilmindex_scraper.py

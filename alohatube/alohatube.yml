@@ -1,0 +1,50 @@
+name: Aloha Tube
+
+# Alohatube is an index/aggregator, not a video host.  Every card links to
+# /ktm/view.cgi?gid=<id>&u=<destination>, which redirects to a partner site.
+# The script reads the card title/thumbnail/duration/source and keeps the
+# Alohatube redirect URL as the scene URL.  When a card has rotated out of the
+# listing it falls back to the destination page's OpenGraph metadata.
+#
+# Install alohatube.yml and alohatube_scraper.py together.
+sceneByURL:
+  - action: script
+    url:
+      - alohatube.com/ktm/view.cgi
+    script:
+      - python3
+      - alohatube_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - alohatube_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - alohatube_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - alohatube_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.alohatube.com/'

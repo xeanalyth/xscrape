@@ -1,0 +1,19 @@
+id: kink
+name: Kink
+metadata:
+  description: Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate).
+  performer_urls:
+  - kink.com/model
+  - kinkmen.com/model
+  - kinktrans.com/model
+  scene_urls:
+  - kink.com
+  - kinkmen.com
+  - kinktrans.com
+version: 062bae11
+date: "2026-12-05 01:06:20"
+requires: []
+source_repository: ""
+files:
+- kink.yml
+- kink_scraper.py

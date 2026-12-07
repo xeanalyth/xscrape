@@ -1,0 +1,1243 @@
+"""yt-dlp extractor plugins for KVS-based tube sites.
+
+KVS (Kernel Video Sharing) powers a large number of adult tube sites. Most of
+them expose the player configuration as a JavaScript ``flashvars`` object:
+
+    var flashvars = {
+        video_id: '3427437',
+        video_title: '...',
+        video_url: 'https://www.example.com/get_file/.../3427437.mp4/',
+        video_url_text: '480p',
+        video_alt_url: '..._720p.mp4/',
+        video_alt_url_text: '720p HD',
+        preview_url: '//cdn.example.com/.../preview.jpg',
+        ...
+    };
+
+Some KVS sites (01tube, fuxxx, ...) hide the player configuration behind a
+JSON API instead. ``_KvsTubeIE`` supports both modes:
+
+* classic flashvars mode (default), used by the sites in this plugin;
+* JSON API mode, enabled with ``_USE_JSON_API = True`` in a subclass.
+
+The flashvars parser is deliberately tolerant. Recent KVS versions place
+JavaScript expressions inside the object, for example::
+
+    adv_pre_vast: '/orca/?r=1&keywords=' + current_keyword,
+
+A plain JSON parse fails on that. The parser below keeps the scalar fields and
+skips JavaScript expressions instead of rejecting the whole block.
+
+Install from this folder:
+
+    mkdir -p ~/.config/yt-dlp/plugins/kvs
+    ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/kvs/yt_dlp_plugins
+"""
+
+from __future__ import annotations
+
+import re
+import urllib.parse
+
+from yt_dlp.extractor.common import InfoExtractor
+from yt_dlp.utils import (
+    ExtractorError,
+    determine_ext,
+    parse_resolution,
+    urljoin,
+)
+
+__all__ = [
+    "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
+    "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "BDSMholeIE",
+]
+
+
+# ---------------------------------------------------------------------------
+# Small helpers
+# ---------------------------------------------------------------------------
+
+# The player's custom base64 alphabet used by the JSON API mode: positions
+# 0, 1, 2, 4 and 12 are the Cyrillic letters А, В, С, Е and М.
+_B64_ALPHABET = (
+    "\u0410\u0412\u0421D\u0415FGHIJKL\u041cNOPQRSTUVWXYZ"
+    "abcdefghijklmnopqrstuvwxyz0123456789.,~"
+)
+
+# Some servers emit plain ASCII for the homoglyph positions.
+_HOMOGLYPHS = str.maketrans(
+    {
+        "A": "\u0410",
+        "B": "\u0412",
+        "C": "\u0421",
+        "E": "\u0415",
+        "M": "\u041c",
+    }
+)
+
+_SKIP = object()
+
+
+def _decode_video_url(value):
+    """Decode a JSON API ``video_url`` value (base164 + percent-decoding)."""
+    if not value:
+        return None
+
+    text = str(value)
+    if text.startswith(("http://", "https://", "//", "/")):
+        return text
+
+    cleaned = "".join(
+        char for char in text.translate(_HOMOGLYPHS) if char in _B64_ALPHABET
+    )
+    if not cleaned:
+        return None
+
+    decoded = bytearray()
+    for offset in range(0, len(cleaned), 4):
+        chunk = cleaned[offset : offset + 4]
+        values = [_B64_ALPHABET.index(char) for char in chunk]
+        values += [64] * (4 - len(values))
+        first, second, third, fourth = values
+
+        decoded.append((first << 2 | second >> 4) & 0xFF)
+        if third != 64:
+            decoded.append(((second & 0x0F) << 4 | third >> 2) & 0xFF)
+        if fourth != 64:
+            decoded.append(((third & 0x03) << 6 | fourth) & 0xFF)
+
+    return urllib.parse.unquote(decoded.decode("utf-8", "replace"))
+
+
+def _kvs_get_license_token(license_code):
+    license_code = str(license_code).replace("$", "")
+    license_values = [int(char) for char in license_code]
+
+    modlicense = license_code.replace("0", "1")
+    center = len(modlicense) // 2
+    fronthalf = int(modlicense[: center + 1])
+    backhalf = int(modlicense[center:])
+    modlicense = str(4 * abs(fronthalf - backhalf))[: center + 1]
+
+    return [
+        (license_values[index + offset] + current) % 10
+        for index, current in enumerate(map(int, modlicense))
+        for offset in range(4)
+    ]
+
+
+def _kvs_get_real_url(video_url, license_code):
+    """Reverse the optional ``function/0/`` KVS URL obfuscation."""
+    if not video_url.startswith("function/0/") or not license_code:
+        return video_url
+
+    try:
+        parsed = urllib.parse.urlparse(video_url[len("function/0/") :])
+        license_token = _kvs_get_license_token(license_code)
+        urlparts = parsed.path.split("/")
+
+        hash_length = 32
+        hash_ = urlparts[3][:hash_length]
+        indices = list(range(hash_length))
+
+        accum = 0
+        for src in reversed(range(hash_length)):
+            accum += license_token[src]
+            dest = (src + accum) % hash_length
+            indices[src], indices[dest] = indices[dest], indices[src]
+
+        urlparts[3] = "".join(
+            hash_[index] for index in indices
+        ) + urlparts[3][hash_length:]
+        return urllib.parse.urlunparse(parsed._replace(path="/".join(urlparts)))
+    except (IndexError, TypeError, ValueError):
+        # An obfuscated URL we cannot decode is not useful, but do not let a
+        # bad license_code break the rest of the page.
+        return video_url
+
+
+def _parse_duration(value):
+    """Parse seconds, ``MM:SS``/``HH:MM:SS`` or ``33min 52sec`` text."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        return int(value) or None
+
+    text = str(value).strip()
+    if re.fullmatch(r"\d+(?:\.\d+)?", text):
+        return int(float(text)) or None
+
+    if ":" in text:
+        total = 0
+        try:
+            for part in text.split(":"):
+                total = total * 60 + int(part.strip())
+            return total or None
+        except ValueError:
+            pass
+
+    units = {
+        "h": 3600,
+        "hr": 3600,
+        "hrs": 3600,
+        "hour": 3600,
+        "hours": 3600,
+        "m": 60,
+        "min": 60,
+        "mins": 60,
+        "minute": 60,
+        "minutes": 60,
+        "s": 1,
+        "sec": 1,
+        "secs": 1,
+        "second": 1,
+        "seconds": 1,
+    }
+    parts = re.findall(
+        r"(\d+(?:\.\d+)?)\s*"
+        r"(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b",
+        text,
+        re.I,
+    )
+    if parts:
+        total = sum(float(amount) * units[unit.lower()] for amount, unit in parts)
+        return int(total) or None
+    return None
+
+
+def _upload_date(value):
+    """Return ``YYYYMMDD`` from an absolute date, else ``None``.
+
+    Relative strings such as ``5 hours ago`` are intentionally ignored: they
+    cannot be converted to a stable date without knowing the page fetch time.
+    """
+    if not value:
+        return None
+
+    text = str(value)
+    match = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", text)
+    if not match:
+        match = re.search(r"\b(\d{4})(\d{2})(\d{2})\b", text)
+    if not match:
+        return None
+    year, month, day = match.groups()
+    return f"{year}{int(month):02d}{int(day):02d}"
+
+
+def _clean_text(value):
+    if value is None:
+        return None
+    return re.sub(r"\s+", " ", str(value)).strip() or None
+
+
+def _split_list(value):
+    """Normalize a comma-separated string, list or dict of names."""
+    if isinstance(value, str):
+        raw = re.split(r",", value)
+    elif isinstance(value, dict):
+        raw = list(value.values())
+    elif isinstance(value, (list, tuple)):
+        raw = list(value)
+    else:
+        raw = []
+
+    names = []
+    seen = set()
+    for item in raw:
+        if isinstance(item, dict):
+            item = item.get("title") or item.get("name")
+        name = _clean_text(item)
+        if name and name.casefold() not in seen:
+            seen.add(name.casefold())
+            names.append(name)
+    return names
+
+
+def _first_value(mapping, keys):
+    for key in keys:
+        value = mapping.get(key)
+        if value not in (None, ""):
+            return value
+    return None
+
+
+def _absolute_url(base, value):
+    """Join a URL, resolving KVS protocol-relative ``//cdn/...`` values.
+
+    yt-dlp's ``urljoin`` intentionally leaves a protocol-relative path as-is,
+    so prepend the base scheme first.
+    """
+    value = str(value).strip()
+    if value.startswith("//"):
+        scheme = urllib.parse.urlparse(base).scheme or "https"
+        value = f"{scheme}:{value}"
+    return urljoin(base, value)
+
+
+# ---------------------------------------------------------------------------
+# Tolerant flashvars parser
+# ---------------------------------------------------------------------------
+
+
+def _skip_js_string(text, index):
+    quote = text[index]
+    index += 1
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == quote:
+            return index + 1
+        index += 1
+    return index
+
+
+def _parse_js_string(text, index):
+    quote = text[index]
+    index += 1
+    out = []
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text):
+            escaped = text[index + 1]
+            replacements = {
+                "n": "\n",
+                "r": "\r",
+                "t": "\t",
+                "b": "\b",
+                "f": "\f",
+                "v": "\v",
+                "0": "\0",
+                "\n": "",
+            }
+            if escaped in replacements:
+                out.append(replacements[escaped])
+                index += 2
+            elif escaped == "x" and index + 3 < len(text):
+                try:
+                    out.append(chr(int(text[index + 2 : index + 4], 16)))
+                except ValueError:
+                    out.append(escaped)
+                index += 4
+            elif escaped == "u" and index + 5 < len(text):
+                try:
+                    out.append(chr(int(text[index + 2 : index + 6], 16)))
+                except ValueError:
+                    out.append(escaped)
+                index += 6
+            else:
+                out.append(escaped)
+                index += 2
+        elif char == quote:
+            return "".join(out), index + 1
+        else:
+            out.append(char)
+            index += 1
+    return "".join(out), index
+
+
+def _skip_ws(text, index):
+    while index < len(text):
+        if text[index].isspace():
+            index += 1
+        elif text.startswith("//", index):
+            newline = text.find("\n", index + 2)
+            if newline < 0:
+                return len(text)
+            index = newline + 1
+        elif text.startswith("/*", index):
+            end = text.find("*/", index + 2)
+            if end < 0:
+                return len(text)
+            index = end + 2
+        else:
+            break
+    return index
+
+
+def _skip_expression(text, index):
+    """Skip a JavaScript expression up to the next top-level comma/brace."""
+    depth = 0
+    while index < len(text):
+        char = text[index]
+        if char in "\"'":
+            index = _skip_js_string(text, index)
+            continue
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            if depth == 0:
+                return index
+            depth -= 1
+        elif char == "," and depth == 0:
+            return index
+        index += 1
+    return index
+
+
+def _parse_js_value(text, index):
+    index = _skip_ws(text, index)
+    if index >= len(text):
+        return _SKIP, index
+
+    char = text[index]
+    if char in "\"'":
+        value, index = _parse_js_string(text, index)
+        after = _skip_ws(text, index)
+        if after < len(text) and (
+            text[after] in "+-*/%&|^?(["
+            or text.startswith(("//", "/*"), after)
+        ):
+            return _SKIP, _skip_expression(text, after)
+        return value, index
+
+    if char in "[{":
+        return _SKIP, _skip_expression(text, index)
+
+    number = re.match(
+        r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?",
+        text[index:],
+    )
+    if number:
+        raw = number.group(0)
+        after = _skip_ws(text, index + len(raw))
+        if after < len(text) and text[after] in "+-*/%&|^?([":
+            return _SKIP, _skip_expression(text, after)
+        try:
+            value = int(raw) if re.fullmatch(r"-?\d+", raw) else float(raw)
+        except ValueError:
+            value = raw
+        return value, index + len(raw)
+
+    for literal, value in (("true", True), ("false", False), ("null", None)):
+        if text.startswith(literal, index):
+            after = index + len(literal)
+            if after >= len(text) or not (
+                text[after].isalnum() or text[after] in "_$"
+            ):
+                return value, after
+
+    return _SKIP, _skip_expression(text, index)
+
+
+def _parse_flashvars(block):
+    """Parse a KVS flashvars object into a dict of scalar values.
+
+    The input may include the surrounding ``{...}`` braces. Fields whose value
+    is a JavaScript expression are skipped rather than treated as an error.
+    """
+    block = block.strip()
+    if block.startswith("{") and block.endswith("}"):
+        block = block[1:-1]
+
+    data = {}
+    index = 0
+    length = len(block)
+    while index < length:
+        index = _skip_ws(block, index)
+        if index >= length:
+            break
+
+        if block[index] in "\"'":
+            key, index = _parse_js_string(block, index)
+        else:
+            key_match = re.match(r"[A-Za-z_$][\w$]*", block[index:])
+            if not key_match:
+                index = _skip_expression(block, index)
+                if index < length and block[index] == ",":
+                    index += 1
+                continue
+            key = key_match.group(0)
+            index += len(key)
+
+        index = _skip_ws(block, index)
+        if index >= length or block[index] != ":":
+            index = _skip_expression(block, index)
+            if index < length and block[index] == ",":
+                index += 1
+            continue
+
+        value, index = _parse_js_value(block, index + 1)
+        if value is not _SKIP:
+            data[key] = value
+
+        index = _skip_ws(block, index)
+        if index < length and block[index] == ",":
+            index += 1
+        elif index < length:
+            index = _skip_expression(block, index)
+            if index < length and block[index] == ",":
+                index += 1
+
+    return data
+
+
+def _extract_balanced(text, start):
+    """Return the ``{...}`` block starting at ``start``, strings respected."""
+    depth = 0
+    index = start
+    while index < len(text):
+        char = text[index]
+        if char in "\"'":
+            index = _skip_js_string(text, index)
+            continue
+        if text.startswith("//", index):
+            newline = text.find("\n", index + 2)
+            if newline < 0:
+                return None
+            index = newline + 1
+            continue
+        if text.startswith("/*", index):
+            end = text.find("*/", index + 2)
+            if end < 0:
+                return None
+            index = end + 2
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start : index + 1]
+        index += 1
+    return None
+
+
+def _find_flashvars(webpage):
+    best = None
+    best_score = -1
+    for match in re.finditer(
+            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
+            webpage):
+        block = _extract_balanced(webpage, match.end() - 1)
+        if not block:
+            continue
+        parsed = _parse_flashvars(block)
+        score = sum(
+            1 for key in parsed
+            if re.fullmatch(r"video_(?:url|alt_url\d*)", str(key)))
+        if score > best_score:
+            best, best_score = parsed, score
+    return best
+
+
+def _canonical_url(webpage, fallback):
+    for tag in re.findall(r"<link\b[^>]*>", webpage, re.I):
+        if re.search(r"\brel\s*=\s*[\"']?canonical\b", tag, re.I):
+            href = re.search(
+                r"\bhref\s*=\s*[\"']([^\"']+)[\"']", tag, re.I
+            )
+            if href:
+                return _absolute_url(fallback, href.group(1))
+    return fallback
+
+
+# ---------------------------------------------------------------------------
+# Extractor base
+# ---------------------------------------------------------------------------
+
+
+class _KvsTubeIE(InfoExtractor):
+    _SITE = None
+    _VALID_URL = None
+
+    # Set to True for sites whose player configuration comes from
+    # ``/api/json/video/...`` instead of a flashvars block.
+    _USE_JSON_API = False
+    _JSON_API_FALLBACK = False
+    _VIDEO_PATH = "videos"
+
+    # Optional site-specific page patterns. Both must expose a named group
+    # called ``uploader``/``duration`` respectively.
+    _UPLOADER_RE = None
+    _DURATION_RE = None
+
+    # OpenGraph descriptions that are just site boilerplate.
+    _GENERIC_DESCRIPTIONS = frozenset()
+
+    # -- classic flashvars mode ------------------------------------------------
+
+    def _real_extract(self, url):
+        if self._USE_JSON_API:
+            return self._extract_json_api(url)
+
+        url_id = self._match_id(url)
+        webpage = self._download_webpage(url, url_id)
+        flashvars = _find_flashvars(webpage)
+        if flashvars is None:
+            if self._JSON_API_FALLBACK:
+                return self._extract_json_api(url)
+            raise ExtractorError(
+                "Unable to extract flashvars from the video page",
+                expected=True,
+            )
+        return self._extract_flashvars_info(url, url_id, webpage, flashvars)
+
+    def _extract_flashvars_info(self, url, url_id, webpage, flashvars):
+        video_id = str(flashvars.get("video_id") or url_id)
+        webpage_url = _canonical_url(webpage, url)
+
+        title = _clean_text(flashvars.get("video_title"))
+        if not title:
+            title = self._og_search_title(webpage) or self._html_extract_title(
+                webpage
+            )
+        title = title or f"Video {video_id}"
+
+        formats = self._flashvars_formats(flashvars, webpage_url)
+        if not formats:
+            raise ExtractorError(
+                "No downloadable video files found in flashvars",
+                expected=True,
+            )
+
+        thumbnail = _clean_text(
+            _first_value(
+                flashvars,
+                (
+                    "preview_url",
+                    "poster",
+                    "poster_url",
+                    "thumbnail",
+                    "thumbnail_url",
+                    "thumb",
+                    "image_url",
+                    "preview_url1",
+                ),
+            )
+        )
+        if not thumbnail:
+            thumbnail = self._og_search_thumbnail(webpage)
+        if thumbnail:
+            thumbnail = _absolute_url(webpage_url, thumbnail)
+
+        duration = _parse_duration(
+            _first_value(flashvars, ("duration", "video_duration", "length"))
+        )
+        if not duration:
+            duration = _parse_duration(
+                self._html_search_meta(
+                    ("video:duration", "og:video:duration"),
+                    webpage,
+                    default=None,
+                )
+            )
+        if not duration and self._DURATION_RE:
+            match = re.search(self._DURATION_RE, webpage, re.S | re.I)
+            if match:
+                groups = match.groupdict()
+                duration = _parse_duration(
+                    groups.get("duration")
+                    or (match.group(1) if match.groups() else None)
+                )
+
+        upload_date = _upload_date(
+            _first_value(
+                flashvars, ("video_date", "date", "post_date", "release_date")
+            )
+        )
+        if not upload_date:
+            upload_date = _upload_date(
+                self._html_search_meta(
+                    ("video:release_date", "og:video:release_date"),
+                    webpage,
+                    default=None,
+                )
+            )
+        if not upload_date:
+            published = re.search(
+                r'"datePublished"\s*:\s*"([^"]+)"', webpage
+            )
+            if published:
+                upload_date = _upload_date(published.group(1))
+
+        description = _clean_text(
+            _first_value(flashvars, ("video_description", "description"))
+        )
+        if not description:
+            description = _clean_text(
+                self._og_search_description(webpage, default=None))
+        if not description:
+            description = _clean_text(
+                self._html_search_meta("description", webpage, default=None)
+            )
+        if description and description.casefold() in self._GENERIC_DESCRIPTIONS:
+            description = None
+        if description and self._SITE == "sleazyneasy.com" and re.match(
+                r"(?i)^watch\s.+?\s+porn movie at sleazyneasy", description):
+            description = None
+
+        categories = _split_list(
+            _first_value(flashvars, ("video_categories", "categories"))
+        )
+        tags = _split_list(flashvars.get("video_tags"))
+        if not tags and "video_tags" not in flashvars:
+            tags = _split_list(
+                self._html_search_meta("keywords", webpage, default=None)
+            )
+
+        cast = _split_list(flashvars.get("video_models"))
+        if not cast:
+            actor = self._og_search_property(
+                "video:actor", webpage, default=None
+            )
+            cast = _split_list(actor)
+
+        uploader = None
+        if self._UPLOADER_RE:
+            match = re.search(self._UPLOADER_RE, webpage, re.S | re.I)
+            if match:
+                groups = match.groupdict()
+                uploader = _clean_text(
+                    groups.get("uploader")
+                    or (match.group(1) if match.groups() else None)
+                )
+
+        info = {
+            "id": video_id,
+            "title": title,
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": webpage_url,
+        }
+        if thumbnail:
+            info["thumbnail"] = thumbnail
+        if duration:
+            info["duration"] = duration
+        if upload_date:
+            info["upload_date"] = upload_date
+        if description:
+            info["description"] = description
+        if categories:
+            info["categories"] = categories
+        if tags:
+            info["tags"] = tags
+        if cast:
+            info["cast"] = cast
+        if uploader:
+            info["uploader"] = uploader
+        return info
+
+    def _flashvars_formats(self, flashvars, page_url):
+        license_code = flashvars.get("license_code")
+        url_keys = [
+            key
+            for key in flashvars
+            if re.fullmatch(r"video_(?:url|alt_url\d*)", str(key))
+        ]
+
+        formats = []
+        seen_urls = set()
+        for key in url_keys:
+            raw_url = flashvars.get(key)
+            if not isinstance(raw_url, str) or not raw_url.strip():
+                continue
+            redirect = str(flashvars.get(f"{key}_redirect") or "").casefold()
+            if redirect in {"1", "true", "yes"}:
+                # KVS uses a redirect URL for an HD option that is handed to
+                # the page player rather than a direct media file.
+                continue
+
+            raw_url = _kvs_get_real_url(raw_url.strip(), license_code)
+            format_url = _absolute_url(page_url, raw_url)
+            if not format_url.startswith(("http://", "https://")):
+                continue
+            if format_url in seen_urls:
+                continue
+            seen_urls.add(format_url)
+
+            label = _clean_text(flashvars.get(f"{key}_text"))
+            format_id = label
+            if not format_id:
+                resolution = parse_resolution(format_url)
+                if resolution.get("height"):
+                    format_id = f"{resolution['height']}p"
+            format_id = format_id or key
+
+            postfix = _clean_text(flashvars.get("postfix"))
+            ext = determine_ext(postfix) if postfix else "unknown_video"
+            if ext == "unknown_video":
+                ext = determine_ext(format_url)
+            if ext == "unknown_video":
+                ext = "mp4"
+
+            fmt = {
+                "url": format_url,
+                "format_id": format_id,
+                "ext": ext,
+                "http_headers": {"Referer": page_url},
+            }
+            resolution = parse_resolution(label) or parse_resolution(format_url)
+            if resolution:
+                fmt.update(resolution)
+            if not fmt.get("height"):
+                fmt.setdefault("quality", 1)
+            formats.append(fmt)
+        return formats
+
+    # -- JSON API mode ---------------------------------------------------------
+
+    def _extract_json_api(self, url):
+        video_id = self._match_id(url)
+        site = self._SITE
+        base = f"https://{site}"
+
+        try:
+            video_id_int = int(video_id)
+        except (TypeError, ValueError):
+            raise ExtractorError(
+                f"Invalid numeric video id: {video_id}", expected=True
+            )
+
+        bucket_m = (video_id_int // 1_000_000) * 1_000_000
+        bucket_k = (video_id_int // 1_000) * 1_000
+
+        data = self._download_json(
+            f"{base}/api/json/video/86400/{bucket_m}/{bucket_k}/{video_id}.json",
+            video_id,
+            note="Downloading video metadata",
+            headers={"Referer": f"{base}/"},
+        )
+        video = data.get("video") if isinstance(data, dict) else None
+        if not isinstance(video, dict):
+            raise ExtractorError(
+                "Unable to extract video metadata", expected=True
+            )
+
+        directory = str(video.get("dir") or "").strip("/")
+        page_url = (
+            f"{base}/{self._VIDEO_PATH}/{video_id}/{directory}/"
+            if directory
+            else f"{base}/{self._VIDEO_PATH}/{video_id}/"
+        )
+
+        files = self._download_json(
+            f"{base}/api/videofile.php?video_id={video_id}&lifetime=86400000",
+            video_id,
+            note="Downloading video file info",
+            headers={"Referer": page_url},
+        )
+        if isinstance(files, dict):
+            if files.get("error"):
+                raise ExtractorError(
+                    f"Site returned an error: {files['error']}",
+                    expected=True,
+                )
+            files = files.get("files") or []
+
+        formats = []
+        for index, item in enumerate(files):
+            if not isinstance(item, dict):
+                continue
+
+            decoded = _decode_video_url(item.get("video_url"))
+            if not decoded:
+                continue
+
+            format_url = _absolute_url(f"{base}/", decoded)
+            raw_format = str(item.get("format") or "").lstrip(".")
+            ext = raw_format or determine_ext(format_url) or "mp4"
+            format_id = ext if index == 0 else f"{ext}-{index}"
+
+            fmt = {
+                "url": format_url,
+                "ext": ext,
+                "format_id": format_id,
+                "http_headers": {"Referer": page_url},
+            }
+            resolution = parse_resolution(
+                str(video.get("file_dimensions") or "")
+            )
+            if resolution:
+                fmt.update(resolution)
+            formats.append(fmt)
+
+        if not formats:
+            raise ExtractorError(
+                "No downloadable video files found", expected=True
+            )
+
+        channel = video.get("channel")
+        uploader = None
+        if isinstance(channel, dict):
+            uploader = _clean_text(channel.get("title"))
+            if uploader and uploader.casefold() == "get full video":
+                uploader = None
+
+        info = {
+            "id": str(video_id),
+            "title": _clean_text(video.get("title")) or f"Video {video_id}",
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": page_url,
+        }
+        thumbnail = _first_value(video, ("thumb", "thumbsrc"))
+        if thumbnail:
+            info["thumbnail"] = _absolute_url(page_url, str(thumbnail))
+        if video.get("description"):
+            info["description"] = _clean_text(video.get("description"))
+        duration = _parse_duration(video.get("duration"))
+        if duration:
+            info["duration"] = duration
+        upload_date = _upload_date(video.get("post_date"))
+        if upload_date:
+            info["upload_date"] = upload_date
+        categories = _split_list(video.get("categories"))
+        if categories:
+            info["categories"] = categories
+        tags = _split_list(video.get("tags"))
+        if tags:
+            info["tags"] = tags
+        cast = _split_list(video.get("models"))
+        if cast:
+            info["cast"] = cast
+        if uploader:
+            info["uploader"] = uploader
+        return info
+
+
+# ---------------------------------------------------------------------------
+# Site classes
+# ---------------------------------------------------------------------------
+
+
+class BabesTubeIE(_KvsTubeIE):
+    _SITE = "babestube.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?babestube\.com/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.babestube.com/videos/290372/"
+                "natalie-the-gorgeous-stepmom-can-t-resist-her-stepson-s-"
+                "big-cock-in-anal-pov/"
+            ),
+            "info_dict": {
+                "id": "290372",
+                "title": (
+                    "Natalie, the gorgeous stepmom, can't resist her "
+                    "stepson's big cock in anal POV"
+                ),
+                "ext": "mp4",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.babestube.com/embed/290372",
+            "only_matching": True,
+        },
+    ]
+
+
+class PornGemIE(_KvsTubeIE):
+    _SITE = "porngem.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?porngem\.com/"
+        r"(?:videos/[^/?#]+-|embed/)(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.porngem.com/videos/"
+                "stimulant-ultra-cutie-loves-xxx-bang-out-136764/"
+            ),
+            "info_dict": {
+                "id": "136764",
+                "title": "Stimulant ultra-cutie loves xxx bang-out",
+                "ext": "mp4",
+                "duration": 316,
+                "upload_date": "20200226",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.porngem.com/embed/136764",
+            "only_matching": True,
+        },
+    ]
+
+
+class PorntrexIE(_KvsTubeIE):
+    _SITE = "porntrex.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?porntrex\.com/(?:video|embed)/(?P<id>\d+)"
+    )
+    _UPLOADER_RE = (
+        r"Published by\s*<div class=\"block-user\">\s*"
+        r"<div class=\"username\">\s*<a[^>]*>(?P<uploader>[^<]+)</a>"
+    )
+    _DURATION_RE = (
+        r"fa-clock-o[^>]*>\s*</i>\s*<em[^>]*>(?P<duration>[^<]+)</em>"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.porntrex.com/video/3427437/blonde-babe8"
+            ),
+            "info_dict": {
+                "id": "3427437",
+                "title": "blonde babe 6",
+                "ext": "mp4",
+                "duration": 2032,
+                "age_limit": 18,
+                "uploader": "EdwardPierce1999",
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://porntrex.com/embed/3427437",
+            "only_matching": True,
+        },
+    ]
+
+
+class XozillaIE(_KvsTubeIE):
+    _SITE = "xozilla.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?xozilla\.com/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _UPLOADER_RE = (
+        r"Presented by:\s*<span>(?P<uploader>[^<]+)</span>"
+    )
+    _DURATION_RE = r"Duration:\s*<em>(?P<duration>[^<]+)</em>"
+    _GENERIC_DESCRIPTIONS = frozenset(
+        {"xozilla hd free porn videos and sex movies"}
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.xozilla.com/videos/847306/"
+                "realityjunkies-my-naughty-stepsister-2-scene-1-"
+                "wake-up-call-1-gianna-gem/"
+            ),
+            "info_dict": {
+                "id": "847306",
+                "title": (
+                    "RealityJunkies - My Naughty Stepsister 2 Scene 1 - "
+                    "Wake Up Call! 1 - Gianna Gem"
+                ),
+                "ext": "mp4",
+                "duration": 900,
+                "age_limit": 18,
+                "uploader": "RealityJunkies",
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://xozilla.com/embed/847306",
+            "only_matching": True,
+        },
+    ]
+
+
+class SexVidIE(_KvsTubeIE):
+    _SITE = "sexvid.xxx"
+    # SexVid uses slug-only URLs. The numeric video id lives in flashvars.
+    # To cover a mirror from the same player family (rat.xxx, pornid.xxx,
+    # hdtube.porn, zbporn.com) add its host to the alternation below.
+    _VALID_URL = (
+        r"https?://(?:www\.)?sexvid\.xxx/(?P<id>[^/?#]+?\.html)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.sexvid.xxx/"
+                "hot-video-with-the-busty-arabian-porn-slut-"
+                "mia-khalifa.html"
+            ),
+            "info_dict": {
+                "id": "92390",
+                "title": (
+                    "Hot video with the busty Arabian porn slut "
+                    "Mia Khalifa"
+                ),
+                "ext": "mp4",
+                "duration": 424,
+                "upload_date": "20250107",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": (
+                "https://sexvid.xxx/"
+                "hot-video-with-the-busty-arabian-porn-slut-"
+                "mia-khalifa.html"
+            ),
+            "only_matching": True,
+        },
+    ]
+
+class SleazyneasyIE(_KvsTubeIE):
+    _SITE = "sleazyneasy.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?sleazyneasy\.com/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.sleazyneasy.com/videos/3287196/"
+                "18-yo-red-headed-pervy-nurse-treats-her-elderly-patient-"
+                "with-her-mouth-and-ass/"
+            ),
+            "info_dict": {
+                "id": "3287196",
+                "title": (
+                    "18-yo Red-headed Pervy Nurse treats her Elderly "
+                    "Patient with her Mouth and Ass"
+                ),
+                "ext": "mp4",
+                "duration": 392,
+                "upload_date": "20261023",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.sleazyneasy.com/embed/3287196",
+            "only_matching": True,
+        },
+    ]
+
+class RatXxxIE(_KvsTubeIE):
+    _SITE = "rat.xxx"
+    _VALID_URL = (
+        r"https?://(?:www\.)?rat\.xxx/videos/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.rat.xxx/videos/52557/"
+                "this-recording-of-indian-couple-fucking-spreads-online/"
+            ),
+            "info_dict": {
+                "id": "52557",
+                "title": (
+                    "This recording of Indian couple fucking spreads online"
+                ),
+                "ext": "mp4",
+                "duration": 296,
+                "upload_date": "20260901",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+class BDSMholeIE(_KvsTubeIE):
+    _SITE = "bdsmhole.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?bdsmhole\.com/"
+        r"(?:video/(?P<id>[^/?#]+)|embed/\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.bdsmhole.com/video/"
+                "sisters-in-sexual-slavehood/"
+            ),
+            "info_dict": {
+                "id": "11121",
+                "title": "Sisters in Sexual Slavehood",
+                "ext": "mp4",
+                "duration": 4643,
+                "upload_date": "20251118",
+                "age_limit": 18,
+                "uploader": "Families Tied",
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.bdsmhole.com/embed/11121",
+            "only_matching": True,
+        },
+    ]
+
+    @classmethod
+    def _match_id(cls, url):
+        match = re.search(r"/embed/(\d+)", url)
+        if match:
+            return match.group(1)
+        return super()._match_id(url)
+
+    def _extract_flashvars_info(self, url, url_id, webpage, flashvars):
+        info = super()._extract_flashvars_info(
+            url, url_id, webpage, flashvars)
+        base = info.get("webpage_url") or url
+
+        def datalist(title):
+            return re.search(
+                rf'<div class="datalist_title">\s*{re.escape(title)}\s*'
+                r'</div>\s*<div class="datalist_content">(.*?)</div>',
+                webpage, re.S | re.I)
+
+        block = datalist("Pornstars")
+        if block:
+            cast = []
+            for match in re.finditer(
+                    r'<a\b[^>]*href="/pornstar/[^"]+"[^>]*>(.*?)</a>',
+                    block.group(1), re.S | re.I):
+                name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(1)))
+                if name:
+                    cast.append(name)
+            if cast:
+                info["cast"] = list(dict.fromkeys(cast))
+
+        studio = datalist("Channel")
+        if studio:
+            match = re.search(
+                r'<a\b[^>]*href="([^"]*/studio/[^"]+)"[^>]*>(.*?)</a>',
+                studio.group(1), re.S | re.I)
+            if match:
+                name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+                if name:
+                    info["uploader"] = name
+                    info["uploader_url"] = urljoin(base, match.group(1))
+
+        tags_block = datalist("Tags")
+        if tags_block:
+            tags = []
+            for match in re.finditer(
+                    r'<a\b[^>]*href="/tag/[^"]+"[^>]*>(.*?)</a>',
+                    tags_block.group(1), re.S | re.I):
+                name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(1)))
+                if name:
+                    tags.append(name)
+            if tags:
+                info["tags"] = list(dict.fromkeys(tags))
+
+        if not info.get("upload_date"):
+            date = self._html_search_meta(
+                ("ya:ovs:upload_date",), webpage, default=None)
+            if date:
+                info["upload_date"] = _upload_date(date)
+        return info
+
+
+class TrahKinoIE(_KvsTubeIE):
+    _SITE = "trahkino.cc"
+    _VALID_URL = (
+        r"https?://(?:www\.)?trahkino\.(?:cc|net)/video/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": "https://trahkino.cc/video/469406/",
+            "info_dict": {
+                "id": "469406",
+                "title": (
+                    "The table held up, but she didn't\u2014she came a minute "
+                    "later"
+                ),
+                "ext": "mp4",
+                "duration": 2159,
+                "upload_date": "20260702",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+

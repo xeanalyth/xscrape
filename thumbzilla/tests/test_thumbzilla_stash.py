@@ -1,0 +1,84 @@
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import thumbzilla_scraper as tz  # noqa: E402
+
+VIDEO_HTML = """
+<html><head>
+<link rel="canonical" href="https://www.thumbzilla.com/watch/314883491/">
+<meta property="og:title" content="Pool Party Scene">
+<meta property="video:duration" content="979">
+<title>Pool Party Scene</title>
+<script type="application/ld+json">
+{"@context":"http://schema.org","@graph":[
+ {"@type":"ImageObject","author":"MofosNetwork","datePublished":"2026-12-06T12:06:52+00:00",
+  "contentUrl":"https://cdn.example/video.mp4"},
+ {"@type":"VideoObject","name":"Pool Party Scene","description":"Watch Pool Party Scene online on Thumbzilla.com. Generic.",
+  "thumbnailUrl":"https://cdn.example/thumb.jpg","uploadDate":"2026-12-06T12:06:52+00:00",
+  "duration":"PT979S","embedUrl":"https://www.thumbzilla.com/embed/314883491/"}
+]}
+</script></head><body>
+<a class="button bubble-button bubble-porntag tm_carousel_tag" href="/pornstar/chloe-marie/">Chloe Marie</a>
+<a class="button bubble-button bubble-porntag categories-tags tm_carousel_tag" href="/category/bigass/">Big Ass</a>
+<a class="button bubble-button bubble-porntag tm_carousel_tag" href="/porntags/pool-party/">Pool Party</a>
+</body></html>
+"""
+
+SEARCH_HTML = """
+<article class="video-box" data-video-id="314883491" data-uploader-name="MofosNetwork">
+  <a href="/watch/314883491/"><img data-src="https://cdn.example/thumb.jpg" alt="Pool Party Scene"></a>
+  <a class="video-title-text" href="/watch/314883491/"><span>Pool Party Scene</span></a>
+  <div class="video-duration"><span>16:19</span></div>
+</article>
+"""
+
+
+def test_video_id_from_urls():
+    assert tz.video_id_from("https://www.thumbzilla.com/watch/314883491/") == "314883491"
+    assert tz.video_id_from("https://www.thumbzilla.com/embed/314883491/") == "314883491"
+    assert tz.video_id_from("314883491") == "314883491"
+
+
+def test_parse_scene():
+    scene = tz.parse_scene(VIDEO_HTML, "https://www.thumbzilla.com/watch/314883491/")
+    assert scene["title"] == "Pool Party Scene"
+    assert scene["code"] == "314883491"
+    assert scene["date"] == "2026-12-06"
+    assert scene["duration"] == 979
+    assert scene["studio"] == {"name": "MofosNetwork"}
+    assert scene["performers"] == [{"name": "Chloe Marie"}]
+    assert {"name": "Big Ass"} in scene["tags"]
+    assert {"name": "Pool Party"} in scene["tags"]
+    assert "details" not in scene
+
+
+def test_parse_scene_list():
+    scenes = tz.parse_scene_list(SEARCH_HTML)
+    assert scenes == [{
+        "title": "Pool Party Scene",
+        "url": "https://www.thumbzilla.com/watch/314883491/",
+        "image": "https://cdn.example/thumb.jpg",
+        "duration": 979,
+        "studio": {"name": "MofosNetwork"},
+    }]
+
+
+def test_clean_title_strips_site_and_resolution():
+    assert tz.clean_title("Pool Party Scene - Thumbzilla.com - 1080p.mp4") == (
+        "Pool Party Scene"
+    )
+
+
+def test_manifest_version_matches_files():
+    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
+    files = re.findall(r"^- (\S+)$", manifest, re.M)
+    digest = hashlib.sha256()
+    for name in files:
+        digest.update((ROOT / name).read_bytes())
+    assert f"version: {digest.hexdigest()[:8]}" in manifest

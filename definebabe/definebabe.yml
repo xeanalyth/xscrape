@@ -1,0 +1,283 @@
+name: DefineBabe
+
+# DefineBabe is server-rendered HTML. Scene pages expose Open Graph metadata
+# plus an "About" list (paysite, pornstars, tags); model pages expose a short
+# profile. This file is the pure-XPath scraper and is the recommended install.
+#
+# The optional definebabe-script.yml + definebabe_scraper.py alternative adds
+# scene duration and performerByFragment. Install only one of the two YAML
+# files: they declare the same URLs and Stash will report a conflict.
+
+sceneByURL:
+  - action: scrapeXPath
+    url:
+      - definebabe.com/video/
+    scraper: sceneScraper
+
+# Stash calls this with the URL chosen from the "Scrape by name" results.
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - definebabe_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - definebabe_scraper.py
+    - --stash
+    - sceneByName
+
+# File scraping. Downloaders often append the site name and "XXX Videos", so
+# strip those and percent-encode reserved characters before searching.
+sceneByFragment:
+  action: scrapeXPath
+  queryURL: 'https://www.definebabe.com/search/?q={filename}'
+  queryURLReplace:
+    filename:
+      - regex: '(?i)\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\bdefinebabe\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*'
+        with: ' '
+      - regex: '(?i)\s*[\(\[\{]*\s*xxx\s+videos?\b\s*[\)\]\}]*\s*'
+        with: ' '
+      - regex: '(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$'
+        with: ''
+      - regex: '\s+'
+        with: ' '
+      - regex: '^[\s\-–—_|:/]+|[\s\-–—_|:/]+$'
+        with: ''
+      - regex: '%'
+        with: '%25'
+      - regex: '\s+'
+        with: '%20'
+      - regex: '&'
+        with: '%26'
+      - regex: '\+'
+        with: '%2B'
+      - regex: '#'
+        with: '%23'
+      - regex: '\?'
+        with: '%3F'
+      - regex: '/'
+        with: '%2F'
+      - regex: '='
+        with: '%3D'
+  scraper: sceneFirst
+
+performerByURL:
+  - action: scrapeXPath
+    url:
+      - definebabe.com/models/
+    scraper: performerScraper
+
+performerByName:
+  action: scrapeXPath
+  queryURL: 'https://www.definebabe.com/search/?q={}'
+  scraper: performerSearch
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.definebabe.com/'
+
+xPathScrapers:
+  sceneScraper:
+    scene:
+      Title: '//meta[@property="og:title"]/@content'
+      Details:
+        selector: '//meta[@property="og:description"]/@content'
+        postProcess:
+          - replace:
+              - regex: '\s*/\s*DefineBabe\.com\s*$'
+                with: ''
+      Date:
+        selector: '//meta[@property="og:video:release_date"]/@content'
+        postProcess:
+          - replace:
+              - regex: '^0000-00-00.*$'
+                with: ''
+          - parseDate: '2006-01-02 15:04:05'
+      Image:
+        selector: '//meta[@property="og:image"]/@content'
+        postProcess:
+          - replace:
+              - regex: '^//'
+                with: 'https://'
+      URL: '//link[@rel="canonical"]/@href'
+      Studio:
+        Name: '//li[.//b[contains(., "Paysite")]]/a[contains(@href, "/reviews/")]'
+        URL:
+          selector: '//li[.//b[contains(., "Paysite")]]/a[contains(@href, "/reviews/")]/@href'
+          postProcess:
+            - replace:
+                - regex: '^/'
+                  with: 'https://www.definebabe.com/'
+      Performers:
+        Name: '//li[.//b[contains(., "Pornstars")]]/a[contains(@href, "/models/")]'
+        URL:
+          selector: '//li[.//b[contains(., "Pornstars")]]/a[contains(@href, "/models/")]/@href'
+          postProcess:
+            - replace:
+                - regex: '^/'
+                  with: 'https://www.definebabe.com/'
+      Tags:
+        Name: '//li[.//b[contains(., "Tags")]]/a[contains(@href, "/view/")]'
+
+  # Results list for "Scrape by name". Stash shows these, then calls
+  # sceneByQueryFragment with the chosen URL.
+  sceneSearch:
+    common:
+      $card: '//div[contains(@class, "models-videos__col")]'
+    scene:
+      Title: '$card//a[contains(@class, "js-video-load")]/@title'
+      URL:
+        selector: '$card//a[contains(@class, "js-video-load")]/@href'
+        postProcess:
+          - replace:
+              - regex: '^/'
+                with: 'https://www.definebabe.com/'
+      # No Image here: Stash downloads a thumbnail for every search result,
+      # which made name searches take ~55s through the proxy. The chosen
+      # result is fetched again by sceneByQueryFragment with its full image.
+      Performers:
+        Name: '$card//a[contains(@class, "tag_btn") and contains(@href, "/models/")]/u'
+
+  # First result for a filename / title search (sceneByFragment).
+  sceneFirst:
+    common:
+      $card: '//div[contains(@class, "models-videos__col")]'
+    scene:
+      Title: '($card//a[contains(@class, "js-video-load")]/@title)[1]'
+      URL:
+        selector: '($card//a[contains(@class, "js-video-load")]/@href)[1]'
+        postProcess:
+          - replace:
+              - regex: '^/'
+                with: 'https://www.definebabe.com/'
+      Image:
+        selector: '($card//img[contains(@class, "thumb")]/@src)[1]'
+        postProcess:
+          - replace:
+              - regex: '^//'
+                with: 'https://'
+
+  performerSearch:
+    common:
+      $card: '//div[contains(@class, "models-videos__col")]'
+      $model: '//div[contains(@class, "models-videos__col")]//a[contains(@class, "tag_btn") and contains(@href, "/models/")]'
+    performer:
+      Name: '$model/u'
+      URL:
+        selector: '$model/@href'
+        postProcess:
+          - replace:
+              - regex: '^/'
+                with: 'https://www.definebabe.com/'
+  performerScraper:
+    performer:
+      Name: '//h1[contains(@class, "post-h")]'
+      Image:
+        selector: '//div[contains(@class, "model-avatar")]//img/@src'
+        postProcess:
+          - replace:
+              - regex: '^//'
+                with: 'https://'
+      Aliases:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Aliases")]]/span'
+        postProcess:
+          - replace:
+              - regex: '(?i)^\s*unknown\s*$'
+                with: ''
+      Birthdate:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Born")]]/span'
+        postProcess:
+          - replace:
+              - regex: '\s*\(\d+\s*y\.o\.\)\s*$'
+                with: ''
+              - regex: '^January 1, 1960.*$'
+                with: ''
+          - parseDate: 'January 2, 2006'
+      Country:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Birthplace")]]/span'
+        postProcess:
+          - replace:
+              - regex: '(?i)^\s*unknown\s*$'
+                with: ''
+              - regex: '^.*,\s*'
+                with: ''
+          - map:
+              United States: US
+              United States of America: US
+              USA: US
+              Canada: CA
+              United Kingdom: GB
+              England: GB
+              Australia: AU
+              France: FR
+              Germany: DE
+              Italy: IT
+              Spain: ES
+              Brazil: BR
+              Japan: JP
+              Russia: RU
+              Ukraine: UA
+              Czech Republic: CZ
+              Czechia: CZ
+              Hungary: HU
+              Poland: PL
+              Romania: RO
+              Mexico: MX
+              Colombia: CO
+              Argentina: AR
+              Netherlands: NL
+              Sweden: SE
+              Norway: NO
+              Denmark: DK
+              Finland: FI
+              Switzerland: CH
+              Austria: AT
+              Ireland: IE
+              Portugal: PT
+              Greece: GR
+              Turkey: TR
+              India: IN
+              Philippines: PH
+              Thailand: TH
+              Vietnam: VN
+              South Africa: ZA
+      Height:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Height")]]/span'
+        postProcess:
+          - replace:
+              - regex: '(?i)^\s*unknown\s*$'
+                with: ''
+          - feetToCm: true
+      Weight:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Weight")]]/span'
+        postProcess:
+          - javascript: |
+              var kg = value.match(/(\d+(?:\.\d+)?)\s*kg/i);
+              if (kg) return kg[1];
+              var lb = value.match(/(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)/i);
+              if (lb) return String(Math.round(parseFloat(lb[1]) * 0.45359237));
+              return "";
+      Measurements:
+        selector: '//ul[contains(@class, "model-list")]/li[b[contains(., "Measurements")]]/span'
+        postProcess:
+          - replace:
+              - regex: '(?i)^\s*unknown\s*$'
+                with: ''
+      Details:
+        selector: '//div[contains(@class, "model-text")]//p'
+        concat: "\n"
+        postProcess:
+          - replace:
+              - regex: '(?i)^\s*bio coming soon\.\.\.\s*$'
+                with: ''
+      URL:
+        fixed: '{inputURL}'

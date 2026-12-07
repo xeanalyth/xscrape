@@ -1,0 +1,47 @@
+name: WapBold
+
+# WapBold publishes scene metadata as schema.org VideoObject JSON-LD.
+# Videos are XVideos embeds, so this package only scrapes scenes.
+
+sceneByURL:
+  - action: script
+    url:
+      - wapbold.com/download-sex-videos/
+      - wapbold.net/download-sex-videos/
+    script:
+      - python3
+      - wapbold_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - wapbold_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - wapbold_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - wapbold_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://wapbold.com/'

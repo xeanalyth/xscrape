@@ -1,0 +1,20 @@
+id: teen21
+name: Teen21
+metadata:
+  description: Scene and performer metadata for teen21.com (JSON API based).
+  performer_urls:
+  - teen21.com/model/
+  scene_urls:
+  - teen21.com/videos/
+  - teen21.com/video/
+  - teen21.com/embed/
+version: 4aa6f27a
+date: "2026-12-05 00:19:17"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- teen21.yml
+- teen21_scraper.py

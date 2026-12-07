@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xscrape-common"
+version = "0.1.0"
+description = "Shared runtime, parsing and Stash protocol helpers for xscrape"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "AGPL-3.0-or-later"}
+authors = [{name = "Xeanalyth Redbeard", email = "xeanalyth@gmail.com"}]
+dependencies = []
+
+[project.optional-dependencies]
+deps = ["requests", "lxml", "curl_cffi", "fastbencode"]
+
+[tool.setuptools]
+package-dir = {"" = "_xscrape_shared"}
+
+[tool.setuptools.packages.find]
+where = ["_xscrape_shared"]
+include = ["xscrape_common*"]

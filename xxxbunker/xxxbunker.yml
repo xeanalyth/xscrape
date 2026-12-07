@@ -1,0 +1,47 @@
+name: XXXBunker
+
+# XXXBunker scene pages publish schema.org VideoObject JSON-LD and point at a
+# separate /player/<id> page for the MP4 sources. Only scene actions are
+# provided; there is no per-performer catalogue.
+
+sceneByURL:
+  - action: script
+    url:
+      - xxxbunker.com/
+    script:
+      - python3
+      - xxxbunker_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - xxxbunker_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xxxbunker_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xxxbunker_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://xxxbunker.com/'

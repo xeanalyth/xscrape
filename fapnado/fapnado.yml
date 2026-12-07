@@ -1,0 +1,54 @@
+name: Fapnado
+
+# Fapnado exposes a schema.org VideoObject block plus an HTML metadata panel
+# with Models, Categories, Tags and Sponsored by links.  Keep
+# fapnado_scraper.py next to this file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - fapnado.xxx/videos/
+      - fapnado.com/videos/
+      - fapnado.xxx/embed/
+      - fapnado.com/embed/
+    script:
+      - python3
+      - fapnado_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../search-helper/search_images_scraper.py
+    - fapnado_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - fapnado_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - fapnado_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - fapnado.xxx/models/
+      - fapnado.com/models/
+    script:
+      - python3
+      - fapnado_scraper.py
+      - --stash
+      - performerByURL
