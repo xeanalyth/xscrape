@@ -61,8 +61,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     packages_dir = Path(args.packages_dir)
     zips = []
     for pid in sorted(catalog):
-        item_version = str((catalog[pid] or {}).get("version") or "")
-        zip_path = packages_dir / f"{pid}-{item_version}.zip"
+        zip_path = packages_dir / f"{pid}.zip"
         if not zip_path.is_file():
             print(f"error: missing zip for {pid}: {zip_path}", file=sys.stderr)
             return 1

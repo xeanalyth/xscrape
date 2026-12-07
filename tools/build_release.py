@@ -53,7 +53,7 @@ class Package:
 
     @property
     def zip_name(self) -> str:
-        return f"{self.pid}-{self.version}.zip"
+        return f"{self.pid}.zip"
 
 
 def load_config() -> Dict[str, Any]:
@@ -416,7 +416,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             files=[],
             requires=[str(value) for value in manifest.get("requires") or []])
     for pid, pkg in sorted(all_packages.items()):
-        wanted = package_dir / f"{pid}-{pkg.version}.zip"
+        wanted = package_dir / f"{pid}.zip"
         if wanted.is_file():
             zip_path = wanted
         else:
@@ -430,9 +430,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     continue
                 raise BuildError(f"no zip built for {pid}")
             zip_path = candidates[-1]
-        # Final version is embedded in the zip name.
-        version = zip_path.name[len(pid) + 1:-4]
-        pkg.version = version
+            version = zip_path.name[len(pid) + 1:-4]
+            pkg.version = version
         catalog[pid] = catalog_entry(
             config, pkg, zip_path, args.local, release_tag)
 
