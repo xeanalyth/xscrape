@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prune old xscrape GitHub releases with the gh CLI.
+"""Prune old xscrape collection releases.
 
-Keeps the latest N releases per package and never deletes a release referenced
-by the current catalog. Requires `gh auth login` or GH_TOKEN/GITHUB_TOKEN.
+Keeps the latest N collection releases and never deletes the release
+referenced by the current catalog. Requires gh authentication.
 """
 
 from __future__ import annotations
@@ -11,7 +11,6 @@ import argparse
 import json
 import subprocess
 import sys
-from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -42,25 +41,15 @@ def list_releases(repo: str) -> List[Dict[str, Any]]:
         raise RuntimeError("could not parse gh release list output") from exc
 
 
-def package_for_tag(tag: str, package_ids: List[str]) -> Optional[str]:
-    matches = [pid for pid in package_ids if tag.startswith(pid + "-")]
-    if not matches:
-        return None
-    return max(matches, key=len)
-
-
-def catalog_protected_tags(catalog_path: Path) -> set[str]:
+def current_tag(catalog_path: Path, prefix: str) -> Optional[str]:
     if not catalog_path.is_file():
-        return set()
+        return None
     try:
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     except ValueError:
-        return set()
-    return {
-        f"{pid}-{str((entry or {}).get('version') or '')}"
-        for pid, entry in (catalog or {}).items()
-        if (entry or {}).get("version")
-    }
+        return None
+    version = str((catalog.get("xscrape-all") or {}).get("version") or "")
+    return f"{prefix}{version}" if version else None
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -77,39 +66,25 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("error: --keep must be at least 1", file=sys.stderr)
         return 1
 
-    packages = build_release.discover_packages(config)
-    package_ids = sorted([*packages, "xscrape-all"], key=len, reverse=True)
-    protected = catalog_protected_tags(Path(args.catalog))
-    releases = list_releases(args.repo)
-    by_package: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    unknown = []
-    for release in releases:
-        tag = str(release.get("tagName") or "")
-        pid = package_for_tag(tag, package_ids)
-        if not pid:
-            unknown.append(tag)
-            continue
-        by_package[pid].append(release)
-    if unknown:
-        print("ignoring unrecognised tags:", ", ".join(sorted(unknown)[:20]),
-              file=sys.stderr)
-
+    prefix = str(release_config.get("tag_prefix", "v"))
+    protected = current_tag(Path(args.catalog), prefix)
+    releases = [
+        release for release in list_releases(args.repo)
+        if str(release.get("tagName") or "").startswith(prefix)
+    ]
+    releases.sort(key=lambda value: str(value.get("createdAt") or ""),
+                  reverse=True)
     to_delete = []
-    for pid, items in sorted(by_package.items()):
-        items.sort(key=lambda value: str(value.get("createdAt") or ""),
-                   reverse=True)
-        for release in items[args.keep:]:
-            tag = str(release.get("tagName") or "")
-            if tag in protected:
-                print(f"keeping protected catalog release {tag}")
-                continue
-            to_delete.append((pid, tag))
-
+    for release in releases[args.keep:]:
+        tag = str(release.get("tagName") or "")
+        if tag == protected:
+            print(f"keeping protected catalog release {tag}")
+            continue
+        to_delete.append(tag)
     if not to_delete:
         print("nothing to prune")
         return 0
-
-    for pid, tag in to_delete:
+    for tag in to_delete:
         print(f"{'would delete' if args.dry_run else 'deleting'} {tag}")
         if args.dry_run:
             continue

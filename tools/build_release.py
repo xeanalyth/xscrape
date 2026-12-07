@@ -219,12 +219,13 @@ def collection_version(packages: Dict[str, Package]) -> str:
 
 
 def build_xscrape_all(packages: Dict[str, Package], config: Dict[str, Any],
-                      output_dir: Path) -> Package:
+                      output_dir: Path,
+                      version: str = "") -> Package:
     requires = [
         pid for pid in sorted(packages)
         if pid != "xscrape-all"
     ]
-    version = collection_version(packages)
+    version = version or collection_version(packages)
     manifest = {
         "id": "xscrape-all",
         "name": "xscrape complete collection",
@@ -262,16 +263,18 @@ def build_xscrape_all(packages: Dict[str, Package], config: Dict[str, Any],
     return pkg
 
 
-def release_url(config: Dict[str, Any], pkg: Package) -> str:
+def release_url(config: Dict[str, Any], pkg: Package,
+                release_tag: str) -> str:
     release = config.get("release") or {}
     repo = release.get("repository") or "xeanalyth/xscrape"
     return (
         f"https://github.com/{repo}/releases/download/"
-        f"{pkg.pid}-{pkg.version}/{pkg.pid}.zip")
+        f"{release_tag}/{pkg.pid}.zip")
 
 
 def catalog_entry(config: Dict[str, Any], pkg: Package,
-                  zip_path: Path, local: bool = False) -> Dict[str, Any]:
+                  zip_path: Path, local: bool = False,
+                  release_tag: str = "") -> Dict[str, Any]:
     manifest = pkg.manifest
     metadata = manifest.get("metadata") or {}
     entry: Dict[str, Any] = {
@@ -281,7 +284,7 @@ def catalog_entry(config: Dict[str, Any], pkg: Package,
         "date": manifest.get("date") or "",
         "path": (
             f"packages/{zip_path.name}" if local
-            else release_url(config, pkg)),
+            else release_url(config, pkg, release_tag)),
         "sha256": sha256_file(zip_path),
         "requires": pkg.requires,
         "metadata": metadata,
@@ -364,6 +367,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         except ValueError:
             pass
     generated_all: Optional[Package] = None
+    collection = collection_version(packages)
+    if args.index_only:
+        existing_catalog_path = output / "catalog.json"
+        if existing_catalog_path.is_file():
+            try:
+                existing_all = json.loads(
+                    existing_catalog_path.read_text(encoding="utf-8"))
+                old = (existing_all.get("xscrape-all") or {}).get("version")
+                if old:
+                    collection = str(old)
+            except ValueError:
+                pass
+    release_config = config.get("release") or {}
+    release_tag = f"{release_config.get('tag_prefix', 'v')}{collection}"
 
     if not args.index_only:
         for pid in sorted(selected):
@@ -377,7 +394,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"built {shown}")
         if not args.dry_run:
             generated_all = build_xscrape_all(
-                packages, config, package_dir)
+                packages, config, package_dir, collection)
             print(f"built {generated_all.zip_name}")
 
     if args.dry_run:
@@ -416,7 +433,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         # Final version is embedded in the zip name.
         version = zip_path.name[len(pid) + 1:-4]
         pkg.version = version
-        catalog[pid] = catalog_entry(config, pkg, zip_path, args.local)
+        catalog[pid] = catalog_entry(
+            config, pkg, zip_path, args.local, release_tag)
 
     # xscrape-all must always include every published package, even when this
     # run only rebuilt a subset.

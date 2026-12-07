@@ -33,10 +33,16 @@ so Stash does not load duplicate scrapers.
 ## yt-dlp
 
 yt-dlp extractor plugins are distributed separately from the Stash packages.
-Use the provided post-install script to copy them to:
+Install them with:
 
-- the getdown plugin directory
-- `~/.config/yt-dlp/plugins`
+```bash
+python3 tools/install_ytdlp_plugins.py
+```
+
+By default this copies them to both:
+
+- `~/getdown/plugins/<package>/yt_dlp_plugins`
+- `~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`
 
 ## Dependencies
 
