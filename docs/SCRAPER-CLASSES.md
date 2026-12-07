@@ -22,11 +22,11 @@ Per-platform YT-DLP, Stash and query support is listed in
 
 | Class | Packages |
 | --- | ---: |
-| Aggregators | 50 |
+| Aggregators | 51 |
 | Studios | 9 |
 | Direct-to-Fan | 2 |
 | Utility | 3 |
-| **Total** | **64** |
+| **Total** | **65** |
 
 Local-only packages not counted above because they are not currently
 installed: `redtube` (Aggregator), `manporn` (Aggregator), `xredwap`
@@ -68,6 +68,7 @@ and ManyVids entries.
 | Pornhub | `pornhub` |
 | PornOne | `pornone` |
 | Porntrex | `porntrex` |
+| PornTry | `porntry` |
 | PornZog | `pornzog` |
 | PrivateHomeClips | `privatehomeclips` |
 | Qorno | `qorno` |

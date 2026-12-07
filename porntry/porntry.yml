@@ -1,0 +1,39 @@
+name: PornTry
+
+# PornTry is a KVS-style user-upload tube.  Video pages expose OpenGraph
+# metadata, a poster, model/category/site links and direct MP4 downloads.
+# Search result cards include title, thumbnail, duration and models.
+sceneByURL:
+  - action: script
+    url:
+      - porntry.com/videos/
+      - porntry.com/embed/
+    script:
+      - python3
+      - porntry_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - porntry_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - porntry_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - porntry_scraper.py
+    - --stash
+    - sceneByFragment

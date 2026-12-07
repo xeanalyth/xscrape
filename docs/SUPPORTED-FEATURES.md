@@ -54,6 +54,7 @@ Stash query columns map directly to Stash scraper action names.
 | PornMegaload | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
+| PornTry | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for porntry.com (KVS-style pages, models, categories and search cards). |
 | PornZog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornzog.com (HTML pages and partner players). |
 | PrivateHomeClips | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for privatehomeclips.com (KVS JSON API and search). |
 | PRNVIDS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for prnvids.com (VideoObject microdata and WordPress taxonomy). |

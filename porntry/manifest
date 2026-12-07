@@ -1,0 +1,15 @@
+id: porntry
+name: PornTry
+metadata:
+  description: Scene metadata for porntry.com (KVS-style pages, models, categories and search cards).
+  scene_urls:
+  - porntry.com/videos/
+  - porntry.com/embed/
+# First 8 characters of SHA-256(porntry.yml + porntry_scraper.py).
+version: d2a50763
+date: "2026-12-07 17:17:49"
+requires: []
+source_repository: ""
+files:
+- porntry.yml
+- porntry_scraper.py

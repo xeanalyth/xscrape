@@ -1,0 +1,47 @@
+# PornTry package
+
+Stash scene scraper for **porntry.com**.
+
+## What it extracts
+
+- title and code
+- poster image
+- performers from `/models/` links
+- categories/tags from `/categories/` links
+- site/studio when the page provides a non-empty Site link
+- search cards with title, duration, image and models
+
+PornTry video pages do not expose a useful date, description or target duration,
+so those fields are omitted rather than guessed.
+
+## URLs
+
+- Scenes: `https://www.porntry.com/videos/<id>/<hash>/`
+- Models: `https://www.porntry.com/models/<slug>/`
+- Search: `https://www.porntry.com/search/<query>/1/`
+
+## CLI
+
+```bash
+python3 porntry_scraper.py scene 'https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/'
+python3 porntry_scraper.py search "Lucianna Tahnee Rebel Girls"
+python3 porntry_scraper.py batch urls.txt --out scenes.jsonl
+```
+
+Stash mode:
+
+```bash
+echo '{"url":"https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/"}' \
+  | python3 porntry_scraper.py --stash sceneByURL
+```
+
+## Proxy
+
+`PORNTRY_PROXY`, then the standard `HTTPS_PROXY` / `HTTP_PROXY` /
+`ALL_PROXY` variables, upper or lower case.
+
+## Tests
+
+```bash
+python3 -m pytest porntry/tests -q
+```
