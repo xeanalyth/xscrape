@@ -20,8 +20,14 @@ The published package index is:
 https://xeanalyth.github.io/xscrape/index.yml
 ```
 
-Use Stash's package manager to install all packages from the source, or select
-individual site packages. Shared and family packages are installed
+Set the package source **local path** to `xscrape` so packages install under:
+
+```text
+<scrapers path>/xscrape/
+```
+
+Then use Stash's package manager to install all packages from the source, or
+select individual site packages. Shared and family packages are installed
 automatically as dependencies.
 
 Remove or disable older xscrape/community scraper directories before switching,
