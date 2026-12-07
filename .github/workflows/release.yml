@@ -1,8 +1,7 @@
 name: Release packages
 
+# Manual releases only. Run from Actions -> Release packages -> Run workflow.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
