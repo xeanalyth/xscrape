@@ -5,10 +5,10 @@ This tool works from manifests and package directories only. It does not talk
 to Stash or GitHub. Uploading zips to GitHub Releases is the CI workflow's job.
 
 Outputs (under dist/):
-    packages/<id>-<version>.zip
-    packages/xscrape-all-<version>.zip
+    packages/<id>.zip
     catalog.json
     index.yml
+    release-version.txt
 """
 
 from __future__ import annotations
@@ -218,51 +218,6 @@ def collection_version(packages: Dict[str, Package]) -> str:
     return f"0.1.{date}-{digest.hexdigest()[:8]}"
 
 
-def build_xscrape_all(packages: Dict[str, Package], config: Dict[str, Any],
-                      output_dir: Path,
-                      version: str = "") -> Package:
-    requires = [
-        pid for pid in sorted(packages)
-        if pid != "xscrape-all"
-    ]
-    version = version or collection_version(packages)
-    manifest = {
-        "id": "xscrape-all",
-        "name": "xscrape complete collection",
-        "metadata": {
-            "description": "Installs every published xscrape Stash scraper package.",
-        },
-        "version": version,
-        "date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
-        "requires": requires,
-        "source_repository": "",
-        "files": ["manifest"],
-    }
-    directory = DIST / "_generated" / "xscrape-all"
-    directory.mkdir(parents=True, exist_ok=True)
-    manifest_path = directory / "manifest"
-    if yaml is not None:
-        manifest_path.write_text(
-            yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
-    else:
-        manifest_path.write_text(
-            json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    pkg = Package(
-        directory=directory,
-        manifest=manifest,
-        pid="xscrape-all",
-        name=str(manifest["name"]),
-        version=version,
-        files=[manifest_path],
-        requires=requires,
-        is_generated=True,
-    )
-    build_zip(pkg, {**config, "build": {"include_license": True,
-                                        "include_requirements": False}},
-              output_dir)
-    return pkg
-
-
 def release_url(config: Dict[str, Any], pkg: Package,
                 release_tag: str) -> str:
     release = config.get("release") or {}
@@ -366,19 +321,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 catalog.update(existing)
         except ValueError:
             pass
-    generated_all: Optional[Package] = None
     collection = collection_version(packages)
-    if args.index_only:
-        existing_catalog_path = output / "catalog.json"
-        if existing_catalog_path.is_file():
-            try:
-                existing_all = json.loads(
-                    existing_catalog_path.read_text(encoding="utf-8"))
-                old = (existing_all.get("xscrape-all") or {}).get("version")
-                if old:
-                    collection = str(old)
-            except ValueError:
-                pass
     release_config = config.get("release") or {}
     release_tag = f"{release_config.get('tag_prefix', 'v')}{collection}"
 
@@ -392,10 +335,6 @@ def main(argv: Optional[List[str]] = None) -> int:
             shown = (zip_path.relative_to(ROOT)
                      if zip_path.is_relative_to(ROOT) else zip_path)
             print(f"built {shown}")
-        if not args.dry_run:
-            generated_all = build_xscrape_all(
-                packages, config, package_dir, collection)
-            print(f"built {generated_all.zip_name}")
 
     if args.dry_run:
         return 0
@@ -403,18 +342,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     # Build the catalog from the current zips, retaining entries for packages
     # not rebuilt in this run. --index-only expects the zips to already exist.
     all_packages = dict(packages)
-    if generated_all is not None:
-        all_packages["xscrape-all"] = generated_all
-    elif (output / "_generated" / "xscrape-all" / "manifest").is_file():
-        manifest = read_manifest(output / "_generated" / "xscrape-all")
-        all_packages["xscrape-all"] = Package(
-            directory=output / "_generated" / "xscrape-all",
-            manifest=manifest,
-            pid="xscrape-all",
-            name=str(manifest.get("name") or "xscrape complete collection"),
-            version=str(manifest.get("version") or ""),
-            files=[],
-            requires=[str(value) for value in manifest.get("requires") or []])
     for pid, pkg in sorted(all_packages.items()):
         wanted = package_dir / f"{pid}.zip"
         if wanted.is_file():
@@ -435,19 +362,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         catalog[pid] = catalog_entry(
             config, pkg, zip_path, args.local, release_tag)
 
-    # xscrape-all must always include every published package, even when this
-    # run only rebuilt a subset.
-    if "xscrape-all" in catalog:
-        catalog["xscrape-all"]["requires"] = [
-            pid for pid in sorted(packages) if pid != "xscrape-all"]
-
     output.mkdir(parents=True, exist_ok=True)
     (output / "catalog.json").write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     write_index(catalog, output / "index.yml")
+    (output / "release-version.txt").write_text(
+        collection + "\n", encoding="utf-8")
     print(f"wrote {output / 'catalog.json'}")
     print(f"wrote {output / 'index.yml'} ({len(catalog)} packages)")
+    print(f"release version: {collection}")
     return 0
 
 

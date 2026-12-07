@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/prune_releases.py \
-            --catalog dist/catalog.json \
+            --release-version-file dist/release-version.txt \
             --keep 5
 
       - name: Prepare Pages files

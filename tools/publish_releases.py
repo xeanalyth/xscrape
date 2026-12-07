@@ -2,7 +2,7 @@
 """Publish one xscrape GitHub Release containing every package zip.
 
 Release tag: <tag_prefix><collection-version>, e.g. v0.1.20261208-abcdef12.
-The collection version comes from the generated xscrape-all catalog entry.
+The collection version comes from dist/release-version.txt.
 """
 
 from __future__ import annotations
@@ -44,6 +44,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         "repository", "xeanalyth/xscrape"))
     parser.add_argument("--catalog", default=str(ROOT / "dist" / "catalog.json"))
     parser.add_argument("--packages-dir", default=str(ROOT / "dist" / "packages"))
+    parser.add_argument("--release-version-file",
+                        default=str(ROOT / "dist" / "release-version.txt"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -53,9 +55,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 1
     catalog: Dict[str, Any] = json.loads(
         catalog_path.read_text(encoding="utf-8"))
-    version = str((catalog.get("xscrape-all") or {}).get("version") or "")
+    version_path = Path(args.release_version_file)
+    if not version_path.is_file():
+        print(f"error: release version file not found: {version_path}",
+              file=sys.stderr)
+        return 1
+    version = version_path.read_text(encoding="utf-8").strip()
     if not version:
-        print("error: catalog has no xscrape-all version", file=sys.stderr)
+        print("error: release version file is empty", file=sys.stderr)
         return 1
     tag = f"{release_config.get('tag_prefix', 'v')}{version}"
     packages_dir = Path(args.packages_dir)

@@ -20,12 +20,9 @@ The published package index is:
 https://xeanalyth.github.io/xscrape/index.yml
 ```
 
-Install either:
-
-- **xscrape-all** to install every published scraper
-- individual site packages
-
-Shared and family packages are installed automatically as dependencies.
+Use Stash's package manager to install all packages from the source, or select
+individual site packages. Shared and family packages are installed
+automatically as dependencies.
 
 Remove or disable older xscrape/community scraper directories before switching,
 so Stash does not load duplicate scrapers.

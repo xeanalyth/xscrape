@@ -41,14 +41,10 @@ def list_releases(repo: str) -> List[Dict[str, Any]]:
         raise RuntimeError("could not parse gh release list output") from exc
 
 
-def current_tag(catalog_path: Path, prefix: str) -> Optional[str]:
-    if not catalog_path.is_file():
+def current_tag(version_path: Path, prefix: str) -> Optional[str]:
+    if not version_path.is_file():
         return None
-    try:
-        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    except ValueError:
-        return None
-    version = str((catalog.get("xscrape-all") or {}).get("version") or "")
+    version = version_path.read_text(encoding="utf-8").strip()
     return f"{prefix}{version}" if version else None
 
 
@@ -59,7 +55,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--repo", default=release_config.get(
         "repository", "xeanalyth/xscrape"))
     parser.add_argument("--keep", type=int, default=5)
-    parser.add_argument("--catalog", default=str(ROOT / "dist" / "catalog.json"))
+    parser.add_argument("--release-version-file",
+                        default=str(ROOT / "dist" / "release-version.txt"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     if args.keep < 1:
@@ -67,7 +64,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
 
     prefix = str(release_config.get("tag_prefix", "v"))
-    protected = current_tag(Path(args.catalog), prefix)
+    protected = current_tag(Path(args.release_version_file), prefix)
     releases = [
         release for release in list_releases(args.repo)
         if str(release.get("tagName") or "").startswith(prefix)
