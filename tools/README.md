@@ -60,6 +60,59 @@ python3 tools/scraper_logs.py report --hours 6 --errors --include-noise
 collector if it is not running; another starts it at boot. Logs older than
 21 days are removed automatically.
 
+## Package and documentation checks
+
+Both checks run in the Test workflow and fail on drift:
+
+```sh
+# Every manifest version must match the hash of its listed files
+python3 tools/build_release.py --check
+
+# docs/SUPPORTED-FEATURES.md must match the packages in the tree
+python3 tools/build_feature_matrix.py --check
+```
+
+Regenerate the matrix after adding a package or a new Stash action or yt-dlp
+extractor:
+
+```sh
+python3 tools/build_feature_matrix.py
+```
+
+## Daily live plugin tests
+
+`live_plugin_tests.py` exercises every package against real sites: the
+installed Stash scraper via GraphQL and the local yt-dlp extractor via
+`--simulate`. Targets come from the Stash library first, then from
+`tools/live_targets.toml` fallbacks.
+
+```sh
+# Full daily run (also used by cron)
+tools/daily_plugin_tests.sh
+
+# Manual subset, with target resolution but no live calls
+python3 tools/live_plugin_tests.py --dry-run --package pornhub
+python3 tools/live_plugin_tests.py --package bdsmx --package xnxx
+
+# Only one half of the matrix
+python3 tools/live_plugin_tests.py --kind stash
+python3 tools/live_plugin_tests.py --kind ytdlp
+```
+
+Results are written under `logs/live-tests/<timestamp>/` with
+`results.jsonl`, `summary.md` and `status.json`. `logs/live-tests/latest`
+points at the newest run. Persistent site limitations can be tagged with
+`known_issue_stash` / `known_issue_ytdlp` in `tools/live_targets.toml`; they
+remain visible in the summary but do not fail the daily job.
+
+The cron entry is installed as:
+
+```cron
+17 4 * * * /home/jared/xscrape/tools/daily_plugin_tests.sh
+```
+
+See `docs/LIVE-TEST-PLAN.md` for target discovery, triage and maintenance.
+
 ## Timeouts
 
 Use the benchmark tool to check a queue timeout/concurrency setting:

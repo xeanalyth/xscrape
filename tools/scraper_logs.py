@@ -236,6 +236,60 @@ def is_noise(event: Dict[str, Any]) -> bool:
     return any(pattern.search(message) for pattern in NOISE_PATTERNS)
 
 
+# Stash reports script sandbox deaths (``script output: EOF``, ``Plugin
+# returned error: signal: killed``) without a scraper name. The collector keeps
+# the most recent scrape/request context so those entries can be tied back to
+# the URL (and scraper, if it was named) that was being handled.
+CONTEXT_WINDOW_SECONDS = 180.0
+CONTEXT_KINDS = frozenset({"request", "scrape", "search", "scraper_error"})
+UNATTRIBUTED_RE = re.compile(r"\bEOF\b|signal:\s*killed", re.I)
+
+
+def update_stash_context(
+        event: Dict[str, Any], context: Dict[str, Any],
+        now: Optional[float] = None) -> None:
+    """Remember the latest scrape context for unattributed failures."""
+    kind = event.get("kind")
+    scraper = event.get("scraper")
+    if not scraper and kind not in CONTEXT_KINDS:
+        return
+    urls = event.get("urls") or []
+    context["scraper"] = scraper or context.get("scraper")
+    if urls:
+        context["url"] = urls[0]
+    context["kind"] = kind
+    context["ts"] = event.get("ts")
+    context["at"] = time.time() if now is None else now
+
+
+def attribute_stash_event(
+        event: Dict[str, Any], context: Dict[str, Any],
+        now: Optional[float] = None) -> Dict[str, Any]:
+    """Attach recent scrape context to an unnamed EOF/killed error."""
+    if event.get("scraper") or not context:
+        return event
+    if not UNATTRIBUTED_RE.search(event.get("message") or ""):
+        return event
+    at = context.get("at")
+    if at is None:
+        return event
+    age = (time.time() if now is None else now) - at
+    if age > CONTEXT_WINDOW_SECONDS:
+        return event
+    event["attribution"] = {
+        "scraper": context.get("scraper"),
+        "url": context.get("url"),
+        "context_ts": context.get("ts"),
+        "age_s": round(age, 1),
+    }
+    if context.get("scraper"):
+        event["scraper"] = context["scraper"]
+    if event.get("kind") == "error":
+        event["kind"] = "scraper_error"
+    return event
+
+
+
 def classify_stash(line: str) -> Optional[Dict[str, Any]]:
     text = _clean(line)
     if not text:
@@ -440,12 +494,15 @@ def follow_stash(backfill_hours: float) -> None:
             continue
 
         assert proc.stdout is not None
+        context: Dict[str, Any] = {}
         try:
             for line in proc.stdout:
                 if _stop.is_set():
                     break
                 event = classify_stash(line)
                 if event:
+                    attribute_stash_event(event, context)
+                    update_stash_context(event, context)
                     write_event(event)
                     _remember_stash_time(event)
         finally:

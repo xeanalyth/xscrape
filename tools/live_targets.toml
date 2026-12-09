@@ -1,0 +1,200 @@
+# Live-test target overrides for tools/live_plugin_tests.py.
+#
+# The harness discovers targets from the Stash library first, using each
+# package's manifest URL patterns. Entries here are fallbacks for packages
+# that have no matching scene/performer in Stash, plus deliberate overrides.
+#
+# Supported keys:
+#   scene_url       full scene URL
+#   performer_url   full performer URL
+#   group_url       full group URL
+#   search_query    title used for sceneByName / sceneByFragment testing
+#   ytdlp_url       URL for the local yt-dlp extractor (defaults to scene_url)
+#   skip_ytdlp      set true to skip the yt-dlp half of a package
+#   enabled         set false to skip the package entirely
+
+[defaults]
+concurrency = 4
+stash_timeout = 90
+ytdlp_timeout = 120
+
+[packages.12milf]
+scene_url = "https://www.12milf.com/my-wife-gets-a-taste-of-black-cock-in-our-car-onyx-reign/"
+known_issue_stash = "12milf rate-limits repeated live test runs with HTTP 429"
+known_issue_ytdlp = "12milf rate-limits repeated live test runs with HTTP 429"
+
+[packages.alohatube]
+# The redirect target (txxx.me) is blocked through the shared proxy but works
+# direct; the Stash scraper is unaffected.
+ytdlp_direct = true
+
+[packages.aznude]
+scene_url = "https://www.aznude.com/azncdn/2fb55500d4ad413cad49f98ad2e7e244/2fb55500d4ad413cad49f98ad2e7e244-hd.html"
+
+[packages.beeg]
+scene_url = "https://beeg.com/1277207756"
+search_query = "Czech teens licking each other"
+
+[packages.bigvideo]
+scene_url = "https://bigvideo.net/video-452kNfLN6IE/pure-taboo-pervert-parents-fuck-shy-18yo-foster-daughter/"
+
+[packages.darknessporn]
+scene_url = "https://darknessporn.com/123418-step-dad-punishes-in-dungeon/"
+
+[packages.eastboys]
+scene_url = "https://www.eastboys.com/tour/eastboys-trailer/3758/antonio-pe%C3%B1a-handjob-casting"
+
+[packages.faphouse]
+scene_url = "https://faphouse.com/videos/kira-avon-my-body-7hT3vd"
+
+[packages.faplane]
+scene_url = "https://faplane.com/video/142648/skinny-teenager-fucks-like-a-champ-5b544da4/"
+
+[packages.ixxx]
+# Aggregator cards link through /out/?l=...; the payload decodes to the source
+# site (here fhgte.com → fhchannel.com).  The old direct /video/ id now 404s.
+scene_url = "https://www.ixxx.com/out/?l=3AASPc4dNYeEq0MwT2VIelpIVkhwAtlVaHR0cHM6Ly9maGd0ZS5jb20vdmlkZW9zL1hpQzExRz91dG1fY2FtcGFpZ249cGJ3JnV0bV9tZWRpdW09cmVmZXJyYWwmdXRtX3NvdXJjZT1wYndlYs0DD6J0YwHNB4mncG9wdWxhcgHZMHsiYWxsIjoiIiwib3JpZW50YXRpb24iOiJzdHJhaWdodCIsInByaWNpbmciOiIifc2Sp85rF/dhqGNhdGVnb3J5zgAU3QLA2T1beyIxIjoiYmhETktVVkRCM2IifSx7IjIiOiJYV0tBaDFCdTFKOCJ9LHsiMyI6IkFwbUdWWHpPWEt6In1d"
+
+[packages.kinkytom]
+scene_url = "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-melia-avelin-dicked-down-by-enzo-east"
+
+[packages."kvs/sexvid"]
+scene_url = "https://www.sexvid.xxx/zoey-uso-has-crazy-curves-and-enjoys-doggystyle-on-a-couch.html"
+
+[packages."kvs/xozilla"]
+scene_url = "https://www.xozilla.com/videos/846072/vittoria-dolce-gets-her-italian-pussy-drilled-by-a-horny-public-agent-on-vacation/"
+
+[packages.pimpbunny]
+scene_url = "https://pimpbunny.com/videos/aria-taylor-gags-while-trying-to-fit-a-bbc-dildo-in-her-mouth/"
+
+[packages.pornbaker]
+scene_url = "https://pornbaker.com/33976-fantasy-rough-horror-gangbang/"
+
+[packages.porndoe]
+scene_url = "https://porndoe.com/watch/pd0e9i5x1l3x"
+# The shared proxy egress is blocked with HTTP 403; the site works direct.
+ytdlp_direct = true
+
+[packages.pornmegaload]
+performer_url = "https://www.pornmegaload.com/porn-models/Abby-North/7850/"
+performer_name = "Abby North"
+
+[packages.pornone]
+performer_url = "https://pornone.com/abella-danger-porn-videos-5686/"
+
+[packages.pornslash]
+scene_url = "https://www.pornslash.com/watch/P1xNo765gwa"
+
+[packages.myvidster]
+ytdlp_url = "https://www.myvidster.com/video/798488811/"
+search_query = "Well oiled hole"
+
+[packages.privatehomeclips]
+scene_url = "https://privatehomeclips.com/videos/3630599/malena-morgan-cam-show/"
+
+[packages.prnvids]
+# Most PRNVIDS scenes embed an external player. Prefer a scene whose embed is
+# still live; the previous target's xHamster embed now returns 410/423.
+scene_url = "https://prnvids.com/arab-porn/arab-babe-mia-khalifa-gives-us-the-girlfriend-experience-in-pov/"
+
+[packages.qorno]
+scene_url = "https://www.qorno.com/out/?l=3AASPM4iDZS9q0lnQ045MUgwb1JhAtlFaHR0cHM6Ly9hcm91bmQueHh4L3ZpZGVvcy8xMTU2NDgyL2JyYW5kaS1sb3ZlLWludGVycmFjaWFsLXBvcm4/YWZmPTEwzQb1onRjAc0Ljadwb3B1bGFyAdkweyJhbGwiOiIiLCJvcmllbnRhdGlvbiI6InN0cmFpZ2h0IiwicHJpY2luZyI6IiJ9zRBMzmsQWxiocG9ybnN0YXLNrRvA2T1beyIxIjoiVUVoWDd1cU9IclYifSx7IjIiOiJRc2lTanFRYndHVyJ9LHsiMyI6IjBMNnZHQXpXNXJ3In1d"
+search_query = "Brandi Love"
+performer_url = "https://www.qorno.com/pornstar/brandi-love"
+performer_name = "Brandi Love"
+
+[packages.redtube]
+scene_url = "https://www.redtube.com/315495401"
+performer_url = "https://www.redtube.com/pornstar/riley+reid"
+search_query = "Riley Reid"
+
+[packages.roccosiffredifilms]
+scene_url = "https://www.roccosiffredifilms.com/watch/292641"
+
+[packages.sugardaddyporn]
+scene_url = "https://www.sugardaddyporn.com/video/citlali-hall-comes-back-for-sugar-daddy-seconds"
+
+[packages.teentuber]
+scene_url = "https://www.teentuber.xxx/v-nook/601548/daddy-i-want-you-to-fuck-your"
+
+[packages.thefantazy]
+scene_url = "https://thefantazy.com/video/5e836692fb59747046875e53"
+
+[packages.tporn]
+scene_url = "https://tporn.xxx/en/video/48945821/the-stepdaughters-ass-was-destroyed/"
+
+[packages.tubebdsm]
+scene_url = "https://www.tubebdsm.com/out/?l=3AASJ84ZzI0rq1RtMk5xRXZEWkR4AtluaHR0cHM6Ly9maGd0ZS5jb20vdmlkZW9zL05TRFQ2Sj91dG1fY2FtcGFpZ249cGJ3X2ZyZWUmdXRtX21lZGl1bT1yZWZlcnJhbCZ1dG1fc291cmNlPXBid2VizQMPonRjAc0Hiadwb3B1bGFyAdkweyJhbGwiOiIiLCJvcmllbnRhdGlvbiI6InN0cmFpZ2h0IiwicHJpY2luZyI6IiJ9wM5rFXfpwM4ABBy%2BqHN0ZXAgZGFk2T1beyIxIjoibUdpMXp6YjNwbngifSx7IjIiOiJtN1NoaENPZUh1TiJ9LHsiMyI6IllRMkFNaG1YY2ZDIn1d&c=fcdf538e7ce1bd53&v=3"
+
+[packages.wapbold]
+scene_url = "https://wapbold.net/download-sex-videos/olpfcdlf9cc/60221353/0/vem-de-um-relacionamento-safado-comecou-na-suruba-teve-o-video-do-sofa-e-quer-um-gang-bang-com-dez-homens-de-pau-duro-pra-comer-ela-e-gozar-muito-elo-cardone-watch-on-sheer-red"
+
+[packages.txxx]
+ytdlp_url = "https://txxx.me/embed2/18779549/?promo=33991"
+
+[packages.vidzx]
+scene_url = "https://vidzx.org/video/136987/submissive-girlfriend-punished-by-two-black-men-682aeddb/"
+
+[packages.vip4k]
+ytdlp_url = "https://vip4k.com/en/videos/1469"
+
+[packages.eporner]
+performer_name = "Ella Nova"
+
+[packages.porntry]
+performer_name = "Lucianna"
+search_query = "Lucianna & Tahnee - Rebel Girls pt1"
+
+[packages.thumbzilla]
+performer_name = "Abella Danger"
+
+[packages.xredwap]
+scene_url = "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
+known_issue_stash = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
+known_issue_ytdlp = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
+
+[packages.yousex]
+scene_url = "https://yousex.me/id-26432613/amateur-couples-swinging-at-home-party/"
+
+[packages.zenporn]
+scene_url = "https://zenporn.com/video/31291175/riley-reid/"
+
+[packages."kvs/analdin"]
+scene_url = "https://www.analdin.xxx/videos/121106/super-skinny-and-tiny-18yo-brunette-fucked-on-massage-table/"
+performer_url = "https://www.analdin.xxx/models/remy-lacroix/"
+
+[packages."kvs/xgroovy"]
+scene_url = "https://xgroovy.com/videos/775767/curly-ginger-got-pounded-rough-before-him-cumming-into-her-mouth/"
+performer_url = "https://xgroovy.com/pornstars/dolly-sky/"
+
+[packages."kvs/hdtube"]
+scene_url = "https://www.hdtube.porn/videos/too-many-black-cocks-to-count-fuck-this-petite-redhead/"
+performer_url = "https://www.hdtube.porn/pornstars/madi-collins/"
+
+[packages."kvs/sleazyneasy"]
+scene_url = "https://www.sleazyneasy.com/videos/3300345/a-love-triangle-scene-2-playtime/"
+
+[packages.steproleplay]
+# Metadata is in VideoObject JSON-LD. The site's HLS manifest (and the ad-SDK
+# player behind it) returned 404 for every sampled scene, so the yt-dlp half is
+# skipped until the CDN serves a manifest again.
+scene_url = "https://steproleplay.com/videos/89glwc/pornbox-greta-foss-100-hellslowed-down-by-30-but-still-rough-with-tp-fisting-pee-tp-dp-porn-video/"
+performer_url = "https://steproleplay.com/models/89glwc/greta-foss/"
+skip_ytdlp = true
+
+[packages.gayhdporno]
+scene_url = "https://gayhdporno.com/videos/bisex-guys-cum-swapping-6438313537373634383438.html"
+
+[packages.hqporner]
+known_issue_stash = "Cloudflare challenge returns 403; curl_cffi impersonation and FlareSolverr both time out"
+known_issue_ytdlp = "Cloudflare challenge returns 403 from this egress"
+
+[packages.loyalfans]
+scene_url = "https://www.loyalfans.com/cosplaycougar/video/forget-diamonds-1850281518583"
+performer_url = "https://www.loyalfans.com/cosplaycougar"
+
+# Local-only package: Stash script scraper and yt-dlp extractor, not in the
+# published release set.
+[packages.iporntv]
+scene_url = "https://iporntv.net/video/735215/slim-brunette-natalie-brooks-pegs-her-sissy-hubby-then-brings-two-bbc-guys-in-front-of-him/"
+ytdlp_url = "https://iporntv.net/video/486906/"

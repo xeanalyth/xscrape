@@ -1,0 +1,97 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import live_plugin_tests as live  # noqa: E402
+
+
+def test_content_url_filter_rejects_roots_and_listings():
+    assert not live.looks_like_content_url(
+        "https://bdsmx-porn.com/pornstar/", "bdsmx-porn.com/pornstar/")
+    assert not live.looks_like_content_url(
+        "https://example.com/videos/", "example.com/videos/")
+    assert live.looks_like_content_url(
+        "https://bdsmx-porn.com/pornstar/danni-jones/",
+        "bdsmx-porn.com/pornstar/")
+    assert live.looks_like_content_url(
+        "https://www.alohatube.com/ktm/view.cgi?gid=1",
+        "alohatube.com/ktm/view.cgi")
+
+
+def test_yaml_url_patterns_extracts_per_action_urls(tmp_path):
+    if live.yaml is None:
+        pytest.skip("PyYAML is not installed")
+    path = tmp_path / "site.yml"
+    path.write_text(
+        "name: Test\n"
+        "sceneByURL:\n"
+        "  - action: script\n"
+        "    url:\n"
+        "      - example.com/video/\n"
+        "performerByURL:\n"
+        "  - action: script\n"
+        "    url:\n"
+        "      - example.com/model/\n",
+        encoding="utf-8")
+    patterns = live.yaml_url_patterns(path)
+    assert patterns["scene"] == ["example.com/video/"]
+    assert patterns["performer"] == ["example.com/model/"]
+    assert patterns["group"] == []
+
+
+def test_coverage_gaps_ignores_child_units_for_ytdlp_and_tests():
+    packages = {
+        "kvs": {
+            "id": "kvs", "parent": None, "actions": [],
+            "has_ytdlp": True, "has_tests": True,
+        },
+        "kvs/porntrex": {
+            "id": "kvs/porntrex", "parent": "kvs",
+            "actions": ["sceneByURL", "performerByURL", "sceneByName"],
+            "has_ytdlp": False, "has_tests": True,
+        },
+    }
+    gaps = live.coverage_gaps(packages)
+    assert "kvs/porntrex" not in gaps["missing yt-dlp plugin"]
+    assert "kvs/porntrex" not in gaps["missing unit tests"]
+
+
+def test_graphql_bypasses_the_environment_proxy(monkeypatch):
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802 - http.server API
+            length = int(self.headers.get("Content-Length") or 0)
+            self.rfile.read(length)
+            body = json.dumps({"data": {"ok": True}}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        # The old implementation used urlopen, which honours the proxy
+        # environment; the Stash endpoint must use the bypassing opener.
+        def fail(*args, **kwargs):
+            raise AssertionError("urlopen used instead of a proxy-free opener")
+
+        monkeypatch.setattr(live.urllib.request, "urlopen", fail)
+        url = f"http://127.0.0.1:{server.server_address[1]}/graphql"
+        result = live.graphql(url, "{ ok }", {}, 5)
+        assert result == {"data": {"ok": True}}
+    finally:
+        server.shutdown()
+        server.server_close()

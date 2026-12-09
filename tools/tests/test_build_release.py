@@ -16,7 +16,7 @@ def test_full_build_includes_all_packages_and_xscrape_all(tmp_path):
     assert "_xscrape_shared" in catalog
     assert "tporn" in catalog
     assert "torrent" not in catalog
-    assert "iporntv" not in catalog
+    assert "iporntv" in catalog
     assert "xscrape-all" not in catalog
     index_text = (tmp_path / "index.yml").read_text()
     assert "tporn" in index_text

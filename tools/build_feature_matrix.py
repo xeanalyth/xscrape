@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -38,8 +40,7 @@ EXTRA_NOTES: Dict[str, str] = {
     "SpankBang": "Stash/YT-DLP: curl_cffi impersonation required; optional FlareSolverr fallback. Disabled package.",
     "_xscrape_shared": "Shared runtime and dependency discovery package; no scraper actions.",
     "torrent": "Utility helper for local torrent files; not published.",
-    "iporntv": "yt-dlp extractor only; not published.",
-    "search-helper": "Utility wrapper that strips images from sceneByName results; not published.",
+    "iporntv": "Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS.",
 }
 
 
@@ -120,7 +121,7 @@ def row(name: str, data: Dict[str, Any]) -> str:
     return "| " + " | ".join(fields) + " |"
 
 
-def main() -> int:
+def main(check: bool = False) -> int:
     rows: List[Tuple[str, Dict[str, Any]]] = []
     disabled_rows: List[Tuple[str, Dict[str, Any]]] = []
     for directory in sorted(ROOT.iterdir()):
@@ -129,17 +130,6 @@ def main() -> int:
         if directory.name in SKIP:
             continue
         if not (directory / "manifest").exists():
-            if directory.name in {"search-helper", "iporntv"}:
-                name = "Search Helper" if directory.name == "search-helper" else "iPornTV"
-                actions = parse_actions(directory)
-                rows.append((name, {
-                    "directory": directory.name,
-                    "id": directory.name,
-                    "ytdlp": has_ytdlp(directory),
-                    "stash": any(actions.values()),
-                    "actions": actions,
-                    "notes": EXTRA_NOTES.get(directory.name, ""),
-                }))
             continue
         rows.append(package_rows(directory))
     disabled_dir = ROOT / "disabled"
@@ -191,7 +181,20 @@ def main() -> int:
         "  yt-dlp plugins use the host yt-dlp impersonation support.",
         "",
     ])
-    OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    rendered = "\n".join(lines) + "\n"
+    if check:
+        try:
+            current = OUTPUT.read_text(encoding="utf-8")
+        except OSError:
+            current = None
+        if current != rendered:
+            print(f"{OUTPUT} is stale; run python3 tools/build_feature_matrix.py",
+                  file=sys.stderr)
+            return 1
+        print(f"{OUTPUT} is up to date")
+        return 0
+
+    OUTPUT.write_text(rendered, encoding="utf-8")
     print(f"wrote {OUTPUT} ({len(rows)} enabled, {len(disabled_rows)} disabled)")
     print(f"yt-dlp: {sum(1 for _, d in rows if d['ytdlp'])}")
     print(f"stash: {sum(1 for _, d in rows if d['stash'])}")
@@ -199,4 +202,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="Fail if docs/SUPPORTED-FEATURES.md is out of date")
+    args = parser.parse_args()
+    raise SystemExit(main(check=args.check))

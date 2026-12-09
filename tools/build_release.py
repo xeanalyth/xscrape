@@ -109,6 +109,7 @@ def excluded(directory: str, pid: str, config: Dict[str, Any]) -> bool:
 
 def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
     packages: Dict[str, Package] = {}
+    version_errors: List[str] = []
     for directory in sorted(ROOT.iterdir()):
         if not directory.is_dir() or directory.name.startswith("."):
             continue
@@ -141,7 +142,7 @@ def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
                 digest.update(path.read_bytes())
             expected = digest.hexdigest()[:8]
             if expected != version:
-                raise BuildError(
+                version_errors.append(
                     f"{pid}: manifest version {version} does not match "
                     f"files hash {expected}")
         packages[pid] = Package(
@@ -153,6 +154,9 @@ def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
             files=files,
             requires=[str(value) for value in manifest.get("requires") or []],
         )
+    if version_errors:
+        raise BuildError(
+            "manifest version mismatches:\n  " + "\n  ".join(version_errors))
     return packages
 
 
@@ -288,6 +292,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--local", action="store_true",
                         help="Use relative package paths in index/catalog")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--check", action="store_true",
+                        help="Validate manifests and versions without building")
     parser.add_argument("--output", default=str(DIST),
                         help="Output directory (default: dist)")
     args = parser.parse_args(argv)
@@ -299,6 +305,11 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     for pkg in packages.values():
         pkg.requires = resolve_requires(pkg, packages, config)
+
+    if args.check:
+        print(f"checked {len(packages)} package manifests; "
+              "versions match their files")
+        return 0
 
     if args.changed_from:
         selected = changed_packages(args.changed_from, packages)
