@@ -18,15 +18,9 @@ sceneByURL:
       - --stash
       - sceneByURL
 
-sceneByName:
-  action: script
-  script:
-    - python3
-    - ../_xscrape_shared/search_images_scraper.py
-    - myvidster_scraper.py
-    - --stash
-    - sceneByName
-
+# MyVidster's search endpoint is word-based and returns loosely related
+# bookmarks for almost any query, so a title search produces false positives.
+# Use URL or fragment scraping (which passes a URL) instead of sceneByName.
 sceneByQueryFragment:
   action: script
   script:

@@ -706,13 +706,47 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     return parse_scene(http_text(url), url)
 
 
+SEARCH_STOPWORDS = {
+    "the", "and", "with", "for", "from", "that", "this", "her", "his",
+    "she", "him", "into", "over", "under", "when", "while", "after",
+    "before", "again", "very", "much", "more", "than", "then", "they",
+    "them", "their", "your", "you", "our", "out", "off", "onto", "about",
+    "video", "scene", "clip", "full", "hd", "xxx", "porn", "com",
+}
+
+
+def _search_page(query: str) -> List[Dict[str, Any]]:
+    url = f"{BASE}/shoots?{urllib.parse.urlencode({'q': query})}"
+    return parse_search_results(http_text(url))
+
+
 def search_scenes(title: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
     query = clean_title(title)
     if not query:
         return []
-    url = f"{BASE}/shoots?{urllib.parse.urlencode({'q': query})}"
-    scenes = parse_search_results(http_text(url))
-    return scenes[:limit] if limit else scenes
+    scenes = _search_page(query)
+    if scenes:
+        return scenes[:limit] if limit else scenes
+
+    # Long titles and performer-leading titles often return nothing from the
+    # site search. Retry with progressively smaller keyword windows.
+    words = [
+        word for word in re.findall(r"[A-Za-z0-9]+", query)
+        if len(word) >= 3 and word.lower() not in SEARCH_STOPWORDS
+    ]
+    attempts = 0
+    for size in (3, 2, 1):
+        for index in range(len(words) - size + 1):
+            candidate = " ".join(words[index:index + size])
+            if candidate.casefold() == query.casefold():
+                continue
+            attempts += 1
+            if attempts > 8:
+                return []
+            scenes = _search_page(candidate)
+            if scenes:
+                return scenes[:limit] if limit else scenes
+    return []
 
 
 def pick_best_result(
@@ -842,7 +876,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -857,6 +891,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

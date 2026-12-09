@@ -98,7 +98,7 @@ class FapHouseIE(InfoExtractor):
     _VALID_URL = r"""(?x)
         https?://
         (?:(?:www|[a-z]{2})\.)?
-        (?:faphouse|fhchannel)\.com/
+        (?:faphouse|fhchannel|fhgte)\.com/
         videos/
         (?:
             (?P<slug>[^/?#]+?)-(?P<shortid>[A-Za-z0-9]{4,12})
@@ -122,6 +122,10 @@ class FapHouseIE(InfoExtractor):
         "params": {"skip_download": True},
     }, {
         "url": "https://fhchannel.com/videos/wrong-cum-stepsister-jWz804",
+        "only_matching": True,
+    }, {
+        # Short redirect host used by aggregator outbound links (e.g. iXXX).
+        "url": "https://fhgte.com/videos/jWz804",
         "only_matching": True,
     }]
 
@@ -276,7 +280,7 @@ class FapHouseIE(InfoExtractor):
         slug = mobj.group("slug")
         shortid = mobj.group("shortid") or mobj.group("shortid_only")
         host = (urllib.parse.urlsplit(url).hostname or "faphouse.com").lower()
-        if not host.endswith(("faphouse.com", "fhchannel.com")):
+        if not host.endswith(("faphouse.com", "fhchannel.com", "fhgte.com")):
             host = "faphouse.com"
         if slug:
             page_url = f"https://{host}/videos/{slug}-{shortid}"

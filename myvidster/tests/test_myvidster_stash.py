@@ -62,6 +62,62 @@ def test_clean_title_removes_site_noise():
         "Some Scene video bookmark - MyVidster") == "Some Scene"
 
 
+def test_title_query_variants_handle_tube_suffixes_and_long_titles():
+    title = (
+        "Well oiled hole, welle fucked hole | Redtube Free Anal Porn Videos, "
+        "HD Movies & Gay Clips")
+    variants = mv.title_query_variants(title)
+    assert variants[0] == (
+        "Well oiled hole welle fucked hole Redtube Free Anal Porn Videos "
+        "HD Movies Gay Clips")
+    assert "Well oiled hole welle fucked hole" in variants
+    assert any(len(v.split()) <= 6 for v in variants)
+
+
+def test_scene_for_title_falls_back_to_shorter_queries(monkeypatch):
+    calls = []
+    long_title = (
+        "Well oiled hole, welle fucked hole | Redtube Free Anal Porn Videos, "
+        "HD Movies & Gay Clips")
+
+    def fake_search(query, limit=20):
+        calls.append(query)
+        if query == "Well oiled hole welle fucked hole":
+            return [{"title": "Well oiled hole", "url": "https://x/video/1/"}]
+        return []
+
+    monkeypatch.setattr(mv, "search_scenes", fake_search)
+    monkeypatch.setattr(
+        mv, "fetch_scene",
+        lambda url: {"title": "Well oiled hole", "url": url})
+
+    scene = mv.scene_for_title(long_title)
+    assert scene["title"] == "Well oiled hole"
+    assert calls[0] != "Well oiled hole welle fucked hole"
+    assert "Well oiled hole welle fucked hole" in calls
+
+
+def test_loose_search_hits_are_rejected():
+    assert not mv.title_matches(
+        "Rough Love Spunk Mouth Ladyboy", "Well oiled hole")
+    assert mv.title_matches(
+        "Well oiled hole", "Well oiled hole, welle fucked hole")
+    assert mv.title_matches(
+        "MateoTomas Nude Leaks Big Orgies",
+        "MateoTomas Nude Leaks Big Orgies Gangbangs")
+
+
+def test_scene_for_title_returns_none_for_unrelated_hits(monkeypatch):
+    long_title = "Well oiled hole, welle fucked hole"
+    monkeypatch.setattr(
+        mv, "search_scenes",
+        lambda query, limit=20: [{
+            "title": "Rough Love Spunk Mouth Ladyboy",
+            "url": "https://www.myvidster.com/video/225465245/",
+        }])
+    assert mv.scene_for_title(long_title) is None
+
+
 def test_proxy_env_priority(monkeypatch):
     monkeypatch.setattr(mv, "_proxy_override", None)
     monkeypatch.setenv("MYVIDSTER_PROXY", "http://site-proxy:8080")

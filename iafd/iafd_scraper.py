@@ -406,8 +406,8 @@ def parse_performer(html_text: str, url: str) -> Dict[str, Any]:
         "country": _country(_bio(html_text, "Nationality")),
         "hair_color": hair,
         "eye_color": _bio(html_text, "Eye Color"),
-        "height": height,
-        "weight": weight,
+        "height": f"{height} cm" if height else None,
+        "weight": f"{weight} kg" if weight else None,
         "measurements": _bio(html_text, "Measurements"),
         "tattoos": _bio(html_text, "Tattoos"),
         "piercings": _bio(html_text, "Piercings"),
@@ -435,6 +435,92 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
     return parse_performer(http_text(text), text)
 
 
+def search_html(query: str) -> str:
+    url = f"{BASE}/results.asp?" + urllib.parse.urlencode({
+        "searchtype": "comprehensive",
+        "searchstring": query,
+    })
+    return http_text(url)
+
+
+TITLE_RESULT_RE = re.compile(
+    r'<td><a href="(https://www\.iafd\.com/title\.rme/id=[^"]+)">'
+    r'([^<]+)</a></td>\s*<td>(\d{4})?</td>\s*<td>([^<]*)</td>',
+    re.I)
+
+
+def parse_search_titles(html_text: str, limit: int = 50) -> List[Dict[str, Any]]:
+    results = []
+    for match in TITLE_RESULT_RE.finditer(html_text or ""):
+        url, title, year, studio = match.groups()
+        title = _clean_text(title)
+        if not title:
+            continue
+        result: Dict[str, Any] = {"title": title, "urls": [url]}
+        if year:
+            result["date"] = f"{year}-01-01"
+        studio = _clean_text(studio)
+        if studio:
+            result["studio"] = {"name": studio}
+        results.append(result)
+        if len(results) >= limit:
+            break
+    return results
+
+
+def parse_search_performers(
+        html_text: str, limit: int = 20) -> List[Dict[str, Any]]:
+    section = html_text or ""
+    start = section.lower().find("<h2>performers")
+    if start >= 0:
+        end = section.lower().find("<h2>reviews", start)
+        section = section[start:end if end >= 0 else None]
+    results = []
+    seen = set()
+    for match in re.finditer(
+            r'href="(/person\.rme/id=[^"]+)">([^<]+)</a>', section, re.I):
+        path, name = match.groups()
+        url = urllib.parse.urljoin(BASE, path)
+        if url in seen:
+            continue
+        name = _clean_text(name)
+        if not name:
+            continue
+        seen.add(url)
+        results.append({"name": name, "urls": [url]})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def search_titles(query: str, limit: int = 50) -> List[Dict[str, Any]]:
+    query = _clean_text(query)
+    if not query:
+        return []
+    return parse_search_titles(search_html(query), limit=limit)
+
+
+def search_performers(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(query)
+    if not query:
+        return []
+    return parse_search_performers(search_html(query), limit=limit)
+
+
+def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and TITLE_RE.search(url):
+        return scene_fragment(parse_title(http_text(url), url))
+    query = str(payload.get("title") or payload.get("name") or "").strip()
+    if not query:
+        return {}
+    results = search_titles(query, limit=1)
+    if not results:
+        return {}
+    target = results[0]["urls"][0]
+    return scene_fragment(parse_title(http_text(target), target))
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "groupByURL":
         return parse_title(http_text(payload.get("url", "")),
@@ -442,12 +528,23 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return scene_fragment(parse_title(
             http_text(payload.get("url", "")), payload.get("url", "")))
+    if action == "sceneByName":
+        return search_titles(str(payload.get("name") or ""))
+    if action in ("sceneByFragment", "sceneByQueryFragment"):
+        return _scene_from_fragment(payload)
     if action == "performerByURL":
         return fetch_performer(payload.get("url", ""))
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
     if action == "performerByFragment":
         url = str(payload.get("url") or "").strip()
         if url and PERSON_RE.search(url):
             return fetch_performer(url)
+        name = str(payload.get("name") or "").strip()
+        if name:
+            results = search_performers(name, limit=1)
+            if results:
+                return fetch_performer(results[0]["urls"][0])
         return {}
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -500,7 +597,9 @@ def build_parser() -> argparse.ArgumentParser:
               "or ALL_PROXY)"))
     parser.add_argument(
         "--stash",
-        choices=["groupByURL", "sceneByURL", "performerByURL",
+        choices=["groupByURL", "sceneByURL", "sceneByName",
+                 "sceneByFragment", "sceneByQueryFragment",
+                 "performerByURL", "performerByName",
                  "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout")
     sub = parser.add_subparsers(dest="command")
@@ -537,8 +636,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = {}
-            print(json.dumps(result if result is not None else {},
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None else {}), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -552,6 +650,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

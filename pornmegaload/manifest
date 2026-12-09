@@ -34,8 +34,8 @@ metadata:
   - xlgirls.com
 # First 8 characters of SHA-256(pornmegaload.yml + pornmegaload_scraper.py),
 # so script changes also bump the package version.
-version: 4d958ea6
-date: "2026-12-05 00:19:17"
+version: c66a4bd2
+date: "2026-12-09 10:41:15"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -73,6 +73,38 @@ sceneByFragment:
         with: '%3D'
   scraper: sceneFirst
 
+performerByURL:
+  - action: script
+    url:
+      - biguysfuck.com/model/
+    script:
+      - python3
+      - ../_xscrape_shared/hgf_network_scraper.py
+      - --site
+      - biguysfuck
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/hgf_network_scraper.py
+    - --site
+    - biguysfuck
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/hgf_network_scraper.py
+    - --site
+    - biguysfuck
+    - --stash
+    - performerByFragment
+
 jsonScrapers:
   sceneSearch:
     scene:

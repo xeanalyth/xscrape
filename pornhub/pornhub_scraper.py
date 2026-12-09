@@ -16,12 +16,17 @@ for _base in (_here.parent, _here.parents[1], _here.parents[2]):
 
 from py_common import log
 from py_common.deps import ensure_requirements
-from py_common.types import ScrapedPerformer, ScrapedScene
+from py_common.types import ScrapedPerformer, ScrapedScene, ScrapedStudio
 from py_common.util import scraper_args
 
 ensure_requirements("requests", "lxml")
 import lxml.html  # noqa: E402
 import requests  # noqa: E402
+
+try:  # Optional TLS-impersonation fallback, matching yt-dlp's PornhubIE.
+    from curl_cffi import requests as _curl_cffi_requests
+except ImportError:  # pragma: no cover - depends on the runtime environment
+    _curl_cffi_requests = None
 
 session = requests.Session()
 session.headers.update(
@@ -98,7 +103,8 @@ _TRAILING_SITE_RE = re.compile(
     r"(?i)\s*[-–—]\s*(?:www\.)?[a-z0-9-]+\.(?:com|net|org|xxx)\s*$")
 _LEADING_STUDIO_RE = re.compile(
     r"(?i)^\s*(?:pornpros|biempire|teenfidelity|21naturals|realitykings|mofos|"
-    r"brazzers|bangbros|teamskeet|nubiles|fakehub|adulttime|kink)\s*[-:]\s*")
+    r"brazzers|bangbros|teamskeet|nubiles|fakehub|adulttime|kink)"
+    r"(?:\s*[-:]\s*|\s+)")
 
 
 def _punctuation_clean(text: str) -> str:
@@ -257,6 +263,258 @@ def scene_by_name(name: str) -> list[ScrapedScene]:
     return []
 
 
+def _text(node) -> str:
+    return " ".join(node.text_content().split()) if node is not None else ""
+
+
+def _absolute(url: str | None) -> str | None:
+    if not url:
+        return None
+    if url.startswith("//"):
+        return f"https:{url}"
+    if url.startswith("/"):
+        return f"https://www.pornhub.com{url}"
+    return url
+
+
+def _first_content(tree, xpath: str) -> str | None:
+    for value in tree.xpath(xpath):
+        if hasattr(value, "text_content"):
+            text = _text(value)
+        else:
+            text = str(value or "").strip()
+        if text:
+            return text
+    return None
+
+
+ACRONYM_TAGS = {
+    "a2m", "atm", "bbc", "bbg", "bdsm", "bj", "dp", "dvp", "ffm", "fmm", "ggg",
+    "hd", "mmf", "pov", "ts", "vr", "4k", "8k",
+}
+
+
+def _cap_tag_word(word: str) -> str:
+    if not word:
+        return word
+    match = re.fullmatch(r"\(([^)]*)\)", word)
+    if match:
+        return "(" + _cap_tag_word(match.group(1)) + ")"
+    key = word.casefold()
+    if key in ACRONYM_TAGS:
+        return word.upper()
+    # Keep deliberate mixed casing such as 60FPS, 4K or FMM.
+    if re.search(r"[A-Z]", word[1:]) or (re.search(r"\d", word)
+                                         and re.search(r"[A-Z]", word)):
+        return word
+    return word[:1].upper() + word[1:].lower()
+
+
+def normalise_tag_name(value: str) -> str:
+    """Normalise a tag name and title-case it for Stash.
+
+    Collapses whitespace and underscores, keeps numeric ranges such as
+    ``18-25``, turns word hyphens into spaces (``blow-job`` -> ``Blow Job``),
+    preserves acronyms and deliberate mixed casing (``HD``, ``DP``, ``60FPS``),
+    and title-cases every other word.
+    """
+    text = " ".join(str(value or "").replace("_", " ").split())
+    words = []
+    for word in text.split():
+        if "-" in word and not re.search(r"\d", word):
+            parts = [part for part in word.split("-") if part]
+            words.append(" ".join(_cap_tag_word(part) for part in parts))
+            continue
+        words.append(_cap_tag_word(word))
+    return " ".join(words)
+
+
+def _dedupe_names(values: list[str]) -> list[str]:
+    seen = set()
+    result = []
+    for value in values:
+        text = " ".join(str(value or "").split())
+        key = text.casefold()
+        if text and key not in seen:
+            seen.add(key)
+            result.append(text)
+    return result
+
+
+def parse_scene_page(html_content: str, url: str) -> ScrapedScene:
+    """Parse a full Pornhub watch page for the fragment actions.
+
+    ``sceneByQueryFragment`` runs as a script, but the detail-rich parsing lives
+    in the XPath ``sceneByURL`` definition. Without this parser Stash's
+    ``scrapeSingleScene`` returns the search hit only, so performers and tags
+    were missing when the orchestrator scraped by title/URL.
+    """
+    if not html_content or not html_content.strip():
+        return {}
+
+    tree = lxml.html.fromstring(html_content)
+
+    title = _first_content(tree, '//meta[@property="og:title"]/@content')
+    if not title:
+        title = _first_content(tree, "//h1")
+    if not title:
+        return {}
+
+    canonical = _first_content(tree, '//meta[@property="og:url"]/@content') or url
+    detail_xpath = "//div[contains(@class,'video-detailed-info')]"
+    video_details = tree.xpath(detail_xpath)
+    detail = video_details[0] if video_details else None
+
+    tags: list[str] = []
+    performers: list[ScrapedPerformer] = []
+    studio: ScrapedStudio | None = None
+
+    if detail is not None:
+        tags.extend(
+            _text(node) for node in detail.xpath(
+                ".//a[@data-label='category' or @data-label='tag']")
+        )
+        for node in detail.xpath(".//a[@data-label='pornstar']"):
+            name = _text(node)
+            if not name:
+                continue
+            performer: ScrapedPerformer = {"name": name}
+            href = _absolute(node.get("href"))
+            if href:
+                performer["urls"] = [href]
+            performers.append(performer)
+
+        channel = _first_content(
+            detail, ".//a[@data-label='channel']/@href")
+        studio_name = _first_content(
+            detail, ".//a[@data-label='channel']")
+        if studio_name:
+            studio = {"name": studio_name}
+            channel_url = _absolute(channel)
+            if channel_url:
+                studio["url"] = channel_url
+
+    # Affiliate channels expose the studio through the action bar instead.
+    studio_badge = tree.xpath(
+        "//div[contains(@class,'video-actions-tabs')]"
+        "//span[not(ancestor::div[@class='from'])][contains(concat(' '"
+        ",normalize-space(@class),' '),' usernameBadgesWrapper ')]//a"
+    )
+    if studio_badge:
+        name = _text(studio_badge[0])
+        if name and not studio:
+            studio = {"name": name}
+            href = _absolute(studio_badge[0].get("href"))
+            if href:
+                studio["url"] = href
+        if name and not any(
+                (performer.get("name") or "").casefold() == name.casefold()
+                for performer in performers):
+            performer = {"name": name}
+            href = _absolute(studio_badge[0].get("href"))
+            if href:
+                performer["urls"] = [href]
+            performers.append(performer)
+
+    scene: ScrapedScene = {"title": title}
+    if canonical:
+        scene["urls"] = [canonical]
+        match = re.search(r"[?&]viewkey=([^&#]+)", canonical)
+        if match:
+            scene["code"] = match.group(1)
+
+    image = _first_content(tree, '//meta[@property="og:image"]/@content')
+    if image:
+        scene["image"] = image
+
+    date = re.search(
+        r"'video_date_published'\s*:\s*'(\d{8})'", html_content)
+    if date:
+        raw = date.group(1)
+        scene["date"] = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
+
+    duration = re.search(
+        r'"duration"\s*:\s*"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"',
+        html_content)
+    if duration:
+        hours, minutes, seconds = (
+            int(part or 0) for part in duration.groups())
+        total = hours * 3600 + minutes * 60 + seconds
+        if total:
+            scene["duration"] = total
+
+    tag_names = _dedupe_names(
+        [normalise_tag_name(name) for name in tags])
+    if tag_names:
+        scene["tags"] = [{"name": name} for name in tag_names]
+    if performers:
+        scene["performers"] = performers
+    if studio:
+        scene["studio"] = studio
+    return scene
+
+
+def _is_scene_page(status_code: int, final_url: str | None) -> bool:
+    # Pornhub redirects blocked or removed videos to the homepage with a 200
+    # status. Parsing that page yields no performers/tags (and often no title),
+    # so treat it as a failed fetch rather than a valid scene.
+    return status_code == 200 and bool(
+        re.search(r"view_video\.php|/video/", final_url or ""))
+
+
+def _fetch_scene_page(url: str) -> tuple[str, str] | None:
+    try:
+        response = session.get(url, timeout=20)
+    except requests.RequestException as e:
+        log.warning(f"Failed to fetch Pornhub scene {url}: {e}")
+    else:
+        if _is_scene_page(response.status_code, response.url):
+            return response.text, response.url or url
+        if response.status_code == 404:
+            log.warning(f"Pornhub scene {url} returned status code 404")
+            return None
+        log.warning(
+            f"Pornhub scene {url} returned status {response.status_code} "
+            f"at {response.url}; retrying with browser impersonation")
+
+    # yt-dlp's PornhubIE now impersonates a browser for key requests because
+    # the site redirects some plain HTTP clients to the homepage. Mirror that
+    # here so fragment scraping can still reach the detail page.
+    if _curl_cffi_requests is None:
+        log.warning(
+            "Pornhub requested browser impersonation but curl_cffi is not "
+            "installed; install it with 'python3 -m pip install curl_cffi'")
+        return None
+    try:
+        response = _curl_cffi_requests.get(
+            url,
+            impersonate="chrome",
+            timeout=20,
+            headers={"Accept-Language": "en-US,en;q=0.9"},
+            cookies={"accessAgeDisclaimerPH": "1"},
+        )
+    except Exception as e:  # curl_cffi raises its own request exceptions
+        log.warning(f"Pornhub impersonated fetch failed for {url}: {e}")
+        return None
+    if not _is_scene_page(response.status_code, response.url):
+        log.warning(
+            f"Pornhub scene {url} impersonated fetch returned status "
+            f"{response.status_code} at {response.url}")
+        return None
+    return response.text, response.url or url
+
+
+def scene_by_url(url: str) -> ScrapedScene:
+    short = re.search(r"/shorties/([A-Za-z0-9]+)", url or "")
+    if short:
+        url = f"https://www.pornhub.com/view_video.php?viewkey={short.group(1)}"
+    page = _fetch_scene_page(url)
+    if not page:
+        return {}
+    html_content, final_url = page
+    return parse_scene_page(html_content, final_url)
+
+
 def fragment_title(args: dict) -> str:
     title = str(args.get("title") or args.get("name") or "").strip()
     if title:
@@ -267,23 +525,83 @@ def fragment_title(args: dict) -> str:
     return ""
 
 
+def fragment_url(args: dict) -> str | None:
+    for key in ("url", "urls"):
+        value = args.get(key)
+        if isinstance(value, list) and value:
+            value = value[0]
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def fragment_scene(args: dict) -> ScrapedScene:
+    """Return full metadata for a fragment, fetching the scene page if possible."""
+    url = fragment_url(args)
+    if url and re.search(r"view_video\.php\?viewkey=", url):
+        return scene_by_url(url)
+
+    title = fragment_title(args)
+    results = scene_by_name(title) if title else []
+    if not results:
+        return {}
+    best = results[0]
+    target = (best.get("urls") or [None])[0]
+    if target:
+        scene = scene_by_url(target)
+        if scene:
+            return scene
+        log.warning(
+            f"Falling back to the Pornhub search hit for {target}: "
+            "scene page did not return detail metadata")
+    return best
+
+
 def main():
     op, args = scraper_args()
     result = None
     match op, args:
+        case "scene-by-url", {"url": url} if url:
+            result = scene_by_url(url)
+        case "scene-by-fragment", args:
+            result = fragment_scene(args)
         case "performer-by-name", {"name": name} if name:
             result = performer_by_name(name)
         case "scene-by-name", {"name": name} if name:
             result = scene_by_name(name)
         case "scene-by-query-fragment", args:
-            title = fragment_title(args)
-            results = scene_by_name(title) if title else []
-            result = results[0] if results else {}
+            result = fragment_scene(args)
         case _:
             log.error(f"Operation: {op}, arguments: {json.dumps(args)}")
             sys.exit(1)
 
-    print(json.dumps(result))
+    print(json.dumps(_stash_result(result)))
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

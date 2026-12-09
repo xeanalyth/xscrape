@@ -205,6 +205,21 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://www.rat.xxx/search/{query}/",
         "performer_index": "https://www.rat.xxx/models/",
     },
+    "hdtube": {
+        "name": "HDTube",
+        "base": "https://www.hdtube.porn",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?hdtube\.porn/videos/(?P<id>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?hdtube\.porn/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.hdtube.porn/search/{query}/",
+        "performer_index": "https://www.hdtube.porn/pornstars/",
+    },
     "trahkino": {
         "name": "TrahKino",
         "base": "https://trahkino.cc",
@@ -251,11 +266,41 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://www.porngem.com/search/{query}/",
         "performer_index": "https://www.porngem.com/pornstars/",
     },
+    "analdin": {
+        "name": "Analdin",
+        "base": "https://www.analdin.xxx",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?analdin\.xxx/videos/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?analdin\.xxx/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.analdin.xxx/search/?q={query}",
+        "performer_index": "https://www.analdin.xxx/models/",
+    },
+    "xgroovy": {
+        "name": "XGroovy",
+        "base": "https://xgroovy.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?xgroovy\.com/videos/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?xgroovy\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://xgroovy.com/search/?q={query}",
+        "performer_index": "https://xgroovy.com/pornstars/",
+    },
 }
 
 FLASHVARS_SITES = {
     "babestube", "pornicom", "3movs", "vikiporn", "avexxx",
-    "sleazyneasy", "porngem", "bdsmhole",
+    "sleazyneasy", "porngem", "bdsmhole", "analdin",
 }
 
 HOSTS = {
@@ -269,10 +314,13 @@ HOSTS = {
     "avexxx.com": "avexxx",
     "sleazyneasy.com": "sleazyneasy",
     "rat.xxx": "ratxxx",
+    "hdtube.porn": "hdtube",
     "trahkino.cc": "trahkino",
     "trahkino.net": "trahkino",
     "bdsmhole.com": "bdsmhole",
     "porngem.com": "porngem",
+    "analdin.xxx": "analdin",
+    "xgroovy.com": "xgroovy",
 }
 
 GENERIC_DESCRIPTIONS = {
@@ -715,6 +763,9 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "avexxx": r"\s*-\s*Avexxx.*$",
         "porngem": r"\s*\|\s*PornGem.*$",
         "bdsmhole": r"\s*\|\s*BDSMhole.*$",
+        "analdin": r"\s*/\s*Analdin\.com\s*$",
+        "xgroovy": r"\s*-\s*XGroovy.*$",
+        "hdtube": r"\s+-\s+HD Porn Tube\s*$",
     }
     pattern = patterns.get(site)
     if pattern:
@@ -810,6 +861,18 @@ def _parse_duration(value: Any) -> Optional[int]:
         return None
     if re.fullmatch(r"\d+(?:\.\d+)?", text):
         return int(float(text)) or None
+
+    iso = re.fullmatch(
+        r"P(?:(\d+(?:\.\d+)?)D)?"
+        r"(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?"
+        r"(?:(\d+(?:\.\d+)?)S)?)?",
+        text,
+        re.I,
+    )
+    if iso and any(iso.groups()):
+        days, hours, minutes, seconds = (
+            float(part or 0) for part in iso.groups())
+        return int(days * 86400 + hours * 3600 + minutes * 60 + seconds) or None
 
     if ":" in text:
         numbers = []
@@ -1250,6 +1313,15 @@ def _scene_duration(site: str, html_text: str) -> Optional[int]:
         )
         if value:
             return _parse_duration(value)
+    if site == "analdin":
+        value = _match(
+            html_text, r'<li class="hp-duration">\s*([^<]+)')
+        if value:
+            return _parse_duration(value)
+    if site == "xgroovy":
+        value = _match(html_text, r'"duration"\s*:\s*"(PT[^"]+)"')
+        if value:
+            return _parse_duration(value)
     value = _match(
         html_text,
         r"fa-clock-o[^>]*>(?:\s*</i>)?\s*(?:<[^>]+>\s*)*([^<]+)",
@@ -1384,6 +1456,42 @@ def _sexvid_tags(html_text: str, base: str) -> List[str]:
     return []
 
 
+def _analdin_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    block = _match(
+        html_text,
+        r'<span class="hp-info-item-label">Models:</span>\s*'
+        r'<div[^>]*>(.*?)</div>',
+    )
+    return _anchors(block or "", "/models/", base)
+
+
+def _hdtube_badge(
+        html_text: str, label: str, href_part: str, base: str
+) -> List[Dict[str, str]]:
+    block = _match(
+        html_text,
+        rf'<strong class="badge__label">\s*{re.escape(label)}:\s*</strong>\s*'
+        r'<ul class="badge__list">(.*?)</ul>',
+    )
+    return _anchors(block or "", href_part, base)
+
+
+def _hdtube_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    return _hdtube_badge(html_text, "Pornstars", "/pornstars/", base)
+
+
+def _hdtube_categories(html_text: str, base: str) -> List[str]:
+    return _names(_hdtube_badge(html_text, "Categories", ".porn", base))
+
+
+def _xgroovy_tags(html_text: str, base: str) -> List[str]:
+    block = _match(
+        html_text,
+        r'<div class="meta-data[^"]*"[^>]*>(.*?)</div>',
+    )
+    return _names(_anchors(block or "", "/tags/", base))
+
+
 def _bdsmhole_datalist(
         html_text: str, title: str, href_part: str, base: str
 ) -> List[Dict[str, str]]:
@@ -1452,6 +1560,21 @@ def _studio(site: str, html_text: str, base: str) -> Optional[Dict[str, str]]:
             html_text, "Channel", "/studio/", base)
         if channel:
             return {"name": channel[0]["name"], "url": channel[0]["url"]}
+        return None
+
+    if site == "hdtube":
+        match = re.search(
+            r"Channels:\s*<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I)
+        if match:
+            name = _clean_text(match.group(2))
+            if name:
+                studio = {"name": name}
+                href = _attr(match.group(1), "href")
+                if href:
+                    url = _absolute_url(base, href)
+                    if url:
+                        studio["url"] = url
+                return studio
         return None
 
     return None
@@ -1545,6 +1668,18 @@ def parse_scene(
         models = _bdsmhole_models(html_text, canonical)
         categories = []
         tags = _bdsmhole_tags(html_text, canonical)
+    elif site == "analdin":
+        models = _analdin_models(html_text, canonical)
+        categories = []
+        tags = []
+    elif site == "hdtube":
+        models = _hdtube_models(html_text, canonical)
+        categories = _hdtube_categories(html_text, canonical)
+        tags = []
+    elif site == "xgroovy":
+        models = []
+        categories = []
+        tags = _xgroovy_tags(html_text, canonical)
     elif site in FLASHVARS_SITES:
         # These templates carry the cast/categories/tags in flashvars.
         models = []
@@ -2049,6 +2184,51 @@ def _parse_bdsmhole_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     return scenes
 
 
+def _parse_analdin_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    return _parse_kvs_card_list(html_text, "analdin", limit)
+
+
+def _parse_xgroovy_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    return _parse_kvs_card_list(html_text, "xgroovy", limit)
+
+
+def _parse_kvs_card_list(
+        html_text: str, site: str, limit: int) -> List[Dict[str, Any]]:
+    base = SITES[site]["base"]
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(r'(?=<div class="item\b)', html_text):
+        if 'class="item' not in chunk:
+            continue
+        href = _match(chunk, r'href="([^"]*/videos/[^"]+)"')
+        if not href:
+            continue
+        title = _clean_text(
+            _match(chunk, r'<strong class="title">(.*?)</strong>'))
+        if not title:
+            title = _clean_text(
+                _match(chunk, r'<a[^>]*class="[^"]*card__title[^"]*"[^>]*>(.*?)</a>'))
+        if not title:
+            title = _clean_text(_attr(chunk, "alt"))
+        if not title:
+            continue
+        image = (
+            _match(chunk, r'data-original="([^"]+)"')
+            or _match(chunk, r'<img[^>]+src="(https?://[^"]+)"')
+        )
+        duration = _parse_duration(
+            _match(chunk, r'<div class="duration">\s*([^<]+)')
+            or _match(chunk, r'<span class="card__flag">\s*([^<]+)'))
+        scenes.append({
+            "title": title,
+            "url": _absolute_url(base, href),
+            "image": _absolute_url(base, image),
+            "duration": duration,
+        })
+        if len(scenes) >= limit:
+            break
+    return scenes
+
+
 def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[str, Any]]:
     """Parse video result items from a search or model listing."""
     if site == "porntrex":
@@ -2077,6 +2257,12 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_trahkino_list(html_text, limit)
     if site == "bdsmhole":
         return _parse_bdsmhole_list(html_text, limit)
+    if site == "analdin":
+        return _parse_analdin_list(html_text, limit)
+    if site == "xgroovy":
+        return _parse_xgroovy_list(html_text, limit)
+    if site == "hdtube":
+        return _parse_kvs_card_list(html_text, "hdtube", limit)
     raise ScraperError(f"Unsupported KVS site: {site!r}")
 
 
@@ -2097,6 +2283,8 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|sleazyneasy\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|porngem\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|bdsmhole\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|analdin\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|xgroovy\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|xxx\s+videos?\b)"
         r"\s*[\)\]\}]*\s*"
     )
@@ -2240,6 +2428,20 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             value = _clean_text(match.group(2))
             if label and value:
                 info[label.casefold()] = value
+    elif site == "analdin":
+        for match in re.finditer(
+            r"<li>\s*<span>([^<:]+):\s*</span>\s*(.*?)</li>",
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if label and value:
+                info[label.casefold()] = value
+        alias = _match(
+            html_text, r"<strong>Alias:</strong>\s*<span>(.*?)</span>")
+        if alias:
+            info["aliases"] = _clean_text(alias)
     elif site == "porngem":
         for match in re.finditer(
             r'<p class="sb-par">\s*<small>([^<:]+):</small>\s*'
@@ -2249,6 +2451,17 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
         ):
             label = _clean_text(match.group(1))
             value = _clean_text(match.group(2))
+            if label and value:
+                info[label.casefold()] = value
+    elif site == "hdtube":
+        for match in re.finditer(
+            r'<span class="info-list__title">([^<:]+):</span>\s*'
+            r'<span class="info-list__value">(.*?)</span>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             if label and value:
                 info[label.casefold()] = value
     return info
@@ -2301,6 +2514,24 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
                 flags=re.I)
             if name:
                 return name
+    if site == "analdin":
+        name = _match(
+            html_text,
+            r'<div class="bm-right">\s*<div class="headline">\s*'
+            r"<h2>(.*?)</h2>",
+        )
+        if name:
+            return _clean_text(name)
+    if site == "xgroovy":
+        name = _match(
+            html_text, r'<h2 class="object-title">(.*?)</h2>')
+        if name:
+            return _clean_text(name)
+    if site == "hdtube":
+        name = _match(
+            html_text, r'<h1 class="heading__title">(.*?)</h1>')
+        if name:
+            return _clean_text(name)
 
     name = _strip_site_suffix(_document_title(html_text), site)
     if not name:
@@ -2355,6 +2586,24 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
             r'<div class="big-av-block">(.*?)</div>\s*</div>',
         )
         return _absolute_url(base, _img_src(block or ""))
+    if site == "analdin":
+        block = _match(
+            html_text,
+            r'<div class="model-image-holder">(.*?)</div>\s*<div class="wrap',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "xgroovy":
+        block = _match(
+            html_text,
+            r'<div class="block-model">(.*?)<div class="block-inner"',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "hdtube":
+        block = _match(
+            html_text,
+            r'<div class="model__avatar">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
     return None
 
 
@@ -2373,6 +2622,16 @@ def _performer_details(site: str, html_text: str) -> Optional[str]:
         return _clean_details(_match(
             html_text,
             r'<p class="sb-par description">(.*?)</p>',
+        ))
+    if site == "analdin":
+        return _clean_details(_match(
+            html_text,
+            r'<div class="desc"[^>]*>(.*?)</div>',
+        ))
+    if site == "xgroovy":
+        return _clean_details(_match(
+            html_text,
+            r'<div class="model-desc">(.*?)</div>',
         ))
     return None
 
@@ -2465,6 +2724,25 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
                 name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             url = _absolute_url(base, href)
             if name and url:
+                entries.append({"name": name, "url": url})
+    elif site in {"analdin", "xgroovy", "hdtube"}:
+        marker = "/models/" if site == "analdin" else "/pornstars/"
+        for match in re.finditer(
+                r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+            href = _attr(match.group(0), "href")
+            if not href or marker not in href:
+                continue
+            url = _absolute_url(base, href)
+            if not url or not is_model_url(site, url):
+                continue
+            slug = urllib.parse.urlsplit(url).path.rstrip("/").split("/")[-1]
+            if not slug or slug.isdigit() or slug.casefold() in {
+                    "page", "models", "pornstars"}:
+                continue
+            name = _clean_text(_attr(match.group(0), "title"))
+            if not name:
+                name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if name and not name.startswith("..."):
                 entries.append({"name": name, "url": url})
     else:
         for match in re.finditer(
@@ -2830,7 +3108,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -2846,6 +3124,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:  # e.g. piped into head
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

@@ -1,13 +1,15 @@
 id: eporner
 name: Eporner
 metadata:
-  description: Scene metadata for eporner.com via the public Eporner API v2.
+  description: Scene and performer metadata for eporner.com via the public Eporner API v2.
   scene_urls:
   - eporner.com/video-
   - eporner.com/embed/
   - eporner.com/porno-video/
-version: 390e4829
-date: "2026-12-05 05:59:48"
+  performer_urls:
+  - eporner.com/pornstar/
+version: 7c7b01b8
+date: "2026-12-08 12:22:34"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

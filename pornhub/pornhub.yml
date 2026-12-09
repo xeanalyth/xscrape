@@ -9,31 +9,24 @@ performerByURL:
       - pornhub.org/model/
     scraper: performerScraper
 sceneByURL:
-  - action: scrapeXPath
+  - action: script
     url:
       - pornhub.com/view_video.php?viewkey=
       - pornhub.org/view_video.php?viewkey=
-    scraper: sceneScraper
-  - action: scrapeXPath
-    url:
+      - pornhub.com/video/show?viewkey=
+      - pornhub.org/video/show?viewkey=
       - pornhub.com/shorties/
       - pornhub.org/shorties/
-    queryURL: "{url}"
-    queryURLReplace:
-      url:
-        - regex: .*/shorties/([a-zA-Z\d]+).*
-          with: https://www.pornhub.com/view_video.php?viewkey=$1
-    scraper: sceneScraper
+    script:
+      - python3
+      - pornhub_scraper.py
+      - scene-by-url
 sceneByFragment:
-  action: scrapeXPath
-  queryURL: https://www.pornhub.com/view_video.php?viewkey={filename}
-  queryURLReplace:
-    filename:
-      - regex: (?:.*[^a-zA-Z\d])?((?:ph)?(?:[a-zA-Z\d]{13})).+
-        with: $1
-      - regex: .*\.[^\.]+$ # if no ph id is found in the filename
-        with: # clear the filename so that it doesn't leak to ph
-  scraper: sceneScraper
+  action: script
+  script:
+    - python3
+    - pornhub_scraper.py
+    - scene-by-fragment
 
 sceneByName:
   action: script
@@ -129,51 +122,6 @@ xPathScrapers:
         | //ul[contains(@class,"socialList")]//a[contains(@href,"instagram.com/")]/@href
         | //ul[contains(@class,"socialList")]//a[contains(@href,"twitter.com/")]/@href
       Images: //div[@class="thumbImage"]/img/@src|//img[@id="getAvatar"]/@src
-  sceneScraper:
-    common:
-      $datablob: //script[contains(., 'VideoObject')]/text()
-      $videowrap: //div[@class="video-wrapper"]
-      $videoDetails: //div[contains(@class,"video-detailed-info")]
-      # Check that the button does not appear inside a "From:" div because then you'll get the studio
-      # as a performer if it's an affiliate channel, for example https://www.pornhub.com/view_video.php?viewkey=67e19227400d2
-      $studioButton: //div[contains(@class,"video-actions-tabs")]//span[not(ancestor::div[@class="from"])][contains(concat(" ",normalize-space(@class)," ")," usernameBadgesWrapper ")]//a
-      # datalayer for unlisted-proof videos #2385
-      $dataLayer: //script[@type="text/javascript"][contains(.,'window.dataLayer.push')]
-    scene:
-      Title:
-        # we use the meta property first because it has not undergone
-        # any mangling by Pornhub, it's most likely the original
-        # title the uploader typed in, including casing
-        selector: //meta[@property="og:title"]/@content | //h1
-        postProcess:
-          - replace:
-              # This scraper can be misused and end up pulling its information
-              # from https://www.pornhub.com/view_video.php?viewkey=
-              # that is, a page without a proper Pornhub scene code:
-              # this will make it return an empty result instead of an erroneous title
-              - regex: ^Recently Featured Porn Videos$
-                with: ""
-      URLs: //meta[@property="og:url"]/@content
-      Date:
-        selector: $dataLayer
-        postProcess:
-          - replace:
-              - regex: .*(?:'video_date_published'\s*:\s*')(\d+)'.+
-                with: $1
-          - parseDate: "20060102"
-      Code:
-        selector: //meta[@property="og:url"]/@content
-        postProcess:
-          - replace:
-              - regex: .*[=/]
-                with:
-      Tags:
-        Name: $videoDetails//a[@data-label="category"] | $videoDetails//a[@data-label="tag"]
-      Performers:
-        Name: $videoDetails//a[@data-label="pornstar"] | $studioButton
-      Image: //meta[@property="og:image"]/@content
-      Studio:
-        Name: $videoDetails//a[@data-label="channel"] | $studioButton
 
 driver:
   cookies:

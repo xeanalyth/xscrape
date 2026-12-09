@@ -25,8 +25,9 @@ Scene pages expose schema.org VideoObject microdata with the title,
 description, duration, upload date, thumbnail, WordPress category/tag classes
 and either a direct MP4 or an external embed URL.
 
-PRNVIDS has no performer pages for the cast; the package provides scene
-actions only.
+PRNVIDS exposes an actor taxonomy at `/actor/<slug>/`. The package supports
+`performerByURL`, `performerByName` (WordPress REST `actors` endpoint) and
+`performerByFragment`.
 
 ## Install the yt-dlp plugin
 

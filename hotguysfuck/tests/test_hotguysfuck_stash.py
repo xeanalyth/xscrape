@@ -137,6 +137,60 @@ def test_stash_protocol_error_returns_empty(monkeypatch, capsys):
     assert "no api" in captured.err
 
 
+MODEL_DATA = {
+    "profileName": "Collin Simpson",
+    "squareAvatar": "https://cdn.example/collin.webp",
+    "aboutMe": "A model bio.",
+    "physic": {
+        "heightData": {"feet": 5, "inches": 10},
+        "weight": 205,
+        "sexString": "male",
+    },
+    "location": "Arizona, USA",
+}
+
+MODEL_PAGE = (
+    '<script id="__NEXT_DATA__" type="application/json">'
+    + json.dumps({"props": {"pageProps": {"dehydratedState": {
+        "queries": [{"state": {"data": MODEL_DATA}}]}}}})
+    + "</script>"
+)
+
+
+def test_performer_from_model():
+    performer = hgf._performer_from_model(
+        MODEL_DATA, "https://www.hotguysfuck.com/model/collin-simpson")
+    assert performer["name"] == "Collin Simpson"
+    assert performer["url"].endswith("/model/collin-simpson")
+    assert performer["height"] == "178"
+    assert performer["weight"] == "93"
+    assert performer["country"] == "US"
+    assert performer["gender"] == "male"
+
+
+def test_fetch_performer_parses_next_data(monkeypatch):
+    monkeypatch.setattr(hgf, "http_text", lambda url, **kwargs: MODEL_PAGE)
+    performer = hgf.fetch_performer(
+        "https://www.hotguysfuck.com/model/collin-simpson")
+    assert performer["name"] == "Collin Simpson"
+
+
+def test_search_performers(monkeypatch):
+    monkeypatch.setattr(hgf, "http_json", lambda url, proxy=None: {
+        "videos": {"data": [{
+            "name": "Collin Simpson",
+            "slug": "collin-simpson",
+            "avatar": "https://cdn.example/collin.webp",
+        }]}
+    })
+    performers = hgf.search_performers("Collin")
+    assert performers == [{
+        "name": "Collin Simpson",
+        "url": "https://www.hotguysfuck.com/model/collin-simpson",
+        "image": "https://cdn.example/collin.webp",
+    }]
+
+
 def test_manifest_version_matches_files():
     root = Path(__file__).parents[1]
     manifest = (root / "manifest").read_text(encoding="utf-8")

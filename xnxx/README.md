@@ -13,14 +13,10 @@ required.
 
 | File | Purpose |
 | --- | --- |
-| `xnxx.yml` | Stash YAML scraper (recommended). |
-| `xnxx-script.yml` | Optional wrapper that runs the Python script instead. |
+| `xnxx.yml` | Stash script scraper. |
 | `xnxx_scraper.py` | Standalone CLI, batch scraper and Stash script scraper. |
 | `manifest` | Stash package manifest for the installable scraper. |
 | `tests/` | Offline unit tests and recorded page fixtures. |
-
-Install **one** of `xnxx.yml` or `xnxx-script.yml`, not both: they declare the
-same URLs and Stash will report a scraper conflict.
 
 ## Package manifest
 
@@ -30,10 +26,8 @@ same URLs and Stash will report a scraper conflict.
 id, name, metadata, version, date, requires, source_repository, files
 ```
 
-It describes the installable **pure YAML** scraper (`files: [xnxx.yml]`).
-`xnxx-script.yml` is an alternative, not an additional scraper: Stash loads
-every `.yml` file recursively under its scrapers path, so do not install both
-scrapers in the same path.
+It describes the installable script scraper (`files: [xnxx.yml]`).
+
 
 - `version` is the first 8 characters of the SHA-256 of `xnxx.yml`.
 - `date` is UTC in Stash's `YYYY-MM-DD HH:MM:SS` format.
@@ -47,7 +41,7 @@ sha256sum xnxx.yml | cut -c1-8   # version
 date -u '+%Y-%m-%d %H:%M:%S'     # date
 ```
 
-## Install the pure YAML scraper
+## Install the scraper
 
 1. Copy `xnxx.yml` into your Stash scrapers directory, usually:
    - Linux/macOS: `~/.stash/scrapers/`
@@ -66,16 +60,14 @@ date -u '+%Y-%m-%d %H:%M:%S'     # date
   (`XNXX.COM`) and downloader noise (`XXX Videos`), then searches by the
   remaining title.
 
-The pure YAML scraper takes the first site-relevance result for a filename
-search and only fills the fields present on the search results page (title,
-URL, image). The Python script extracts an embedded video id first (yt-dlp's
+The Python script extracts an embedded video id first (yt-dlp's
 `Title [1ivs5yd9].mp4`, JDownloader's `1ivs5yd9_Title.mp4`), fetches the full
 video page, and only falls back to a title search when no id is present. It
 therefore also fills performers, tags, studio and date during auto-tagging.
 
 Performer pages are matched by URL (`https://www.xnxx.com/pornstar/<slug>`).
 xnxx has no public performer search endpoint, so `performerByName` is not
-provided; use a performer URL, or the script scraper's URL-based lookup.
+provided; use a performer URL.
 
 ## Standalone Python CLI
 
@@ -125,22 +117,16 @@ When Stash runs `xnxx_scraper.py` as a script scraper, it inherits Stash's
 environment, so setting `XNXX_PROXY` (or `HTTP_PROXY`) for the Stash service is
 enough.
 
-> **Stash's own HTTP client is different:** Go uses `HTTPS_PROXY` for `https://`
-> URLs and `HTTP_PROXY` only for `http://` URLs. If your environment defines
-> only `HTTP_PROXY`, the pure-YAML scraper's requests to xnxx.com will not be
-> proxied by Stash. Use the script scraper (`xnxx-script.yml`) in that case.
+### Stash script scraper
 
-### Optional Stash script scraper
+`xnxx.yml` uses `xnxx_scraper.py` for every action. Keep the YAML and the
+script in the same directory (or edit the `script:` paths to absolute paths).
+In script mode the Python process reads a JSON fragment on stdin and writes
+JSON on stdout.
 
-`xnxx-script.yml` uses `xnxx_scraper.py` for every action. Keep the YAML and
-the script in the same directory (or edit the `script:` paths to absolute
-paths), and install only this YAML **instead of** `xnxx.yml`. In script mode the
-Python process reads a JSON fragment on stdin and writes JSON on stdout.
-
-The script scraper is the better choice for auto-tagging: it resolves ids in
-file names and fetches the full scene page for title matches, so performers and
-tags are populated. It has no name-only performer lookup (xnxx does not expose
-one).
+The scraper resolves ids in file names and fetches the full scene page for
+title matches, so performers and tags are populated. It has no name-only
+performer lookup (xnxx does not expose one).
 
 ## Tests
 

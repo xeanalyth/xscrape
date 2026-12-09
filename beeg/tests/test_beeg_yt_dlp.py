@@ -29,6 +29,26 @@ def test_valid_urls():
         assert re.match(plugin.BeegIE._VALID_URL, url)
 
 
+def test_extract_thumbnail_strips_leading_zero(monkeypatch):
+    ie = plugin.BeegIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    facts = json.loads(
+        (FIXTURES / "facts.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(ie, "_facts", lambda video_id: facts)
+    monkeypatch.setattr(
+        ie, "_download_webpage",
+        lambda url, video_id, *args, **kwargs: "/key=abc/1277207756.mp4.m3u8",
+    )
+    monkeypatch.setattr(
+        ie, "_extract_m3u8_formats",
+        lambda *args, **kwargs: [{"url": "https://video.beeg.com/x.m3u8"}],
+    )
+    info = ie._real_extract("https://beeg.com/-1277207756")
+    assert info["thumbnail"] == (
+        "https://thumbs.externulls.com/videos/1277207756/101.jpg"
+        "?size=1280x720")
+
+
 def test_extract(monkeypatch):
     ie = plugin.BeegIE(
         YoutubeDL({"quiet": True, "no_warnings": True}))

@@ -194,6 +194,35 @@ def test_normalize_title_ignores_case_punctuation_and_extension():
     assert fx.normalize_title("  ROCK & ROLL  ") == "rock and roll"
 
 
+def test_search_matching_falls_back_to_shorter_query(monkeypatch):
+    long_title = (
+        "To Step Sis Do You Have A Hole In Your Pants? Your Vagina Is "
+        "Sticking Out! With Lily Cherry, Chloe C")
+    expected = (
+        "To Step Sis Do You Have A Hole In Your Pants? Your Vagina Is "
+        "Sticking Out! With Lily Cherry, Chloe Cherry And Lily Rader")
+    calls = []
+
+    def fake_search(query, limit=20):
+        calls.append(query)
+        if "lily cherry" not in query.casefold():
+            return [{"title": expected, "url": "https://fuxxx.com/video/x/"}]
+        return []
+
+    monkeypatch.setattr(fx, "search_videos", fake_search)
+    results = fx.search_matching(long_title)
+    assert results and results[0]["title"] == expected
+    assert "lily cherry" in calls[0].casefold()
+    assert any("lily cherry" not in call.casefold() for call in calls)
+
+
+def test_title_matching_rejects_unrelated_hits():
+    assert not fx.title_matches("Rough Love Spunk Mouth", "To Step Sis")
+    assert fx.title_matches(
+        "To Step Sis Do You Have A Hole In Your Pants? Your Vagina Is Sticking Out!",
+        "To Step Sis Do You Have A Hole In Your Pants")
+
+
 def test_pick_best_prefers_exact_title():
     videos = [
         {"title": "What A Woman"},
@@ -269,8 +298,8 @@ def test_performer_fragment():
     assert fragment["birthdate"] == "1993-12-31"
     assert fragment["country"] == "RS"
     assert fragment["ethnicity"] == "Caucasian"
-    assert fragment["height"] == 172
-    assert fragment["weight"] == 54
+    assert fragment["height"] == "172"
+    assert fragment["weight"] == "54"
     assert fragment["aliases"].startswith("Chary Kiss")
     assert fragment["image"].startswith("https://fux-i.fu-cdn.com/")
 

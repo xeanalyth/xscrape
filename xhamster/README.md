@@ -51,6 +51,15 @@ up in the site search and uses the `1280x720` `imageURL` from the matching
 result. A few very old uploads have no larger source image on xHamster, so they
 keep the site's small thumbnail.
 
+Since late 2026 the player also encrypts its source URLs as a base64 variant
+instead of the older hex ciphertext. The plugin supports both. If xHamster
+rotates the key table that ships in its player bundle, extraction retries once
+with the table discovered from the current `xplayer.js`.
+
+The plugin also carries a local `_fixup_formats` fallback so it works with
+yt-dlp releases that predate that helper (the getdown environment currently
+uses 2026.12.06).
+
 ## Install
 
 Copy (or symlink) the plugin package into a yt-dlp plugin directory:
@@ -67,6 +76,19 @@ Confirm it was loaded:
   | grep 'Extractor Plugins'
 # [debug] Extractor Plugins: ... XHamsterIE (local)
 ```
+
+Reload getdown after updating this plugin. getdown imports yt-dlp plugins once
+at startup, so a running daemon keeps the old module in memory and keeps
+reporting `No video formats found` until it reloads:
+
+```bash
+curl -fsS -X POST http://127.0.0.1:7093/api/reload-plugins
+# {"result": "restarting"}
+```
+
+The endpoint re-execs the daemon in place and requeues active downloads, so no
+sudo is needed. `sudo systemctl restart getdown` is the fallback if the API is
+unavailable.
 
 ## Use
 

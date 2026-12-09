@@ -21,6 +21,7 @@ def test_parse_scene():
         "Won a blowjob on a Blowjob day _ Marseline top porn 2023")
     assert scene["date"] == "2023-06-25"
     assert scene["duration"] == 902
+    assert scene["code"] == "102090921"
     assert scene["performers"] == [{"name": "Marseline Black"}]
     tags = [t["name"] for t in scene["tags"]]
     assert tags[:4] == ["Blowjob", "Masturbation", "HD", "Verified Amateurs"]

@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import argparse
 import html as _html
+import base64
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -26,7 +28,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 BASE = "https://www.adultfilmindex.com"
 API_BASE = "https://adultfilmindex.com/api/v1/stash"
@@ -128,6 +130,92 @@ def http_text(url: str, proxy: Optional[str] = None,
         if proxy.lower().startswith("socks"):
             raise ScraperError("curl is required for SOCKS proxies")
     return _urllib_text(url, proxy, headers)
+
+
+def _curl_bytes(url: str, proxy: str, headers: Dict[str, str]) -> bytes:
+    cmd = ["curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
+           "-A", headers.get("User-Agent", USER_AGENT),
+           "-H", f"Authorization: Bearer {TOKEN}",
+           "-H", "Accept: image/*,*/*;q=0.8"]
+    for key, value in headers.items():
+        if key.lower() not in {"user-agent", "authorization"}:
+            cmd.extend(["-H", f"{key}: {value}"])
+    cmd.append(url)
+    try:
+        proc = subprocess.run(cmd, capture_output=True)
+    except FileNotFoundError as exc:  # pragma: no cover
+        raise ScraperError("curl is required when a proxy is configured") from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.decode("utf-8", "replace").strip()
+        raise ScraperError(
+            f"Request failed for {url}: {detail or proc.returncode}")
+    return proc.stdout
+
+
+def _urllib_bytes(url: str, proxy: Optional[str],
+                  headers: Dict[str, str]) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Authorization": f"Bearer {TOKEN}",
+        "Accept": "image/*,*/*;q=0.8",
+        **headers,
+    })
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+        open_request = opener.open
+    else:
+        open_request = urllib.request.urlopen
+    try:
+        with open_request(request, timeout=TIMEOUT) as response:
+            return response.read()
+    except urllib.error.HTTPError as exc:
+        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+    except urllib.error.URLError as exc:
+        raise ScraperError(
+            f"Request failed for {url}: {exc.reason}. Set ADULTFILMINDEX_PROXY, "
+            "HTTPS_PROXY or HTTP_PROXY if the site is blocked.") from exc
+
+
+def http_bytes(url: str, proxy: Optional[str] = None,
+               headers: Optional[Dict[str, str]] = None) -> bytes:
+    headers = headers or {}
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit:
+        host = urllib.parse.urlsplit(url).hostname
+        if host and urllib.request.proxy_bypass(host):
+            proxy = None
+    if proxy:
+        if shutil.which("curl"):
+            return _curl_bytes(url, proxy, headers)
+        if proxy.lower().startswith("socks"):
+            raise ScraperError("curl is required for SOCKS proxies")
+    return _urllib_bytes(url, proxy, headers)
+
+
+def _image_mime(body: bytes, url: str) -> str:
+    if body.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if body.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+        return "image/webp"
+    return mimetypes.guess_type(url)[0] or "image/jpeg"
+
+
+def embed_image(url: str) -> str:
+    """Return a data URI so Stash does not refetch the CDN with a blocked UA."""
+    if not url or url.startswith("data:"):
+        return url
+    try:
+        body = http_bytes(url, headers={"Accept": "image/*,*/*;q=0.8"})
+    except ScraperError:
+        return url
+    if not body:
+        return url
+    mime = _image_mime(body, url)
+    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
 
 
 def http_json(url: str, proxy: Optional[str] = None) -> Any:
@@ -322,7 +410,10 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
         raise ScraperError("Performer URL is empty")
     if not ACTOR_PATH_RE.search(text):
         raise ScraperError(f"Not an AdultFilmIndex performer URL: {value!r}")
-    return parse_performer(http_text(text), text)
+    fragment = parse_performer(http_text(text), text)
+    if fragment.get("image"):
+        fragment["image"] = embed_image(fragment["image"])
+    return fragment
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
@@ -419,8 +510,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = {}
-            print(json.dumps(result if result is not None else {},
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None else {}), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -434,6 +524,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

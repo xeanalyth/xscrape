@@ -1,12 +1,14 @@
 id: privatehomeclips
 name: PrivateHomeClips
 metadata:
-  description: Scene metadata for privatehomeclips.com (KVS JSON API and search).
+  description: Scene and performer metadata for privatehomeclips.com (KVS JSON API and search).
   scene_urls:
   - privatehomeclips.com/videos/
   - privatehomeclips.com/embed/
-version: 3e3b514a
-date: "2026-12-06 14:19:30"
+  performer_urls:
+  - privatehomeclips.com/models/
+version: dae67194
+date: "2026-12-08 12:22:34"
 requires: []
 source_repository: ""
 files:

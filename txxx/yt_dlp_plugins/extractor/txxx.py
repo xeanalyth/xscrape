@@ -67,8 +67,8 @@ def _clean(value):
 
 class TxxxIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?txxx\.(?:com|tube)/"
-        r"(?:videos?|embed)/(?P<id>\d+)"
+        r"https?://(?:www\.)?txxx\.(?:com|tube|me)/"
+        r"(?:videos?|embed2?)/(?P<id>\d+)"
     )
     _TESTS = [
         {
@@ -92,7 +92,15 @@ class TxxxIE(InfoExtractor):
             "only_matching": True,
         },
         {
+            "url": "https://txxx.me/embed2/18779549/?promo=33991",
+            "only_matching": True,
+        },
+        {
             "url": "https://txxx.tube/videos/16574965/slug/",
+            "only_matching": True,
+        },
+        {
+            "url": "https://txxx.me/videos/15360873/slug/",
             "only_matching": True,
         },
     ]

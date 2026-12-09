@@ -47,6 +47,8 @@ def extractor(monkeypatch):
     "https://www.fhchannel.com/videos/wrong-cum-stepsister-jWz804/",
     "https://fhchannel.com/videos/5May77",
     "https://fhchannel.com/videos/5May77?referrer=https%3A%2F%2Fwww.ixxx.com%2F&utm_campaign=pbw",
+    # Short redirect host used by aggregator outbound links.
+    "https://fhgte.com/videos/XiC11G",
 ])
 def test_suitable_urls(url):
     assert plugin.FapHouseIE.suitable(url)

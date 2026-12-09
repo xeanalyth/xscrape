@@ -11,15 +11,11 @@ so no browser, Chrome driver or CDP is required.
 
 | File | Purpose |
 | --- | --- |
-| `vxxx.yml` | Stash YAML scraper (recommended). |
-| `vxxx-script.yml` | Optional wrapper that runs the Python script instead. |
+| `vxxx.yml` | Stash script scraper. |
 | `vxxx_scraper.py` | Standalone CLI, batch scraper and Stash script scraper. |
 | `yt_dlp_plugins/extractor/vxxx.py` | yt-dlp plugin (`VxxxIE`). |
 | `manifest` | Stash package manifest for the installable scraper. |
 | `tests/` | Offline unit tests and API fixtures. |
-
-Install **one** of `vxxx.yml` or `vxxx-script.yml`, not both: they declare the
-same URLs and Stash will report a scraper conflict.
 
 ## Package manifest
 
@@ -29,10 +25,8 @@ same URLs and Stash will report a scraper conflict.
 id, name, metadata, version, date, requires, source_repository, files
 ```
 
-It describes the installable **pure YAML** scraper plus its Python helper
-(`files: [vxxx.yml, vxxx_scraper.py]`). `vxxx-script.yml` is an alternative,
-not an additional scraper: Stash loads every `.yml` file recursively under its
-scrapers path, so do not install both scrapers in the same path.
+It describes the installable script scraper plus its Python helper
+(`files: [vxxx.yml, vxxx_scraper.py]`).
 
 - `version` is the first 8 characters of the SHA-256 of `vxxx.yml` +
   `vxxx_scraper.py`, so script changes also bump the package version.
@@ -47,7 +41,7 @@ cat vxxx.yml vxxx_scraper.py | sha256sum | cut -c1-8   # version
 date -u '+%Y-%m-%d %H:%M:%S'                            # date
 ```
 
-## Install the pure YAML scraper
+## Install the scraper
 
 1. Copy `vxxx.yml` into your Stash scrapers directory, usually:
    - Linux/macOS: `~/.stash/scrapers/`
@@ -69,8 +63,7 @@ title lookup in three ways:
   bracket/parenthesis variants), percent-encodes reserved characters and
   searches vxxx.com for the remaining title.
 
-The pure YAML scraper takes the first site-relevance result for a filename
-search. The Python script normalises punctuation and whitespace and prefers an
+The Python script normalises punctuation and whitespace and prefers an
 exact title match, then a prefix match, so it is more forgiving when filenames
 are close but not identical.
 
@@ -123,17 +116,12 @@ and SOCKS proxies. The proxy is never hard-coded in the files.
 When Stash runs `vxxx_scraper.py` as a script scraper, it inherits Stash's
 environment, so setting `HTTP_PROXY` for the Stash service is enough.
 
-> **Stash's own HTTP client is different:** Go uses `HTTPS_PROXY` for `https://`
-> URLs and `HTTP_PROXY` only for `http://` URLs. If your environment defines
-> only `HTTP_PROXY`, the pure-YAML scraper's requests to vxxx.com will not be
-> proxied by Stash. Use the script scraper (`vxxx-script.yml`) in that case.
+### Stash script scraper
 
-### Optional Stash script scraper
-
-`vxxx-script.yml` uses `vxxx_scraper.py` for every action. Keep the YAML and
-the script in the same directory (or edit the `script:` paths to absolute
-paths), and install only this YAML **instead of** `vxxx.yml`. In script mode the
-Python process reads a JSON fragment on stdin and writes JSON on stdout.
+`vxxx.yml` uses `vxxx_scraper.py` for every action. Keep the YAML and the
+script in the same directory (or edit the `script:` paths to absolute paths).
+In script mode the Python process reads a JSON fragment on stdin and writes
+JSON on stdout.
 
 When Stash invokes the script it inherits the Stash service environment, so
 `HTTP_PROXY`/`HTTPS_PROXY` are picked up automatically. `VXXX_PROXY` is an

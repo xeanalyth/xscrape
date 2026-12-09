@@ -18,7 +18,9 @@ thumbnail and embed URL. The actual player is an embed from a partner site
 * `performerByURL` / `performerByName` / `performerByFragment`: parses
   `/pornstars/<slug>/...` pages.
 * yt-dlp plugin: reads the page's `embedUrl` and delegates the partner embed
-  to yt-dlp. Direct media embeds are returned as normal formats.
+  to yt-dlp. Direct media embeds are returned as normal formats. A `ManysexIE`
+  extractor in the same plugin handles `manysex.tube` / `manysex.com` /
+  `videomanysex.com` embeds (metadata API plus base164-obfuscated media paths).
 
 ## Layout
 

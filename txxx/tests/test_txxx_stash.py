@@ -68,6 +68,33 @@ def test_parse_video():
     assert {"name": "Brunette"} in scene["tags"]
 
 
+def test_parse_video_dict_tags_use_titles():
+    video = dict(VIDEO, tags={
+        "199760": {"title": "Slim", "dir": "slim"},
+        "191032": {"title": " Romantic ", "dir": "romantic"},
+        "42": "Brunette",
+    })
+    scene = txxx.parse_video(video)
+    names = [tag["name"] for tag in scene["tags"]]
+    assert names == ["Brunette", "Solo Female", "Slim", "Romantic"]
+    assert not any("{" in name or "}" in name or "'" in name for name in names)
+
+
+def test_name_list_handles_kvs_shapes():
+    assert txxx._name_list({
+        "1": {"title": "Slim"},
+        "2": {"title": "Romantic"},
+        "3": "Latina",
+    }) == ["Slim", "Romantic", "Latina"]
+    assert txxx._name_list([
+        {"title": "Slim"},
+        "Romantic",
+        {"title": " Slim "},
+    ]) == ["Slim", "Romantic"]
+    assert txxx._name_list("Slim, Romantic, Slim") == ["Slim", "Romantic"]
+    assert txxx._name_list(None) == []
+
+
 def test_video_api_url():
     assert txxx._video_api_url("16574965") == (
         "https://txxx.com/api/json/video/86400/"
@@ -78,6 +105,14 @@ def test_video_api_url():
         "https://txxx.tube/api/json/video/86400/"
         "16000000/16574000/16574965.json"
     )
+
+
+def test_video_id_and_base_for_embed2_mirrors():
+    url = "https://txxx.me/embed2/18779549/?promo=33991"
+    assert txxx.video_id_from(url) == "18779549"
+    assert txxx._base_from(url) == "https://txxx.me"
+    assert txxx._base_from("https://txxx.tube/embed2/18779549/") == (
+        "https://txxx.tube")
 
 
 def test_parse_scene_list():
@@ -95,6 +130,57 @@ def test_clean_title_strips_site_and_resolution():
     assert txxx.clean_title(
         "Digital Desire - Malena Morgan - Txxx.com - 1080p.mp4"
     ) == "Digital Desire - Malena Morgan"
+
+
+MODEL = {
+    "model_id": "44272",
+    "title": "Malena Morgan",
+    "alias": "Carly Morrison",
+    "description": "A performer bio.",
+    "screenshot1": "https://cdn.example/malena.jpg",
+    "height": "170",
+    "weight": "51",
+    "measurements": "34C-60 cm-88 cm",
+    "birth_date": "23 June, 1991",
+    "country": "us",
+    "gender": "female",
+    "dir": "malena-morgan",
+}
+
+
+def test_model_api_url():
+    assert txxx._model_api_url("malena-morgan") == (
+        "https://txxx.com/api/json/model/86400/ma/malena-morgan.json")
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(txxx, "http_json", lambda url: {"model": MODEL})
+    performer = txxx.fetch_performer(
+        "https://txxx.com/models/malena-morgan/")
+    assert performer["name"] == "Malena Morgan"
+    assert performer["birthdate"] == "1991-06-23"
+    assert performer["country"] == "US"
+    assert performer["height"] == "170"
+    assert performer["aliases"] == "Carly Morrison"
+    assert performer["urls"] == ["https://txxx.com/models/malena-morgan/"]
+
+
+def test_search_performers(monkeypatch):
+    monkeypatch.setattr(txxx, "_search_records", lambda query, limit=8: [{
+        "video_id": "16574965",
+    }])
+    monkeypatch.setattr(txxx, "http_json", lambda url: {
+        "video": {"models": {"44272": {
+            "title": "Malena Morgan",
+            "dir": "malena-morgan",
+            "img": "https://cdn.example/malena.jpg",
+        }}}
+    })
+    assert txxx.search_performers("Malena Morgan") == [{
+        "name": "Malena Morgan",
+        "urls": ["https://txxx.com/models/malena-morgan/"],
+        "image": "https://cdn.example/malena.jpg",
+    }]
 
 
 def test_manifest_version_matches_files():

@@ -903,14 +903,15 @@ def _profile_info(html_text: str) -> Dict[str, str]:
     return info
 
 
-def _parse_height(value: str) -> Optional[int]:
+def _parse_height(value: str) -> Optional[str]:
     text = _clean_text(value)
     match = re.search(r"\((\d{2,3})\s*cm\)", text, re.I)
     if match:
-        return int(match.group(1))
+        return str(int(match.group(1)))
     match = re.search(r"(\d+)\s*ft\s*(\d+)\s*in", text, re.I)
     if match:
-        return round(int(match.group(1)) * 30.48 + int(match.group(2)) * 2.54)
+        return str(round(int(match.group(1)) * 30.48
+                         + int(match.group(2)) * 2.54))
     return None
 
 
@@ -1242,6 +1243,34 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def parse_stash_input(raw: str) -> Dict[str, Any]:
+    """Parse Stash's script-scraper stdin, tolerating unescaped quotes.
+
+    Stash sends a JSON object, but some scene names reach the script with inner
+    double quotes left unescaped (for example
+    ``FAMILYXXX - "My Hot Stepmom..."``), which makes ``json.loads`` fail.
+    Recover the name/url/title value from the raw object in that case.
+    """
+    try:
+        payload = json.loads(raw)
+        if not isinstance(payload, dict):
+            raise ScraperError("Stash input must be a JSON object")
+        return payload
+    except json.JSONDecodeError:
+        for key in ("url", "name", "title", "filename"):
+            match = re.search(
+                r'"%s"\s*:\s*"(.*)"\s*}\s*$' % re.escape(key), raw, re.S)
+            if not match:
+                continue
+            value = match.group(1)
+            try:
+                value = json.loads(f'"{value}"')
+            except (ValueError, TypeError):
+                pass
+            return {key: value}
+        raise
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     global _proxy_override  # noqa: PLW0603 - simple module-level option
     parser = build_parser()
@@ -1250,9 +1279,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         if args.stash:
-            payload = json.load(sys.stdin)
-            if not isinstance(payload, dict):
-                raise ScraperError("Stash input must be a JSON object")
+            payload = parse_stash_input(sys.stdin.read())
             search_action = args.stash.endswith("ByName")
             try:
                 result = stash_action(args.stash, payload)
@@ -1261,7 +1288,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -1277,6 +1304,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:  # e.g. piped into head
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

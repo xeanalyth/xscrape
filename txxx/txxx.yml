@@ -9,8 +9,13 @@ sceneByURL:
     url:
       - txxx.com/videos/
       - txxx.com/embed/
+      - txxx.com/embed2/
       - txxx.tube/videos/
       - txxx.tube/embed/
+      - txxx.tube/embed2/
+      - txxx.me/videos/
+      - txxx.me/embed/
+      - txxx.me/embed2/
     script:
       - python3
       - txxx_scraper.py
@@ -41,6 +46,34 @@ sceneByFragment:
     - txxx_scraper.py
     - --stash
     - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - txxx.com/models/
+      - txxx.tube/models/
+      - txxx.me/models/
+    script:
+      - python3
+      - txxx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - txxx_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - txxx_scraper.py
+    - --stash
+    - performerByFragment
 
 driver:
   headers:

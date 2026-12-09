@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import difflib
 import json
 import os
 import re
@@ -435,12 +436,12 @@ def performer_fragment(model: Dict[str, Any]) -> Dict[str, Any]:
     return _without_empty(fragment)
 
 
-def _as_int(value: Any) -> Optional[int]:
+def _as_int(value: Any) -> Optional[str]:
     try:
         number = int(str(value).strip())
     except (TypeError, ValueError):
         return None
-    return number if number > 0 else None
+    return str(number) if number > 0 else None
 
 
 def _without_empty(data: Dict[str, Any]) -> Dict[str, Any]:
@@ -463,6 +464,49 @@ def clean_title(value: str) -> str:
 def normalize_title(value: str) -> str:
     cleaned = (value or "").casefold().replace("&", " and ")
     return " ".join(TITLE_NOISE_RE.sub(" ", cleaned).split())
+
+
+def title_query_variants(title: str) -> List[str]:
+    """Progressively shorter, punctuation-free search queries for long titles."""
+    base = clean_title(EXTENSION_RE.sub("", (title or "").strip()))
+    words = re.sub(r"[^\w\s]+", " ", base, flags=re.UNICODE).split()
+    candidates = [base, " ".join(words)]
+    for marker in (" with ", " - ", " | ", " starring "):
+        head = re.split(marker, " " + base.lower() + " ", maxsplit=1)
+        if len(head) == 2:
+            candidates.append(" ".join(re.sub(
+                r"[^\w\s]+", " ", head[0], flags=re.UNICODE).split()))
+    for size in (12, 10, 8, 6, 4):
+        if len(words) > size:
+            candidates.append(" ".join(words[:size]))
+    seen, result = set(), []
+    for query in candidates:
+        key = query.casefold()
+        if query and key not in seen:
+            seen.add(key)
+            result.append(query)
+    return result
+
+
+def title_matches(candidate: str, query: str) -> bool:
+    left = normalize_title(candidate)
+    right = normalize_title(query)
+    if not left or not right:
+        return False
+    if left == right or left.startswith(right) or right.startswith(left):
+        return True
+    return difflib.SequenceMatcher(None, left, right).ratio() >= 0.75
+
+
+def search_matching(title: str, limit: int = 20) -> List[Dict[str, Any]]:
+    for query in title_query_variants(title):
+        matches = [
+            video for video in search_videos(query, limit=limit)
+            if title_matches(str(video.get("title") or ""), query)
+        ]
+        if matches:
+            return matches
+    return []
 
 
 def pick_best(videos: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
@@ -488,11 +532,12 @@ def pick_best(videos: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str
 
 
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
-    """Search by (full) title and return the best matching scene fragment."""
-    cleaned = clean_title(EXTENSION_RE.sub("", (title or "").strip()))
-    if not cleaned:
+    """Search by title (with shorter fallbacks) and return the best scene."""
+    results = search_matching(title, limit=limit)
+    if not results:
         return None
-    best = pick_best(search_videos(cleaned, limit=limit), cleaned)
+    cleaned = clean_title(EXTENSION_RE.sub("", (title or "").strip()))
+    best = pick_best(results, cleaned)
     return scene_fragment(best) if best else None
 
 
@@ -507,8 +552,7 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action == "sceneByName":
         name = str(payload.get("name") or payload.get("title") or "")
-        name = clean_title(name) or name
-        return [scene_fragment(video) for video in search_videos(name, limit=20)]
+        return [scene_fragment(video) for video in search_matching(name, limit=20)]
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         url = payload.get("url")
@@ -711,7 +755,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -727,6 +771,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:  # e.g. piped into head
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

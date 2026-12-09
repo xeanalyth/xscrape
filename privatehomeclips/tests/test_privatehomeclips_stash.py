@@ -68,6 +68,18 @@ def test_parse_video():
     assert {"name": "foot fetish"} in scene["tags"]
 
 
+def test_parse_video_dict_tags_use_titles():
+    video = dict(VIDEO, tags={
+        "199760": {"title": "Slim", "dir": "slim"},
+        "191032": {"title": " Romantic ", "dir": "romantic"},
+        "42": "Amateur",
+    })
+    scene = phc.parse_video(video)
+    names = [tag["name"] for tag in scene["tags"]]
+    assert names == ["Amateur", "Lesbian", "Slim", "Romantic"]
+    assert not any("{" in name or "}" in name or "'" in name for name in names)
+
+
 def test_video_api_url():
     assert phc._video_api_url("7401995") == (
         "https://privatehomeclips.com/api/json/video/86400/"
@@ -90,6 +102,56 @@ def test_clean_title_strips_site_and_resolution():
     assert phc.clean_title(
         "Malena Morgan Solo Masturbation - HClips.com - 1080p.mp4"
     ) == "Malena Morgan Solo Masturbation"
+
+
+MODEL = {
+    "model_id": "3084",
+    "title": "Pepper Kester",
+    "alias": "",
+    "description": "A performer bio.",
+    "screenshot1": "https://cdn.example/pepper.jpg",
+    "height": "170",
+    "weight": "55",
+    "measurements": "34B-24-35",
+    "birth_date": "23 June, 1991",
+    "country": "us",
+    "gender": "female",
+    "dir": "pepper-kester",
+}
+
+
+def test_model_api_url():
+    assert phc._model_api_url("pepper-kester") == (
+        "https://privatehomeclips.com/api/json/model/86400/pe/pepper-kester.json")
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(phc, "http_json", lambda url: {"model": MODEL})
+    performer = phc.fetch_performer(
+        "https://privatehomeclips.com/models/pepper-kester/")
+    assert performer["name"] == "Pepper Kester"
+    assert performer["birthdate"] == "1991-06-23"
+    assert performer["country"] == "US"
+    assert performer["urls"] == [
+        "https://privatehomeclips.com/models/pepper-kester/"]
+
+
+def test_search_performers(monkeypatch):
+    monkeypatch.setattr(phc, "_search_records", lambda query, limit=3: [{
+        "video_id": "7401995",
+    }])
+    monkeypatch.setattr(phc, "http_json", lambda url: {
+        "video": {"models": {"3084": {
+            "title": "Pepper Kester",
+            "dir": "pepper-kester",
+            "img": "https://cdn.example/pepper.jpg",
+        }}}
+    })
+    assert phc.search_performers("Pepper Kester") == [{
+        "name": "Pepper Kester",
+        "urls": ["https://privatehomeclips.com/models/pepper-kester/"],
+        "image": "https://cdn.example/pepper.jpg",
+    }]
 
 
 def test_manifest_version_matches_files():

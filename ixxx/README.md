@@ -63,10 +63,15 @@ FapHouse, ...) or its generic fallback.  If the payload is itself an `.mp4`,
 metadata above.  It uses `impersonate=True` (curl_cffi Chrome TLS) and reports
 the age gate or a Cloudflare challenge explicitly.
 
-## Age gate: exact blocker
+## Age gate
 
-From this host the gate is server-side and cannot be bypassed with a cookie or
-header.  Verified live on 2026-12-02 UTC:
+The gate is not always active.  On 2026-12-08 the homepage, category pages and
+`/out/?l=...` links returned normal HTML through the shared proxy, so outbound
+scene metadata and the source-site yt-dlp handoff work without cookies.  The
+gate can still appear for other egress IPs or when the site re-enables it.
+
+When the gate *is* active it is server-side and cannot be bypassed with a
+cookie or header.  This was verified live on 2026-12-02 UTC:
 
 * `GET https://www.ixxx.com/` (and every category, search, performer, legacy
   scene and `/out/` path) returns `302 Location: /age-verification`.
@@ -114,18 +119,22 @@ is missing from that interpreter.
 
 ## Live verification
 
+* On 2026-12-08, with the gate inactive, a category page and its `/out/?l=...`
+  links returned HTTP 200 and the Stash `sceneByURL` action parsed the decoded
+  source page (title, image, performers and studio).  Legacy `/video/<id>`
+  URLs now return HTTP 404, so the live target is an `/out/` link.
 * `performers angela` works without verification because
   `/search-term/suggest-grouped/...` is not gated.  It returned Angela White,
   Angel Young and Angel Wicky with `/pornstar/<slug>` URLs.
-* `performer`, `search` and legacy `scene` requests returned the age gate error
-  above, as expected.
+* On 2026-12-02, `performer`, `search` and legacy `scene` requests returned the
+  age gate error above, as expected.
 * The yt-dlp plugin was loaded through a real
-  `~/.config/yt-dlp/plugins/ixxx/yt_dlp_plugins` symlink.  A legacy scene URL
-  produced `[iXXX] 323224: iXXX requires age verification ...`.  The outbound
-  link `.../out/?l=...` resolved through the plugin to the source page (a
-  generic extractor result with title `Hot MILF Angela White crazy office sex`
-  and two direct formats); with `YTDLP_NO_PLUGINS=1` the same URL still failed
-  at `https://myapi.agego.com/noJS`, proving the plugin performs the decode.
+  `~/.config/yt-dlp/plugins/ixxx/yt_dlp_plugins` symlink.  On 2026-12-08 an
+  outbound link resolved through the plugin to an FapHouse/FHChannel source
+  (`fhgte.com` redirect) and produced title, duration and formats.  On
+  2026-12-02 the same outbound decode proved the plugin was what performed the
+  work: with `YTDLP_NO_PLUGINS=1` the URL still failed at
+  `https://myapi.agego.com/noJS`.
 * The current site structure used by the parsers was checked against Internet
   Archive captures of the live server-rendered pages (2026-05/2026-10): the
   homepage/category/performer card markup, the `/out/?l=` payload, the

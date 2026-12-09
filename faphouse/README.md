@@ -35,6 +35,8 @@ ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/faphouse/yt_dlp_plugins
 
 - Scene: `https://faphouse.com/videos/<slug>-<shortid>`
 - Scene on the twin domain: `https://fhchannel.com/videos/<slug>-<shortid>`
+- Short redirect host used by aggregator outbound links:
+  `https://fhgte.com/videos/<shortid>` (redirects to `fhchannel.com`)
 - Performer: `https://faphouse.com/pornstars/<slug>` or
   `https://faphouse.com/models/<slug>` (also on `fhchannel.com`)
 - Performer search: `https://faphouse.com/pornstars?q=<name>`

@@ -299,6 +299,28 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
+def _curl_cffi_text(url: str, proxy: Optional[str]) -> Optional[str]:
+    """Fetch a JS bot-check page with browser impersonation when available."""
+    try:
+        from curl_cffi import requests
+    except ImportError:
+        return None
+    proxies = {"http": proxy, "https": proxy} if proxy else None
+    try:
+        response = requests.get(
+            url, impersonate="chrome", proxies=proxies, timeout=TIMEOUT)
+    except Exception:
+        return None
+    if response.status_code >= 400:
+        return None
+    return response.text
+
+
+def _is_bot_check(text: str) -> bool:
+    return ("Verifying Browser" in (text or "")
+            or "navigator.webdriver" in (text or ""))
+
+
 def http_text(url: str, proxy: Optional[str] = None) -> str:
     """GET *url* and return the decoded HTML, using the configured proxy."""
     explicit = bool(proxy) or bool(_proxy_override)
@@ -307,11 +329,18 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         proxy = None
     if proxy:
         if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
+            text = _curl_text(url, proxy)
+        elif proxy.lower().startswith("socks"):
             raise ScraperError(SOCKS_HINT)
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+        else:
+            text = _urllib_text(url, proxy)
+    else:
+        text = _urllib_text(url, None)
+    if _is_bot_check(text):
+        impersonated = _curl_cffi_text(url, proxy)
+        if impersonated is not None:
+            return impersonated
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -683,35 +712,35 @@ def _as_int(value: Any) -> Optional[int]:
     return number if number > 0 else None
 
 
-def _imperial_height_cm(value: Any) -> Optional[int]:
+def _imperial_height_cm(value: Any) -> Optional[str]:
     text = _clean_text(value)
     if not text:
         return None
     match = re.search(r"(\d+)\s*'\s*(\d+)", text)
     if match:
         feet, inches = int(match.group(1)), int(match.group(2))
-        return round(feet * 30.48 + inches * 2.54)
+        return str(round(feet * 30.48 + inches * 2.54))
     match = re.search(r"(\d+)\s*(?:ft|feet)\s*(\d+)?", text, re.I)
     if match:
         feet = int(match.group(1))
         inches = int(match.group(2) or 0)
-        return round(feet * 30.48 + inches * 2.54)
+        return str(round(feet * 30.48 + inches * 2.54))
     match = re.search(r"(\d+(?:\.\d+)?)\s*cm\b", text, re.I)
     if match:
-        return int(round(float(match.group(1))))
+        return str(int(round(float(match.group(1)))))
     return None
 
 
-def _weight_kg(value: Any) -> Optional[int]:
+def _weight_kg(value: Any) -> Optional[str]:
     text = _clean_text(value)
     if not text:
         return None
     match = re.search(r"(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b", text, re.I)
     if match:
-        return int(round(float(match.group(1)) * 0.45359237))
+        return str(int(round(float(match.group(1)) * 0.45359237)))
     match = re.search(r"(\d+(?:\.\d+)?)\s*kg\b", text, re.I)
     if match:
-        return int(round(float(match.group(1))))
+        return str(int(round(float(match.group(1)))))
     return None
 
 
@@ -1451,7 +1480,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -1467,6 +1496,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

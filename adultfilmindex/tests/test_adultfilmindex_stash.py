@@ -49,3 +49,20 @@ def test_clean_title():
     assert afi.clean_title(
         "Swingers Party 14 - AdultFilmIndex.com - XXX Videos [1080p].mp4"
     ) == "Swingers Party 14"
+
+
+def test_embed_image_returns_data_uri(monkeypatch):
+    monkeypatch.setattr(
+        afi, "http_bytes",
+        lambda url, **kwargs: b"\xff\xd8\xff\xe0fake-jpeg")
+    value = afi.embed_image("https://cdn.example/actor.jpg")
+    assert value.startswith("data:image/jpeg;base64,")
+
+
+def test_embed_image_falls_back_to_url(monkeypatch):
+    def fail(url, **kwargs):
+        raise afi.ScraperError("blocked")
+
+    monkeypatch.setattr(afi, "http_bytes", fail)
+    url = "https://cdn.example/actor.jpg"
+    assert afi.embed_image(url) == url

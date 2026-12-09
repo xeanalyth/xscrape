@@ -22,6 +22,36 @@ VIDEO_MOBILE = (FIXTURES / "video_mobile.html").read_text(encoding="utf-8")
 VIDEO_URL = "https://xhamster.com/videos/femaleagent-shy-beauty-takes-the-bait-1509445"
 MOBILE_VIDEO_URL = "https://xhamster.com/videos/xhBcJis"
 
+NEW_CIPHER_AV1 = (
+    "5f8Lw-rN6wu-4pF2--fd4zI1QdgCC4TBWr2bwn1CRmtJeEWBEl_QAyxQIZqc8E4"
+    "LlYfsX2H7Q8YTFVLKUxHD1CETDuvtzjIyyCPyeXJgHfYWzEDImGsmsRuA5x1BRl0"
+    "i2sV7oWm3qBdHC4SuxPSLDUyTLW43c7vVwTSTu7p6G98TwCv0hwo_KKmEWxM9YmdK"
+    "jE6X0PeypwuG1nJHKQVX_AQOWJs0VZWH9b-OZVDolL"
+)
+NEW_CIPHER_AV1_URL = (
+    "https://video-nss-h.xhcdn.com/WjMSGRsN4nAkeT0QuwBEEA==,1796734800/"
+    "media=hls4/multi=256x144:144p:,426x240:240p:,854x480:480p:,"
+    "1280x720:720p:/006/504/399/_TPL_.av1.mp4.m3u8"
+)
+NEW_CIPHER_H264 = (
+    "b_2h4H0D3mErf-kjOYNESEcSQkf_3cyrY75aFQpjQIOuV71hqU_EUBSerNBB0up3"
+    "QL58hNa9olmEmx-m8RtWMxS7kIX7ASRIPSXCDOqfFoj0vjM7ECBOEjf3rKPH2Rw9"
+    "lo-u7O2vK5MqxQOVlKeN2Ak7nMvYaJnUOzXqglwgF13T5AkubhXJDoqGFaWy5AfLp"
+    "FLGa27r2RvR-yhvSsK9YI8wf0Bo3rU9Iw9a6NwTWJ7ziQf4e3JdT8x3MVZ6bKABvE"
+    "AG2rP"
+)
+NEW_CIPHER_H264_URL = (
+    "https://video-h.xhcdn.com/key=Wpo+ConhNXznRr2MWLYToQ,"
+    "end=1796734800/data=193.7.203.105-dvp/media=hls4/multi=256x144:144p,"
+    "426x240:240p,854x480:480p,1280x720:720p/006/504/399/"
+    "_TPL_.h264.mp4.m3u8"
+)
+ENCODED_CIPHER_KEY = (
+    "EYjPzci6msWIA2v5iJOXmJm3ndG5mde5lcj0ywjSzsi6iM1lnwTfD29htwv2BLrry3f"
+    "mzfL6lwP0mZK0sJz4Ev8XmgHtsvbbuK9cvZHSq1vYwMLivKrWmMDoDwzZyLG3yuyI"
+    "lcjVCMrLCIi6wZqSnsWXldaSmIWZxx0"
+)
+
 
 class FakeURLHandle:
     def __init__(self, url):
@@ -225,6 +255,28 @@ def test_deciphers_mobile_hls_url(extractor):
     assert ".m3u8" in decoded
 
 
+@pytest.mark.parametrize("ciphertext,expected", [
+    (NEW_CIPHER_AV1, NEW_CIPHER_AV1_URL),
+    (NEW_CIPHER_H264, NEW_CIPHER_H264_URL),
+])
+def test_deciphers_base64_sources(extractor, ciphertext, expected):
+    ie, _, _ = extractor
+    assert ie._decipher_format_url(ciphertext, "source") == expected
+
+
+def test_discovers_cipher_key_from_player_bundle():
+    source = f'var key="{ENCODED_CIPHER_KEY}";'
+
+    assert (xhamster._cipher_key_from_player_js(source)
+            == xhamster._DEFAULT_CIPHER_KEY)
+
+
+def test_cipher_rejects_wrong_key():
+    wrong_key = dict(xhamster._DEFAULT_CIPHER_KEY, key=123)
+
+    assert xhamster._decipher_ciphertext(NEW_CIPHER_AV1, wrong_key) is None
+
+
 def test_extracts_scene_from_mobile_fallback(extractor):
     ie, requests, m3u8_calls = extractor
 
@@ -269,6 +321,16 @@ def test_no_formats_raises(extractor):
         "<html></html>", FakeURLHandle(url))
 
     with pytest.raises(ExtractorError, match="No video formats found"):
+        ie._real_extract(VIDEO_URL)
+
+
+def test_no_formats_with_sources_mentions_cipher(extractor):
+    ie, _, _ = extractor
+    ie._download_webpage_handle = lambda url, video_id, *args, **kwargs: (
+        VIDEO_MOBILE, FakeURLHandle(url))
+    ie._extract_formats = lambda *args, **kwargs: []
+
+    with pytest.raises(ExtractorError, match="could not be decrypted"):
         ie._real_extract(VIDEO_URL)
 
 

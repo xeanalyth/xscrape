@@ -96,3 +96,41 @@ def test_second_fixture_out_url():
     url = "https://www.qorno.com" + _first_out_url(SEARCH_HTML)
     target = qorno.decode_out_target(url)
     assert target.startswith("https://xh.partners/")
+
+
+@pytest.mark.parametrize("url", [
+    "https://around.xxx/videos/1156482/brandi-love-interracial-porn",
+    "https://www.around.xxx/videos/1156482/",
+    "https://around.xxx/embed/1156482",
+])
+def test_around_xxx_suitable_urls(url):
+    assert qorno.AroundXxxIE.suitable(url)
+
+
+def test_around_xxx_extract_formats(monkeypatch):
+    extractor = qorno.AroundXxxIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    page = """
+    <html><head>
+      <title>Brandi Love interracial porn | Around.xxx</title>
+      <meta property="og:description" content="A test scene.">
+      <meta property="og:image" content="https://cdn.example/poster.jpg">
+      <script type="application/ld+json">
+        {"@type": "VideoObject", "duration": "PT12M34S"}
+      </script>
+    </head><body>
+      <video>
+        <source src="https://kvs.around.xxx/get_file/5/hash/64000/64539/64539.mp4/">
+        <source src="https://kvs.around.xxx/get_file/5/hash/64000/64539/64539_720p.mp4/">
+      </video>
+    </body></html>
+    """
+    monkeypatch.setattr(
+        extractor, "_download_webpage", lambda *args, **kwargs: page)
+    info = extractor._real_extract(TARGET_URL)
+
+    assert info["id"] == "1156482"
+    assert info["title"] == "Brandi Love interracial porn"
+    assert info["duration"] == 754
+    assert info["formats"][0]["height"] == 720
+    assert len(info["formats"]) == 2

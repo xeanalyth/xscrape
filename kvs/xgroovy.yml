@@ -1,0 +1,81 @@
+name: XGroovy
+
+# XGroovy is a KVS tube with a JSON-LD VideoObject and direct <source> tags
+# instead of a flashvars block. Scene pages carry tags under /tags/, and model
+# pages live under /pornstars/. The scene page does not link performers for
+# every upload, so scene cast can be empty.
+
+sceneByURL:
+  - action: script
+    url:
+      - xgroovy.com/videos/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - xgroovy
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - xgroovy
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - xgroovy
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - xgroovy
+
+performerByURL:
+  - action: script
+    url:
+      - xgroovy.com/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - xgroovy
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - xgroovy
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - xgroovy

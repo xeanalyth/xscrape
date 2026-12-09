@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 SCRAPER = Path(__file__).parents[1] / "prnvids_scraper.py"
@@ -85,3 +86,34 @@ def test_http_text_uses_standard_proxy(monkeypatch):
     monkeypatch.setattr(pv, "_curl_text", fake_curl)
     assert pv.http_text(SCENE_URL) == "<html></html>"
     assert captured["proxy"] == "http://standard-proxy:3128"
+
+
+ACTOR_HTML = """
+<html><head><link rel="canonical" href="https://prnvids.com/actor/aaliyah-love/"></head>
+<body><h1 class="widget-title"><i class="fa fa-star"></i>Video Actor:
+<span>Aaliyah Love</span></h1></body></html>
+"""
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(pv, "http_text", lambda url, proxy=None: ACTOR_HTML)
+    performer = pv.fetch_performer("https://prnvids.com/actor/aaliyah-love/")
+    assert performer == {
+        "name": "Aaliyah Love",
+        "urls": ["https://prnvids.com/actor/aaliyah-love/"],
+    }
+
+
+def test_search_performers(monkeypatch):
+    payload = [{
+        "name": "Aaliyah Love",
+        "link": "https://prnvids.com/actor/aaliyah-love/",
+        "description": "An actor bio.",
+    }]
+    monkeypatch.setattr(pv, "http_text",
+                        lambda url, proxy=None: json.dumps(payload))
+    assert pv.search_performers("Aaliyah") == [{
+        "name": "Aaliyah Love",
+        "urls": ["https://prnvids.com/actor/aaliyah-love/"],
+        "details": "An actor bio.",
+    }]

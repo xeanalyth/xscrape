@@ -16,6 +16,14 @@ sceneByURL:
       - --stash
       - sceneByURL
 
+sceneByName:
+  action: script
+  script:
+    - python3
+    - beeg_scraper.py
+    - --stash
+    - sceneByName
+
 sceneByQueryFragment:
   action: script
   script:
@@ -31,6 +39,32 @@ sceneByFragment:
     - beeg_scraper.py
     - --stash
     - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - beeg.com/tag/
+    script:
+      - python3
+      - beeg_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - beeg_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - beeg_scraper.py
+    - --stash
+    - performerByFragment
 
 driver:
   headers:

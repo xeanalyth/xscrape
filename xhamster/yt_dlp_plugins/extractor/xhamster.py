@@ -10,6 +10,8 @@ contains the encrypted HLS sources. The URLs use the same cipher and are
 deciphered with the bundled extractor's helpers.
 """
 
+import base64
+import json
 import re
 from urllib.parse import quote_plus, urlsplit
 
@@ -104,8 +106,6 @@ def _initials(webpage):
     if end is None:
         return {}
     try:
-        import json
-
         data = json.loads(text[:end])
     except (TypeError, ValueError):
         return {}
@@ -211,6 +211,154 @@ def _mobj_group(mobj, name):
     return mobj.group(name) if name in mobj.groupdict() else None
 
 
+# xHamster replaced its hex source ciphertext with a base64 variant in late
+# 2026. The URL strings are encrypted with a key table shipped in the player
+# bundle. These values come from ``xh-shared/js/<rev>.xplayer.js``; the bundle
+# is scanned for a newer table when decryption fails, so a site deploy only
+# costs one extra request rather than breaking extraction.
+_DEFAULT_CIPHER_KEY = {
+    "id": 1,
+    "key": 1237489019,
+    "table": (
+        "mK5kEwoGMevnTQcqLdYz-jt394J6xy_10hSIPAROBW8lCUrZiHVDp2gNufsbX7aF"
+    ),
+    "order": [4, 5, 1, 0, 2, 3],
+}
+
+# Ordered exactly like the decoder's lookup string in the player bundle.
+_CIPHER_ALPHABET = (
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/"
+)
+_STANDARD_ALPHABET = (
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+)
+
+# Keep our own copy: upstream may rename or drop the bundled constant when it
+# fixes the new ciphertext format.
+_LEGACY_HEX_RE = r"[0-9a-fA-F]{12,}"
+
+
+def _u32(value):
+    return value & 0xFFFFFFFF
+
+
+def _imul(left, right):
+    return (left * right) & 0xFFFFFFFF
+
+
+def _rol32(value, shift):
+    shift &= 31
+    if not shift:
+        return _u32(value)
+    return _u32((value << shift) | (value >> (32 - shift)))
+
+
+def _cipher_stream(algo, seed):
+    """Yield the next keystream byte and updated seed for one algorithm."""
+    seed = _u32(seed)
+    if algo == 0:
+        seed = _u32(seed + 0x8164D35D)
+        value = _imul(seed ^ (seed >> 15), 0x37C82373)
+        mixed = _imul(value ^ (value >> 13), 0xA4955D1)
+        return seed, (mixed ^ (mixed >> 16)) & 0xFF
+    if algo == 1:
+        seed = _u32(_imul(seed, 0xC2569A5D) + 0x299B133)
+        return seed, ((seed ^ (seed >> 17)) >> ((seed >> 28) + 8)) & 0xFF
+    if algo == 2:
+        seed = _u32(seed + 0x697D0BB7)
+        value = seed ^ _u32(seed << 7)
+        return seed, (_imul(value ^ (value >> 11), 0xFB43A483) >> 19) & 0xFF
+    if algo == 3:
+        seed = _u32(seed + 0xE5939839)
+        value = _u32((_rol32(seed, 11) ^ seed) + 0x2965C351)
+        return seed, (_imul(value ^ (value >> 12), 0x228CE65) >> 21) & 0xFF
+    if algo == 4:
+        seed = _u32(_imul(seed, 0xAADAD1E9) + 0xEC5E86A1)
+        rotated = _rol32(_u32(seed ^ (seed >> 13)), 32 - (seed >> 27))
+        return seed, rotated & 0xFF
+    seed = _u32(seed + 0xA645B893)
+    value = _imul(seed, 0x6A077C9D)
+    mixed = _imul(value ^ (value >> 16), 0xD6EA4269)
+    return seed, (
+        (_u32((mixed ^ (mixed >> 12)) + (seed >> 7)) >> 8) & 0xFF
+    )
+
+
+def _b64decode(text, alphabet):
+    """Decode base64 that uses a custom character order."""
+    if not text or len(text) % 4 == 1:
+        return None
+    try:
+        translated = text.translate(
+            str.maketrans(alphabet, _STANDARD_ALPHABET))
+        return base64.b64decode(translated + "=" * (-len(translated) % 4))
+    except (TypeError, ValueError):
+        return None
+
+
+def _decipher_ciphertext(ciphertext, key):
+    """Decrypt a player source string, returning None if the key is wrong."""
+    if not isinstance(ciphertext, str) or not isinstance(key, dict):
+        return None
+    table = key.get("table")
+    order = key.get("order")
+    key_value = key.get("key")
+    if (not isinstance(table, str) or len(table) < 64
+            or not isinstance(order, list) or not order
+            or not isinstance(key_value, int)):
+        return None
+
+    data = _b64decode(ciphertext, table)
+    if not data or len(data) < 5:
+        return None
+
+    length = len(data) - 4
+    seed = (
+        data[length]
+        | (data[length + 1] << 8)
+        | (data[length + 2] << 16)
+        | (data[length + 3] << 24)
+    ) ^ _u32(key_value)
+    algo = order[(_imul(seed, 0xE8980BA3) >> 16) % len(order)]
+
+    plain = bytearray()
+    state = _u32(seed + key_value)
+    for index in range(length):
+        state, mask = _cipher_stream(algo, state)
+        plain.append(data[index] ^ mask)
+
+    payload, checksum = plain[:-1], plain[-1]
+    if not all(32 <= byte <= 126 for byte in payload):
+        return None
+    check = key_value
+    for byte in payload:
+        check = _imul(check ^ byte, 0x7B18FB91)
+    if (_u32(check) >> 24) != checksum:
+        return None
+    return payload.decode("latin-1")
+
+
+def _cipher_key_from_player_js(source):
+    """Find the key material embedded in an xplayer JS bundle."""
+    for match in re.finditer(r'"([A-Za-z0-9+/=_-]{40,})"', source or ""):
+        raw = _b64decode(match.group(1), _CIPHER_ALPHABET)
+        if not raw:
+            continue
+        try:
+            value = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            continue
+        if not isinstance(value, dict):
+            continue
+        table = value.get("table")
+        order = value.get("order")
+        if (isinstance(table, str) and len(table) == 64
+                and isinstance(order, list) and order
+                and isinstance(value.get("key"), int)):
+            return value
+    return None
+
+
 class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
     _VALID_URL = rf"""(?x)
                     https?://
@@ -234,6 +382,53 @@ class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
         "url": "https://xhamster.com/videos/big-assed-stepmother-gets-fucked-by-her-big-dick-stepson-without-being-seen-horny-husband-xhk05R6",
         "only_matching": True,
     }]
+
+    _cipher_key = _DEFAULT_CIPHER_KEY
+
+    def _fixup_formats(self, formats):
+        # Newer yt-dlp uses this helper to label HLS codecs. Keep a local
+        # fallback so the plugin also works with releases that predate it.
+        handler = getattr(super(), "_fixup_formats", None)
+        if handler:
+            return handler(formats)
+        for entry in formats:
+            if entry.get("vcodec"):
+                continue
+            for vcodec in ("av1", "h264"):
+                if any(
+                        f".{vcodec}." in value
+                        for value in (entry.get("url"), entry.get("manifest_url") or "")):
+                    entry["vcodec"] = vcodec
+                    break
+        return formats
+
+    def _decipher_format_url(self, format_url, format_id):
+        # New style is bare base64 ciphertext. Keep the bundled handler for
+        # legacy hex strings and URLs containing an encrypted path segment.
+        if (not re.fullmatch(_LEGACY_HEX_RE, format_url or "")
+                and not url_or_none(format_url)):
+            deciphered = _decipher_ciphertext(format_url, self._cipher_key)
+            if deciphered:
+                return deciphered
+        handler = getattr(
+            super(), "_decipher_format_url", None)
+        return handler(format_url, format_id) if handler else None
+
+    def _discover_cipher_key(self, webpage, video_id):
+        """Fetch the player bundle and look for a newer cipher table."""
+        match = re.search(
+            r'<script[^>]+src="([^"]*xplayer[^"]*\.js[^"]*)"', webpage)
+        if not match:
+            return None
+        script_url = match.group(1)
+        if script_url.startswith("//"):
+            script_url = "https:" + script_url
+        elif script_url.startswith("/"):
+            script_url = "https://xhamster.com" + script_url
+        source = self._download_webpage(
+            script_url, video_id, note="Downloading player bundle",
+            fatal=False)
+        return _cipher_key_from_player_js(source)
 
     def _iter_source_formats(self, sources, prefix=""):
         """Yield (format_id, source_dict) for encrypted player sources."""
@@ -378,6 +573,7 @@ class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
             or _mobj_group(mobj, "id_3")
         )
 
+        self._cipher_key = _DEFAULT_CIPHER_KEY
         desktop_url = re.sub(r"^(https?://(?:.+?\.)?)m\.", r"\1", url)
         webpage, urlh = self._download_webpage_handle(
             desktop_url, video_id, headers={"User-Agent": DESKTOP_UA})
@@ -386,6 +582,11 @@ class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
         desktop_thumbnail = _thumbnail_from_initials(initials)
 
         formats = self._extract_formats(initials, video_id, urlh.url)
+        if not formats:
+            cipher_key = self._discover_cipher_key(webpage, video_id)
+            if cipher_key and cipher_key != self._cipher_key:
+                self._cipher_key = cipher_key
+                formats = self._extract_formats(initials, video_id, urlh.url)
 
         # Even when the desktop page yields formats, it may only expose the
         # signed 16:9 thumbnail crop. Fetch the mobile page for its larger
@@ -409,10 +610,27 @@ class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
                         initials[key] = mobile_initials[key]
 
         if not formats:
+            # Distinguish a blocked/age-gated page (no player data at all) from
+            # a player change (sources present but no URL deciphered). Both
+            # reach the same generic yt-dlp error, so spell out the likely
+            # cause here for easier triage.
+            has_sources = any((
+                try_get(initials, lambda x: x["xplayerSettings"]["sources"], dict),
+                try_get(
+                    mobile_initials, lambda x: x["xplayerSettings"]["sources"],
+                    dict),
+            ))
+            if has_sources:
+                detail = (
+                    "the player source URLs could not be decrypted; xhamster "
+                    "may have rotated its cipher key")
+            else:
+                detail = (
+                    "xhamster returned no player data, usually an "
+                    "age-verification page or a temporary rate-limit block; "
+                    "try a different proxy or region")
             raise ExtractorError(
-                "No video formats found; xhamster may be showing an "
-                "age-verification page. Try a different proxy or region.",
-                expected=True)
+                f"No video formats found; {detail}.", expected=True)
 
         video, entity, _player, player_info, tags = _video_parts(initials)
 

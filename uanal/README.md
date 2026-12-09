@@ -11,15 +11,11 @@ so no browser, Chrome driver or CDP is required.
 
 | File | Purpose |
 | --- | --- |
-| `uanal.yml` | Stash YAML scraper (recommended). |
-| `uanal-script.yml` | Optional wrapper that runs the Python script instead. |
+| `uanal.yml` | Stash script scraper. |
 | `uanal_scraper.py` | Standalone CLI, batch scraper and Stash script scraper. |
 | `yt_dlp_plugins/extractor/uanal.py` | yt-dlp plugin (`UanalIE`). |
 | `manifest` | Stash package manifest for the installable scraper. |
 | `tests/` | Offline unit tests and API fixtures. |
-
-Install **one** of `uanal.yml` or `uanal-script.yml`, not both: they declare
-the same URLs and Stash will report a scraper conflict.
 
 ## Package manifest
 
@@ -29,11 +25,8 @@ the same URLs and Stash will report a scraper conflict.
 id, name, metadata, version, date, requires, source_repository, files
 ```
 
-It describes the installable **pure YAML** scraper plus its Python helper
-(`files: [uanal.yml, uanal_scraper.py]`). `uanal-script.yml` is an
-alternative, not an additional scraper: Stash loads every `.yml` file
-recursively under its scrapers path, so do not install both scrapers in the
-same path.
+It describes the installable script scraper plus its Python helper
+(`files: [uanal.yml, uanal_scraper.py]`).
 
 - `version` is the first 8 characters of the SHA-256 of `uanal.yml` +
   `uanal_scraper.py`, so script changes also bump the package version.
@@ -48,7 +41,7 @@ cat uanal.yml uanal_scraper.py | sha256sum | cut -c1-8   # version
 date -u '+%Y-%m-%d %H:%M:%S'                                # date
 ```
 
-## Install the pure YAML scraper
+## Install the scraper
 
 1. Copy `uanal.yml` into your Stash scrapers directory, usually:
    - Linux/macOS: `~/.stash/scrapers/`
@@ -66,8 +59,7 @@ date -u '+%Y-%m-%d %H:%M:%S'                                # date
   (`uanal.com`, `XXX Videos`, bracket/parenthesis variants), percent-encodes
   reserved characters and searches for the remaining title.
 
-The pure YAML scraper takes the first site-relevance result for a filename
-search. The Python script also extracts an embedded numeric id from names such
+The Python script also extracts an embedded numeric id from names such
 as `Title [114294].mp4` or `114294_Title.mp4`, normalises
 punctuation and whitespace, and prefers an exact title match.
 
@@ -77,9 +69,7 @@ by name (the site's suggestion endpoint).
 ### Tags and categories
 
 Scenes carry `categories` (broad, present on almost every scene) and sometimes
-`tags` (granular, mostly on newer user uploads). The pure YAML scraper uses
-`categories` because `tags` is often empty. The Python script combines both and
-removes duplicates.
+`tags` (granular, mostly on newer user uploads). The Python script combines `categories` and `tags` and removes duplicates.
 
 ## Standalone Python CLI
 
@@ -110,16 +100,12 @@ Proxy order: `--proxy`, `UANAL_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY`. `NO_PROXY` is honoured for environment-derived proxies. `curl` is
 used for proxied requests and supports HTTP(S) and SOCKS proxies.
 
-> **Stash's own HTTP client is different:** Go uses `HTTPS_PROXY` for `https://`
-> URLs and `HTTP_PROXY` only for `http://` URLs. If your environment defines
-> only `HTTP_PROXY`, the pure-YAML scraper's requests will not be proxied by
-> Stash. Use the script scraper (`uanal-script.yml`) in that case.
+### Stash script scraper
 
-### Optional Stash script scraper
-
-`uanal-script.yml` uses `uanal_scraper.py` for every action. Install only this
-YAML **instead of** `uanal.yml`. In script mode the Python process reads a JSON
-fragment on stdin and writes JSON on stdout.
+`uanal.yml` uses `uanal_scraper.py` for every action. Keep the YAML and the
+script in the same directory (or edit the `script:` paths to absolute paths).
+In script mode the Python process reads a JSON fragment on stdin and writes
+JSON on stdout.
 
 ## Downloading with yt-dlp
 

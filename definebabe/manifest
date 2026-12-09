@@ -1,15 +1,15 @@
 id: definebabe
 name: DefineBabe
 metadata:
-  description: Scene and performer metadata for definebabe.com (pure XPath, with an optional script alternative).
+  description: Scene and performer metadata for definebabe.com (script based).
   performer_urls:
   - definebabe.com/models/
   scene_urls:
   - definebabe.com/video/
 # First 8 characters of SHA-256(definebabe.yml + definebabe_scraper.py).
-# The script is included for the optional definebabe-script.yml alternative.
-version: a95debb2
-date: "2026-12-05 00:19:17"
+# The script is included for the Stash script scraper.
+version: bd840960
+date: "2026-12-08 12:22:34"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

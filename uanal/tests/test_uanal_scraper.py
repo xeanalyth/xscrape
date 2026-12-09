@@ -271,8 +271,8 @@ def test_performer_fragment():
     assert fragment["gender"] == "Female"
     assert fragment["hair_color"] == "Brunette"
     assert fragment["eye_color"] == "Brown"
-    assert fragment["height"] == 172
-    assert fragment["weight"] == 51
+    assert fragment["height"] == "172"
+    assert fragment["weight"] == "51"
     assert "aliases" not in fragment
     assert fragment["image"].startswith("https://uanal-i.fu-cdn.com/")
 

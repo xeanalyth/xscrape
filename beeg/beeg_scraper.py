@@ -21,6 +21,7 @@ through ``curl``.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import html as _html
 import json
 import os
@@ -31,11 +32,13 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 BASE = "https://beeg.com"
 API = "https://store.externulls.com"
 THUMBS = "https://thumbs.externulls.com"
+SEARCH_WS = "wss://search.externulls.com"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -258,6 +261,7 @@ def _tag_groups(facts: Dict[str, Any]) -> tuple[
         Optional[Dict[str, Any]], List[Dict[str, str]], List[str]]:
     owner = None
     performers: List[Dict[str, str]] = []
+    seen_performers = set()
     tags: List[str] = []
     for tag in facts.get("tags") or []:
         if not isinstance(tag, dict):
@@ -270,7 +274,10 @@ def _tag_groups(facts: Dict[str, Any]) -> tuple[
                 owner = tag
             continue
         if tag.get("is_person"):
-            performers.append({"name": name})
+            key = name.casefold()
+            if key not in seen_performers:
+                seen_performers.add(key)
+                performers.append({"name": name})
             continue
         if "{" in name or "}" in name or SKIP_TAG_RE.match(name):
             continue
@@ -326,8 +333,192 @@ def _scene_url_from(value: Any) -> str:
 def fetch_scene(value: Any) -> Dict[str, Any]:
     url = _scene_url_from(value)
     video_id = SCENE_PATH_RE.match(urllib.parse.urlsplit(url).path).group("id")
-    facts = http_json(f"{API}/facts/file/{video_id}")
+    # The API parses ids as integers and rejects a leading zero, while the
+    # site's canonical URL keeps it.
+    api_id = video_id.lstrip("0") or "0"
+    facts = http_json(f"{API}/facts/file/{api_id}")
     return parse_scene(facts, url)
+
+
+# ---------------------------------------------------------------------------
+# Title search
+# ---------------------------------------------------------------------------
+
+
+def _load_websockets():
+    """Load websockets, installing it into the xscrape venv if needed."""
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    try:
+        from xscrape_common.deps import ensure_requirements
+        ensure_requirements("websockets")
+    except Exception as exc:  # pragma: no cover - environment dependent
+        print(f"warning: could not prepare websockets: {exc}", file=sys.stderr)
+    import websockets
+    return websockets
+
+
+async def _ws_search_async(query: str, limit: int) -> List[Dict[str, Any]]:
+    websockets = _load_websockets()
+    async with websockets.connect(
+            SEARCH_WS, open_timeout=15, close_timeout=5) as socket:
+        await socket.send(json.dumps({
+            "type": "search",
+            "ignore_stats": True,
+            "payload": {
+                "Search_string": query,
+                "offset": 0,
+                "limit": limit,
+            },
+        }))
+        raw = await asyncio.wait_for(socket.recv(), timeout=15)
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return []
+    return data if isinstance(data, list) else []
+
+
+SEARCH_STOPWORDS = {
+    "the", "and", "with", "for", "from", "that", "this", "her", "his",
+    "she", "him", "into", "over", "under", "when", "while", "after",
+    "before", "again", "very", "much", "more", "than", "then", "they",
+    "them", "their", "your", "you", "our", "out", "off", "onto", "about",
+    "video", "scene", "clip", "full", "hd", "xxx", "porn", "com",
+}
+
+
+def _search_tags(value: str) -> List[Dict[str, Any]]:
+    """Search the full phrase, then fall back to meaningful words."""
+    try:
+        tags = asyncio.run(_ws_search_async(value, 10))
+    except Exception as exc:  # pragma: no cover - network dependent
+        print(f"Beeg search failed: {exc}", file=sys.stderr)
+        return []
+    if tags:
+        return tags
+
+    words = [
+        word for word in re.findall(r"[A-Za-z0-9]+", value)
+        if len(word) >= 3 and word.lower() not in SEARCH_STOPWORDS
+    ]
+    collected = []
+    for word in words[:5]:
+        try:
+            more = asyncio.run(_ws_search_async(word, 5))
+        except Exception:
+            break
+        collected.extend(more)
+        if len(collected) >= 8:
+            break
+    return collected
+
+
+def search_scenes(value: Any, limit: int = 20) -> List[Dict[str, Any]]:
+    """Search Beeg tags/people, then return scenes from the matching tags."""
+    query = clean_title(str(value or "")) or str(value or "").strip()
+    if not query:
+        return []
+    tags = _search_tags(query)
+
+    slugs: List[str] = []
+    for tag in tags:
+        if not isinstance(tag, dict):
+            continue
+        slug = str(tag.get("tg_slug") or "").strip()
+        if slug and slug not in slugs:
+            slugs.append(slug)
+        if len(slugs) >= 4:
+            break
+
+    scenes: List[Dict[str, Any]] = []
+    seen: set[str] = set()
+    for slug in slugs:
+        url = (f"{API}/tag/videos/{urllib.parse.quote(slug.lower())}"
+               "?limit=10&offset=0")
+        try:
+            videos = http_json(url)
+        except ScraperError:
+            continue
+        if not isinstance(videos, list):
+            continue
+        for item in videos:
+            if not isinstance(item, dict):
+                continue
+            file_id = (item.get("file") or {}).get("id")
+            if not file_id:
+                continue
+            scene_url = f"{BASE}/{file_id}"
+            if scene_url in seen:
+                continue
+            try:
+                scene = parse_scene(item, scene_url)
+            except (ScraperError, KeyError, TypeError, ValueError):
+                continue
+            if not scene.get("title"):
+                continue
+            seen.add(scene_url)
+            scenes.append(scene)
+            if len(scenes) >= limit:
+                return scenes
+    return scenes
+
+
+def search_performers(value: Any, limit: int = 20) -> List[Dict[str, Any]]:
+    query = clean_title(str(value or "")) or str(value or "").strip()
+    if not query:
+        return []
+    results = []
+    seen = set()
+    for tag in _search_tags(query):
+        if not isinstance(tag, dict):
+            continue
+        if str(tag.get("Tg_type") or "").casefold() != "people":
+            continue
+        name = _clean_text(tag.get("tg_name"))
+        slug = str(tag.get("tg_slug") or "").strip()
+        if not name or not slug or slug in seen:
+            continue
+        seen.add(slug)
+        results.append({"name": name, "urls": [f"{BASE}/{slug}"]})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    path = urllib.parse.urlsplit(text).path if "://" in text else text
+    match = re.search(r"/tag/([^/?#]+)", path)
+    slug = match.group(1) if match else path.strip("/").split("/")[-1]
+    if not slug or slug.isdigit():
+        raise ScraperError(f"Not a Beeg performer URL: {value!r}")
+    data = http_json(f"{API}/tag?slug={urllib.parse.quote(slug)}")
+    if not isinstance(data, dict):
+        raise ScraperError("Beeg tag API returned no data")
+    name = _clean_text(data.get("tg_name"))
+    canonical_slug = str(data.get("tg_slug") or slug).strip()
+    if not name:
+        raise ScraperError("Beeg tag has no name")
+    return {"name": name, "urls": [f"{BASE}/{canonical_slug}"]}
+
+
+def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url:
+        try:
+            return fetch_performer(url)
+        except ScraperError:
+            pass
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["urls"][0])
+    return {}
 
 
 # ---------------------------------------------------------------------------
@@ -339,16 +530,27 @@ def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = str(payload.get("url") or "").strip()
     if url and SCENE_PATH_RE.match(urllib.parse.urlsplit(url).path):
         return fetch_scene(url)
-    # Beeg's title search is a WebSocket service; there is no practical REST
-    # lookup for filename-only fragments. Return empty rather than an error.
+    title = str(payload.get("title") or payload.get("name") or "").strip()
+    if title:
+        results = search_scenes(title, limit=1)
+        return results[0] if results else {}
     return {}
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
+    if action == "sceneByName":
+        return search_scenes(payload.get("name", ""))
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+    if action == "performerByName":
+        return search_performers(
+            str(payload.get("name") or payload.get("title") or ""))
+    if action == "performerByFragment":
+        return performer_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -399,7 +601,9 @@ def build_parser() -> argparse.ArgumentParser:
               "(default: BEEG_PROXY, HTTPS_PROXY, HTTP_PROXY or ALL_PROXY)"))
     parser.add_argument(
         "--stash",
-        choices=["sceneByURL", "sceneByFragment", "sceneByQueryFragment"],
+        choices=["sceneByURL", "sceneByName", "sceneByFragment",
+                 "sceneByQueryFragment", "performerByURL",
+                 "performerByName", "performerByFragment"],
         help=("Run as a Stash script scraper: read JSON on stdin, write JSON "
               "on stdout"))
     sub = parser.add_subparsers(dest="command")
@@ -429,9 +633,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}
-            print(json.dumps(result if result is not None
-                             else ([] if search_action else {}),
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None
+                             else ([] if search_action else {})), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -442,6 +645,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (BrokenPipeError, KeyboardInterrupt):
         return 130
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

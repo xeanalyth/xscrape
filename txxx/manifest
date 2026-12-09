@@ -1,14 +1,23 @@
 id: txxx
 name: Txxx
 metadata:
-  description: Scene metadata for txxx.com and txxx.tube (KVS JSON API and search).
+  description: Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search).
   scene_urls:
   - txxx.com/videos/
   - txxx.com/embed/
+  - txxx.com/embed2/
   - txxx.tube/videos/
   - txxx.tube/embed/
-version: 9bdb17f2
-date: "2026-12-06 23:24:03"
+  - txxx.tube/embed2/
+  - txxx.me/videos/
+  - txxx.me/embed/
+  - txxx.me/embed2/
+  performer_urls:
+  - txxx.com/models/
+  - txxx.tube/models/
+  - txxx.me/models/
+version: 79543b14
+date: "2026-12-08 12:22:34"
 requires: []
 source_repository: ""
 files:

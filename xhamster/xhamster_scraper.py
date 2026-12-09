@@ -65,7 +65,8 @@ HOST_RE = re.compile(
 VIDEO_PATH_RE = re.compile(
     r"(?i)/(?:videos|movies)/(?:[^/?#]*-)?(?P<id>[A-Za-z0-9]+)(?:/|\.html|$)"
 )
-PERFORMER_PATH_RE = re.compile(r"(?i)/pornstars/(?P<slug>[^/?#]+)")
+PERFORMER_PATH_RE = re.compile(
+    r"(?i)/(?:pornstars|creators)/(?P<slug>[^/?#]+)")
 PERFORMER_SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 EXTENSION_RE = re.compile(r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
 TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
@@ -347,7 +348,7 @@ def _merge_scenes(primary: Dict[str, Any], secondary: Dict[str, Any]) -> Dict[st
     if image:
         merged["image"] = image
 
-    for key in ("title", "url", "date", "details", "duration", "studio"):
+    for key in ("title", "urls", "date", "details", "duration", "studio"):
         if not merged.get(key) and secondary.get(key):
             merged[key] = secondary[key]
 
@@ -452,7 +453,7 @@ def _studio_from_parts(video: Dict[str, Any]) -> Optional[Dict[str, str]]:
         studio = {"name": name}
         url = channel.get("channelURL")
         if url:
-            studio["url"] = urllib.parse.urljoin(BASE, _clean_text(url))
+            studio["urls"] = [urllib.parse.urljoin(BASE, _clean_text(url))]
         return studio
 
     landing = _obj(video.get("landing"))
@@ -461,7 +462,7 @@ def _studio_from_parts(video: Dict[str, Any]) -> Optional[Dict[str, str]]:
         studio = {"name": name}
         url = landing.get("link")
         if url:
-            studio["url"] = urllib.parse.urljoin(BASE, _clean_text(url))
+            studio["urls"] = [urllib.parse.urljoin(BASE, _clean_text(url))]
         return studio
 
     return None
@@ -573,7 +574,7 @@ def parse_scene(markup: str, url: Optional[str] = None) -> Dict[str, Any]:
 
     fragment: Dict[str, Any] = {
         "title": title,
-        "url": scene_url,
+        "urls": [scene_url] if scene_url else [],
         "date": _epoch_date(video.get("created") or entity.get("created")),
         "image": _best_image(
             player_info.get("thumbUrl"),
@@ -611,7 +612,7 @@ def parse_search(markup: str, limit: int = 20) -> List[Dict[str, Any]]:
         result = _without_empty(
             {
                 "title": title,
-                "url": urllib.parse.urljoin(BASE, page_url),
+                "urls": [urllib.parse.urljoin(BASE, page_url)],
                 "image": _clean_text(item.get("imageURL"))
                 or _clean_text(item.get("thumbURL")),
                 "date": _epoch_date(item.get("created")),
@@ -638,7 +639,7 @@ def parse_search(markup: str, limit: int = 20) -> List[Dict[str, Any]]:
         if not title or page_url in seen:
             continue
         seen.add(page_url)
-        results.append({"title": title, "url": page_url})
+        results.append({"title": title, "urls": [page_url]})
         if len(results) >= limit:
             break
     return results
@@ -703,7 +704,7 @@ def parse_performer(markup: str, url: Optional[str] = None) -> Dict[str, Any]:
 
     fragment: Dict[str, Any] = {
         "name": name,
-        "url": profile_url,
+        "urls": [profile_url] if profile_url else [],
         "image": _clean_text(top.get("thumbUrl")),
         "gender": gender,
         "aliases": _clean_text(info.get("aliases")),
@@ -822,7 +823,8 @@ def fetch_video(value: Any) -> Dict[str, Any]:
         video_id = video_id_from(url).casefold()
         try:
             for result in search_videos(fragment["title"], limit=20):
-                if video_id not in (result.get("url") or "").casefold():
+                candidate_url = " ".join(result.get("urls") or [])
+                if video_id not in candidate_url.casefold():
                     continue
                 if _image_width(result.get("image")) > _image_width(
                         fragment.get("image")):
@@ -837,7 +839,8 @@ def fetch_video(value: Any) -> Dict[str, Any]:
 def fetch_performer(value: Any) -> Dict[str, Any]:
     """Fetch and parse an xhamster performer profile."""
     slug = performer_slug_from(value)
-    url = f"{BASE}/pornstars/{slug}"
+    path = "/creators/" if "/creators/" in str(value) else "/pornstars/"
+    url = f"{BASE}{path}{slug}"
     last_error: Optional[ScraperError] = None
     for mobile in (False, True):
         try:
@@ -954,13 +957,14 @@ def scene_for_title(title: str) -> Optional[Dict[str, Any]]:
     best = pick_best(results, cleaned)
     if not best:
         return None
+    best_url = (best.get("urls") or [None])[0]
     try:
-        return fetch_video(best["url"])
+        return fetch_video(best_url)
     except ScraperError:
         return _without_empty(
             {
                 "title": best.get("title"),
-                "url": best.get("url"),
+                "urls": best.get("urls") or [],
                 "image": best.get("image"),
             }
         )
@@ -1146,7 +1150,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -1162,6 +1166,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:  # e.g. piped into head
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

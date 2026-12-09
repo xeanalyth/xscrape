@@ -8,8 +8,8 @@ metadata:
   - uanal.com/videos/
   - uanal.com/video/
   - uanal.com/embed/
-version: d4085060
-date: "2026-12-05 00:19:17"
+version: b48cdb66
+date: "2026-12-09 10:16:23"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

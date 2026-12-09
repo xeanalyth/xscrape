@@ -531,6 +531,7 @@ def test_manifest_version_matches_files():
         "pornicom.yml", "3movs.yml", "vikiporn.yml", "avexxx.yml",
         "babestube.yml", "sleazyneasy.yml", "porngem.yml",
         "ratxxx.yml", "trahkino.yml", "bdsmhole.yml",
+        "analdin.yml", "xgroovy.yml", "hdtube.yml",
         "kvs_scraper.py",
     ]
 
@@ -545,6 +546,7 @@ def test_manifest_version_matches_files():
 
 @pytest.mark.parametrize("yml", [
     "porntrex.yml", "xozilla.yml", "sexvid.yml", "porngem.yml",
+    "analdin.yml", "xgroovy.yml", "hdtube.yml",
 ])
 def test_yml_declares_all_actions(yml):
     root = Path(__file__).parents[1]

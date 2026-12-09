@@ -8,8 +8,8 @@ metadata:
   - teen21.com/videos/
   - teen21.com/video/
   - teen21.com/embed/
-version: 4aa6f27a
-date: "2026-12-05 00:19:17"
+version: f29115e8
+date: "2026-12-09 10:16:23"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

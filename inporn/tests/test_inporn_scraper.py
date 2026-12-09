@@ -325,7 +325,7 @@ def test_performer_fragment():
     assert fragment["hair_color"] == "Brown"
     assert fragment["eye_color"] == "Hazel"
     assert "height" not in fragment
-    assert fragment["weight"] == 59
+    assert fragment["weight"] == "59"
     assert fragment["aliases"].startswith("Amira Day")
     assert fragment["image"].startswith("https://iptn.m3pd.com/")
 

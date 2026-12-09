@@ -52,3 +52,42 @@ def test_parse_performer():
 
 def test_clean_title():
     assert iafd.clean_title("Swingers Party 14 (2010).mp4") == "Swingers Party 14"
+
+
+def test_parse_search_titles():
+    html_text = (
+        '<table><tr><td><a href="https://www.iafd.com/title.rme/id=abc">'
+        'Big Booty Carmela Clutch Anal</a></td><td>2021</td>'
+        '<td>Real Jam Network KFT</td></tr></table>')
+    results = iafd.parse_search_titles(html_text)
+    assert results == [{
+        "title": "Big Booty Carmela Clutch Anal",
+        "urls": ["https://www.iafd.com/title.rme/id=abc"],
+        "date": "2021-01-01",
+        "studio": {"name": "Real Jam Network KFT"},
+    }]
+
+
+def test_parse_search_performers():
+    html_text = (
+        "<h2>Performers</h2><table><tr><td>"
+        '<a href="/person.rme/id=abc"><img src="x.jpg"></a></td><td>'
+        '<a href="/person.rme/id=abc">Carmela Clutch</a></td></tr></table>'
+        "<h2>Reviews</h2>")
+    results = iafd.parse_search_performers(html_text)
+    assert results == [{
+        "name": "Carmela Clutch",
+        "urls": ["https://www.iafd.com/person.rme/id=abc"],
+    }]
+
+
+def test_scene_from_fragment_uses_search(monkeypatch):
+    monkeypatch.setattr(iafd, "search_titles", lambda query, limit=1: [{
+        "title": "Swingers Party 14: Swinging BI Couples",
+        "urls": [TITLE_URL],
+    }])
+    monkeypatch.setattr(
+        iafd, "http_text", lambda url: fixture("title.html"))
+    scene = iafd.stash_action(
+        "sceneByFragment", {"title": "Swingers Party 14"})
+    assert scene["title"] == "Swingers Party 14: Swinging BI Couples"

@@ -3,9 +3,10 @@
 Stash scene and performer metadata and a standalone Python CLI/script scraper
 for **tnaflix.com**.
 
-yt-dlp already ships a maintained built-in `TNAFlixIE`, so this package does
-not add a duplicate downloader plugin. Use regular `yt-dlp <url>` for
-downloads.
+TNAFlix scene pages expose the signed MP4 qualities directly in an HTML5
+`<video>` element; older pages use a signed `.fid` XML document. This package
+vendors a self-contained yt-dlp extractor (`TNAFlixIE`) for both layouts, so
+downloads do not depend on the bundled yt-dlp extractor staying in place.
 
 ## Files
 
@@ -13,6 +14,7 @@ downloads.
 | --- | --- |
 | `tnaflix.yml` | Stash script scraper. |
 | `tnaflix_scraper.py` | Standalone CLI, batch tool and Stash script scraper. |
+| `yt_dlp_plugins/extractor/tnaflix.py` | yt-dlp plugin (`TNAFlixIE`). |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline unit tests and fixtures. |
 
@@ -40,11 +42,17 @@ Proxy order: `--proxy`, `TNAFLIX_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 
 ## yt-dlp
 
-No plugin installation is needed:
+The plugin (adapted from the official `TNAFlixIE` in yt-dlp 2026.12.06) accepts
+`/<category>/<slug>/video<id>` scene URLs on
+`tnaflix.com`/`www.tnaflix.com` and `player.tnaflix.com/video/<id>` embeds:
 
 ```bash
-yt-dlp "https://www.tnaflix.com/anal-porn/example/video7555021"
+yt-dlp "https://www.tnaflix.com/hd-videos/NEBRASKACOEDS-pulling-a-train-on-that-hoe/video1040018"
 ```
+
+It exposes the 720p/480p/360p/240p/144p sources the player lists, with the
+JSON-LD title, description, duration and thumbnail. The legacy
+`.fid` XML layout is still supported as a fallback.
 
 ## Tests
 

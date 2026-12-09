@@ -35,9 +35,29 @@ performers.
 * `sceneByQueryFragment` – refetch the selected search result.
 * `sceneByFragment` – strip downloader noise from a filename, search, then
   fetch the full scene.
+* `performerByURL` – `/model/<slug>` pages (name, image, bio, gender, height,
+  weight, country).
+* `performerByName` – model search API for the performer query dialog.
+* `performerByFragment` – resolve a selected performer URL or name, then fetch
+  the full model record.
 
 Install `hotguysfuck.yml` and `hotguysfuck_scraper.py` in the same Stash
 scrapers directory, or make the script path absolute in the YAML.
+
+## yt-dlp extractor
+
+`yt_dlp_plugins/extractor/hotguysfuck.py` adds a local yt-dlp extractor for
+`https://www.hotguysfuck.com/video/<slug>` scene pages. It calls the public
+`api.hotguysfuck.com/api/video` endpoint with the network `SITE: 2` header and
+returns the title, id, description, duration, release date, thumbnail, cast,
+tags and the trailer HLS stream (plus any member streams present).
+
+```sh
+yt-dlp 'https://www.hotguysfuck.com/video/<slug>'
+```
+
+The extractor is scene-focused; model pages stay with the Stash scraper.
+Offline tests live in `tests/test_hotguysfuck_yt_dlp.py`.
 
 ## Proxy
 

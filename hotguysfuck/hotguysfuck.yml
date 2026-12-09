@@ -44,6 +44,32 @@ sceneByFragment:
     - --stash
     - sceneByFragment
 
+performerByURL:
+  - action: script
+    url:
+      - hotguysfuck.com/model/
+    script:
+      - python3
+      - hotguysfuck_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - hotguysfuck_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - hotguysfuck_scraper.py
+    - --stash
+    - performerByFragment
+
 driver:
   headers:
     - Key: User-Agent

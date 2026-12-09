@@ -37,3 +37,29 @@ sceneByFragment:
     - porntry_scraper.py
     - --stash
     - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - porntry.com/models/
+    script:
+      - python3
+      - porntry_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - porntry_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - porntry_scraper.py
+    - --stash
+    - performerByFragment

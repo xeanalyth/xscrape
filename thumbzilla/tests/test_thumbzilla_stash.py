@@ -75,6 +75,51 @@ def test_clean_title_strips_site_and_resolution():
     )
 
 
+PERFORMER_HTML = """
+<html><head><title>Abella Danger Porn Videos</title></head><body>
+<h1 class="name-title">Abella Danger</h1>
+<div class="avatar-wrapper"><img data-src="https://cdn.example/abella.jpg"></div>
+<div class="profile-bio">A performer bio.</div>
+<ul class="profile-info">
+<li class="info-stat"><p class="info-stat-label">Performer AKA</p><p class="info-stat-data">Bella Danger</p></li>
+<li class="info-stat"><p class="info-stat-label">Date of Birth</p><p class="info-stat-data">1995-11-19</p></li>
+<li class="info-stat"><p class="info-stat-label">Height</p><p class="info-stat-data">5 ft 4 in (162 cm)</p></li>
+<li class="info-stat"><p class="info-stat-label">Weight</p><p class="info-stat-data">130 lbs (59 kg)</p></li>
+<li class="info-stat"><p class="info-stat-label">Measurements</p><p class="info-stat-data">32C-24-32</p></li>
+<li class="info-stat"><p class="info-stat-label">Birth Place</p><p class="info-stat-data">Miami, Florida, United States of America</p></li>
+</ul></body></html>
+"""
+
+
+def test_parse_performer_page():
+    performer = tz.parse_performer_page(
+        PERFORMER_HTML, "https://www.thumbzilla.com/pornstar/abella-danger/")
+    assert performer["name"] == "Abella Danger"
+    assert performer["birthdate"] == "1995-11-19"
+    assert performer["height"] == "162 cm"
+    assert performer["weight"] == "59 kg"
+    assert performer["measurements"] == "32C-24-32"
+    assert performer["country"] == "US"
+    assert performer["aliases"] == "Bella Danger"
+    assert performer["details"] == "A performer bio."
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(tz, "http_text", lambda url, proxy=None: PERFORMER_HTML)
+    performer = tz.fetch_performer(
+        "https://www.thumbzilla.com/pornstar/abella-danger/")
+    assert performer["name"] == "Abella Danger"
+
+
+def test_search_performers(monkeypatch):
+    markup = '<a href="/pornstar/abella-danger/">Abella Danger</a>'
+    monkeypatch.setattr(tz, "http_text", lambda url, proxy=None: markup)
+    assert tz.search_performers("Abella Danger") == [{
+        "name": "Abella Danger",
+        "urls": ["https://www.thumbzilla.com/pornstar/abella-danger/"],
+    }]
+
+
 def test_manifest_version_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

@@ -33,9 +33,12 @@ sceneByQueryFragment:
     - --stash
     - sceneByQueryFragment
 sceneByName:
-  action: scrapeXPath
-  queryURL: https://www.kink.com/shoots?q={}
-  scraper: sceneSearch
+  action: script
+  script:
+    - python3
+    - kink_scraper.py
+    - --stash
+    - sceneByName
 sceneByFragment:
   action: script
   script:

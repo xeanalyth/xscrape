@@ -36,6 +36,7 @@ Install from this folder:
 
 from __future__ import annotations
 
+import json
 import re
 import urllib.parse
 
@@ -50,6 +51,7 @@ from yt_dlp.utils import (
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "BDSMholeIE",
+    "AnaldinIE", "XGroovyIE", "HdtubeIE",
 ]
 
 
@@ -166,6 +168,18 @@ def _parse_duration(value):
     text = str(value).strip()
     if re.fullmatch(r"\d+(?:\.\d+)?", text):
         return int(float(text)) or None
+
+    iso = re.fullmatch(
+        r"P(?:(\d+(?:\.\d+)?)D)?"
+        r"(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?"
+        r"(?:(\d+(?:\.\d+)?)S)?)?",
+        text,
+        re.I,
+    )
+    if iso and any(iso.groups()):
+        days, hours, minutes, seconds = (
+            float(part or 0) for part in iso.groups())
+        return int(days * 86400 + hours * 3600 + minutes * 60 + seconds) or None
 
     if ":" in text:
         total = 0
@@ -1128,6 +1142,34 @@ class RatXxxIE(_KvsTubeIE):
         },
     ]
 
+class HdtubeIE(_KvsTubeIE):
+    _SITE = "hdtube.porn"
+    # Slug-only URLs; the numeric id comes from flashvars.
+    _VALID_URL = (
+        r"https?://(?:www\.)?hdtube\.porn/videos/(?P<id>[^/?#]+)"
+    )
+    _UPLOADER_RE = r"Channels:\s*<a\b[^>]*>(?P<uploader>.*?)</a>"
+    _TESTS = [
+        {
+            "url": (
+                "https://www.hdtube.porn/videos/"
+                "too-many-black-cocks-to-count-fuck-this-petite-redhead/"
+            ),
+            "info_dict": {
+                "id": "77184",
+                "title": (
+                    "Too many black cocks to count fuck this petite redhead"
+                ),
+                "ext": "mp4",
+                "duration": 602,
+                "upload_date": "20261016",
+                "age_limit": 18,
+                "uploader": "Blacked Raw",
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
 class BDSMholeIE(_KvsTubeIE):
     _SITE = "bdsmhole.com"
     _VALID_URL = (
@@ -1241,3 +1283,169 @@ class TrahKinoIE(_KvsTubeIE):
         },
     ]
 
+
+
+class AnaldinIE(_KvsTubeIE):
+    _SITE = "analdin.xxx"
+    _VALID_URL = (
+        r"https?://(?:www\.)?analdin\.xxx/videos/(?P<id>\d+)"
+    )
+    # The duration is not in flashvars or an OG tag on this template.
+    _DURATION_RE = r'<li class="hp-duration">\s*(?P<duration>[^<]+)'
+    _TESTS = [
+        {
+            "url": (
+                "https://www.analdin.xxx/videos/121106/"
+                "super-skinny-and-tiny-18yo-brunette-fucked-on-massage-table/"
+            ),
+            "info_dict": {
+                "id": "121106",
+                "title": (
+                    "Super skinny and tiny 18yo brunette fucked on "
+                    "massage table"
+                ),
+                "ext": "mp4",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+
+class XGroovyIE(_KvsTubeIE):
+    _SITE = "xgroovy.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?xgroovy\.com/videos/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://xgroovy.com/videos/775767/"
+                "curly-ginger-got-pounded-rough-before-him-cumming-into-"
+                "her-mouth/"
+            ),
+            "info_dict": {
+                "id": "775767",
+                "title": (
+                    "Curly ginger got pounded rough, before him cumming "
+                    "into her mouth"
+                ),
+                "ext": "mp4",
+                "duration": 677,
+                "upload_date": "20260831",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+    def _real_extract(self, url):
+        video_id = self._match_id(url)
+        webpage = self._download_webpage(url, video_id)
+
+        data = {}
+        for match in re.finditer(
+                r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>'
+                r"(.*?)</script>", webpage, re.S | re.I):
+            try:
+                candidate = json.loads(match.group(1).strip())
+            except (TypeError, ValueError):
+                continue
+            if (isinstance(candidate, dict)
+                    and str(candidate.get("@type", "")).casefold()
+                    == "videoobject"):
+                data = candidate
+                break
+
+        title = (
+            _clean_text(data.get("name"))
+            or self._og_search_title(webpage, default=None)
+            or f"Video {video_id}"
+        )
+
+        formats = []
+        seen = set()
+        for match in re.finditer(r"<source\b[^>]*>", webpage, re.I):
+            tag = match.group(0)
+            src = re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            if not src:
+                continue
+            format_url = _absolute_url(url, src.group(1))
+            if not format_url or format_url in seen:
+                continue
+            seen.add(format_url)
+            label_match = re.search(
+                r'\btitle\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            label = _clean_text(label_match.group(1)) if label_match else None
+            fmt = {
+                "url": format_url,
+                "ext": determine_ext(format_url) or "mp4",
+                "format_id": label or None,
+                "http_headers": {"Referer": url},
+            }
+            resolution = parse_resolution(label or format_url)
+            if resolution:
+                fmt.update(resolution)
+            formats.append(fmt)
+
+        if not formats:
+            content = _clean_text(data.get("contentUrl"))
+            if content:
+                format_url = _absolute_url(url, content)
+                formats = [{
+                    "url": format_url,
+                    "ext": determine_ext(format_url) or "mp4",
+                    "format_id": "source",
+                    "http_headers": {"Referer": url},
+                }]
+        if not formats:
+            raise ExtractorError(
+                "No downloadable video files found on the page",
+                expected=True,
+            )
+
+        info = {
+            "id": video_id,
+            "title": title,
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": _canonical_url(webpage, url),
+        }
+
+        thumbnail = (
+            _clean_text(data.get("thumbnailUrl"))
+            or self._og_search_thumbnail(webpage, default=None)
+        )
+        if isinstance(data.get("thumbnailUrl"), list):
+            thumbnail = _clean_text(
+                next(iter(data["thumbnailUrl"]), None))
+        if thumbnail:
+            info["thumbnail"] = _absolute_url(url, thumbnail)
+
+        duration = _parse_duration(data.get("duration"))
+        if duration:
+            info["duration"] = duration
+
+        upload_date = _upload_date(data.get("uploadDate"))
+        if upload_date:
+            info["upload_date"] = upload_date
+
+        description = _clean_text(data.get("description"))
+        if description:
+            info["description"] = description
+
+        tags_block = re.search(
+            r'<div class="meta-data[^"]*"[^>]*>(.*?)</div>',
+            webpage, re.S | re.I)
+        if tags_block:
+            tags = [
+                _clean_text(re.sub(r"<[^>]+>", "", inner))
+                for inner in re.findall(
+                    r'<a\b[^>]*href="[^"]*/tags/[^"]*"[^>]*>(.*?)</a>',
+                    tags_block.group(1), re.S | re.I)
+            ]
+            tags = [tag for tag in tags if tag]
+            if tags:
+                info["tags"] = tags
+
+        return info

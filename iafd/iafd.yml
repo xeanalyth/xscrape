@@ -24,6 +24,30 @@ sceneByURL:
       - --stash
       - sceneByURL
 
+sceneByName:
+  action: script
+  script:
+    - python3
+    - iafd_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - iafd_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - iafd_scraper.py
+    - --stash
+    - sceneByFragment
+
 performerByURL:
   - action: script
     url:
@@ -33,6 +57,14 @@ performerByURL:
       - iafd_scraper.py
       - --stash
       - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - iafd_scraper.py
+    - --stash
+    - performerByName
 
 performerByFragment:
   action: script

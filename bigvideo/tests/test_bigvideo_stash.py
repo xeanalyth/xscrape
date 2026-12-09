@@ -89,6 +89,37 @@ def test_clean_title_strips_site_and_resolution():
         "Beautiful Whore - BigVideo.Net - 1080p.mp4") == "Beautiful Whore"
 
 
+STAR_HTML = """
+<html><head>
+<link rel="canonical" href="https://bigvideo.net/star/riley-reid/">
+<meta property="og:image" content="https://cdn.example/riley.jpg">
+<meta property="og:description" content="Riley Reid videos.">
+<title>Riley Reid Porn Videos - BigVideo.Net</title>
+</head><body><h1>Riley Reid Porn Videos</h1></body></html>
+"""
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(bv, "http_text", lambda url, proxy=None: STAR_HTML)
+    performer = bv.fetch_performer("https://bigvideo.net/star/riley-reid/")
+    assert performer == {
+        "name": "Riley Reid",
+        "url": "https://bigvideo.net/star/riley-reid/",
+        "image": "https://cdn.example/riley.jpg",
+        "details": "Riley Reid videos.",
+    }
+
+
+def test_search_performers(monkeypatch):
+    markup = ('<a href="/star/riley-reid/" title="Riley Reid Porn Videos">'
+              "Riley Reid</a>")
+    monkeypatch.setattr(bv, "http_text", lambda url, proxy=None: markup)
+    assert bv.search_performers("Riley Reid") == [{
+        "name": "Riley Reid",
+        "urls": ["https://bigvideo.net/star/riley-reid/"],
+    }]
+
+
 def test_manifest_version_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

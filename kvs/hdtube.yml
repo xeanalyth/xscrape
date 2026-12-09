@@ -1,0 +1,80 @@
+name: HDTube
+
+# HDTube runs KVS flashvars on /videos/<slug>/ and uses /pornstars/<slug>/
+# for performers. The cast, categories and channel are rendered in the page
+# description block; the player supplies the numeric id and video files.
+
+sceneByURL:
+  - action: script
+    url:
+      - hdtube.porn/videos/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - hdtube
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - kvs_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - hdtube
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - hdtube
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - hdtube
+
+performerByURL:
+  - action: script
+    url:
+      - hdtube.porn/pornstars/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - hdtube
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - hdtube
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - hdtube

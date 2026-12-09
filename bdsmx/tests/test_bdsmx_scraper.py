@@ -268,8 +268,8 @@ def test_performer_fragment():
     assert fragment["gender"] == "Female"
     assert fragment["hair_color"] == "Blonde"
     assert fragment["eye_color"] == "Brown"
-    assert fragment["height"] == 164
-    assert fragment["weight"] == 67
+    assert fragment["height"] == "164"
+    assert fragment["weight"] == "67"
     assert "aliases" not in fragment
     assert fragment["image"].startswith("https://tn.bdsmx-porn.com/")
 

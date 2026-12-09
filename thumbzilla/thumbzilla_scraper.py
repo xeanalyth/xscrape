@@ -494,6 +494,123 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+PERFORMER_PATH_RE = re.compile(r"/pornstar/([^/?#]+)", re.I)
+
+
+def _performer_fields(markup: str) -> Dict[str, str]:
+    fields = {}
+    for label, value in re.findall(
+            r'<li class="info-stat">\s*'
+            r'<p class="info-stat-label">(.*?)</p>\s*'
+            r'<p class="info-stat-data">(.*?)</p>', markup or "", re.S | re.I):
+        fields[_clean_text(re.sub(r"<[^>]+>", " ", label)).casefold()] = (
+            _clean_text(re.sub(r"<[^>]+>", " ", value)))
+    return fields
+
+
+def parse_performer_page(markup: str, url: str) -> Dict[str, Any]:
+    name = ""
+    match = re.search(
+        r'<h1\b[^>]*class="[^"]*name-title[^"]*"[^>]*>(.*?)</h1>',
+        markup or "", re.S | re.I)
+    if match:
+        name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(1)))
+    if not name:
+        title = re.search(r"<title\b[^>]*>(.*?)</title>", markup or "",
+                          re.S | re.I)
+        name = _clean_text(title.group(1)) if title else ""
+        name = re.split(r"\s+Porn Videos", name, maxsplit=1, flags=re.I)[0]
+    if not name:
+        raise ScraperError(f"Could not find performer name for {url}")
+
+    image = ""
+    match = re.search(
+        r'<div\b[^>]*class="[^"]*avatar-wrapper[^"]*"[^>]*>.*?'
+        r'<img\b[^>]*data-src="([^"]+)"', markup or "", re.S | re.I)
+    if match:
+        image = _absolute(html.unescape(match.group(1)))
+    if not image:
+        match = re.search(
+            r'<div\b[^>]*class="[^"]*avatar-wrapper[^"]*"[^>]*>.*?'
+            r'<img\b[^>]*src="([^"]+)"', markup or "", re.S | re.I)
+        if match and not match.group(1).startswith("data:"):
+            image = _absolute(html.unescape(match.group(1)))
+
+    bio = ""
+    match = re.search(
+        r'<div\b[^>]*class="[^"]*profile-bio[^"]*"[^>]*>(.*?)</div>',
+        markup or "", re.S | re.I)
+    if match:
+        bio = _clean_text(re.sub(r"<[^>]+>", " ", match.group(1)))
+
+    fields = _performer_fields(markup)
+    aliases = fields.get("performer aka")
+    height = fields.get("height", "")
+    weight = fields.get("weight", "")
+    height_match = re.search(r"\((\d+)\s*cm\)", height)
+    weight_match = re.search(r"\((\d+)\s*kg\)", weight)
+    birth_place = fields.get("birth place", "")
+
+    performer: Dict[str, Any] = {
+        "name": name,
+        "urls": [url],
+        "image": image or None,
+        "details": bio or None,
+        "birthdate": fields.get("date of birth"),
+        "ethnicity": fields.get("ethnicity"),
+        "hair_color": fields.get("hair"),
+        "measurements": fields.get("measurements"),
+        "height": f"{height_match.group(1)} cm" if height_match else (height or None),
+        "weight": f"{weight_match.group(1)} kg" if weight_match else (weight or None),
+        "country": "US" if "united states" in birth_place.casefold() else None,
+    }
+    if aliases:
+        performer["aliases"] = aliases
+    return _without_empty(performer)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    if PERFORMER_PATH_RE.search(urllib.parse.urlsplit(text).path or text):
+        url = (text if text.startswith("http")
+               else urllib.parse.urljoin(BASE, text))
+    else:
+        slug = text.rstrip("/").rsplit("/", 1)[-1]
+        if not slug:
+            raise ScraperError(f"Not a Thumbzilla performer URL: {value!r}")
+        url = f"{BASE}/pornstar/{slug}/"
+    return parse_performer_page(http_text(url), url)
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(name)
+    if not query:
+        return []
+    markup = http_text(f"{BASE}/search?" + urllib.parse.urlencode(
+        {"search": query}))
+    results = []
+    seen = set()
+    tokens = [token.casefold() for token in re.findall(r"[A-Za-z0-9]+", query)]
+    for href, label in re.findall(
+            r'href="(/pornstar/[^"]+)"[^>]*>(.*?)</a>', markup, re.S | re.I):
+        performer_name = _clean_text(re.sub(r"<[^>]+>", " ", label))
+        if not performer_name:
+            continue
+        key = performer_name.casefold()
+        if tokens and not all(token in key for token in tokens):
+            continue
+        url = urllib.parse.urljoin(BASE, href)
+        if url in seen:
+            continue
+        seen.add(url)
+        results.append({"name": performer_name, "urls": [url]})
+        if len(results) >= limit:
+            break
+    return results
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
@@ -512,6 +629,23 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
             if isinstance(files, list) and files and isinstance(files[0], dict):
                 title = os.path.basename(str(files[0].get("path") or ""))
         return scene_for_title(str(title)) or {}
+
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+
+    if action == "performerByFragment":
+        url = str(payload.get("url") or "").strip()
+        if url and PERFORMER_PATH_RE.search(url):
+            return fetch_performer(url)
+        name = str(payload.get("name") or "").strip()
+        if name:
+            results = search_performers(name, limit=1)
+            if results:
+                return fetch_performer(results[0]["urls"][0])
+        return {}
 
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -573,7 +707,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByURL",
+                 "performerByName", "performerByFragment"],
         help="Run as a Stash script scraper",
     )
     sub = parser.add_subparsers(dest="command")
@@ -609,7 +744,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -623,6 +758,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

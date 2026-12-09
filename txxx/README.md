@@ -20,6 +20,9 @@ Stash metadata scraper and yt-dlp extractor for **txxx.com** and its
 - `sceneByName` — uses the site's JSON search endpoint.
 - `sceneByQueryFragment` — fetches the selected result or title lookup.
 - `sceneByFragment` — cleans a filename, searches, then fetches the best match.
+- `performerByURL` — `/models/<slug>/` KVS model pages, including bio,
+  birthdate, country, height, weight, measurements and aliases.
+- `performerByName` / `performerByFragment` — model API lookup and search.
 
 Scene fields include title, date, duration, image, details, performers,
 categories/tags and a studio when the channel is a real one. The HTML shell is

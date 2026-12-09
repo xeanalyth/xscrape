@@ -21,6 +21,10 @@ Current scene URLs use `/watch/<numeric-id>/`; the scraper also accepts
 - `sceneByName` — Thumbzilla search results.
 - `sceneByQueryFragment` — selected search result or title lookup.
 - `sceneByFragment` — cleaned filename search, then full scene fetch.
+- `performerByURL` — `/pornstar/<slug>/` profiles (bio, birthdate, height,
+  weight, measurements, aliases and country).
+- `performerByName` — performer links from the site search page.
+- `performerByFragment` — selected performer URL or name lookup.
 
 Scene metadata comes from the page's schema.org JSON-LD and video tag chips:
 title, date, duration, thumbnail, studio, performers and tags.

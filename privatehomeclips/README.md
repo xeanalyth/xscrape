@@ -19,6 +19,8 @@ site shares its backend (and video ids) with the HClips mirror.
 - `sceneByName` — uses the site's JSON search endpoint.
 - `sceneByQueryFragment` — fetches the selected result or title lookup.
 - `sceneByFragment` — cleans a filename, searches, then fetches the best match.
+- `performerByURL` — `/models/<slug>/` KVS model pages.
+- `performerByName` / `performerByFragment` — model API lookup and search.
 
 Scene fields include title, date, duration, image, details, channel studio,
 performers and categories/tags. The HTML shell is client-rendered, so the

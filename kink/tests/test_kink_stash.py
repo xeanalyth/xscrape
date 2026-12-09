@@ -30,7 +30,7 @@ def test_scene_query_fragment_is_supported():
     definition = load_definition()
     assert definition["sceneByQueryFragment"]["action"] == "script"
     assert definition["sceneByFragment"]["action"] == "script"
-    assert definition["sceneByName"]["action"] == "scrapeXPath"
+    assert definition["sceneByName"]["action"] == "script"
 
 
 def test_scene_selectors():

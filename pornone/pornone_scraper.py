@@ -728,7 +728,31 @@ def performer_url_from(value: Any) -> str:
 def fetch_performer(value: Any) -> Dict[str, Any]:
     """Fetch and parse a performer page from a URL or path."""
     url = performer_url_from(value)
-    return parse_performer(http_text(url), url)
+    try:
+        return parse_performer(http_text(url), url)
+    except ScraperError as exc:
+        if getattr(exc, "status", None) != 404 and "404" not in str(exc):
+            raise
+
+    # Stored performer URLs can point at a removed or renamed page. Fall back
+    # to a name search derived from the slug, trying shorter prefixes because
+    # scene-style slugs often append a suffix (``-solo``, ``-porn-videos-N``).
+    slug = urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+    name = re.sub(r"-porn-videos-\d+$", "", slug, flags=re.I)
+    name = re.sub(r"[-_]+", " ", name).strip()
+    words = name.split()
+    for count in range(len(words), 1, -1):
+        candidate = " ".join(words[:count])
+        entries = search_performers_by_scenes(candidate, limit=10)
+        best = pick_best_performer(entries, candidate)
+        if (best and best.get("url")
+                and normalize_name(str(best.get("name") or ""))
+                == normalize_name(candidate)):
+            try:
+                return parse_performer(http_text(best["url"]), best["url"])
+            except ScraperError:
+                continue
+    raise ScraperError(f"Performer page not found: {url}", status=404)
 
 
 def parse_performer_list(html_text: str) -> List[Dict[str, str]]:
@@ -1077,7 +1101,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -1093,6 +1117,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

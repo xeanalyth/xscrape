@@ -19,7 +19,9 @@ import urllib.parse
 from typing import Optional
 
 from yt_dlp.extractor.common import InfoExtractor
-from yt_dlp.utils import ExtractorError
+from yt_dlp.utils import ExtractorError, parse_duration, url_or_none
+
+__all__ = ["QornoIE", "AroundXxxIE"]
 
 
 def decode_out_target(url: str) -> Optional[str]:
@@ -78,3 +80,86 @@ class QornoIE(InfoExtractor):
             )
         self.to_screen(f"Qorno redirects to {target}")
         return self.url_result(target)
+
+
+class AroundXxxIE(InfoExtractor):
+    """Extract Around.xxx partner pages used by Qorno redirects."""
+
+    IE_NAME = "around.xxx"
+    _VALID_URL = (
+        r"https?://(?:www\.)?around\.xxx/(?:videos?|embed)/(?P<id>\d+)"
+    )
+    _TESTS = [{
+        "url": (
+            "https://around.xxx/videos/1156482/"
+            "brandi-love-interracial-porn?aff=10"
+        ),
+        "info_dict": {
+            "id": "1156482",
+            "ext": "mp4",
+            "title": "Brandi Love interracial porn",
+            "age_limit": 18,
+        },
+        "params": {"skip_download": True},
+    }]
+
+    def _real_extract(self, url):
+        video_id = self._match_id(url)
+        webpage = self._download_webpage(url, video_id).replace("\\/", "/")
+
+        title = (
+            self._html_search_meta(
+                ["og:title", "twitter:title"], webpage, default=None)
+            or self._html_search_regex(
+                r"<title[^>]*>([^<]+)", webpage, "title", default=None)
+            or f"Around.xxx video {video_id}"
+        )
+        title = html.unescape(title).split("|", 1)[0].strip()
+
+        description = self._html_search_meta(
+            ["og:description", "twitter:description"], webpage, default=None)
+        thumbnail = url_or_none(self._html_search_meta(
+            ["og:image", "twitter:image"], webpage, default=None))
+
+        duration = None
+        match = re.search(
+            r'"duration"\s*:\s*"([^"]+)"', webpage, re.IGNORECASE)
+        if match:
+            duration = parse_duration(match.group(1))
+
+        formats = []
+        seen = set()
+        for media_url in re.findall(
+                r'https?://kvs\.around\.xxx/get_file/[^"\'\s<>\\]+\.mp4'
+                r'[^"\'\s<>\\]*', webpage):
+            media_url = html.unescape(media_url).rstrip("\\")
+            if media_url in seen:
+                continue
+            seen.add(media_url)
+            height = None
+            quality = re.search(r"_(\d{3,4})p", media_url)
+            if quality:
+                height = int(quality.group(1))
+            formats.append({
+                "url": media_url,
+                "format_id": f"{height}p" if height else "source",
+                "height": height,
+                "http_headers": {"Referer": url},
+            })
+
+        if not formats:
+            raise ExtractorError(
+                "No Around.xxx media URLs found on the page", expected=True)
+
+        formats.sort(key=lambda item: item.get("height") or 0, reverse=True)
+        return {
+            "id": video_id,
+            "title": title,
+            "description": description,
+            "thumbnail": thumbnail,
+            "duration": duration,
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": url,
+            "http_headers": {"Referer": url},
+        }

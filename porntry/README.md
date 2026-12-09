@@ -7,6 +7,7 @@ Stash scene scraper for **porntry.com**.
 - title and code
 - poster image
 - performers from `/models/` links
+- performer profiles from `/models/<slug>/` (name and image)
 - categories/tags from `/categories/` links
 - site/studio when the page provides a non-empty Site link
 - search cards with title, duration, image and models
@@ -19,6 +20,14 @@ so those fields are omitted rather than guessed.
 - Scenes: `https://www.porntry.com/videos/<id>/<hash>/`
 - Models: `https://www.porntry.com/models/<slug>/`
 - Search: `https://www.porntry.com/search/<query>/1/`
+
+## Stash actions
+
+- `sceneByURL`, `sceneByName`, `sceneByFragment` and
+  `sceneByQueryFragment`.
+- `performerByURL` for model pages.
+- `performerByName` from model links in search results.
+- `performerByFragment` for a selected model URL or name.
 
 ## CLI
 

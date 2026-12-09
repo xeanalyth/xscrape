@@ -75,13 +75,18 @@ class BeegIE(InfoExtractor):
     ]
 
     def _facts(self, video_id):
+        # The site canonicalises some URLs with a leading zero
+        # (``beeg.com/-0275526492479294``) but the API parses the id as an
+        # integer and rejects it ("invalid integer: invalid syntax").
+        api_id = video_id.lstrip("0") or "0"
         return self._download_json(
-            f"{API}/facts/file/{video_id}", video_id,
+            f"{API}/facts/file/{api_id}", video_id,
             note="Downloading fact metadata")
 
     def _formats(self, video_id):
+        api_id = video_id.lstrip("0") or "0"
         descriptor = self._download_webpage(
-            f"{API}/video/play_url/{video_id}", video_id,
+            f"{API}/video/play_url/{api_id}", video_id,
             note="Downloading playback descriptor", fatal=False)
         if descriptor:
             descriptor = descriptor.strip()
@@ -161,7 +166,9 @@ class BeegIE(InfoExtractor):
                 tags.append(name)
 
         thumb_id = (first_fact.get("fc_thumbs") or ["1"])[-1]
-        thumbnail = f"{THUMBS}/videos/{video_id}/{thumb_id}.jpg?size=1280x720"
+        thumbnail_id = video_id.lstrip("0") or "0"
+        thumbnail = (
+            f"{THUMBS}/videos/{thumbnail_id}/{thumb_id}.jpg?size=1280x720")
 
         info = {
             "id": video_id,

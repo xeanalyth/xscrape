@@ -747,7 +747,7 @@ def parse_performer(html_text: str, url: str) -> Dict[str, Any]:
 
 
 def fetch_performer(value: Any) -> Dict[str, Any]:
-    text = str(value or "").strip()
+    text = str(value or "").strip().rstrip("\\")
     if not text:
         raise ScraperError("Performer URL is empty")
     match = ACTOR_PATH_RE.search(text)
@@ -991,7 +991,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     _proxy_override = args.proxy
     try:
         if args.stash:
-            payload = json.load(sys.stdin)
+            raw = sys.stdin.read()
+            try:
+                payload = json.loads(raw)
+            except json.JSONDecodeError:
+                # Stash can send a performer URL that ends in a literal
+                # backslash, which produces an unterminated JSON string.
+                match = re.search(r'"url"\s*:\s*"(.*?)"\s*\}', raw, re.S)
+                if not match:
+                    raise
+                payload = {"url": match.group(1).replace("\\\\", "\\")}
             if not isinstance(payload, dict):
                 raise ScraperError("Stash input must be a JSON object")
             search_action = args.stash.endswith("ByName")
@@ -1000,9 +1009,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}
-            print(json.dumps(result if result is not None
-                             else ([] if search_action else {}),
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None
+                             else ([] if search_action else {})), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -1013,6 +1021,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (BrokenPipeError, KeyboardInterrupt):
         return 130
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

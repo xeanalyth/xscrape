@@ -421,12 +421,12 @@ def performer_fragment(model: Dict[str, Any]) -> Dict[str, Any]:
     return _without_empty(fragment)
 
 
-def _as_int(value: Any) -> Optional[int]:
+def _as_int(value: Any) -> Optional[str]:
     try:
         number = int(str(value).strip())
     except (TypeError, ValueError):
         return None
-    return number if number > 0 else None
+    return str(number) if number > 0 else None
 
 
 def _without_empty(data: Dict[str, Any]) -> Dict[str, Any]:

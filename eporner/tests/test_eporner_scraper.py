@@ -235,6 +235,57 @@ def test_stash_scene_by_query_fragment_uses_url(monkeypatch):
     assert fragment["code"] == "Ho4Sq7EjPDU"
 
 
+PERFORMER_HTML = """
+<html><head><title>Ella Nova Porn Star Videos - EPORNER</title></head>
+<body>
+<h1>Ella Nova</h1>
+<div class="psImgOuter"><img src="https://static-eu-cdn.eporner.com/ella.jpg"></div>
+<div class="psbio ps2"><ul>
+<li><span>Gender:</span><div class="cllnumber">Female</div></li>
+<li><span>Country:</span><div class="cllnumber">United States</div></li>
+<li><span>Ethnicity:</span><div class="cllnumber">Caucasian</div></li>
+<li><span>Eye:</span><div class="cllnumber">Blue</div></li>
+<li><span>Hair:</span><div class="cllnumber">Blonde</div></li>
+<li><span>Height:</span><div class="cllnumber">167 cm / 5'6"</div></li>
+<li><span>Weight:</span><div class="cllnumber">64 kg / 141 lbs</div></li>
+<li><span>Measurements:</span><div class="cllnumber">34B-26-36</div></li>
+</ul></div>
+<h3>Biography:</h3><div class="psscrol"><p>Ella Nova is a performer.</p></div>
+</body></html>
+"""
+
+
+def test_parse_performer_page():
+    performer = ep.parse_performer_page(
+        PERFORMER_HTML, "https://www.eporner.com/pornstar/ella-nova-gORCj/")
+    assert performer["name"] == "Ella Nova"
+    assert performer["country"] == "US"
+    assert performer["gender"] == "Female"
+    assert performer["eye_color"] == "Blue"
+    assert performer["height"] == "167 cm / 5'6\""
+    assert performer["measurements"] == "34B-26-36"
+    assert performer["details"] == "Ella Nova is a performer."
+
+
+def test_fetch_performer(monkeypatch):
+    monkeypatch.setattr(ep, "http_text", lambda url, proxy=None: PERFORMER_HTML)
+    performer = ep.fetch_performer(
+        "https://www.eporner.com/pornstar/ella-nova-gORCj/")
+    assert performer["name"] == "Ella Nova"
+
+
+def test_search_performers(monkeypatch):
+    markup = """
+    <a href="/pornstar/ella-nova-gORCj/">Ella Nova</a>
+    <a href="/pornstar/abella-danger-Ew4IX/">Abella Danger</a>
+    """
+    monkeypatch.setattr(ep, "http_text", lambda url, proxy=None: markup)
+    assert ep.search_performers("Ella Nova") == [{
+        "name": "Ella Nova",
+        "urls": ["https://www.eporner.com/pornstar/ella-nova-gORCj/"],
+    }]
+
+
 def test_manifest_version_matches_files():
     import hashlib
     import re

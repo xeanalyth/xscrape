@@ -45,6 +45,7 @@ from typing import Any, Dict, Iterable, List, Optional
 BASE = "https://www.hotguysfuck.com"
 API = "https://api.hotguysfuck.com"
 SITE_ID = "2"
+MODEL_PATH_RE = re.compile(r"/model/([^/?#]+)", re.I)
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -458,6 +459,139 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+COUNTRY_MAP = {
+    "usa": "US",
+    "united states": "US",
+    "united states of america": "US",
+    "uk": "GB",
+    "united kingdom": "GB",
+    "england": "GB",
+    "canada": "CA",
+    "australia": "AU",
+    "germany": "DE",
+    "france": "FR",
+    "spain": "ES",
+    "italy": "IT",
+    "netherlands": "NL",
+    "ireland": "IE",
+}
+
+
+def _model_slug(value: Any) -> Optional[str]:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    match = MODEL_PATH_RE.search(urllib.parse.urlsplit(text).path or text)
+    if match:
+        return match.group(1)
+    slug = text.rstrip("/").rsplit("/", 1)[-1]
+    if slug and " " not in slug:
+        return slug
+    return None
+
+
+def _country(value: Any) -> Optional[str]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    country = text.rsplit(",", 1)[-1].strip().casefold()
+    return COUNTRY_MAP.get(country, country.upper() if len(country) == 2 else None)
+
+
+def _performer_from_model(data: Dict[str, Any], url: str) -> Dict[str, Any]:
+    name = _clean_text(data.get("profileName"))
+    if not name:
+        raise ScraperError("Model page has no name")
+    physic = data.get("physic") or {}
+    height = None
+    height_data = physic.get("heightData") or {}
+    if height_data:
+        feet = int(height_data.get("feet") or 0)
+        inches = int(height_data.get("inches") or 0)
+        if feet or inches:
+            height = round((feet * 12 + inches) * 2.54)
+    weight = physic.get("weight")
+    try:
+        weight = round(int(weight) * 0.453592) if weight else None
+    except (TypeError, ValueError):
+        weight = None
+    performer = {
+        "name": name,
+        "url": url,
+        "image": (str(data.get("squareAvatar") or data.get("avatar") or "")
+                  .strip() or None),
+        "details": _clean_text(data.get("aboutMe")) or None,
+        "gender": _clean_text(physic.get("sexString")) or None,
+        "height": str(height) if height else None,
+        "weight": str(weight) if weight else None,
+        "country": _country(data.get("location")),
+    }
+    return _without_empty(performer)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    slug = _model_slug(value)
+    if not slug:
+        raise ScraperError("Not a HotGuysFuck model URL")
+    url = f"{BASE}/model/{slug}"
+    webpage = http_text(url, accept="text/html")
+    match = re.search(
+        r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+        webpage, re.S)
+    if not match:
+        raise ScraperError("Model page has no Next.js data")
+    try:
+        payload = json.loads(match.group(1))
+        queries = payload["props"]["pageProps"]["dehydratedState"]["queries"]
+        data = queries[0]["state"]["data"]
+    except (KeyError, TypeError, IndexError, json.JSONDecodeError) as exc:
+        raise ScraperError(f"Could not parse model page: {exc}") from exc
+    return _performer_from_model(data, url)
+
+
+def search_performers(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(query)
+    if not query:
+        return []
+    payload = http_json(
+        f"{API}/api/search-all?" + urllib.parse.urlencode({
+            "searchType": "models",
+            "s": query,
+        }))
+    results = []
+    for model in ((payload.get("videos") or {}).get("data") or []):
+        if not isinstance(model, dict):
+            continue
+        name = _clean_text(model.get("name"))
+        slug = _clean_text(model.get("slug"))
+        if not name or not slug:
+            continue
+        performer = {
+            "name": name,
+            "url": f"{BASE}/model/{slug}",
+            "image": str(model.get("avatar") or "").strip() or None,
+        }
+        results.append(_without_empty(performer))
+        if len(results) >= limit:
+            break
+    return results
+
+
+def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and MODEL_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
+        try:
+            return fetch_performer(url)
+        except ScraperError:
+            pass
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["url"])
+    return {}
+
+
 def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = payload.get("url")
     if url and "hotguysfuck.com" in str(url):
@@ -481,6 +615,12 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
             str(payload.get("name") or payload.get("title") or ""), limit=20)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+    if action == "performerByFragment":
+        return _performer_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -523,7 +663,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByURL",
+                 "performerByName", "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write on stdout")
     sub = parser.add_subparsers(dest="command")
 
@@ -557,7 +698,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
 
         if not getattr(args, "func", None):
@@ -572,6 +713,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

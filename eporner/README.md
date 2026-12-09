@@ -26,6 +26,7 @@ without the age gate.
 | --- | --- |
 | `eporner.yml` | Stash script-scraper definition. |
 | `eporner_scraper.py` | Stash script scraper, standalone CLI and batch tool. |
+| `yt_dlp_plugins/extractor/eporner.py` | yt-dlp plugin (`EpornerIE`). |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline tests and recorded API fixtures. |
 
@@ -36,6 +37,10 @@ without the age gate.
 - `sceneByQueryFragment` — refetch the chosen URL, or search by title.
 - `sceneByFragment` — use an embedded video id when present, otherwise search by
   the cleaned filename.
+- `performerByURL` — `/pornstar/<slug>/` profiles (bio, country, ethnicity,
+  eye/hair colour, height, weight, measurements).
+- `performerByName` — performer links from the site search page.
+- `performerByFragment` — selected performer URL or name lookup.
 
 Search results come from the API. When a full scene is fetched, the watch page
 is also read through the configured proxy for its description, channel/studio,
@@ -49,6 +54,18 @@ python3 eporner_scraper.py scene 'https://www.eporner.com/video-hpv3subbya1/gize
 python3 eporner_scraper.py scene hpv3subbya1
 python3 eporner_scraper.py search 'Jane Rogers'
 python3 eporner_scraper.py batch urls.txt --out scenes.jsonl
+```
+
+## yt-dlp
+
+The plugin (`EpornerIE`, adapted from the official extractor in yt-dlp
+2026.12.06) accepts `/video-<id>/<slug>/`,
+`/hd-porn/<id>/<slug>/` and `/embed/<id>` URLs. It reads the page hash, derives
+the player API token and exposes every MP4 quality plus the HLS manifest when
+available.
+
+```sh
+yt-dlp 'https://www.eporner.com/video-cWnyX0nJr06/fun-with-dildo-in-locker-room/'
 ```
 
 ## Proxy / geoblocking

@@ -25,12 +25,12 @@ def test_parse_desktop_scene():
     scene = xhamster.parse_scene(VIDEO_DESKTOP, VIDEO_URL)
 
     assert scene["title"] == "FemaleAgent Shy beauty takes the bait"
-    assert scene["url"] == "https://xhamster.com/videos/1509445"
+    assert scene["urls"][0] == "https://xhamster.com/videos/1509445"
     assert scene["date"] == "2012-10-14"
     assert scene["duration"] == 893
     assert scene["studio"] == {
         "name": "Fake Hub",
-        "url": "https://xhamster.com/channels/fake-hub",
+        "urls": ["https://xhamster.com/channels/fake-hub"],
     }
     assert {"name": "Amateur"} in scene["tags"]
     assert {"name": "Milfed"} in scene["tags"]
@@ -41,13 +41,13 @@ def test_parse_mobile_scene():
     scene = xhamster.parse_scene(VIDEO_MOBILE, MOBILE_VIDEO_URL)
 
     assert scene["title"].startswith("Sexy teen Demi Hawks")
-    assert scene["url"] == "https://xhamster.com/videos/xhBcJis"
+    assert scene["urls"][0] == "https://xhamster.com/videos/xhBcJis"
     assert scene["details"].startswith("Romantic evening")
     assert scene["duration"] == 910
     assert "s(w:640,h:360)" in scene["image"]
     assert scene["studio"] == {
         "name": "OopsFamily",
-        "url": "https://xhamster.com/channels/oops-family",
+        "urls": ["https://xhamster.com/channels/oops-family"],
     }
     assert scene["performers"] == [
         {"name": "Demi Hawks"},
@@ -62,17 +62,37 @@ def test_parse_search():
 
     assert len(results) == 5
     assert results[0]["title"].startswith("Sexy teen Demi Hawks")
-    assert results[0]["url"] == "https://xhamster.com/videos/xhBcJis"
+    assert results[0]["urls"][0] == "https://xhamster.com/videos/xhBcJis"
     assert results[0]["date"] == "2024-11-27"
     assert results[0]["duration"] == 910
     assert results[0]["image"].startswith("https://ic-vt-nss.xhcdn.com/")
+
+
+def test_performer_slug_from_creators_url():
+    assert xhamster.performer_slug_from(
+        "https://xhamster.com/creators/marie-hardon") == "marie-hardon"
+    assert xhamster.performer_slug_from(
+        "https://xhamster.com/pornstars/demi-hawks/") == "demi-hawks"
+
+
+def test_fetch_performer_keeps_creators_path(monkeypatch):
+    requested = []
+
+    def fake_http_text(url, *args, **kwargs):
+        requested.append(url)
+        return PERFORMER_HTML
+
+    monkeypatch.setattr(xhamster, "http_text", fake_http_text)
+    monkeypatch.setattr(xhamster, "fetch_performer_avatar", lambda *a: None)
+    xhamster.fetch_performer("https://xhamster.com/creators/marie-hardon")
+    assert requested[0] == "https://xhamster.com/creators/marie-hardon"
 
 
 def test_parse_performer():
     performer = xhamster.parse_performer(PERFORMER_HTML, PERFORMER_URL)
 
     assert performer["name"] == "Demi Hawks"
-    assert performer["url"] == PERFORMER_URL
+    assert performer["urls"][0] == PERFORMER_URL
     assert performer["gender"] == "Female"
     assert performer["country"] == "US"
     assert performer["ethnicity"] == "White"
@@ -83,6 +103,27 @@ def test_parse_performer():
     assert performer["measurements"] == "30B-22-34"
     assert performer["tattoos"] == "Yes"
     assert performer["piercings"] == "Yes"
+
+
+def _assert_no_deprecated_url(value):
+    if isinstance(value, dict):
+        assert "url" not in value, value
+        for item in value.values():
+            _assert_no_deprecated_url(item)
+    elif isinstance(value, list):
+        for item in value:
+            _assert_no_deprecated_url(item)
+
+
+def test_stash_output_uses_urls():
+    # Stash logs `unknown field "url"` for the deprecated singular key. Keep
+    # every scene/performer/studio response on the `urls` schema, including
+    # nested objects.
+    _assert_no_deprecated_url(xhamster.parse_scene(VIDEO_DESKTOP, VIDEO_URL))
+    _assert_no_deprecated_url(xhamster.parse_scene(VIDEO_MOBILE, MOBILE_VIDEO_URL))
+    _assert_no_deprecated_url(xhamster.parse_search(SEARCH_HTML, limit=5))
+    _assert_no_deprecated_url(
+        xhamster.parse_performer(PERFORMER_HTML, PERFORMER_URL))
 
 
 @pytest.mark.parametrize("value,expected", [
@@ -177,7 +218,7 @@ def test_stash_scene_by_fragment_title(monkeypatch):
     })
 
     assert scene["title"].startswith("Sexy teen Demi Hawks")
-    assert scene["url"] == "https://xhamster.com/videos/xhBcJis"
+    assert scene["urls"][0] == "https://xhamster.com/videos/xhBcJis"
 
 
 def test_stash_scene_by_fragment_no_match(monkeypatch):

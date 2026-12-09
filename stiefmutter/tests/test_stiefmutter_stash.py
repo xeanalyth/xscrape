@@ -24,6 +24,24 @@ EMBED_URL = "https://en.stiefmutter.com/embed/285441231/"
 PERFORMER_URL = "https://en.stiefmutter.com/pornstar/abella-danger/"
 
 
+def test_parse_stash_input_tolerates_unescaped_quotes():
+    raw = (
+        '{"name": "FAMILYXXX - "My Hot Stepmom Knows How To Make Me Feel '
+        'Better""}')
+    payload = stiefmutter.parse_stash_input(raw)
+    assert payload == {
+        "name": 'FAMILYXXX - "My Hot Stepmom Knows How To Make Me Feel Better"'
+    }
+
+
+def test_parse_stash_input_valid_json():
+    assert stiefmutter.parse_stash_input('{"name": "Abby North"}') == {
+        "name": "Abby North"}
+    assert stiefmutter.parse_stash_input(
+        '{"url": "https://en.stiefmutter.com/watch/1/", "name": "x"}'
+    )["url"].endswith("/watch/1/")
+
+
 def test_proxy_normalisation(monkeypatch):
     monkeypatch.setenv(
         "STIEFMUTTER_PROXY", "socks5://user:pass@proxy:1080")
@@ -201,7 +219,7 @@ def test_parse_performer():
     assert performer["ethnicity"] == "White"
     assert performer["country"] == "United States of America"
     assert performer["hair_color"] == "Brunette"
-    assert performer["height"] == 162
+    assert performer["height"] == "162"
     assert performer["measurements"] == "32C-24-32"
     assert performer["fake_tits"] == "Natural"
     assert performer["details"].startswith("Danger might be her last name")
@@ -343,7 +361,7 @@ def test_stash_protocol(monkeypatch, capsys):
 
     assert stiefmutter.main(["--stash", "sceneByURL"]) == 0
     output = json.loads(capsys.readouterr().out)
-    assert output == {"title": "Scene", "url": SCENE_URL}
+    assert output == {"title": "Scene", "urls": [SCENE_URL]}
 
 
 def test_manifest_version_matches_files():

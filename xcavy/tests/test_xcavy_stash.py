@@ -53,8 +53,8 @@ def test_parse_performer():
     assert performer["url"] == MODEL_URL
     assert performer["image"] == (
         "https://xcavy.com/contents/models/5124/s2_861_for_is.jpg")
-    assert performer["height"] == 157
-    assert performer["weight"] == 55
+    assert performer["height"] == "157"
+    assert performer["weight"] == "55"
     assert performer["details"].startswith("Small in size")
 
 

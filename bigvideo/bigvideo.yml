@@ -39,3 +39,29 @@ sceneByFragment:
     - bigvideo_scraper.py
     - --stash
     - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - bigvideo.net/star/
+    script:
+      - python3
+      - bigvideo_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - bigvideo_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - bigvideo_scraper.py
+    - --stash
+    - performerByFragment

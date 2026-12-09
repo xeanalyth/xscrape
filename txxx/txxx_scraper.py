@@ -22,6 +22,7 @@ variables.
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
 import html
 import json
 import os
@@ -52,7 +53,7 @@ PROXY_ENV_VARS = (
 TIMEOUT = 30
 
 VIDEO_PATH_RE = re.compile(
-    r"/(?:videos?|embed)/(?P<id>\d+)", re.I)
+    r"/(?:videos?|embed2?)/(?P<id>\d+)", re.I)
 VIDEO_ID_RE = re.compile(r"^\d+$")
 EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -61,7 +62,7 @@ EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
 SITE_NOISE_RE = re.compile(
     r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\btxxx\b"
-    r"\s*(?:[.\-]?\s*(?:com|tube|dot\s*(?:com|tube)))?"
+    r"\s*(?:[.\-]?\s*(?:com|tube|me|dot\s*(?:com|tube|me)))?"
     r"\s*[\)\]\}]*\s*",
     re.I,
 )
@@ -301,6 +302,8 @@ def _base_from(value: Any) -> str:
     host = urllib.parse.urlsplit(str(value or "")).hostname or ""
     if host.casefold().endswith("txxx.tube"):
         return "https://txxx.tube"
+    if host.casefold().endswith("txxx.me"):
+        return "https://txxx.me"
     return BASE
 
 
@@ -345,19 +348,36 @@ def _models(video: Dict[str, Any]) -> List[Dict[str, str]]:
     return [{"name": name} for name in names]
 
 
+def _name_list(value: Any) -> List[str]:
+    """Return cleaned names from a KVS dict, list or comma-separated string.
+
+    KVS endpoints have returned categories and tags as a mapping of id to
+    object (``{"199760": {"title": "Slim"}}``), as a list of objects or
+    strings, and as a comma-separated string.  Never stringify a mapping: the
+    Python repr becomes fake tag names.
+    """
+    if isinstance(value, dict):
+        items: Iterable[Any] = value.values()
+    elif isinstance(value, (list, tuple, set)):
+        items = value
+    elif isinstance(value, str):
+        items = value.split(",")
+    else:
+        return []
+
+    names: List[Any] = []
+    for item in items:
+        if isinstance(item, dict):
+            item = item.get("title")
+        if item is not None:
+            names.append(item)
+    return _dedupe(names)
+
+
 def _categories(video: Dict[str, Any]) -> List[Dict[str, str]]:
-    result = []
-    categories = video.get("categories")
-    if isinstance(categories, dict):
-        for item in categories.values():
-            if isinstance(item, dict):
-                name = _clean_text(item.get("title"))
-            else:
-                name = _clean_text(item)
-            if name:
-                result.append(name)
-    result.extend(str(video.get("tags") or "").split(","))
-    return [{"name": name} for name in _dedupe(result)]
+    names = _name_list(video.get("categories"))
+    names.extend(_name_list(video.get("tags")))
+    return [{"name": name} for name in _dedupe(names)]
 
 
 def _studio(video: Dict[str, Any]) -> Optional[Dict[str, str]]:
@@ -408,6 +428,150 @@ def _without_empty(data: Dict[str, Any]) -> Dict[str, Any]:
         key: value for key, value in data.items()
         if value not in (None, "", [], {})
     }
+
+
+MODEL_PATH_RE = re.compile(r"/models/([^/?#]+)", re.I)
+
+
+def _model_api_url(slug: str, base: str = BASE) -> str:
+    return f"{base}/api/json/model/86400/{slug[:2].lower()}/{slug}.json"
+
+
+def _birthdate(value: Any) -> Optional[str]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    for fmt in ("%d %B, %Y", "%d %b, %Y"):
+        try:
+            return _dt.datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    base = _base_from(text)
+    match = MODEL_PATH_RE.search(urllib.parse.urlsplit(text).path or text)
+    slug = match.group(1) if match else text.rstrip("/").rsplit("/", 1)[-1]
+    if not slug:
+        raise ScraperError(f"Not a Txxx model URL: {value!r}")
+    payload = http_json(_model_api_url(slug, base))
+    model = payload.get("model") if isinstance(payload, dict) else None
+    if not isinstance(model, dict):
+        raise ScraperError(f"Model {slug} was not found")
+    name = _clean_text(model.get("title"))
+    if not name:
+        raise ScraperError("Model has no name")
+    model_dir = _clean_text(model.get("dir")) or slug
+    performer = {
+        "name": name,
+        "urls": [f"{base}/models/{model_dir}/"],
+        "image": _clean_text(model.get("screenshot1") or model.get("img"))
+        or None,
+        "details": _clean_text(model.get("description")) or None,
+        "birthdate": _birthdate(model.get("birth_date")),
+        "country": (str(model.get("country") or "").strip().upper()
+                    if str(model.get("country") or "").strip() else None),
+        "height": _clean_text(model.get("height")) or None,
+        "weight": _clean_text(model.get("weight")) or None,
+        "measurements": _clean_text(model.get("measurements")) or None,
+        "aliases": _clean_text(model.get("alias")) or None,
+        "tattoos": _clean_text(model.get("tattoo_description")) or None,
+        "piercings": _clean_text(model.get("piercing_description")) or None,
+        "career_start": _clean_text(model.get("career_start")) or None,
+        "career_end": _clean_text(model.get("career_end")) or None,
+        "gender": (_clean_text(model.get("gender")).capitalize()
+                   if model.get("gender") else None),
+    }
+    return _without_empty(performer)
+
+
+def _search_records(title: str, limit: int = 10) -> List[Dict[str, Any]]:
+    if not title or not title.strip():
+        return []
+    params = "7200/str/relevance/20/search..1.all..."
+    query = urllib.parse.urlencode({"params": params, "s": title.strip()})
+    try:
+        payload = http_json(f"{BASE}/api/videos2.php?{query}")
+    except ScraperError as exc:
+        if exc.status in (404, 429, 503):
+            return []
+        raise
+    videos = payload.get("videos") if isinstance(payload, dict) else None
+    return [video for video in (videos or []) if isinstance(video, dict)][:limit]
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(name)
+    if not query:
+        return []
+    tokens = [token.casefold() for token in re.findall(r"[A-Za-z0-9]+", query)]
+
+    # KVS model dirs are normally the slugified performer name. Try the direct
+    # model API first; it is one request instead of one per search result.
+    slug = re.sub(r"[^a-z0-9]+", "-", query.casefold()).strip("-")
+    if slug:
+        try:
+            performer = fetch_performer(f"{BASE}/models/{slug}/")
+            found = str(performer.get("name") or "").casefold()
+            if not tokens or all(token in found for token in tokens):
+                return [performer]
+        except ScraperError:
+            pass
+
+    results = []
+    seen = set()
+    for record in _search_records(query, limit=3):
+        video_id = str(record.get("video_id") or "").strip()
+        if not video_id:
+            continue
+        try:
+            payload = http_json(_video_api_url(video_id))
+        except ScraperError:
+            continue
+        video = payload.get("video") if isinstance(payload, dict) else {}
+        models = (video or {}).get("models")
+        if not isinstance(models, dict):
+            continue
+        for model in models.values():
+            if not isinstance(model, dict):
+                continue
+            model_name = _clean_text(model.get("title"))
+            model_dir = _clean_text(model.get("dir"))
+            if not model_name or not model_dir:
+                continue
+            key = model_name.casefold()
+            if tokens and not all(token in key for token in tokens):
+                continue
+            if model_dir in seen:
+                continue
+            seen.add(model_dir)
+            results.append({
+                "name": model_name,
+                "urls": [f"{BASE}/models/{model_dir}/"],
+                "image": _clean_text(model.get("img")) or None,
+            })
+            if len(results) >= limit:
+                return results
+    return results
+
+
+def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and MODEL_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
+        try:
+            return fetch_performer(url)
+        except ScraperError:
+            pass
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["urls"][0])
+    return {}
 
 
 def fetch_scene(value: Any) -> Dict[str, Any]:
@@ -519,6 +683,15 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
                 title = os.path.basename(str(files[0].get("path") or ""))
         return scene_for_title(str(title)) or {}
 
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+
+    if action == "performerByFragment":
+        return performer_from_fragment(payload)
+
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -581,7 +754,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByURL",
+                 "performerByName", "performerByFragment"],
         help="Run as a Stash script scraper",
     )
     sub = parser.add_subparsers(dest="command")
@@ -617,7 +791,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -631,6 +805,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

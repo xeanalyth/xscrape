@@ -24,7 +24,9 @@ the underlying media when it can.
    directory (normally `~/.stash/scrapers/`).
 2. In Stash: **Settings → Metadata Providers → Reload scrapers**.
 3. Scrape a scene from `https://www.myvidster.com/video/<id>/<slug>`,
-   `/vsearch/<id>/<slug>`, or a mobile URL, and by title/filename.
+   `/vsearch/<id>/<slug>`, or a mobile URL, or by filename when Stash passes
+   a URL in the fragment. Title search is intentionally not exposed: the site
+   returns loosely related bookmarks for any query.
 
 MyVidster does not publish performer pages for the cast; profiles are
 bookmarkers/curators, not performers, so this package provides scene actions

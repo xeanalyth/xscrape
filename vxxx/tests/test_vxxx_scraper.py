@@ -205,8 +205,8 @@ def test_performer_fragment():
     assert fragment["birthdate"] == "1993-12-31"
     assert fragment["country"] == "RS"
     assert fragment["ethnicity"] == "Caucasian"
-    assert fragment["height"] == 172
-    assert fragment["weight"] == 54
+    assert fragment["height"] == "172"
+    assert fragment["weight"] == "54"
     assert fragment["aliases"].startswith("Chary Kiss")
     assert fragment["image"].startswith("https://tn.vxxx.com/")
 

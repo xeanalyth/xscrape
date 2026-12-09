@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -254,7 +253,7 @@ def test_stash_cli_reads_json(monkeypatch, capsys):
 
 
 # ---------------------------------------------------------------------------
-# Pure YAML tests (no PyYAML dependency)
+# Stash script YAML tests (no PyYAML dependency)
 # ---------------------------------------------------------------------------
 
 
@@ -262,53 +261,24 @@ YAML_TEXT = (ROOT / "definebabe.yml").read_text(encoding="utf-8")
 
 
 def test_yaml_declares_expected_actions_and_urls():
-    assert "sceneByURL:" in YAML_TEXT
-    assert "sceneByName:" in YAML_TEXT
-    assert "sceneByFragment:" in YAML_TEXT
-    assert "sceneByQueryFragment:" in YAML_TEXT
-    assert "performerByURL:" in YAML_TEXT
-    assert "performerByName:" in YAML_TEXT
+    for action in (
+        "sceneByURL:",
+        "sceneByQueryFragment:",
+        "sceneByName:",
+        "sceneByFragment:",
+        "performerByURL:",
+        "performerByName:",
+        "performerByFragment:",
+    ):
+        assert action in YAML_TEXT
+
     assert "definebabe.com/video/" in YAML_TEXT
     assert "definebabe.com/models/" in YAML_TEXT
-    assert "xPathScrapers:" in YAML_TEXT
 
 
-def test_yaml_scene_selectors_are_present():
-    for selector in (
-        '//meta[@property="og:title"]/@content',
-        '//meta[@property="og:image"]/@content',
-        '//link[@rel="canonical"]/@href',
-        '//li[.//b[contains(., "Paysite")]]/a[contains(@href, "/reviews/")]',
-        '//li[.//b[contains(., "Pornstars")]]/a[contains(@href, "/models/")]',
-        '//li[.//b[contains(., "Tags")]]/a[contains(@href, "/view/")]',
-    ):
-        assert selector in YAML_TEXT
-
-    # Stash's YAML scene object does not support a Duration field; the optional
-    # script scraper is the one that adds it.
-    scene_block = YAML_TEXT.split("  sceneScraper:", 1)[1].split(
-        "  sceneSearch:", 1)[0]
-    assert "Duration:" not in scene_block
-
-
-def test_yaml_filename_regexes_clean_downloader_noise():
-    block = YAML_TEXT.split("queryURLReplace:", 1)[1].split(
-        "  scraper: sceneFirst", 1)[0]
-    pairs = re.findall(r"- regex: '([^']*)'\n\s+with: '([^']*)'", block)
-    assert pairs
-
-    value = "Naughty Scene - DefineBabe.com - XXX Videos.mp4"
-    for pattern, replacement in pairs:
-        value = re.sub(pattern, replacement, value)
-
-    assert value == "Naughty%20Scene"
-
-    # The placeholder must not remain in the built URL.
-    assert "{filename}" in YAML_TEXT.split("      - regex:", 1)[0]
-
-
-def test_script_alternative_is_clearly_marked():
-    script_yaml = (ROOT / "definebabe-script.yml").read_text(encoding="utf-8")
-    assert "Install only one" in script_yaml
-    assert "definebabe_scraper.py" in script_yaml
-    assert "performerByFragment:" in script_yaml
+def test_yaml_uses_the_python_script_for_every_action():
+    assert "action: script" in YAML_TEXT
+    assert "definebabe_scraper.py" in YAML_TEXT
+    assert "../_xscrape_shared/search_images_scraper.py" in YAML_TEXT
+    assert "xPathScrapers:" not in YAML_TEXT
+    assert "Install only one" not in YAML_TEXT

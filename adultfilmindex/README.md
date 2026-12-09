@@ -27,6 +27,11 @@ The movie scraper uses the public Stash API endpoint
 `/api/v1/stash/movie/<id>` with the beta bearer key used for this
 endpoint. Performer pages are parsed from HTML.
 
+The performer image CDN blocks Stash's default image-fetch User-Agent with
+HTTP 418, so the scraper fetches the image itself with the allowed
+`stashjson` agent and returns a base64 `data:` URI. If that fetch fails it
+falls back to the original image URL.
+
 ## CLI
 
 ```bash

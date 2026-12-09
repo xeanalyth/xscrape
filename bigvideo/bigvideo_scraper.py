@@ -513,6 +513,92 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+STAR_PATH_RE = re.compile(r"/star/([^/?#]+)", re.I)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    match = STAR_PATH_RE.search(urllib.parse.urlsplit(text).path or text)
+    if match:
+        url = (text if text.startswith("http")
+               else urllib.parse.urljoin(BASE + "/", text))
+    else:
+        slug = text.rstrip("/").rsplit("/", 1)[-1]
+        if not slug:
+            raise ScraperError(f"Not a BigVideo star URL: {value!r}")
+        url = f"{BASE}/star/{slug}/"
+    markup = http_text(url)
+    name = _clean_text(_match(markup, r"<h1[^>]*>(.*?)</h1>"))
+    name = re.sub(r"(?i)\s+Porn Videos$", "", name).strip()
+    if not name:
+        raise ScraperError(f"Could not find a star name for {url}")
+    image = _absolute(
+        _match(markup, r'<meta\b[^>]*property=["\']og:image["\'][^>]*'
+                       r'content=["\']([^"\']+)["\']'))
+    details = _clean_text(
+        _match(markup, r'<meta\b[^>]*property=["\']og:description["\'][^>]*'
+                       r'content=["\']([^"\']+)["\']'))
+    performer = {
+        "name": name,
+        "url": _absolute(_match(
+            markup,
+            r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']'
+        ) or url),
+        "image": image,
+        "details": details,
+    }
+    return _without_empty(performer)
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(name)
+    if not query:
+        return []
+    url = f"{BASE}/cache/find/1/?format=ajax&" + urllib.parse.urlencode(
+        {"s": query})
+    try:
+        markup = http_text(url)
+    except ScraperError:
+        return []
+    results = []
+    seen = set()
+    tokens = [token.casefold() for token in re.findall(r"[A-Za-z0-9]+", query)]
+    for href, label in re.findall(
+            r'href=["\'](/star/[^"\']+)["\'][^>]*>(.*?)</a>',
+            markup, re.S | re.I):
+        performer_name = _clean_text(re.sub(r"<[^>]+>", " ", label))
+        if not performer_name:
+            continue
+        key = performer_name.casefold()
+        if tokens and not all(token in key for token in tokens):
+            continue
+        performer_url = urllib.parse.urljoin(BASE + "/", href)
+        if performer_url in seen:
+            continue
+        seen.add(performer_url)
+        results.append({"name": performer_name, "urls": [performer_url]})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and STAR_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
+        try:
+            return fetch_performer(url)
+        except ScraperError:
+            pass
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["urls"][0])
+    return {}
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
@@ -531,6 +617,15 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
             if isinstance(files, list) and files and isinstance(files[0], dict):
                 title = os.path.basename(str(files[0].get("path") or ""))
         return scene_for_title(str(title)) or {}
+
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+
+    if action == "performerByFragment":
+        return performer_from_fragment(payload)
 
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -592,7 +687,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByURL",
+                 "performerByName", "performerByFragment"],
         help="Run as a Stash script scraper",
     )
     sub = parser.add_subparsers(dest="command")
@@ -628,7 +724,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = [] if search_action else {}
             if result is None:
                 result = [] if search_action else {}
-            print(json.dumps(result, ensure_ascii=False))
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -642,6 +738,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

@@ -78,8 +78,8 @@ def test_parse_performer():
     assert performer["gender"] == "FEMALE"
     assert performer["ethnicity"] == "White"
     assert performer["hair_color"] == "Blonde"
-    assert performer["height"] == 170
-    assert performer["weight"] == 51
+    assert performer["height"] == "170"
+    assert performer["weight"] == "51"
     assert performer["measurements"] == "40-24-34"
 
 
@@ -179,7 +179,7 @@ def test_stash_performer_by_url(monkeypatch):
         "performerByURL", {"url": PERFORMER_URL})
 
     assert performer["name"] == "Brittany Andrews"
-    assert performer["height"] == 170
+    assert performer["height"] == "170"
 
 
 def test_stash_performer_by_name(monkeypatch):

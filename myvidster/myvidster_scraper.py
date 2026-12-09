@@ -21,6 +21,7 @@ through ``curl``.
 from __future__ import annotations
 
 import argparse
+import difflib
 import html as _html
 import json
 import os
@@ -240,6 +241,37 @@ def clean_title(value: str) -> str:
     text = re.sub(r"[._]+", " ", text)
     text = re.sub(r"[\s\-–—_|:]+", " ", text)
     return EDGE_SEPARATORS_RE.sub("", " ".join(text.split())).strip()
+
+
+def title_query_variants(value: str, sizes=(None, 8, 6, 4)) -> List[str]:
+    """Return progressively shorter search queries for a scene title.
+
+    Library titles often carry a tube-site suffix ("... | Redtube Free Anal
+    Porn Videos, ...") that makes the MyVidster search return nothing. Try the
+    cleaned title, the part before a pipe separator, then keyword windows.
+    Punctuation is dropped because the site search ignores it anyway.
+    """
+    def query_text(text: str) -> str:
+        text = clean_title(text)
+        text = re.sub(r"[^\w\s]+", " ", text, flags=re.UNICODE)
+        return " ".join(text.split())
+
+    raw = _clean_text(value)
+    candidates = [query_text(raw)]
+    head = raw.split("|", 1)[0]
+    if head != raw:
+        candidates.append(query_text(head))
+    words = query_text(raw).split()
+    for size in sizes:
+        if size and len(words) > size:
+            candidates.append(" ".join(words[:size]))
+    seen, result = set(), []
+    for query in candidates:
+        key = query.casefold()
+        if query and key not in seen:
+            seen.add(key)
+            result.append(query)
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -482,20 +514,43 @@ def pick_best(
     return candidates[0]
 
 
+def title_matches(candidate: str, query: str) -> bool:
+    """Return True when a search hit plausibly matches the requested title.
+
+    MyVidster's search is word-based and returns loosely related bookmarks for
+    almost any query, so the first hit is not safe to use. Accept an exact or
+    prefix title, or a high overall similarity.
+    """
+    left = _normalise_title(candidate)
+    right = _normalise_title(query)
+    if not left or not right:
+        return False
+    if left == right or left.startswith(right) or right.startswith(left):
+        return True
+    return difflib.SequenceMatcher(None, left, right).ratio() >= 0.7
+
+
+def matching_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+    return [
+        item for item in search_scenes(query, limit=limit)
+        if title_matches(item.get("title", ""), query)
+    ]
+
+
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
-    query = clean_title(title)
-    if not query:
+    queries = title_query_variants(title)
+    if not queries:
         return None
-    best = pick_best(search_scenes(query, limit=limit), query)
-    if not best:
-        return None
-    url = best.get("url")
-    if url:
-        try:
-            return fetch_scene(url)
-        except ScraperError:
-            pass
-    return best
+    for query in queries:
+        for candidate in matching_scenes(query, limit=limit):
+            url = candidate.get("url")
+            if not url:
+                continue
+            try:
+                return fetch_scene(url)
+            except ScraperError:
+                continue
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -522,7 +577,7 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
     if action == "sceneByName":
-        return search_scenes(str(payload.get("name") or ""), limit=20)
+        return matching_scenes(str(payload.get("name") or ""), limit=20)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
@@ -627,9 +682,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}
-            print(json.dumps(result if result is not None
-                             else ([] if search_action else {}),
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None
+                             else ([] if search_action else {})), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -640,6 +694,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (BrokenPipeError, KeyboardInterrupt):
         return 130
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

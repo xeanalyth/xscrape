@@ -477,6 +477,78 @@ def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     return scene_for_title(title) or {}
 
 
+ACTOR_PATH_RE = re.compile(r"/actor/([^/?#]+)", re.I)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    if ACTOR_PATH_RE.search(urllib.parse.urlsplit(text).path or text):
+        url = (text if text.startswith("http")
+               else urllib.parse.urljoin(BASE + "/", text))
+    else:
+        slug = text.rstrip("/").rsplit("/", 1)[-1]
+        if not slug:
+            raise ScraperError(f"Not a PRNVIDS actor URL: {value!r}")
+        url = f"{BASE}/actor/{slug}/"
+    markup = http_text(url)
+    name = _clean_text(_match(
+        markup, r'<h1\b[^>]*>.*?Video Actor:\s*<span>(.*?)</span>'))
+    if not name:
+        title = _clean_text(_match(markup, r"<title>(.*?)</title>"))
+        name = re.sub(r"(?i)\s+Adult Actor\s*\|.*$", "", title).strip()
+    if not name:
+        raise ScraperError(f"Could not find an actor name for {url}")
+    canonical = _canonical(markup, url)
+    return {"name": name, "urls": [canonical]}
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean_text(name)
+    if not query:
+        return []
+    url = f"{BASE}/wp-json/wp/v2/actors?" + urllib.parse.urlencode({
+        "search": query,
+        "per_page": max(1, min(limit, 100)),
+    })
+    try:
+        data = json.loads(http_text(url))
+    except (ScraperError, ValueError):
+        return []
+    if not isinstance(data, list):
+        return []
+    results = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        actor_name = _clean_text(item.get("name"))
+        link = str(item.get("link") or "").strip()
+        if not actor_name or not link:
+            continue
+        performer = {"name": actor_name, "urls": [link]}
+        description = _clean_text(item.get("description"))
+        if description:
+            performer["details"] = description
+        results.append(performer)
+    return results
+
+
+def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and ACTOR_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
+        try:
+            return fetch_performer(url)
+        except ScraperError:
+            pass
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["urls"][0])
+    return {}
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
@@ -484,6 +556,12 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
         return search_scenes(str(payload.get("name") or ""), limit=20)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+    if action == "performerByFragment":
+        return performer_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -549,7 +627,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--stash",
         choices=[
             "sceneByURL", "sceneByName", "sceneByFragment",
-            "sceneByQueryFragment",
+            "sceneByQueryFragment", "performerByURL",
+            "performerByName", "performerByFragment",
         ],
         help=("Run as a Stash script scraper: read JSON on stdin, write JSON "
               "on stdout"))
@@ -584,9 +663,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}
-            print(json.dumps(result if result is not None
-                             else ([] if search_action else {}),
-                             ensure_ascii=False))
+            print(json.dumps(_stash_result(result if result is not None
+                             else ([] if search_action else {})), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()
@@ -597,6 +675,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (BrokenPipeError, KeyboardInterrupt):
         return 130
+
+
+def _stash_result(value):
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                # ScrapedTag has no URL field, so keep its entries clean even
+                # when a site parser attached a URL to a tag.
+                result[key] = [
+                    {tag_key: tag_value for tag_key, tag_value in tag.items()
+                     if tag_key not in ("url", "urls")}
+                    if isinstance(tag, dict) else _stash_result(tag)
+                    for tag in item
+                ]
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
 if __name__ == "__main__":

@@ -1,26 +1,29 @@
 name: Fuxxx
 
-# Fuxxx.com is a JavaScript single-page app. Every page is rendered from a
-# public JSON API, so these scrapers read the API directly instead of trying to
-# parse the empty #app div.
+# Stash script scraper. The Python script does exact-title matching and can
+# batch scrape from the CLI. Keep fuxxx_scraper.py next to this file, or
+# make the script path absolute below.
 
 sceneByURL:
-  - action: scrapeJson
+  - action: script
     url:
       - fuxxx.com/videos/
       - fuxxx.com/embed/
-    scraper: sceneScraper
-    queryURL: "{url}"
-    queryURLReplace:
-      url:
-        # Scene pages look like /videos/<id>/<slug>/. /embed/<id> also works.
-        # The API accepts 0/0 as the bucket prefix and redirects to the
-        # canonical bucket, which saves doing arithmetic in a regex.
-        - regex: '^https?://(?:www\.)?fuxxx\.com/(?:videos|embed)/(\d+).*$'
-          with: 'https://fuxxx.com/api/json/video/86400/0/0/$1.json'
+    script:
+      - python3
+      - fuxxx_scraper.py
+      - --stash
+      - sceneByURL
 
-# After picking a result from "Scrape by name", Stash calls this with the
-# result's URL. Only a video id is needed, so /videos/<id>/ is enough.
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - fuxxx_scraper.py
+    - --stash
+    - sceneByName
+
 sceneByQueryFragment:
   action: script
   script:
@@ -29,215 +32,36 @@ sceneByQueryFragment:
     - --stash
     - sceneByQueryFragment
 
-# "Scrape by name" in the scene query dialog.
-sceneByName:
-  action: scrapeJson
-  queryURL: 'https://fuxxx.com/api/videos2.php?params=86400/str/relevance/20/search.0.1.all.....&s={}'
-  scraper: sceneSearch
-
-# The downloader names files after the full scene title, so a plain "Scrape"
-# (and Stash's auto-tag) can search the title. {filename} is the file's base
-# name, which Stash inserts into queryURL without escaping, so strip the
-# extension and percent-encode characters that would break the query string.
 sceneByFragment:
-  action: scrapeJson
-  queryURL: 'https://fuxxx.com/api/videos2.php?params=86400/str/relevance/1/search.0.1.all.....&s={filename}'
-  queryURLReplace:
-    filename:
-      # Downloaders often name files "<title> - Fuxxx.com - XXX Videos".
-      - regex: '(?i)\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\bfuxxx\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*'
-        with: ' '
-      - regex: '(?i)\s*[\(\[\{]*\s*xxx\s+videos?\b\s*[\)\]\}]*\s*'
-        with: ' '
-      - regex: '(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$'
-        with: ''
-      - regex: '\s+'
-        with: ' '
-      - regex: '^[\s\-–—_|:]+|[\s\-–—_|:]+$'
-        with: ''
-      - regex: '%'
-        with: '%25'
-      - regex: '\s+'
-        with: '%20'
-      - regex: '&'
-        with: '%26'
-      - regex: '\+'
-        with: '%2B'
-      - regex: '#'
-        with: '%23'
-      - regex: '\?'
-        with: '%3F'
-      - regex: '/'
-        with: '%2F'
-      - regex: '='
-        with: '%3D'
-  scraper: sceneFirst
+  action: script
+  script:
+    - python3
+    - fuxxx_scraper.py
+    - --stash
+    - sceneByFragment
 
 performerByURL:
-  - action: scrapeJson
+  - action: script
     url:
       - fuxxx.com/model/
-    scraper: performerScraper
-    queryURL: "{url}"
-    queryURLReplace:
-      url:
-        # The model API needs the first two characters of the directory name
-        # as a cache bucket: /model/<dir>/ -> /api/json/model/86400/<dir[:2]>/<dir>.json
-        - regex: '^https?://(?:www\.)?fuxxx\.com/model/(..)([^/?#]+).*$'
-          with: 'https://fuxxx.com/api/json/model/86400/$1/$1$2.json'
+    script:
+      - python3
+      - fuxxx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - fuxxx_scraper.py
+    - --stash
+    - performerByFragment
 
 performerByName:
-  action: scrapeJson
-  queryURL: 'https://fuxxx.com/api/suggester.php?c={}'
-  scraper: performerSearch
-
-driver:
-  headers:
-    - Key: User-Agent
-      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-    - Key: Referer
-      Value: 'https://fuxxx.com/'
-
-jsonScrapers:
-  sceneScraper:
-    scene:
-      Title: video.title
-      Details: video.description
-      Date:
-        selector: video.post_date
-        postProcess:
-          - parseDate: '2006-01-02 15:04:05'
-      Image: video.thumb
-      Studio:
-        Name:
-          selector: video.channel.title
-          postProcess:
-            # Placeholder channel used by reuploaded clips; it is not a studio.
-            - replace:
-                - regex: '(?i)^\s*get\s+full\s+video\s*$'
-                  with: ''
-        URL:
-          selector: video.channel.dir
-          postProcess:
-            - replace:
-                - regex: '(?i)^full-premium-video$'
-                  with: ''
-                - regex: '^(.+)$'
-                  with: 'https://fuxxx.com/channel/$1/'
-      Performers:
-        # models and tags are id-keyed objects; @values turns them into arrays.
-        Name: 'video.models|@values|#.title'
-      Tags:
-        Name: 'video.tags|@values|#.title'
-
-  # Results list for "Scrape by name". Stash shows these, then calls
-  # sceneByQueryFragment with the chosen URL.
-  sceneSearch:
-    scene:
-      Title: videos.#.title
-      URL:
-        selector: videos.#.video_id
-        postProcess:
-          - replace:
-              - regex: '^(.+)$'
-                with: 'https://fuxxx.com/videos/$1/'
-
-  # Single best result for a title / filename search (sceneByFragment).
-  sceneFirst:
-    scene:
-      Title: videos.0.title
-      Details: videos.0.description
-      Date:
-        selector: videos.0.post_date
-        postProcess:
-          - parseDate: '2006-01-02 15:04:05'
-      Image: videos.0.scr
-      Studio:
-        Name:
-          selector: videos.0.content_source_name
-          postProcess:
-            - replace:
-                - regex: '(?i)^\s*get\s+full\s+video\s*$'
-                  with: ''
-        URL:
-          selector: videos.0.content_source_dir
-          postProcess:
-            - replace:
-                - regex: '(?i)^full-premium-video$'
-                  with: ''
-                - regex: '^(.+)$'
-                  with: 'https://fuxxx.com/channel/$1/'
-      Performers:
-        Name:
-          selector: videos.0.models
-          split: ','
-      Tags:
-        Name:
-          selector: videos.0.tags
-          split: ','
-
-  performerSearch:
-    performer:
-      Name: models.#.title
-      URL:
-        selector: models.#.dir
-        postProcess:
-          - replace:
-              - regex: '^(.+)$'
-                with: 'https://fuxxx.com/model/$1/'
-
-  performerScraper:
-    performer:
-      Name: model.title
-      Aliases: model.alias
-      Gender: model.gender
-      Birthdate:
-        selector: model.birth_date
-        postProcess:
-          - parseDate: '02 January, 2006'
-      Height:
-        selector: model.height
-        postProcess:
-          - replace:
-              - regex: '^0+$'
-                with: ''
-      Weight:
-        selector: model.weight
-        postProcess:
-          - replace:
-              - regex: '^0+$'
-                with: ''
-      Measurements: model.measurements
-      Country:
-        selector: model.country
-        postProcess:
-          - javascript: 'return value.toUpperCase();'
-      Ethnicity:
-        selector: model.race
-        postProcess:
-          - map:
-              caucasian: Caucasian
-              asian: Asian
-              ebony: Black
-              latin: Hispanic
-              indian: Indian
-              arab: Middle Eastern
-      HairColor:
-        selector: model.hair
-        postProcess:
-          - map:
-              '1': Brunette
-              '2': Black
-              '3': Red
-              '4': Brown
-              '5': Blonde
-      Tattoos: model.tattoo_description
-      Piercings: model.piercing_description
-      Details: model.description
-      Image: model.img
-      URL:
-        selector: model.dir
-        postProcess:
-          - replace:
-              - regex: '^(.+)$'
-                with: 'https://fuxxx.com/model/$1/'
+  action: script
+  script:
+    - python3
+    - fuxxx_scraper.py
+    - --stash
+    - performerByName

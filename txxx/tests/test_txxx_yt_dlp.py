@@ -17,7 +17,9 @@ def test_valid_urls():
         "https://txxx.com/videos/16574965/slug/",
         "https://www.txxx.com/video/16574965/",
         "https://txxx.com/embed/16574965",
+        "https://txxx.me/embed2/18779549/?promo=33991",
         "https://txxx.tube/videos/16574965/slug/",
+        "https://txxx.me/videos/15360873/slug/",
     ):
         assert re.match(plugin.TxxxIE._VALID_URL, url)
 

@@ -1,27 +1,33 @@
 name: XNXX
 
-# xnxx.com is server-rendered HTML. Scene data comes from the page's
-# schema.org VideoObject JSON-LD block, the visible metadata rows, and the
-# window.xv.conf JavaScript object (which carries the performer list).
+# Stash script scraper. The Python script extracts an embedded video id from
+# file names, fetches the full scene page for title matches, and can batch
+# scrape from the CLI. Keep xnxx_scraper.py next to this file, or make the
+# script path absolute below.
+#
+# Proxy: the script honours Stash's HTTP_PROXY/HTTPS_PROXY/ALL_PROXY (and
+# lowercase) environment, so it must not be launched with those cleared.
 
 sceneByURL:
-  - action: scrapeXPath
+  - action: script
     url:
       - xnxx.com/video
       - xnxx.com/embedframe/
-      - xnxx.es/video
-      - xnxx.gold/video
-    scraper: sceneScraper
-    queryURL: "{url}"
-    queryURLReplace:
-      url:
-        # Normalise /video-<id>/<slug> and /embedframe/<id> to a page that is
-        # guaranteed to resolve; the slug is not needed to load the video.
-        - regex: '^https?://(?:www\.)?xnxx\.(?:com|es|gold|tv)/(?:video-?|embedframe/)([A-Za-z0-9]+).*$'
-          with: 'https://www.xnxx.com/video-$1/x'
+    script:
+      - python3
+      - xnxx_scraper.py
+      - --stash
+      - sceneByURL
 
-# After picking a result from "Scrape by name", Stash calls this with the
-# result's URL.
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - xnxx_scraper.py
+    - --stash
+    - sceneByName
+
 sceneByQueryFragment:
   action: script
   script:
@@ -30,16 +36,6 @@ sceneByQueryFragment:
     - --stash
     - sceneByQueryFragment
 
-# "Scrape by name" in the scene query dialog. Stash URL-escapes the name it
-# substitutes for {}.
-sceneByName:
-  action: scrapeXPath
-  queryURL: 'https://www.xnxx.com/search/{}'
-  scraper: sceneSearch
-
-# A plain "Scrape" on a file searches the title and then loads the full scene
-# page. This must be a script action: a one-step XPath search can only return
-# the thumbnail result, which has no description text.
 sceneByFragment:
   action: script
   script:
@@ -49,100 +45,19 @@ sceneByFragment:
     - sceneByFragment
 
 performerByURL:
-  - action: scrapeXPath
+  - action: script
     url:
       - xnxx.com/pornstar/
-      - xnxx.es/pornstar/
-      - xnxx.gold/pornstar/
-    scraper: performerScraper
+    script:
+      - python3
+      - xnxx_scraper.py
+      - --stash
+      - performerByURL
 
-driver:
-  headers:
-    - Key: User-Agent
-      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-    - Key: Referer
-      Value: 'https://www.xnxx.com/'
-
-xPathScrapers:
-  sceneScraper:
-    scene:
-      Title: '//meta[@property="og:title"]/@content'
-      Details: '//p[contains(@class,"video-description")]'
-      Date:
-        selector: '//script[@type="application/ld+json"][contains(., "uploadDate")]/text()'
-        postProcess:
-          - replace:
-              - regex: '(?s)^.*?"uploadDate":\s*"([^T"]+).*$'
-                with: '$1'
-          - parseDate: 2006-01-02
-      Image: '//meta[@property="og:image"]/@content'
-      URL: '//meta[@property="og:url"]/@content'
-      Studio:
-        # The page's uploader channel. It is the "porn maker" shown on the
-        # video and is more reliable than the promotional sponsor name.
-        Name: '//span[@class="metadata"]/a[@class="gold-plate" or @class="free-plate"]'
-        URL:
-          selector: '//span[@class="metadata"]/a[@class="gold-plate" or @class="free-plate"]/@href'
-          postProcess:
-            - replace:
-                - regex: '^/(.+)$'
-                  with: 'https://www.xnxx.com/$1'
-      Tags:
-        Name: '//div[contains(@class,"video-tags")]/a[contains(@class,"is-keyword")]'
-      Performers:
-        # The models are only present in the window.xv.conf JSON object.
-        # Isolate video_models, pull every "name" value, then split.
-        Name:
-          selector: '//script[contains(text(), "video_models")]/text()'
-          postProcess:
-            - replace:
-                - regex: '(?s)^.*?"video_models":\{'
-                  with: ''
-                - regex: ',?"[^"]+":\{"name":"([^"]+)"[^}]*\}'
-                  with: '$1|'
-                - regex: '(?s)\}\}+\s*;\s*$'
-                  with: ''
-          split: '|'
-
-  # Results list for "Scrape by name". Stash shows these, then calls
-  # sceneByQueryFragment with the chosen URL.
-  sceneSearch:
-    common:
-      $searchItem: '//div[@id="content-thumbs"]//div[contains(@class,"thumb-block")]'
-    scene:
-      Title: '$searchItem//div[@class="thumb-under"]/p/a/@title'
-      URL:
-        selector: '$searchItem//div[@class="thumb-under"]/p/a/@href'
-        postProcess:
-          - replace:
-              - regex: '^/(.+)$'
-                with: 'https://www.xnxx.com/$1'
-  performerScraper:
-    performer:
-      Name:
-        selector: '//title'
-        postProcess:
-          - replace:
-              - regex: '(?i)\s+-\s+(?:(?:gay|trans|shemale)\s+)?model page\s+-\s+xnxx\.com\s*$'
-                with: ''
-      URL:
-        fixed: '{inputURL}'
-      Image:
-        selector: '//script[contains(text(), "profile_picture")]/text()'
-        postProcess:
-          - replace:
-              - regex: '(?s)^.*"profile_picture":"([^"]+)".*$'
-                with: '$1'
-              - regex: '\\/'
-                with: '/'
-      Gender:
-        selector: '//script[contains(text(), "profile_picture")]/text()'
-        postProcess:
-          - replace:
-              - regex: '(?s)^.*"sex":"([^"]+)".*$'
-                with: '$1'
-          - map:
-              Man: Male
-              Woman: Female
-              'Trans man': Transgender Male
-              'Trans woman': Transgender Female
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xnxx_scraper.py
+    - --stash
+    - performerByFragment

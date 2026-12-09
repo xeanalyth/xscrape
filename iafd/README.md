@@ -22,6 +22,9 @@ reload scrapers in **Settings → Metadata Providers**.
 
 - Titles/groups/scenes: `/title.rme/id=...` or `/title.rme/title=...`
 - Performers: `/person.rme/id=...` or `/person.rme/perfid=...`
+- Search: `results.asp?searchtype=comprehensive&searchstring=...` feeds
+  `sceneByName` and `performerByName`. `sceneByFragment` and
+  `performerByFragment` search by filename/name, then fetch the best match.
 
 ## CLI
 

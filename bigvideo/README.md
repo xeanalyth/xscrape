@@ -19,6 +19,8 @@ videos hosted by other tube sites.
 - `sceneByName` — uses `/cache/find/1/?format=ajax&s=<query>`.
 - `sceneByQueryFragment` — fetches the selected result or title lookup.
 - `sceneByFragment` — cleans a filename, searches, then fetches the best match.
+- `performerByURL` — `/star/<slug>/` profile pages (name, image, description).
+- `performerByFragment` — selected star URL or name lookup.
 
 Scene fields include title, date, duration, image, details, source tube,
 performers (when linked) and categories.

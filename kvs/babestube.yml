@@ -46,3 +46,35 @@ sceneByFragment:
     - sceneByFragment
     - --site
     - babestube
+
+performerByURL:
+  - action: script
+    url:
+      - babestube.com/models/
+    script:
+      - python3
+      - kvs_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - babestube
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - babestube
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kvs_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - babestube

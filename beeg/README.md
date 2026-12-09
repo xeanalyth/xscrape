@@ -20,6 +20,10 @@ scraper for **beeg.com**.
 2. In Stash: **Settings → Metadata Providers → Reload scrapers**.
 3. Scrape a scene from `https://beeg.com/<id>`, `/-<id>` or `/video/<id>`.
 
+Performer actions use Beeg people tags: `performerByURL` accepts
+`/tag/<slug>`, and `performerByName`/`performerByFragment` use the WebSocket
+search to find people tags and their videos.
+
 Scene data comes from the public Externulls fact API:
 
 ```text
@@ -71,8 +75,13 @@ network.
 
 ## Limitations
 
-- Beeg's title search is a WebSocket service, so this package does not provide
-  `sceneByName`; scrape from a scene URL instead.
+- `sceneByName` uses Beeg's WebSocket search service to find matching
+  tags/people, then returns scenes from those tags. It installs the
+  `websockets` dependency into the xscrape venv on first use.
 - Performer pages are not exposed as first-class pages; performers are taken
   from the fact API person tags.
+- The site canonicalises some ids with a leading zero
+  (`beeg.com/-0275526492479294`). The Externulls API only accepts the integer
+  form, so the plugin strips leading zeros for API calls and keeps the original
+  id in the output.
 - Beeg is an adult site (18+). Respect its terms of service.

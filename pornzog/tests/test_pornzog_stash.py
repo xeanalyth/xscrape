@@ -71,6 +71,30 @@ def test_clean_title(value, expected):
     assert pornzog.clean_title(value) == expected
 
 
+def test_search_matching_falls_back_to_shorter_query(monkeypatch):
+    long_title = "Living my BI sexual Fantasy with Wolf Hudson and Naomi Nash"
+    expected = "Living my BI sexual Fantasy with Wolf Hudson and Naomi Nash"
+    calls = []
+
+    def fake_search(query, limit=20):
+        calls.append(query)
+        if "wolf hudson" not in query.casefold():
+            return [{"title": expected, "url": "https://pornzog.com/video/1/"}]
+        return []
+
+    monkeypatch.setattr(pornzog, "search_scenes", fake_search)
+    results = pornzog.search_matching(long_title)
+    assert results and results[0]["title"] == expected
+    assert any("with" not in call.casefold() for call in calls)
+
+
+def test_title_matching_rejects_unrelated_hits():
+    assert not pornzog.title_matches("Rough Love Spunk Mouth", "Living my BI")
+    assert pornzog.title_matches(
+        "Living my BI sexual Fantasy with Wolf Hudson and Naomi Nash",
+        "Living my BI sexual Fantasy")
+
+
 def test_pick_best_scene():
     scenes = pornzog.parse_scene_list(SEARCH_HTML)
 
