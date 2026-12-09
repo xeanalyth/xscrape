@@ -36,7 +36,7 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../search-helper/search_images_scraper.py
+    - ../_xscrape_shared/search_images_scraper.py
     - pornone_scraper.py
     - --stash
     - sceneByName

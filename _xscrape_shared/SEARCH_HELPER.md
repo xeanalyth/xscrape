@@ -14,7 +14,7 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../search-helper/search_images_scraper.py
+    - ../_xscrape_shared/search_images_scraper.py
     - some_scraper.py
     - --stash
     - sceneByName
@@ -24,5 +24,8 @@ It runs the child unchanged and, for `sceneByName` only, removes `image` and
 `images` fields from the JSON result. YAML-based search scrapers simply omit
 their `Image` field instead.
 
-The helper is installed as its own Stash `me/search-helper` directory but has
-no YAML, so it does not appear as a scraper.
+The helper ships in the `_xscrape_shared` package, which every xscrape package
+requires through `resolve_requires()`. It is installed at
+`<scrapers>/xscrape/_xscrape_shared/search_images_scraper.py`, so the
+`../_xscrape_shared/...` path above works from any site package directory. It
+has no YAML and does not appear as a scraper.

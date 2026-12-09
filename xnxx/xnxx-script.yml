@@ -48,7 +48,7 @@ sceneByName:
     - -u
     - all_proxy
     - python3
-    - ../search-helper/search_images_scraper.py
+    - ../_xscrape_shared/search_images_scraper.py
     - xnxx_scraper.py
     - --stash
     - sceneByName

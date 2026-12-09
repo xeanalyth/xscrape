@@ -13,12 +13,14 @@ Usage from a scraper YAML:
       action: script
       script:
         - python3
-        - ../search-helper/search_images_scraper.py
+        - ../_xscrape_shared/search_images_scraper.py
         - some_scraper.py
         - --stash
         - sceneByName
 
-The wrapper runs the child command unchanged for every other action.
+The wrapper runs the child command unchanged for every other action.  It ships
+in the ``_xscrape_shared`` package so every xscrape package can reach it as
+``../_xscrape_shared/search_images_scraper.py``.
 """
 
 from __future__ import annotations

@@ -19,7 +19,7 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../search-helper/search_images_scraper.py
+    - ../_xscrape_shared/search_images_scraper.py
     - privatehomeclips_scraper.py
     - --stash
     - sceneByName
