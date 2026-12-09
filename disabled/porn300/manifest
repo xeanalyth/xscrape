@@ -8,8 +8,8 @@ metadata:
   - porn300.com/video/
 # First 8 characters of SHA-256(porn300.yml + porn300_scraper.py), so script
 # changes also bump the package version.
-version: 0f13c0fc
-date: "2026-12-04 23:52:15"
+version: 2a7a5fb1
+date: "2026-12-08 02:40:38"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

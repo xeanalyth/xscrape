@@ -6,8 +6,8 @@ metadata:
   - aznude.com/azncdn/
   - aznude.com/embed/
 # First 8 characters of SHA-256(aznude.yml + aznude_scraper.py).
-version: 9e600ce3
-date: "2026-12-05 00:19:17"
+version: 685fc4a1
+date: "2026-12-08 12:22:34"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
