@@ -1,0 +1,71 @@
+name: iPornTV
+
+# iPornTV is a server-rendered KVS-style tube. Scene pages publish a
+# schema.org VideoObject JSON-LD block plus a data-setup model list; search
+# results live at /s/<query>/ and performer pages at /pornstar/<slug>/.
+# Keep iporntv_scraper.py next to this file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - iporntv.net/video/
+      - iporntv.com/video/
+      - iporntv.tv/video/
+    script:
+      - python3
+      - iporntv_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - iporntv_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - iporntv_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - iporntv_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - iporntv.net/pornstar/
+      - iporntv.com/pornstar/
+      - iporntv.tv/pornstar/
+    script:
+      - python3
+      - iporntv_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - iporntv_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - iporntv_scraper.py
+    - --stash
+    - performerByFragment

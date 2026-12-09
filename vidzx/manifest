@@ -1,0 +1,15 @@
+id: vidzx
+name: VidZX
+metadata:
+  description: Scene metadata for vidzx.org and performer profiles from the public model API (JSON-LD, direct MP4).
+  scene_urls:
+  - vidzx.org/video/
+  performer_urls:
+  - vidzx.org/model/
+version: b1d32ae5
+date: "2026-12-10 00:51:55"
+requires: []
+source_repository: ""
+files:
+- vidzx.yml
+- vidzx_scraper.py

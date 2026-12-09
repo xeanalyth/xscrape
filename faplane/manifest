@@ -1,0 +1,15 @@
+id: faplane
+name: Faplane
+metadata:
+  description: Scene metadata for faplane.com and performer profiles from the public model API (JSON-LD, direct MP4).
+  scene_urls:
+  - faplane.com/video/
+  performer_urls:
+  - faplane.com/model/
+version: f39d5843
+date: "2026-12-10 00:51:55"
+requires: []
+source_repository: ""
+files:
+- faplane.yml
+- faplane_scraper.py

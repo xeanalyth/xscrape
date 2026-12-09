@@ -1,0 +1,27 @@
+name: LoyalFans
+
+# LoyalFans is an Angular SPA. The public JSON endpoints are used instead of
+# the static shell:
+#   /api/v2/profile/star/<creator>/
+#   /api/v2/social/timeline/<creator>?limit=N&page=N
+# They require browser-like User-Agent/Referer/Origin headers (else HTTP 403).
+# Only public post metadata is read; paid or subscriber-only media is not.
+sceneByURL:
+  - action: script
+    url:
+      - loyalfans.com/
+    script:
+      - python3
+      - loyalfans_scraper.py
+      - --stash
+      - sceneByURL
+
+performerByURL:
+  - action: script
+    url:
+      - loyalfans.com/
+    script:
+      - python3
+      - loyalfans_scraper.py
+      - --stash
+      - performerByURL

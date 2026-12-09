@@ -1,0 +1,15 @@
+id: loyalfans
+name: LoyalFans
+metadata:
+  description: Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only).
+  scene_urls:
+  - loyalfans.com/
+  performer_urls:
+  - loyalfans.com/
+version: 40062507
+date: "2026-12-10 01:20:00"
+requires: []
+source_repository: ""
+files:
+- loyalfans.yml
+- loyalfans_scraper.py

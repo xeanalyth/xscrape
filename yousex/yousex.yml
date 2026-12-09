@@ -1,0 +1,49 @@
+name: YouSexMe
+
+# YouSexMe is a catalogue/proxy site. Scene pages are /id-<id>/<slug>/ and
+# expose Article/WebPage JSON-LD plus a visible metadata block. The video is
+# an external xVideos embed, so this package is Stash-only.
+#
+# Keep yousex_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - yousex.me/id-
+    script:
+      - python3
+      - yousex_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - yousex_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - yousex_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - yousex_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://yousex.me/'

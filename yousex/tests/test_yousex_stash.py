@@ -1,0 +1,87 @@
+import importlib.util
+from pathlib import Path
+
+SCRAPER = Path(__file__).parents[1] / "yousex_scraper.py"
+SPEC = importlib.util.spec_from_file_location("yousex_scraper", SCRAPER)
+yx = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(yx)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://yousex.me/id-26432613/"
+    "amateur-couples-swinging-at-home-party/"
+)
+
+
+def fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_parse_scene():
+    scene = yx.parse_scene(fixture("scene.html"), SCENE_URL)
+
+    assert scene["title"] == "Amateur Couples Swinging at Home Party"
+    assert scene["url"] == SCENE_URL
+    assert scene["date"] == "2021-04-19"
+    assert scene["duration"] == 660
+    assert scene["code"] == "26432613"
+    assert scene["image"] == (
+        "https://evocdn.net/i/yousex.me/poster/26432613.jpg")
+    tags = [tag["name"] for tag in scene["tags"]]
+    assert tags[:5] == [
+        "hardcore", "amateur", "homemade", "threesome", "foursome"]
+    assert "czechav" in tags
+
+
+def test_parse_search_results():
+    scenes = yx.parse_scene_list(fixture("search.html"), limit=3)
+
+    assert len(scenes) == 3
+    assert scenes[0]["title"].startswith("Pareja swinger madurita")
+    assert scenes[0]["url"] == (
+        "https://yousex.me/id-56610931/"
+        "pareja-swinger-madurita-se-lo-monta-primero-con-una-amiga-en-casa-"
+        "y-al-dia-siguiente-con-una-pareja-joven-en-la-playa./")
+    assert scenes[0]["duration"] == 1260
+    assert scenes[0]["image"].endswith("/1.jpg")
+
+
+def test_scene_url_strips_embed_token():
+    url = SCENE_URL + "?e=kofdtmk44f6"
+    assert yx._scene_url_from(url) == SCENE_URL
+
+
+def test_duration_parser():
+    assert yx._parse_duration("11 min") == 660
+    assert yx._parse_duration("60 sec") == 60
+    assert yx._parse_duration("1 h 2 min") == 3720
+
+
+def test_clean_title_removes_site_noise():
+    assert yx.clean_title("Some Scene - YouSexMe.mp4") == "Some Scene"
+
+
+def test_proxy_env_priority(monkeypatch):
+    monkeypatch.setattr(yx, "_proxy_override", None)
+    monkeypatch.setenv("YOUSEX_PROXY", "http://site-proxy:8080")
+    monkeypatch.setenv("HTTPS_PROXY", "http://standard-proxy:3128")
+    assert yx._proxy() == "http://site-proxy:8080"
+    monkeypatch.delenv("YOUSEX_PROXY")
+    assert yx._proxy() == "http://standard-proxy:3128"
+
+
+def test_http_text_uses_standard_proxy(monkeypatch):
+    monkeypatch.setattr(yx, "_proxy_override", None)
+    monkeypatch.delenv("YOUSEX_PROXY", raising=False)
+    monkeypatch.setenv("HTTPS_PROXY", "http://standard-proxy:3128")
+    monkeypatch.setattr(yx.shutil, "which", lambda name: "/usr/bin/curl")
+    captured = {}
+
+    def fake_curl(url, proxy):
+        captured["url"] = url
+        captured["proxy"] = proxy
+        return "<html></html>"
+
+    monkeypatch.setattr(yx, "_curl_text", fake_curl)
+    assert yx.http_text(SCENE_URL) == "<html></html>"
+    assert captured["proxy"] == "http://standard-proxy:3128"

@@ -1,0 +1,92 @@
+name: VidZX
+
+# VidZX is a server-rendered Next.js tube. Scene pages carry schema.org
+# VideoObject JSON-LD, a direct MP4 source and category links. Search lives at
+# /search?q=<text>. Model profiles live at /model/<slug> and expose metadata
+# through the public /api/v1/models JSON endpoints. Scene pages do not link
+# their models, so performers are only available from profile URLs or names.
+
+sceneByURL:
+  - action: scrapeXPath
+    url:
+      - vidzx.org/video/
+    scraper: sceneScraper
+
+sceneByName:
+  action: scrapeXPath
+  queryURL: https://vidzx.org/search?q={}
+  scraper: sceneSearch
+
+sceneByQueryFragment:
+  action: scrapeXPath
+  queryURL: "{url}"
+  scraper: sceneScraper
+
+performerByURL:
+  - action: script
+    url:
+      - vidzx.org/model/
+    script:
+      - python3
+      - vidzx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - vidzx_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - vidzx_scraper.py
+    - --stash
+    - performerByFragment
+
+xPathScrapers:
+  sceneScraper:
+    scene:
+      Title: //h1
+      Date:
+        selector: //script[@type='application/ld+json' and contains(text(), '"VideoObject"')]
+        postProcess:
+          - javascript: |
+              const data = JSON.parse(value);
+              return (data.uploadDate || '').slice(0, 10);
+      Image:
+        selector: //script[@type='application/ld+json' and contains(text(), '"VideoObject"')]
+        postProcess:
+          - javascript: |
+              const data = JSON.parse(value);
+              const image = data.thumbnailUrl;
+              return Array.isArray(image) ? (image[0] || '') : (image || '');
+      Code:
+        selector: //link[@rel='canonical']/@href
+        postProcess:
+          - replace:
+              - regex: ^.*?/video/(\d+)/.*$
+                with: $1
+      URL: //link[@rel='canonical']/@href
+      Tags:
+        Name: //a[starts-with(@href, '/category/')]
+      Studio:
+        Name:
+          fixed: VidZX
+
+  sceneSearch:
+    common:
+      $cards: //a[starts-with(@href, '/video/')][.//img]
+    scene:
+      Title: $cards//img/@alt
+      URLs:
+        selector: $cards/@href
+        postProcess:
+          - replace:
+              - regex: ^
+                with: https://vidzx.org
+      Image: $cards//img/@src

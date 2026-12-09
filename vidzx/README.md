@@ -1,0 +1,64 @@
+# VidZX scraper
+
+Stash metadata scraper and yt-dlp extractor for **vidzx.org**.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `vidzx.yml` | Stash YAML scraper. |
+| `vidzx_scraper.py` | Performer JSON-API scraper used by the YAML script actions. |
+| `manifest` | Stash package manifest. |
+| `yt_dlp_plugins/extractor/vidzx.py` | yt-dlp extractor for watch and embed URLs. |
+| `tests/` | Offline XPath and extractor tests. |
+
+## Stash actions
+
+- `sceneByURL` — `/video/<id>/<slug>/` pages.
+- `sceneByName` — `/search?q=<text>` results.
+- `sceneByQueryFragment` — selected search result URL.
+- `performerByURL` — `/model/<slug>` profiles.
+- `performerByName` — model lookup by name through the public model API and
+  model index.
+- `performerByFragment` — resolves a performer fragment URL or name with the
+  same model lookup.
+
+Scene fields come from the page's schema.org `VideoObject` JSON-LD and the
+visible category links: title, date, image, code, URL, tags and a fixed
+`VidZX` studio. Stash's XPath scene schema does not expose a Duration field, so
+duration is not returned by the Stash scraper even though the page provides it.
+
+Performer fields come from the public `/api/v1/models/<slug>` endpoint, with a
+fallback to the server-rendered profile page. Available fields are name, profile
+URL, image (avatar or cover URL when the site has one), bio/details, gender,
+country, ethnicity, hair and eye colour, height, weight, measurements, fake
+tits, tattoos, piercings and career start/end. Some models have a bio and stats;
+most have no avatar, in which case the site only shows an initial. The API does
+not expose aliases, so the performer fragment has no alias list.
+
+Supported profile URL forms are `https://vidzx.org/model/<slug>` and
+`/model/<slug>/` (with or without a trailing slash). Scene pages do not link
+their models, so scene performers are deliberately not populated. Performer
+actions only resolve profile URLs or names; they are not attached to scenes.
+
+## yt-dlp
+
+The site is not KVS. yt-dlp's generic extractor reads the related-video
+thumbnails as a playlist and returns no formats. The bundled extractor uses the
+`VideoObject.contentUrl` direct MP4 instead. Embed URLs
+(`/embed/<slug>`) are resolved through the page's canonical watch URL.
+
+```bash
+yt-dlp --plugin-dirs ~/xscrape \
+  'https://vidzx.org/video/136987/submissive-girlfriend-punished-by-two-black-men-682aeddb/'
+```
+
+Proxy support follows the environment: `VIDZX_PROXY` overrides the standard
+`HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` variables. yt-dlp honours the
+standard variables directly.
+
+## Tests
+
+```bash
+python3 -m pytest tests/
+```

@@ -1,0 +1,19 @@
+id: iporntv
+name: iPornTV
+metadata:
+  description: Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search).
+  scene_urls:
+  - iporntv.net/video/
+  - iporntv.com/video/
+  - iporntv.tv/video/
+  performer_urls:
+  - iporntv.net/pornstar/
+  - iporntv.com/pornstar/
+  - iporntv.tv/pornstar/
+version: 4690b31c
+date: "2026-12-10 01:18:14"
+requires: []
+source_repository: ""
+files:
+- iporntv.yml
+- iporntv_scraper.py

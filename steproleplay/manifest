@@ -1,0 +1,15 @@
+id: steproleplay
+name: StepRoleplay
+metadata:
+  description: Scene and performer metadata for steproleplay.com (VideoObject JSON-LD).
+  performer_urls:
+  - steproleplay.com/models/
+  scene_urls:
+  - steproleplay.com/videos/
+version: 9e1cf7af
+date: "2026-12-08 12:22:34"
+requires: []
+source_repository: ""
+files:
+- steproleplay.yml
+- steproleplay_scraper.py
