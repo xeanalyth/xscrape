@@ -22,9 +22,9 @@ Each package is covered in up to two ways:
    shadow the working-tree extractor under test.
 
 `kvs` ships sixteen site YAMLs; each one is tested as its own Stash scraper.
-`iporntv` has both a Stash script scraper and a yt-dlp extractor; it is tested
-locally even though it is not in the published release set. `redtube` is
-Stash-only in this suite and uses yt-dlp's built-in `RedTubeIE` for downloads.
+`iporntv` has both a Stash script scraper and a yt-dlp extractor and is
+published like every other package. `redtube` is Stash-only in this suite and
+uses a local extractor for downloads.
 
 ## Target selection
 

@@ -34,9 +34,6 @@ installed: `manporn` (Aggregator), `xredwap` (Aggregator), `xxxbunker`
 disabled). The `hotguysfuck-legacy`, `kink-legacy`, and `manyvids-legacy`
 packages are older copies of the Hot Guys Fuck, Kink, and ManyVids entries.
 
-`iporntv` has a local Stash script scraper and yt-dlp extractor but is
-excluded from the published release set.
-
 ## Aggregators
 
 | Name | Stash ID |

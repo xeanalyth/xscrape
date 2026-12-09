@@ -19,5 +19,9 @@ jobs:
           python -m pip install PyYAML pytest requests lxml curl_cffi fastbencode yt-dlp
       - name: Run tests
         run: python -m pytest -q
+      - name: Check manifest versions
+        run: python tools/build_release.py --check
+      - name: Check feature matrix is current
+        run: python tools/build_feature_matrix.py --check
       - name: Validate package build
         run: python tools/build_release.py --all --dry-run --output /tmp/xscrape-dist

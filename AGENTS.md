@@ -31,3 +31,267 @@ For example:
 NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin"
 no_proxy="$NO_PROXY"
 ```
+
+## Repository layout
+
+The working copy is `/home/jared/xscrape` on the development host. Run all
+commands from the repository root.
+
+- `_xscrape_shared/xscrape_common/` — shared runtime, parsing and Stash
+  protocol helpers. It builds as the `xscrape-common` distribution
+  (`pyproject.toml`, requires Python >= 3.9).
+- `_xscrape_shared/search_images_scraper.py` — `sceneByName` wrapper that
+  strips `image`/`images` from search results, documented in
+  `_xscrape_shared/SEARCH_HELPER.md`. Script YAMLs reference it as
+  `../_xscrape_shared/search_images_scraper.py`.
+- `<site>/` — one scraper package per site. A package normally contains a
+  `manifest`, one or more Stash YAML files, a `*_scraper.py`, a `README.md`,
+  `tests/`, and optionally `yt_dlp_plugins/`.
+- `plugins/` — Stash backend/UI plugins, installed by `install-plugins.sh`.
+- `tools/` — package build, release, yt-dlp install, log collection and
+  benchmarking tools.
+- `docs/` — feature and classification documentation.
+- `disabled/`, `*-legacy/`, `.community-backup/`, `logs/` and `dist/` are local
+  reference/output directories and are not deployed or released.
+
+Package manifests drive builds and installs. Publishing exclusions, family
+packages and site-to-family mappings are configured in `tools/packages.toml`.
+Do not add release-excluded packages to a release by hand.
+
+## Development environment
+
+- This host is in Australia and is also the Docker host for Stash. The local
+  Stash instance **is** the development instance; there is no separate staging
+  or dev container.
+- Stash runs as the Docker container `stash`
+  (`stashapp/stash:latest`) on `10.10.10.6:9999`.
+- Stash mounts `/data/stash/config` at `/root/.stash` in the container.
+  Scrapers live under `/data/stash/config/scrapers/xscrape/` on the host,
+  which is `/root/.stash/scrapers/xscrape/` inside the container.
+  The scrapers stay on the mounted config volume and survive container/image
+  updates.
+- Stash plugins live under `/data/stash/plugins` on the host.
+- `getdown` is at `/home/jared/getdown`, with yt-dlp plugins in
+  `/home/jared/getdown/plugins/<package>/yt_dlp_plugins`.
+- You may access `~/orchestrator` and `~/getdown`, but treat both as
+  **read-only**: inspect them for reference, and never create, edit, move or
+  delete files there directly. The only supported writes under `~/getdown` are
+  the normal plugin syncs performed by `install-scrapers.sh` and
+  `tools/install_ytdlp_plugins.py`.
+- CI uses Python 3.13. The shared package declares compatibility with
+  Python >= 3.9, so avoid newer-only syntax in shipped code unless the minimum
+  version is raised.
+- Test dependencies are `pytest`, `PyYAML`, `requests`, `lxml`, `curl_cffi`,
+  `fastbencode` and `yt-dlp`.
+- `.env.dev` holds local development tokens/fixtures. It is gitignored; never
+  commit real values. Use `.env.example` as the template.
+
+## Deploying development builds
+
+Development builds are deployed directly from the working tree. Nothing is
+built, versioned, tagged or uploaded for a dev deployment — whatever is on
+disk (including uncommitted and untracked files) is what Stash receives.
+
+### Full deployment
+
+From the repository root:
+
+```sh
+NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin" \
+no_proxy="$NO_PROXY" ./install-scrapers.sh
+```
+
+`install-scrapers.sh` installs **all** packages (there is no per-site filter)
+and performs four steps:
+
+1. Syncs each package's `yt_dlp_plugins/` to
+   `/home/jared/getdown/plugins/<site>/yt_dlp_plugins` with `rsync --delete`
+   (excluding `__pycache__` and `*.swp`).
+2. Copies the Stash YAML, `*_scraper.py`, README (if already present), and the
+   `manifest` into `/data/stash/config/scrapers/xscrape/<site>/`. For
+   `_xscrape_shared`, the `xscrape_common/` subtree is synced as well.
+3. Calls `mutation { reloadScrapers }` on the Stash GraphQL endpoint.
+4. Reloads the getdown yt-dlp plugins by POSTing to
+   `http://127.0.0.1:7093/api/reload-plugins`. getdown imports plugins once at
+   startup, so without a reload it keeps running the previous code even though
+   the files on disk are new. The endpoint re-execs the daemon in place and
+   requeues active downloads, so no sudo is needed. If the API is unavailable
+   the script falls back to a systemd restart. Set `GETDOWN_RESTART=0` to skip
+   the reload (for example while a large download is in progress), or override
+   the endpoint with `GETDOWN_RELOAD_URL`.
+
+The script skips `.*`, `__pycache__`, `*-legacy` and `torrent`.
+`kvs` is special-cased to sync every YAML in that package. Other packages use
+`<site>.yml`, and any other installed YAML variant is removed so Stash does not
+load two scrapers for the same URLs.
+
+The script-based scrapers inherit Stash's proxy environment. Do not launch them
+through `/usr/bin/env -u HTTPS_PROXY...`; they honour
+`HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` (and lowercase forms) and use `curl` or
+`urllib` for proxied requests.
+
+The script preserves the directory name Stash already uses (for example
+`Pornhub`, not `pornhub`) so a deploy does not create a second stale scraper
+directory. If the host path is not writable, it falls back to `docker cp` into
+the running container.
+
+Overridable variables:
+
+| Variable | Default |
+| --- | --- |
+| `GETDOWN_PLUGINS` | `/home/jared/getdown/plugins` |
+| `STASH_SCRAPERS` | `/data/stash/config/scrapers/xscrape` |
+| `STASH_GRAPHQL_URL` | `http://10.10.10.6:9999/graphql` |
+| `STASH_CONTAINER` | `stash` |
+| `STASH_CONTAINER_SCRAPERS` | `/root/.stash/scrapers/xscrape` |
+
+A successful run ends with `Installed N package(s); skipped 0.` and
+`Stash scraper index reloaded.`
+
+### Verifying a deployment
+
+```sh
+# Files should match the working tree (use the real casing, e.g. Pornhub)
+cmp pornhub/pornhub_scraper.py \
+  /data/stash/config/scrapers/xscrape/Pornhub/pornhub_scraper.py
+
+# Check for scraper/reload errors after the reload
+docker logs --since 10m stash 2>&1 | grep -iE 'scraper|reload|error|panic'
+```
+
+`install-scrapers.sh` also deploys `_xscrape_shared/`. Its top-level
+`search_images_scraper.py` and `manifest` go through the normal package loop,
+and `xscrape_common/` is synced separately without deleting unrelated files.
+Site scripts reach both through `../_xscrape_shared/`, matching the published
+package layout.
+
+### Stash plugins
+
+Install backend/UI plugins from `plugins/` into the `stash` container and
+reload them:
+
+```sh
+./install-plugins.sh
+```
+
+This copies each plugin directory to `/root/.stash/plugins/<name>` with
+`docker cp` and calls `mutation { reloadPlugins }` on the same GraphQL
+endpoint.
+
+### yt-dlp plugins
+
+`install-scrapers.sh` syncs yt-dlp plugins only to the getdown tree. To install
+them into both getdown and the standard user yt-dlp plugin directory:
+
+```sh
+python3 tools/install_ytdlp_plugins.py
+```
+
+Targets are `~/getdown/plugins/<package>/yt_dlp_plugins` and
+`~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`. When the getdown service
+is active the tool also POSTs `/api/reload-plugins` so the running daemon picks
+up the new extractors without sudo; active downloads are requeued.
+
+### Container runtime dependencies
+
+After a Stash container/image update, rerun:
+
+```sh
+./stash-container-setup.sh [container-name]
+```
+
+This installs `curl` and `curl_cffi` inside the container and reloads
+scrapers. The script deliberately clears proxy environment variables for the
+`pip` install, because the container's global SOCKS proxy otherwise breaks
+`pip` itself. The package index is reachable directly.
+
+## Testing and validation
+
+Run the full test suite from the repository root:
+
+```sh
+./tools/test.sh          # picks a Python with the test dependencies
+python -m pytest -q
+```
+
+Validate that all package manifests and zips build correctly without
+publishing:
+
+```sh
+python tools/build_release.py --all --dry-run --output /tmp/xscrape-dist
+```
+
+Manifest `version` values are the first eight hex characters of the SHA-256 over
+the manifest's `files`. After changing a packaged file, run
+`python3 tools/bump_manifest_versions.py` (or `--check` to verify without
+writing), then `python3 tools/build_release.py --check`. The bump tool also
+covers release-excluded packages that the builder skips.
+
+### Daily live tests
+
+Every package is tested daily against real sites. The harness invokes the
+installed Stash scraper through GraphQL and the local yt-dlp extractor with
+`--simulate`, using real scene/performer URLs from the Stash library first and
+curated fallbacks in `tools/live_targets.toml` second. `kvs` is tested per site
+YAML.
+
+```sh
+# Full run (cron uses this wrapper)
+tools/daily_plugin_tests.sh
+
+# Target resolution only
+python3 tools/live_plugin_tests.py --dry-run
+```
+
+Results go to `logs/live-tests/<timestamp>/` (`results.jsonl`, `summary.md`,
+`status.json`), with `logs/live-tests/latest` pointing at the newest run. Cron
+runs it daily at 04:17 under `flock`. See `docs/LIVE-TEST-PLAN.md` for target
+selection, triage and maintenance, and `docs/PLUGIN-ENHANCEMENTS.md` for the
+current failure triage and capability backlog.
+
+Record any enhancement, non-urgent fix or deferred cleanup discovered during
+triage in `docs/PLUGIN-ENHANCEMENTS.md` before moving on, so it is not lost
+between runs.
+
+The summary also flags community scraper YAMLs that share a filename stem with
+an xscrape package. Those duplicates can shadow the local scraper in Stash; move
+them outside the scrapers tree and reload.
+
+Other useful tools:
+
+- `python3 tools/scraper_benchmark.py --collection --query "<title>"`
+  benchmarks installed scene scrapers against the Stash GraphQL endpoint.
+  Stash enforces a 60-second scraper HTTP timeout; raising the queue deadline
+  does not help a scraper that cannot finish inside it.
+- `python3 tools/scraper_files_test.py --collection "<filename>" ...` runs
+  local media filenames through installed scene scrapers read-only and writes
+  results under `logs/tests/`.
+- `python3 tools/scraper_logs.py start|status|stop|report` collects Stash and
+  getdown scraper logs into `logs/` for triage. Stash writes logrus output to
+  stderr, and the collector merges the Docker log's stderr into stdout before
+  parsing.
+
+## Releases
+
+Releases are **manual-only**. Pushing to `main` does not publish packages.
+Run `Actions -> Release packages -> Run workflow` when a release is intended.
+The workflow builds with `tools/build_release.py`, publishes via
+`tools/publish_releases.py`, prunes old releases with
+`tools/prune_releases.py` (keeping 5), and deploys GitHub Pages.
+
+The stable package source is:
+
+```text
+https://xeanalyth.github.io/xscrape/index.yml
+```
+
+For a stable Stash install, set the package source local path to `xscrape` so
+packages install under `<scrapers path>/xscrape/`. Remove or disable older
+xscrape/community scraper directories before switching, so Stash does not load
+duplicate scrapers. This published-index flow is for stable releases only;
+development deployments use `install-scrapers.sh` as described above.
+
+Local release build output goes to `dist/` (gitignored). `tools/packages.toml`
+defines the release repository, branch, tag prefix, exclusions and package
+families. Family packages are added as `requires` only when the family
+directory exists.

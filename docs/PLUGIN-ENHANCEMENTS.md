@@ -10,17 +10,32 @@ follows the most recent invocation, including single-package retests and runs
 still in progress. This document is the human triage layer on top of that full
 run.
 
-Latest full run (2026-12-09 21:53, after the scene-search, performer,
-new-package, xHamster cipher, Txxx embed2, VidZX, adultfilmindex image, iXXX
-outbound, PRNvids, KVS Analdin/XGroovy, HDTube, StepRoleplay,
-TNAFlix-base-class, numeric height/weight and local
-Pornhub/RedTube/Eporner extractor work): **157 passed, 1 transient failure,
-4 known issues, 1 skipped** across 96 package/site tests. The transient
-PrivateHomeClips performer response passed on immediate retest. The known
-issues are the two xRedWap egress failures and the two HQPorner Cloudflare
-failures; the skip is `steproleplay` yt-dlp, disabled in
-`tools/live_targets.toml` because its HLS CDN returns 404. The original
-baseline before the first fix pass was 135 passed / 14 failed.
+Latest full run (2026-12-10 01:09, after the nightly yt-dlp install, Pornhub
+cleanup and the LoyalFans/HGF/Faplane/VidZX work): **161 passed, 1 failed,
+4 known issues, 1 skipped** across 97 package/site tests. The only failure is
+`iafd` with an origin HTTP 521 (site down); `pornslash` recovered from its
+placeholder-player state without a code change, as it did before. The known
+issues are two xRedWap egress failures and two HQPorner Cloudflare failures;
+the skip is `steproleplay` yt-dlp (HLS CDN 404). The previous 00:55 run
+(153/7) and the 21:53 pre-nightly baseline remain below for history.
+
+The 00:55 failures were then fixed or reclassified: `fuxxx`, `pornzog` and
+`stiefmutter` pass after title-window search and lenient stdin fixes;
+`kvs/sleazyneasy` had a Pinterest share URL saved as a scene URL and now has a
+curated target; `pornslash` and `zenporn` were transient.
+
+The original baseline before the first fix pass was 135 passed / 14 failed.
+
+**2026-12-10 maintenance pass (pre-baseline).** Before the 00:55 run, this pass
+added the plugin-registry guard test
+(`tools/tests/test_ytdlp_plugin_registry.py`) and re-applied the Pornhub scene
+cleanup. The 21:53 run above was the last complete pre-nightly baseline.
+A targeted re-check on 2026-12-10 (`12milf`, `steproleplay`, `hqporner`,
+`xredwap`) passed 3, reported the 4 known HQPorner/xRedWap failures and skipped
+the steproleplay yt-dlp half, matching the known-issue entries. The deploy and
+fresh baseline are on hold at the user's request (2026-12-10), so the
+installer fixes and duplicate-directory cleanup take effect on the next
+deployment.
 
 The four failures in the earlier 21:46 run (`xhamster`, `pornzog`, `xnxx`,
 `xvideos`) were not site regressions: a plugin module was being rewritten while
@@ -105,9 +120,65 @@ compared against every xscrape package and local plugin.
 - **getdown state:** the venv was force-reloaded after the install, so the 12
   active/queued downloads were interrupted and requeued. The 22:01 live run
   overlapped the package replacement and is not a valid baseline (see the
-  header). No live yt-dlp retest was run as part of this audit; the nightly is
-  a development build, so roll back with `upgrade_ytdlp.py --version
+  header). A Pornhub `--simulate` passed after the reload, confirming the local
+  extractor still loads under the nightly; the full suite was not re-run. The
+  nightly is a development build, so roll back with `upgrade_ytdlp.py --version
   2026.12.06` if a stable install is preferred.
+
+### Local-to-upstream replication audit (2026-12-09)
+
+Snapshot: yt-dlp nightly `2026.12.08.232658`, 68 local extractor modules
+(82 public IE classes). Fourteen modules have a current official counterpart;
+the other 54 target sites that no longer ship an extractor upstream, so they
+are xscrape-only, not replications. `disabled/spankbang` also mirrors an
+official extractor but is not deployed.
+
+Method: compare the local class with the official class in
+`yt_dlp/extractor/<module>.py`, then run both on the live target. Official runs
+used `YTDLP_NO_PLUGINS=1`; local runs used a temporary `XDG_CONFIG_HOME` because
+`--plugin-dirs` does **not** disable the user plugin tree (a stale installed
+copy otherwise shadows the repo file — that produced false TNAFlix failures).
+"Identical" below means the same id, title, duration, thumbnail and format
+count/qualities on the sampled URL.
+
+| Package | Official | Local-only capability | Upstream-only capability | Live local / upstream | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| beeg | `BeegIE` | Strips the leading zero for the facts API and thumbnail; split facts/formats helpers | — | pass / fail (`NoneType.items`) | keep |
+| drtuber | `DrTuberIE` | Player-config parsing and `Referer` headers | — | pass / fail (`list indices…`) | keep |
+| eporner | `EpornerIE` | Testable hash/source helpers | Same URL and format coverage | pass / pass, identical | **clone** |
+| myvidster | `MyVidsterIE` | Native API + HLS, `mobile`/`vsearch` URLs, Origin/Referer | Only delegates to the generic extractor | pass / fail (unsupported host) | keep |
+| nuvid | `NuvidIE` | `Referer` header | Search support | pass / pass, identical | **clone** |
+| pornflip | `PornFlipIE` | HLS/MP4 fallbacks and detail parsing | DASH/mpd path (fails live) | pass / fail (`mpd_url`) | keep |
+| pornhub | `PornHubIE` | Scene-focused, no PhantomJS dependency | Playlists/users/channels, premium, netrc, PhantomJS challenge | pass / pass, identical scene | **clone (scene subset)** |
+| redtube | `RedTubeIE` | — | — | pass / pass, identical | **clone** |
+| tnaflix | `TNAFlixIE` | `<source>` parsing, `player.tnaflix.com` | Empflix/MovieFap network classes | pass / pass, identical | **clone** |
+| txxx | `TxxxIE` | `embed2/`, `txxx.me` host | 15-site KVS network (hclips, hdzog, upornia, vjav, vxxx…), richer metadata | timeout / timeout (proxy) | keep (coverage) |
+| xhamster | `XHamsterIE` | Base64 cipher support and format fixups | Browser impersonation, user pages | pass / fail (no formats) | keep |
+| xnxx | `XNXXIE` | 240p format, JSON-LD/API parsing, `upload_date`, `.es`/`.gold`/embedframe hosts | — | pass / pass; local adds 2 formats | keep |
+| xvideos | `XVideosIE` | 240p format, JSON-LD/API parsing, `upload_date`, locale subdomains | Larger test suite | pass / pass; local adds 2 formats | keep |
+| zenporn | `ZenPornIE` | Locale prefix (`/xx/video/…`) and Referer | Base64 video-URL decoder (different API) | fail / fail (proxy 503) | inconclusive |
+
+Verdicts:
+
+- **Redundant today (5):** `eporner`, `nuvid`, `pornhub` (scene only), `redtube`,
+  `tnaflix`. Upstream produced the same output on the sampled targets, so these
+  could be deleted and rely on upstream. They also duplicate maintenance.
+- **Keep (8):** `beeg`, `drtuber`, `myvidster`, `pornflip`, `xhamster`, `xnxx`,
+  `xvideos`, `txxx`. Each either fixes a live upstream failure or adds real
+  coverage (cipher, API/HLS fallback, extra qualities/metadata, embed2).
+- **Inconclusive (1):** `zenporn` — both sides failed through the proxy, so
+  re-test before deciding.
+- **Policy caveat:** yt-dlp has already removed several adult extractors
+  (`motherless`, `sharevideos`, `xanimu`, `goshgay`, `snotr`). Deleting the five
+  redundant clones is safe *today* but loses removal insurance; keeping them
+  means re-syncing when upstream changes. If they stay, record the upstream
+  version they were pinned to.
+- **Decision (2026-12-10): keep all five as removal insurance.** The clones stay
+  even though upstream matches today, because upstream adult extractors get
+  removed. Pornhub, RedTube, Eporner and TNAFlix READMEs now record yt-dlp
+  2026.12.06 as their pinned upstream; add the same note for Nuvid/Thumbzilla
+  when they are next touched. Re-sync the pair above when a live extraction
+  regresses against a newer yt-dlp.
 
 ## Pornhub scene metadata recovery (2026-12-09)
 
@@ -143,6 +214,38 @@ compared against every xscrape package and local plugin.
 
   Re-scrape and apply the performer/tag fields to these scenes to restore the
   metadata.
+- **Stash cleanup applied (2026-12-10):** all 18 scenes above were re-scraped
+  and updated. Performers and tags that already existed in Stash were merged
+  into the scenes; existing fields were preserved. Backup:
+  `logs/backups/pornhub-scene-cleanup-20261210-002800.json`.
+  - The same merge was re-run later on 2026-12-10 (backup
+    `logs/backups/pornhub-scene-cleanup-20261210-003858.json`) to pick up any
+    inventory added between passes. Every scene still resolves its Pornhub URL
+    and merges only names already present in Stash; no data was deleted or
+    overwritten. Current state:
+    - **Tags: done (2026-12-10).** All scraped tag names were resolved. 32
+      new tags were created and 61 matched existing canonical tags through
+      Stash aliases (`Anal` → `Anal Sex`, `Blonde` → `Blond Hair`,
+      `DP` → `Double Penetration (DP)`, `Group` → `Group Sex`, …); alias
+      mappings were reused rather than forcing duplicates. Backup:
+      `logs/backups/pornhub-data-backfill-20261210-012707.json`.
+    - **Performers: done (2026-12-10).** `Eufrat` linked to `Eufrat Mai`
+      (1133) and `Yhivi` to `Yhivi Kim` (1444); `Adam Eve and Steve`,
+      `Braislee Adams`, `Wiska`, `Robin lovely` and `Mischel Lee` were created
+      and attached. Same backup covers the created records.
+    - **Malformed tags: done.** `11895` was merged into the existing `Slim`
+      (345) on scene 7490 and destroyed; `11896` was replaced on scene 7491 by
+      its canonical alias `Romance` (711) and destroyed.
+    - **XPath duplicates: fixed.** `sceneByURL` and `sceneByFragment` now run
+      through the script, so the whole page is parsed once with
+      case-insensitive dedupe; the now-unused `sceneScraper` XPath block was
+      removed. A live scrape of `ph59fc6d2be90ab` returns 21 tags, all 21
+      casefold-unique.
+    - Scene `4595` re-scraped 0 performers on both passes, so the page itself
+      exposes no cast; there is nothing for the scraper to add.
+    - Scenes whose scraped performer names all existed in Stash now carry the
+      full scraped cast: 604, 4621, 4483, 4311, 2757, 4338, 4365, 2460, 2517
+      and 2789. The unmatched tags listed above are still excluded there.
 - **Orchestrator follow-up:** queued apply jobs capture the field selection from
   the preview. If a scraper is updated while a job is queued, the preview can be
   stale and the apply re-scrape returns fields the reviewer never selected.
@@ -246,6 +349,28 @@ compared against every xscrape package and local plugin.
 
 ## Added capabilities
 
+- **Faplane and VidZX performer support** now covers `/model/<slug>` pages with
+  `performerByURL`, `performerByName` (slug lookup plus the
+  `/api/v1/models?limit=200&sort=name` index) and `performerByFragment`. Fields:
+  name, URL, avatar/cover, bio, gender, country, ethnicity, eye/hair colour,
+  height, weight, measurements, fake tits, tattoos, piercings and career dates.
+  Scene pages still do not link models, so scene actions are unchanged and
+  scene-to-performer attachment is not possible.
+- **HGF network downloads** now have local yt-dlp extractors:
+  `BiGuysFuckIE`, `HotGuysFuckIE` and `SugarDaddyPornIE`. They read
+  `api.hotguysfuck.com/api/video?slug=<slug>` with the catalogue `SITE` header
+  and expose the public trailer HLS plus any session streams. Scene URLs are
+  `/video/<slug>` on each host; model pages and embeds are not matched. All
+  three pass the live harness.
+- **LoyalFans** is a new Stash package. It reads the public SPA JSON endpoints
+  (`/api/v2/profile/star/<creator>/` and
+  `/api/v2/social/timeline/<creator>?limit=20&page=N`) for scene URL and
+  performer URL actions: title, post text, date, poster, duration, labels,
+  hashtags, creator as studio/performer, and public profile bio/avatar. The
+  endpoints require browser `User-Agent`/`Referer`/`Origin` headers (otherwise
+  HTTP 403); the max timeline page size is 20. No title/name search exists, so
+  `sceneByName` and `performerByName` are intentionally not exposed. Live
+  target: `https://www.loyalfans.com/cosplaycougar/video/forget-diamonds-1850281518583`.
 - **RedTube** is now covered by the daily Stash suite and its scene output
   includes the numeric code from the URL. A local `RedTubeIE` plugin under
   `redtube/yt_dlp_plugins/extractor/` vendors the official 2026.12.06
@@ -259,11 +384,9 @@ compared against every xscrape package and local plugin.
   extractor.
 - **Eporner and TNAFlix** also gained local plugins (`EpornerIE`, `TNAFlixIE`)
   adapted from the official 2026.12.06 extractors. Both pass the live harness.
-  TNAFlix needed a real fix, not just a copy: the official extractor only reads
-  the legacy signed `.fid` XML config, but the site now embeds signed MP4s
-  directly in the scene page (the official extractor fails live). The local
-  plugin parses `<video><source>` qualities first and keeps the XML path as a
-  fallback. `player.tnaflix.com/video/<id>` is folded into `TNAFlixIE`.
+  TNAFlix adds a `<video><source>` parser and `player.tnaflix.com` support on
+  top of the legacy signed `.fid` XML path. The official extractor also passes
+  the current target, so the local copy is a fallback rather than a fix.
   Empflix/MovieFap classes are dropped as out of scope.
 - **iPornTV** now has a Stash script scraper to match the existing yt-dlp
   extractor. It returns title, code, date, duration, thumbnail, description,
@@ -358,24 +481,59 @@ its Python repr into fake tag names. Both scrapers now use a shape-aware
 comma-separated string, and deduplicates cleaned names. Regression tests cover
 the dict payload and the other supported shapes.
 
-### Pornhub tags duplicated by case (open)
-
-`sceneByURL` uses `pornhub.yml`, which returns both category and tag labels:
-for `ph59fc6d2be90ab` the live scrape produced `Amateur`/`amateur`,
-`Anal`/`anal`, `Big Ass`/`big ass`, `Big Dick`/`big dick`, `Cumshot`/`cumshot`
-as separate tags. The scripted `parse_scene_page` deduplicates
-case-insensitively; the XPath path cannot. Stash may collapse these when it
-merges names, but if duplicates reach the database, route `sceneByURL` through
-the script's tag list or add name normalisation at the merge step.
-
-Priority: low (data quality).
-
 Stash data cleanup is pending and must be handled separately; this change did
 not delete or edit any Stash data:
 
 - tag id `11895`, name `'199760': {'title': 'Slim'` — attached to scene `7490`
 - tag id `11896`, name `'191032': {'title': 'Romantic'` — attached to scene
   `7491`
+
+### Tag normalisation policy (2026-12-10)
+
+All scraped tag names should be whitespace-normalised and title-cased before
+being sent to Stash, with common acronyms preserved (`HD`, `POV`, `BBC`,
+`BDSM`, `DP`, `DVP`, `BBG`, `FFM`, `4K`, …), numeric ranges kept (`18-25`) and
+word hyphens turned into spaces (`blow-job` → `Blow Job`). Case-insensitive
+deduplication happens after normalisation so `Anal`/`anal` cannot both be
+returned.
+
+Pornhub implements this in `normalise_tag_name()`; its 18 cleaned scenes also
+had **36 existing Stash tags renamed** to the same convention (e.g. `hd porn`
+→ `HD Porn`, `khloe kapri` → `Khloe Kapri`, `cum on chest` → `Cum On Chest`).
+The remaining script scrapers still emit their site's casing and need the same
+pass.
+
+### Long library titles defeat name search (fuxxx, pornzog, myvidster)
+
+
+Full library titles (with site suffixes, cast lists and punctuation) returned
+no results on three sites even though shorter queries found the exact scene:
+`To Step Sis ... With Lily Cherry, Chloe C` (fuxxx) and
+`Living my BI sexual Fantasy with Wolf Hudson and Naomi Nash` (pornzog) both
+resolve with the first 6-11 words. All three now generate progressively shorter,
+punctuation-free query variants and only accept a hit whose normalised title is
+an exact/prefix match or has >= 0.75-0.7 similarity, so unrelated search hits
+are not returned as scenes. MyVidster's search is loose enough that it now
+exposes no `sceneByName` at all.
+
+### Stiefmutter stdin with unescaped quotes
+
+Stash sent a `sceneByName` payload containing `FAMILYXXX - "My Hot Stepmom …"`
+with inner quotes unescaped, so `json.loads` failed and the script emitted no
+JSON (`EOF` in Stash). `parse_stash_input()` now falls back to extracting the
+`name`/`url`/`title`/`filename` value from the raw object. This is the same
+class of Stash input quirk as the Rocco Siffredi trailing-backslash crash.
+
+### ~~Pornhub tags duplicated by case~~ (resolved 2026-12-10)
+
+`sceneByURL` used `pornhub.yml`'s XPath scene scraper, which returned both
+category and tag labels (`Amateur`/`amateur`, `Anal`/`anal`, …). `sceneByURL`
+and `sceneByFragment` now run through `pornhub_scraper.py`, which parses the
+page once and deduplicates case-insensitively; the unused `sceneScraper` XPath
+block was removed. Live scrape of `ph59fc6d2be90ab` now returns 21 tags, all
+casefold-unique.
+
+Priority: none.
 
 ## Live failures to fix
 
@@ -427,6 +585,9 @@ scraper parse bug. The SOCKS5 proxy on the same host also times out. There is
 no other egress available here, so this stays a documented environment
 limitation until a working route exists.
 
+Re-checked 2026-12-10: proxy still `Tunnel connection failed: 503 Service
+Unavailable`, direct still times out. No change; leave the known-issue entry.
+
 Priority: medium (environment-dependent).
 
 ### xvideos.red — RED membership required
@@ -439,6 +600,10 @@ exists. No extractor was added: a free download cannot be produced without RED
 membership cookies, and the URL should keep reporting as unsupported unless a
 member-cookie path is added later.
 
+Re-checked 2026-12-10: the sample returns HTTP 200 with `is_premium` markers on
+both the proxy and direct routes, so the page loads but the media stays paid.
+Still no extractor.
+
 Priority: low (content is paid).
 
 ### HQPorner — Cloudflare challenge returns 403
@@ -448,6 +613,10 @@ Both the Stash scraper and the yt-dlp extractor now receive a Cloudflare
 `curl_cffi` impersonation still gets the challenge, and FlareSolverr times out
 after 60 seconds. This is an anti-bot/egress block rather than a parser change.
 Tracked as a known issue until a working cookie or egress is available.
+
+Re-checked 2026-12-10: the yt-dlp live test still gets the Cloudflare challenge
+(HTTP 403) through the proxy; the target now redirects to `m.hqporner.com` and
+fails the same way. Leave the known-issue entries.
 
 Priority: medium (environment-dependent).
 
@@ -470,53 +639,77 @@ scrape cleanly, with a fallback to the original URL if the image request fails.
 
 Priority: none.
 
-### Qorno — library performer URL points at a placeholder
+### IAFD — origin returns HTTP 521
 
-`performerByURL` returns nothing for `https://www.qorno.com/pornstar/x`. That
-target is selected from the Stash library, not `tools/live_targets.toml`, so the
-likely cause is a bogus imported performer URL whose slug is the literal `x`
-rather than a real model. In the full 21:53 run the same package passed via
-`performerByName` for "Brandi Love" (canonical URL
-`/pornstar/brandi-love`), so the scraper itself is fine. Confirm against the
-Stash performer record and either fix or delete the URL. The scraper should
-also treat a 404/empty performer page as "no result" rather than a hard error.
+The 2026-12-10 baseline tested
+`https://www.iafd.com/title.rme/id=de9a3864-28a9-4adf-a6cc-6e645760da21` and got
+`curl: (22) ... 521` from the origin (Cloudflare "web server is down"). The
+IAFD scraper itself is unchanged and passes when the site responds; retest
+before treating it as a parser regression.
 
-Priority: low (library data).
+Priority: low (site availability).
 
-### MyVidster — long library titles defeat `sceneByName`
+### PornSlash — player placeholder regression
 
-The 21:35 run fed a full library scene title (a RedTube video title with
-punctuation) and returned no search result; the 21:53 full run passed with the
-short query "Well oiled hole". So the search endpoint works but is sensitive to
-long, noisy titles. Add the same kind of query cleanup the Pornhub script uses
-(strip site suffixes, resolutions, IDs and punctuation; retry with keyword
-windows) before declaring no result. If short queries still fail for some
-titles, drop `sceneByName` instead of reporting it as a package failure.
+`https://www.pornslash.com/watch/P1xNo765gwa` again serves a player that calls
+`fetch("https://test.com")` and `/media/report`, with no HLS master in the page
+or embed. This is the same site-side placeholder state documented earlier; it
+recovered without a code change last time. Retest before changing the
+extractor.
 
-Priority: medium (reproducible search-quality gap).
+Priority: low (site-side, self-recovering).
 
-### PornMegaload — `performerByName` returns nothing for "Ace Bigs"
+### ~~Qorno — library performer URL points at a placeholder~~ (resolved)
 
-The 21:35 targeted run returned nothing for `Ace Bigs`, but the 21:53 full run
-passed `performerByName` for "Abby North"
-(`/porn-models/Abby-North/7850/`). The search path works; "Ace Bigs" may simply
-not exist on the site or may need a different spelling. Verify whether the
-performer has a page, then either refresh the target or document a curated
-performer URL in `tools/live_targets.toml`.
+The failing target was `https://www.qorno.com/pornstar/x`. The curated target is
+now `https://www.qorno.com/pornstar/brandi-love`, and the 21:53 full run passed
+`performerByName` ("Brandi Love"). The package itself was never broken; only the
+target was. Keep the 404-as-no-result behaviour when touching the scraper.
 
-Priority: low (target-specific).
+Priority: none (test data).
 
-### PornOne — invalid library target times out
+### MyVidster — `sceneByName` returns loosely related bookmarks
 
-The 21:32 run tested `https://pornone.com/lilly-james-porn-videos-99999/` and hit
-the 90 s Stash timeout. The `-99999` id is a placeholder, not a real scene, and
-the harness picked it from the Stash library rather than
-`tools/live_targets.toml` (which holds the real Abella Danger performer URL).
-Clean or override the bogus library URL. Also consider a shorter per-target
-timeout for 404/empty pages so a bad URL fails fast instead of consuming the
-queue deadline.
+MyVidster's search is word-based and returns unrelated bookmarks for almost any
+query: "Well oiled hole welle fucked hole" returned "Rough Love Spunk Mouth
+Ladyboy", and "Well oiled hole" returned several unrelated Hayden Harding
+bookmarks. The 21:53 run's "pass" with a short query was therefore a false
+positive.
 
-Priority: medium (library/test-data).
+`myvidster_scraper.py` now builds progressively shorter/punctuation-free
+queries (full title, text before `|`, 8/6/4-word windows) and only accepts a hit
+whose title is an exact/prefix match or has >= 0.7 similarity; otherwise it
+returns no scene. Unit tests cover the variant generation, the loose-hit
+rejection and the no-result case. After deploying, both the "Well oiled hole"
+and MateoTomas library titles correctly returned no scene instead of a false
+match.
+
+Because no library title actually resolves, `sceneByName` was removed from
+`myvidster.yml`; URL and fragment scraping (with a URL) remain. The package now
+uses a `Referer` driver header and keeps strict matching for the fragment title
+fallback.
+
+Priority: none for the false-positive bug; bookmark title search remains an
+inherent site limitation.
+
+### ~~PornMegaload — `performerByName` returns nothing for "Ace Bigs"~~ (resolved)
+
+The 21:35 targeted run used "Ace Bigs"; the curated target is now "Abby North"
+(`/porn-models/Abby-North/7850/`), which passes in the 21:53 full run and in the
+dry-run resolver. "Ace Bigs" does have a PornMegaload page
+(`/male-performer/Ace-Bigs/9508/`), so if that name is restored the scraper
+should be checked against the male-performer URL pattern.
+
+Priority: none (test data).
+
+### ~~PornOne — invalid library target times out~~ (resolved)
+
+The `...-porn-videos-99999/` placeholder is no longer used. The curated
+performer is Abella Danger (`/abella-danger-porn-videos-5686/`), which passes
+the 21:53 full run; the harness also resolves real library scenes. Keep the
+curated URL and the fail-fast timeout idea as a separate improvement.
+
+Priority: none (test data).
 
 ### ~~Pornhub — performer, studio and tag actions return null~~ (resolved)
 
@@ -548,65 +741,51 @@ times out (curl 000) even though `/api/reload-plugins` still answers.
 Fix in getdown: mark the HTTP server socket non-inheritable
 (`socket.set_inheritable(False)`) or close it before `os.execv`. Until then,
 `sudo systemctl restart getdown` clears the stale listeners.
-`install-scrapers.sh` therefore reloads only when plugin files actually changed
+
+Status (2026-12-10): reported to the getdown project; no change on this host
+because `~/getdown` is read-only for xscrape work. `install-scrapers.sh`
+therefore reloads only when plugin files actually changed
 and does not depend on `/api/status`.
 
 ### Missing site scrapers
 
-#### Loyalfans — no scraper for the Angular SPA
+#### ~~Loyalfans — no scraper for the Angular SPA~~ (implemented 2026-12-10)
 
-Target: `https://www.loyalfans.com/<slug>/video/<post-slug>`. There is
-currently no Loyalfans Stash scraper. The page is an Angular SPA: static HTML
-only exposes generic site metadata (title `LoyalFans.com`, generic OG tags), so
-an XPath-only `sceneByURL` scraper cannot read the scene.
+Implemented as `loyalfans/` (see Added capabilities). It uses the public profile
+and timeline JSON endpoints with browser headers and covers `sceneByURL` and
+`performerByURL`. There is no public title/name search endpoint, so those
+actions are intentionally omitted. The timeline limit is 20; 24+ returns HTTP
+400. Paid/DRM media is not fetched.
 
-Public JSON endpoints answered without authentication from this host:
-
-- `GET https://www.loyalfans.com/api/v2/profile/star/{slug}/` — profile JSON
-  (`data.user`, counters, profile photo, etc.).
-- `GET https://www.loyalfans.com/api/v2/social/timeline/{slug}?limit=4&page=0`
-  — `timeline` posts. A post can include `video_object.video_url` or
-  `video_object.video_trailer`, photos, `created_at`, slug/uid, reactions, etc.
-
-Desired scope: `sceneByURL` (map the video URL to the media/model slug and match
-the post in the public timeline), `sceneByName`/`sceneByFragment` (title search
-over public timeline/profile posts), and `performerByURL`/`performerByName`
-when the profile JSON exposes the model. Capture title, date, details,
-thumbnail, tags, and studio/model where present.
-
-Third-party implementations (Vergil9000/LoyalFans, UltimaScraperAPI) use a
-Bearer token for authenticated timelines and note that paid/DRM-protected media
-may not be downloadable. Target public and preview content only.
-
-Priority: medium (Angular SPA; the public API may change; auth/DRM limits mean
-paid content may be unavailable).
+Priority: none.
 
 ### Missing yt-dlp extractors
 
-These published packages currently have no local yt-dlp extractor:
+The HotGuysFuck-network extractors (`BiGuysFuck`, `SugarDaddyPorn`,
+`HotGuysFuck`) now exist and pass the live harness. These published packages
+still have no local yt-dlp extractor:
 
-`BiGuysFuck`, `SexyHub`, `SugarDaddyPorn`, `adultfilmindex`, `hotguysfuck`,
-`iafd`, `kink`, `manyvids`, `porntry`, `yousex`.
+`SexyHub`, `adultfilmindex`, `iafd`, `kink`, `manyvids`, `porntry`, `yousex`.
 
-Not every package needs one, but the next high-value download targets are the
-Pornhub-network sites that only have Stash scrapers (`SexyHub`, `BiGuysFuck`,
-`SugarDaddyPorn`, `HotGuysFuck`) and `manyvids`.
+Not every package needs one, but the next high-value download targets are
+`SexyHub` (Pornhub network, Stash scraper already exists) and `manyvids`.
 
 ### Missing performer support
 
 These scene scrapers still have no `performerByURL`:
 
-`alohatube`, `aznude`, `faplane`, `myvidster`, `teentuber`, `thefantazy`,
-`vidzx`, `vip4k`, `wapbold`, `xfeed`, `xredwap`, `xxxbunker`, `yousex`.
+`alohatube`, `aznude`, `myvidster`, `teentuber`, `thefantazy`, `vip4k`,
+`wapbold`, `xfeed`, `xredwap`, `xxxbunker`, `yousex`.
 
 The API/site audit found no performer route or model API for `teentuber`,
 `thefantazy` or `xfeed`; they appear to have no performer catalogue. The rest
 are aggregators (`alohatube`, `aznude`, `myvidster`, `wapbold`, `xredwap`,
 `xxxbunker`, `yousex`) or explicitly have no performer pages (`vip4k`).
-`faplane` and `vidzx` have `/model/<slug>` pages and a model index, but scene
-pages do not link their models, so a profile parser alone cannot attach
-performers to scenes. `privatehomeclips`, `prnvids` and `txxx` were found to
-have performer pages after all and are now implemented.
+`faplane` and `vidzx` now have performer URL/name/fragment actions against
+their `/model/<slug>` pages and model index (see Added capabilities); scene
+pages still do not link models, so scene-to-performer attachment remains
+unavailable. `privatehomeclips`, `prnvids` and `txxx` were found to have
+performer pages after all and are now implemented.
 
 ### Missing scene-name search
 
@@ -711,15 +890,17 @@ are recorded here so they are not lost.
   `Could not cache thumbnail for https://beeg.com/-0562581717318952:`. The
   trailing colon is not part of the scraper's `thumbs.externulls.com` image URL,
   so this is cover/URL cleanup rather than a Beeg metadata failure.
-- **Unattributed script EOF / signal killed:** `could not unmarshal json from
-  script output: EOF` recurs at 21:49:45, 21:50:10, 21:54:30, 21:54:45,
-  21:56:32 and 21:57:14, and one 21:54:45 entry is preceded by
-  `Plugin returned error: signal: killed`. None carry a scraper name, and the
-  window overlapped several concurrent live runs plus a queue backlog. This is
-  no longer a one-off deploy artifact. Improve the collector so it associates
-  the kill/EOF with the preceding `loadURL`/scrape context, then retest while
-  the queue is idle; if it persists without live-test load, treat it as a
-  plugin sandbox/timeouts issue.
+- **~~Unattributed script EOF / signal killed~~ (resolved 2026-12-10):**
+  `could not unmarshal json from script output: EOF` and
+  `Plugin returned error: signal: killed` carry no scraper name. The collector
+  (`tools/scraper_logs.py`) now remembers the latest `loadURL`/scrape context
+  and attaches it to those entries within a 180-second window: the event gains
+  an `attribution` object with the scraper (when known), URL, context timestamp
+  and age, and the event is reclassified as `scraper_error`. Older context is
+  deliberately ignored so a stale URL is not blamed. Covered by
+  `tools/tests/test_scraper_logs.py`. The original 21:49-21:57 burst overlapped
+  concurrent live runs and a queue backlog; re-check with the new attribution
+  during the next idle-queue run.
 - **getdown config deprecation:** `[stash].tag_name is deprecated and will be
   removed; use [stash].tags instead.` Update the getdown config before the next
   getdown release removes the key.
@@ -732,10 +913,16 @@ are recorded here so they are not lost.
   2026-12-08 after their previous targets 404ed or lost their embed.
 - `kvs/analdin`, `kvs/xgroovy` and `kvs/hdtube` use full scene URLs with their
   slugs; the short `.../videos/<id>/` forms return 403/404 on those sites.
+- `kvs/sleazyneasy` had a Pinterest share URL saved as a scene URL; a curated
+  canonical scene target is now in `tools/live_targets.toml` and passes.
 - `steproleplay` has `skip_ytdlp = true` until its HLS CDN stops returning 404.
+  Re-checked 2026-12-10: the scene page still returns 200 and the JSON-LD
+  `embedUrl` (`cdn1.steproleplay.com/.../ts.m3u8`) still returns 404, so the
+  skip stays.
 - `12milf` is tracked as a known issue for HTTP 429 rate limits during repeated
   test runs; both Stash and yt-dlp paths are affected when the site is
-  throttling. The normal daily cadence should pass.
+  throttling. The normal daily cadence should pass. A 2026-12-10 single-package
+  run passed the yt-dlp half, so the throttle only appears under repeated runs.
 - `inporn` hit a transient proxy CONNECT 503 during a repeated run. The yt-dlp
   retry now backs off twice before reporting a failure.
 - `bigvideo` yt-dlp delegates to the source host; after the xHamster ciphertext
@@ -768,58 +955,92 @@ are recorded here so they are not lost.
   curated override. `myvidster` and `pornmegaload` failures are also
   library-derived search inputs, not curated targets.
 
-## Repository and tooling findings (2026-12-09)
+## Repository and tooling findings (2026-12-09, updated 2026-12-10)
 
-- **Manifest version drift.** `pornone`, `pornhub` and `someporn` all had
-  `version:` values that no longer matched the SHA-256 of their manifest
-  `files`, and the builder used to abort on the first one. `build_release.py
-  --check` now validates every manifest and reports all mismatches together,
-  and the Test workflow runs it. There is still no automatic bump tool, so a
-  packaged file change needs a manual version re-hash.
+- **~~Manifest version drift~~ (resolved 2026-12-10).** `pornone`, `pornhub` and
+  `someporn` had `version:` values that no longer matched the SHA-256 of their
+  manifest `files`, and the builder used to abort on the first one.
+  `build_release.py --check` validates every manifest and reports all mismatches
+  together; `tools/bump_manifest_versions.py` now recomputes them (writing
+  `version` and `date`, or `--check` to fail without writing) and has regression
+  tests. It keeps all-digit hashes as strings (PyYAML's default loader would
+  otherwise turn `00000000` into an integer). Run the bump tool after changing
+  packaged files, then `build_release.py --check` (the bump tool also checks
+  packages the builder excludes from releases).
 - **`docs/SUPPORTED-FEATURES.md` drifted silently.** The last committed matrix
   said 79 enabled / 62 yt-dlp / 76 Stash; the tree was at 82 / 64 / 81, and is
-  now 82 / 68 / 81 after the four new extractors. The generator has `--check`,
-  and the Test workflow fails when the file is stale; regenerate with
-  `python3 tools/build_feature_matrix.py`.
-- **`iporntv` is release-excluded but still in the tree.** It is not built or
-  deployed (see `tools/packages.toml`) and it never routes its result through
-  `_stash_result()`, so it fails the Stash output contract. The contract test
-  now skips it, but the package should either be deleted or brought back under
-  the shipped-scraper rules; a half-maintained package in the tree invites
-  accidental deployment.
-- **The dev host has no `python`/`pytest` on PATH.** `python3` is 3.13 but the
-  test dependencies from `AGENTS.md` are not installed system-wide, so
-  `python3 -m pytest` fails with `No module named pytest`. Until a venv is
-  standardised, run the suite as
-  `uv run --no-project --with pytest --with PyYAML --with requests --with lxml --with curl_cffi --with fastbencode --with yt-dlp python -m pytest -q`,
-  or add a documented `tools/test.sh`.
+  now 83 / 71 / 82 after the LoyalFans package, HGF-network extractors and
+  Faplane/VidZX performer actions. The generator has `--check`, and the Test
+  workflow fails when the file is stale; regenerate with
+  `python3 tools/build_feature_matrix.py`. The matrix is current as of the
+  2026-12-10 01:09 run.
+- **`iporntv` is now a normal published package (2026-12-10).** It was excluded
+  in both `[exclude] directories` and `[exclude] ids` since the initial tooling
+  commit with no recorded reason, while still being installed and tested
+  locally. It has been removed from those lists: the build, index and catalog
+  now include it, its script routes the Stash response through `_stash_result()`,
+  the output contract test covers it, and its manifest version is kept current.
+  `SUPPORTED-FEATURES.md` no longer labels it local-only.
+- **~~The dev host has no `python`/`pytest` on PATH~~ (resolved 2026-12-10).**
+  `tools/test.sh` selects `$XSCRAPE_TEST_PYTHON`, then the getdown virtualenv,
+  then `python3` with pytest, and finally falls back to
+  `uv run --no-project --with ...`. Use `./tools/test.sh` (it forwards pytest
+  arguments) instead of remembering the long `uv` command.
 - **The new-package burst needs a versioning pass.** Several manifests were
-  re-hashed in this session; run the bump/check tool over all packages before
-  the next release build to avoid another partial failure.
+  re-hashed during this work; `build_release.py --check` now passes for all
+  81 manifests. Re-run it before the next release build after any packaged
+  file changes.
 - **Vendored extractors now drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
   official extractors. The copies are the point (official adult extractors get
   removed), but a site-side fix in yt-dlp will not reach them automatically.
   Re-check the upstream files when a live extraction regresses and record the
-  upstream commit/date in the package README.
-- **No plugin-registry guard.** A single public `*IE` class with a missing or
-  non-string `_VALID_URL` breaks URL matching for unrelated extractors (the
-  TNAFlix base-class incident). Add a test that imports every
-  `*/yt_dlp_plugins/extractor/*.py` module and asserts each registered class
-  has a string/regex `_VALID_URL`, plus an `yt-dlp --simulate` smoke run over
-  one URL per package, so the next bad plugin fails in CI instead of during a
-  bulk scan.
+  upstream commit/date in the package README. The four audited copies
+  (Pornhub, RedTube, Eporner, TNAFlix) now name yt-dlp 2026.12.06 as their
+  upstream snapshot in their READMEs; add the same note when vendoring another
+  extractor.
+- **~~Live harness could not reach Stash with proxy env exported~~ (resolved
+  2026-12-10).** `tools/live_plugin_tests.py` used `urllib.request.urlopen`,
+  which honours `HTTP(S)_PROXY` and does not understand CIDR entries in
+  `NO_PROXY`, so `10.10.0.0/16` was ignored and GraphQL calls went through the
+  proxy (HTTP 403). The harness then reported every package as "scraper not
+  installed in Stash" even though `listScrapers` returned them. `graphql()` now
+  uses a proxy-free opener for the local Stash endpoint, and a regression test
+  covers it. A 2026-12-10 targeted run afterwards executed the Stash half of all
+  four checked packages.
+- **Case-variant duplicate scraper directories.** `BiGuysFuck`/`biguysfuck` and
+  `SugarDaddyPorn`/`sugardaddyporn` both existed under the Stash scrapers tree,
+  so Stash registered the same actions twice. `install-scrapers.sh` now prefers
+  an exact name match and removes the other case-variant directories (falling
+  back to `docker exec rm` for root-owned copies). The next deploy cleans the
+  two current duplicates.
+- **~~No plugin-registry guard.~~ (resolved)** A single public `*IE` class with
+  a missing or non-string `_VALID_URL` used to break URL matching for unrelated
+  extractors (the TNAFlix base-class incident).
+  `tools/tests/test_ytdlp_plugin_registry.py` now loads every plugin module and
+  checks the registered `_VALID_URL`, module classes and filename uniqueness,
+  and runs the merged tree through the yt-dlp CLI (`--load-info-json`, so the
+  check is offline and CI-safe) to prove every local class is registered. The
+  per-package live `yt-dlp --simulate` run already happens daily in
+  `tools/live_plugin_tests.py`; GitHub runners cannot reach these sites, so it
+  is not duplicated in CI. Note that on yt-dlp 2026.12.08 `--list-extractors`
+  runs before plugin loading and cannot be used as the registration check.
+- **`--plugin-dirs` does not isolate a plugin tree.** yt-dlp still loads the
+  user plugin directory (`~/.config/yt-dlp/plugins`) unless `XDG_CONFIG_HOME`
+  is redirected or `YTDLP_NO_PLUGINS=1` is set. Comparing a repo plugin against
+  upstream with only `--plugin-dirs` loaded a stale installed copy and produced
+  false failures (TNAFlix). Use a temporary `XDG_CONFIG_HOME` for repo-only
+  runs and `YTDLP_NO_PLUGINS=1` for the official extractor.
 
 ## Suggested order of work
 
-1. Re-scrape and apply performers/tags to the stale Pornhub scenes listed in
-   the 2026-12-09 recovery section.
-2. Add the plugin-registry guard test and a per-package `yt-dlp --simulate`
-   smoke run.
-3. Fix MyVidster long-title search cleanup (or drop `sceneByName`).
-4. Attribute `signal: killed` / EOF entries to a scraper in the collector.
-5. Run `./install-scrapers.sh` before triaging a live run and keep the daily
-   target set fresh.
-6. If Pornhub performer search starts failing repeatedly, extend the
-   `curl_cffi` fallback to the token/search path.
-7. Revisit xRedWap if another egress becomes available.
+1. Roll out the tag normalisation/title-casing helper to the remaining script
+   scrapers (Pornhub is done) and add a shared test for tag output.
+2. Audit the remaining `performerByURL` gaps and StepRoleplay `sceneByName`;
+   add only where the site exposes a real route/catalogue.
+3. Add the remaining high-value yt-dlp extractors (`SexyHub`, `ManyVids`)
+   where the site provides a usable media endpoint.
+4. Retest `iafd` once its origin stops returning HTTP 521.
+5. Extend the Pornhub `curl_cffi` fallback to the token/search path if the
+   performer-search warning recurs.
+6. Revisit xRedWap if another egress becomes available.
