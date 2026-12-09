@@ -11,26 +11,28 @@ Generated from the packages and manifests in this repository.
 | Aloha Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback). |
 | Aznude | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for aznude.com (HTML, relative dates and token-gated search). |
 | BDSMX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |
-| Beeg | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | Scene metadata for beeg.com (Externulls fact API). |
-| Bi Guys Fuck | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Local BiGuysFuck JSON scraper. |
-| BigVideo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search). |
+| Beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for beeg.com (Externulls fact API). |
+| Bi Guys Fuck | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for biguysfuck.com (HotGuysFuck network). |
+| BigVideo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search). |
 | Burning Angel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs). |
 | Darknessporn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for darknessporn.com (JSON-LD). |
-| DefineBabe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for definebabe.com (pure XPath, with an optional script alternative). |
+| DefineBabe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for definebabe.com (script based). |
 | DrTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for drtuber.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |
 | EastBoys | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for eastboys.com (JSON-LD). |
-| Eporner | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for eporner.com via the public Eporner API v2. |
+| Eporner | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for eporner.com via the public Eporner API v2. |
 | FamilyStrokes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for familystrokes.com (JSON-LD and site search). |
 | FapHouse | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
+| Faplane | — | ✓ | ✓ | ✓ | — | ✓ | — | — | — | Scene metadata for faplane.com (server-rendered JSON-LD and direct MP4). |
 | FapNado | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel). |
 | FetishShrine | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search). |
 | Fuxxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for fuxxx.com (JSON API based). |
-| Hot Guys Fuck | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for hotguysfuck.com (JSON API, with complete date handling and filename search). |
+| GayHDPorno | — | ✓ | ✓ | ✓ | — | ✓ | — | — | — | Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata). |
+| Hot Guys Fuck | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search). |
 | HQPorner | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for hqporner.com (HTML pages and partner players). |
-| IAFD | — | ✓ | ✓ | — | — | — | ✓ | — | ✓ | Group, scene and performer metadata for iafd.com. |
+| IAFD | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Group, scene and performer metadata for iafd.com. |
 | IcePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |
 | InPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for inporn.com (JSON API based). |
-| iPornTV | ✓ | — | — | — | — | — | — | — | — | yt-dlp extractor only; not published. |
+| iPornTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search). Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS. Not in the published release set. |
 | iXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | KePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for keporn.com (JSON API based). |
 | Kink | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: optional curl_cffi fallback; YAML uses useSurf impersonation. |
@@ -45,32 +47,33 @@ Generated from the packages and manifests in this repository.
 | PornDoe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for porndoe.com (JSON-LD, player API and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | PornFlip | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornflip.com (HTML pages, JSON-LD, HLS/DASH players). Stash: optional curl_cffi challenge fallback. |
 | PornHat | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornhat.com (schema.org JSON-LD). |
-| Pornhub | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Local Stash scraper for Pornhub. |
+| Pornhub | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Local Stash scraper for Pornhub. |
 | PornMegaload | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
-| PornTry | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for porntry.com (KVS-style pages, models, categories and search cards). |
+| PornTry | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
 | PornZog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornzog.com (HTML pages and partner players). |
-| PrivateHomeClips | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for privatehomeclips.com (KVS JSON API and search). |
-| PRNVIDS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for prnvids.com (VideoObject microdata and WordPress taxonomy). |
+| PrivateHomeClips | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for privatehomeclips.com (KVS JSON API and search). |
+| PRNVIDS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy). |
 | Qorno | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware). Stash: curl_cffi impersonation required behind Cloudflare. |
-| RedTube | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for redtube.com (JSON-LD). |
+| RedTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for redtube.com (JSON-LD). |
 | Rocco Siffredi Films | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for roccosiffredifilms.com (Next.js RSC and JSON-LD). |
-| Search Helper | — | — | — | — | — | — | — | — | — | Utility wrapper that strips images from sceneByName results; not published. |
 | Sexy Hub | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Local Stash scraper for Sexy Hub network sites using the AyloAPI helper. |
 | Some.Porn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for some.porn (JSON-LD, HTML and site search). |
+| StepRoleplay | ✓ | ✓ | ✓ | — | — | — | ✓ | ✓ | ✓ | Scene and performer metadata for steproleplay.com (VideoObject JSON-LD). |
 | Stiefmutter | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for stiefmutter.com (Aylo/YouPorn watch pages, player mediaDefinitions and site search). Stash: optional curl_cffi impersonation fallback. |
-| Sugar Daddy Porn | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Local SugarDaddyPorn JSON scraper. |
+| Sugar Daddy Porn | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network). |
 | Teen21 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for teen21.com (JSON API based). |
 | TeenTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards). |
 | TheFantazy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for thefantazy.com (Next.js JSON-LD + media API). |
-| Thumbzilla | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for thumbzilla.com (Pornhub network JSON-LD and HTML). |
-| TNAFlix | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tnaflix.com (JSON-LD). |
+| Thumbzilla | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML). |
+| TNAFlix | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tnaflix.com (JSON-LD). |
 | Torrent | — | ✓ | — | ✓ | ✓ | ✓ | — | — | — | Local Torrent helper. Utility helper for local torrent files; not published. |
 | TPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tporn.xxx (video pages, search cards, model pages). |
 | Tube BDSM | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for the tubebdsm.com aggregator. |
-| Txxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for txxx.com and txxx.tube (KVS JSON API and search). |
+| Txxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search). |
 | UAnal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for uanal.com (JSON API based). |
+| VidZX | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | — | — | Scene metadata for vidzx.org (server-rendered JSON-LD and direct MP4). |
 | VIP4K | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata and free trailer extraction for the VIP4K network. |
 | Vxxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for vxxx.com (JSON API based). |
 | WapBold | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for wapbold.com / wapbold.net (JSON-LD, XVideos embeds). |

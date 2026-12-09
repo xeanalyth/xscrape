@@ -22,25 +22,26 @@ Per-platform YT-DLP, Stash and query support is listed in
 
 | Class | Packages |
 | --- | ---: |
-| Aggregators | 51 |
+| Aggregators | 56 |
 | Studios | 9 |
 | Direct-to-Fan | 2 |
 | Utility | 3 |
-| **Total** | **65** |
+| **Total** | **70** |
 
 Local-only packages not counted above because they are not currently
-installed: `redtube` (Aggregator), `manporn` (Aggregator), `xredwap`
-(Aggregator), `xxxbunker` (Aggregator), `iporntv` (Aggregator, extractor
-only), `porn300` (Aggregator, disabled), `spankbang` (Aggregator,
-disabled). The `hotguysfuck-legacy`, `kink-legacy`, and
-`manyvids-legacy` packages are older copies of the Hot Guys Fuck, Kink,
-and ManyVids entries.
+installed: `manporn` (Aggregator), `xredwap` (Aggregator), `xxxbunker`
+(Aggregator), `porn300` (Aggregator, disabled), `spankbang` (Aggregator,
+disabled). The `hotguysfuck-legacy`, `kink-legacy`, and `manyvids-legacy`
+packages are older copies of the Hot Guys Fuck, Kink, and ManyVids entries.
+
+`iporntv` has a local Stash script scraper and yt-dlp extractor but is
+excluded from the published release set.
 
 ## Aggregators
 
 | Name | Stash ID |
 | --- | --- |
-| 01Tube (script) | `01tube-script` |
+| 01Tube | `01tube` |
 | 12MILF | `12milf` |
 | 3Movs | `3movs` |
 | Aloha Tube | `alohatube` |
@@ -54,11 +55,14 @@ and ManyVids entries.
 | DrTuber | `drtuber` |
 | Eporner | `eporner` |
 | Fapnado | `fapnado` |
+| Faplane | `faplane` |
 | FetishShrine | `fetishshrine` |
-| Fuxxx (script) | `fuxxx-script` |
+| Fuxxx | `fuxxx` |
+| GayHDPorno | `gayhdporno` |
 | HQPorner | `hqporner` |
 | IcePorn | `iceporn` |
 | InPorn | `inporn` |
+| iPornTV | `iporntv` |
 | iXXX | `ixxx` |
 | KePorn | `keporn` |
 | PimpBunny | `pimpbunny` |
@@ -72,6 +76,7 @@ and ManyVids entries.
 | PornZog | `pornzog` |
 | PrivateHomeClips | `privatehomeclips` |
 | Qorno | `qorno` |
+| RedTube | `redtube` |
 | SexVid | `sexvid` |
 | Some.Porn | `someporn` |
 | Stiefmutter | `stiefmutter` |
@@ -81,13 +86,14 @@ and ManyVids entries.
 | TPorn | `tporn` |
 | Tube BDSM | `tubebdsm` |
 | UAnal | `uanal` |
+| VidZX | `vidzx` |
 | Vikiporn | `vikiporn` |
 | Vxxx | `vxxx` |
 | WapBold | `wapbold` |
 | xcavy | `xcavy` |
 | Xfeed | `xfeed` |
 | xHamster | `xhamster` |
-| XNXX (script) | `xnxx-script` |
+| XNXX | `xnxx` |
 | Xozilla | `xozilla` |
 | XVideos | `xvideos` |
 | ZenPorn | `zenporn` |
@@ -118,7 +124,6 @@ and ManyVids entries.
 | Name | Stash ID |
 | --- | --- |
 | kvs | `kvs` |
-| search-helper | `search-helper` |
 | torrent | `torrent` |
 
 ## Edge cases
