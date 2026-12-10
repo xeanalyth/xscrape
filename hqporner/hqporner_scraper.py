@@ -55,7 +55,7 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-FLARESOLVERR_TIMEOUT = 60000
+FLARESOLVERR_TIMEOUT = 45000
 
 VIDEO_PATH_RE = re.compile(r"/hdporn/(\d+)(?:-[^/?#]+)?\.html", re.IGNORECASE)
 ACTRESS_PATH_RE = re.compile(r"/actress/([^/?#]+)")

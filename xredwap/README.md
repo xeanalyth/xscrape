@@ -45,6 +45,14 @@ Proxy order: `--proxy`, `XREDWAP_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY`. `NO_PROXY` is honoured for environment proxies. `curl` handles
 HTTP(S) and SOCKS proxies.
 
+FlareSolverr is used as a fallback for Cloudflare/403/429/503 responses. Set
+`XREDWAP_FLARESOLVERR_URL` or `FLARESOLVERR_URL` (default
+`http://flaresolverr:8191/v1`). When either variable is set explicitly, any
+request failure also falls back to FlareSolverr, which lets a solver with a
+different egress reach the site. FlareSolverr cannot fix the current
+`CONNECT 503`/direct-timeout block because the solver host cannot reach
+xredwap.com either.
+
 xredwap.com is unreachable from some networks and at times returned connection
 timeouts or proxy `CONNECT 503` during development. The parser was built and
 tested against recorded pages; it will work whenever the site is reachable from
@@ -64,3 +72,10 @@ Fixtures are recorded pages and tests never touch the network.
 - Search results provide duration and thumbnail, but the scene page is fetched
   for the full title and poster.
 - xRedWap is an adult site (18+). Respect its terms of service.
+
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors`, `/actresses`, `/stars` and `/channels`
+are not routes on the WAP/XVideo embed site, and scene pages expose no model
+links. The host also returns proxy CONNECT 503 / direct timeout, so no live
+performer index could be confirmed.

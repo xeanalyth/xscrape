@@ -29,7 +29,7 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-FLARESOLVERR_TIMEOUT = 30000
+FLARESOLVERR_TIMEOUT = 60000
 
 
 def _clean_text(value):

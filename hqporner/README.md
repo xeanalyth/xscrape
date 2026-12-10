@@ -1,0 +1,42 @@
+# HQPorner package
+
+Stash script scraper and yt-dlp extractor for `hqporner.com`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `hqporner.yml` | Stash script scraper. |
+| `hqporner_scraper.py` | Stash script scraper and standalone CLI. |
+| `yt_dlp_plugins/extractor/hqporner.py` | yt-dlp plugin (`HQPornerIE`). |
+| `manifest` | Stash package manifest. |
+| `tests/` | Offline unit tests and fixtures. |
+
+## Cloudflare / FlareSolverr
+
+HQPorner currently answers this egress with a Cloudflare `Just a moment...`
+challenge (HTTP 403). Both the Stash script and the yt-dlp plugin retry the
+page through FlareSolverr when the direct request is blocked or returns a
+challenge page.
+
+Configure it with `HQPORNER_FLARESOLVERR_URL` or `FLARESOLVERR_URL`. The
+default is `http://flaresolverr:8191/v1`, which resolves inside the Stash
+container. getdown runs on the host, so set `FLARESOLVERR_URL` to a host-
+reachable address (for example `http://10.10.8.9:8191/v1`) in its service
+environment.
+
+FlareSolverr is local and is always contacted without the external proxy. Its
+challenge solves are not always reliable: repeated HQPorner requests have
+timed out after 60-120 seconds until FlareSolverr is restarted. The Stash
+scraper caps its request at 45 seconds to stay inside Stash's 60-second
+scraper timeout; the yt-dlp plugin allows 120 seconds.
+
+## Proxy
+
+`hqporner.yml` runs the script, which honours `HQPORNER_PROXY`, then the
+standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables. `NO_PROXY` is
+honoured for environment proxies.
+
+## Tests
+
+The tests are offline and use recorded HTML fixtures.
