@@ -1,0 +1,94 @@
+name: BoyFriendTV
+
+# BoyFriendTV publishes schema.org VideoObject metadata and a Person profile
+# for each pornstar.  The site is age-gated for Australian and some other
+# egresses; see the README for the cookie/proxy options.
+
+sceneByURL:
+  - action: script
+    url:
+      - boyfriend.tv/videos/
+      - boyfriend.tv/embed/
+      - boyfriendtv.in/videos/
+      - boyfriendtv.in/embed/
+      - bftv.tv/videos/
+      - bftv.tv/embed/
+      - boyfriendtv.net/videos/
+      - boyfriendtv.org/videos/
+      - boyfriendtv.fun/videos/
+      - boyfriendfans.com/videos/
+      - boyfriendstar.com/videos/
+      - boyfriendfan.com/videos/
+    script:
+      - python3
+      - boyfriendtv_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - boyfriendtv_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - boyfriendtv_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - boyfriendtv_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - boyfriend.tv/pornstars/
+      - boyfriend.tv/creators/
+      - boyfriendtv.in/pornstars/
+      - boyfriendtv.in/creators/
+      - bftv.tv/pornstars/
+      - bftv.tv/creators/
+      - boyfriendtv.net/pornstars/
+      - boyfriendtv.org/pornstars/
+      - boyfriendfans.com/pornstars/
+      - boyfriendstar.com/pornstars/
+    script:
+      - python3
+      - boyfriendtv_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - boyfriendtv_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - boyfriendtv_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.boyfriend.tv/'

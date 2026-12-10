@@ -44,6 +44,13 @@ scene_url = "https://bangbros.com/video/11460843/creating-content-with-alana"
 search_query = "Creating Content With Alana"
 known_issue_stash = "Aylo catalogue returns code 2115 for BangBros release ids; upstream API no longer exposes this brand"
 
+[packages.boyfriendtv]
+scene_url = "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
+performer_url = "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
+search_query = "White Bull Destroys Black Boy Hole"
+known_issue_stash = "AU direct access hits the AgeVerif gate; the shared NL proxy gets Cloudflare 403; set BOYFRIENDTV_COOKIES from a verified session"
+known_issue_ytdlp = "AU direct access hits the AgeVerif gate; the shared NL proxy gets Cloudflare 403; use --cookies from a verified session"
+
 [packages.beeg]
 scene_url = "https://beeg.com/1277207756"
 search_query = "Czech teens licking each other"

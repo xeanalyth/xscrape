@@ -442,6 +442,19 @@ Verdicts:
 
 ## Added capabilities
 
+- **BoyFriendTV** is a new Stash package for `boyfriend.tv`,
+  `boyfriendtv.in` and its mirrors (`bftv.tv`, `boyfriendtv.net`,
+  `boyfriendtv.org`, `boyfriendtv.fun`, `boyfriendfans.com`,
+  `boyfriendstar.com`, `boyfriendfan.com`). Scene URL/name/fragment and
+  query-fragment actions read the schema.org `VideoObject` block for title,
+  tags, thumbnail, duration, upload date and performers; performer URL/name and
+  fragment actions read the `ProfilePage`/`Person` graph plus the info box for
+  height, eye/hair colour, ethnicity and circumcision. A local `BoyFriendTVIE`
+  yt-dlp plugin returns the signed MP4/HLS sources from the player. The site
+  age-gates Australian egresses through AgeVerif and Cloudflare-challenges the
+  shared NL proxy, so the live target is tracked as a known issue until a
+  verified `BOYFRIENDTV_COOKIES` session or a residential proxy is available;
+  offline parsing is covered by archived scene/performer/search fixtures.
 - **Faplane and VidZX performer support** now covers `/model/<slug>` pages with
   `performerByURL`, `performerByName` (slug lookup plus the
   `/api/v1/models?limit=200&sort=name` index) and `performerByFragment`. Fields:

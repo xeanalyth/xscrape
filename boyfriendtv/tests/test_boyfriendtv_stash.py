@@ -1,0 +1,106 @@
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+SCRAPER = Path(__file__).parents[1] / "boyfriendtv_scraper.py"
+SPEC = importlib.util.spec_from_file_location("boyfriendtv_scraper", SCRAPER)
+bf = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(bf)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://www.bftv.tv/videos/1001247/"
+    "stripped-and-fucked-raw-by-a-muscle-cop/"
+)
+PERFORMER_URL = "https://www.bftv.tv/pornstars/sean-duran-2045/"
+
+
+def fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_parse_scene():
+    scene = bf.parse_scene(fixture("scene.html"), SCENE_URL)
+    assert scene["title"] == "Stripped and Fucked raw by a Muscle cop"
+    assert scene["date"] == "2023-08-04"
+    assert scene["duration"] == 486
+    assert scene["image"].endswith(".mp4-full-5.jpg")
+    assert scene["performers"] == [{
+        "name": "Sean Duran",
+        "url": "https://www.bftv.tv/pornstars/sean-duran-2045/",
+    }]
+    tags = [tag["name"] for tag in scene["tags"]]
+    assert tags[:4] == ["Anal", "Big Cock", "Domination", "Fetish"]
+    assert "Tags" not in tags
+
+
+def test_parse_performer():
+    performer = bf.parse_performer(fixture("performer.html"), PERFORMER_URL)
+    assert performer["name"] == "Sean Duran"
+    assert performer["height"] == 178
+    assert performer["eye_color"] == "Blue"
+    assert performer["hair_color"] == "Shaved/Bald"
+    assert performer["circumcised"] is True
+    assert performer["image"].endswith("36945_200x300-320x480.jpg")
+    tags = [tag["name"] for tag in performer["tags"]]
+    assert "Bareback" in tags
+    assert "Tags" not in tags
+
+
+def test_parse_scene_list():
+    scenes = bf.parse_scene_list(fixture("search.html"), "https://www.bftv.tv")
+    assert scenes[0]["title"] == "Black dildo stretches white bussy"
+    assert scenes[0]["url"] == (
+        "https://www.bftv.tv/videos/1528169/black-dildo-stretches-white-bussy/")
+    assert scenes[0]["duration"] == 553
+
+
+def test_scene_search_uses_searchgate(monkeypatch):
+    seen = []
+
+    def fake_http(url, *args, **kwargs):
+        seen.append(url)
+        return fixture("search.html")
+
+    monkeypatch.setattr(bf, "http_text", fake_http)
+
+    bf.search_scenes("black dildo")
+
+    assert seen and "/searchgate/?q=black+dildo&contenttype=1" in seen[0]
+
+
+def test_gate_raises_clear_error(monkeypatch):
+    gate = (
+        "<html><body><h1>Age Verification is required</h1>"
+        "<script>ageRequired: true</script></body></html>"
+    )
+    monkeypatch.setattr(bf, "http_text", lambda *a, **k: gate)
+
+    with pytest.raises(bf.ScraperError, match="Age verification"):
+        bf.fetch_scene(SCENE_URL)
+
+
+def test_fragment_url_and_title(monkeypatch):
+    monkeypatch.setattr(bf, "fetch_scene", lambda url: {"title": "from url"})
+    assert bf._scene_from_fragment({"url": SCENE_URL}) == {"title": "from url"}
+
+    monkeypatch.setattr(
+        bf, "scene_for_title",
+        lambda title: None if title == "zzzz no match" else {"title": title})
+    assert bf._scene_from_fragment({"title": "Some Scene"}) == {
+        "title": "Some Scene"}
+
+    assert bf._scene_from_fragment({"title": "zzzz no match"}) == {}
+
+
+def test_performer_for_name_uses_search(monkeypatch):
+    monkeypatch.setattr(
+        bf, "search_performers",
+        lambda name, base=bf.BASE: [{"name": "Sean Duran", "url": PERFORMER_URL}])
+    monkeypatch.setattr(
+        bf, "fetch_performer",
+        lambda url: bf.parse_performer(fixture("performer.html"), url))
+
+    performer = bf.performer_for_name("Sean Duran")
+    assert performer["name"] == "Sean Duran"

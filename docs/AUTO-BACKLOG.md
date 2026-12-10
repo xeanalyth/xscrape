@@ -24,8 +24,9 @@ release ids), two xRedWap egress failures, two HQPorner Cloudflare failures and
 a transient 12milf HTTP 429; the skip is `steproleplay` yt-dlp (HLS CDN 404).
 
 That run predates the 2026-12-11 additions (YouPorn, PornoLab, YouJizz,
-Rule34Video, AnalVids, NastyClub, RealityLovers and the Faplane/VidZX performer
-work), so treat 107 as a stale coverage count until the next full run. The
+Rule34Video, AnalVids, NastyClub, RealityLovers, BoyFriendTV and the
+Faplane/VidZX performer work), so treat 107 as a stale coverage count until
+the next full run. The
 interactive-session noise from 2026-12-10/11 is either fixed or tracked below;
 the detailed history is in [AUTO-BACKLOG-ARCHIVE.md](AUTO-BACKLOG-ARCHIVE.md).
 

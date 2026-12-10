@@ -1,0 +1,22 @@
+id: boyfriendtv
+name: BoyFriendTV
+metadata:
+  description: Scene and performer metadata for boyfriend.tv / boyfriendtv.in and mirrors (JSON-LD; AU age verification needs a verified cookie).
+  performer_urls:
+  - boyfriend.tv/pornstars/
+  - boyfriend.tv/creators/
+  - boyfriendtv.in/pornstars/
+  - bftv.tv/pornstars/
+  scene_urls:
+  - boyfriend.tv/videos/
+  - boyfriend.tv/embed/
+  - boyfriendtv.in/videos/
+  - bftv.tv/videos/
+  - boyfriendtv.net/videos/
+version: 1c947fdc
+date: "2026-12-10 16:52:38"
+requires: []
+source_repository: ""
+files:
+- boyfriendtv.yml
+- boyfriendtv_scraper.py
