@@ -806,6 +806,14 @@ which Stash's `ScrapedMovie` struct rejects (`cannot unmarshal number into Go
 struct field ScrapedMovie.duration of type string`). `iafd.group_fragment()`
 now returns a string duration, omits performers and has a regression test.
 
+### Gallery scrape path now covered by the live suite (2026-12-11)
+
+`galleryByURL` is now scheduled alongside the scene/performer test, and the
+gallery target defaults to the scene URL when it matches the package's
+`gallery_urls` (Aylo galleries share the scene URL). `SexyHub` passed the new
+gallery test on `danejones.com/scene/4218491/...`. `yaml_url_patterns` also
+reports gallery patterns now, with a unit test.
+
 The HotGuysFuck-network extractors (`BiGuysFuck`, `SugarDaddyPorn`,
 `HotGuysFuck`) now exist and pass the live harness. `ManyVids` gained a
 vendored copy of the official extractor (2026.12.08 snapshot) and passes a

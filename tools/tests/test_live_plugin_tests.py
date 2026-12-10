@@ -43,6 +43,22 @@ def test_yaml_url_patterns_extracts_per_action_urls(tmp_path):
     assert patterns["group"] == []
 
 
+def test_yaml_url_patterns_extracts_gallery_urls(tmp_path):
+    if live.yaml is None:
+        pytest.skip("PyYAML is not installed")
+    path = tmp_path / "site.yml"
+    path.write_text(
+        "name: Test\n"
+        "galleryByURL:\n"
+        "  - action: script\n"
+        "    url:\n"
+        "      - example.com/scene/\n",
+        encoding="utf-8")
+    patterns = live.yaml_url_patterns(path)
+    assert patterns["gallery"] == ["example.com/scene/"]
+    assert patterns["scene"] == []
+
+
 def test_coverage_gaps_ignores_child_units_for_ytdlp_and_tests():
     packages = {
         "kvs": {

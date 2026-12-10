@@ -27,7 +27,7 @@ Generated from the packages and manifests in this repository.
 | FAKings | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages). |
 | FamilyStrokes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for familystrokes.com (JSON-LD and site search). |
 | FapHouse | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
-| Faplane | — | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | Scene metadata for faplane.com and performer profiles from the public model API (JSON-LD, direct MP4). |
+| Faplane | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4). |
 | FapNado | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel). |
 | FetishShrine | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search). |
 | Fuxxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for fuxxx.com (JSON API based). |
@@ -89,7 +89,7 @@ Generated from the packages and manifests in this repository.
 | Tube BDSM | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for the tubebdsm.com aggregator. |
 | Txxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search). |
 | UAnal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for uanal.com (JSON API based). |
-| VidZX | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | Scene metadata for vidzx.org and performer profiles from the public model API (JSON-LD, direct MP4). |
+| VidZX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene metadata for vidzx.org and performer profiles from the public model API (JSON, direct MP4). |
 | VIP4K | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | Scene and performer metadata and free trailer extraction for the VIP4K network (A-Z model index). |
 | Vxxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for vxxx.com (JSON API based). |
 | WapBold | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for wapbold.com / wapbold.net (JSON-LD, XVideos embeds). |

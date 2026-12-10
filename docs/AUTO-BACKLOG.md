@@ -355,34 +355,36 @@ because `~/getdown` is read-only for xscrape work. `install-scrapers.sh`
 therefore reloads only when plugin files actually changed and does not depend
 on `/api/status`.
 
-### Missing yt-dlp extractors
+### Missing yt-dlp extractors (audited 2026-12-11)
 
-These published packages still have no local yt-dlp extractor:
+The remaining packages without a local extractor fall into two groups; none
+is an open gap that a plugin can close today:
 
-- Aylo family (Stash scrapers only): `BangBros`, `Brazzers`, `CzechHunter`,
-  `GayWire`, `LetsDoeIt`, `Mofos`, `MyPervyFamily`, `RealityKings`,
-  `TouchMyWife`, `WhyNotBi`. BangBros is also blocked upstream by Aylo's
-  catalogue rejection.
-- Others: `SexyHub`, `NastyClub`, `RealityLovers`, `adultfilmindex`, `faplane`,
-  `gayhdporno`, `iafd`, `loyalfans`. NastyClub's public page exposes only the
-  `*_trailer1080.mp4` source; RealityLovers' API exposes only `trailerUrl`.
-  Both full videos are behind the network's members area.
+- **Member-gated media (no free full-video endpoint):** the Aylo family
+  (`BangBros`, `Brazzers`, `CzechHunter`, `GayWire`, `LetsDoeIt`, `Mofos`,
+  `MyPervyFamily`, `RealityKings`, `TouchMyWife`, `WhyNotBi`), `SexyHub`,
+  `NastyClub`, `RealityLovers` and `loyalfans`. SexyHub's Aylo API exposes
+  only `videos.mediabook` with `isMemberUnlocked: false`; NastyClub's public
+  page exposes only `*_trailer1080.mp4`; RealityLovers' API exposes only
+  `trailerUrl`. BangBros is additionally blocked by the Aylo catalogue
+  rejection above.
+- **Metadata-only or generic coverage:** `adultfilmindex` and `iafd` are
+  databases with no media; `faplane` and `gayhdporno` expose a direct MP4 that
+  yt-dlp's generic HTML5 extractor already resolves. On 2026-12-11 the faplane
+  sample resolved to the site's `source.mp4` (title, no duration/height), and
+  `gayhdporno.com` returned HTTP 500, so there was nothing to test.
 
-`kink`, `porntry` and `yousex` now ship extractors. PornTry downloads the
-page's 480p/720p `get_file` MP4s. YouSex reads the site's embedded-player
-configuration and resolves the XVideos HLS variants (360p/480p/720p) and MP4;
-the old sample scene pointing at a removed XVideos source was replaced with a
-working target. Kink exposes only the 1080p SFW trailer to signed-out
-sessions, so its extractor emits the trailer and warns that the full scene
-needs a membership; entitled `video.sources` are used when member cookies are
-supplied. This is the same paywall that rules out SexyHub, but the Kink page
-still has a free 67 MB trailer, so the trailer-only extractor is kept.
+`kink`, `porntry` and `yousex` ship extractors. PornTry downloads the page's
+480p/720p `get_file` MP4s. YouSex reads the site's embedded-player
+configuration and resolves the XVideos HLS variants (360p/480p/720p) and MP4.
+Kink exposes only the 1080p SFW trailer to signed-out sessions, so its
+extractor emits the trailer and warns that the full scene needs a membership;
+entitled `video.sources` are used when member cookies are supplied.
 
-SexyHub was audited and is ruled out: its Aylo API response exposes only the
-public `mediabook` trailer (`videos.mediabook`, `isMemberUnlocked: false`) and
-the player config contains trailer qualities only. There is no free full-video
-endpoint to vend, so it stays without an extractor unless member cookies are
-supported.
+YouPorn needs no local plugin: the bundled extractor was verified on
+2026-12-11. A small `faplane` plugin could add duration/title/thumbnail on top
+of the generic result, but it is deferred while the metadata scraper is being
+revised; it is not a download blocker.
 
 ### Performer catalogue audit (completed 2026-12-10)
 
@@ -432,15 +434,12 @@ unavailable there.
 
 ### Gallery coverage
 
-`tools/live_plugin_tests.py` now always runs a `groupByURL` test when a
-package declares one, in addition to its scene/performer test, so the group
-path is exercised for `adultfilmindex`, `iafd` and `pornolab` (verified
-2026-12-11). The first run found that IAFD's group output emitted an integer
-`duration` and a `performers` list, which Stash's `ScrapedMovie` rejects;
-`group_fragment()` now returns a string duration and no performers, with a
-regression test. Gallery actions are still untested and `SexyHub` is the only
-package that declares them; add a gallery test to the harness once a live
-target exists.
+`tools/live_plugin_tests.py` now exercises `galleryByURL` in addition to the
+package's scene/performer test, and derives the gallery target from the scene
+URL when it matches the package's `gallery_urls` (Aylo galleries share the
+scene URL). `SexyHub` is the only package with gallery actions; it passed the
+new gallery test on 2026-12-11 (`danejones.com/scene/4218491/...`). Group
+coverage is likewise active for `adultfilmindex`, `iafd` and `pornolab`.
 
 ### Scrape Orchestrator apply can use a stale preview
 
@@ -673,14 +672,17 @@ are recorded here so they are not lost.
 
 ## Suggested order of work
 
-1. The performer catalogue audit is complete (see above). The only remaining
-   performer gap is scene-to-performer attachment for `faplane` and `vidzx`,
-   where the scene pages do not link models.
-2. Add yt-dlp extractors for the remaining published packages where a free
-   media endpoint exists (`adultfilmindex`, `iafd`). SexyHub is member-gated
-   (trailer only) and ruled out; `kink`, `porntry`, `yousex` and
-   `rule34video` are done.
-3. Exercise Stash's group scrape path and add group actions where the API is
-   confirmed.
+1. Add a gallery test to the live harness (`galleryByURL` has no target
+   resolver yet) so SexyHub's gallery actions are exercised; the group path is
+   now covered for `adultfilmindex`, `iafd` and `pornolab`.
+2. The remaining performer gap is scene-to-performer attachment for `faplane`
+   and `vidzx`, where the scene pages do not link models.
+3. Optional: a dedicated `faplane` yt-dlp plugin for duration/title/thumbnail
+   on top of the working generic HTML5 result, once its metadata scraper
+   revision settles. Re-check `gayhdporno` (HTTP 500 on 2026-12-11) before
+   deciding there.
 4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
    catalogue) if a working route, cookie or upstream fix becomes available.
+5. Re-check the getdown stale-listener fix upstream; the Scrape Orchestrator
+   stale-preview item needs a change in the installed plugin, which is not
+   part of this repository.

@@ -139,6 +139,17 @@ query($url: String!) {
 }
 """
 
+GALLERY_URL_QUERY = """
+query($url: String!) {
+  scrapeGalleryURL(url: $url) {
+    title
+    date
+    urls
+    details
+  }
+}
+"""
+
 SCENE_SEARCH_QUERY = """
 query($id: ID!, $q: String!) {
   scrapeSingleScene(source: {scraper_id: $id}, input: {query: $q}) {
@@ -345,6 +356,7 @@ def discover_packages() -> Dict[str, Dict[str, Any]]:
             "scene_patterns": list(metadata.get("scene_urls") or []),
             "performer_patterns": list(metadata.get("performer_urls") or []),
             "group_patterns": list(metadata.get("group_urls") or []),
+            "gallery_patterns": list(metadata.get("gallery_urls") or []),
             "actions": parse_actions(directory),
             "has_ytdlp": ytdlp,
             "has_tests": (directory / "tests").is_dir(),
@@ -490,6 +502,7 @@ def resolve_targets(package: Dict[str, Any], overrides: Dict[str, Any],
         "ytdlp_url": overrides.get("ytdlp_url"),
         "search_query": overrides.get("search_query"),
         "performer_name": overrides.get("performer_name"),
+        "gallery_url": overrides.get("gallery_url"),
     }
 
     def resolve(kind: str, patterns: List[str], key: str) -> None:
@@ -519,6 +532,16 @@ def resolve_targets(package: Dict[str, Any], overrides: Dict[str, Any],
         resolve("performer", package["performer_patterns"], "performer_url")
     if "groupByURL" in actions and package["group_patterns"]:
         resolve("group", package["group_patterns"], "group_url")
+    if "galleryByURL" in actions:
+        # Gallery URLs on the Aylo network are scene URLs, so the scene target
+        # doubles as the gallery target when its pattern matches.
+        if not resolved["gallery_url"] and resolved.get("scene_url"):
+            scene_url = resolved["scene_url"]
+            if any(pattern.lower() in scene_url.lower()
+                   for pattern in package["gallery_patterns"]):
+                resolved["gallery_url"] = scene_url
+                resolved["gallery_url_source"] = resolved.get(
+                    "scene_url_source", "scene target")
 
     search_actions = {
         "sceneByName", "sceneByQueryFragment", "sceneByFragment"}
@@ -665,6 +688,29 @@ def stash_group_url_test(graphql_url: str, url: str,
             "studio": (group.get("studio") or {}).get("name"),
             "front_image": (group.get("front_image") or "")[:120]
             if group.get("front_image") else None,
+        },
+    }
+
+
+def stash_gallery_url_test(graphql_url: str, url: str,
+                           timeout: float) -> Dict[str, Any]:
+    """Exercise Stash's gallery URL router (the real galleryByURL path)."""
+    started = time.monotonic()
+    result = graphql(graphql_url, GALLERY_URL_QUERY, {"url": url}, timeout)
+    elapsed = time.monotonic() - started
+    gallery = (result.get("data") or {}).get("scrapeGalleryURL")
+    real = bool(gallery and (gallery.get("title") or gallery.get("urls")))
+    errors = result.get("errors") or []
+    return {
+        "status": "pass" if real else "fail",
+        "seconds": round(elapsed, 2),
+        "target": url,
+        "error": errors[0].get("message") if errors else (
+            "" if real else "no gallery result"),
+        "top": None if not real else {
+            "title": gallery.get("title"),
+            "date": gallery.get("date"),
+            "urls": gallery.get("urls"),
         },
     }
 
@@ -1189,6 +1235,16 @@ def main(argv: Optional[List[str]] = None) -> int:
                             "scraper_id": scraper_id,
                             "known_issue": overrides.get("known_issue_stash"),
                         })
+                    if (test["kind"] != "gallery"
+                            and "galleryByURL" in package["actions"]
+                            and targets.get("gallery_url")):
+                        tasks.append({
+                            "package": pid, "type": "stash",
+                            "kind": "gallery",
+                            "url": targets["gallery_url"],
+                            "scraper_id": scraper_id,
+                            "known_issue": overrides.get("known_issue_stash"),
+                        })
 
         if args.kind in {"all", "ytdlp"} and package["has_ytdlp"]:
             url = targets.get("ytdlp_url")
@@ -1244,6 +1300,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     stash_timeout)
             elif task["kind"] == "group":
                 result = stash_group_url_test(
+                    args.graphql, task["url"], stash_timeout)
+            elif task["kind"] == "gallery":
+                result = stash_gallery_url_test(
                     args.graphql, task["url"], stash_timeout)
             else:
                 result = {
