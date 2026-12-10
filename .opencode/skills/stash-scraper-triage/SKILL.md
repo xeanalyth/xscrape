@@ -212,7 +212,8 @@ runs it recurred in, and whether the installed copy matches the tree.
 
 ## Step 5 — Update `docs/PLUGIN-ENHANCEMENTS.md`
 
-Make a focused edit, not a rewrite.
+Make a focused edit, not a rewrite. The backlog keeps only open items; resolved
+entries move to `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` (see step 3).
 
 1. **Refresh the header status paragraph.** It starts with
    "Latest full run (...)". Update the timestamp, counters and package count
@@ -242,9 +243,11 @@ Make a focused edit, not a rewrite.
    ```
 
    If an entry exists, extend it with the new evidence instead of adding a
-   second bullet. If it is fixed, strike through the heading or bullet and add
-   a short `(resolved YYYY-MM-DD)` note; update or remove the corresponding
-   known-issue entry only when the user asked for fixes.
+   second bullet. If it is fixed, move the entry to
+   `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` under a dated heading (or strike it
+   through and add a short `(resolved YYYY-MM-DD)` note when the user asked to
+   keep it inline); update or remove the corresponding known-issue entry only
+   when the user asked for fixes.
 
 4. **Keep pending actions explicit.** A failure entry should say what to do
    next: refresh target, deploy, add fixture, extend impersonation, clean
