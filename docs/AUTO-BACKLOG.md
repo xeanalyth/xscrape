@@ -26,6 +26,14 @@ of the FlareSolverr fallbacks and the Aylo-family/performer work, so the
 installed scraper and plugin trees match the working copy. No unexpected
 package failure is currently open.
 
+The scheduled 04:17 run (97 package/site tests) reported two Pornhub/PRNvids
+embed 403s; both passed in the 16:04 run, confirming the documented transient
+egress behaviour rather than a regression. The 00:55 pre-dawn failures
+(`fuxxx`, `iafd`, `kvs/sleazyneasy`, `pornslash`, `pornzog`, `stiefmutter`,
+`zenporn`) also all pass in the 16:04 run. One tooling caveat: the running log
+collector started before the attribution change, so unattributed script EOFs
+can still appear until it is restarted (see Repository and tooling findings).
+
 ## Live failures to fix
 
 No unexpected package failure is open as of the 2026-12-10 16:04:16 full run.
@@ -317,8 +325,21 @@ are recorded here so they are not lost.
   a per-video/CDN egress failure; retry before changing the extractor.
 - **Stash queue backlog** produces long `Stash busy ... backing off` stretches
   during bulk scans. This is throughput, not an error.
+- **Darknessporn origin `521`** was returned twice on 2026-12-10 (20:28, 20:31)
+  for library search URLs, while the 16:04 live test passed. Cloudflare reports
+  `521` when the origin is down; retry before treating it as a scraper bug.
 
 ## Repository and tooling findings
+
+- **Log collector runs stale code indefinitely.** `tools/scraper_logs.py start`
+  refuses to launch when a collector is already alive, so a long-running
+  follow process never picks up code changes. The current collector
+  (pid 2672968) started 2026-12-08 03:02, before the 2026-12-10 01:52
+  attribution change; the six `could not unmarshal json from script output:
+  EOF` events at 16:30-20:31 carry no `attribution` object. Restart the
+  collector after tooling changes (or make `start` compare the running and
+  on-disk code and restart on drift) so the "Unattributed script EOF" fix
+  actually runs. This is why those EOFs still show an unknown scraper.
 
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
