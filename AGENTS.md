@@ -117,6 +117,13 @@ site. If a bundled extractor covers it, test it against a real URL first: when
 it works, rely on it; when it fails, adopt it too as a local plugin and record
 the upstream snapshot in the package README.
 
+Not everything unsupported is backlog work. If a site's media is paid or behind
+a membership, or Stash has no action the site can satisfy, record the limitation
+in the package manifest description/README (the manifest description feeds the
+Notes column in `docs/SUPPORTED-FEATURES.md`) and move on. Do not keep a backlog
+entry for a permanent limitation such as "no extractor because the video is
+paywalled".
+
 ## Development environment
 
 - This host is in Australia and is also the Docker host for Stash. The local
@@ -315,7 +322,9 @@ Record any enhancement, non-urgent fix or deferred cleanup discovered during
 triage in `docs/AUTO-BACKLOG.md` before moving on, so it is not lost
 between runs. A failure that comes from a community scraper is adopted as an
 xscrape package rather than patched; see
-[Community scraper adoption](#community-scraper-adoption).
+[Community scraper adoption](#community-scraper-adoption). Permanent
+limitations (paywalled media, a feature the site cannot provide) are recorded
+in the package notes and `docs/SUPPORTED-FEATURES.md`, not in the backlog.
 
 The summary also flags community scraper YAMLs that share a filename stem with
 an xscrape package. Those duplicates can shadow the local scraper in Stash; move

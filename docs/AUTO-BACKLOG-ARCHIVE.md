@@ -1027,3 +1027,196 @@ those are not covered by the collection test.
   upstream with only `--plugin-dirs` loaded a stale installed copy and produced
   false failures (TNAFlix). Use a temporary `XDG_CONFIG_HOME` for repo-only
   runs and `YTDLP_NO_PLUGINS=1` for the official extractor.
+
+## Package additions moved out of the open backlog (2026-12-11)
+
+### YouJizz package (2026-12-11)
+
+New first-party script package for `youjizz.com` (the site had no Stash
+scraper at all, local or community). Scene URL/name/fragment/query-fragment
+actions read the schema.org `VideoObject` block for title, date, duration and
+thumbnail and the `div.tag-list` for tags. `/videos/embed/<id>` URLs, including
+bare ids in filenames, are resolved through the embedded title and the site
+search.
+
+YouJizz no longer exposes usable performer profiles (`/pornstars` renders an
+empty directory and scene pages do not link models), and scene pages carry no
+studio, group or gallery fields, so only scene actions are declared. There is
+also no `Thumbnail`/duration gap: both come from the JSON-LD.
+
+yt-dlp's bundled `YouJizzIE` handles media (`--simulate` returned 720p), so no
+local plugin is shipped. Verified 2026-12-11 through GraphQL for
+`scrapeSceneURL`, `scrapeSingleScene` by title, an embed-URL fragment and a
+miss, plus `live_plugin_tests.py`; offline tests: `youjizz/tests`.
+
+### YouPorn package (2026-12-11)
+
+Adopted the community `YouPorn` scraper as a first-party script package. It
+replaces the XPath YAML that declared `sceneByQueryFragment` with
+`queryURL: "{url}"` (the literal `%7Burl%7D` failure) and adds capabilities the
+community copy never had: scene URL/name/fragment/query-fragment with a title
+search, and performer URL/name/fragment actions with biography fields.
+
+Scenes read the schema.org `VideoObject`/`ImageObject` graph for title,
+details, date, duration and image, plus the categories wrapper for studio,
+cast and tags. Performers read the `li.info-stat` pairs (aliases, birthdate,
+birth place, ethnicity, hair, measurements, height in cm, weight, tattoos,
+career length) and the avatar. A miss returns `{}`.
+
+No local yt-dlp plugin: the bundled `YouPorn` extractor was tested with
+`YTDLP_NO_PLUGINS=1` on the sample target (720 s, 720p) and works. The
+community directory was moved to `/root/.stash/scrapers-disabled/YouPorn` and
+the index reloaded. Verified 2026-12-11 through GraphQL for `scrapeSceneURL`,
+`scrapeSingleScene` by title, `scrapePerformerURL` and
+`scrapeSinglePerformer`, plus `live_plugin_tests.py`; offline tests:
+`youporn/tests`.
+
+### PornoLab package (2026-12-11)
+
+Adopted the community `pornolab` script as a first-party package with explicit
+`--stash` operations. It covers scene URL/fragment/query-fragment and
+`groupByURL`, returns `{}` on a miss, and parses the Russian label/value post
+fields (title, description, year, duration, studio, code, director, site URLs,
+genre, cast) with shared tag normalisation.
+
+The tracker has no performer pages and its search needs a logged-in session,
+so no performer or name actions are declared, and title-only fragments return
+`{}`. There is no free media endpoint (release content is behind tracker
+downloads), so no yt-dlp extractor is shipped. The community directory was
+moved to `/root/.stash/scrapers-disabled/pornolab` and the index reloaded.
+
+Verified 2026-12-11 through GraphQL (`scrapeSceneURL`, `scrapeSingleScene`,
+`scrapeGroupURL`) and `live_plugin_tests.py`; group output is a `ScrapedMovie`
+with a string duration. Offline tests: `pornolab/tests`.
+
+### AnalVids / PissVids / BustyWorld package (2026-12-11)
+
+Adopted the abandoned community `AnalVids` scraper as a first-party xscrape
+package. The rewrite covers `analvids.com`, `pissvids.com` and
+`bustyworld.com` with scene URL/name/fragment/query-fragment scraping,
+performer URL/name/fragment scraping, normalised tags, production-code
+extraction and a direct-MP4 yt-dlp extractor.
+
+The old community copy only declared `sceneByFragment`; Stash's
+`scrapeSingleScene` reads `sceneByQueryFragment`, so it failed with
+`scraper operation not supported` even though `listScrapers` reported
+`FRAGMENT`. The package now declares both. The community directory was moved
+to `/root/.stash/scrapers-disabled/AnalVids` (outside the scrapers tree) and
+the scraper index reloaded, leaving a single `analvids` entry with
+`FRAGMENT`, `NAME` and `URL`.
+
+Verified 2026-12-11 through GraphQL (`scrapeSingleScene` by title, by URL and
+`scrapeSinglePerformer`) plus `yt-dlp --simulate` for all three hosts. Offline
+tests: `analvids/tests`.
+
+### Nasty Club package (2026-12-11)
+
+Adopted the community `NastyClub` scraper as a first-party script package
+covering `nastyclub.com`/`nasty.club`, `bangvan.com`, `cuckold.xxx`,
+`homemade.xxx`, `mature.club` and `pickup.club`. It implements scene URL,
+name, fragment and query-fragment actions, resolves the channel studio from
+the per-channel CSV feeds, and falls back to the scene page when a scene has
+left the feed. Tags go through `xscrape_common.tags`; the fragment miss path
+returns `{}`, so it no longer triggers the Stash null-output panic.
+
+The community directory was moved to
+`/root/.stash/.community-backup/NastyClub` (and copied to
+`.community-backup/NastyClub` in this repository) before the scraper index was
+reloaded. Verified 2026-12-11 through GraphQL by URL and title and via
+`live_plugin_tests.py`; offline tests: `nastyclub/tests`.
+
+### RealityLovers package (2026-12-11)
+
+Adopted the community `RealityLovers` scraper as a first-party script package
+covering `realitylovers.com`, `playgirlstories.com`, `tsvirtuallovers.com` and
+`wearecrazy.com`. It adds performer name and fragment search on top of the
+community package's performer URL action, uses the shared engine JSON API for
+scene and actor details, normalises tags and returns `{}` on a fragment miss.
+
+The community directory was moved to
+`/root/.stash/.community-backup/RealityLovers` (and copied to
+`.community-backup/RealityLovers` in this repository). Verified 2026-12-11 by
+URL and title for scenes, by URL and name for performers, and via
+`live_plugin_tests.py`; offline tests: `realitylovers/tests`. Height and weight
+are emitted as strings because Stash's `ScrapedPerformer` struct requires
+strings for those fields. During the 00:43-00:44 install window Stash logged
+the old community path as missing and one numeric `ScrapedPerformer.height`
+error under the lowercase `realitylovers` id; the installed and working-tree
+package cast both fields to strings and post-reload GraphQL checks passed.
+Treat those lines as the pre-reload community copy unless they recur.
+
+### Rule34Video package (2026-12-11)
+
+Adopted the community `Rule34Video` scraper as a first-party script package
+covering scene URL/name/fragment/query-fragment and artist URL/name/fragment
+actions. It reads the redesigned KVS `flashvars` object first (media URLs,
+categories, tags, models, preview, duration and date), keeps the old
+`.col`/JSON-LD markup as a fallback, filters download-link noise out of tags,
+and returns `{}` on a fragment miss.
+
+The site is behind DDoS-Guard. The package accepts a browser cookie header
+through `RULE34VIDEO_COOKIES`/`RULE34VIDEO_COOKIE` and an optional
+`RULE34VIDEO_FLARESOLVERR_URL`/`FLARESOLVERR_URL`. The reported live URL works
+through the configured proxy; scene, search, fragment and artist actions were
+verified with the real page.
+
+A local yt-dlp plugin replaces the bundled extractor's pre-redesign parser: it
+reads `video_url`/`video_alt_url*` from `flashvars`, keeps the download links
+as a deduplicated fallback, and adds Referer/Origin headers. `yt-dlp
+--simulate` on the sample resolves 360p/480p/720p/1080p MP4s. Offline tests:
+`rule34video/tests`.
+
+
+### Performer catalogue audit (completed 2026-12-10)
+
+The eleven packages below were audited for performer routes and indexes. This
+closes the "missing performer support" item; do not re-audit these sites unless
+their markup changes.
+
+Implemented:
+
+- `aznude` now has `performerByURL`, `performerByName` and
+  `performerByFragment`. Celebrity pages live at
+  `/view/celeb/<letter>/<slug>.html` and are browsable at `/browse/celebs/`.
+  The public search JSON also returns birthday, country, ethnicity, hair and
+  alias fields for name lookups.
+- `vip4k` now has `performerByName` and `performerByFragment`. `/en/models/name`
+  is a paginated A-Z model index with names and photos; cards link to the
+  signup form, so there is no `performerByURL`.
+- `xxxbunker` now has `performerByName` and `performerByFragment`. The
+  `/pornstars` A-Z index supplies names and photos; each entry links to a
+  `/search/<name>` video listing, not a profile, so there is no
+  `performerByURL`. Proxied requests can hit a reCAPTCHA traffic-verification
+  page, which the scraper reports as an error.
+
+Ruled out (no performer catalogue):
+
+- `alohatube`: `/pornstar.html`, `/new/pornstar` and `/top/<n>/pornstar` are
+  video tag listings; cards redirect to partner sites.
+- `myvidster`: `/pornstars`, `/models`, `/actors` and `/stars` are
+  tag/collection pages on a bookmarking service.
+- `teentuber`: performer/channel routes return 404/410 and scenes have no cast
+  links.
+- `thefantazy`: `/pornstars`, `/models`, `/actors`, `/actresses` and `/stars`
+  return 404; `/channels` lists studios/content channels only.
+- `wapbold`: model/performer routes return 404 on both `.com` and `.net`; it
+  aggregates XVideos embeds.
+- `xfeed`: `/pornstars`, `/models`, `/actors`, `/actresses` and `/stars` are
+  video tag listings; `/pornstar/<name>` and similar paths return an empty
+  generic listing. Scenes expose only uploader nickname and tags.
+- `xredwap`: no performer routes, and the host currently returns proxy CONNECT
+  503 / direct timeout.
+- `yousex`: performer routes return 404; the site only links out to
+  third-party pornstar directories.
+
+`faplane` and `vidzx` now resolve scene performers as a best-effort side effect
+of their script scene actions (2026-12-11). Neither site publishes an explicit
+scene-to-model link, and the video API's `performers` list is always empty, so
+the scraper extracts model names from the scene title/description and attaches
+them only when `/api/v1/models/<slug>` returns an exact name match. Faplane
+descriptions usually name the talent, so about half of sampled scenes attach
+performers. VidZX titles and descriptions are anonymised, so attachment almost
+never fires there; its explicit performer actions still work. A verified
+scene-to-model relation is not available from either site.
+
+
