@@ -1,7 +1,7 @@
-# Plugin enhancement backlog — archive
+# Auto backlog — archive
 
-Historical record pruned out of [PLUGIN-ENHANCEMENTS.md](PLUGIN-ENHANCEMENTS.md)
-on 2026-12-10. Open items live in the backlog document; this file keeps the
+Historical record pruned out of [AUTO-BACKLOG.md](AUTO-BACKLOG.md)
+on 2026-12-10. Open items live in the auto backlog; this file keeps the
 resolved incidents, run history, yt-dlp audits and capability changelog so they
 stay searchable. Nothing here is an active task unless the backlog links to it.
 

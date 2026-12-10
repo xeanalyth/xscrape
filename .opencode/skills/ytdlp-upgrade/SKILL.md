@@ -1,6 +1,6 @@
 ---
 name: yt-dlp Upgrade Audit
-description: Upgrade yt-dlp in the getdown virtualenv, diff official extractors between releases, map changes to xscrape packages, and record relevant findings in docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md.
+description: Upgrade yt-dlp in the getdown virtualenv, diff official extractors between releases, map changes to xscrape packages, and record relevant findings in docs/AUTO-BACKLOG-ARCHIVE.md.
 ---
 
 # yt-dlp upgrade audit
@@ -11,7 +11,7 @@ plugin or Stash scraper.
 
 The deliverable is: the getdown venv on the requested yt-dlp version, a
 reviewable extractor delta, and a dated update to
-`docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` when anything is relevant.
+`docs/AUTO-BACKLOG-ARCHIVE.md` when anything is relevant.
 
 ## Ground rules
 
@@ -159,7 +159,7 @@ Assess the impact:
 - **Unrelated site or removed extractor** — ignore, but note it in the audit if
   it is surprising.
 
-## Step 4 — Update `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md`
+## Step 4 — Update `docs/AUTO-BACKLOG-ARCHIVE.md`
 
 Audits are historical, so they go in the archive, not the open backlog.
 
@@ -231,10 +231,10 @@ python3 -m py_compile \
   .opencode/skills/ytdlp-upgrade/scripts/upgrade_ytdlp.py \
   .opencode/skills/ytdlp-upgrade/scripts/extractor_diff.py
 git diff --stat
-git status --short .opencode/skills/ytdlp-upgrade docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md
+git status --short .opencode/skills/ytdlp-upgrade docs/AUTO-BACKLOG-ARCHIVE.md
 ```
 
-Only the skill files and `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` should be modified in
+Only the skill files and `docs/AUTO-BACKLOG-ARCHIVE.md` should be modified in
 the repository. `~/getdown` changes are limited to the venv installation.
 
 ## Final report to the user
@@ -245,5 +245,5 @@ Summarise:
 - whether getdown was reloaded, deferred, or still needs a restart;
 - counts and names of extractor changes;
 - any xscrape package affected and the action taken;
-- what was written to `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md`;
+- what was written to `docs/AUTO-BACKLOG-ARCHIVE.md`;
 - anything pending (live retest, re-vendoring, rollback to stable).

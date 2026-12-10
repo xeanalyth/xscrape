@@ -279,11 +279,11 @@ python3 tools/live_plugin_tests.py --dry-run
 Results go to `logs/live-tests/<timestamp>/` (`results.jsonl`, `summary.md`,
 `status.json`), with `logs/live-tests/latest` pointing at the newest run. Cron
 runs it daily at 04:17 under `flock`. See `docs/LIVE-TEST-PLAN.md` for target
-selection, triage and maintenance, and `docs/PLUGIN-ENHANCEMENTS.md` for the
+selection, triage and maintenance, and `docs/AUTO-BACKLOG.md` for the
 current failure triage and capability backlog.
 
 Record any enhancement, non-urgent fix or deferred cleanup discovered during
-triage in `docs/PLUGIN-ENHANCEMENTS.md` before moving on, so it is not lost
+triage in `docs/AUTO-BACKLOG.md` before moving on, so it is not lost
 between runs.
 
 The summary also flags community scraper YAMLs that share a filename stem with

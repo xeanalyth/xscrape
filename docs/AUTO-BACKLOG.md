@@ -1,4 +1,4 @@
-# Plugin enhancement backlog
+# Auto backlog
 
 This is the living output of the daily live test plan. It records failures that
 are not just stale test data, plus capability gaps that would make the
@@ -6,7 +6,7 @@ collection more useful in normal Stash and yt-dlp use.
 
 Only open items belong here. Resolved incidents, run history, the yt-dlp
 extractor audits and the capability changelog live in
-[PLUGIN-ENHANCEMENTS-ARCHIVE.md](PLUGIN-ENHANCEMENTS-ARCHIVE.md); move an item
+[AUTO-BACKLOG-ARCHIVE.md](AUTO-BACKLOG-ARCHIVE.md); move an item
 there once it is fixed and verified.
 
 The authoritative run data is the newest **complete full run** under

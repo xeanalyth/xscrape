@@ -1,16 +1,16 @@
 ---
 name: Stash Scraper Log Triage
-description: Scan xscrape's flock-guarded cron output and Stash/getdown scraper logs, triage failures, and update docs/PLUGIN-ENHANCEMENTS.md.
+description: Scan xscrape's flock-guarded cron output and Stash/getdown scraper logs, triage failures, and update docs/AUTO-BACKLOG.md.
 ---
 
 # Stash scraper log triage
 
 Use this skill when asked to review recent scraper output, triage daily live
-tests or Stash/getdown logs, or refresh `docs/PLUGIN-ENHANCEMENTS.md`.
+tests or Stash/getdown logs, or refresh `docs/AUTO-BACKLOG.md`.
 
 The job is **read-only analysis first**. Do not change scraper code, targets or
 Stash data unless the user separately asks for fixes. The deliverable is an
-evidence-based update to `docs/PLUGIN-ENHANCEMENTS.md`.
+evidence-based update to `docs/AUTO-BACKLOG.md`.
 
 ## Ground rules
 
@@ -25,7 +25,7 @@ evidence-based update to `docs/PLUGIN-ENHANCEMENTS.md`.
 - `~/getdown` and `~/orchestrator` are read-only reference trees. Never edit,
   move or delete files there.
 - `logs/` is gitignored. Read it freely, but never add it to git. Only
-  `docs/PLUGIN-ENHANCEMENTS.md` should be modified by this skill.
+  `docs/AUTO-BACKLOG.md` should be modified by this skill.
 - Deploy first, then triage. The daily harness drives the scrapers installed in
   `/data/stash/config/scrapers/xscrape/`, not the working tree. If the working
   tree differs from the installed copy, a failure may already be fixed on disk.
@@ -210,10 +210,10 @@ For each real finding capture: package, type (Stash/yt-dlp), action if known,
 date/time and run ID, target URL, the shortest decisive error line, how many
 runs it recurred in, and whether the installed copy matches the tree.
 
-## Step 5 — Update `docs/PLUGIN-ENHANCEMENTS.md`
+## Step 5 — Update `docs/AUTO-BACKLOG.md`
 
 Make a focused edit, not a rewrite. The backlog keeps only open items; resolved
-entries move to `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` (see step 3).
+entries move to `docs/AUTO-BACKLOG-ARCHIVE.md` (see step 3).
 
 1. **Refresh the header status paragraph.** It starts with
    "Latest full run (...)". Update the timestamp, counters and package count
@@ -239,12 +239,12 @@ entries move to `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` (see step 3).
 3. **Deduplicate.** Search first:
 
    ```sh
-   grep -niE 'package|url|error fragment' docs/PLUGIN-ENHANCEMENTS.md
+   grep -niE 'package|url|error fragment' docs/AUTO-BACKLOG.md
    ```
 
    If an entry exists, extend it with the new evidence instead of adding a
    second bullet. If it is fixed, move the entry to
-   `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` under a dated heading (or strike it
+   `docs/AUTO-BACKLOG-ARCHIVE.md` under a dated heading (or strike it
    through and add a short `(resolved YYYY-MM-DD)` note when the user asked to
    keep it inline); update or remove the corresponding known-issue entry only
    when the user asked for fixes.
@@ -262,12 +262,12 @@ entries move to `docs/PLUGIN-ENHANCEMENTS-ARCHIVE.md` (see step 3).
 
 ```sh
 git diff --stat
-git diff -- docs/PLUGIN-ENHANCEMENTS.md
+git diff -- docs/AUTO-BACKLOG.md
 ```
 
 Confirm:
 
-- only `docs/PLUGIN-ENHANCEMENTS.md` changed (plus skill files if that was the
+- only `docs/AUTO-BACKLOG.md` changed (plus skill files if that was the
   task);
 - counters and timestamps match `logs/live-tests/<run>/status.json`;
 - every new failure has a target and a decisive error line;
@@ -292,6 +292,6 @@ Summarise briefly:
 - which run and log window were analysed;
 - cron/flock/collector health;
 - counts and names of real regressions vs stale/transient/known findings;
-- what was added or updated in `docs/PLUGIN-ENHANCEMENTS.md`;
+- what was added or updated in `docs/AUTO-BACKLOG.md`;
 - anything still pending that needs a deploy, Stash data cleanup or a target
   refresh.

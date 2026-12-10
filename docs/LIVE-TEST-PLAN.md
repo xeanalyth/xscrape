@@ -158,4 +158,4 @@ packages are intentionally Stash-only. Gaps should be reviewed against the
 site's actual capabilities before being added to the enhancement backlog.
 
 The current triage and prioritised backlog live in
-[PLUGIN-ENHANCEMENTS.md](PLUGIN-ENHANCEMENTS.md).
+[AUTO-BACKLOG.md](AUTO-BACKLOG.md).
