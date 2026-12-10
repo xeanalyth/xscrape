@@ -48,11 +48,12 @@ A second interactive session on 2026-12-11 00:03-00:26 reproduced the same
 fallback noise plus a Stash core panic: `scrapeSingleScene` returns
 `Internal system error. Error <runtime error: invalid memory address or nil
 pointer dereference>` whenever a script fragment scraper outputs JSON `null`.
-`NastyClub` and `RealityLovers` both trigger it, at `resolver_query_scraper.go`
-line 213. The panic is recovered per GraphQL request, so Stash keeps running,
-but that scraper's result is lost. The same session extended the literal
-`{url}` failures to `Rule34Video`. Details and reproductions are under
-Non-scraper log findings.
+`NastyClub` and `RealityLovers` both triggered it at
+`resolver_query_scraper.go` line 213. Both community scrapers have since been
+adopted as first-party xscrape packages that return `{}` on a miss, so they no
+longer hit the panic; the underlying Stash defect remains for other community
+scrapers. The same session extended the literal `{url}` failures to
+`Rule34Video`. Details are under Non-scraper log findings.
 
 ## Live failures to fix
 
@@ -188,7 +189,48 @@ Verified 2026-12-11 through GraphQL (`scrapeSingleScene` by title, by URL and
 `scrapeSinglePerformer`) plus `yt-dlp --simulate` for all three hosts. Offline
 tests: `analvids/tests`.
 
+### Nasty Club package (2026-12-11)
+
+Adopted the community `NastyClub` scraper as a first-party script package
+covering `nastyclub.com`/`nasty.club`, `bangvan.com`, `cuckold.xxx`,
+`homemade.xxx`, `mature.club` and `pickup.club`. It implements scene URL,
+name, fragment and query-fragment actions, resolves the channel studio from
+the per-channel CSV feeds, and falls back to the scene page when a scene has
+left the feed. Tags go through `xscrape_common.tags`; the fragment miss path
+returns `{}`, so it no longer triggers the Stash null-output panic.
+
+The community directory was moved to
+`/root/.stash/.community-backup/NastyClub` (and copied to
+`.community-backup/NastyClub` in this repository) before the scraper index was
+reloaded. Verified 2026-12-11 through GraphQL by URL and title and via
+`live_plugin_tests.py`; offline tests: `nastyclub/tests`.
+
+### RealityLovers package (2026-12-11)
+
+Adopted the community `RealityLovers` scraper as a first-party script package
+covering `realitylovers.com`, `playgirlstories.com`, `tsvirtuallovers.com` and
+`wearecrazy.com`. It adds performer name and fragment search on top of the
+community package's performer URL action, uses the shared engine JSON API for
+scene and actor details, normalises tags and returns `{}` on a fragment miss.
+
+The community directory was moved to
+`/root/.stash/.community-backup/RealityLovers` (and copied to
+`.community-backup/RealityLovers` in this repository). Verified 2026-12-11 by
+URL and title for scenes, by URL and name for performers, and via
+`live_plugin_tests.py`; offline tests: `realitylovers/tests`. Height and weight
+are emitted as strings because Stash's `ScrapedPerformer` struct requires
+strings for those fields.
+
 ## Capability gaps
+
+### KinkMen, KinkTrans and pornolab fragment support (deferred 2026-12-11)
+
+The community `KinkMen`, `KinkTrans` and `pornolab` scrapers advertise
+`FRAGMENT` but fail `scrapeSingleScene` with `scraper operation not supported`
+when the Scrape Orchestrator reaches the fallback tier (seen at 2026-12-11
+00:23:29 and 00:25:27/00:25:29). They are recorded here for a later adoption or
+YAML fix; no xscrape package change is in progress. When adopted, declare both
+`sceneByFragment` and `sceneByQueryFragment` and return `{}` on a miss.
 
 ### getdown reload endpoint leaves stale status listeners
 
@@ -217,8 +259,10 @@ These published packages still have no local yt-dlp extractor:
   `GayWire`, `LetsDoeIt`, `Mofos`, `MyPervyFamily`, `RealityKings`,
   `TouchMyWife`, `WhyNotBi`. BangBros is also blocked upstream by Aylo's
   catalogue rejection.
-- Others: `SexyHub`, `adultfilmindex`, `faplane`, `gayhdporno`, `iafd`,
-  `loyalfans`.
+- Others: `SexyHub`, `NastyClub`, `RealityLovers`, `adultfilmindex`, `faplane`,
+  `gayhdporno`, `iafd`, `loyalfans`. NastyClub's public page exposes only the
+  `*_trailer1080.mp4` source; RealityLovers' API exposes only `trailerUrl`.
+  Both full videos are behind the network's members area.
 
 `kink`, `porntry` and `yousex` now ship extractors. PornTry downloads the
 page's 480p/720p `get_file` MP4s. YouSex reads the site's embedded-player
@@ -327,18 +371,19 @@ are recorded here so they are not lost.
   `ret[i].Tags`. `ScrapeSingleScene` stores the typed-nil `*models.ScrapedScene`
   in a `ScraperContent` interface, so `marshalScrapedScenes` cannot filter it
   and appends a nil scene. NastyClub at 00:21:05, 00:23:31 and 19:45:50, and
-  RealityLovers at 00:23:33, log "No scene/No results" and then the panic.
-  Direct GraphQL reproductions on 2026-12-11 confirm both:
+  RealityLovers at 00:23:33, logged "No scene/No results" and then the panic.
+  Direct GraphQL reproductions on 2026-12-11 confirmed both:
   `scrapeSingleScene(source: {scraper_id: "NastyClub"},
   input: {scene_input: {title: "zzzz no such scene qwerty"}})` and the same
-  with `scraper_id: "RealityLovers"` both return
+  with `scraper_id: "RealityLovers"` both returned
   `Internal system error. Error <runtime error: invalid memory address or nil
-  pointer dereference>`. This is a Stash core defect, not an xscrape failure;
-  the local xscrape fragment scrapers return `{}` instead of `null`, which
-  avoids it. Options: report/fix upstream, or patch the installed community
-  `NastyClub.py` and `RealityLovers.py` to print `{}` on a miss (and keep the
-  patched copy under `.community-backup`). The orchestrator will then receive
-  an empty scene and should ignore it, as it already does for xscrape.
+  pointer dereference>`.
+  **Resolved for these two on 2026-12-11** by adopting them as xscrape
+  packages that return `{}` instead of `null` (see Added capabilities); both
+  now return an empty scene and the Scrape Orchestrator filters it out. The
+  Stash defect itself remains and still affects other community script
+  scrapers, so report/fix it upstream or ensure any adopted scraper uses `{}`
+  on a miss.
 - **`Int field Duration is string in mappedResult`** appears when one scraper
   in the Scrape Orchestrator chain returns a string duration. Cast it to int in
   that scraper.

@@ -1,0 +1,27 @@
+id: RealityLovers
+name: RealityLovers
+metadata:
+  description: Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API.
+  performer_urls:
+  - playgirlstories.com/girl/
+  - realitylovers.com/girl/
+  - tsvirtuallovers.com/girl/
+  - wearecrazy.com/girl/
+  scene_urls:
+  - playgirlstories.com/vd/
+  - realitylovers.com/vd/
+  - tsvirtuallovers.com/vd/
+  - wearecrazy.com/vd/
+  scrapes:
+  - Play Girl Stories
+  - Reality Lovers
+  - TS Virtual Lovers
+  - We Are Crazy
+# First 8 characters of SHA-256() over every file listed below.
+version: 1719b9f7
+date: "2026-12-10 13:49:36"
+requires: []
+source_repository: ""
+files:
+- realitylovers.yml
+- realitylovers_scraper.py

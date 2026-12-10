@@ -1,0 +1,72 @@
+name: RealityLovers
+
+# Script scraper for the RealityLovers network. Every operation accepts the
+# explicit --stash <camelCaseOperation> form. sceneByQueryFragment is required
+# for Stash's scrapeSingleScene (the query dialog and Scrape Orchestrator);
+# sceneByFragment keeps the scene Scrape button working.
+
+performerByURL:
+  - action: script
+    url:
+      - playgirlstories.com/girl/
+      - realitylovers.com/girl/
+      - tsvirtuallovers.com/girl/
+      - wearecrazy.com/girl/
+    script:
+      - python3
+      - realitylovers_scraper.py
+      - --stash
+      - performerByURL
+
+sceneByURL:
+  - action: script
+    url:
+      - playgirlstories.com/vd/
+      - realitylovers.com/vd/
+      - tsvirtuallovers.com/vd/
+      - wearecrazy.com/vd/
+    script:
+      - python3
+      - realitylovers_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - realitylovers_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - realitylovers_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - realitylovers_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - realitylovers_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - realitylovers_scraper.py
+    - --stash
+    - performerByFragment

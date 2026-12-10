@@ -1,0 +1,46 @@
+name: Nasty Club
+
+# Script scraper for the Nasty Club network. Every operation accepts the
+# explicit --stash <camelCaseOperation> form. sceneByQueryFragment is required
+# for Stash's scrapeSingleScene (the query dialog and Scrape Orchestrator);
+# sceneByFragment keeps the scene Scrape button working.
+
+sceneByURL:
+  - action: script
+    url:
+      - bangvan.com/video/
+      - cuckold.xxx/video/
+      - homemade.xxx/video/
+      - mature.club/video/
+      - nasty.club/video/
+      - nastyclub.com/video/
+      - pickup.club/video/
+    script:
+      - python3
+      - nastyclub_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - nastyclub_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - nastyclub_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - nastyclub_scraper.py
+    - --stash
+    - sceneByFragment

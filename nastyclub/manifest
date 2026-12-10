@@ -1,0 +1,27 @@
+id: NastyClub
+name: Nasty Club
+metadata:
+  description: Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses.
+  scene_urls:
+  - bangvan.com/video/
+  - cuckold.xxx/video/
+  - homemade.xxx/video/
+  - mature.club/video/
+  - nasty.club/video/
+  - nastyclub.com/video/
+  - pickup.club/video/
+  scrapes:
+  - BangVan
+  - Cuckold XXX
+  - Homemade XXX
+  - Mature Club
+  - Nasty Club
+  - Pickup Club
+# First 8 characters of SHA-256() over every file listed below.
+version: 29c0fe48
+date: "2026-12-10 13:49:36"
+requires: []
+source_repository: ""
+files:
+- nastyclub.yml
+- nastyclub_scraper.py
