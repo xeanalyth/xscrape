@@ -9,6 +9,13 @@ contains those calls; instead the player fetches its URLs from::
 That endpoint returns JSON with ``hls``, ``mp4_low`` and ``mp4_high`` fields
 and does not require JavaScript.  Embed pages still expose the older
 ``setVideoUrl*`` calls, so both paths are handled here.
+
+``xvideos.red`` (premium RED) pages use the same URL shape, but the player
+endpoint answers HTTP 403 with a JSON error for non-members.  The extractor
+matches those URLs so the site's own message (for example, "You need to be a
+RED member to access this feature") reaches the caller instead of a generic
+unsupported-URL or no-formats error.  With a RED member cookie jar the same
+endpoint returns the playable URLs.
 """
 
 import html
@@ -95,6 +102,7 @@ class XVideosIE(_BuiltinXVideosIE, plugin_name="local"):
                         (?:
                             (?:[^/]+\.)?xvideos2?\.com/video\.?|
                             (?:[^/]+\.)?xvideos\.es/video\.?|
+                            (?:[^/]+\.)?xvideos\.red/video\.?|
                             (?:www|flashservice)\.xvideos\.com/embedframe/|
                             static-hw\.xvideos\.com/swf/xv-player\.swf\?.*?\bid_video=
                         )
@@ -249,12 +257,19 @@ class XVideosIE(_BuiltinXVideosIE, plugin_name="local"):
             data = self._download_json(
                 rpc_url, encoded_id,
                 note="Downloading video URL configuration",
-                headers=headers, fatal=False,
+                headers=headers, fatal=False, expected_status=403,
             )
             if not isinstance(data, dict) or data.get("exist") is False:
                 continue
             if data.get("hls") or data.get("mp4_high") or data.get("mp4_low"):
                 return data
+            # RED/premium pages return a JSON error body with HTTP 403 rather
+            # than media URLs.  Surface that message instead of falling
+            # through to the generic "No video formats found" error.
+            if data.get("result") is False:
+                message = _clean(data.get("message"))
+                if message:
+                    raise ExtractorError(message, expected=True)
         return {}
 
     def _append_direct_format(self, formats, seen, url, format_id, referer):

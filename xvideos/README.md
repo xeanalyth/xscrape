@@ -103,6 +103,9 @@ file-name handling, every Stash action and the existing yt-dlp plugin suite.
   back between JSON-LD, Open Graph and visible rows.
 - Numeric legacy ids are handled, but XVideos may redirect some old numeric
   ids to a verification page rather than the original scene.
+- `xvideos.red` premium pages are matched by the yt-dlp extractor. Without RED
+  member cookies the player returns HTTP 403, and that membership message is
+  passed back to the caller instead of a generic unsupported/no-formats error.
 - Search relevance is controlled by XVideos; filename searches use exact, then
   prefix, then first-result matching.
 - XVideos is an adult site (18+). Respect its terms of service and avoid

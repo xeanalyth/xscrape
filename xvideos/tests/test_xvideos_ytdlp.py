@@ -28,6 +28,10 @@ VIDEO_URL = (
     "ass_traffic_gaping_asshole_for_this_anal_loving_nympho"
 )
 EMBED_URL = "https://www.xvideos.com/embedframe/ahltct2658"
+RED_URL = (
+    "https://www.xvideos.red/video.omibfea46ac/"
+    "pretty_blonde_doll_dakota_skye_gets_her_pussy_and_ass_pounded"
+)
 CANONICAL_URL = (
     "https://www.xvideos.com/video.ahltct2658/"
     "ass_traffic_gaping_asshole_for_this_anal_loving_nympho"
@@ -114,6 +118,7 @@ def test_suitable_urls():
         "https://m.xvideos.com/video.ahltct2658/_",
         "https://fr.xvideos.com/video.ahltct2658/_",
         "https://www.xvideos.es/video.ahltct2658/_",
+        RED_URL,
         "https://www.xvideos.com/embedframe/ahltct2658",
         "https://flashservice.xvideos.com/embedframe/4588838",
         "http://static-hw.xvideos.com/swf/xv-player.swf?id_video=4588838",
@@ -183,6 +188,19 @@ def test_extracts_current_desktop_page(extractor, monkeypatch):
     assert all(
         format_info["http_headers"]["Referer"] == CANONICAL_URL
         for format_info in formats.values())
+
+
+def test_red_membership_error_reaches_caller(extractor, monkeypatch):
+    message = "You need to be a RED member to access this feature"
+    _install(
+        monkeypatch, extractor,
+        desktop=_player_page(encoded_id="omibfea46ac"),
+        mobile=_player_page(encoded_id="omibfea46ac"),
+        rpc={"result": False, "code": 403, "message": message},
+    )
+
+    with pytest.raises(ExtractorError, match=message):
+        extractor._real_extract(RED_URL)
 
 
 def test_embed_page_uses_existing_player_urls(extractor, monkeypatch):

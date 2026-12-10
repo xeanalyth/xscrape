@@ -94,12 +94,18 @@ Priority: medium (environment-dependent).
 marks sampled videos as `is_premium` / `is_ppv`, and the player endpoint
 returns `{"result": false, "code": 403, "message": "You need to be a RED
 member to access this feature"}` even though the equivalent xvideos.com URL
-exists. No extractor was added: a free download cannot be produced without RED
-membership cookies, and the URL should keep reporting as unsupported unless a
-member-cookie path is added later.
+exists. A free download cannot be produced without RED membership cookies.
+
+The local yt-dlp extractor now matches `xvideos.red` video URLs and reads the
+JSON body of the player's 403 response, raising that server message as an
+expected extractor error. Callers therefore see "You need to be a RED member to
+access this feature" instead of `Unsupported URL` or "No video formats found".
+With a RED member cookie jar (`--cookies`) the same endpoint supplies the media
+URLs, so no separate extractor is needed for members.
 
 Re-checked 2026-12-10: the sample returns HTTP 200 with `is_premium` markers on
-both the proxy and direct routes, so the page loads but the media stays paid.
+both the proxy and direct routes, and the local plugin now propagates the 403
+membership message. The media itself stays paid.
 
 Priority: low (content is paid).
 
