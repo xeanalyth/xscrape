@@ -17,20 +17,18 @@ run.
 
 ## Status
 
-Latest full run (2026-12-10 15:58:51): **175 passed, 0 failed, 5 known issues,
-1 skipped** across 107 package/site tests. The known issues are BangBros (Aylo
-catalogue rejects its release ids), two xRedWap egress failures and two
-HQPorner Cloudflare failures; the skip is `steproleplay` yt-dlp (HLS CDN 404).
-This run adds 14 checks over the previous 15:12 baseline (the ten Aylo-family
-Stash sites plus the `kink`, `manyvids`, `porntry` and `yousex` yt-dlp
-extractors). The earlier pre-dawn full runs at 00:55 and 04:17 had transient
-failures (`iafd` 521/522, `fuxxx`/`pornzog` search misses, Pornhub/PRNvids 403,
-`pornslash` HLS, `zenporn` timeout) that all passed here. No unexpected package
-failure is currently open.
+Latest full run (2026-12-10 16:04:16): **174 passed, 0 failed, 6 known
+issues, 1 skipped** across 107 package/site tests. The known issues are
+BangBros (Aylo catalogue rejects its release ids), two xRedWap egress
+failures, two HQPorner Cloudflare failures and a transient 12milf HTTP 429;
+the skip is `steproleplay` yt-dlp (HLS CDN 404). This run follows the deploy
+of the FlareSolverr fallbacks and the Aylo-family/performer work, so the
+installed scraper and plugin trees match the working copy. No unexpected
+package failure is currently open.
 
 ## Live failures to fix
 
-No unexpected package failure is open as of the 2026-12-10 15:58:51 full run.
+No unexpected package failure is open as of the 2026-12-10 16:04:16 full run.
 Add new repeated failures here with the package, type, target URL, decisive
 error line and whether the installed copy matches the tree; move the entry to
 the archive once it is fixed and verified.
@@ -41,6 +39,15 @@ The items below are tracked as `known_issue_stash` / `known_issue_ytdlp` in
 `tools/live_targets.toml`, so the daily job reports them separately from
 unexpected regressions. Retest before treating any of them as a new
 regression.
+
+### 12milf — HTTP 429 under repeated runs
+
+`12milf` rate-limits repeated live test runs with HTTP 429, affecting both the
+Stash and yt-dlp paths. A single daily run usually passes; the 16:04 run hit
+the limit on the Stash search test after several back-to-back full runs.
+Re-check before treating it as a scraper regression.
+
+Priority: low (site rate limit).
 
 ### xRedWap — proxy tunnel / HTTP 503
 
@@ -142,7 +149,12 @@ on `/api/status`.
 
 These published packages still have no local yt-dlp extractor:
 
-`SexyHub`, `adultfilmindex`, `iafd`.
+- Aylo family (Stash scrapers only): `BangBros`, `Brazzers`, `CzechHunter`,
+  `GayWire`, `LetsDoeIt`, `Mofos`, `MyPervyFamily`, `RealityKings`,
+  `TouchMyWife`, `WhyNotBi`. BangBros is also blocked upstream by Aylo's
+  catalogue rejection.
+- Others: `SexyHub`, `adultfilmindex`, `faplane`, `gayhdporno`, `iafd`,
+  `loyalfans`.
 
 `kink`, `porntry` and `yousex` now ship extractors. PornTry downloads the
 page's 480p/720p `get_file` MP4s. YouSex reads the site's embedded-player
