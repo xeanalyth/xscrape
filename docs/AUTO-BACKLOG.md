@@ -17,18 +17,23 @@ run.
 
 ## Status
 
-Latest full run (manual, 2026-12-10 15:12, after the backlog deploy): **163
-passed, 0 failed, 4 known issues, 1 skipped** across 97 package/site tests. The
-known issues are the two xRedWap egress failures and two HQPorner Cloudflare
-failures; the skip is `steproleplay` yt-dlp (HLS CDN 404). No unexpected
-package failure is currently open.
+Latest full run (2026-12-10 15:58:51): **175 passed, 0 failed, 5 known issues,
+1 skipped** across 107 package/site tests. The known issues are BangBros (Aylo
+catalogue rejects its release ids), two xRedWap egress failures and two
+HQPorner Cloudflare failures; the skip is `steproleplay` yt-dlp (HLS CDN 404).
+This run adds 14 checks over the previous 15:12 baseline (the ten Aylo-family
+Stash sites plus the `kink`, `manyvids`, `porntry` and `yousex` yt-dlp
+extractors). The earlier pre-dawn full runs at 00:55 and 04:17 had transient
+failures (`iafd` 521/522, `fuxxx`/`pornzog` search misses, Pornhub/PRNvids 403,
+`pornslash` HLS, `zenporn` timeout) that all passed here. No unexpected package
+failure is currently open.
 
 ## Live failures to fix
 
-No unexpected package failure is open as of the 2026-12-10 15:12 full run. Add
-new repeated failures here with the package, type, target URL, decisive error
-line and whether the installed copy matches the tree; move the entry to the
-archive once it is fixed and verified.
+No unexpected package failure is open as of the 2026-12-10 15:58:51 full run.
+Add new repeated failures here with the package, type, target URL, decisive
+error line and whether the installed copy matches the tree; move the entry to
+the archive once it is fixed and verified.
 
 ## Known issues
 
@@ -274,6 +279,16 @@ are recorded here so they are not lost.
 - **getdown config deprecation:** `[stash].tag_name is deprecated and will be
   removed; use [stash].tags instead.` Update the getdown config before the next
   getdown release removes the key.
+- **Tag creation conflicts on aliases:** the 2026-12-10 log has 64
+  `tagCreate ... is used as alias for ...` errors (17 on 12-07, none on 12-08
+  or 12-09), for example `teen` → `Teen (18–22)` and `dp` →
+  `Double Penetration (DP)`. The scrape and scene update still succeed. The
+  Scrape Orchestrator tag path should resolve an alias to its canonical tag
+  (or treat this response as informational) instead of issuing `tagCreate`.
+- **TPorn per-video CDN 403:** the same `tporn.xxx` scene failed three getdown
+  attempts on 2026-12-09 with `unable to download video data: HTTP Error 403:
+  Forbidden`, while the daily yt-dlp check passes with its own target. Treat as
+  a per-video/CDN egress failure; retry before changing the extractor.
 - **Stash queue backlog** produces long `Stash busy ... backing off` stretches
   during bulk scans. This is throughput, not an error.
 
@@ -305,8 +320,12 @@ are recorded here so they are not lost.
   404 (see Known issues).
 - `12milf` is tracked as a known issue for HTTP 429 rate limits during repeated
   test runs; both Stash and yt-dlp paths are affected when the site is
-  throttling. The normal daily cadence should pass, so the throttle only
-  appears under repeated runs.
+  throttling. It passed both paths in the 15:58 full run, so the throttle only
+  appears under repeated ad-hoc runs.
+- The 15:58 full run is the current baseline and includes 14 checks that the
+  15:12 run did not: the ten Aylo-family Stash sites and the `kink`, `manyvids`,
+  `porntry` and `yousex` yt-dlp extractors. Compare future runs against 107
+  package/site tests, not the earlier 97.
 - `inporn` hit a transient proxy CONNECT 503 during a repeated run. The yt-dlp
   retry backs off twice before reporting a failure.
 - Re-run `python3 tools/live_plugin_tests.py --dry-run` after changing URL
@@ -336,10 +355,9 @@ are recorded here so they are not lost.
 
 ## Suggested order of work
 
-1. Audit the remaining `performerByURL` gaps (`alohatube`, `aznude`,
-   `myvidster`, `teentuber`, `thefantazy`, `vip4k`, `wapbold`, `xfeed`,
-   `xredwap`, `xxxbunker`, `yousex`); add only where the site exposes a real
-   route/catalogue.
+1. The performer catalogue audit is complete (see above). The only remaining
+   performer gap is scene-to-performer attachment for `faplane` and `vidzx`,
+   where the scene pages do not link models.
 2. Add yt-dlp extractors for the remaining published packages where a free
    media endpoint exists (`adultfilmindex`, `iafd`). SexyHub is member-gated
    (trailer only) and ruled out; `kink`, `porntry` and `yousex` are done.

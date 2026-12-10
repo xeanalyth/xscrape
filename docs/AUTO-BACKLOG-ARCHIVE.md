@@ -7,6 +7,16 @@ stay searchable. Nothing here is an active task unless the backlog links to it.
 
 ## Run history (2026-12-09 to 2026-12-10)
 
+**2026-12-10 15:58 full run (new baseline).** The post-Aylo-deploy full suite
+covered 107 package/site checks and finished with **175 passed, 0 failed,
+5 known, 1 skipped**. The five known issues are BangBros and the two
+HQPorner/xRedWap pairs. The run adds the ten Aylo-family Stash sites and the
+`kink`, `manyvids`, `porntry` and `yousex` yt-dlp extractors to the daily
+coverage. The pre-dawn failures had already cleared: `iafd` (origin 521/522),
+`fuxxx`/`pornzog` search misses, the Pornhub/PRNvids 403s, `pornslash`'s HLS
+master and `zenporn`'s timeout all passed here. The 00:55 run overlapped a
+deployment and is not a baseline.
+
 **2026-12-10 tag-helper deduplication.** The ten-line `_normalise_tag_list()`
 wrapper that had been copied into 78 script scrapers was removed. Each scraper
 now adds `_xscrape_shared` to `sys.path` once and imports
