@@ -200,6 +200,25 @@ Priority: medium (upstream).
 
 ## Added capabilities
 
+### YouJizz package (2026-12-11)
+
+New first-party script package for `youjizz.com` (the site had no Stash
+scraper at all, local or community). Scene URL/name/fragment/query-fragment
+actions read the schema.org `VideoObject` block for title, date, duration and
+thumbnail and the `div.tag-list` for tags. `/videos/embed/<id>` URLs, including
+bare ids in filenames, are resolved through the embedded title and the site
+search.
+
+YouJizz no longer exposes usable performer profiles (`/pornstars` renders an
+empty directory and scene pages do not link models), and scene pages carry no
+studio, group or gallery fields, so only scene actions are declared. There is
+also no `Thumbnail`/duration gap: both come from the JSON-LD.
+
+yt-dlp's bundled `YouJizzIE` handles media (`--simulate` returned 720p), so no
+local plugin is shipped. Verified 2026-12-11 through GraphQL for
+`scrapeSceneURL`, `scrapeSingleScene` by title, an embed-URL fragment and a
+miss, plus `live_plugin_tests.py`; offline tests: `youjizz/tests`.
+
 ### YouPorn package (2026-12-11)
 
 Adopted the community `YouPorn` scraper as a first-party script package. It

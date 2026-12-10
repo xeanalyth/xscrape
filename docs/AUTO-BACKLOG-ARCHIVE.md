@@ -775,6 +775,17 @@ Priority: none (resolved; data cleanup remains).
 
 ## Capability gaps closed (2026-12-10)
 
+### YouJizz package (2026-12-11)
+
+YouJizz had no Stash scraper at all (no local package and no community copy),
+although the library already held scenes including an embed URL. Added
+`youjizz/` as a first-party script package: scene URL/name/fragment/
+query-fragment with JSON-LD metadata, tag-list parsing, and embed-id
+resolution through the site search. There are no performer pages, studio,
+group or gallery data on the site, so those actions are intentionally omitted.
+The bundled `YouJizzIE` covers media (720p). Verified live through GraphQL and
+`live_plugin_tests.py`.
+
 ### Community scraper adoption wave (2026-12-11)
 
 The 2026-12-11 triage produced five community-scraper failures. Per the

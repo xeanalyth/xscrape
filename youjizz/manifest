@@ -1,0 +1,16 @@
+id: YouJizz
+name: YouJizz
+metadata:
+  description: Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs.
+  scene_urls:
+  - youjizz.com/videos/
+  scrapes:
+  - YouJizz
+# First 8 characters of SHA-256() over every file listed below.
+version: 03282cb4
+date: "2026-12-10 15:09:47"
+requires: []
+source_repository: ""
+files:
+- youjizz.yml
+- youjizz_scraper.py

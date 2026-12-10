@@ -1,0 +1,43 @@
+name: YouJizz
+
+# Script scraper for YouJizz. Every operation accepts the explicit
+# --stash <camelCaseOperation> form. sceneByQueryFragment is required for
+# Stash's scrapeSingleScene (the query dialog and Scrape Orchestrator);
+# sceneByFragment keeps the scene Scrape button working.
+#
+# YouJizz has no usable performer profiles, so no performer actions are
+# declared.
+
+sceneByURL:
+  - action: script
+    url:
+      - youjizz.com/videos/
+    script:
+      - python3
+      - youjizz_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - youjizz_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - youjizz_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - youjizz_scraper.py
+    - --stash
+    - sceneByQueryFragment

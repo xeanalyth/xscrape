@@ -103,6 +103,7 @@ Generated from the packages and manifests in this repository.
 | xscrape shared | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index). |
+| YouJizz | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs. |
 | YouPorn | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). |
 | YouSexMe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for yousex.me (Article JSON-LD and page metadata). |
 | ZenPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search). |
