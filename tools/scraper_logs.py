@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -31,9 +32,11 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
+CODE_FILE = Path(__file__).resolve()
 LOG_DIR = Path(os.environ.get("SCRAPER_LOG_DIR", ROOT / "logs"))
 STATE_FILE = LOG_DIR / "collector-state.json"
 PID_FILE = LOG_DIR / "collector.pid"
+CODE_FINGERPRINT_FILE = LOG_DIR / "collector.code"
 STATUS_FILE = LOG_DIR / "scraper-status.json"
 GETDOWN_LOG = Path(
     os.environ.get("GETDOWN_LOG", "/home/jared/getdown/logs/downloader.log")
@@ -643,20 +646,51 @@ def _read_pid() -> Optional[int]:
         return None
 
 
+def _code_fingerprint() -> str:
+    """Hash the collector source so a long-running process can be checked.
+
+    Only this module is hashed; it imports nothing outside the standard
+    library.  Add any future local module to the digest here.
+    """
+    digest = hashlib.sha256()
+    try:
+        digest.update(CODE_FILE.read_bytes())
+    except OSError:
+        digest.update(b"<unreadable>")
+    return digest.hexdigest()
+
+
+def _recorded_code_fingerprint() -> Optional[str]:
+    try:
+        return CODE_FINGERPRINT_FILE.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
 def start(backfill_hours: float) -> int:
     _ensure_dirs()
     pid = _read_pid()
+    fingerprint = _code_fingerprint()
     if _collector_running(pid):
-        print(f"collector already running (pid {pid})")
-        return 0
+        if _recorded_code_fingerprint() == fingerprint:
+            print(f"collector already running (pid {pid})")
+            return 0
+        print(f"collector code changed since pid {pid} started; restarting")
+        stop()
+        if _collector_running(pid):
+            print(
+                f"collector (pid {pid}) did not stop; refusing to start a "
+                "second one", file=sys.stderr)
+            return 1
     log_path = LOG_DIR / "collector.log"
     with log_path.open("a", encoding="utf-8") as log:
         proc = subprocess.Popen(
-            [sys.executable, str(Path(__file__).resolve()), "follow",
+            [sys.executable, str(CODE_FILE), "follow",
              "--backfill-hours", str(backfill_hours)],
             stdout=log, stderr=subprocess.STDOUT,
             start_new_session=True, close_fds=True)
     PID_FILE.write_text(str(proc.pid), encoding="utf-8")
+    CODE_FINGERPRINT_FILE.write_text(fingerprint + "\n", encoding="utf-8")
     print(f"collector started (pid {proc.pid})")
     return 0
 
@@ -682,6 +716,9 @@ def status() -> int:
     running = _collector_running(pid)
     state = load_state()
     print(f"running: {'yes' if running else 'no'}" + (f" (pid {pid})" if running else ""))
+    if running:
+        current = _recorded_code_fingerprint() == _code_fingerprint()
+        print(f"code: {'current' if current else 'stale (next start restarts it)'}")
     print(f"log dir: {LOG_DIR}")
     print(f"last event: {state.get('last_event_at') or '-'}")
     since = state.get("docker_since")

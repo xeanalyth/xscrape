@@ -361,16 +361,16 @@ are recorded here so they are not lost.
 
 ## Repository and tooling findings
 
-- **Log collector runs stale code indefinitely.** `tools/scraper_logs.py start`
-  refuses to launch when a collector is already alive, so a long-running
-  follow process never picks up code changes. The collector that had been
-  running since 2026-12-08 03:02 (pid 2672968) predated the 2026-12-10 01:52
-  attribution change; the `could not unmarshal json from script output: EOF`
-  events through 2026-12-10 23:42 carried no `attribution` object (26 EOF
-  lines total on 2026-12-10). It was restarted manually on 2026-12-11 00:16
-  (pid 22164), so the "Unattributed script EOF" fix is now active. Pending:
-  make `start` compare the running and on-disk code and restart on drift, so
-  future tooling changes do not need a manual restart.
+- **Collector code-drift detection (implemented 2026-12-11).** A long-running
+  collector previously kept executing the code loaded when it started, because
+  `start` refused to launch whenever a collector was alive. The collector that
+  had been running since 2026-12-08 03:02 predated the 2026-12-10 01:52
+  attribution change, so EOF events carried no `attribution` object. `start`
+  now hashes `tools/scraper_logs.py` into `logs/collector.code` and restarts the
+  collector when the digest differs; `status` reports `code: current` or
+  `code: stale`. If a restart cannot stop the old process it refuses to spawn a
+  second collector. Restarted manually at 2026-12-11 00:16; the running copy is
+  current. Future tooling changes are picked up by the two-minute cron `start`.
 
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
