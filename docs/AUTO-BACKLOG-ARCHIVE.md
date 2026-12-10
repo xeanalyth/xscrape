@@ -650,6 +650,11 @@ inside the 45 s orchestrator deadline. A regression test makes one domain raise
 `ScraperError` and asserts the other three still contribute. Live `sceneByName`
 for the scene 2847 title returned `[]` in 2 s on 2026-12-11.
 
+Later EOF lines labelled `RealityLovers` at 03:10:30 and 03:10:35 carried an
+xRedWap search URL and are false collector attributions, not a recurrence of
+this timeout. Retest with a direct `sceneByName` before treating a future
+`RealityLovers` label as this fix regressing.
+
 ### ~~TPorn — intermittent 404 on a search redirect~~ (fixed 2026-12-11)
 
 The 02:27:57 search for `MissesGrey an Der Wand Bestraft ruepalazzo` returned

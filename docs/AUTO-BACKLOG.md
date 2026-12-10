@@ -47,8 +47,18 @@ print JSON. Search now has an 8 s per-attempt budget, two attempts and partial
 results when one domain fails. The `TPorn` search 404 at 02:27:57 was
 transient (the same query returns HTTP 200 and the expected result); TPorn now
 retries transient 404/429/5xx responses once and reports genuine 4xx without a
-retry. Both packages pass their unit tests and were re-run live through the
-CLI; deploy and a full live run are still pending.
+retry. Both packages are installed with the tree matching, and no new TPorn 404
+appears after 02:40; a full live run is still pending.
+
+A second pass at 02:20-03:11 (logs only; no new full run) found the collector
+and locks healthy and the 04:17 run still pending. Two new site-side issues are
+open: WapBold's apex `wapbold.com` host no longer completes TLS handshakes
+(`www.wapbold.com` and `wapbold.net` answer 200), which breaks search and
+relative-link resolution in the package, and Sleazyneasy returns HTTP 403 for
+`/search/` while scene pages still return 200. `RealityLovers` and `Sexy Hub`
+EOF labels after 02:40 are false attributions (an xRedWap search URL and a
+`api.hotguysfuck.com` URL, respectively), not evidence that the RealityLovers
+search fix regressed.
 
 ## Live failures to fix
 
@@ -56,6 +66,33 @@ No live-test package failure is open as of the 2026-12-10 16:04:16 full run.
 Add a new repeated failure here with the package, type, target URL, decisive
 error line and whether the installed copy matches the tree; move it to the
 archive once it is fixed and verified.
+
+### WapBold — apex host fails TLS and breaks search (2026-12-11)
+
+`BASE` is `https://wapbold.com`, but that host now aborts the TLS handshake:
+
+```text
+error: Request failed for https://wapbold.com/free-sex-videos?q=Gay+Tattoo:
+[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name
+```
+
+The same failure occurs for a short query and with `curl --noproxy '*'`, while
+`https://www.wapbold.com/` and `https://wapbold.net/` both return 200 (the live
+target is a `.net` scene URL, so the daily URL test still passes). Because
+`search_scenes()` and all relative links resolve against the apex, `sceneByName`
+and `sceneByQueryFragment` always return `[]`/`{}` and relative images/URLs are
+unusable. Reproduced 2026-12-11:
+
+```sh
+printf '%s' '{"name":"Gay Tattoo"}' \
+  | python3 wapbold/wapbold_scraper.py --stash sceneByName
+# error: ... TLSV1_UNRECOGNIZED_NAME ...
+# []
+```
+
+The installed copy matches the tree. Switch `BASE` to `https://www.wapbold.com`
+(or `wapbold.net`) and verify scene URL, search, performer and relative-link
+paths; add a regression test that does not depend on the apex host.
 
 ## Known issues
 
@@ -225,11 +262,21 @@ archive or is ignored on retry.
   packages are not the trigger; the `null` comes from another scraper in the
   13-scraper fallback chain. Audit the fallback list for script scrapers that
   still print `null` until the Stash defect is fixed.
-- **Adopted NastyClub/RealityLovers log misses at ERROR.** On a title-only
-  fallback miss they log `[Scrape / Nasty Club] No scene in the feed matches`
-  and `[Scrape / RealityLovers] No scene results` at error level even though
-  they return `{}` and the request continues. Consider `log.info` for a miss so
-  expected no-matches stop inflating the error counts.
+- **Expected search misses log at ERROR.** NastyClub, RealityLovers and iXXX
+  write `No scene in the feed matches` / `No scene results` / `No iXXX scene
+  matched` at error level even though they return `{}`/`[]` and the request
+  continues. Consider `log.info` for a miss so expected no-matches stop
+  inflating the error counts.
+- **KVS search endpoints return 404 for long/no-result queries.** ManPorn,
+  XXXBunker and XGroovy return 404 for long library titles (reproduced with
+  `curl`) while short queries such as `test` or `Riley Reid` return 200. The
+  scripts surface the 404 as an error; treat a search 404 as an empty result or
+  clamp the query before searching.
+- **Sleazyneasy `/search/` is blocked with HTTP 403.** Every tested query
+  (short or long, with or without a browser UA) returns 403, while
+  `/videos/<id>/` returns 200, so scene URL scraping still passes. This blocks
+  `sceneByName`/query-fragment search only; try FlareSolverr or cookies, or
+  drop the search actions if the WAF rule is permanent.
 - **Scrape Orchestrator treats a missing image as fatal.** Previews for
   `pornhub`, `pornzog`, `tporn` and `txxx` failed with
   `scraper <id> returned no image: empty` (or `TimeoutError`) while their live
@@ -272,9 +319,12 @@ archive or is ignored on retry.
   script-backed context before promoting it. Pending tooling change. Recurred
   in the 2026-12-11 01:00-02:20 window: `RealityLovers` was attached to
   Pornhub and fapnado URLs, `EvilAngel` to a fapnado URL, and `Rule34Video` to
-  `https://rule34video.com/video/8382530/:` (a URL that itself 404s). The raw
-  Stash lines carry no scraper name, so do not file these as package
-  regressions.
+  `https://rule34video.com/video/8382530/:` (a URL that itself 404s). In the
+  02:20-03:11 window the same false label attached `Sexy Hub` to
+  `api.hotguysfuck.com` search URLs and `RealityLovers` to an xRedWap search URL
+  at 03:10:30 and 03:10:35. The raw Stash lines carry no scraper name, so do
+  not file these as package regressions; the RealityLovers labels in particular
+  are not evidence that its new search bound failed.
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
   official extractors. The copies are the point (official adult extractors get
@@ -322,9 +372,11 @@ archive or is ignored on retry.
 
 1. Run a full live suite to refresh the baseline and cover the packages added
    on 2026-12-11.
-2. Re-check the getdown stale-listener fix upstream, and the Scrape Orchestrator
+2. Fix WapBold's `BASE` host so search and relative links use `www.wapbold.com`
+   or `wapbold.net`, and add a regression test.
+3. Re-check the getdown stale-listener fix upstream, and the Scrape Orchestrator
    stale-preview item (both outside this repository).
-3. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
+4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
    catalogue) if a working route, cookie or upstream fix becomes available.
-4. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
+5. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
    too thin in practice.
