@@ -36,11 +36,13 @@ code-drift detection in `start` has since been implemented (see Repository and
 tooling findings).
 
 A live interactive orchestration session on 2026-12-10 23:32-23:46 produced
-recurring `AnalVids`/`builtin_autotag` fallback errors, an Eporner HTTP 429
-burst and six unattributed script EOFs. None of these are new package
-regressions: the latest full run still has zero unexpected failures, and the
-same noise is already tracked under Non-scraper log findings and Repository and
-tooling findings.
+recurring Scrape Orchestrator fallback errors, an Eporner HTTP 429 burst and
+six unattributed script EOFs. None of these are new package regressions: the
+latest full run still has zero unexpected failures, and the same noise is
+already tracked under Non-scraper log findings and Repository and tooling
+findings. The old community `AnalVids` scraper has since been replaced by an
+xscrape package with both fragment operations (see Added capabilities); the
+remaining `builtin_autotag` fallback error is tracked below.
 
 A second interactive session on 2026-12-11 00:03-00:26 reproduced the same
 fallback noise plus a Stash core panic: `scrapeSingleScene` returns
@@ -163,6 +165,28 @@ packages pass. Revisit when Aylo restores the BangBros catalogue, or add an
 HTML fallback.
 
 Priority: medium (upstream).
+
+## Added capabilities
+
+### AnalVids / PissVids / BustyWorld package (2026-12-11)
+
+Adopted the abandoned community `AnalVids` scraper as a first-party xscrape
+package. The rewrite covers `analvids.com`, `pissvids.com` and
+`bustyworld.com` with scene URL/name/fragment/query-fragment scraping,
+performer URL/name/fragment scraping, normalised tags, production-code
+extraction and a direct-MP4 yt-dlp extractor.
+
+The old community copy only declared `sceneByFragment`; Stash's
+`scrapeSingleScene` reads `sceneByQueryFragment`, so it failed with
+`scraper operation not supported` even though `listScrapers` reported
+`FRAGMENT`. The package now declares both. The community directory was moved
+to `/root/.stash/scrapers-disabled/AnalVids` (outside the scrapers tree) and
+the scraper index reloaded, leaving a single `analvids` entry with
+`FRAGMENT`, `NAME` and `URL`.
+
+Verified 2026-12-11 through GraphQL (`scrapeSingleScene` by title, by URL and
+`scrapeSinglePerformer`) plus `yt-dlp --simulate` for all three hosts. Offline
+tests: `analvids/tests`.
 
 ## Capability gaps
 
@@ -322,27 +346,30 @@ are recorded here so they are not lost.
   means a package source is configured as a URL with the bare value `xscrape`.
   Set it as a local source path, not a remote URL.
 - **Other community scraper batch errors** (AdultEmpire, AdultPrime,
-  BBWHighway, BoundHeat, AnalVids) are API/search failures in community
+  BBWHighway, BoundHeat) are API/search failures in community
   packages, not xscrape. They cluster around bulk scans and look like rate
-  limits/auth or changed APIs.
+  limits/auth or changed APIs. `AnalVids` was adopted as an xscrape package on
+  2026-12-11, so it no longer belongs in this list.
 - **JellyfinSync** logged `name '_cover_import_error' is not defined` once. It
   did not recur after the Stash restart; reload the plugin if it returns.
 - **Performers Toolkit** emits a `datetime.utcnow()` deprecation warning on
   every call (295 times in the last day). Plugin hygiene, not a scrape failure.
 - **ThePornDB** returned HTTP 422 thirteen times during a bulk scan. It is a
   remote provider/plugin issue; no xscrape scraper is involved.
-- **Scrape Orchestrator** still includes non-fragment scrapers
-  (`AnalVids`, `FileMetadata`, `builtin_autotag`) in its fallback list, which
-  produces `scraper operation not supported` errors. Exclude those from the
-  fragment/fallback tiers. Recurred on 2026-12-10 at 20:28, 20:30, 23:32,
-  23:38, 23:41 and 23:44, and again on 2026-12-11 at 00:03 and 00:09
-  (`AnalVids`), with `KinkMen`, `KinkTrans` and `pornolab` added at 00:23:29 and
-  00:25:27/00:25:29. Direct GraphQL reproduction confirms two distinct
-  candidates: `scrapeSingleScene` with `scraper_id: "AnalVids"` fails with
-  `error while fragment scraping with scraper AnalVids: scraper operation not
-  supported`, while `scraper_id: "builtin_autotag"` fails with `cannot use
-  scraper builtin_autotag as a fragment scraper`. `listScrapers` advertises
-  `FRAGMENT` for both, so filtering on `supported_scrapes` alone is not enough.
+- **Scrape Orchestrator** fallback tier still includes scrapers that advertise
+  `FRAGMENT` but cannot satisfy `scrapeSingleScene`. `builtin_autotag` is
+  refused outright (`cannot use scraper builtin_autotag as a fragment
+  scraper`), and `FileMetadata`, `KinkMen`, `KinkTrans`, `pornolab` and similar
+  community scrapers fail with `scraper operation not supported` or script
+  errors. `listScrapers` only reports `FRAGMENT`, so filtering on
+  `supported_scrapes` alone is not enough. Recurred on 2026-12-10 at 20:28,
+  20:30, 23:32, 23:38, 23:41 and 23:44, and on 2026-12-11 at 00:03, 00:09,
+  00:23:29 and 00:25:27/00:25:29.
+  **AnalVids is resolved** (2026-12-11): it is now a first-party package that
+  declares both `sceneByFragment` and `sceneByQueryFragment`, and its GraphQL
+  fragment scrape succeeds. Suggested fix: drop `builtin_autotag` by id from
+  the fragment/fallback tiers, and skip a scraper once it returns
+  `ErrNotSupported` instead of retrying it for every scene.
 - **Eporner HTTP 429 burst** on 2026-12-10 23:33-23:46 while the orchestrator
   walked the fallback tiers for several scenes. Six searches for different
   titles returned `curl: (22) The requested URL returned error: 429`; the

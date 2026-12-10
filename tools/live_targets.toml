@@ -28,6 +28,12 @@ known_issue_ytdlp = "12milf rate-limits repeated live test runs with HTTP 429"
 # direct; the Stash scraper is unaffected.
 ytdlp_direct = true
 
+[packages.analvids]
+scene_url = "https://www.analvids.com/watch/5608727/salacious_shalina_devine_initiates_an_ffm_threesome_with_her_cute_cleaner_and_handyman_gp3561"
+performer_url = "https://www.analvids.com/model/319211/cherry_kiss_ls"
+performer_name = "Cherry Kiss"
+search_query = "Handyman GP3561"
+
 [packages.aznude]
 scene_url = "https://www.aznude.com/azncdn/2fb55500d4ad413cad49f98ad2e7e244/2fb55500d4ad413cad49f98ad2e7e244-hd.html"
 performer_url = "https://www.aznude.com/view/celeb/c/camillesullivan.html"

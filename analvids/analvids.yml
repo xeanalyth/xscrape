@@ -1,0 +1,71 @@
+name: AnalVids
+
+# Script scraper for the AnalVids / PissVids / BustyWorld network.
+# Every operation accepts the explicit --stash <camelCaseOperation> form.
+# sceneByQueryFragment is required for Stash's scrapeSingleScene (the query
+# dialog and Scrape Orchestrator); sceneByFragment keeps the scene Scrape
+# button working.
+
+sceneByURL:
+  - action: script
+    url:
+      - analvids.com/watch/
+      - pissvids.com/watch/
+      - bustyworld.com/watch/
+    script:
+      - python3
+      - analvids_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - analvids_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - analvids_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - analvids_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - analvids.com/model/
+      - pissvids.com/model/
+      - bustyworld.com/model/
+    script:
+      - python3
+      - analvids_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - analvids_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - analvids_scraper.py
+    - --stash
+    - performerByFragment
