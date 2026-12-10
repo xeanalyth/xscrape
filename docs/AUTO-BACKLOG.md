@@ -55,12 +55,43 @@ longer hit the panic; the underlying Stash defect remains for other community
 scrapers. The same session extended the literal `{url}` failures to
 `Rule34Video`. Details are under Non-scraper log findings.
 
+The interactive session continued through 00:51. The same fallback noise
+recurred: 24 each for `KinkMen`/`KinkTrans`/`pornolab`, 27 YouPorn and 24
+Rule34Video `{url}` literal errors, and 78 `could not unmarshal ... EOF` lines
+again labelled `YouPorn` by the known false attribution. No live-test package
+regression appeared. One first-party action bug did: SexyHub's title-only
+`sceneByQueryFragment` raises `Operation sceneByQueryFragment failed: 'id'`
+because it does not apply the `fragment['id']` guard used by the shared Aylo
+dispatcher. It is recorded below. Per the community-scraper adoption standing
+order, YouPorn, Rule34Video, KinkMen, KinkTrans and pornolab are now queued as
+xscrape packages; no community copy was patched. As of 2026-12-11 00:53 the
+scheduled 04:17 full run has not started yet, so the 16:04 run remains the
+baseline.
+
 ## Live failures to fix
 
-No unexpected package failure is open as of the 2026-12-10 16:04:16 full run.
-Add new repeated failures here with the package, type, target URL, decisive
-error line and whether the installed copy matches the tree; move the entry to
+No live-test package failure is open as of the 2026-12-10 16:04:16 full run.
+One untested first-party action bug is recorded here. Add new repeated failures
+with the package, type, target URL, decisive error line and whether the
+installed copy matches the tree; move the entry to
 the archive once it is fixed and verified.
+
+### SexyHub — sceneByQueryFragment fails on title-only fragments (2026-12-11)
+
+The first-party `sexyhub` script calls the community
+`AyloAPI.scene_from_fragment`, which reads `fragment['id']` for a debug log
+line. Stash omits `id` for title-only query fragments, so the call raises
+`KeyError: 'id'`; the package catches it and logs
+`[Scrape / Sexy Hub] Operation sceneByQueryFragment failed: 'id'`, then returns
+`{}`. Observed at 2026-12-11 00:50:03. The eight Aylo-family packages that use
+the shared `_xscrape_aylo` dispatcher already add an empty `id` before calling
+`AyloAPI`; the earlier 2026-12-10 15:23 failures for those sites predate that
+guard. SexyHub has its own dispatch and missed the workaround.
+
+Action: add `fragment.setdefault('id', '')` before `scene_from_fragment` (or
+route SexyHub through `_xscrape_aylo`) and cover a title-only fragment in
+`sexyhub/tests`. The daily suite does not exercise `sceneByQueryFragment`, so
+this stays open despite the 16:04 run having zero unexpected failures.
 
 ## Known issues
 
@@ -219,7 +250,11 @@ The community directory was moved to
 URL and title for scenes, by URL and name for performers, and via
 `live_plugin_tests.py`; offline tests: `realitylovers/tests`. Height and weight
 are emitted as strings because Stash's `ScrapedPerformer` struct requires
-strings for those fields.
+strings for those fields. During the 00:43-00:44 install window Stash logged
+the old community path as missing and one numeric `ScrapedPerformer.height`
+error under the lowercase `realitylovers` id; the installed and working-tree
+package cast both fields to strings and post-reload GraphQL checks passed.
+Treat those lines as the pre-reload community copy unless they recur.
 
 ## Capability gaps
 
@@ -228,9 +263,28 @@ strings for those fields.
 The community `KinkMen`, `KinkTrans` and `pornolab` scrapers advertise
 `FRAGMENT` but fail `scrapeSingleScene` with `scraper operation not supported`
 when the Scrape Orchestrator reaches the fallback tier (seen at 2026-12-11
-00:23:29 and 00:25:27/00:25:29). They are recorded here for a later adoption or
-YAML fix; no xscrape package change is in progress. When adopted, declare both
-`sceneByFragment` and `sceneByQueryFragment` and return `{}` on a miss.
+00:23:29, 00:25:27/00:25:29 and throughout 00:36-00:50). Under the
+community-scraper adoption standing order these are adoption candidates, not
+local YAML patches. When adopted, declare both `sceneByFragment` and
+`sceneByQueryFragment` and return `{}` on a miss.
+
+### Community scraper adoptions required (2026-12-11)
+
+The 2026-12-11 triage found five community scrapers still producing errors.
+Per the standing order, none were patched in place. Adoption is pending:
+
+| Community scraper | Observed error | Source |
+| --- | --- | --- |
+| `YouPorn` | literal `{url}` in query-fragment search; 27 errors | XPath YAML |
+| `Rule34Video` | literal `{url}` in query-fragment search; 24 errors | XPath YAML |
+| `KinkMen` | `scraper operation not supported`; 24 errors | script/YAML |
+| `KinkTrans` | `scraper operation not supported`; 24 errors | script/YAML |
+| `pornolab` | `scraper operation not supported`; 24 errors | script |
+
+Each adoption needs the full package layout (manifest, README, tests,
+`normalise_tag_list`, live target) and must move the community copy out of the
+scraper tree. The community directories are still installed, so they continue
+to appear in live interactive fallback runs until adoption and reload.
 
 ### getdown reload endpoint leaves stale status listeners
 
@@ -357,12 +411,16 @@ are recorded here so they are not lost.
   Scrape Orchestrator passes a title-only fragment (no `url` key), Stash cannot
   substitute the placeholder and requests the literal `%7Burl%7D`:
   `failed to load URL "{url}": Get "%7Burl%7D": unsupported protocol scheme ""`.
-  YouPorn recurred at 00:14:16, 00:22:10, 00:24:12, 00:26:11 and earlier;
-  Rule34Video at 00:23:39 and 00:25:38 on 2026-12-11. The YAML should drop the
-  `queryURL` for query-fragment searches, use a real search URL such as
+  YouPorn recurred at 00:14:16, 00:22:10, 00:24:12, 00:26:11 and then
+  throughout 00:29-00:51; Rule34Video at 00:23:39, 00:25:38 and throughout
+  00:29-00:51 on 2026-12-11 (27 YouPorn and 24 Rule34Video occurrences in the
+  day's error log). The YAML should drop the `queryURL` for query-fragment
+  searches, use a real search URL such as
   `https://rule34video.com/search/{}`, or the orchestrator should only pass
   fragments with a URL to these scrapers. Neither community package is in this
-  repository; patch locally only with a matching `.community-backup` copy.
+  repository. Under the community-scraper adoption standing order they should
+  be rewritten as xscrape script packages, not patched in place; adoption is
+  pending.
 
 - **Stash panic on `null` script fragment output (2026-12-11).** A fragment
   script scraper that prints `null` (the py_common default for "no match")
@@ -409,12 +467,17 @@ are recorded here so they are not lost.
   errors. `listScrapers` only reports `FRAGMENT`, so filtering on
   `supported_scrapes` alone is not enough. Recurred on 2026-12-10 at 20:28,
   20:30, 23:32, 23:38, 23:41 and 23:44, and on 2026-12-11 at 00:03, 00:09,
-  00:23:29 and 00:25:27/00:25:29.
+  00:23:29, 00:25:27/00:25:29 and throughout 00:36-00:50 (24 each for
+  `KinkMen`, `KinkTrans` and `pornolab` in the day's log).
   **AnalVids is resolved** (2026-12-11): it is now a first-party package that
   declares both `sceneByFragment` and `sceneByQueryFragment`, and its GraphQL
-  fragment scrape succeeds. Suggested fix: drop `builtin_autotag` by id from
-  the fragment/fallback tiers, and skip a scraper once it returns
-  `ErrNotSupported` instead of retrying it for every scene.
+  fragment scrape succeeds. The 00:03/00:09 AnalVids errors predate its 00:24
+  install; none appear after the reload. Suggested fix: drop `builtin_autotag`
+  by id from the fragment/fallback tiers, and skip a scraper once it returns
+  `ErrNotSupported` instead of retrying it for every scene. Under the
+  community-scraper adoption standing order, `KinkMen`, `KinkTrans` and
+  `pornolab` should be adopted as xscrape packages; that work is pending and
+  their community copies remain untouched.
 - **Eporner HTTP 429 burst** on 2026-12-10 23:33-23:46 while the orchestrator
   walked the fallback tiers for several scenes. Six searches for different
   titles returned `curl: (22) The requested URL returned error: 429`; the
@@ -486,15 +549,17 @@ are recorded here so they are not lost.
 
 - **EOF attribution can name the wrong scraper (2026-12-11).** At 00:24:14,
   00:24:18, 00:26:12 and 00:26:23 the collector labelled `could not unmarshal
-  json from script output: EOF` as `YouPorn`, carrying a Pornhub URL. YouPorn
-  is an XPath YAML scraper and cannot produce script output, so the label is a
-  false positive from `attribute_stash_event`: it reuses the most recent scrape
-  context within 180 s and overwrites the `scraper` field even when that
-  context is unrelated. The raw Stash log has no scraper name on these lines.
-  Treat `attribution` as a hint, and consider keeping the guessed scraper only
-  inside `attribution` (not overwriting `scraper`) or requiring a script-backed
-  context before promoting it. Pending tooling change; do not file these as
-  YouPorn regressions.
+  json from script output: EOF` as `YouPorn`, carrying a Pornhub URL. The same
+  false label recurred through 00:51:46; `errors-2026-12-11.log` contains 78
+  such YouPorn-labelled EOF lines. YouPorn is an XPath YAML scraper and cannot
+  produce script output, so the label is a false positive from
+  `attribute_stash_event`: it reuses the most recent scrape context within
+  180 s and overwrites the `scraper` field even when that context is unrelated.
+  The raw Stash log has no scraper name on these lines. Treat `attribution` as
+  a hint, and consider keeping the guessed scraper only inside `attribution`
+  (not overwriting `scraper`) or requiring a script-backed context before
+  promoting it. Pending tooling change; do not file these as YouPorn
+  regressions.
 
 - **Collector script-EOF counts after the restart.** Two EOFs at 00:03:49 and
   00:04:16 remained unattributed because no scrape context was within the
