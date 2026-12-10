@@ -1,0 +1,38 @@
+id: GayWire
+name: Gay Wire
+metadata:
+  description: Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API.
+  gallery_urls:
+  - gaywire.com/scene
+  - gaywire.com/h1/video
+  - guyselector.com/scene
+  performer_urls:
+  - gaywire.com/model/
+  - guyselector.com/model/
+  scene_urls:
+  - gaywire.com/scene
+  - gaywire.com/h1/video
+  - guyselector.com/scene
+  group_urls:
+  - gaywire.com/movie
+  - guyselector.com/movie
+  - gaywire.com/scene
+  - gaywire.com/h1/video
+  - guyselector.com/scene
+  scrapes:
+  - Bait Bus
+  - ExBF
+  - Guy Selector
+  - Haze Him
+  - Thug Hunter
+# First 8 characters of SHA-256() over every file listed below.
+version: af7580be
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- gaywire.yml
+- gaywire_scraper.py

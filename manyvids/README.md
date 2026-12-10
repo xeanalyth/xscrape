@@ -8,6 +8,7 @@ Stash scrapers for `manyvids.com` scenes and performers.
 | --- | --- |
 | `manyvids.yml` | Stash scraper definition. |
 | `manifest` | Stash package manifest. |
+| `yt_dlp_plugins/extractor/manyvids.py` | Vendored `ManyVidsIE` (yt-dlp 2026.12.08 snapshot). |
 | `tests/` | Manifest and search-shape tests. |
 
 ## Why this local scraper exists
@@ -24,6 +25,13 @@ Could not set image using URL ...: context canceled
 This package omits images from `sceneSearch`. The chosen result is fetched
 again by `sceneByQueryFragment`, which supplies the full scene image. All
 other actions (URL, filename, performer search/URL) are unchanged.
+
+## yt-dlp
+
+`yt_dlp_plugins/extractor/manyvids.py` is a vendored copy of the official
+`ManyVidsIE` from yt-dlp 2026.12.08. It uses the public BFF store API. Paid or
+subscription-only videos return a preview format with a warning, matching
+upstream; purchase cookies are needed for the full file.
 
 ## Proxy
 

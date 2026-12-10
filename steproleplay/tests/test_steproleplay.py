@@ -44,6 +44,8 @@ MODEL_HTML = """
 def test_scene_url_matching():
     assert steproleplay._is_scene_url(SCENE_URL)
     assert steproleplay._is_scene_url(SCENE_URL + "?utm=1")
+    assert steproleplay._is_scene_url(
+        "https://steproleplay.com/video/pornbox-greta-foss/")
     assert not steproleplay._is_scene_url(
         "https://steproleplay.com/models/89glwc/greta-foss/")
 
@@ -68,6 +70,26 @@ def test_performer_url():
     assert steproleplay.performer_url("Greta Foss") == MODEL_URL
 
 
+def test_scene_search_parses_index_and_returns_full_scene(monkeypatch):
+    pages = {
+        "22410": {
+            "d": "22410 | Pornbox Greta Foss | steproleplay.com | 1:06:17"
+        },
+        "999": {
+            "d": "999 | A Completely Different Scene | 4:00"
+        },
+    }
+    monkeypatch.setattr(steproleplay, "_load_search_pages", lambda: pages)
+    monkeypatch.setattr(steproleplay, "http_text", lambda url: SCENE_HTML)
+
+    results = steproleplay.scene_search("Pornbox Greta Foss 1080p", limit=1)
+
+    assert len(results) == 1
+    assert results[0]["title"] == "Pornbox Greta Foss"
+    assert results[0]["url"] == (
+        "https://steproleplay.com/video/pornbox-greta-foss/")
+
+
 def test_stash_scene_by_url(monkeypatch, capsys):
     monkeypatch.setattr(steproleplay, "http_text", lambda url: SCENE_HTML)
     import io
@@ -89,6 +111,8 @@ PLUGIN_SPEC.loader.exec_module(plugin)
 
 def test_ytdlp_suitable():
     assert plugin.StepRoleplayIE.suitable(SCENE_URL)
+    assert plugin.StepRoleplayIE.suitable(
+        "https://steproleplay.com/video/pornbox-greta-foss/")
 
 
 def test_ytdlp_extract_with_direct_source(monkeypatch):

@@ -1,0 +1,38 @@
+id: CzechHunter
+name: Czech Hunter
+metadata:
+  description: Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API.
+  gallery_urls:
+  - czechhunter.com/scene/
+  - debtdandy.com/scene/
+  - dirtyscout.com/scene/
+  performer_urls:
+  - czechhunter.com/model/
+  - debtdandy.com/model/
+  - dirtyscout.com/model/
+  scene_urls:
+  - czechhunter.com/scene/
+  - debtdandy.com/scene/
+  - dirtyscout.com/scene/
+  group_urls:
+  - czechhunter.com/movie/
+  - debtdandy.com/movie/
+  - dirtyscout.com/movie/
+  - czechhunter.com/scene/
+  - debtdandy.com/scene/
+  - dirtyscout.com/scene/
+  scrapes:
+  - Czech Hunter
+  - Debt Dandy
+  - Dirty Scout
+# First 8 characters of SHA-256() over every file listed below.
+version: dcb146dd
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- czechhunter.yml
+- czechhunter_scraper.py

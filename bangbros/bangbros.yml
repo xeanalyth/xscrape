@@ -1,0 +1,102 @@
+name: BangBros
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - bangbros.com/video
+      - sexselector.com/scene
+      - virtualporn.com/video
+    script:
+      - python3
+      - bangbros_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - bangbros.com/video
+      - sexselector.com/scene
+      - virtualporn.com/video
+    script:
+      - python3
+      - bangbros_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - sexselector.com/model/
+      - bangbros.com/model/
+    script:
+      - python3
+      - bangbros_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - bangbros_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - bangbros.com/movie
+      - sexselector.com/movie
+      - virtualporn.com/movie
+      - bangbros.com/video
+      - sexselector.com/scene
+      - virtualporn.com/video
+    script:
+      - python3
+      - bangbros_scraper.py
+      - --stash
+      - groupByURL

@@ -1,0 +1,25 @@
+id: TouchMyWife
+name: TouchMyWife
+metadata:
+  description: Scene, gallery and performer metadata for touchmywife.com via the Aylo catalogue API.
+  gallery_urls:
+  - touchmywife.com/video/
+  - touchmywife.com/en/video/
+  performer_urls:
+  - touchmywife.com/model/
+  scene_urls:
+  - touchmywife.com/video/
+  - touchmywife.com/en/video/
+  scrapes:
+  - TouchMyWife
+# First 8 characters of SHA-256() over every file listed below.
+version: c598d791
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- touchmywife.yml
+- touchmywife_scraper.py

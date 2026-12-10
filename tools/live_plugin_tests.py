@@ -57,7 +57,7 @@ EXCLUDE_DIRS = {
     ".git", ".community-backup", "disabled", "dist", "docs", "logs",
     "plugins", "tools", "__pycache__",
 }
-EXCLUDE_PACKAGES = {"_xscrape_shared", "torrent"}
+EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo", "torrent"}
 
 SCENE_ACTIONS = (
     "sceneByURL", "sceneByName", "sceneByFragment", "sceneByQueryFragment")

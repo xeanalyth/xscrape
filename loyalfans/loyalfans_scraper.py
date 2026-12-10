@@ -319,6 +319,17 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def _stash_result(value):
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -329,12 +340,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result

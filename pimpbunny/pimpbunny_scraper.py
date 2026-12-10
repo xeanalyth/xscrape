@@ -22,6 +22,7 @@ Only HTML pages are fetched; media is never downloaded.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as _dt
 import html
 import json
@@ -173,6 +174,40 @@ def _curl_cffi_text(url: str, proxy: Optional[str]) -> str:
     if _looks_like_challenge(text):
         raise ScraperError(CHALLENGE_ERROR, status=response.status_code)
     return text
+
+
+def embed_image(url: Optional[str]) -> Optional[str]:
+    """Return *url* as a data URI so Stash does not refetch a hotlink-blocked CDN.
+
+    PimpBunny's screenshot CDN returns 403 to plain HTTP clients but serves the
+    image to a TLS-impersonating client. Fetch it here and embed the bytes; if
+    that fails, keep the original URL as a fallback.
+    """
+    if not url or url.startswith("data:") or not _curl_cffi_available():
+        return url
+
+    from curl_cffi import requests as curl_requests
+
+    kwargs: Dict[str, Any] = {
+        "impersonate": IMPERSONATE,
+        "timeout": TIMEOUT,
+        "headers": {**_headers(), "Accept": "image/*,*/*;q=0.8"},
+        "allow_redirects": True,
+    }
+    proxy = _proxy()
+    if proxy:
+        kwargs["proxies"] = {"http": proxy, "https": proxy}
+
+    try:
+        response = curl_requests.get(url, **kwargs)
+    except Exception:  # curl_cffi has its own exception hierarchy
+        return url
+
+    mime = (response.headers.get("content-type") or "").split(";")[0].strip()
+    if response.status_code != 200 or not response.content or not mime.startswith("image/"):
+        return url
+    encoded = base64.b64encode(response.content).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
 
 
 def _curl_text(url: str, proxy: str) -> str:
@@ -801,7 +836,7 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
         "title": title,
         "url": canonical,
         "date": upload_date,
-        "image": image,
+        "image": embed_image(image),
         "duration": duration,
         "details": _scene_details(markup, flashvars, title),
         "studio": {"name": "PimpBunny"},
@@ -896,7 +931,6 @@ def parse_scene_list(markup: str, limit: Optional[int] = None) -> List[Dict[str,
         scene = {
             "title": title,
             "url": _absolute_url(href, BASE + "/"),
-            "image": _absolute_url(image, BASE + "/") if image else None,
             "duration": _parse_duration(duration_text),
             "performers": performers,
         }
@@ -1063,7 +1097,7 @@ def parse_performer(markup: str, url: str) -> Dict[str, Any]:
         "name": name,
         "url": canonical,
         "urls": urls,
-        "image": _performer_image(markup, canonical),
+        "image": embed_image(_performer_image(markup, canonical)),
         "details": _performer_details(markup),
         "tags": _performer_tags(markup),
     }
@@ -1382,6 +1416,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def _stash_result(value):
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -1392,14 +1437,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                # ScrapedTag has no URL field, so keep its entries clean even
-                # when a site parser attached a URL to a tag.
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result

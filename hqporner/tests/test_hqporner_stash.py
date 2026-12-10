@@ -252,3 +252,29 @@ def test_stash_performer_by_fragment_name(monkeypatch):
 
     assert performer["name"] == "Anissa Kate"
     assert performer["url"] == ACTRESS_URL
+
+
+def test_http_text_uses_flaresolverr_after_cloudflare_403(monkeypatch):
+    monkeypatch.setattr(hqporner, "_proxy", lambda: None)
+
+    def blocked(url, proxy):
+        raise hqporner.ScraperError(f"HTTP 403 for {url}", status=403)
+
+    monkeypatch.setattr(hqporner, "_urllib_text", blocked)
+    monkeypatch.setattr(
+        hqporner, "_flaresolverr_text", lambda url: "<html>solved</html>")
+
+    assert hqporner.http_text("https://hqporner.com/hdporn/1.html") == (
+        "<html>solved</html>")
+
+
+def test_http_text_uses_flaresolverr_for_challenge_page(monkeypatch):
+    monkeypatch.setattr(hqporner, "_proxy", lambda: None)
+    monkeypatch.setattr(
+        hqporner, "_urllib_text",
+        lambda url, proxy: "<title>Just a moment...</title>")
+    monkeypatch.setattr(
+        hqporner, "_flaresolverr_text", lambda url: "<html>solved</html>")
+
+    assert hqporner.http_text("https://hqporner.com/hdporn/1.html") == (
+        "<html>solved</html>")

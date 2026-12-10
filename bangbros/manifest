@@ -1,0 +1,42 @@
+id: BangBros
+name: BangBros
+metadata:
+  description: Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API.
+  gallery_urls:
+  - bangbros.com/video
+  - sexselector.com/scene
+  - virtualporn.com/video
+  performer_urls:
+  - sexselector.com/model/
+  - bangbros.com/model/
+  scene_urls:
+  - bangbros.com/video
+  - sexselector.com/scene
+  - virtualporn.com/video
+  group_urls:
+  - bangbros.com/movie
+  - sexselector.com/movie
+  - virtualporn.com/movie
+  - bangbros.com/video
+  - sexselector.com/scene
+  - virtualporn.com/video
+  scrapes:
+  - Ass Parade
+  - Bang Bus
+  - Big Tit Cream Pie
+  - Brown Bunnies
+  - Monsters of Cock
+  - Pawg
+  - Public Bang
+  - Tugjobs
+# First 8 characters of SHA-256() over every file listed below.
+version: 52c60071
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- bangbros.yml
+- bangbros_scraper.py

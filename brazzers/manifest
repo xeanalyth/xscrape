@@ -1,0 +1,40 @@
+id: Brazzers
+name: Brazzers
+metadata:
+  description: Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API.
+  gallery_urls:
+  - brazzers.com/video
+  - brazzersvr.com/video
+  - brazzersnetwork.com/video
+  performer_urls:
+  - brazzers.com/pornstar/
+  - brazzersvr.com/pornstar/
+  - brazzersnetwork.com/pornstar/
+  scene_urls:
+  - brazzers.com/video
+  - brazzersvr.com/video
+  - brazzersnetwork.com/video
+  group_urls:
+  - brazzers.com/movie
+  - brazzersvr.com/movie
+  - brazzersnetwork.com/movie
+  scrapes:
+  - Baby Got Boobs
+  - Big Tits at Work
+  - Brazzers Exxtra
+  - Brazzers VR
+  - Hot And Mean
+  - Milfs Like It Big
+  - Real Wife Stories
+  - ZZ Series
+# First 8 characters of SHA-256() over every file listed below.
+version: 86b150e8
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- brazzers.yml
+- brazzers_scraper.py

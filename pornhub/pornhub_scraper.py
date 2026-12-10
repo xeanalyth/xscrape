@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import re
@@ -14,10 +15,14 @@ for _base in (_here.parent, _here.parents[1], _here.parents[2]):
         sys.path.insert(0, str(_community))
         break
 
+_shared = _here.parents[1] / "_xscrape_shared"
+if _shared.is_dir() and str(_shared) not in sys.path:
+    sys.path.insert(0, str(_shared))
+
+from xscrape_common.tags import dedupe_names, normalise_tag_name
 from py_common import log
 from py_common.deps import ensure_requirements
 from py_common.types import ScrapedPerformer, ScrapedScene, ScrapedStudio
-from py_common.util import scraper_args
 
 ensure_requirements("requests", "lxml")
 import lxml.html  # noqa: E402
@@ -42,11 +47,52 @@ session.headers.update(
 session.cookies.set("accessAgeDisclaimerPH", "1", domain=".pornhub.com")
 
 
-def get_token() -> str | None:
+def _impersonated_get(url: str, *, params=None, timeout: int = 15):
+    """Fetch a Pornhub page with curl_cffi, or return None when unavailable."""
+    if _curl_cffi_requests is None:
+        log.warning(
+            "Pornhub requested browser impersonation but curl_cffi is not "
+            "installed; install it with 'python3 -m pip install curl_cffi'")
+        return None
     try:
-        result = session.get("https://www.pornhub.com", timeout=15)
+        return _curl_cffi_requests.get(
+            url,
+            params=params,
+            impersonate="chrome",
+            timeout=timeout,
+            headers={"Accept-Language": "en-US,en;q=0.9"},
+            cookies={"accessAgeDisclaimerPH": "1"},
+        )
+    except Exception as e:  # curl_cffi raises its own request exceptions
+        log.warning(f"Pornhub impersonated fetch failed for {url}: {e}")
+        return None
+
+
+def _get_with_retry(url: str, *, params=None, timeout: int = 15):
+    """GET a page, retrying blocked requests with browser impersonation."""
+    response = None
+    try:
+        response = session.get(url, params=params, timeout=timeout)
     except requests.RequestException as e:
-        log.error(f"Failed to fetch Pornhub token page: {e}")
+        log.warning(f"Failed to fetch Pornhub page {url}: {e}")
+    if response is not None and response.status_code not in (403, 429):
+        return response
+
+    status = response.status_code if response is not None else "no response"
+    log.warning(
+        f"Pornhub page {url} returned {status}; retrying with browser "
+        "impersonation")
+    retry = _impersonated_get(url, params=params, timeout=timeout)
+    return retry if retry is not None else response
+
+
+def get_token() -> str | None:
+    result = _get_with_retry("https://www.pornhub.com", timeout=15)
+    if result is None or result.status_code != 200:
+        if result is not None:
+            log.error(
+                f"Failed to fetch Pornhub token page: status "
+                f"{result.status_code}")
         return None
     # regex extract
     data_token = re.search(r'data-token="([^"]+)"', result.text)
@@ -60,7 +106,7 @@ def performer_by_name(name: str) -> list[ScrapedPerformer]:
         return []
 
     try:
-        response = session.get(
+        response = _get_with_retry(
             "https://www.pornhub.com/api/v1/video/search_autocomplete",
             params={
                 "q": name,
@@ -70,6 +116,9 @@ def performer_by_name(name: str) -> list[ScrapedPerformer]:
             },
             timeout=15,
         )
+        if response is None:
+            log.warning("Failed to fetch Pornhub performer autocomplete")
+            return []
         data = response.json()
     # JSON decoding errors are ValueErrors
     except (requests.RequestException, ValueError) as e:
@@ -223,14 +272,12 @@ def parse_scene_search_results(html_content: str) -> list[ScrapedScene]:
 
 def _search_once(query: str) -> list[ScrapedScene]:
     log.info(f"Searching Pornhub for scenes with query: {query!r}")
-    try:
-        response = session.get(
-            "https://www.pornhub.com/video/search",
-            params={"search": query},
-            timeout=15,
-        )
-    except requests.RequestException as e:
-        log.error(f"Failed to query Pornhub search: {e}")
+    response = _get_with_retry(
+        "https://www.pornhub.com/video/search",
+        params={"search": query},
+        timeout=15,
+    )
+    if response is None:
         return []
 
     if response.status_code in (403, 404):
@@ -286,59 +333,6 @@ def _first_content(tree, xpath: str) -> str | None:
         if text:
             return text
     return None
-
-
-ACRONYM_TAGS = {
-    "a2m", "atm", "bbc", "bbg", "bdsm", "bj", "dp", "dvp", "ffm", "fmm", "ggg",
-    "hd", "mmf", "pov", "ts", "vr", "4k", "8k",
-}
-
-
-def _cap_tag_word(word: str) -> str:
-    if not word:
-        return word
-    match = re.fullmatch(r"\(([^)]*)\)", word)
-    if match:
-        return "(" + _cap_tag_word(match.group(1)) + ")"
-    key = word.casefold()
-    if key in ACRONYM_TAGS:
-        return word.upper()
-    # Keep deliberate mixed casing such as 60FPS, 4K or FMM.
-    if re.search(r"[A-Z]", word[1:]) or (re.search(r"\d", word)
-                                         and re.search(r"[A-Z]", word)):
-        return word
-    return word[:1].upper() + word[1:].lower()
-
-
-def normalise_tag_name(value: str) -> str:
-    """Normalise a tag name and title-case it for Stash.
-
-    Collapses whitespace and underscores, keeps numeric ranges such as
-    ``18-25``, turns word hyphens into spaces (``blow-job`` -> ``Blow Job``),
-    preserves acronyms and deliberate mixed casing (``HD``, ``DP``, ``60FPS``),
-    and title-cases every other word.
-    """
-    text = " ".join(str(value or "").replace("_", " ").split())
-    words = []
-    for word in text.split():
-        if "-" in word and not re.search(r"\d", word):
-            parts = [part for part in word.split("-") if part]
-            words.append(" ".join(_cap_tag_word(part) for part in parts))
-            continue
-        words.append(_cap_tag_word(word))
-    return " ".join(words)
-
-
-def _dedupe_names(values: list[str]) -> list[str]:
-    seen = set()
-    result = []
-    for value in values:
-        text = " ".join(str(value or "").split())
-        key = text.casefold()
-        if text and key not in seen:
-            seen.add(key)
-            result.append(text)
-    return result
 
 
 def parse_scene_page(html_content: str, url: str) -> ScrapedScene:
@@ -443,7 +437,7 @@ def parse_scene_page(html_content: str, url: str) -> ScrapedScene:
         if total:
             scene["duration"] = total
 
-    tag_names = _dedupe_names(
+    tag_names = dedupe_names(
         [normalise_tag_name(name) for name in tags])
     if tag_names:
         scene["tags"] = [{"name": name} for name in tag_names]
@@ -557,25 +551,68 @@ def fragment_scene(args: dict) -> ScrapedScene:
     return best
 
 
-def main():
-    op, args = scraper_args()
-    result = None
-    match op, args:
-        case "scene-by-url", {"url": url} if url:
-            result = scene_by_url(url)
-        case "scene-by-fragment", args:
-            result = fragment_scene(args)
-        case "performer-by-name", {"name": name} if name:
-            result = performer_by_name(name)
-        case "scene-by-name", {"name": name} if name:
-            result = scene_by_name(name)
-        case "scene-by-query-fragment", args:
-            result = fragment_scene(args)
+STASH_ACTIONS = (
+    "sceneByURL",
+    "sceneByFragment",
+    "sceneByQueryFragment",
+    "sceneByName",
+    "performerByName",
+)
+
+
+def stash_action(action: str, payload: dict):
+    match action, payload:
+        case "sceneByURL", {"url": url} if url:
+            return scene_by_url(url)
+        case "sceneByFragment" | "sceneByQueryFragment", payload:
+            return fragment_scene(payload)
+        case "performerByName", {"name": name} if name:
+            return performer_by_name(name)
+        case "sceneByName", {"name": name} if name:
+            return scene_by_name(name)
         case _:
-            log.error(f"Operation: {op}, arguments: {json.dumps(args)}")
-            sys.exit(1)
+            log.error(f"Operation: {action}, arguments: {json.dumps(payload)}")
+            return None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Scrape Pornhub metadata for Stash script scrapers."
+    )
+    parser.add_argument(
+        "--stash",
+        required=True,
+        choices=STASH_ACTIONS,
+        help="Stash operation to run; reads a JSON fragment on stdin",
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        payload = json.load(sys.stdin)
+    except json.JSONDecodeError as e:
+        log.error(f"Invalid Stash input JSON: {e}")
+        return 1
+    if not isinstance(payload, dict):
+        log.error("Stash input must be a JSON object")
+        return 1
+
+    result = stash_action(args.stash, payload)
+    if result is None:
+        return 1
 
     print(json.dumps(_stash_result(result)))
+    return 0
+
+
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
 
 
 def _stash_result(value):
@@ -588,14 +625,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                # ScrapedTag has no URL field, so keep its entries clean even
-                # when a site parser attached a URL to a tag.
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result
@@ -605,4 +635,4 @@ def _stash_result(value):
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

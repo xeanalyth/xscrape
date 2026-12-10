@@ -1,6 +1,10 @@
 # Sexy Hub scraper
 
-Local Stash scraper for Sexy Hub network sites using the AyloAPI helper.
+Local Stash scraper for Sexy Hub network sites using the AyloAPI helper. There
+is no local yt-dlp extractor: the Aylo API exposes only the public
+`mediabook` trailer (`isMemberUnlocked: false`) and the page player contains
+trailer qualities only, so a full video cannot be downloaded without member
+cookies.
 
 ## Fixes
 

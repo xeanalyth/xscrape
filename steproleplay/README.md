@@ -17,13 +17,16 @@ steproleplay/
 
 | Action | What it does |
 | --- | --- |
-| `sceneByURL` | Reads the scene's schema.org `VideoObject` JSON-LD: title, description, cover, duration, upload date, model and tags. |
+| `sceneByURL` | Reads the scene's schema.org `VideoObject` JSON-LD: title, description, cover, duration, upload date, model and tags. Accepts canonical `/videos/<id>/<slug>/` and `/video/<slug>/` links. |
+| `sceneByName` | Parses the client-side lunr index (`/css/lunr-search-all.js`), scores its titles and returns the best full scene fragments. |
+| `sceneByQueryFragment` | Uses the fragment URL when present, otherwise the title through `sceneByName`. |
 | `performerByURL` | Reads a `/models/89glwc/<slug>/` tag page and returns the model name. |
 | `performerByName` | Builds the tag URL from the name (`/models/89glwc/<name-slug>/`) and verifies it. |
 | `performerByFragment` | Uses the fragment URL when present, otherwise the name. |
 
-There is no `sceneByName`: the site's search is a client-side lunr index, so
-the server returns an empty `/search/?q=` page for every query.
+The site's `/search/?q=` page is empty because search runs entirely against the
+embedded lunr index. The scraper downloads that index once per search, matches
+titles, and resolves the top results from their `/video/<slug>/` URLs.
 
 ## Media
 

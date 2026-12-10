@@ -1,0 +1,56 @@
+id: Mofos
+name: Mofos
+metadata:
+  description: Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API.
+  gallery_urls:
+  - hesgotrizz.com/scene/
+  - iknowthatgirl.com/scene/
+  - letstryanal.com/scene/
+  - mofos.com/scene/
+  - mofosnetwork.com/scene/
+  - publicpickups.com/scene/
+  performer_urls:
+  - hesgotrizz.com/model/
+  - iknowthatgirl.com/model/
+  - letstryanal.com/model/
+  - mofos.com/model/
+  - mofosnetwork.com/model/
+  - publicpickups.com/model/
+  scene_urls:
+  - hesgotrizz.com/scene/
+  - iknowthatgirl.com/scene/
+  - letstryanal.com/scene/
+  - mofos.com/scene/
+  - mofosnetwork.com/scene/
+  - publicpickups.com/scene/
+  group_urls:
+  - hesgotrizz.com/movie/
+  - iknowthatgirl.com/movie/
+  - letstryanal.com/movie/
+  - mofos.com/movie/
+  - mofosnetwork.com/movie/
+  - publicpickups.com/movie/
+  - hesgotrizz.com/scene/
+  - iknowthatgirl.com/scene/
+  - letstryanal.com/scene/
+  - mofos.com/scene/
+  - mofosnetwork.com/scene/
+  - publicpickups.com/scene/
+  scrapes:
+  - I Know That Girl
+  - Let's Try Anal
+  - Mofos
+  - Public Pickups
+  - Real Slut Party
+  - She's A Freak
+# First 8 characters of SHA-256() over every file listed below.
+version: e4dc3705
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- mofos.yml
+- mofos_scraper.py

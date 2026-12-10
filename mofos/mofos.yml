@@ -1,0 +1,118 @@
+name: Mofos
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - hesgotrizz.com/scene/
+      - iknowthatgirl.com/scene/
+      - letstryanal.com/scene/
+      - mofos.com/scene/
+      - mofosnetwork.com/scene/
+      - publicpickups.com/scene/
+    script:
+      - python3
+      - mofos_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - hesgotrizz.com/scene/
+      - iknowthatgirl.com/scene/
+      - letstryanal.com/scene/
+      - mofos.com/scene/
+      - mofosnetwork.com/scene/
+      - publicpickups.com/scene/
+    script:
+      - python3
+      - mofos_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - hesgotrizz.com/model/
+      - iknowthatgirl.com/model/
+      - letstryanal.com/model/
+      - mofos.com/model/
+      - mofosnetwork.com/model/
+      - publicpickups.com/model/
+    script:
+      - python3
+      - mofos_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - mofos_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - hesgotrizz.com/movie/
+      - iknowthatgirl.com/movie/
+      - letstryanal.com/movie/
+      - mofos.com/movie/
+      - mofosnetwork.com/movie/
+      - publicpickups.com/movie/
+      - hesgotrizz.com/scene/
+      - iknowthatgirl.com/scene/
+      - letstryanal.com/scene/
+      - mofos.com/scene/
+      - mofosnetwork.com/scene/
+      - publicpickups.com/scene/
+    script:
+      - python3
+      - mofos_scraper.py
+      - --stash
+      - groupByURL

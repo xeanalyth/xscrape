@@ -1,0 +1,33 @@
+id: LetsDoeIt
+name: LetsDoeIt
+metadata:
+  description: Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API.
+  gallery_urls:
+  - letsdoeit.com/scene/
+  - letsdoeit.com/watch/
+  - doegirls.com/scene/
+  - doegirls.com/watch/
+  performer_urls:
+  - letsdoeit.com/model/
+  - doegirls.com/models/
+  scene_urls:
+  - letsdoeit.com/scene/
+  - letsdoeit.com/watch/
+  - doegirls.com/scene/
+  - doegirls.com/watch/
+  group_urls:
+  - letsdoeit.com/movie/
+  scrapes:
+  - LetsDoeIt
+  - DoeGirls
+# First 8 characters of SHA-256() over every file listed below.
+version: 5003b8f3
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- letsdoeit.yml
+- letsdoeit_scraper.py

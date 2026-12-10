@@ -32,6 +32,14 @@ NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin"
 no_proxy="$NO_PROXY"
 ```
 
+## Committing changes
+
+Commit every code, YAML, manifest, test, tool and documentation update before
+finishing a task. Do not leave working-tree edits for a later session. Run the
+test suite and manifest/build checks first, then include the changes in a
+commit with a descriptive message. The working tree should be clean afterwards
+apart from ignored local artifacts such as `logs/`, `dist/` and caches.
+
 ## Repository layout
 
 The working copy is `/home/jared/xscrape` on the development host. Run all
@@ -53,6 +61,28 @@ commands from the repository root.
 - `docs/` — feature and classification documentation.
 - `disabled/`, `*-legacy/`, `.community-backup/`, `logs/` and `dist/` are local
   reference/output directories and are not deployed or released.
+
+### Script scraper CLI convention
+
+Every script scraper must accept the explicit Stash form
+`--stash <camelCaseOperation>`, for example `--stash sceneByURL`, and read the
+JSON fragment from stdin. Its YAML must pass `--stash` and the operation as
+separate arguments:
+
+```yaml
+sceneByURL:
+  - action: script
+    script:
+      - python3
+      - my_scraper.py
+      - --stash
+      - sceneByURL
+```
+
+Do not use py_common's kebab-case `scraper_args()` operations such as
+`scene-by-url` in package YAMLs. All scene script scrapers must support
+`--stash sceneByURL`; `_xscrape_shared/tests/test_stash_cli_conventions.py`
+enforces both rules across every installed package.
 
 Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `tools/packages.toml`.
@@ -130,10 +160,11 @@ through `/usr/bin/env -u HTTPS_PROXY...`; they honour
 `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` (and lowercase forms) and use `curl` or
 `urllib` for proxied requests.
 
-The script preserves the directory name Stash already uses (for example
-`Pornhub`, not `pornhub`) so a deploy does not create a second stale scraper
-directory. If the host path is not writable, it falls back to `docker cp` into
-the running container.
+The script installs each package under its repository directory name (currently
+all lowercase, for example `pornhub`) and removes any case-variant directory
+left by an older deploy, so Stash does not load the same scraper twice. If the
+host path is not writable, it falls back to `docker cp` into the running
+container.
 
 Overridable variables:
 
@@ -151,18 +182,20 @@ A successful run ends with `Installed N package(s); skipped 0.` and
 ### Verifying a deployment
 
 ```sh
-# Files should match the working tree (use the real casing, e.g. Pornhub)
+# Files should match the working tree (directory names are lowercase)
 cmp pornhub/pornhub_scraper.py \
-  /data/stash/config/scrapers/xscrape/Pornhub/pornhub_scraper.py
+  /data/stash/config/scrapers/xscrape/pornhub/pornhub_scraper.py
 
 # Check for scraper/reload errors after the reload
 docker logs --since 10m stash 2>&1 | grep -iE 'scraper|reload|error|panic'
 ```
 
-`install-scrapers.sh` also deploys `_xscrape_shared/`. Its top-level
-`search_images_scraper.py` and `manifest` go through the normal package loop,
+`install-scrapers.sh` also deploys `_xscrape_shared/` and the `_xscrape_*`
+family packages. Shared top-level files go through the normal package loop,
 and `xscrape_common/` is synced separately without deleting unrelated files.
-Site scripts reach both through `../_xscrape_shared/`, matching the published
+Family packages such as `_xscrape_aylo/` have every top-level `.py` module
+copied because site packages import them directly. Site scripts reach both
+through `../_xscrape_shared/` and `../_xscrape_aylo/`, matching the published
 package layout.
 
 ### Stash plugins

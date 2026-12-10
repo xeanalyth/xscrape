@@ -1,0 +1,100 @@
+name: Brazzers
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - brazzers.com/video
+      - brazzersvr.com/video
+      - brazzersnetwork.com/video
+    script:
+      - python3
+      - brazzers_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - brazzers.com/video
+      - brazzersvr.com/video
+      - brazzersnetwork.com/video
+    script:
+      - python3
+      - brazzers_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - brazzers.com/pornstar/
+      - brazzersvr.com/pornstar/
+      - brazzersnetwork.com/pornstar/
+    script:
+      - python3
+      - brazzers_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - brazzers_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - brazzers.com/movie
+      - brazzersvr.com/movie
+      - brazzersnetwork.com/movie
+    script:
+      - python3
+      - brazzers_scraper.py
+      - --stash
+      - groupByURL

@@ -20,20 +20,23 @@ sceneByURL:
     script:
       - python3
       - pornhub_scraper.py
-      - scene-by-url
+      - --stash
+      - sceneByURL
 sceneByFragment:
   action: script
   script:
     - python3
     - pornhub_scraper.py
-    - scene-by-fragment
+    - --stash
+    - sceneByFragment
 
 sceneByName:
   action: script
   script:
     - python3
     - pornhub_scraper.py
-    - scene-by-name
+    - --stash
+    - sceneByName
 # Stash may call this without a URL during fragment scraping. Search by title
 # instead of leaving the literal "{url}" template in the query.
 sceneByQueryFragment:
@@ -41,14 +44,16 @@ sceneByQueryFragment:
   script:
     - python3
     - pornhub_scraper.py
-    - scene-by-query-fragment
+    - --stash
+    - sceneByQueryFragment
 
 performerByName:
   action: script
   script:
     - python3
     - pornhub_scraper.py
-    - performer-by-name
+    - --stash
+    - performerByName
 
 xPathScrapers:
   performerScraper:

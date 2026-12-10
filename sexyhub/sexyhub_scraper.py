@@ -1,3 +1,4 @@
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -22,7 +23,6 @@ from AyloAPI.scrape import (
     scene_from_fragment,
     scene_from_url,
     scene_search,
-    scraper_args,
 )
 from py_common import log
 from py_common.util import dig, replace_all, replace_at
@@ -71,6 +71,17 @@ def sexyhub(obj: Any, _) -> Any:
     return fixed
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def _stash_result(value):
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -81,14 +92,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                # ScrapedTag has no URL field, so keep its entries clean even
-                # when a site parser attached a URL to a tag.
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result
@@ -97,43 +101,87 @@ def _stash_result(value):
     return value
 
 
-if __name__ == "__main__":
+STASH_ACTIONS = (
+    "galleryByURL",
+    "galleryByFragment",
+    "sceneByURL",
+    "sceneByFragment",
+    "sceneByQueryFragment",
+    "sceneByName",
+    "performerByURL",
+    "performerByName",
+    "performerByFragment",
+)
+SEARCH_ACTIONS = ("sceneByName", "performerByName")
+
+
+def stash_action(action: str, payload: dict, domains: list[str]):
+    match action, payload:
+        case "galleryByURL", {"url": url} if url:
+            return gallery_from_url(url, postprocess=sexyhub)
+        case "galleryByFragment", payload:
+            return gallery_from_fragment(
+                payload, search_domains=domains, postprocess=sexyhub
+            )
+        case "sceneByURL", {"url": url} if url:
+            return scene_from_url(url, postprocess=sexyhub)
+        case "sceneByName", {"name": name} if name:
+            return scene_search(name, search_domains=domains, postprocess=sexyhub)
+        case "sceneByFragment" | "sceneByQueryFragment", payload:
+            return scene_from_fragment(
+                payload, search_domains=domains, postprocess=sexyhub
+            )
+        case "performerByURL", {"url": url} if url:
+            return performer_from_url(url, postprocess=sexyhub)
+        case "performerByFragment", payload:
+            return performer_from_fragment(
+                payload, search_domains=domains, postprocess=sexyhub
+            )
+        case "performerByName", {"name": name} if name:
+            return performer_search(
+                name, search_domains=domains, postprocess=sexyhub
+            )
+        case _:
+            log.error(f"Operation: {action}, arguments: {json.dumps(payload)}")
+            return None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Scrape Sexy Hub metadata for Stash script scrapers."
+    )
+    parser.add_argument(
+        "--stash",
+        required=True,
+        choices=STASH_ACTIONS,
+        help="Stash operation to run; reads a JSON fragment on stdin",
+    )
+    args = parser.parse_args(argv)
+
     # Do not search the sexyhub.com domain directly: the token is shared via
     # the danejones/lesbea domains and sexyhub.com is currently challenge-gated.
-    domains = [
-        "danejones",
-        "lesbea",
-    ]
-    op, args = scraper_args()
-    result = None
+    domains = ["danejones", "lesbea"]
 
-    match op, args:
-        case "gallery-by-url", {"url": url} if url:
-            result = gallery_from_url(url, postprocess=sexyhub)
-        case "gallery-by-fragment", args:
-            result = gallery_from_fragment(
-                args, search_domains=domains, postprocess=sexyhub
-            )
-        case "scene-by-url", {"url": url} if url:
-            result = scene_from_url(url, postprocess=sexyhub)
-        case "scene-by-name", {"name": name} if name:
-            result = scene_search(name, search_domains=domains, postprocess=sexyhub)
-        case "scene-by-fragment" | "scene-by-query-fragment", args:
-            result = scene_from_fragment(
-                args, search_domains=domains, postprocess=sexyhub
-            )
-        case "performer-by-url", {"url": url}:
-            result = performer_from_url(url, postprocess=sexyhub)
-        case "performer-by-fragment", args:
-            result = performer_from_fragment(
-                args, search_domains=domains, postprocess=sexyhub
-            )
-        case "performer-by-name", {"name": name} if name:
-            result = performer_search(name, search_domains=domains, postprocess=sexyhub)
-        case _:
-            log.error(f"Operation: {op}, arguments: {json.dumps(args)}")
-            sys.exit(1)
+    try:
+        payload = json.load(sys.stdin)
+    except json.JSONDecodeError as e:
+        log.error(f"Invalid Stash input JSON: {e}")
+        return 1
+    if not isinstance(payload, dict):
+        log.error("Stash input must be a JSON object")
+        return 1
+
+    try:
+        result = stash_action(args.stash, payload, domains)
+    except Exception as e:  # keep Stash batches alive on scraper failures
+        log.error(f"Operation {args.stash} failed: {e}")
+        result = None
 
     if result is None:
-        result = [] if op in ("scene-by-name", "performer-by-name") else {}
+        result = [] if args.stash in SEARCH_ACTIONS else {}
     print(json.dumps(_stash_result(result)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

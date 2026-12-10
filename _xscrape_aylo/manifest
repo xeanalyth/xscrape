@@ -1,0 +1,17 @@
+id: _xscrape_aylo
+name: xscrape Aylo
+metadata:
+  description: Shared Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions.
+  scene_urls: []
+  performer_urls: []
+# First 8 characters of SHA-256() over every file listed below.
+version: d0b6238a
+date: "2026-12-10 04:24:47"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- xscrape_aylo.py
+- aylo_sites.py

@@ -1,0 +1,160 @@
+name: Reality Kings
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - 8thstreetlatinas.com/scene/
+      - bignaturals.com/scene/
+      - cumfiesta.com/scene/
+      - daredorm.com/scene/
+      - eurosexparties.com/scene/
+      - gfleaks.com/scene/
+      - happytugs.com/scene/
+      - hdlove.com/scene/
+      - hornybirds.com/scene/
+      - hotgirlsgame.com/scene/
+      - lilhumpers.com/scene/
+      - lookathernow.com/scene/
+      - mikeinbrazil.com/scene/
+      - mikesapartment.com/scene/
+      - milfhunter.com/scene/
+      - momsbangteens.com/scene/
+      - momslickteens.com/scene/
+      - moneytalks.com/scene/
+      - monstercurves.com/scene/
+      - pure18.com/scene/
+      - realitykings.com/scene/
+      - realitykingsnetwork.com/scene/
+      - rkprime.com/scene/
+      - sneakysex.com/scene/
+      - teenslovehugecocks.com/scene/
+      - welivetogether.com/scene/
+      - workmeharder.com/scene/
+    script:
+      - python3
+      - realitykings_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - 8thstreetlatinas.com/scene/
+      - bignaturals.com/scene/
+      - cumfiesta.com/scene/
+      - daredorm.com/scene/
+      - eurosexparties.com/scene/
+      - gfleaks.com/scene/
+      - happytugs.com/scene/
+      - hdlove.com/scene/
+      - hornybirds.com/scene/
+      - hotgirlsgame.com/scene/
+      - lilhumpers.com/scene/
+      - lookathernow.com/scene/
+      - mikeinbrazil.com/scene/
+      - mikesapartment.com/scene/
+      - milfhunter.com/scene/
+      - momsbangteens.com/scene/
+      - momslickteens.com/scene/
+      - moneytalks.com/scene/
+      - monstercurves.com/scene/
+      - pure18.com/scene/
+      - realitykings.com/scene/
+      - realitykingsnetwork.com/scene/
+      - rkprime.com/scene/
+      - sneakysex.com/scene/
+      - teenslovehugecocks.com/scene/
+      - welivetogether.com/scene/
+      - workmeharder.com/scene/
+    script:
+      - python3
+      - realitykings_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - 8thstreetlatinas.com/model/
+      - bignaturals.com/model/
+      - cumfiesta.com/model/
+      - daredorm.com/model/
+      - eurosexparties.com/model/
+      - gfleaks.com/model/
+      - happytugs.com/model/
+      - hdlove.com/model/
+      - hornybirds.com/model/
+      - hotgirlsgame.com/model/
+      - lilhumpers.com/model/
+      - lookathernow.com/model/
+      - mikeinbrazil.com/model/
+      - mikesapartment.com/model/
+      - milfhunter.com/model/
+      - momsbangteens.com/model/
+      - momslickteens.com/model/
+      - moneytalks.com/model/
+      - monstercurves.com/model/
+      - pure18.com/model/
+      - realitykings.com/model/
+      - realitykingsnetwork.com/model/
+      - rkprime.com/model/
+      - sneakysex.com/model/
+      - teenslovehugecocks.com/model/
+      - welivetogether.com/model/
+      - workmeharder.com/model/
+    script:
+      - python3
+      - realitykings_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - realitykings_scraper.py
+    - --stash
+    - performerByFragment

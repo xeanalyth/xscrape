@@ -1,0 +1,108 @@
+id: RealityKings
+name: Reality Kings
+metadata:
+  description: Scene, gallery and performer metadata for the Reality Kings network via the Aylo catalogue API.
+  gallery_urls:
+  - 8thstreetlatinas.com/scene/
+  - bignaturals.com/scene/
+  - cumfiesta.com/scene/
+  - daredorm.com/scene/
+  - eurosexparties.com/scene/
+  - gfleaks.com/scene/
+  - happytugs.com/scene/
+  - hdlove.com/scene/
+  - hornybirds.com/scene/
+  - hotgirlsgame.com/scene/
+  - lilhumpers.com/scene/
+  - lookathernow.com/scene/
+  - mikeinbrazil.com/scene/
+  - mikesapartment.com/scene/
+  - milfhunter.com/scene/
+  - momsbangteens.com/scene/
+  - momslickteens.com/scene/
+  - moneytalks.com/scene/
+  - monstercurves.com/scene/
+  - pure18.com/scene/
+  - realitykings.com/scene/
+  - realitykingsnetwork.com/scene/
+  - rkprime.com/scene/
+  - sneakysex.com/scene/
+  - teenslovehugecocks.com/scene/
+  - welivetogether.com/scene/
+  - workmeharder.com/scene/
+  performer_urls:
+  - 8thstreetlatinas.com/model/
+  - bignaturals.com/model/
+  - cumfiesta.com/model/
+  - daredorm.com/model/
+  - eurosexparties.com/model/
+  - gfleaks.com/model/
+  - happytugs.com/model/
+  - hdlove.com/model/
+  - hornybirds.com/model/
+  - hotgirlsgame.com/model/
+  - lilhumpers.com/model/
+  - lookathernow.com/model/
+  - mikeinbrazil.com/model/
+  - mikesapartment.com/model/
+  - milfhunter.com/model/
+  - momsbangteens.com/model/
+  - momslickteens.com/model/
+  - moneytalks.com/model/
+  - monstercurves.com/model/
+  - pure18.com/model/
+  - realitykings.com/model/
+  - realitykingsnetwork.com/model/
+  - rkprime.com/model/
+  - sneakysex.com/model/
+  - teenslovehugecocks.com/model/
+  - welivetogether.com/model/
+  - workmeharder.com/model/
+  scene_urls:
+  - 8thstreetlatinas.com/scene/
+  - bignaturals.com/scene/
+  - cumfiesta.com/scene/
+  - daredorm.com/scene/
+  - eurosexparties.com/scene/
+  - gfleaks.com/scene/
+  - happytugs.com/scene/
+  - hdlove.com/scene/
+  - hornybirds.com/scene/
+  - hotgirlsgame.com/scene/
+  - lilhumpers.com/scene/
+  - lookathernow.com/scene/
+  - mikeinbrazil.com/scene/
+  - mikesapartment.com/scene/
+  - milfhunter.com/scene/
+  - momsbangteens.com/scene/
+  - momslickteens.com/scene/
+  - moneytalks.com/scene/
+  - monstercurves.com/scene/
+  - pure18.com/scene/
+  - realitykings.com/scene/
+  - realitykingsnetwork.com/scene/
+  - rkprime.com/scene/
+  - sneakysex.com/scene/
+  - teenslovehugecocks.com/scene/
+  - welivetogether.com/scene/
+  - workmeharder.com/scene/
+  scrapes:
+  - Big Naturals
+  - Cum Fiesta
+  - Mikes Apartment
+  - Milf Hunter
+  - Moms Bang Teens
+  - Reality Kings
+  - Sneaky Sex
+  - We Live Together
+# First 8 characters of SHA-256() over every file listed below.
+version: ddda5324
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- realitykings.yml
+- realitykings_scraper.py

@@ -87,7 +87,8 @@ def package_versions(root: pathlib.Path) -> Iterator[PackageVersion]:
 def bump(root: pathlib.Path, write: bool,
          now: Optional[dt.datetime] = None) -> List[PackageVersion]:
     changed = []
-    stamp = (now or dt.datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
+    stamp = (now or dt.datetime.now(dt.timezone.utc)).strftime(
+        "%Y-%m-%d %H:%M:%S")
     for item in package_versions(root):
         if item.current == item.expected:
             continue

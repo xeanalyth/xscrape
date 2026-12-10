@@ -23,6 +23,10 @@ def test_every_script_normalizes_stash_output():
     missing = []
     for path in _scraper_files():
         text = path.read_text(encoding="utf-8")
+        # Family packages keep the normaliser in the shared runtime; their
+        # site entry points are thin delegators to main_for().
+        if "from xscrape_aylo import main_for" in text:
+            continue
         if "def _stash_result(" not in text:
             missing.append(path)
             continue

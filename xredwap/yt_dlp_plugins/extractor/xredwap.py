@@ -12,13 +12,24 @@ Install from this folder:
 from __future__ import annotations
 
 import html as _html
+import json
+import os
 import re
+import urllib.error
 import urllib.parse
+import urllib.request
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError, determine_ext, urljoin
 
 __all__ = ["XRedWapIE"]
+
+FLARESOLVERR_URL = (
+    os.environ.get("XREDWAP_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+FLARESOLVERR_TIMEOUT = 30000
 
 
 def _clean_text(value):
@@ -32,6 +43,33 @@ def _attr(tag, name):
         rf"(?<![\w-]){re.escape(name)}\s*=\s*([\"'])(.*?)\1", tag or "",
         re.S | re.I)
     return _html.unescape(match.group(2)).strip() if match else None
+
+
+def _flaresolverr_page(url):
+    """Return *url* through FlareSolverr, or None when it is unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    payload = json.dumps({
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=payload,
+        headers={"Content-Type": "application/json"})
+    # FlareSolverr is a local service; do not route it through yt-dlp's proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
+            data = json.load(response)
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
 
 
 class XRedWapIE(InfoExtractor):
@@ -55,7 +93,12 @@ class XRedWapIE(InfoExtractor):
 
     def _real_extract(self, url):
         video_id = self._match_id(url)
-        webpage = self._download_webpage(url, video_id)
+        try:
+            webpage = self._download_webpage(url, video_id)
+        except Exception:
+            webpage = _flaresolverr_page(url)
+            if not webpage:
+                raise
 
         title = _clean_text(re.search(
             r"<div class='video_headline'[^>]*>(.*?)</div>",

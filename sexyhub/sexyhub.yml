@@ -8,15 +8,17 @@ galleryByURL:
       - sexyhub.com/scene/
       - lesbea.com/scene/
     script:
-      - python
+      - python3
       - sexyhub_scraper.py
-      - gallery-by-url
+      - --stash
+      - galleryByURL
 galleryByFragment:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - gallery-by-fragment
+    - --stash
+    - galleryByFragment
 sceneByURL:
   - action: script
     url:
@@ -24,33 +26,38 @@ sceneByURL:
       - sexyhub.com/scene/
       - lesbea.com/scene/
     script:
-      - python
+      - python3
       - sexyhub_scraper.py
-      - scene-by-url
+      - --stash
+      - sceneByURL
 sceneByFragment:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - scene-by-fragment
+    - --stash
+    - sceneByFragment
 sceneByName:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - scene-by-name
+    - --stash
+    - sceneByName
 sceneByQueryFragment:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - scene-by-query-fragment
+    - --stash
+    - sceneByQueryFragment
 performerByName:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - performer-by-name
+    - --stash
+    - performerByName
 performerByURL:
   - action: script
     url:
@@ -58,12 +65,14 @@ performerByURL:
       - sexyhub.com/modelprofile/
       - lesbea.com/modelprofile/
     script:
-      - python
+      - python3
       - sexyhub_scraper.py
-      - performer-by-url
+      - --stash
+      - performerByURL
 performerByFragment:
   action: script
   script:
-    - python
+    - python3
     - sexyhub_scraper.py
-    - performer-by-fragment
+    - --stash
+    - performerByFragment

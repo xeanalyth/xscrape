@@ -86,8 +86,9 @@ def _video_object(webpage):
 class StepRoleplayIE(InfoExtractor):
     IE_NAME = "StepRoleplay"
     _VALID_URL = (
-        r"https?://(?:www\.)?steproleplay\.com/videos/"
-        r"(?P<id>[^/?#]+)/(?P<slug>[^/?#]+)"
+        r"https?://(?:www\.)?steproleplay\.com/"
+        r"(?:videos/(?P<id>[^/?#]+)/(?P<slug>[^/?#]+)"
+        r"|video/(?P<page_slug>[^/?#]+))"
     )
     _TESTS = [{
         "url": (
@@ -109,7 +110,9 @@ class StepRoleplayIE(InfoExtractor):
     }]
 
     def _real_extract(self, url):
-        video_id, slug = self._match_valid_url(url).group("id", "slug")
+        match = self._match_valid_url(url)
+        video_id = match.group("id") or match.group("page_slug")
+        slug = match.group("slug") or match.group("page_slug")
         webpage = self._download_webpage(url, video_id)
         data = _video_object(webpage)
         if not data:

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import difflib
 import html as _html
 import json
 import os
@@ -49,9 +50,12 @@ PROXY_ENV_VARS = (
 TIMEOUT = 30
 
 SCENE_RE = re.compile(
-    r"^https?://(?:www\.)?steproleplay\.com/videos/[^/?#]+/[^/?#]+", re.I)
+    r"^https?://(?:www\.)?steproleplay\.com/(?:videos/[^/?#]+|video/[^/?#]+)",
+    re.I)
 MODEL_RE = re.compile(
     r"^https?://(?:www\.)?steproleplay\.com/models/[^/?#]+/[^/?#]+", re.I)
+SEARCH_INDEX_URL = BASE + "/css/lunr-search-all.js"
+PAGES_MARKER = "window.pages"
 LD_JSON_RE = re.compile(
     r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.S | re.I,
@@ -285,6 +289,84 @@ def performer_url(name: str) -> str:
     return f"{BASE}/models/89glwc/{slug}/"
 
 
+def _search_title_key(value: Any) -> str:
+    text = _strip_suffix(_clean(value)) or ""
+    text = re.sub(r"(?i)\.(?:mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$", "", text)
+    text = re.sub(
+        r"(?i)\b(?:2160p|1440p|1080p|720p|480p|360p|240p|4k|uhd)\b", "", text)
+    text = re.sub(r"[^a-z0-9]+", " ", text.casefold())
+    return " ".join(text.split())
+
+
+def _title_score(query: str, title: str) -> float:
+    query_key = _search_title_key(query)
+    title_key = _search_title_key(title)
+    if not query_key or not title_key:
+        return 0.0
+    query_words = set(query_key.split())
+    title_words = set(title_key.split())
+    overlap = len(query_words & title_words) / max(1, len(query_words))
+    ratio = difflib.SequenceMatcher(None, query_key, title_key).ratio()
+    return max(overlap, ratio)
+
+
+def _load_search_pages() -> Dict[str, Any]:
+    """Load the client-side search index embedded in ``lunr-search-all.js``."""
+    script = http_text(SEARCH_INDEX_URL)
+    marker = script.find(PAGES_MARKER)
+    if marker < 0:
+        raise ScraperError("StepRoleplay search index is missing window.pages")
+    start = script.find("{", marker)
+    if start < 0:
+        raise ScraperError("StepRoleplay search index has no pages object")
+    try:
+        pages, _ = json.JSONDecoder().raw_decode(script[start:])
+    except ValueError as exc:
+        raise ScraperError(
+            f"Could not parse StepRoleplay search index: {exc}") from exc
+    if not isinstance(pages, dict):
+        raise ScraperError("StepRoleplay search index is not an object")
+    return pages
+
+
+def scene_search(name: str, limit: int = 5) -> List[Dict[str, Any]]:
+    """Search the client-side index by title and fetch the best matches."""
+    if not _search_title_key(name):
+        return []
+
+    candidates = []
+    for entry in _load_search_pages().values():
+        if not isinstance(entry, dict):
+            continue
+        raw = str(entry.get("d") or "")
+        parts = [part.strip() for part in raw.split(" | ")]
+        if len(parts) < 2:
+            continue
+        title = parts[1]
+        score = _title_score(name, title)
+        if score < 0.55:
+            continue
+        duration = parts[2] if len(parts) > 2 else None
+        candidates.append((score, title, duration))
+
+    candidates.sort(key=lambda item: (-item[0], item[1].casefold()))
+    results: List[Dict[str, Any]] = []
+    for _, title, duration in candidates[:max(1, limit)]:
+        slug = re.sub(r"[^a-z0-9]+", "-", title.casefold()).strip("-")
+        if not slug:
+            continue
+        url = f"{BASE}/video/{slug}/"
+        try:
+            results.append(parse_scene(http_text(url), url))
+        except ScraperError:
+            item: Dict[str, Any] = {"title": title, "url": url}
+            seconds = _parse_duration(duration)
+            if seconds:
+                item["duration"] = seconds
+            results.append(item)
+    return results
+
+
 # ---------------------------------------------------------------------------
 # Stash protocol
 # ---------------------------------------------------------------------------
@@ -308,6 +390,26 @@ def stash_scene_by_url(payload: Dict[str, Any]) -> None:
     if not url or not _is_scene_url(url):
         raise ScraperError(f"Not a Steproleplay scene URL: {url!r}")
     _emit(parse_scene(http_text(url), url))
+
+
+def stash_scene_by_name(payload: Dict[str, Any]) -> None:
+    name = str(payload.get("name") or "").strip()
+    _emit(scene_search(name) if name else [])
+
+
+def stash_scene_by_query_fragment(payload: Dict[str, Any]) -> None:
+    url = str(payload.get("url") or "").strip()
+    if url and _is_scene_url(url):
+        _emit(parse_scene(http_text(url), url))
+        return
+
+    title = str(payload.get("title") or payload.get("name") or "").strip()
+    if not title:
+        files = payload.get("files")
+        if isinstance(files, list) and files and isinstance(files[0], dict):
+            title = os.path.basename(str(files[0].get("path") or ""))
+    results = scene_search(title, limit=1) if title else []
+    _emit(results[0] if results else {})
 
 
 def stash_performer_by_url(payload: Dict[str, Any]) -> None:
@@ -352,6 +454,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--stash",
         choices=[
             "sceneByURL",
+            "sceneByName",
+            "sceneByFragment",
+            "sceneByQueryFragment",
             "performerByURL",
             "performerByName",
             "performerByFragment",
@@ -373,6 +478,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             payload = _read_payload()
             if args.stash == "sceneByURL":
                 stash_scene_by_url(payload)
+            elif args.stash == "sceneByName":
+                stash_scene_by_name(payload)
+            elif args.stash in ("sceneByFragment", "sceneByQueryFragment"):
+                stash_scene_by_query_fragment(payload)
             elif args.stash == "performerByURL":
                 stash_performer_by_url(payload)
             elif args.stash == "performerByName":
@@ -393,6 +502,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     return 0
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def _stash_result(value):
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -403,14 +523,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                # ScrapedTag has no URL field, so keep its entries clean even
-                # when a site parser attached a URL to a tag.
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result

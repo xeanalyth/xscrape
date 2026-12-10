@@ -21,7 +21,11 @@ Install from this folder::
 from __future__ import annotations
 
 import html
+import json
+import os
 import re
+import urllib.error
+import urllib.request
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import (
@@ -33,6 +37,13 @@ from yt_dlp.utils import (
 )
 
 __all__ = ["HQPornerIE"]
+
+FLARESOLVERR_URL = (
+    os.environ.get("HQPORNER_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+FLARESOLVERR_TIMEOUT = 60000
 
 _USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -92,6 +103,33 @@ def _absolute_url(value, base="https://hqporner.com/"):
 def _format_height(label):
     match = re.search(r"(\d{3,4})p", str(label or ""), re.IGNORECASE)
     return int_or_none(match.group(1)) if match else None
+
+
+def _flaresolverr_page(url):
+    """Return *url* through FlareSolverr, or None when it is unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    payload = json.dumps({
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=payload,
+        headers={"Content-Type": "application/json"})
+    # FlareSolverr is a local service; do not route it through yt-dlp's proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
+            data = json.load(response)
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
 
 
 class HQPornerIE(InfoExtractor):
@@ -231,9 +269,14 @@ class HQPornerIE(InfoExtractor):
         mobj = self._match_valid_url(url)
         video_id = mobj.group("id")
 
-        webpage = self._download_webpage(
-            url, video_id, note="Downloading video page",
-            headers={"User-Agent": _USER_AGENT})
+        try:
+            webpage = self._download_webpage(
+                url, video_id, note="Downloading video page",
+                headers={"User-Agent": _USER_AGENT})
+        except Exception:
+            webpage = _flaresolverr_page(url)
+            if not webpage:
+                raise
 
         title = self._extract_title(webpage)
         if not title:

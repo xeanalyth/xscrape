@@ -24,6 +24,11 @@ image, canonical URL, studio (`PimpBunny`), performers with URLs, categories +
 tags, and duration. Performer fields: name, canonical/showcase URLs, social
 profile URLs, image, biography, and top-list tags.
 
+PimpBunny's screenshot CDN returns 403 to plain HTTP clients, so the scraper
+fetches scene and performer images with `curl_cffi` TLS impersonation and
+returns a `data:` URI. Scene-list results omit images; the selected result is
+re-fetched with its full image.
+
 The Stash container needs `curl_cffi` (the host and the `stash` container in
 this environment already have it) and a working proxy. The script checks
 `PIMPBUNNY_PROXY`, then the standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY`

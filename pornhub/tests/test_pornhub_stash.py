@@ -9,7 +9,7 @@ def test_query_fragment_uses_title_search():
     text = (ROOT / "pornhub.yml").read_text(encoding="utf-8")
     block = text.split("sceneByQueryFragment:", 1)[1].split("performerByName:", 1)[0]
     assert "pornhub_scraper.py" in block
-    assert "scene-by-query-fragment" in block
+    assert "sceneByQueryFragment" in block
     assert 'queryURL: "{url}"' not in block
 
 
@@ -90,7 +90,7 @@ def test_parse_scene_page_returns_performers_and_tags():
     }
     assert [p["name"] for p in scene["performers"]] == [
         "Sydney Cole", "Anya Olsen"]
-    assert [t["name"] for t in scene["tags"]] == ["18-25", "college"]
+    assert [t["name"] for t in scene["tags"]] == ["18-25", "College"]
 
 
 def test_query_fragment_fetches_scene_page_for_details(monkeypatch):
@@ -175,7 +175,81 @@ def test_scene_by_url_retries_with_impersonation(monkeypatch):
     scene = ph.scene_by_url(url)
     assert [p["name"] for p in scene["performers"]] == [
         "Sydney Cole", "Anya Olsen"]
-    assert [t["name"] for t in scene["tags"]] == ["18-25", "college"]
+    assert [t["name"] for t in scene["tags"]] == ["18-25", "College"]
+
+
+def test_get_token_retries_blocked_request_with_impersonation(monkeypatch):
+    import sys
+
+    import pytest
+
+    sys.path.insert(0, str(ROOT))
+    pytest.importorskip("py_common")
+    import pornhub_scraper as ph
+
+    class BlockedResponse:
+        status_code = 403
+        text = ""
+        url = "https://www.pornhub.com/"
+
+    class GoodResponse:
+        status_code = 200
+        text = '<html data-token="abc123"></html>'
+        url = "https://www.pornhub.com/"
+
+    class FakeCurl:
+        called = False
+
+        @classmethod
+        def get(cls, *args, **kwargs):
+            cls.called = True
+            assert kwargs["impersonate"]
+            return GoodResponse()
+
+    monkeypatch.setattr(
+        ph.session, "get", lambda *args, **kwargs: BlockedResponse())
+    monkeypatch.setattr(ph, "_curl_cffi_requests", FakeCurl)
+
+    assert ph.get_token() == "abc123"
+    assert FakeCurl.called
+
+
+def test_search_retries_blocked_request_with_impersonation(monkeypatch):
+    import sys
+
+    import pytest
+
+    sys.path.insert(0, str(ROOT))
+    pytest.importorskip("py_common")
+    import pornhub_scraper as ph
+
+    class BlockedResponse:
+        status_code = 403
+        text = ""
+        url = "https://www.pornhub.com/video/search"
+
+    class GoodResponse:
+        status_code = 200
+        text = "<html></html>"
+        url = "https://www.pornhub.com/video/search?search=test"
+
+    class FakeCurl:
+        called = False
+
+        @classmethod
+        def get(cls, *args, **kwargs):
+            cls.called = True
+            assert kwargs["impersonate"]
+            return GoodResponse()
+
+    monkeypatch.setattr(
+        ph.session, "get", lambda *args, **kwargs: BlockedResponse())
+    monkeypatch.setattr(ph, "_curl_cffi_requests", FakeCurl)
+    monkeypatch.setattr(
+        ph, "parse_scene_search_results", lambda text: [{"title": "Hit"}])
+
+    assert ph._search_once("test") == [{"title": "Hit"}]
+    assert FakeCurl.called
 
 
 def test_manifest_version_matches_files():

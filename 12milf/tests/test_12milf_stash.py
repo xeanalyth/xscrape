@@ -351,7 +351,7 @@ def test_stash_protocol(monkeypatch, capsys):
 
     assert twelvemilf.main(["--stash", "sceneByURL"]) == 0
     output = json.loads(capsys.readouterr().out)
-    assert output == {"title": "Scene", "url": SCENE_URL}
+    assert output == {"title": "Scene", "urls": [SCENE_URL]}
 
 
 def test_manifest_version_matches_files():

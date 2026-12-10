@@ -49,6 +49,15 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+FLARESOLVERR_URL = (
+    os.environ.get("XREDWAP_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+FLARESOLVERR_TIMEOUT = 30000
+_FLARESOLVERR_EXPLICIT = bool(
+    os.environ.get("XREDWAP_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL"))
 
 SCENE_PATH_RE = re.compile(r"^/xvid/video/(?P<id>[^/?#]+)/")
 EXTENSION_RE = re.compile(r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -58,6 +67,10 @@ EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:]+|[\s\-–—_|:]+$")
 
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
+
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 _proxy_override: Optional[str] = None
@@ -108,7 +121,8 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
     except urllib.error.HTTPError as exc:
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+        raise ScraperError(
+            f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set XREDWAP_PROXY, "
@@ -121,20 +135,82 @@ def _bypass_proxy(url: str) -> bool:
     return bool(host) and urllib.request.proxy_bypass(host)
 
 
+def _looks_like_challenge(text: str) -> bool:
+    head = (text or "")[:30000]
+    return bool(
+        "data-pow=" in head
+        or "Establishing a secure connection" in head
+        or "shield-challenge.js" in head
+        or "cf-chl-" in head
+        or re.search(
+            r"(?is)<title>\s*(?:just a moment|attention required|access denied)",
+            head,
+        )
+    )
+
+
+def _flaresolverr_text(url: str) -> Optional[str]:
+    """Fetch *url* through FlareSolverr, or return None when unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    payload = json.dumps({
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=payload,
+        headers={"Content-Type": "application/json"})
+    # FlareSolverr is a local service; never send it through the external proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
+            data = json.load(response)
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    html_text = solution.get("response")
+    return str(html_text) if html_text else None
+
+
 def http_text(url: str, proxy: Optional[str] = None) -> str:
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset "
-                "the proxy environment variables")
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+
+    try:
+        if proxy:
+            if shutil.which("curl"):
+                body = _curl_text(url, proxy)
+            elif proxy.lower().startswith("socks"):
+                raise ScraperError(
+                    "curl is required for SOCKS proxies; install curl or unset "
+                    "the proxy environment variables")
+            else:
+                body = _urllib_text(url, proxy)
+        else:
+            body = _urllib_text(url, None)
+    except ScraperError as exc:
+        if exc.status not in (403, 429, 503) and not _FLARESOLVERR_EXPLICIT:
+            raise
+        body = None
+
+    if body is not None and not _looks_like_challenge(body):
+        return body
+
+    solved = _flaresolverr_text(url)
+    if solved is not None:
+        return solved
+    if body is not None:
+        return body
+    raise ScraperError(
+        f"Request failed for {url}; Cloudflare did not clear and FlareSolverr "
+        "is unavailable")
+
 
 
 def _clean_text(value: Any) -> str:
@@ -447,6 +523,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    import sys
+    from pathlib import Path
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def _stash_result(value):
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -457,14 +544,7 @@ def _stash_result(value):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
             if key == "tags" and isinstance(item, list):
-                # ScrapedTag has no URL field, so keep its entries clean even
-                # when a site parser attached a URL to a tag.
-                result[key] = [
-                    {tag_key: tag_value for tag_key, tag_value in tag.items()
-                     if tag_key not in ("url", "urls")}
-                    if isinstance(tag, dict) else _stash_result(tag)
-                    for tag in item
-                ]
+                result[key] = _normalise_tag_list(item)
                 continue
             result[key] = _stash_result(item)
         return result

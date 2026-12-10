@@ -6,10 +6,11 @@
 # removed so Stash never sees two scrapers declaring the same URLs. kvs keeps
 # all of its site YAMLs.
 #
-# _xscrape_shared is deployed like a package too. Its top-level
-# search_images_scraper.py and manifest are copied by the generic package path,
-# and xscrape_common/ is synced separately. Site scripts reach both through
-# ../_xscrape_shared/.
+# _xscrape_shared and the _xscrape_* family packages are deployed like normal
+# packages. Shared package top-level scripts and manifests go through the
+# generic path, and xscrape_common/ is synced separately. Family packages
+# (for example _xscrape_aylo) have every top-level .py module copied so site
+# scripts can import them through ../<family>/.
 #
 # getdown loads yt-dlp plugins once at daemon startup, so the running process
 # keeps using the previous plugin code after a sync. At the end the daemon is
@@ -116,8 +117,12 @@ for src in "$ROOT"/*/; do
   # installed: local torrent files are rarely used here.
   case "$site" in .*|__pycache__|*-legacy|torrent) continue;; esac
 
-  # Skip directories that are not scraper packages.
-  if [ ! -d "$src/yt_dlp_plugins" ] \
+  # Skip directories that are not scraper packages. Shared/family packages
+  # (_xscrape_*) are packages even when they only ship runtime modules.
+  is_family=0
+  case "$site" in _xscrape_*) is_family=1;; esac
+  if [ "$is_family" -eq 0 ] \
+      && [ ! -d "$src/yt_dlp_plugins" ] \
       && ! compgen -G "$src/*.yml" >/dev/null \
       && ! compgen -G "$src/*_scraper.py" >/dev/null; then
     continue
@@ -139,17 +144,6 @@ for src in "$ROOT"/*/; do
   fi
 
   dst="$STASH_SCRAPERS/$site"
-  if [ ! -d "$dst" ]; then
-    # Keep the directory name already used by Stash (for example "Pornhub"
-    # rather than the lowercase package name) so updates do not create a
-    # second, stale scraper directory next to the active one. Prefer an exact
-    # name match, otherwise take the first case-insensitive match.
-    existing="$(find "$STASH_SCRAPERS" -maxdepth 1 -type d -iname "$site" \
-      -print 2>/dev/null | sort | head -n 1 || true)"
-    if [ -n "$existing" ]; then
-      dst="$existing"
-    fi
-  fi
   if [ ! -d "$dst" ]; then
     if ! mkdir -p "$dst" 2>/dev/null; then
       if ! docker exec "$STASH_CONTAINER" \
@@ -200,10 +194,19 @@ for src in "$ROOT"/*/; do
     done
   fi
 
-  for script in "$src"/*_scraper.py; do
-    [ -f "$script" ] || continue
-    put "$script" "$dst/$(basename "$script")" 0755 || true
-  done
+  if [ "$is_family" -eq 1 ] && [ "$site" != "_xscrape_shared" ]; then
+    # Family packages expose modules that site scripts import directly, not
+    # only the conventional *_scraper.py entry points.
+    for script in "$src"/*.py; do
+      [ -f "$script" ] || continue
+      put "$script" "$dst/$(basename "$script")" 0644 || true
+    done
+  else
+    for script in "$src"/*_scraper.py; do
+      [ -f "$script" ] || continue
+      put "$script" "$dst/$(basename "$script")" 0755 || true
+    done
+  fi
 
   # The shared package carries runtime modules in a subdirectory. The generic
   # package copy above only handles top-level files, so sync xscrape_common/

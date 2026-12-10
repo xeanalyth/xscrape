@@ -25,6 +25,12 @@ PERFORMER_URL = "https://pimpbunny.com/onlyfans-creators/aria-taylor-leaked/"
 THUMB = "https://pimpbunny.com/contents/videos_screenshots/629000/629731/preview.jpg"
 
 
+@pytest.fixture(autouse=True)
+def _no_image_fetch(monkeypatch):
+    # Keep the parser tests offline; embed_image then returns the original URL.
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_available", lambda: False)
+
+
 def test_parse_scene():
     scene = pimpbunny.parse_scene(SCENE_HTML, SCENE_URL)
 
@@ -63,6 +69,13 @@ def test_parse_embed_scene():
     assert "duration" not in scene
 
 
+def test_embed_image_falls_back_without_curl_cffi(monkeypatch):
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_available", lambda: False)
+    assert pimpbunny.embed_image(THUMB) == THUMB
+    assert pimpbunny.embed_image("data:image/jpeg;base64,abc") == (
+        "data:image/jpeg;base64,abc")
+
+
 def test_parse_scene_list():
     scenes = pimpbunny.parse_scene_list(SEARCH_HTML)
 
@@ -73,8 +86,7 @@ def test_parse_scene_list():
         "https://pimpbunny.com/videos/"
         "aria-taylor-s-ass-gets-banged-during-a-casting/")
     assert scenes[0]["duration"] == 2910
-    assert scenes[0]["image"].startswith(
-        "https://pimpbunny.com/contents/videos_screenshots/")
+    assert "image" not in scenes[0]
     assert scenes[0]["performers"][0]["name"] == "Aria Taylor"
     assert scenes[1]["duration"] == 326
 

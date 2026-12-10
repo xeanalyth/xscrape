@@ -1,0 +1,25 @@
+id: MyPervyFamily
+name: MyPervyFamily
+metadata:
+  description: Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API.
+  gallery_urls:
+  - mypervyfamily.com/video/
+  - mypervyfamily.com/en/video/
+  performer_urls:
+  - mypervyfamily.com/model/
+  scene_urls:
+  - mypervyfamily.com/video/
+  - mypervyfamily.com/en/video/
+  scrapes:
+  - MyPervyFamily
+# First 8 characters of SHA-256() over every file listed below.
+version: 4cfb74f9
+date: "2026-12-10 04:20:06"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- mypervyfamily.yml
+- mypervyfamily_scraper.py

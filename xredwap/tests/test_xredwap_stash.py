@@ -98,3 +98,33 @@ def test_explicit_proxy_overrides_no_proxy(monkeypatch):
         proxy="socks5h://user:pass@proxy:1080",
     ) == "<html></html>"
     assert captured["proxy"] == "socks5h://user:pass@proxy:1080"
+
+
+def test_http_text_uses_flaresolverr_after_cloudflare_403(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy", lambda: None)
+
+    def blocked(url, proxy):
+        raise xr.ScraperError(f"HTTP 403 for {url}", status=403)
+
+    monkeypatch.setattr(xr, "_urllib_text", blocked)
+    monkeypatch.setattr(
+        xr, "_flaresolverr_text", lambda url: "<html>solved</html>")
+
+    assert xr.http_text("https://xredwap.com/xvid/video/id/slug") == (
+        "<html>solved</html>")
+
+
+def test_http_text_tries_flaresolverr_on_connection_failure_when_explicit(
+        monkeypatch):
+    monkeypatch.setattr(xr, "_proxy", lambda: "http://proxy.example:3128")
+    monkeypatch.setattr(xr, "_FLARESOLVERR_EXPLICIT", True)
+
+    def failed(url, proxy):
+        raise xr.ScraperError("Tunnel connection failed: 503")
+
+    monkeypatch.setattr(xr, "_curl_text", failed)
+    monkeypatch.setattr(
+        xr, "_flaresolverr_text", lambda url: "<html>solved</html>")
+
+    assert xr.http_text("https://xredwap.com/xvid/video/id/slug") == (
+        "<html>solved</html>")

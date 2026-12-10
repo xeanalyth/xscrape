@@ -1,0 +1,101 @@
+name: Gay Wire
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - gaywire.com/scene
+      - gaywire.com/h1/video
+      - guyselector.com/scene
+    script:
+      - python3
+      - gaywire_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - gaywire.com/scene
+      - gaywire.com/h1/video
+      - guyselector.com/scene
+    script:
+      - python3
+      - gaywire_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - gaywire.com/model/
+      - guyselector.com/model/
+    script:
+      - python3
+      - gaywire_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - gaywire_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - gaywire.com/movie
+      - guyselector.com/movie
+      - gaywire.com/scene
+      - gaywire.com/h1/video
+      - guyselector.com/scene
+    script:
+      - python3
+      - gaywire_scraper.py
+      - --stash
+      - groupByURL

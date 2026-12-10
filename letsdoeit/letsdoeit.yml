@@ -1,0 +1,99 @@
+name: LetsDoeIt
+
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+galleryByURL:
+  - action: script
+    url:
+      - letsdoeit.com/scene/
+      - letsdoeit.com/watch/
+      - doegirls.com/scene/
+      - doegirls.com/watch/
+    script:
+      - python3
+      - letsdoeit_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - galleryByFragment
+
+sceneByURL:
+  - action: script
+    url:
+      - letsdoeit.com/scene/
+      - letsdoeit.com/watch/
+      - doegirls.com/scene/
+      - doegirls.com/watch/
+    script:
+      - python3
+      - letsdoeit_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - letsdoeit.com/model/
+      - doegirls.com/models/
+    script:
+      - python3
+      - letsdoeit_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - letsdoeit_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - letsdoeit.com/movie/
+    script:
+      - python3
+      - letsdoeit_scraper.py
+      - --stash
+      - groupByURL

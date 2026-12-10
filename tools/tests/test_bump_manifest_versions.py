@@ -44,6 +44,21 @@ def test_bump_updates_stale_version_and_date(tmp_path):
     assert bump.bump(tmp_path, write=True) == []
 
 
+def test_default_date_is_utc(tmp_path):
+    from datetime import timedelta, timezone
+
+    _, manifest = _write_package(tmp_path, payload=b"new payload")
+    before = dt.datetime.now(timezone.utc).replace(tzinfo=None)
+    bump.bump(tmp_path, write=True)
+    after = dt.datetime.now(timezone.utc).replace(tzinfo=None)
+
+    text = manifest.read_text(encoding="utf-8")
+    import re
+    stamp = re.search(r'^date: "(.+?)"$', text, re.M).group(1)
+    parsed = dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S")
+    assert before - timedelta(seconds=5) <= parsed <= after + timedelta(seconds=5)
+
+
 def test_matching_version_is_untouched(tmp_path):
     payload = b"same"
     _, manifest = _write_package(

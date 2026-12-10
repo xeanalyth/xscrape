@@ -8,11 +8,37 @@ sceneByURL:
   - action: script
     url:
       - steproleplay.com/videos/
+      - steproleplay.com/video/
     script:
       - python3
       - steproleplay_scraper.py
       - --stash
       - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - steproleplay_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - steproleplay_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - steproleplay_scraper.py
+    - --stash
+    - sceneByFragment
 
 performerByURL:
   - action: script
