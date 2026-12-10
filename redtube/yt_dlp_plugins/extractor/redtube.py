@@ -167,5 +167,9 @@ class RedTubeIE(InfoExtractor):
             "duration": duration,
             "view_count": view_count,
             "age_limit": 18,
+            # The CDN answers HTTP 410 for media requests without a RedTube
+            # referer (direct MP4s and HLS fragments alike), which otherwise
+            # looks like a stalled download while yt-dlp retries fragments.
+            "http_headers": {"Referer": "https://www.redtube.com/"},
             "formats": formats,
         })
