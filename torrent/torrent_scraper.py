@@ -28,6 +28,15 @@ with warnings.catch_warnings():
 TORRENTS_PATH = Path(os.environ.get("TORRENTS_PATH", "torrents"))
 
 
+def _normalise_tag_list(tags):
+    """Normalise tag names and deduplicate them at the Stash boundary."""
+    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+    if shared.is_dir() and str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    from xscrape_common.tags import normalise_tag_list
+    return normalise_tag_list(tags)
+
+
 def get_scene_data(fragment_data):
     scene_id = fragment_data.get("id")
     if not scene_id:
@@ -79,7 +88,9 @@ def get_torrent_metadata(torrent_data):
         if b"description" in torrent_data[b"metadata"]:
             res["details"] = process_description_bbcode(decode_bytes(torrent_data[b"metadata"][b"description"]))
         if b"taglist" in torrent_data[b"metadata"]:
-            res["tags"] = [{"name": decode_bytes(t)} for t in torrent_data[b"metadata"][b"taglist"]]
+            res["tags"] = _normalise_tag_list(
+                [{"name": decode_bytes(t)}
+                 for t in torrent_data[b"metadata"][b"taglist"]])
         if b"taglist" in torrent_data[b"metadata"]:
             res["performers"]=[{"name":x} for x in process_tags_performers(torrent_data[b"metadata"][b"taglist"])]
         if b"creation date" in torrent_data:
