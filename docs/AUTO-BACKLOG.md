@@ -428,9 +428,15 @@ Ruled out (no performer catalogue):
 - `yousex`: performer routes return 404; the site only links out to
   third-party pornstar directories.
 
-`faplane` and `vidzx` keep performer URL/name/fragment actions, but their scene
-pages still do not link models, so scene-to-performer attachment remains
-unavailable there.
+`faplane` and `vidzx` now resolve scene performers as a best-effort side effect
+of their script scene actions (2026-12-11). Neither site publishes an explicit
+scene-to-model link, and the video API's `performers` list is always empty, so
+the scraper extracts model names from the scene title/description and attaches
+them only when `/api/v1/models/<slug>` returns an exact name match. Faplane
+descriptions usually name the talent, so about half of sampled scenes attach
+performers. VidZX titles and descriptions are anonymised, so attachment almost
+never fires there; its explicit performer actions still work. A verified
+scene-to-model relation is not available from either site.
 
 ### Gallery coverage
 
@@ -672,11 +678,14 @@ are recorded here so they are not lost.
 
 ## Suggested order of work
 
-1. Add a gallery test to the live harness (`galleryByURL` has no target
-   resolver yet) so SexyHub's gallery actions are exercised; the group path is
-   now covered for `adultfilmindex`, `iafd` and `pornolab`.
-2. The remaining performer gap is scene-to-performer attachment for `faplane`
-   and `vidzx`, where the scene pages do not link models.
+1. Gallery coverage is exercised by the live harness as of 2026-12-11
+   (`galleryByURL` resolves its target from the scene URL for Aylo galleries;
+   SexyHub passes). Group coverage is active for `adultfilmindex`, `iafd` and
+   `pornolab`.
+2. Scene-to-performer attachment for `faplane` and `vidzx` is implemented as
+   best-effort name matching (2026-12-11). VidZX remains data-limited because
+   its titles and descriptions are anonymised; no further scraper change can
+   recover performers there without a site-side relation.
 3. Optional: a dedicated `faplane` yt-dlp plugin for duration/title/thumbnail
    on top of the working generic HTML5 result, once its metadata scraper
    revision settles. Re-check `gayhdporno` (HTTP 500 on 2026-12-11) before

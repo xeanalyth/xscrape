@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Scrape performer metadata from vidzx.org model profiles.
+"""Scrape scene and performer metadata from vidzx.org.
 
 The site exposes a small public JSON API behind its Next.js frontend. The
-model detail endpoint (``/api/v1/models/<slug>``) returns the model name, bio,
-gender, country, avatar/cover URLs, counts and a ``stats`` mapping with height,
-weight, ethnicity, hair/eye colour, measurements and similar fields. The model
-index (``/api/v1/models?limit=200&sort=name``) is used when a name is not the
-plain slug.
+video endpoint (``/api/v1/videos/<slug>``) returns the scene fields used by
+Stash, and the model detail endpoint (``/api/v1/models/<slug>``) returns the
+model name, bio, gender, country, avatar/cover URLs, counts and a ``stats``
+mapping with height, weight, ethnicity, hair/eye colour, measurements and
+similar fields. The model index (``/api/v1/models?limit=200&sort=name``) is
+used when a name is not the plain slug.
 
-Scene pages still do not link their models, so this scraper only provides the
-performer actions. It does not attach performers to scenes.
+Scene pages do not link their models, and the video object's ``performers``
+list is always empty. Scene performers are therefore resolved from the model
+names mentioned in the scene description or title: each candidate is looked up
+in the model API and attached only when the API returns a model with the same
+name. This is best effort, because the site does not publish an explicit
+scene-to-model relation.
 
 Two ways to use it:
 
-* Standalone CLI (``performer``, ``search``).
+* Standalone CLI (``scene``, ``performer``, ``search``).
 * Stash script scraper mode (``--stash <action>``) which reads a JSON fragment
   from stdin and writes a JSON fragment (or array of fragments) to stdout.
 
@@ -24,6 +29,7 @@ Proxy support: ``VIDZX_PROXY`` (or ``--proxy``), then the standard
 from __future__ import annotations
 
 import argparse
+import difflib
 import html as _html
 import json
 import os
@@ -56,6 +62,9 @@ PROXY_ENV_VARS = (
 TIMEOUT = 30
 
 MODEL_PATH_RE = re.compile(r"/model/(?P<slug>[^/?#]+)/?", re.I)
+SCENE_PATH_RE = re.compile(r"/video/(?P<id>\d+)/(?P<slug>[^/?#]+)", re.I)
+NAME_RUN_RE = re.compile(r"[A-Z][A-Za-z'’.-]*(?:\s+[A-Z][A-Za-z'’.-]*)+")
+MAX_NAME_LOOKUPS = 12
 COUNTRY_ALIASES = {
     "us": "USA",
     "usa": "USA",
@@ -374,6 +383,265 @@ def performer_for_name(name: str) -> Dict[str, Any]:
     return {}
 
 
+def _attr(tag: str, name: str) -> str:
+    match = re.search(
+        r"\b" + re.escape(name) + r"\s*=\s*(?:\"([^\"]*)\"|'([^']*)')",
+        tag or "", re.I)
+    if not match:
+        return ""
+    return match.group(1) if match.group(1) is not None else match.group(2)
+
+
+def _name_candidates(text: str) -> List[str]:
+    """Return capitalised 2-3 word sequences that could be model names."""
+    candidates: List[str] = []
+    seen = set()
+    for run in NAME_RUN_RE.findall(_clean_text(text)):
+        words = run.split()
+        for size in (2, 3):
+            for start in range(len(words) - size + 1):
+                candidate = " ".join(words[start:start + size])
+                key = candidate.casefold()
+                if key not in seen:
+                    seen.add(key)
+                    candidates.append(candidate)
+    return candidates
+
+
+def _lookup_model(name: str) -> Optional[Dict[str, Any]]:
+    """Return the API model object when ``name`` is an exact model name."""
+    slug = _slugify(name)
+    if not slug:
+        return None
+    try:
+        payload = json.loads(http_text(
+            f"{BASE}/api/v1/models/{urllib.parse.quote(slug, safe='')}?page=1"))
+    except (ScraperError, ValueError):
+        return None
+    model = payload.get("model") if isinstance(payload, dict) else None
+    if (isinstance(model, dict)
+            and _name_key(model.get("name")) == _name_key(name)):
+        return model
+    return None
+
+
+def _performer_brief(model: Dict[str, Any]) -> Dict[str, Any]:
+    fragment = model_fragment(model)
+    return {key: fragment[key] for key in ("name", "urls", "image")
+            if fragment.get(key)}
+
+
+def scene_performers(video: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Resolve scene performers from the video object and named models.
+
+    The API's ``performers`` list is currently always empty. Model names are
+    read from the title and description and attached only when the model API
+    returns a matching model, which keeps the result free of title-case noise.
+    """
+    performers: List[Dict[str, Any]] = []
+    seen = set()
+
+    def add(model: Dict[str, Any]) -> None:
+        key = _name_key(model.get("name"))
+        if not key or key in seen:
+            return
+        seen.add(key)
+        performers.append(_performer_brief(model))
+
+    for item in video.get("performers") or []:
+        if isinstance(item, dict) and _clean_text(item.get("name")):
+            add(item)
+
+    text = " ".join([
+        _clean_text(video.get("title")),
+        _clean_text(video.get("description")),
+    ])
+    lookups = 0
+    for candidate in _name_candidates(text):
+        if _name_key(candidate) in seen:
+            continue
+        if lookups >= MAX_NAME_LOOKUPS:
+            break
+        lookups += 1
+        model = _lookup_model(candidate)
+        if model:
+            add(model)
+    return performers
+
+
+def _scene_tags(video: Dict[str, Any],
+                performers: List[Dict[str, Any]]) -> List[Dict[str, str]]:
+    names = video.get("categories") or video.get("tags") or []
+    performer_keys = {_name_key(item.get("name")) for item in performers}
+    tags = []
+    for name in names:
+        text = _clean_text(name)
+        if text and _name_key(text) not in performer_keys:
+            tags.append({"name": text})
+    return tags
+
+
+def _parse_iso_duration(value: Any) -> Optional[int]:
+    match = re.fullmatch(
+        r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?",
+        str(value or ""), re.I)
+    if not match:
+        return None
+    hours, minutes, seconds = match.groups()
+    total = (int(hours or 0) * 3600 + int(minutes or 0) * 60
+             + float(seconds or 0))
+    return int(total) if total else None
+
+
+def scene_fragment(video: Dict[str, Any], url: str) -> Dict[str, Any]:
+    public_id = video.get("public_id")
+    performers = scene_performers(video)
+    fragment = {
+        "title": _clean_text(video.get("title")),
+        "date": str(video.get("created_at") or "")[:10],
+        "image": _abs_url(video.get("thumbnail_url")),
+        "code": str(public_id) if public_id not in (None, "") else "",
+        "urls": [url],
+        "details": _clean_text(video.get("description")),
+        "duration": video.get("duration_seconds"),
+        "performers": performers,
+        "tags": _scene_tags(video, performers),
+        "studio": {"name": "VidZX"},
+    }
+    return {key: value for key, value in fragment.items()
+            if value not in (None, "", [], {})}
+
+
+def _scene_from_html(markup: str, url: str) -> Dict[str, Any]:
+    video: Dict[str, Any] = {}
+    for raw in re.findall(
+            r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>',
+            markup or "", re.S | re.I):
+        try:
+            data = json.loads(_html.unescape(raw))
+        except ValueError:
+            continue
+        items = data if isinstance(data, list) else [data]
+        for item in items:
+            if isinstance(item, dict) and item.get("@type") == "VideoObject":
+                video = item
+                break
+        if video:
+            break
+
+    title = _clean_text(video.get("name"))
+    if not title:
+        heading = re.search(r"<h1[^>]*>(.*?)</h1>", markup or "", re.S | re.I)
+        title = _clean_text(heading.group(1)) if heading else ""
+    if not title:
+        raise ScraperError("Page is not a VidZX scene page")
+
+    image = video.get("thumbnailUrl")
+    if isinstance(image, list):
+        image = image[0] if image else ""
+    tags = []
+    for name in re.findall(
+            r'<a[^>]+href="/category/[^"]*"[^>]*>(.*?)</a>',
+            markup or "", re.S | re.I):
+        text = _clean_text(name)
+        if text:
+            tags.append(text)
+
+    match = SCENE_PATH_RE.search(url)
+    scene = {
+        "title": title,
+        "description": _clean_text(video.get("description")),
+        "thumbnail_url": image,
+        "created_at": video.get("uploadDate"),
+        "duration_seconds": _parse_iso_duration(video.get("duration")),
+        "categories": tags,
+        "public_id": int(match.group("id")) if match else None,
+        "slug": match.group("slug") if match else "",
+    }
+    return scene_fragment(scene, url)
+
+
+def fetch_scene(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    match = SCENE_PATH_RE.search(text)
+    if not text or not match:
+        raise ScraperError(f"Not a VidZX scene URL: {value!r}")
+    slug = urllib.parse.unquote(match.group("slug"))
+    public_id = int(match.group("id"))
+    canonical = f"{BASE}/video/{public_id}/{slug}/"
+    try:
+        payload = json.loads(http_text(
+            f"{BASE}/api/v1/videos/{urllib.parse.quote(slug, safe='')}"))
+        if isinstance(payload, dict):
+            return scene_fragment(payload, canonical)
+    except (ScraperError, ValueError):
+        pass
+    return _scene_from_html(http_text(canonical), canonical)
+
+
+def parse_search_html(markup: str) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    seen = set()
+    for href, body in re.findall(
+            r'<a\b[^>]*href="(/video/[^"]+)"[^>]*>(.*?)</a>',
+            markup or "", re.S | re.I):
+        image = re.search(r"<img\b[^>]*>", body or "", re.I)
+        if not image:
+            continue
+        url = _abs_url(href)
+        if url in seen:
+            continue
+        seen.add(url)
+        scenes.append({
+            "title": _clean_text(_attr(image.group(0), "alt")),
+            "urls": [url],
+            "image": _abs_url(_attr(image.group(0), "src")),
+        })
+    return scenes
+
+
+def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+    text = _clean_text(query)
+    if not text:
+        return []
+    url = f"{BASE}/search?q={urllib.parse.quote(text)}"
+    return parse_search_html(http_text(url))[:limit]
+
+
+def pick_best(scenes: List[Dict[str, Any]],
+              title: str) -> Optional[Dict[str, Any]]:
+    wanted = _name_key(title)
+    if not wanted:
+        return None
+    best = None
+    best_ratio = 0.0
+    for scene in scenes:
+        key = _name_key(scene.get("title"))
+        if key == wanted:
+            return scene
+        ratio = difflib.SequenceMatcher(None, wanted, key).ratio()
+        if ratio > best_ratio:
+            best = scene
+            best_ratio = ratio
+    return best if best_ratio >= 0.85 else None
+
+
+def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = payload.get("url")
+    if not url:
+        urls = payload.get("urls")
+        if isinstance(urls, list) and urls:
+            url = urls[0]
+    if url and SCENE_PATH_RE.search(str(url)):
+        return fetch_scene(url)
+    title = str(payload.get("title") or payload.get("name") or "")
+    if title:
+        best = pick_best(search_scenes(title, limit=10), title)
+        if best:
+            return fetch_scene(best["urls"][0])
+    return {}
+
+
 def _stash_result(value: Any) -> Any:
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
@@ -394,6 +662,13 @@ def _stash_result(value: Any) -> Any:
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
+    if action == "sceneByURL":
+        return fetch_scene(payload.get("url", ""))
+    if action == "sceneByName":
+        return search_scenes(
+            str(payload.get("name") or payload.get("title") or ""), limit=20)
+    if action in {"sceneByFragment", "sceneByQueryFragment"}:
+        return _scene_from_fragment(payload)
     if action == "performerByURL":
         return fetch_performer(payload.get("url", ""))
     if action in {"performerByName", "performerByFragment"}:
@@ -413,6 +688,11 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
+def _cmd_scene(args: argparse.Namespace) -> int:
+    print(json.dumps(fetch_scene(args.target), indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_performer(args: argparse.Namespace) -> int:
     print(json.dumps(fetch_performer(args.target), indent=2, ensure_ascii=False))
     return 0
@@ -426,16 +706,22 @@ def _cmd_search(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Scrape VidZX performer metadata.")
+        description="Scrape VidZX scene and performer metadata.")
     parser.add_argument(
         "--proxy",
         help=("Proxy URL (default: VIDZX_PROXY, HTTPS_PROXY, "
               "HTTP_PROXY or ALL_PROXY)"))
     parser.add_argument(
         "--stash",
-        choices=["performerByURL", "performerByName", "performerByFragment"],
+        choices=["sceneByURL", "sceneByName", "sceneByFragment",
+                 "sceneByQueryFragment", "performerByURL", "performerByName",
+                 "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout")
     sub = parser.add_subparsers(dest="command")
+    scene = sub.add_parser(
+        "scene", help="Print a scene fragment by URL")
+    scene.add_argument("target")
+    scene.set_defaults(func=_cmd_scene)
     performer = sub.add_parser(
         "performer", help="Print a performer fragment by URL")
     performer.add_argument("target")

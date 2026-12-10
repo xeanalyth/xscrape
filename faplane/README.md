@@ -7,26 +7,25 @@ Stash metadata scraper for **faplane.com**.
 | File | Purpose |
 | --- | --- |
 | `faplane.yml` | Stash YAML scraper. |
-| `faplane_scraper.py` | Performer JSON-API scraper used by the YAML script actions. |
+| `faplane_scraper.py` | Scene and performer JSON-API scraper used by the YAML script actions. |
 | `manifest` | Stash package manifest. |
-| `tests/` | Offline XPath/fixture tests. |
+| `tests/` | Offline scene and performer tests. |
 
 ## Stash actions
 
 - `sceneByURL` — `/video/<id>/<slug>/` pages.
 - `sceneByName` — `/search?q=<text>` results.
-- `sceneByQueryFragment` — selected search result URL.
+- `sceneByFragment` / `sceneByQueryFragment` — a fragment URL, or a title
+  lookup when the fragment has no URL.
 - `performerByURL` — `/model/<slug>` profiles.
 - `performerByName` — model lookup by name through the public model API and
   model index.
 - `performerByFragment` — resolves a performer fragment URL or name with the
   same model lookup.
 
-Scene fields come from the page's schema.org `VideoObject` JSON-LD and the
-visible category links: title, date, image, code, URL, tags and a fixed
-`Faplane` studio. Stash's XPath scene schema does not expose a Duration field,
-so duration is not returned by the Stash scraper even though the page provides
-it.
+Scene fields come from the public `/api/v1/videos/<slug>` endpoint, with the
+page's schema.org `VideoObject` JSON-LD as a fallback: title, date, image, code,
+URL, details, duration, tags and a fixed `Faplane` studio.
 
 Performer fields come from the public `/api/v1/models/<slug>` endpoint, with a
 fallback to the server-rendered profile page. Available fields are name, profile
@@ -37,8 +36,11 @@ so the performer fragment has no alias list.
 
 Supported profile URL forms are `https://faplane.com/model/<slug>` and
 `/model/<slug>/` (with or without a trailing slash). Scene pages do not link
-their models, so scene performers are deliberately not populated. Performer
-actions only resolve profile URLs or names; they are not attached to scenes.
+their models and the video API's `performers` list is always empty. The scene
+scraper therefore resolves model names mentioned in the scene title or
+description and attaches them only when the model API returns an exact name
+match. Faplane descriptions usually name the talent, so most studio scenes pick
+up their performers this way; scenes with an anonymised description do not.
 
 ## Tests
 

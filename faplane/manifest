@@ -1,13 +1,13 @@
 id: faplane
 name: Faplane
 metadata:
-  description: Scene metadata for faplane.com and performer profiles from the public model API (JSON-LD, direct MP4).
+  description: Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4).
   scene_urls:
   - faplane.com/video/
   performer_urls:
   - faplane.com/model/
-version: 3514254b
-date: "2026-12-10 05:06:52"
+version: 8921ea67
+date: "2026-12-10 14:38:49"
 requires: []
 source_repository: ""
 files:

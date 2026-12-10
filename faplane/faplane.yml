@@ -1,26 +1,48 @@
 name: Faplane
 
-# Faplane is a server-rendered Next.js tube. Scene pages carry schema.org
-# VideoObject JSON-LD, a direct MP4 source and category links. Search lives at
-# /search?q=<text>. Model profiles live at /model/<slug> and expose metadata
-# through the public /api/v1/models JSON endpoints. Scene pages do not link
-# their models, so performers are only available from profile URLs or names.
+# Faplane is a server-rendered Next.js tube backed by a small public JSON API.
+# Scene actions use /api/v1/videos/<slug>, with the page's schema.org
+# VideoObject JSON-LD as a fallback. Search lives at /search?q=<text>. Model
+# profiles live at /model/<slug> and expose metadata through the public
+# /api/v1/models JSON endpoints. Scene pages do not link their models and the
+# video API's performers list is always empty, so the script resolves model
+# names mentioned in the scene description/title and attaches them only when
+# the model API returns an exact match.
 
 sceneByURL:
-  - action: scrapeXPath
+  - action: script
     url:
       - faplane.com/video/
-    scraper: sceneScraper
+    script:
+      - python3
+      - faplane_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-  action: scrapeXPath
-  queryURL: https://faplane.com/search?q={}
-  scraper: sceneSearch
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - faplane_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - faplane_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-  action: scrapeXPath
-  queryURL: "{url}"
-  scraper: sceneScraper
+  action: script
+  script:
+    - python3
+    - faplane_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 performerByURL:
   - action: script
@@ -47,46 +69,3 @@ performerByFragment:
     - faplane_scraper.py
     - --stash
     - performerByFragment
-
-xPathScrapers:
-  sceneScraper:
-    scene:
-      Title: //h1
-      Date:
-        selector: //script[@type='application/ld+json' and contains(text(), '"VideoObject"')]
-        postProcess:
-          - javascript: |
-              const data = JSON.parse(value);
-              return (data.uploadDate || '').slice(0, 10);
-      Image:
-        selector: //script[@type='application/ld+json' and contains(text(), '"VideoObject"')]
-        postProcess:
-          - javascript: |
-              const data = JSON.parse(value);
-              const image = data.thumbnailUrl;
-              return Array.isArray(image) ? (image[0] || '') : (image || '');
-      Code:
-        selector: //link[@rel='canonical']/@href
-        postProcess:
-          - replace:
-              - regex: ^.*?/video/(\d+)/.*$
-                with: $1
-      URL: //link[@rel='canonical']/@href
-      Tags:
-        Name: //a[starts-with(@href, '/category/')]
-      Studio:
-        Name:
-          fixed: Faplane
-
-  sceneSearch:
-    common:
-      $cards: //a[starts-with(@href, '/video/')][.//img]
-    scene:
-      Title: $cards//img/@alt
-      URLs:
-        selector: $cards/@href
-        postProcess:
-          - replace:
-              - regex: ^
-                with: https://faplane.com
-      Image: $cards//img/@src
