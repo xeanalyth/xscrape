@@ -51,14 +51,21 @@ retry. Both packages are installed with the tree matching, and no new TPorn 404
 appears after 02:40; a full live run is still pending.
 
 A second pass at 02:20-03:11 (logs only; no new full run) found the collector
-and locks healthy and the 04:17 run still pending. Two new site-side issues are
-open: WapBold's apex `wapbold.com` host no longer completes TLS handshakes
-(`www.wapbold.com` and `wapbold.net` answer 200), which breaks search and
-relative-link resolution in the package, and Sleazyneasy returns HTTP 403 for
-`/search/` while scene pages still return 200. `RealityLovers` and `Sexy Hub`
-EOF labels after 02:40 are false attributions (an xRedWap search URL and a
+and locks healthy and the 04:17 run still pending. WapBold's apex `wapbold.com`
+host no longer completed TLS handshakes (`www.wapbold.com` served a parked page;
+`wapbold.net` was live), which broke search and relative-link resolution. That
+is fixed: the package now uses `wapbold.net` and rewrites legacy `.com` scene
+URLs, with unit and live verification. Sleazyneasy still returns HTTP 403 for
+`/search/` while scene pages return 200. `RealityLovers` and `Sexy Hub` EOF
+labels after 02:40 are false attributions (an xRedWap search URL and a
 `api.hotguysfuck.com` URL, respectively), not evidence that the RealityLovers
 search fix regressed.
+
+A getdown recheck on 2026-12-11 found the local working tree now marks the
+status socket non-inheritable (`os.set_inheritable(server.fileno(), False)`),
+and after the 03:27 plugin reload there is one listener on port 7093, `/api/status`
+answers in under 4 s, and the daemon uptime restarts cleanly. The `tag_name`
+deprecation is also gone: `config.toml` uses `tags = "scraped"` instead.
 
 ## Live failures to fix
 
@@ -66,33 +73,6 @@ No live-test package failure is open as of the 2026-12-10 16:04:16 full run.
 Add a new repeated failure here with the package, type, target URL, decisive
 error line and whether the installed copy matches the tree; move it to the
 archive once it is fixed and verified.
-
-### WapBold — apex host fails TLS and breaks search (2026-12-11)
-
-`BASE` is `https://wapbold.com`, but that host now aborts the TLS handshake:
-
-```text
-error: Request failed for https://wapbold.com/free-sex-videos?q=Gay+Tattoo:
-[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name
-```
-
-The same failure occurs for a short query and with `curl --noproxy '*'`, while
-`https://www.wapbold.com/` and `https://wapbold.net/` both return 200 (the live
-target is a `.net` scene URL, so the daily URL test still passes). Because
-`search_scenes()` and all relative links resolve against the apex, `sceneByName`
-and `sceneByQueryFragment` always return `[]`/`{}` and relative images/URLs are
-unusable. Reproduced 2026-12-11:
-
-```sh
-printf '%s' '{"name":"Gay Tattoo"}' \
-  | python3 wapbold/wapbold_scraper.py --stash sceneByName
-# error: ... TLSV1_UNRECOGNIZED_NAME ...
-# []
-```
-
-The installed copy matches the tree. Switch `BASE` to `https://www.wapbold.com`
-(or `wapbold.net`) and verify scene URL, search, performer and relative-link
-paths; add a regression test that does not depend on the apex host.
 
 ## Known issues
 
@@ -201,25 +181,6 @@ Priority: medium (upstream).
 
 ## Capability gaps
 
-### getdown reload endpoint leaves stale status listeners
-
-`POST /api/reload-plugins` re-execs the daemon in place, which is the right
-behaviour for yt-dlp's process-global plugin registry. However, `os.execv`
-keeps open file descriptors, so the status server's listening socket survives
-each reload. Subsequent reloads bind a new listener while the old one stays
-bound but has no accepting thread, so after a few reloads `/api/status`
-intermittently times out (curl 000) even though `/api/reload-plugins` still
-answers.
-
-Fix in getdown: mark the HTTP server socket non-inheritable
-(`socket.set_inheritable(False)`) or close it before `os.execv`. Until then,
-`sudo systemctl restart getdown` clears the stale listeners.
-
-Status (2026-12-10): reported to the getdown project; no change on this host
-because `~/getdown` is read-only for xscrape work. `install-scrapers.sh`
-therefore reloads only when plugin files actually changed and does not depend
-on `/api/status`.
-
 ### Scrape Orchestrator apply can use a stale preview
 
 Queued apply jobs capture the field selection from the preview. If a scraper is
@@ -303,9 +264,6 @@ archive or is ignored on retry.
   ...` (for example `teen` → `Teen (18–22)`). The scrape and scene update still
   succeed; the orchestrator tag path should resolve an alias to its canonical
   tag instead of issuing `tagCreate`.
-- **getdown config deprecation:** `[stash].tag_name is deprecated and will be
-  removed; use [stash].tags instead.` Update the config before the next getdown
-  release drops the key.
 - **getdown ingest API** logs `Ingest API enabled at POST ... (no token set)`
   every restart. It is bound to localhost; set a token if port 7093 is exposed.
 
@@ -372,11 +330,9 @@ archive or is ignored on retry.
 
 1. Run a full live suite to refresh the baseline and cover the packages added
    on 2026-12-11.
-2. Fix WapBold's `BASE` host so search and relative links use `www.wapbold.com`
-   or `wapbold.net`, and add a regression test.
-3. Re-check the getdown stale-listener fix upstream, and the Scrape Orchestrator
-   stale-preview item (both outside this repository).
-4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
-   catalogue) if a working route, cookie or upstream fix becomes available.
-5. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
+2. Re-check the Scrape Orchestrator stale-preview item (outside this repository).
+3. Revisit HQPorner (Cloudflare), xRedWap (egress), Sleazyneasy search and
+   BangBros (Aylo catalogue) if a working route, cookie or upstream fix becomes
+   available.
+4. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
    too thin in practice.

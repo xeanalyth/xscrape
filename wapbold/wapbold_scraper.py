@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scrape scene metadata from wapbold.com / wapbold.net.
+"""Scrape scene metadata from wapbold.net (legacy wapbold.com URLs are mapped).
 
 Two ways to use it:
 
@@ -39,7 +39,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
-BASE = "https://wapbold.com"
+BASE = "https://wapbold.net"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -347,8 +347,17 @@ def parse_scene_list(html_text: str, limit: int = 20) -> List[Dict[str, Any]]:
     return scenes
 
 
+def _site_url(url: str) -> str:
+    """Map legacy ``wapbold.com`` URLs to the live ``wapbold.net`` host."""
+    parsed = urllib.parse.urlsplit(url)
+    host = (parsed.hostname or "").casefold()
+    if host in {"wapbold.com", "www.wapbold.com"}:
+        return urllib.parse.urlunsplit(parsed._replace(netloc="wapbold.net"))
+    return url
+
+
 def fetch_scene(value: Any) -> Dict[str, Any]:
-    text = str(value or "").strip()
+    text = _site_url(str(value or "").strip())
     if not text:
         raise ScraperError("Scene URL is empty")
     if not SCENE_PATH_RE.search(text):

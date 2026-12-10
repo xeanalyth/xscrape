@@ -633,6 +633,27 @@ Priority: none.
 
 ## Resolved live failures
 
+### ~~WapBold — apex host fails TLS and breaks search~~ (fixed 2026-12-11)
+
+The scraper used `https://wapbold.com` as `BASE`, but the `.com` apex stopped
+completing TLS handshakes (`TLSV1_UNRECOGNIZED_NAME`) and `www.wapbold.com`
+served a 3 KB parked page with no search cards. `wapbold.net` was the live site
+and returned the full search results. Because search and relative links were
+built from `BASE`, `sceneByName` and `sceneByQueryFragment` always returned
+empty.
+
+`BASE` is now `https://wapbold.net`. A `_site_url()` helper rewrites legacy
+`wapbold.com`/`www.wapbold.com` scene URLs to `.net` before fetching, so old
+Stash scene URLs still work. The yt-dlp plugin performs the same rewrite, and
+the YAML `Referer` header now uses `.net`. Tests cover the search host, the
+legacy `.com` scene rewrite and the yt-dlp download URL; the manifest was
+bumped to `fea0e050`.
+
+Verified on 2026-12-11: GraphQL title search returned `Delicious Latina Fucked
+By Her Stepbrother` (2026-11-25), the CLI scraped a legacy `.com` scene URL and
+returned the canonical `.net` URL, and `yt-dlp --simulate` on that `.com` URL
+returned the title, 788 s duration and `mp4` after one transient HTTP 522.
+
 ### ~~RealityLovers — slow four-domain search surfaced as script EOF~~ (fixed 2026-12-11)
 
 `scene_search()` ran four domain searches through a thread pool with a 30 s
@@ -932,6 +953,10 @@ those are not covered by the collection test.
 
 ## Resolved non-scraper log findings
 
+- **~~getdown `[stash].tag_name` deprecation~~ (resolved 2026-12-11).**
+  `config.toml` now sets `tags = "scraped"` and no longer defines `tag_name`;
+  the last deprecation warning in `downloader.log` is from 2026-12-09.
+
 - **~~Pimpbunny poster image returns 403~~ (resolved 2026-12-10).** Stash
   logged `Could not set image using URL
   https://pimpbunny.com/contents/videos_screenshots/629000/629731/preview.jpg:
@@ -1009,6 +1034,15 @@ those are not covered by the collection test.
   update it resolves formats again.
 
 ## Repository and tooling findings (resolved)
+
+- **~~getdown status socket survived `os.execv` reloads~~ (resolved 2026-12-11).**
+  `start_status_server()` now calls
+  `os.set_inheritable(server.fileno(), False)` before starting the accept
+  thread, so the listening socket is closed across a plugin reload instead of
+  leaving an old listener bound to port 7093. Rechecked after the 03:27 reload:
+  `ss` shows a single listener, `/api/status` returns 200 in under 4 s and the
+  daemon uptime restarts from zero. The change lives in the local (uncommitted)
+  `~/getdown/getdown.py`; it still needs to go upstream.
 
 - **~~Manifest version drift~~ (resolved 2026-12-10).** `pornone`, `pornhub` and
   `someporn` had `version:` values that no longer matched the SHA-256 of their

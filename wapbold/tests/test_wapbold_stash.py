@@ -34,10 +34,39 @@ def test_parse_scene_list():
     scenes = wb.parse_scene_list(fixture("search.html"))
     assert scenes[0]["title"] == "Delicious Latina Fucked By Her Stepbrother"
     assert scenes[0]["url"] == (
-        "https://wapbold.com/download-sex-videos/olocteb8b7a/"
+        "https://wapbold.net/download-sex-videos/olocteb8b7a/"
         "delicious-latina-fucked-by-her-stepbrother")
     assert scenes[0]["duration"] == 660
     assert scenes[1]["title"].startswith("Chica")
+
+
+def test_search_uses_live_net_host(monkeypatch):
+    seen = []
+
+    def fake_http(url, *args, **kwargs):
+        seen.append(url)
+        return fixture("search.html")
+
+    monkeypatch.setattr(wb, "http_text", fake_http)
+
+    wb.search_scenes("latina")
+
+    assert seen and seen[0].startswith(
+        "https://wapbold.net/free-sex-videos?q=")
+
+
+def test_fetch_scene_rewrites_legacy_com_host(monkeypatch):
+    seen = []
+
+    def fake_http(url, *args, **kwargs):
+        seen.append(url)
+        return fixture("scene.html")
+
+    monkeypatch.setattr(wb, "http_text", fake_http)
+
+    wb.fetch_scene(SCENE_URL)
+
+    assert seen and seen[0].startswith("https://wapbold.net/")
 
 
 def test_clean_title():

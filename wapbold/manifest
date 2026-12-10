@@ -1,13 +1,13 @@
 id: wapbold
 name: WapBold
 metadata:
-  description: Scene metadata for wapbold.com / wapbold.net (JSON-LD, XVideos embeds).
+  description: Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds.
   performer_urls: []
   scene_urls:
   - wapbold.com/download-sex-videos/
   - wapbold.net/download-sex-videos/
-version: 676a25ef
-date: "2026-12-10 05:06:52"
+version: fea0e050
+date: "2026-12-10 16:23:54"
 requires: []
 source_repository: ""
 files:

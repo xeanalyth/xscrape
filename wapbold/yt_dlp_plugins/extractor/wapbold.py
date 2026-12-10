@@ -1,4 +1,4 @@
-"""yt-dlp extractor plugin for wapbold.com / wapbold.net.
+"""yt-dlp extractor plugin for wapbold.net (legacy wapbold.com URLs are mapped).
 
 WapBold publishes a schema.org ``VideoObject`` JSON-LD block containing the
 direct MP4 ``contentUrl`` and the XVideos HLS ``embedUrl``.  Tags are in the
@@ -95,6 +95,15 @@ def _ld_video(webpage):
     return {}
 
 
+def _site_url(url):
+    """Map legacy wapbold.com URLs to the live wapbold.net host."""
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.hostname or "").casefold() in {
+            "wapbold.com", "www.wapbold.com"}:
+        return urllib.parse.urlunsplit(parsed._replace(netloc="wapbold.net"))
+    return url
+
+
 def _canonical(webpage, fallback):
     for tag in re.findall(r"<link\b[^>]*>", webpage or "", re.I):
         if re.search(r"\brel\s*=\s*[\"']?canonical\b", tag, re.I):
@@ -131,6 +140,7 @@ class WapBoldIE(InfoExtractor):
     ]
 
     def _real_extract(self, url):
+        url = _site_url(url)
         video_id = self._match_id(url)
         webpage = self._download_webpage(url, video_id)
         video = _ld_video(webpage)

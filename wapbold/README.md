@@ -1,7 +1,9 @@
 # WapBold scraper
 
 Stash scene metadata, a yt-dlp extractor and a standalone Python CLI/script
-scraper for **wapbold.com** / **wapbold.net**.
+scraper for **wapbold.net**. Legacy `wapbold.com` scene URLs are rewritten to
+the live `.net` host; the `.com` apex currently fails TLS and its `www` host
+serves a parked page.
 
 ## Files
 
@@ -27,7 +29,7 @@ actions are not provided.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/wapbold
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/wapbold/yt_dlp_plugins
-yt-dlp "https://wapbold.com/download-sex-videos/..."
+yt-dlp "https://wapbold.net/download-sex-videos/..."
 ```
 
 The plugin returns both the direct MP4 `contentUrl` and the XVideos HLS
@@ -36,7 +38,7 @@ The plugin returns both the direct MP4 `contentUrl` and the XVideos HLS
 ## CLI
 
 ```bash
-python3 wapbold_scraper.py scene "https://wapbold.com/download-sex-videos/..."
+python3 wapbold_scraper.py scene "https://wapbold.net/download-sex-videos/..."
 python3 wapbold_scraper.py search "latina"
 python3 wapbold_scraper.py batch urls.txt --out scenes.jsonl
 ```
@@ -65,5 +67,5 @@ Fixtures are recorded pages and tests never touch the network.
 ## Performer catalogue
 
 None. `/pornstars`, `/models`, `/actors`, `/actresses`, `/stars` and `/channels`
-return 404 on both `wapbold.com` and `wapbold.net`. The site is a blog-style
-aggregator of XVideos embeds with category/tag pages only.
+return 404 on `wapbold.net` (the `.com` apex is parked). The site is a
+blog-style aggregator of XVideos embeds with category/tag pages only.

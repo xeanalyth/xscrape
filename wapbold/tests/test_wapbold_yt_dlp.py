@@ -30,10 +30,16 @@ def test_valid_url():
 def test_extract(monkeypatch):
     ie = plugin.WapBoldIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     page = (FIXTURES / "scene.html").read_text(encoding="utf-8")
-    monkeypatch.setattr(
-        ie, "_download_webpage",
-        lambda page_url, video_id, *args, **kwargs: page)
+    seen = []
+
+    def fake_download(page_url, video_id, *args, **kwargs):
+        seen.append(page_url)
+        return page
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
     info = ie._real_extract(SCENE_URL)
+
+    assert seen == [SCENE_URL.replace("wapbold.com", "wapbold.net")]
 
     assert info["id"] == "olpfcdlf9cc"
     assert info["title"].startswith("VEM DE UM RELACIONAMENTO SAFADO")
