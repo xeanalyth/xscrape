@@ -60,9 +60,10 @@ recurred: 24 each for `KinkMen`/`KinkTrans`/`pornolab`, 27 YouPorn and 24
 Rule34Video `{url}` literal errors, and 78 `could not unmarshal ... EOF` lines
 again labelled `YouPorn` by the known false attribution. No live-test package
 regression appeared. One first-party action bug did: SexyHub's title-only
-`sceneByQueryFragment` raises `Operation sceneByQueryFragment failed: 'id'`
-because it does not apply the `fragment['id']` guard used by the shared Aylo
-dispatcher. It is recorded below. Per the community-scraper adoption standing
+`sceneByQueryFragment` raised `Operation sceneByQueryFragment failed: 'id'`
+because it did not apply the `fragment['id']` guard used by the shared Aylo
+dispatcher; it was fixed and verified on 2026-12-11 (see the archive). Per the
+community-scraper adoption standing
 order, Rule34Video, YouPorn and pornolab are adopted, KinkMen and KinkTrans
 are covered by the existing `kink` package, and no community copy was
 patched. As of 2026-12-11 00:53 the scheduled 04:17 full run has not started
@@ -71,27 +72,9 @@ yet, so the 16:04 run remains the baseline.
 ## Live failures to fix
 
 No live-test package failure is open as of the 2026-12-10 16:04:16 full run.
-One untested first-party action bug is recorded here. Add new repeated failures
-with the package, type, target URL, decisive error line and whether the
-installed copy matches the tree; move the entry to
+Add new repeated failures here with the package, type, target URL, decisive
+error line and whether the installed copy matches the tree; move the entry to
 the archive once it is fixed and verified.
-
-### SexyHub — sceneByQueryFragment fails on title-only fragments (2026-12-11)
-
-The first-party `sexyhub` script calls the community
-`AyloAPI.scene_from_fragment`, which reads `fragment['id']` for a debug log
-line. Stash omits `id` for title-only query fragments, so the call raises
-`KeyError: 'id'`; the package catches it and logs
-`[Scrape / Sexy Hub] Operation sceneByQueryFragment failed: 'id'`, then returns
-`{}`. Observed at 2026-12-11 00:50:03. The eight Aylo-family packages that use
-the shared `_xscrape_aylo` dispatcher already add an empty `id` before calling
-`AyloAPI`; the earlier 2026-12-10 15:23 failures for those sites predate that
-guard. SexyHub has its own dispatch and missed the workaround.
-
-Action: add `fragment.setdefault('id', '')` before `scene_from_fragment` (or
-route SexyHub through `_xscrape_aylo`) and cover a title-only fragment in
-`sexyhub/tests`. The daily suite does not exercise `sceneByQueryFragment`, so
-this stays open despite the 16:04 run having zero unexpected failures.
 
 ## Known issues
 

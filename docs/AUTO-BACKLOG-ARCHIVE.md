@@ -633,6 +633,21 @@ Priority: none.
 
 ## Resolved live failures
 
+### ~~SexyHub — title-only `sceneByQueryFragment` raised `KeyError: 'id'`~~ (fixed 2026-12-11)
+
+The first-party `sexyhub` script passed title-only query fragments straight to
+the community `AyloAPI.scene_from_fragment`, which reads `fragment['id']` for a
+debug log line. Stash omits `id` for title-only fragments, so the call raised
+`Operation sceneByQueryFragment failed: 'id'` and returned `{}`. The shared
+`_xscrape_aylo` dispatcher already injects an empty `id`; SexyHub has its own
+dispatch and missed it.
+
+`stash_action` now adds `id: ""` when the fragment has none. Two stubbed-module
+tests cover the title-only and URL cases. Verified live after reload:
+`scrapeSingleScene(source: {scraper_id: "sexyhub"}, input: {scene_input:
+{title: "Eating Ass And Fucking In The Hallway"}})` returns the scene with date
+`2014-03-27`, and the log reports a 100% similarity match on `danejones`.
+
 ### ~~xHamster — yt-dlp sees an age-verification page~~ (resolved)
 
 xHamster moved its player sources to a base64 ciphertext that the repo plugin

@@ -125,6 +125,11 @@ def stash_action(action: str, payload: dict, domains: list[str]):
         case "sceneByName", {"name": name} if name:
             return scene_search(name, search_domains=domains, postprocess=sexyhub)
         case "sceneByFragment" | "sceneByQueryFragment", payload:
+            # AyloAPI logs ``fragment['id']``; Stash omits it for title-only
+            # query fragments, so supply an empty id (the shared
+            # ``_xscrape_aylo`` dispatcher does the same).
+            if "id" not in payload:
+                payload = {**payload, "id": ""}
             return scene_from_fragment(
                 payload, search_domains=domains, postprocess=sexyhub
             )
