@@ -351,6 +351,23 @@ def parse_title(html_text: str, url: str) -> Dict[str, Any]:
             if value not in (None, "", [], {})}
 
 
+def group_fragment(title: Dict[str, Any]) -> Dict[str, Any]:
+    minutes = title.get("duration")
+    fragment = {
+        "name": title.get("name"),
+        "synopsis": title.get("synopsis"),
+        "url": title.get("url"),
+        "date": title.get("date"),
+        # ScrapedMovie.duration is a string, unlike ScrapedScene.duration.
+        "duration": str(minutes) if minutes is not None else None,
+        "studio": title.get("studio"),
+        "director": title.get("director"),
+        "front_image": title.get("image"),
+    }
+    return {key: value for key, value in fragment.items()
+            if value not in (None, "", [], {})}
+
+
 def scene_fragment(title: Dict[str, Any]) -> Dict[str, Any]:
     fragment = {
         "title": title.get("name"),
@@ -530,8 +547,8 @@ def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "groupByURL":
-        return parse_title(http_text(payload.get("url", "")),
-                           payload.get("url", ""))
+        return group_fragment(parse_title(
+            http_text(payload.get("url", "")), payload.get("url", "")))
     if action == "sceneByURL":
         return scene_fragment(parse_title(
             http_text(payload.get("url", "")), payload.get("url", "")))

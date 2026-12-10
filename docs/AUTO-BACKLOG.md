@@ -435,7 +435,10 @@ unavailable there.
 `tools/live_plugin_tests.py` now always runs a `groupByURL` test when a
 package declares one, in addition to its scene/performer test, so the group
 path is exercised for `adultfilmindex`, `iafd` and `pornolab` (verified
-2026-12-11). Gallery actions are still untested and `SexyHub` is the only
+2026-12-11). The first run found that IAFD's group output emitted an integer
+`duration` and a `performers` list, which Stash's `ScrapedMovie` rejects;
+`group_fragment()` now returns a string duration and no performers, with a
+regression test. Gallery actions are still untested and `SexyHub` is the only
 package that declares them; add a gallery test to the harness once a live
 target exists.
 

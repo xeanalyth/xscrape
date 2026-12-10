@@ -60,6 +60,7 @@ Generated from the packages and manifests in this repository.
 | PornHat | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornhat.com (schema.org JSON-LD). |
 | Pornhub | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Local Stash scraper for Pornhub. |
 | PornMegaload | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
+| PornoLab | — | ✓ | ✓ | — | ✓ | ✓ | — | — | — | Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration). |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
 | PornTry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
@@ -102,6 +103,7 @@ Generated from the packages and manifests in this repository.
 | xscrape shared | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index). |
+| YouPorn | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). |
 | YouSexMe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for yousex.me (Article JSON-LD and page metadata). |
 | ZenPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search). |
 

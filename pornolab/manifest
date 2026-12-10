@@ -1,0 +1,18 @@
+id: PornoLab
+name: PornoLab
+metadata:
+  description: Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).
+  scene_urls:
+  - pornolab.net/forum/viewtopic.php?t=
+  group_urls:
+  - pornolab.net/forum/viewtopic.php?t=
+  scrapes:
+  - PornoLab
+# First 8 characters of SHA-256() over every file listed below.
+version: ab6c3559
+date: "2026-12-10 14:20:03"
+requires: []
+source_repository: ""
+files:
+- pornolab.yml
+- pornolab_scraper.py

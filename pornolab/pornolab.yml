@@ -1,0 +1,45 @@
+name: PornoLab
+
+# Script scraper for PornoLab release topics. Every operation accepts the
+# explicit --stash <camelCaseOperation> form. A topic is treated as a scene for
+# the scene actions and as a group for the group actions.
+#
+# sceneByFragment and sceneByQueryFragment need a topic URL. PornoLab's tracker
+# search requires a logged-in session, so a title-only fragment returns {} and
+# Stash falls through to the next scraper.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornolab.net/forum/viewtopic.php?t=
+    script:
+      - python3
+      - pornolab_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornolab_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornolab_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+groupByURL:
+  - action: script
+    url:
+      - pornolab.net/forum/viewtopic.php?t=
+    script:
+      - python3
+      - pornolab_scraper.py
+      - --stash
+      - groupByURL

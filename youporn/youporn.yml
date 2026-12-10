@@ -1,0 +1,69 @@
+name: YouPorn
+
+# Script scraper for YouPorn. Every operation accepts the explicit
+# --stash <camelCaseOperation> form. sceneByQueryFragment is required for
+# Stash's scrapeSingleScene (the query dialog and Scrape Orchestrator);
+# sceneByFragment keeps the scene Scrape button working.
+#
+# The community YAML declared sceneByQueryFragment with `queryURL: "{url}"`,
+# which Stash sends as the literal `%7Burl%7D` for title-only fragments.
+
+sceneByURL:
+  - action: script
+    url:
+      - youporn.com/watch/
+    script:
+      - python3
+      - youporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - youporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - youporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - youporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - youporn.com/pornstar/
+    script:
+      - python3
+      - youporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - youporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - youporn_scraper.py
+    - --stash
+    - performerByFragment

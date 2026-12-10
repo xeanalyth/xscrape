@@ -127,6 +127,18 @@ query($url: String!) {
 }
 """
 
+GROUP_URL_QUERY = """
+query($url: String!) {
+  scrapeGroupURL(url: $url) {
+    name
+    date
+    studio { name }
+    urls
+    front_image
+  }
+}
+"""
+
 SCENE_SEARCH_QUERY = """
 query($id: ID!, $q: String!) {
   scrapeSingleScene(source: {scraper_id: $id}, input: {query: $q}) {
@@ -627,6 +639,32 @@ def stash_performer_url_test(graphql_url: str, url: str,
             "birthdate": performer.get("birthdate"),
             "country": performer.get("country"),
             "measurements": performer.get("measurements"),
+        },
+    }
+
+
+def stash_group_url_test(graphql_url: str, url: str,
+                         timeout: float) -> Dict[str, Any]:
+    """Exercise Stash's group URL router (the real groupByURL path)."""
+    started = time.monotonic()
+    result = graphql(graphql_url, GROUP_URL_QUERY, {"url": url}, timeout)
+    elapsed = time.monotonic() - started
+    group = (result.get("data") or {}).get("scrapeGroupURL")
+    real = bool(group and (group.get("name") or group.get("urls")))
+    errors = result.get("errors") or []
+    return {
+        "status": "pass" if real else "fail",
+        "seconds": round(elapsed, 2),
+        "target": url,
+        "error": errors[0].get("message") if errors else (
+            "" if real else "no group result"),
+        "top": None if not real else {
+            "name": group.get("name"),
+            "date": group.get("date"),
+            "urls": group.get("urls"),
+            "studio": (group.get("studio") or {}).get("name"),
+            "front_image": (group.get("front_image") or "")[:120]
+            if group.get("front_image") else None,
         },
     }
 
@@ -1138,6 +1176,19 @@ def main(argv: Optional[List[str]] = None) -> int:
                         "known_issue": overrides.get("known_issue_stash"),
                     })
                     tasks.append(test)
+                    # Group scraping is always tested when the package declares
+                    # a group action, so the group path is exercised even for
+                    # packages that also have scene actions.
+                    if (test["kind"] != "group"
+                            and "groupByURL" in package["actions"]
+                            and targets.get("group_url")):
+                        tasks.append({
+                            "package": pid, "type": "stash",
+                            "kind": "group",
+                            "url": targets["group_url"],
+                            "scraper_id": scraper_id,
+                            "known_issue": overrides.get("known_issue_stash"),
+                        })
 
         if args.kind in {"all", "ytdlp"} and package["has_ytdlp"]:
             url = targets.get("ytdlp_url")
@@ -1191,6 +1242,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                 result = stash_performer_search_test(
                     args.graphql, task["scraper_id"], task["name"],
                     stash_timeout)
+            elif task["kind"] == "group":
+                result = stash_group_url_test(
+                    args.graphql, task["url"], stash_timeout)
             else:
                 result = {
                     "status": "skip", "seconds": 0.0,

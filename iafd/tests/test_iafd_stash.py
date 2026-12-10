@@ -42,6 +42,17 @@ def test_scene_fragment():
     assert scene["studio"] == {"name": "Trix Video"}
 
 
+def test_group_fragment_uses_movie_field_types():
+    title = iafd.parse_title(fixture("title.html"), TITLE_URL)
+    group = iafd.group_fragment(title)
+
+    assert group["name"] == "Swingers Party 14: Swinging BI Couples"
+    # ScrapedMovie.duration is a string and ScrapedGroup has no performers.
+    assert group["duration"] == "5100"
+    assert "performers" not in group
+    assert iafd._stash_result(group)["urls"] == [TITLE_URL]
+
+
 def test_parse_performer():
     performer = iafd.parse_performer(fixture("person.html"), PERSON_URL)
     assert performer["name"] == "Marvin Morgan"

@@ -84,6 +84,17 @@ performer_name = "Erika Heiss"
 search_query = "Perfect Together"
 skip_ytdlp = true
 
+[packages.pornolab]
+scene_url = "https://pornolab.net/forum/viewtopic.php?t=1467640"
+group_url = "https://pornolab.net/forum/viewtopic.php?t=3167154"
+skip_ytdlp = true
+
+[packages.youporn]
+scene_url = "https://www.youporn.com/watch/14691129/bait-bus-straight-guy-tony-douglas-gets-picked-up-on-the-streets-of-miami-and-tricked/"
+performer_url = "https://www.youporn.com/pornstar/riley-reid/"
+performer_name = "Riley Reid"
+search_query = "Almost Seen by Bus Passenger when She Helped a Stranger To Ejaculate on Bus Floor"
+
 [packages.rule34video]
 scene_url = "https://rule34video.com/video/3065157/shot-it-mmd-hmv/"
 performer_url = "https://rule34video.com/models/aphy3d/"

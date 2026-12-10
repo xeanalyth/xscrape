@@ -775,6 +775,37 @@ Priority: none (resolved; data cleanup remains).
 
 ## Capability gaps closed (2026-12-10)
 
+### Community scraper adoption wave (2026-12-11)
+
+The 2026-12-11 triage produced five community-scraper failures. Per the
+standing order none were patched in place; all were resolved by adoption or by
+retiring a redundant copy:
+
+- **YouPorn** — rewritten as `youporn/` (scene + performer actions, title
+  search, no local yt-dlp plugin because the bundled extractor works).
+- **Rule34Video** — rewritten as `rule34video/` with a local yt-dlp plugin.
+- **pornolab** — rewritten as `pornolab/` (scene + `groupByURL`); confirmed
+  that Stash has no `groupByFragment` definition field, so the YAML declares
+  only the supported actions.
+- **KinkMen / KinkTrans** — already covered by the first-party `kink` package
+  (all three kink.com domains, scene and performer actions, both fragment
+  operations); the community copies moved to `scrapers-disabled` and the index
+  was reloaded.
+
+All community directories were moved out of the scrapers tree and the index
+reloaded; `live_plugin_tests.py --package ...` passed for each package.
+
+### Group scrape path now covered by the live suite (2026-12-11)
+
+The harness previously ran a `groupByURL` test only when a package had no
+scene/performer URL action, so the group path was never exercised for
+`adultfilmindex`, `iafd` or `pornolab`. It now schedules the group test in
+addition to the package's scene/performer test. The first runs found a real
+bug: IAFD's group output used an integer `duration` and a `performers` list,
+which Stash's `ScrapedMovie` struct rejects (`cannot unmarshal number into Go
+struct field ScrapedMovie.duration of type string`). `iafd.group_fragment()`
+now returns a string duration, omits performers and has a regression test.
+
 The HotGuysFuck-network extractors (`BiGuysFuck`, `SugarDaddyPorn`,
 `HotGuysFuck`) now exist and pass the live harness. `ManyVids` gained a
 vendored copy of the official extractor (2026.12.08 snapshot) and passes a
