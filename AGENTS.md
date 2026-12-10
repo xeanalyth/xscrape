@@ -88,6 +88,35 @@ Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `tools/packages.toml`.
 Do not add release-excluded packages to a release by hand.
 
+## Community scraper adoption
+
+This is a standing order: when triage finds an error that comes from a
+community scraper, do not patch the community copy. Record the failure in
+`docs/AUTO-BACKLOG.md` and adopt the scraper as an xscrape package.
+
+An adoption is a rewrite into the xscrape fold, not a copy:
+
+- If the community scraper is a YAML/XPath parser, rewrite it as a script
+  scraper that follows the `--stash <camelCaseOperation>` convention above.
+  Adopted YAML scrapers do not get carried over as YAML.
+- Support every Stash feature the site can actually provide: scene by URL,
+  name, fragment and query-fragment; performer by URL, name and fragment; studio
+  and tag lookups; group/gallery actions where the site exposes them. Return
+  `{}` on a fragment miss rather than `null`, which panics `scrapeSingleScene`.
+- Bring it fully into xscrape: package directory, `manifest`, `README.md`,
+  `tests/`, shared `xscrape_common` helpers (including
+  `normalise_tag_list`), server-specific tolerances (proxy, FlareSolverr,
+  impersonation) where needed, and `tools/live_targets.toml` coverage.
+- Move the community copy out of the scrapers tree (for example to
+  `.community-backup/`) and reload the scraper index, so only one scraper
+  answers for the site.
+
+For media, add a dedicated yt-dlp plugin when the content is free rather than
+paid or behind a paywall, unless a bundled yt-dlp extractor already covers the
+site. If a bundled extractor covers it, test it against a real URL first: when
+it works, rely on it; when it fails, adopt it too as a local plugin and record
+the upstream snapshot in the package README.
+
 ## Development environment
 
 - This host is in Australia and is also the Docker host for Stash. The local
@@ -284,7 +313,9 @@ current failure triage and capability backlog.
 
 Record any enhancement, non-urgent fix or deferred cleanup discovered during
 triage in `docs/AUTO-BACKLOG.md` before moving on, so it is not lost
-between runs.
+between runs. A failure that comes from a community scraper is adopted as an
+xscrape package rather than patched; see
+[Community scraper adoption](#community-scraper-adoption).
 
 The summary also flags community scraper YAMLs that share a filename stem with
 an xscrape package. Those duplicates can shadow the local scraper in Stash; move
