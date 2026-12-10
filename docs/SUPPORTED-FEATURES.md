@@ -39,7 +39,7 @@ Generated from the packages and manifests in this repository.
 | iPornTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search). Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS. |
 | iXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | KePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for keporn.com (JSON API based). |
-| Kink | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: optional curl_cffi fallback; YAML uses useSurf impersonation. |
+| Kink | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: optional curl_cffi fallback; YAML uses useSurf impersonation. |
 | Kinky Tom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for kinkytom.com (JSON-LD and page metadata). |
 | KVS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for KVS tube sites (KVS flashvars). |
 | LetsDoeIt | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API. |
@@ -59,7 +59,7 @@ Generated from the packages and manifests in this repository.
 | PornMegaload | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
-| PornTry | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
+| PornTry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
 | PornZog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pornzog.com (HTML pages and partner players). |
 | PrivateHomeClips | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for privatehomeclips.com (KVS JSON API and search). |
 | PRNVIDS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy). |
@@ -97,7 +97,7 @@ Generated from the packages and manifests in this repository.
 | xscrape shared | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for xxxbunker.com (JSON-LD and player page). |
-| YouSexMe | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for yousex.me (Article JSON-LD and page metadata). |
+| YouSexMe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for yousex.me (Article JSON-LD and page metadata). |
 | ZenPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search). |
 
 ## Disabled packages

@@ -127,13 +127,23 @@ on `/api/status`.
 
 These published packages still have no local yt-dlp extractor:
 
-`SexyHub`, `adultfilmindex`, `iafd`, `kink`, `porntry`, `yousex`.
+`SexyHub`, `adultfilmindex`, `iafd`.
+
+`kink`, `porntry` and `yousex` now ship extractors. PornTry downloads the
+page's 480p/720p `get_file` MP4s. YouSex reads the site's embedded-player
+configuration and resolves the XVideos HLS variants (360p/480p/720p) and MP4;
+the old sample scene pointing at a removed XVideos source was replaced with a
+working target. Kink exposes only the 1080p SFW trailer to signed-out
+sessions, so its extractor emits the trailer and warns that the full scene
+needs a membership; entitled `video.sources` are used when member cookies are
+supplied. This is the same paywall that rules out SexyHub, but the Kink page
+still has a free 67 MB trailer, so the trailer-only extractor is kept.
 
 SexyHub was audited and is ruled out: its Aylo API response exposes only the
 public `mediabook` trailer (`videos.mediabook`, `isMemberUnlocked: false`) and
 the player config contains trailer qualities only. There is no free full-video
 endpoint to vend, so it stays without an extractor unless member cookies are
-supported. Check `kink`, `porntry` and `yousex` for a free media endpoint next.
+supported.
 
 ### Missing performer support
 
@@ -300,9 +310,9 @@ are recorded here so they are not lost.
    `myvidster`, `teentuber`, `thefantazy`, `vip4k`, `wapbold`, `xfeed`,
    `xredwap`, `xxxbunker`, `yousex`); add only where the site exposes a real
    route/catalogue.
-2. Add the remaining high-value yt-dlp extractors where a free media endpoint
-   exists. SexyHub is member-gated (trailer only); check `kink`, `porntry` and
-   `yousex` next.
+2. Add yt-dlp extractors for the remaining published packages where a free
+   media endpoint exists (`adultfilmindex`, `iafd`). SexyHub is member-gated
+   (trailer only) and ruled out; `kink`, `porntry` and `yousex` are done.
 3. Exercise Stash's group scrape path and add group actions where the API is
    confirmed.
 4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo

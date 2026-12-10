@@ -1,12 +1,12 @@
 # yousex.me scraper
 
 Stash scene metadata and a standalone Python CLI/script scraper for
-**yousex.me**.
+**yousex.me**, plus an optional yt-dlp extractor for the embedded player.
 
-This is a Stash-only package. YouSexMe does not host its own video files; scene
-pages embed an external xVideos player, so a site-specific yt-dlp extractor
-would only add another indirection. Use the upstream xVideos URL/extractor when
-media is available.
+YouSexMe does not host its own video files; scene pages embed an external
+xVideos/XNXX player. The bundled yt-dlp plugin reads the site's own player
+configuration, resolves the HLS/MP4 sources through the player backend, and
+falls back to the upstream XVideos extractor if that resolver has no media.
 
 ## Files
 
@@ -14,6 +14,7 @@ media is available.
 | --- | --- |
 | `yousex.yml` | Stash script scraper. |
 | `yousex_scraper.py` | Standalone CLI, batch tool and Stash script scraper. |
+| `yt_dlp_plugins/` | yt-dlp extractor for the embedded player. |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline unit tests and fixtures. |
 
@@ -87,7 +88,17 @@ The tests use recorded pages in `tests/fixtures/` and never touch the network.
 
 ## Limitations
 
-- No downloadable media is hosted by YouSexMe. The sample scene points to an
-  xVideos source that currently returns `404`.
+- YouSexMe does not host its own media. The yt-dlp extractor resolves the
+  XVideos/XNXX embed through the site's player backend; if that backend has no
+  media, it falls back to the upstream XVideos URL, which may 404 when the
+  source video has been removed.
 - No performer or studio credits are available from the page.
 - YouSexMe is an adult site (18+). Respect its terms of service.
+
+## yt-dlp plugin
+
+`yt_dlp_plugins/extractor/yousex.py` handles `yousex.me/id-<id>/...` and
+`yousex.me/embed/<id>` URLs. It emits the player's HLS variants (360p/480p/720p
+when offered) and the direct MP4, then writes the YouSex title, poster,
+duration, tags and date. Run it with the plugin directory on `--plugin-dirs`
+or after `tools/install_ytdlp_plugins.py`.

@@ -50,3 +50,16 @@ proxy URL is hard-coded.
 
 The tests load a saved scene page and search page and exercise the selectors
 with `lxml`; they make no network requests.
+
+## yt-dlp plugin
+
+`yt_dlp_plugins/extractor/kink.py` handles shoot URLs on `kink.com`,
+`kinkmen.com` and `kinktrans.com`. It reads the `VideoObject` JSON-LD and the
+`data-setup` player block, emitting the free 1080p SFW trailer for signed-out
+visitors and every `video.sources` quality when the session is entitled. Scene
+title, description, date, cast and tag ids are written too.
+
+The extractor sends `age_gate_accepted=1`; it does not supply member cookies,
+so a normal run gets the trailer and prints a warning. Pass cookies via
+yt-dlp's `--cookies` option to download full scenes from an entitled account.
+The SKU/trailer URL is `cdnp.kink.com`, which does not need the site proxy.
