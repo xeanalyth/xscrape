@@ -1,0 +1,25 @@
+id: fakings
+name: FAKings
+metadata:
+  description: Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages).
+  performer_urls:
+  - fakings.com/actrices-porno/
+  - fakings.com/actores-porno/
+  - fakings.com/en/actrices-porno/
+  - fakings.com/en/actores-porno/
+  - fakings.com/es/actrices-porno/
+  - fakings.com/es/actores-porno/
+  scene_urls:
+  - fakings.com/video/
+  - fakings.com/en/video/
+  - fakings.com/es/video/
+version: 552024b7
+date: "2026-12-10 06:36:35"
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- fakings.yml
+- fakings_scraper.py
