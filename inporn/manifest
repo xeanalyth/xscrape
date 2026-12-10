@@ -8,8 +8,8 @@ metadata:
   - inporn.com/video/
   - inporn.com/videos/
   - inporn.com/embed/
-version: b626a36f
-date: "2026-12-10 03:58:54"
+version: 4a1b1f04
+date: "2026-12-10 05:06:52"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

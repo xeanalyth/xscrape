@@ -42,6 +42,13 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, Iterable, List, Optional
 
+# Local packages sit beside the shared helper tree; import it explicitly.
+_XSCRAPE_SHARED = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
+if _XSCRAPE_SHARED not in sys.path:
+    sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+
 try:  # pragma: no cover - exercised implicitly when the host has curl_cffi
     from curl_cffi import requests as _curl_requests
 except Exception:  # pragma: no cover - optional dependency
@@ -189,7 +196,6 @@ def _proxy() -> Optional[str]:
                 return _normalize_proxy(value.strip())
 
     return None
-
 
 
 def _headers(referer: Optional[str] = None, ajax: bool = False) -> Dict[str, str]:
@@ -1321,17 +1327,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except BrokenPipeError:
         return 0
-
-
-def _normalise_tag_list(tags):
-    """Normalise tag names and deduplicate them at the Stash boundary."""
-    import sys
-    from pathlib import Path
-    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
-    if shared.is_dir() and str(shared) not in sys.path:
-        sys.path.insert(0, str(shared))
-    from xscrape_common.tags import normalise_tag_list
-    return normalise_tag_list(tags)
 
 
 def _stash_result(value):

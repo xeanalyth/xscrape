@@ -7,6 +7,18 @@ stay searchable. Nothing here is an active task unless the backlog links to it.
 
 ## Run history (2026-12-09 to 2026-12-10)
 
+**2026-12-10 tag-helper deduplication.** The ten-line `_normalise_tag_list()`
+wrapper that had been copied into 78 script scrapers was removed. Each scraper
+now adds `_xscrape_shared` to `sys.path` once and imports
+`normalise_tag_list` directly from `xscrape_common.tags`; call sites still use
+the `_normalise_tag_list` alias, so scene results are unchanged. Manifests were
+re-hashed. `_xscrape_shared/tests/test_tag_normalisation.py` now also rejects
+any local `_normalise_tag_list` definition and requires the direct
+`xscrape_common.tags` import plus the `_xscrape_shared` bootstrap, so the path
+handling cannot quietly drift back into per-site copies. The original audit
+also fixed `iporntv`, `faplane` and `vidzx` (latent `NameError` when a scene
+had tags) and `torrent` (raw, un-normalised tag names).
+
 **2026-12-10 Pornhub fix pass (deployed 14:50).** `get_token()`, scene search
 and performer autocomplete now retry with `curl_cffi` impersonation on
 403/429 (and connection failures) instead of returning an empty result; the

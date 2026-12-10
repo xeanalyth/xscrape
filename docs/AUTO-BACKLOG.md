@@ -293,17 +293,7 @@ are recorded here so they are not lost.
   upstream with only `--plugin-dirs` loaded a stale installed copy and produced
   false failures (TNAFlix). Use a temporary `XDG_CONFIG_HOME` for repo-only
   runs and `YTDLP_NO_PLUGINS=1` for the official extractor.
-- **Tag normalisation is now enforced by a test, but the helper is still
-  duplicated.** A 2026-12-10 audit of every installed script scraper found
-  `iporntv` calling `_normalise_tag_list()` without defining or importing it,
-  so any scene with tags raised `NameError`; `faplane` and `vidzx` carried the
-  same latent bug, and `torrent` emitted raw un-normalised tag names. All four
-  now use `xscrape_common.tags.normalise_tag_list`, their manifests were
-  re-hashed, and `_xscrape_shared/tests/test_tag_normalisation.py` audits every
-  installed package plus the `_xscrape_aylo` family path. Deferred cleanup: the
-  same ten-line helper is copied into roughly 78 scrapers; import or generate
-  it from one shared module so the path bootstrap and import fallback cannot
-  drift again.
+
 
 ## Test-data maintenance
 

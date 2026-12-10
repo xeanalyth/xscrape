@@ -8,8 +8,8 @@ metadata:
   - vxxx.com/video-
   - vxxx.com/videos/
   - vxxx.com/embed/
-version: e404e685
-date: "2026-12-10 03:58:54"
+version: 988c08e2
+date: "2026-12-10 05:06:52"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

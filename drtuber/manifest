@@ -8,8 +8,8 @@ metadata:
   - drtuber.com/video/
   - drtuber.com/embed/
 # First 8 characters of SHA-256(drtuber.yml + drtuber_scraper.py).
-version: fba6fafa
-date: "2026-12-10 03:58:54"
+version: 7c92d5ae
+date: "2026-12-10 05:06:52"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -19,7 +19,11 @@ _shared = _here.parents[1] / "_xscrape_shared"
 if _shared.is_dir() and str(_shared) not in sys.path:
     sys.path.insert(0, str(_shared))
 
-from xscrape_common.tags import dedupe_names, normalise_tag_name
+from xscrape_common.tags import (
+    dedupe_names,
+    normalise_tag_list as _normalise_tag_list,
+    normalise_tag_name,
+)
 from py_common import log
 from py_common.deps import ensure_requirements
 from py_common.types import ScrapedPerformer, ScrapedScene, ScrapedStudio
@@ -602,17 +606,6 @@ def main(argv=None):
 
     print(json.dumps(_stash_result(result)))
     return 0
-
-
-def _normalise_tag_list(tags):
-    """Normalise tag names and deduplicate them at the Stash boundary."""
-    import sys
-    from pathlib import Path
-    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
-    if shared.is_dir() and str(shared) not in sys.path:
-        sys.path.insert(0, str(shared))
-    from xscrape_common.tags import normalise_tag_list
-    return normalise_tag_list(tags)
 
 
 def _stash_result(value):

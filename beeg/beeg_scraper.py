@@ -35,6 +35,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+# Local packages sit beside the shared helper tree; import it explicitly.
+_XSCRAPE_SHARED = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
+if _XSCRAPE_SHARED not in sys.path:
+    sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+
 BASE = "https://beeg.com"
 API = "https://store.externulls.com"
 THUMBS = "https://thumbs.externulls.com"
@@ -645,17 +652,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (BrokenPipeError, KeyboardInterrupt):
         return 130
-
-
-def _normalise_tag_list(tags):
-    """Normalise tag names and deduplicate them at the Stash boundary."""
-    import sys
-    from pathlib import Path
-    shared = Path(__file__).resolve().parents[1] / "_xscrape_shared"
-    if shared.is_dir() and str(shared) not in sys.path:
-        sys.path.insert(0, str(shared))
-    from xscrape_common.tags import normalise_tag_list
-    return normalise_tag_list(tags)
 
 
 def _stash_result(value):

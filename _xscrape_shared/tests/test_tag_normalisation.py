@@ -90,6 +90,30 @@ def test_installed_scrapers_normalise_tags_with_common_library():
         if not produces_tags:
             continue
 
+        local_defs = {
+            node.name for node in ast.walk(tree)
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        }
+        if "_normalise_tag_list" in local_defs:
+            problems.append(
+                f"{script}: defines a local tag helper instead of importing "
+                "normalise_tag_list from xscrape_common.tags")
+
+        imports_common_tags = any(
+            isinstance(node, ast.ImportFrom)
+            and node.module == "xscrape_common.tags"
+            and any(alias.name == "normalise_tag_list"
+                    for alias in node.names)
+            for node in ast.walk(tree)
+        )
+        if not imports_common_tags:
+            problems.append(
+                f"{script}: does not import normalise_tag_list from "
+                "xscrape_common.tags")
+        if "_xscrape_shared" not in source:
+            problems.append(
+                f"{script}: does not add the _xscrape_shared tree to sys.path")
+
         helper = next(
             (name for name in ("_normalise_tag_list", "normalise_tag_list")
              if name in bound),
@@ -102,8 +126,5 @@ def test_installed_scrapers_normalise_tags_with_common_library():
         if helper not in used:
             problems.append(
                 f"{script}: defines {helper} but never calls it")
-        if "xscrape_common.tags" not in source:
-            problems.append(
-                f"{script}: does not import from xscrape_common.tags")
 
     assert not problems, "\n".join(problems)
