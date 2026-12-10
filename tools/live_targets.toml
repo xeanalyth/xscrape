@@ -30,6 +30,8 @@ ytdlp_direct = true
 
 [packages.aznude]
 scene_url = "https://www.aznude.com/azncdn/2fb55500d4ad413cad49f98ad2e7e244/2fb55500d4ad413cad49f98ad2e7e244-hd.html"
+performer_url = "https://www.aznude.com/view/celeb/c/camillesullivan.html"
+performer_name = "Camille Sullivan"
 
 [packages.bangbros]
 scene_url = "https://bangbros.com/video/11460843/creating-content-with-alana"
@@ -182,6 +184,8 @@ scene_url = "https://vidzx.org/video/136987/submissive-girlfriend-punished-by-tw
 
 [packages.vip4k]
 ytdlp_url = "https://vip4k.com/en/videos/1469"
+# Model cards link to the signup form, so only name lookup is available.
+performer_name = "Aaliyah Love"
 
 [packages.eporner]
 performer_name = "Ella Nova"
@@ -194,6 +198,10 @@ search_query = "Lucianna & Tahnee - Rebel Girls pt1"
 
 [packages.thumbzilla]
 performer_name = "Abella Danger"
+
+[packages.xxxbunker]
+# The /pornstars index is name-only; entries link to /search/<name>.
+performer_name = "Aaliyah Love"
 
 [packages.xredwap]
 scene_url = "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"

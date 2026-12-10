@@ -95,6 +95,12 @@ The tests use recorded pages in `tests/fixtures/` and never touch the network.
 - No performer or studio credits are available from the page.
 - YouSexMe is an adult site (18+). Respect its terms of service.
 
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors`, `/actresses`, `/stars`, `/channels`
+and `/porn-star` return 404. The site is a catalogue/proxy for external
+XVideos/XNXX embeds and only links out to third-party pornstar directories.
+
 ## yt-dlp plugin
 
 `yt_dlp_plugins/extractor/yousex.py` handles `yousex.me/id-<id>/...` and

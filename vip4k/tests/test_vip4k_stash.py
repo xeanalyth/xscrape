@@ -194,6 +194,73 @@ def test_stash_scene_by_fragment(monkeypatch):
     assert scene["duration"] == 2782
 
 
-def test_performer_actions_are_not_advertised():
+def test_parse_model_index():
+    models = vip.parse_model_index(
+        (FIXTURES / "models.html").read_text(encoding="utf-8"))
+
+    assert models == [
+        {
+            "name": "Alexia Anders",
+            "image": (
+                "https://cdn.black4k.com/content/models/aaa/formats/pinned.jpg"),
+        },
+        {
+            "name": "Aaliyah Love",
+            "image": (
+                "https://cdn.black4k.com/content/models/bbb/formats/aaliyah.jpg"),
+        },
+    ]
+
+
+def test_performer_for_name_searches_sorted_pages(monkeypatch):
+    pages = {
+        "https://vip4k.com/en/models/name": (
+            '<div class="section__grid" data-thumbs-pages="3"></div>'
+            '<a class="actor-item"><div class="actor-item__pic">'
+            '<img src="//cdn.black4k.com/pinned.jpg"></div>'
+            '<div class="actor-item__text">Alexia Anders</div></a>'),
+        "https://vip4k.com/en/models/name/2": (
+            '<a class="actor-item"><div class="actor-item__pic">'
+            '<img src="//cdn.black4k.com/bob.jpg"></div>'
+            '<div class="actor-item__text">Bob Smith</div></a>'),
+        "https://vip4k.com/en/models/name/3": (
+            '<a class="actor-item"><div class="actor-item__pic">'
+            '<img src="//cdn.black4k.com/zoe.jpg"></div>'
+            '<div class="actor-item__text">Zoe Doll</div></a>'),
+    }
+    monkeypatch.setattr(vip, "http_text", lambda url, *a, **k: pages[url])
+
+    performer = vip.performer_for_name("Zoe Doll")
+
+    assert performer == {
+        "name": "Zoe Doll",
+        "image": "https://cdn.black4k.com/zoe.jpg",
+    }
+
+
+def test_performer_for_name_scans_pinned_first_card(monkeypatch):
+    monkeypatch.setattr(
+        vip, "http_text",
+        lambda *a, **k: (
+            '<div class="section__grid" data-thumbs-pages="1"></div>'
+            '<a class="actor-item"><div class="actor-item__pic">'
+            '<img src="//cdn.black4k.com/aaliyah.jpg"></div>'
+            '<div class="actor-item__text">Aaliyah Love</div></a>'))
+
+    assert vip.performer_for_name("Aaliyah Love") == {
+        "name": "Aaliyah Love",
+        "image": "https://cdn.black4k.com/aaliyah.jpg",
+    }
+
+
+def test_performer_actions(monkeypatch):
+    monkeypatch.setattr(
+        vip, "performer_for_name",
+        lambda name, domain="vip4k.com": {"name": name})
+
+    assert vip.stash_action("performerByName", {"name": "Mad Bundy"}) == [
+        {"name": "Mad Bundy"}]
+    assert vip.stash_action(
+        "performerByFragment", {"name": "Mad Bundy"}) == {"name": "Mad Bundy"}
     with pytest.raises(vip.ScraperError):
         vip.stash_action("performerByURL", {"url": "https://vip4k.com/"})

@@ -41,3 +41,9 @@ are normalised to `socks5h://` / `socks4a://`.
 ```sh
 python3 -m pytest -q
 ```
+
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors` and `/channels` return 404/410, and
+scene pages carry no model links or cast data, so there is no performer route
+or name index to scrape.

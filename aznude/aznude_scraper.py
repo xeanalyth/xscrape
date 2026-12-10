@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Scrape scene metadata from aznude.com.
+"""Scrape scene and celebrity metadata from aznude.com.
 
-Aznude is a scene-only site (it has celebrity and movie pages, but no performer
-pages).  Scene pages expose Open Graph metadata, the cast and movie name in the
-``h1``, a relative upload time and a ``#data-keywords`` attribute.  Site search
-is a JavaScript app backed by a public JSON endpoint; this module mints the
-short-lived search token and calls that endpoint for ``sceneByName`` and
-``sceneByFragment``.
+Aznude is a scene site with a celebrity catalogue.  Scene pages expose Open
+Graph metadata, the cast and movie name in the ``h1``, a relative upload time
+and a ``#data-keywords`` attribute.  Celebrity pages live at
+``/view/celeb/<letter>/<slug>.html`` and are indexed at ``/browse/celebs/``.
+Site search is a JavaScript app backed by a public JSON endpoint; this module
+mints the short-lived search token and calls that endpoint for scene and
+performer name searches.  The JSON ``celebs`` payload also supplies birthday,
+country and alias data that the celebrity page itself does not show.
 
 Two ways to use this module:
 
@@ -35,6 +37,7 @@ import urllib.request
 from typing import Any, Dict, Iterable, List, Optional
 
 BASE = "https://www.aznude.com"
+CDN_BASE = "https://cdn2.aznude.com"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -62,6 +65,8 @@ SCENE_PATH_RE = re.compile(
 EMBED_PATH_RE = re.compile(
     r"/embed/(?P<id>[0-9a-f]{32})-(?:lo|hi|hd)\.html", re.IGNORECASE)
 SCENE_ID_RE = re.compile(r"^[0-9a-f]{32}$", re.IGNORECASE)
+PERFORMER_PATH_RE = re.compile(
+    r"/view/celeb/[a-z0-9]/[^/?#]+\.html", re.IGNORECASE)
 EXTENSION_RE = re.compile(r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
 TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
 
@@ -275,6 +280,16 @@ def _absolute_url(value: Any, base: str = BASE + "/") -> Optional[str]:
     if text.startswith("//"):
         text = "https:" + text
     return urllib.parse.urljoin(base, text)
+
+
+def _cdn_image(value: Any, base: str = BASE + "/") -> Optional[str]:
+    """Resolve a celebrity thumbnail, which is served from the CDN host."""
+    text = html.unescape(str(value or "")).strip()
+    if not text:
+        return None
+    if text.startswith("/"):
+        return CDN_BASE + text
+    return _absolute_url(text, base)
 
 
 def _parse_date(value: Any) -> Optional[str]:
@@ -622,6 +637,196 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
 
 
 # ---------------------------------------------------------------------------
+# Performers / celebrities
+# ---------------------------------------------------------------------------
+
+
+def performer_url_from(value: Any) -> str:
+    text = str(value or "").strip()
+    if not text:
+        raise ScraperError("Performer URL is empty")
+    path = urllib.parse.urlsplit(text).path or text
+    if not PERFORMER_PATH_RE.search(path):
+        raise ScraperError(f"Not an aznude celebrity URL: {value!r}")
+    if text.startswith("http"):
+        return text
+    return urllib.parse.urljoin(BASE + "/", text)
+
+
+def _split_aliases(value: Any) -> List[str]:
+    if isinstance(value, list):
+        items = [str(item) for item in value]
+    else:
+        text = _clean_text(value)
+        if not text:
+            return []
+        try:
+            parsed = json.loads(text)
+        except (TypeError, ValueError):
+            parsed = None
+        if isinstance(parsed, list):
+            items = [str(item) for item in parsed]
+        else:
+            items = re.split(r"[,;|]", text)
+    aliases = []
+    seen = set()
+    for item in items:
+        alias = _clean_text(item).strip(" .")
+        key = alias.casefold()
+        if alias and key not in seen:
+            seen.add(key)
+            aliases.append(alias)
+    return aliases
+
+
+def _trim_suffix(value: Any, suffix: str) -> Optional[str]:
+    text = _clean_text(value)
+    if not text:
+        return None
+    match = re.match(rf"^(.*?)\s+{re.escape(suffix)}$", text, re.I)
+    text = match.group(1) if match else text
+    return text or None
+
+
+def parse_performer_entry(celeb: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert one JSON search ``celebs`` item into a Stash performer."""
+    if not isinstance(celeb, dict):
+        return {}
+    name = _clean_text(celeb.get("text"))
+    if not name:
+        return {}
+
+    country = _clean_text(celeb.get("birthplace")).upper()
+    if country in ("", "ZZ") or len(country) != 2:
+        country = None
+
+    fragment = {
+        "name": name,
+        "url": _absolute_url(celeb.get("url")),
+        "image": _cdn_image(celeb.get("thumb")),
+        "birthdate": _parse_date(celeb.get("birthdate")),
+        "country": country,
+        "ethnicity": _clean_text(celeb.get("ethnicity_text")) or None,
+        "hair_color": _trim_suffix(celeb.get("hair_text"), "hair"),
+        "aliases": _split_aliases(celeb.get("aka") or celeb.get("realname")),
+    }
+    return _without_empty(fragment)
+
+
+def parse_performer_results(data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    celebs = data.get("data", {}).get("celebs", []) if isinstance(data, dict) else []
+    performers = []
+    for celeb in celebs:
+        entry = parse_performer_entry(celeb)
+        if entry:
+            performers.append(entry)
+    return performers
+
+
+def parse_performer_page(html_text: str, url: str) -> Dict[str, Any]:
+    """Convert an Aznude celebrity page into a Stash performer fragment."""
+    name = _clean_text(_match(
+        html_text,
+        r'<h1[^>]+class=["\'][^"\']*single-page-banner__title[^"\']*["\']'
+        r'[^>]*>(.*?)</h1>'))
+    if not name:
+        name = _clean_text(_og(html_text, "og:title"))
+        name = re.sub(r"\s*(?:Nude)?\s*[-\u2013|]\s*AZNude(?:\.com)?\s*$",
+                      "", name, flags=re.I).strip()
+        name = re.sub(r"\s+Nude$", "", name, flags=re.I).strip()
+    if not name:
+        raise ScraperError("Celebrity page has no name")
+
+    image = _match(
+        html_text,
+        r'<div[^>]+class=["\'][^"\']*single-page-banner__container[^"\']*'
+        r'["\'][^>]+background-image:\s*url\(\s*["\']?([^"\')]+)', re.I)
+    if not image:
+        image = _match(
+            html_text,
+            r'<img[^>]+class=["\'][^"\']*single-page-banner__image[^"\']*'
+            r'["\'][^>]+src=["\']([^"\']+)', re.I)
+    if not image:
+        image = _og(html_text, "og:image")
+
+    canonical = _match(
+        html_text,
+        r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']',
+        re.I)
+    canonical = _absolute_url(canonical, url) or url
+
+    return _without_empty({
+        "name": name,
+        "url": canonical,
+        "image": _cdn_image(image, url),
+    })
+
+
+def normalize_name(value: str) -> str:
+    return " ".join(TITLE_NOISE_RE.sub(" ", (value or "").casefold()).split())
+
+
+def search_performers(name: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+    """Search Aznude's celebrity index by name."""
+    query = _clean_text(name)
+    if not query:
+        return []
+    wanted = normalize_name(query)
+    if not wanted:
+        return []
+
+    ranked = []
+    for entry in parse_performer_results(search_json(query)):
+        normalized = normalize_name(entry.get("name", ""))
+        if normalized == wanted:
+            rank = 0
+        elif normalized.startswith(wanted):
+            rank = 1
+        elif wanted in normalized:
+            rank = 2
+        else:
+            continue
+        ranked.append((rank, normalized, entry))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    performers = [entry for _, _, entry in ranked]
+    return performers[:limit] if limit else performers
+
+
+def pick_best_performer(
+        performers: Iterable[Dict[str, Any]], name: str) -> Optional[Dict[str, Any]]:
+    candidates = [item for item in performers if isinstance(item, dict)]
+    if not candidates:
+        return None
+    wanted = normalize_name(name)
+    for performer in candidates:
+        if normalize_name(str(performer.get("name") or "")) == wanted:
+            return performer
+    return candidates[0]
+
+
+def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
+    return pick_best_performer(search_performers(name), name)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    url = performer_url_from(value)
+    fragment = parse_performer_page(http_text(url), url)
+
+    # Celebrity pages omit birthday/country/aliases; the search payload has
+    # them, so enrich by name when the JSON endpoint is reachable.
+    try:
+        entry = pick_best_performer(
+            search_performers(fragment["name"]), fragment["name"])
+    except ScraperError:
+        entry = None
+    if entry:
+        enriched = dict(entry)
+        enriched.update(fragment)
+        return _without_empty(enriched)
+    return fragment
+
+
+# ---------------------------------------------------------------------------
 # Stash script scraper entry point
 # ---------------------------------------------------------------------------
 
@@ -653,6 +858,19 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
+
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""), limit=20)
+
+    if action == "performerByFragment":
+        url = payload.get("url")
+        if url and PERFORMER_PATH_RE.search(
+                urllib.parse.urlsplit(str(url)).path or str(url)):
+            return fetch_performer(url)
+        return performer_for_name(str(payload.get("name") or "")) or {}
 
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -686,6 +904,20 @@ def _cmd_search(args: argparse.Namespace) -> int:
         for scene in results
     ]
     print(json.dumps(rows, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performer(args: argparse.Namespace) -> int:
+    print(json.dumps(fetch_performer(args.target), indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performers(args: argparse.Namespace) -> int:
+    results = search_performers(args.name, limit=args.limit)
+    if not results:
+        print("No matches.", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -733,6 +965,9 @@ def build_parser() -> argparse.ArgumentParser:
             "sceneByName",
             "sceneByFragment",
             "sceneByQueryFragment",
+            "performerByURL",
+            "performerByName",
+            "performerByFragment",
         ],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout",
     )
@@ -746,6 +981,17 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("title")
     search.add_argument("--limit", type=int, default=20)
     search.set_defaults(func=_cmd_search)
+
+    performer = sub.add_parser(
+        "performer", help="Print a performer fragment for a URL")
+    performer.add_argument("target")
+    performer.set_defaults(func=_cmd_performer)
+
+    performers = sub.add_parser(
+        "performers", help="Search performers by name")
+    performers.add_argument("name")
+    performers.add_argument("--limit", type=int, default=20)
+    performers.set_defaults(func=_cmd_performers)
 
     batch = sub.add_parser("batch", help="Scrape many scene URLs/ids into JSONL")
     batch.add_argument("input", help="Text file with one URL/id per line")

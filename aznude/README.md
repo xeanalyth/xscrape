@@ -52,9 +52,17 @@ python3 -m pytest tests -q
 
 The tests use trimmed HTML/JSON fixtures and never touch the network.
 
+## Performers
+
+Aznude's celebrity catalogue is a real performer source. `performerByURL`
+handles `/view/celeb/<letter>/<slug>.html` pages, and `performerByName` /
+`performerByFragment` search the public celebrity JSON endpoint. Profiles
+provide name, biopic image, birthday, country code, ethnicity, hair colour and
+aliases. The catalogue is browsable at `/browse/celebs/`.
+
 ## Limitations
 
-- No performer scrapers: Aznude does not host performer biography pages.
+- Celebrity pages do not publish a biography, so `details` is not set.
 - No studio field: the site only names the source movie/TV title, which is not
   a production studio.
 - Search depends on Aznude's public search-token endpoint. If the site changes

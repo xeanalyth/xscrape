@@ -13,6 +13,7 @@ SPEC.loader.exec_module(aznude)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SCENE_HTML = (FIXTURES / "video.html").read_text(encoding="utf-8")
+CELEB_HTML = (FIXTURES / "celeb.html").read_text(encoding="utf-8")
 SEARCH_JSON = json.loads((FIXTURES / "search.json").read_text(encoding="utf-8"))
 
 SCENE_URL = (
@@ -211,9 +212,108 @@ def test_stash_scene_by_name(monkeypatch):
     assert scenes[0]["url"] == SCENE_URL
 
 
+def test_parse_performer_page():
+    performer = aznude.parse_performer_page(
+        CELEB_HTML,
+        "https://www.aznude.com/view/celeb/c/camillesullivan.html")
+
+    assert performer == {
+        "name": "Camille Sullivan",
+        "url": "https://www.aznude.com/view/celeb/c/camillesullivan.html",
+        "image": "https://cdn2.aznude.com/biopic/65710_biopic.jpg",
+    }
+
+
+def test_parse_performer_results():
+    performers = aznude.parse_performer_results(SEARCH_JSON)
+
+    assert performers == [{
+        "name": "Sara Boustany",
+        "url": "https://www.aznude.com/view/celeb/s/saraboustany.html",
+        "image": (
+            "https://cdn2.aznude.com/"
+            "biopic/sara-boustany-290bacba_biopic.jpg"),
+    }]
+
+
+def test_parse_performer_entry_maps_catalogue_fields():
+    performer = aznude.parse_performer_entry({
+        "text": "Jenna Ortega",
+        "url": "/view/celeb/j/jennaortega-112547.html",
+        "thumb": "/biopic/jenna-ortega.jpg",
+        "birthdate": "2002-09-27",
+        "birthplace": "US",
+        "aka": "Jenna Marie Ortega; Jenna",
+        "ethnicity_text": "Hispanic",
+        "hair_text": "Brunette Hair",
+    })
+
+    assert performer == {
+        "name": "Jenna Ortega",
+        "url": "https://www.aznude.com/view/celeb/j/jennaortega-112547.html",
+        "image": "https://cdn2.aznude.com/biopic/jenna-ortega.jpg",
+        "birthdate": "2002-09-27",
+        "country": "US",
+        "ethnicity": "Hispanic",
+        "hair_color": "Brunette",
+        "aliases": ["Jenna Marie Ortega", "Jenna"],
+    }
+
+
+def test_search_performers_ranks_exact_match(monkeypatch):
+    monkeypatch.setattr(aznude, "search_json", lambda query: {
+        "data": {"celebs": [
+            {"text": "Sara Boustany Smith", "url": "/view/celeb/s/a.html"},
+            {"text": "Sara Boustany", "url": "/view/celeb/s/b.html"},
+        ]},
+    })
+
+    performers = aznude.search_performers("Sara Boustany")
+
+    assert [p["name"] for p in performers] == [
+        "Sara Boustany", "Sara Boustany Smith"]
+
+
+def test_fetch_performer_enriches_from_search(monkeypatch):
+    monkeypatch.setattr(aznude, "http_text", lambda *a, **k: CELEB_HTML)
+    monkeypatch.setattr(aznude, "search_json", lambda query: {
+        "data": {"celebs": [{
+            "text": "Camille Sullivan",
+            "url": "/view/celeb/c/camillesullivan.html",
+            "thumb": "/biopic/65710_biopic.jpg",
+            "birthplace": "US",
+            "ethnicity_text": "White",
+        }]},
+    })
+
+    performer = aznude.fetch_performer(
+        "https://www.aznude.com/view/celeb/c/camillesullivan.html")
+
+    assert performer["country"] == "US"
+    assert performer["image"] == "https://cdn2.aznude.com/biopic/65710_biopic.jpg"
+
+
+def test_stash_performer_actions(monkeypatch):
+    monkeypatch.setattr(aznude, "http_text", lambda *a, **k: CELEB_HTML)
+    monkeypatch.setattr(aznude, "search_json", lambda query: SEARCH_JSON)
+
+    by_url = aznude.stash_action("performerByURL", {
+        "url": "https://www.aznude.com/view/celeb/c/camillesullivan.html",
+    })
+    assert by_url["name"] == "Camille Sullivan"
+
+    by_name = aznude.stash_action(
+        "performerByName", {"name": "Sara Boustany"})
+    assert by_name[0]["name"] == "Sara Boustany"
+
+    by_fragment = aznude.stash_action(
+        "performerByFragment", {"name": "Sara Boustany"})
+    assert by_fragment["name"] == "Sara Boustany"
+
+
 def test_stash_unknown_action_raises():
     with pytest.raises(aznude.ScraperError):
-        aznude.stash_action("performerByURL", {"url": SCENE_URL})
+        aznude.stash_action("groupByURL", {"url": SCENE_URL})
 
 
 def test_stash_cli_reads_json(monkeypatch, capsys):

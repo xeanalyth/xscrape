@@ -1,8 +1,10 @@
 name: XXXBunker
 
 # XXXBunker scene pages publish schema.org VideoObject JSON-LD and point at a
-# separate /player/<id> page for the MP4 sources. Only scene actions are
-# provided; there is no per-performer catalogue.
+# separate /player/<id> page for the MP4 sources. The /pornstars A-Z index is a
+# name catalogue, but each entry links to a /search/<name> video listing rather
+# than a profile page, so only name/fragment lookup is offered (name + image,
+# no performer URL).
 
 sceneByURL:
   - action: script
@@ -38,6 +40,22 @@ sceneByFragment:
     - xxxbunker_scraper.py
     - --stash
     - sceneByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xxxbunker_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xxxbunker_scraper.py
+    - --stash
+    - performerByFragment
 
 driver:
   headers:

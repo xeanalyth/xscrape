@@ -61,3 +61,9 @@ Fixtures are recorded pages and tests never touch the network.
 - Tags are the site's visible tag list, not a separate category taxonomy.
 - The site can change its JSON-LD or player markup without notice.
 - WapBold is an adult site (18+). Respect its terms of service.
+
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors`, `/actresses`, `/stars` and `/channels`
+return 404 on both `wapbold.com` and `wapbold.net`. The site is a blog-style
+aggregator of XVideos embeds with category/tag pages only.

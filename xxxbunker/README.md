@@ -19,8 +19,14 @@ Copy `xxxbunker.yml` and `xxxbunker_scraper.py` into your Stash scrapers
 directory, then reload scrapers in **Settings → Metadata Providers**.
 
 Scenes work from numeric (`/10612459`) and slug (`/lovely_latina_...`) URLs, or
-by title/filename. The site has no per-performer catalogue, so performer actions
-are not provided.
+by title/filename.
+
+The `/pornstars` A-Z index is a name catalogue (name, photo, video count), but
+each entry links to a `/search/<name>` video listing rather than a profile page.
+`performerByName` and `performerByFragment` look names up in the index and
+return name + image. There is no `performerByURL`. The index occasionally serves
+a reCAPTCHA traffic-verification page to proxied requests; the scraper reports
+that as an error instead of returning a false miss.
 
 ## yt-dlp
 

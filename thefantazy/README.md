@@ -60,3 +60,9 @@ Fixtures are recorded pages and tests never touch the network.
 - Media URLs come from the public API and depend on its client-token cookie.
 - Free accounts/videos may only get 360p; blocked sources are skipped.
 - TheFantazy is an adult site (18+). Respect its terms of service.
+
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors`, `/actresses` and `/stars` return 404.
+`/channels` lists studios/content channels only, and scene pages carry tags and
+channels but no model links. "Pornstar" appears only in video titles.

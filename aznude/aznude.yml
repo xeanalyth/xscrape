@@ -1,9 +1,11 @@
 name: Aznude
 
-# Aznude is scene-only: it has celebrity and movie pages but no performer
-# pages. Scene pages are server-rendered, but the upload time is relative
-# ("5 days ago") and search is a token-gated JSON endpoint, so a Python script
-# is used for every action instead of pure XPath.
+# Aznude has a celebrity catalogue at /view/celeb/<letter>/<slug>.html with
+# biopic images and a browsable index at /browse/celebs/. Scene pages are
+# server-rendered, but the upload time is relative ("5 days ago") and search is
+# a token-gated JSON endpoint, so a Python script is used for every action
+# instead of pure XPath. The search JSON also supplies celebrity birthday,
+# country and alias data that the profile page does not show.
 #
 # Install aznude.yml and aznude_scraper.py in the same Stash scrapers
 # directory, or make the script path absolute below.
@@ -46,6 +48,32 @@ sceneByFragment:
     - aznude_scraper.py
     - --stash
     - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - aznude.com/view/celeb/
+    script:
+      - python3
+      - aznude_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - aznude_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - aznude_scraper.py
+    - --stash
+    - performerByFragment
 
 driver:
   headers:

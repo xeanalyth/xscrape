@@ -341,6 +341,127 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     return parse_scene_list(http_text(url), limit=limit)
 
 
+def parse_pornstar_index(html_text: str) -> List[Dict[str, str]]:
+    """Parse one page of the /pornstars A-Z name index.
+
+    XXXBunker has no individual performer pages; the index cards link to a
+    ``/search/<name>`` video listing.  Keep the name and thumbnail only.
+    """
+    performers: List[Dict[str, str]] = []
+    for match in re.finditer(
+            r'<a\s+href="/search/[^"]+"[^>]*>\s*'
+            r'<span class="title">(.*?)</span>(.*?)</a>',
+            html_text or "", re.S | re.I):
+        name = _clean_text(match.group(1))
+        if not name:
+            continue
+        image = _attr(
+            _match(r"(<img\b[^>]*>)", match.group(2)) or "", "data-src")
+        if not image:
+            image = _attr(
+                _match(r"(<img\b[^>]*>)", match.group(2)) or "", "src")
+        performers.append({
+            "name": name,
+            "image": urllib.parse.urljoin(BASE, image) if image else "",
+        })
+    return [item for item in performers if item["name"]]
+
+
+def _pornstar_page_url(page: int, letter: Optional[str] = None) -> str:
+    query = f"?letter={letter}" if letter else ""
+    if page <= 1:
+        return f"{BASE}/pornstars{query}"
+    return f"{BASE}/pornstars/page-{page}{query}"
+
+
+def _pornstar_page_count(html_text: str) -> int:
+    match = re.search(r"Page\s+\d+\s+of\s+(\d+)", html_text or "", re.I)
+    if match:
+        return int(match.group(1))
+    pages = [int(value) for value in re.findall(
+        r"/pornstars/page-(\d+)", html_text or "")]
+    return max(pages) if pages else 1
+
+
+def _pornstar_page(
+        letter: Optional[str], page: int) -> tuple:
+    html_text = http_text(_pornstar_page_url(page, letter))
+    if "Traffic Verification" in html_text:
+        raise ScraperError(
+            "XXXBunker requested human verification for the pornstar index")
+    return parse_pornstar_index(html_text), html_text
+
+
+def _match_performer(
+        entries: Iterable[Dict[str, str]], wanted: str) -> Optional[Dict[str, Any]]:
+    for entry in entries:
+        if _normalise_title(entry["name"]) == wanted:
+            return {key: value for key, value in entry.items() if value}
+    return None
+
+
+def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
+    """Look up an exact name in the A-Z index.
+
+    Each letter is sorted and paginated, so search the first page, then binary
+    search the remaining letter pages.  This keeps a lookup to a handful of
+    requests and avoids the site's aggressive traffic verification.
+    """
+    wanted = _normalise_title(name)
+    if not wanted:
+        return None
+
+    letter = wanted[0] if wanted[0].isalpha() else None
+    first_entries, _ = _pornstar_page(letter, 1)
+    if not first_entries:
+        return None
+    if wanted < _normalise_title(first_entries[0]["name"]):
+        return None
+    if wanted <= _normalise_title(first_entries[-1]["name"]):
+        return _match_performer(first_entries, wanted)
+    if letter is None:
+        return None
+
+    second_entries, second_html = _pornstar_page(letter, 2)
+    if not second_entries:
+        return None
+    total = _pornstar_page_count(second_html) or 2
+    if wanted <= _normalise_title(second_entries[-1]["name"]):
+        return _match_performer(second_entries, wanted)
+
+    low, high = 2, total
+    while low <= high:
+        middle = (low + high) // 2
+        page_entries = (second_entries if middle == 2
+                        else _pornstar_page(letter, middle)[0])
+        if not page_entries:
+            return None
+        if wanted < _normalise_title(page_entries[0]["name"]):
+            high = middle - 1
+            continue
+        if wanted > _normalise_title(page_entries[-1]["name"]):
+            low = middle + 1
+            continue
+        return _match_performer(page_entries, wanted)
+    return None
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    performer = performer_for_name(name)
+    return [performer] if performer and limit != 0 else []
+
+
+def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    name = str(payload.get("name") or "")
+    if not name:
+        url = str(payload.get("url") or "")
+        path = urllib.parse.urlsplit(url).path
+        match = re.match(r"^/search/([^/?#]+)", path)
+        if match:
+            name = urllib.parse.unquote_plus(match.group(1))
+    return performer_for_name(name) or {}
+
+
 def pick_best(
         items: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
     candidates = [item for item in items if isinstance(item, dict)]
@@ -396,6 +517,11 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
         return search_scenes(str(payload.get("name") or ""), limit=20)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
+    if action == "performerByName":
+        return search_performers(
+            str(payload.get("name") or ""), limit=20)
+    if action == "performerByFragment":
+        return _performer_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -413,6 +539,15 @@ def _cmd_search(args: argparse.Namespace) -> int:
     for row in results:
         row["best_match"] = row is best
     print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performer(args: argparse.Namespace) -> int:
+    performer = performer_for_name(args.name)
+    if not performer:
+        print("No matches.", file=sys.stderr)
+        return 1
+    print(json.dumps(performer, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -454,7 +589,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByName",
+                 "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout")
     sub = parser.add_subparsers(dest="command")
     scene = sub.add_parser("scene", help="Print a scene fragment")
@@ -464,6 +600,10 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("title")
     search.add_argument("--limit", type=int, default=20)
     search.set_defaults(func=_cmd_search)
+    performer = sub.add_parser(
+        "performer", help="Look up a name in the pornstar index")
+    performer.add_argument("name")
+    performer.set_defaults(func=_cmd_performer)
     batch = sub.add_parser("batch", help="Scrape many scene URLs into JSONL")
     batch.add_argument("input")
     batch.add_argument("--out")

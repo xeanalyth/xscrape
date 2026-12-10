@@ -47,22 +47,32 @@ scraper parse bug. The SOCKS5 proxy on the same host also times out. There is
 no other egress available here, so this stays a documented environment
 limitation until a working route exists.
 
+FlareSolverr fallback was added to the Stash script and yt-dlp plugin for
+Cloudflare/403/429/503 responses (and for any failure when
+`XREDWAP_FLARESOLVERR_URL`/`FLARESOLVERR_URL` is set explicitly). It does not
+fix the current block: the FlareSolverr host also times out reaching
+xredwap.com.
+
 Re-checked 2026-12-10: proxy still `Tunnel connection failed: 503 Service
-Unavailable`, direct still times out.
+Unavailable`, direct still times out, FlareSolverr still times out.
 
 Priority: medium (environment-dependent).
 
 ### HQPorner — Cloudflare challenge returns 403
 
 Both the Stash scraper and the yt-dlp extractor now receive a Cloudflare
-`Just a moment...` page with HTTP 403. Browser headers do not help,
-`curl_cffi` impersonation still gets the challenge, and FlareSolverr times out
-after 60 seconds. This is an anti-bot/egress block rather than a parser change.
-Tracked until a working cookie or egress is available.
+`Just a moment...` page with HTTP 403. Browser headers do not help and
+`curl_cffi` impersonation still gets the challenge. FlareSolverr support was
+added to both paths: they retry the page through `FLARESOLVERR_URL` (default
+`http://flaresolverr:8191/v1`) when the direct request is blocked or returns a
+challenge page.
 
-Re-checked 2026-12-10: the yt-dlp live test still gets the Cloudflare challenge
-(HTTP 403) through the proxy; the target now redirects to `m.hqporner.com` and
-fails the same way.
+Status 2026-12-10: FlareSolverr occasionally solves the challenge and returns
+the full page, but subsequent requests time out after 60-120 seconds until the
+service is restarted. The Stash path uses a 45-second cap to stay inside
+Stash's scraper timeout; the yt-dlp path allows 120 seconds. This remains an
+anti-bot/egress block, not a parser change; retest after a FlareSolverr restart
+before treating it as a new regression.
 
 Priority: medium (environment-dependent).
 
@@ -145,20 +155,50 @@ the player config contains trailer qualities only. There is no free full-video
 endpoint to vend, so it stays without an extractor unless member cookies are
 supported.
 
-### Missing performer support
+### Performer catalogue audit (completed 2026-12-10)
 
-These scene scrapers still have no `performerByURL`:
+The eleven packages below were audited for performer routes and indexes. This
+closes the "missing performer support" item; do not re-audit these sites unless
+their markup changes.
 
-`alohatube`, `aznude`, `myvidster`, `teentuber`, `thefantazy`, `vip4k`,
-`wapbold`, `xfeed`, `xredwap`, `xxxbunker`, `yousex`.
+Implemented:
 
-The API/site audit found no performer route or model API for `teentuber`,
-`thefantazy` or `xfeed`; they appear to have no performer catalogue. The rest
-are aggregators (`alohatube`, `aznude`, `myvidster`, `wapbold`, `xredwap`,
-`xxxbunker`, `yousex`) or explicitly have no performer pages (`vip4k`).
-Audit a site before adding an action, and only add it where a real route
-exists. `faplane` and `vidzx` have performer URL/name/fragment actions, but
-their scene pages do not link models, so scene-to-performer attachment remains
+- `aznude` now has `performerByURL`, `performerByName` and
+  `performerByFragment`. Celebrity pages live at
+  `/view/celeb/<letter>/<slug>.html` and are browsable at `/browse/celebs/`.
+  The public search JSON also returns birthday, country, ethnicity, hair and
+  alias fields for name lookups.
+- `vip4k` now has `performerByName` and `performerByFragment`. `/en/models/name`
+  is a paginated A-Z model index with names and photos; cards link to the
+  signup form, so there is no `performerByURL`.
+- `xxxbunker` now has `performerByName` and `performerByFragment`. The
+  `/pornstars` A-Z index supplies names and photos; each entry links to a
+  `/search/<name>` video listing, not a profile, so there is no
+  `performerByURL`. Proxied requests can hit a reCAPTCHA traffic-verification
+  page, which the scraper reports as an error.
+
+Ruled out (no performer catalogue):
+
+- `alohatube`: `/pornstar.html`, `/new/pornstar` and `/top/<n>/pornstar` are
+  video tag listings; cards redirect to partner sites.
+- `myvidster`: `/pornstars`, `/models`, `/actors` and `/stars` are
+  tag/collection pages on a bookmarking service.
+- `teentuber`: performer/channel routes return 404/410 and scenes have no cast
+  links.
+- `thefantazy`: `/pornstars`, `/models`, `/actors`, `/actresses` and `/stars`
+  return 404; `/channels` lists studios/content channels only.
+- `wapbold`: model/performer routes return 404 on both `.com` and `.net`; it
+  aggregates XVideos embeds.
+- `xfeed`: `/pornstars`, `/models`, `/actors`, `/actresses` and `/stars` are
+  video tag listings; `/pornstar/<name>` and similar paths return an empty
+  generic listing. Scenes expose only uploader nickname and tags.
+- `xredwap`: no performer routes, and the host currently returns proxy CONNECT
+  503 / direct timeout.
+- `yousex`: performer routes return 404; the site only links out to
+  third-party pornstar directories.
+
+`faplane` and `vidzx` keep performer URL/name/fragment actions, but their scene
+pages still do not link models, so scene-to-performer attachment remains
 unavailable there.
 
 ### Group/gallery coverage

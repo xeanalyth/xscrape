@@ -806,6 +806,99 @@ def parse_scene_list(html_text: str, base: str, limit: int = 20) -> List[Dict[st
     return scenes
 
 
+# ---------------------------------------------------------------------------
+# Pornstar / model index
+# ---------------------------------------------------------------------------
+
+
+def parse_model_index(html_text: str) -> List[Dict[str, str]]:
+    """Parse the /en/models A-Z index cards (name and photo only).
+
+    Cards link to the signup form rather than a profile page, so there is no
+    performer URL to return.
+    """
+    models: List[Dict[str, str]] = []
+    for match in re.finditer(
+            r'<a\b[^>]*class="[^"]*actor-item[^"]*"[^>]*>(.*?)</a>',
+            html_text or "", re.S | re.I):
+        chunk = match.group(1)
+        name = _clean_text(_match(
+            chunk, r'class="actor-item__text"[^>]*>(.*?)</div>'))
+        if not name:
+            continue
+        image = _absolute_url(DEFAULT_BASE, _img_src(chunk))
+        models.append({
+            "name": name,
+            "image": image or "",
+        })
+    return [item for item in models if item["name"]]
+
+
+def _model_page_url(page: int, domain: str = DEFAULT_DOMAIN) -> str:
+    base = f"https://{domain}/en/models/name"
+    return base if page <= 1 else f"{base}/{page}"
+
+
+def _model_page_count(html_text: str) -> int:
+    match = re.search(
+        r'data-thumbs-pages\s*=\s*["\'](\d+)["\']', html_text or "", re.I)
+    try:
+        return max(1, int(match.group(1)))
+    except (AttributeError, TypeError, ValueError):
+        return 1
+
+
+def performer_for_name(name: str, domain: str = DEFAULT_DOMAIN) -> Optional[Dict[str, Any]]:
+    """Binary-search the alphabetically sorted model index for an exact name."""
+    wanted = _clean_text(name)
+    if not wanted:
+        return None
+    wanted_key = wanted.casefold()
+
+    first_html = http_text(_model_page_url(1, domain))
+    first_entries = parse_model_index(first_html)
+    if not first_entries:
+        return None
+
+    # The first card can be pinned out of alphabetical order.
+    for entry in first_entries:
+        if entry["name"].casefold() == wanted_key:
+            return {key: value for key, value in entry.items() if value}
+
+    low, high = 1, _model_page_count(first_html)
+
+    while low <= high:
+        middle = (low + high) // 2
+        page_entries = (first_entries if middle == 1
+                        else parse_model_index(
+                            http_text(_model_page_url(middle, domain))))
+        if not page_entries:
+            return None
+
+        first_name = page_entries[0]["name"].casefold()
+        last_name = page_entries[-1]["name"].casefold()
+        if wanted_key < first_name:
+            high = middle - 1
+            continue
+        if wanted_key > last_name:
+            low = middle + 1
+            continue
+        for entry in page_entries:
+            if entry["name"].casefold() == wanted_key:
+                return {key: value for key, value in entry.items() if value}
+        return None
+    return None
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    performer = performer_for_name(name)
+    return [performer] if performer and limit != 0 else []
+
+
+def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    return performer_for_name(str(payload.get("name") or "")) or {}
+
+
 def _clean_title(value: str) -> str:
     text = EXTENSION_RE.sub("", (value or "").strip())
     text = re.sub(r"[._]+", " ", text)
@@ -944,9 +1037,14 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
 
-    raise ScraperError(
-        f"Unsupported Stash action: {action} (the tour has no performer pages)"
-    )
+    if action == "performerByName":
+        return search_performers(
+            str(payload.get("name") or ""), limit=20)
+
+    if action == "performerByFragment":
+        return _performer_from_fragment(payload)
+
+    raise ScraperError(f"Unsupported Stash action: {action}")
 
 
 # ---------------------------------------------------------------------------
@@ -966,6 +1064,15 @@ def _cmd_search(args: argparse.Namespace) -> int:
         print("No matches.", file=sys.stderr)
         return 1
     print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_performer(args: argparse.Namespace) -> int:
+    performer = performer_for_name(args.name, domain=args.domain)
+    if not performer:
+        print("No matches.", file=sys.stderr)
+        return 1
+    print(json.dumps(performer, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -1023,6 +1130,8 @@ def build_parser() -> argparse.ArgumentParser:
             "sceneByName",
             "sceneByFragment",
             "sceneByQueryFragment",
+            "performerByName",
+            "performerByFragment",
         ],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout",
     )
@@ -1036,6 +1145,11 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("target")
     search.add_argument("--limit", type=int, default=20)
     search.set_defaults(func=_cmd_search)
+
+    performer = sub.add_parser(
+        "performer", help="Look up a name in the A-Z model index")
+    performer.add_argument("name")
+    performer.set_defaults(func=_cmd_performer)
 
     batch = sub.add_parser("batch", help="Scrape many scene URLs into JSONL")
     batch.add_argument("input", help="Text file with one URL per line")

@@ -106,3 +106,9 @@ test suite does not use live network access.
 * Cards rotate out of the listing quickly; `sceneByURL` falls back to the
   destination page but may then only have title/image/duration.
 * The source studio name is inferred from the destination hostname.
+
+## Performer catalogue
+
+None. `/pornstar.html`, `/new/pornstar` and `/top/<n>/pornstar` are video tag
+listings, not performer profiles. Cards link through `/ktm/view.cgi` to partner
+sites, so there is no stable Alohatube performer route to scrape.

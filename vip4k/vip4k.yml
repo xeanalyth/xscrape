@@ -5,8 +5,9 @@ name: VIP4K
 # server-rendered templates (player-description, player-info, video-full,
 # video-details, player-item).  The script handles all of them.
 #
-# The tour has no public performer profile pages: model names on a scene link
-# to the signup form, so only scene actions are advertised here.
+# The tour has a paginated A-Z model index at /en/models/name, but model cards
+# link to the signup form rather than a profile page. Name/fragment lookup is
+# therefore supported (name + photo); there is no performerByURL.
 
 sceneByURL:
   - action: script
@@ -68,3 +69,19 @@ sceneByFragment:
     - vip4k_scraper.py
     - --stash
     - sceneByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - vip4k_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - vip4k_scraper.py
+    - --stash
+    - performerByFragment

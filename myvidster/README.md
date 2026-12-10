@@ -85,3 +85,9 @@ The tests use recorded pages in `tests/fixtures/` and never touch the network.
 - Bookmark metadata includes the bookmarker, source domain, views and tags;
   performer credits usually come from the external source, not MyVidster.
 - MyVidster is an adult site (18+). Respect its terms of service.
+
+## Performer catalogue
+
+None. `/pornstars`, `/models`, `/actors` and `/stars` are tag/collection pages
+for bookmarked videos, not performer profiles; the site is a bookmarking
+service with user collections. Performer credits belong to the external source.

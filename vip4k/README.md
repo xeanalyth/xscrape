@@ -19,9 +19,13 @@ Copy `vip4k.yml`, `vip4k_scraper.py` and `manifest` into a Stash scraper
 directory.  Actions:
 
 * `sceneByURL`, `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`
+* `performerByName`, `performerByFragment`
 
-The tour has no public performer profile pages, so performer actions are not
-advertised.  Model names on a scene are still returned as performers.
+The tour has no public performer profile pages, so there is no
+`performerByURL`.  It does publish a paginated A-Z model index at
+`/en/models/name`; name/fragment lookup binary-searches that index and returns
+the model name and photo.  Model names on a scene are still returned as
+performers.
 
 ## yt-dlp
 
