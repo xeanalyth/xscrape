@@ -31,9 +31,9 @@ embed 403s; both passed in the 16:04 run, confirming the documented transient
 egress behaviour rather than a regression. The 00:55 pre-dawn failures
 (`fuxxx`, `iafd`, `kvs/sleazyneasy`, `pornslash`, `pornzog`, `stiefmutter`,
 `zenporn`) also all pass in the 16:04 run. The log collector was restarted on
-2026-12-11 00:16, so the script-EOF attribution change is now active; the
-remaining work is code-drift detection in `start` (see Repository and tooling
-findings).
+2026-12-11 00:16, so the script-EOF attribution change is active, and
+code-drift detection in `start` has since been implemented (see Repository and
+tooling findings).
 
 A live interactive orchestration session on 2026-12-10 23:32-23:46 produced
 recurring `AnalVids`/`builtin_autotag` fallback errors, an Eporner HTTP 429
@@ -41,6 +41,16 @@ burst and six unattributed script EOFs. None of these are new package
 regressions: the latest full run still has zero unexpected failures, and the
 same noise is already tracked under Non-scraper log findings and Repository and
 tooling findings.
+
+A second interactive session on 2026-12-11 00:03-00:26 reproduced the same
+fallback noise plus a Stash core panic: `scrapeSingleScene` returns
+`Internal system error. Error <runtime error: invalid memory address or nil
+pointer dereference>` whenever a script fragment scraper outputs JSON `null`.
+`NastyClub` and `RealityLovers` both trigger it, at `resolver_query_scraper.go`
+line 213. The panic is recovered per GraphQL request, so Stash keeps running,
+but that scraper's result is lost. The same session extended the literal
+`{url}` failures to `Rule34Video`. Details and reproductions are under
+Non-scraper log findings.
 
 ## Live failures to fix
 
@@ -274,9 +284,37 @@ are recorded here so they are not lost.
   ffmpeg reports `[flv] Packet mismatch 134479872 2052 2052` for every seek.
   The file is likely truncated/corrupt; remux or replace it to restore
   previews.
-- **YouPorn** (community scraper) passes the literal string `{url}` to Stash:
-  `failed to load URL "{url}": unsupported protocol scheme ""`. Fix its YAML or
-  script argument substitution.
+- **YouPorn and Rule34Video `{url}` literal** (community XPath scrapers).
+  Their `sceneByQueryFragment` blocks declare `queryURL: "{url}"`. When the
+  Scrape Orchestrator passes a title-only fragment (no `url` key), Stash cannot
+  substitute the placeholder and requests the literal `%7Burl%7D`:
+  `failed to load URL "{url}": Get "%7Burl%7D": unsupported protocol scheme ""`.
+  YouPorn recurred at 00:14:16, 00:22:10, 00:24:12, 00:26:11 and earlier;
+  Rule34Video at 00:23:39 and 00:25:38 on 2026-12-11. The YAML should drop the
+  `queryURL` for query-fragment searches, use a real search URL such as
+  `https://rule34video.com/search/{}`, or the orchestrator should only pass
+  fragments with a URL to these scrapers. Neither community package is in this
+  repository; patch locally only with a matching `.community-backup` copy.
+
+- **Stash panic on `null` script fragment output (2026-12-11).** A fragment
+  script scraper that prints `null` (the py_common default for "no match")
+  makes `scrapeSingleScene` panic at
+  `internal/api/resolver_query_scraper.go:213` while sorting
+  `ret[i].Tags`. `ScrapeSingleScene` stores the typed-nil `*models.ScrapedScene`
+  in a `ScraperContent` interface, so `marshalScrapedScenes` cannot filter it
+  and appends a nil scene. NastyClub at 00:21:05, 00:23:31 and 19:45:50, and
+  RealityLovers at 00:23:33, log "No scene/No results" and then the panic.
+  Direct GraphQL reproductions on 2026-12-11 confirm both:
+  `scrapeSingleScene(source: {scraper_id: "NastyClub"},
+  input: {scene_input: {title: "zzzz no such scene qwerty"}})` and the same
+  with `scraper_id: "RealityLovers"` both return
+  `Internal system error. Error <runtime error: invalid memory address or nil
+  pointer dereference>`. This is a Stash core defect, not an xscrape failure;
+  the local xscrape fragment scrapers return `{}` instead of `null`, which
+  avoids it. Options: report/fix upstream, or patch the installed community
+  `NastyClub.py` and `RealityLovers.py` to print `{}` on a miss (and keep the
+  patched copy under `.community-backup`). The orchestrator will then receive
+  an empty scene and should ignore it, as it already does for xscrape.
 - **`Int field Duration is string in mappedResult`** appears when one scraper
   in the Scrape Orchestrator chain returns a string duration. Cast it to int in
   that scraper.
@@ -297,7 +335,9 @@ are recorded here so they are not lost.
   (`AnalVids`, `FileMetadata`, `builtin_autotag`) in its fallback list, which
   produces `scraper operation not supported` errors. Exclude those from the
   fragment/fallback tiers. Recurred on 2026-12-10 at 20:28, 20:30, 23:32,
-  23:38, 23:41 and 23:44. Direct GraphQL reproduction confirms two distinct
+  23:38, 23:41 and 23:44, and again on 2026-12-11 at 00:03 and 00:09
+  (`AnalVids`), with `KinkMen`, `KinkTrans` and `pornolab` added at 00:23:29 and
+  00:25:27/00:25:29. Direct GraphQL reproduction confirms two distinct
   candidates: `scrapeSingleScene` with `scraper_id: "AnalVids"` fails with
   `error while fragment scraping with scraper AnalVids: scraper operation not
   supported`, while `scraper_id: "builtin_autotag"` fails with `cannot use
@@ -371,6 +411,23 @@ are recorded here so they are not lost.
   `code: stale`. If a restart cannot stop the old process it refuses to spawn a
   second collector. Restarted manually at 2026-12-11 00:16; the running copy is
   current. Future tooling changes are picked up by the two-minute cron `start`.
+
+- **EOF attribution can name the wrong scraper (2026-12-11).** At 00:24:14,
+  00:24:18, 00:26:12 and 00:26:23 the collector labelled `could not unmarshal
+  json from script output: EOF` as `YouPorn`, carrying a Pornhub URL. YouPorn
+  is an XPath YAML scraper and cannot produce script output, so the label is a
+  false positive from `attribute_stash_event`: it reuses the most recent scrape
+  context within 180 s and overwrites the `scraper` field even when that
+  context is unrelated. The raw Stash log has no scraper name on these lines.
+  Treat `attribution` as a hint, and consider keeping the guessed scraper only
+  inside `attribution` (not overwriting `scraper`) or requiring a script-backed
+  context before promoting it. Pending tooling change; do not file these as
+  YouPorn regressions.
+
+- **Collector script-EOF counts after the restart.** Two EOFs at 00:03:49 and
+  00:04:16 remained unattributed because no scrape context was within the
+  window. That is expected for idle/batch script deaths; the rest of the burst
+  acquired the false YouPorn attribution above.
 
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
