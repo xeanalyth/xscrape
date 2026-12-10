@@ -34,6 +34,13 @@ egress behaviour rather than a regression. The 00:55 pre-dawn failures
 collector started before the attribution change, so unattributed script EOFs
 can still appear until it is restarted (see Repository and tooling findings).
 
+A live interactive orchestration session on 2026-12-10 23:32-23:46 produced
+recurring `AnalVids`/`builtin_autotag` fallback errors, an Eporner HTTP 429
+burst and six unattributed script EOFs. None of these are new package
+regressions: the latest full run still has zero unexpected failures, and the
+same noise is already tracked under Non-scraper log findings and Repository and
+tooling findings.
+
 ## Live failures to fix
 
 No unexpected package failure is open as of the 2026-12-10 16:04:16 full run.
@@ -288,7 +295,29 @@ are recorded here so they are not lost.
 - **Scrape Orchestrator** still includes non-fragment scrapers
   (`AnalVids`, `FileMetadata`, `builtin_autotag`) in its fallback list, which
   produces `scraper operation not supported` errors. Exclude those from the
-  fragment/fallback tiers.
+  fragment/fallback tiers. Recurred on 2026-12-10 at 20:28, 20:30, 23:32,
+  23:38, 23:41 and 23:44. Direct GraphQL reproduction confirms two distinct
+  candidates: `scrapeSingleScene` with `scraper_id: "AnalVids"` fails with
+  `error while fragment scraping with scraper AnalVids: scraper operation not
+  supported`, while `scraper_id: "builtin_autotag"` fails with `cannot use
+  scraper builtin_autotag as a fragment scraper`. `listScrapers` advertises
+  `FRAGMENT` for both, so filtering on `supported_scrapes` alone is not enough.
+- **Eporner HTTP 429 burst** on 2026-12-10 23:33-23:46 while the orchestrator
+  walked the fallback tiers for several scenes. Six searches for different
+  titles returned `curl: (22) The requested URL returned error: 429`; the
+  identical query repeated two minutes later was still throttled
+  (23:44:33/23:46:19). The Eporner Stash test passes in the 16:04 full run, so
+  this is a site rate limit under rapid multi-scene scraping, not a parse
+  regression. `eporner_scraper.py` uses `curl -f`, so it reports only exit 22
+  and does not distinguish 429 from other HTTP failures or back off between
+  attempts. Consider a short (1-2 s) retry with backoff on 429/503 and a
+  clearer "rate limited" error. Reload/retest pending.
+- **EvilAngel/Altwolia release-date lookups** log
+  `Unable to read release date for <clip> on '<site>': Index all_scenes does
+  not exist` as INFO. The installed community `Altwolia/scrape.py` already
+  matches `.community-backup/Altwolia-scrape.py.patched3` and deliberately
+  treats a missing Algolia index as a soft failure; the scene scrape still
+  succeeds. Ignore these lines unless the surrounding scrape fails.
 - **Deleted scenes**: Stash logs `sceneSaveActivity id ... does not exist` and
   `sceneAddPlay ... FOREIGN KEY constraint failed` when a plugin acts on a
   scene whose file was deleted during the same scan. This is state cleanup,
@@ -336,10 +365,12 @@ are recorded here so they are not lost.
   follow process never picks up code changes. The current collector
   (pid 2672968) started 2026-12-08 03:02, before the 2026-12-10 01:52
   attribution change; the six `could not unmarshal json from script output:
-  EOF` events at 16:30-20:31 carry no `attribution` object. Restart the
+  EOF` events at 16:30-20:31 and the six more at 23:33-23:42 carry no
+  `attribution` object (26 EOF lines total on 2026-12-10). Restart the
   collector after tooling changes (or make `start` compare the running and
   on-disk code and restart on drift) so the "Unattributed script EOF" fix
-  actually runs. This is why those EOFs still show an unknown scraper.
+  actually runs. This is why those EOFs still show an unknown scraper. Verified
+  still stale at 2026-12-10 23:43 (pid 2672968 alive, started Dec 8 03:02).
 
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
