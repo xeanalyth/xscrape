@@ -55,6 +55,9 @@ The page fallback provides title, description, poster, performers and
 categories. It cannot recover the channel, release date or duration when the
 scene is absent from every feed.
 
+There are no performer actions. The public pages list performer names only;
+model profiles live behind the members area, so there is no URL to scrape.
+
 ## Why every channel feed is fetched
 
 A scene URL's host does not identify the channel: every domain renders every
