@@ -43,6 +43,10 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.names import (
+    normalise_performer_name as _normalise_performer_name,
+    sanitise_performer_names as _sanitise_performer_names,
+)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 BASE = "https://fakings.com"
@@ -311,6 +315,33 @@ def _gender(value: Any) -> Optional[str]:
     return GENDER_MAP.get(key)
 
 
+def _sanitise_performer_entries(
+        entries: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Normalise performer names and drop duplicate/redundant entries."""
+    unique: List[Dict[str, Any]] = []
+    seen = set()
+    for entry in entries:
+        name = _normalise_performer_name(entry.get("name"))
+        if not name:
+            continue
+        key = name.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned = dict(entry)
+        cleaned["name"] = name
+        unique.append(cleaned)
+    keep = {
+        name.casefold()
+        for name in _sanitise_performer_names(
+            entry["name"] for entry in unique)
+    }
+    return [
+        entry for entry in unique
+        if entry["name"].casefold() in keep
+    ]
+
+
 def _without_empty(fragment: Dict[str, Any]) -> Dict[str, Any]:
     return {key: value for key, value in fragment.items()
             if value not in (None, "", [], {})}
@@ -459,7 +490,7 @@ def scene_from_detail(
     for item in detail.get("performers") or []:
         if not isinstance(item, dict):
             continue
-        name = _clean_text(item.get("name"))
+        name = _normalise_performer_name(item.get("name"))
         if not name:
             continue
         entry: Dict[str, Any] = {"name": name}
@@ -468,6 +499,7 @@ def scene_from_detail(
             entry["url"] = _performer_url(
                 performer_slug, lang, item.get("gender"))
         performers.append(entry)
+    performers = _sanitise_performer_entries(performers)
 
     tags = []
     for item in detail.get("categories") or []:
@@ -598,7 +630,7 @@ def performer_from_detail(
         detail: Dict[str, Any],
         url: Optional[str] = None,
         lang: str = "en") -> Dict[str, Any]:
-    name = _clean_text(detail.get("name"))
+    name = _normalise_performer_name(detail.get("name"))
     if not name:
         raise ScraperError("Performer has no name")
 
@@ -696,7 +728,7 @@ def scene_from_search(item: Dict[str, Any], lang: str = "en") -> Dict[str, Any]:
 def performer_from_search(item: Dict[str, Any], lang: str = "en") -> Dict[str, Any]:
     slug = str(item.get("slug") or "").strip()
     fragment: Dict[str, Any] = {
-        "name": _clean_text(item.get("name")),
+        "name": _normalise_performer_name(item.get("name")),
         "url": (_performer_url(slug, lang, item.get("gender"))
                 if slug else None),
         "image": _performer_image(item.get("thumbnailFilename")),
@@ -716,12 +748,13 @@ def search_videos(query: str, lang: str = "en", limit: int = 20) -> List[Dict[st
 
 def search_performers(
         query: str, lang: str = "en", limit: int = 20) -> List[Dict[str, Any]]:
+    query = _normalise_performer_name(query) or query
     data = _search(query, lang, limit)
     results = []
     for item in data.get("performers") or []:
         if isinstance(item, dict) and item.get("name"):
             results.append(performer_from_search(item, lang))
-    return results
+    return _sanitise_performer_entries(results)
 
 
 def _pick_best(results: List[Dict[str, Any]], wanted: str) -> Optional[Dict[str, Any]]:
@@ -768,7 +801,7 @@ def scene_for_filename(value: str, lang: str = "en") -> Optional[Dict[str, Any]]
 
 def performer_for_name(
         name: str, lang: str = "en", limit: int = 20) -> Optional[Dict[str, Any]]:
-    cleaned = clean_title(name) or name
+    cleaned = _normalise_performer_name(clean_title(name) or name)
     if not cleaned:
         return None
     best = _pick_best(
@@ -813,7 +846,7 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action == "performerByName":
         name = str(payload.get("name") or "")
-        cleaned = clean_title(name) or name
+        cleaned = _normalise_performer_name(clean_title(name) or name)
         return search_performers(cleaned, limit=20)
 
     if action == "performerByFragment":

@@ -147,6 +147,51 @@ def test_performer_from_search_result_uses_gender_path():
     assert by_name["Ainara"]["image"].endswith("/actrices/img_ainara.jpg")
 
 
+def test_scene_performer_names_are_sanitised_and_deduplicated():
+    detail = {
+        "title": "Name test",
+        "slug": "name-test",
+        "date": "2020-01-01",
+        "performers": [
+            {"name": "HarleyBrown", "slug": "harley-brown", "gender": "girl"},
+            {"name": "Harley_Brown", "slug": "harley-brown-2"},
+            {"name": "Harley", "slug": "harley"},
+            {"name": "Brown", "slug": "brown"},
+            {"name": "Jordi-ENP", "slug": "jordi-enp", "gender": "boy"},
+        ],
+    }
+
+    scene = fakings.scene_from_detail(detail, "https://fakings.com/video/name-test")
+
+    assert [item["name"] for item in scene["performers"]] == [
+        "Harley Brown", "Jordi ENP"]
+
+
+def test_performer_name_is_normalised():
+    performer = fakings.performer_from_detail({
+        "name": "HarleyBrown",
+        "slug": "harley-brown",
+        "gender": "girl",
+    })
+
+    assert performer["name"] == "Harley Brown"
+
+
+def test_performer_search_drops_single_word_duplicates(monkeypatch):
+    monkeypatch.setattr(fakings, "_search", lambda *args, **kwargs: {
+        "performers": [
+            {"name": "Harley Brown", "slug": "harley-brown", "gender": "girl"},
+            {"name": "Harley", "slug": "harley", "gender": "girl"},
+            {"name": "Brown", "slug": "brown", "gender": "girl"},
+            {"name": "Ainara", "slug": "ainara", "gender": "girl"},
+        ]
+    })
+
+    results = fakings.search_performers("HarleyBrown")
+
+    assert [item["name"] for item in results] == ["Harley Brown", "Ainara"]
+
+
 def test_duration_lookup_matches_id(monkeypatch):
     monkeypatch.setattr(fakings, "_search", lambda *args, **kwargs: {
         "videos": [

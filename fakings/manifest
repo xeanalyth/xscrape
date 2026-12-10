@@ -13,8 +13,8 @@ metadata:
   - fakings.com/video/
   - fakings.com/en/video/
   - fakings.com/es/video/
-version: 552024b7
-date: "2026-12-10 06:36:35"
+version: c7168c5f
+date: "2026-12-10 08:01:00"
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

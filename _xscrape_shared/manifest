@@ -4,13 +4,14 @@ metadata:
   description: Shared runtime, dependency discovery and Stash protocol helpers for xscrape.
   scene_urls: []
   performer_urls: []
-version: 0b3eea07
-date: "2026-12-10 04:11:50"
+version: f4801e5c
+date: "2026-12-10 08:01:00"
 requires: []
 source_repository: ""
 files:
 - xscrape_common/__init__.py
 - xscrape_common/deps.py
+- xscrape_common/names.py
 - xscrape_common/tags.py
 - search_images_scraper.py
 - hgf_network_scraper.py

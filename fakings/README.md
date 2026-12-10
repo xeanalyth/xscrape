@@ -50,7 +50,11 @@ Scene: title, details, image, URL, date, duration, studio (`FAKings`),
 performers (with `actrices-porno`/`actores-porno` profile URLs) and tags
 (categories plus the series title).
 
-Performer: name, image, URL, gender and biography/description.
+Performer: name, image, URL, gender and biography/description. Performer names
+are normalised before being returned to Stash: `-`/`_` become spaces,
+CamelCase is split (`HarleyBrown` → `Harley Brown`), duplicates are removed
+case-insensitively, and single-word fragments are dropped when the full
+multi-word name is also present (`Harley` and `Brown` alongside `Harley Brown`).
 
 ## Proxy handling
 
