@@ -30,9 +30,10 @@ The scheduled 04:17 run (97 package/site tests) reported two Pornhub/PRNvids
 embed 403s; both passed in the 16:04 run, confirming the documented transient
 egress behaviour rather than a regression. The 00:55 pre-dawn failures
 (`fuxxx`, `iafd`, `kvs/sleazyneasy`, `pornslash`, `pornzog`, `stiefmutter`,
-`zenporn`) also all pass in the 16:04 run. One tooling caveat: the running log
-collector started before the attribution change, so unattributed script EOFs
-can still appear until it is restarted (see Repository and tooling findings).
+`zenporn`) also all pass in the 16:04 run. The log collector was restarted on
+2026-12-11 00:16, so the script-EOF attribution change is now active; the
+remaining work is code-drift detection in `start` (see Repository and tooling
+findings).
 
 A live interactive orchestration session on 2026-12-10 23:32-23:46 produced
 recurring `AnalVids`/`builtin_autotag` fallback errors, an Eporner HTTP 429
@@ -362,15 +363,14 @@ are recorded here so they are not lost.
 
 - **Log collector runs stale code indefinitely.** `tools/scraper_logs.py start`
   refuses to launch when a collector is already alive, so a long-running
-  follow process never picks up code changes. The current collector
-  (pid 2672968) started 2026-12-08 03:02, before the 2026-12-10 01:52
-  attribution change; the six `could not unmarshal json from script output:
-  EOF` events at 16:30-20:31 and the six more at 23:33-23:42 carry no
-  `attribution` object (26 EOF lines total on 2026-12-10). Restart the
-  collector after tooling changes (or make `start` compare the running and
-  on-disk code and restart on drift) so the "Unattributed script EOF" fix
-  actually runs. This is why those EOFs still show an unknown scraper. Verified
-  still stale at 2026-12-10 23:43 (pid 2672968 alive, started Dec 8 03:02).
+  follow process never picks up code changes. The collector that had been
+  running since 2026-12-08 03:02 (pid 2672968) predated the 2026-12-10 01:52
+  attribution change; the `could not unmarshal json from script output: EOF`
+  events through 2026-12-10 23:42 carried no `attribution` object (26 EOF
+  lines total on 2026-12-10). It was restarted manually on 2026-12-11 00:16
+  (pid 22164), so the "Unattributed script EOF" fix is now active. Pending:
+  make `start` compare the running and on-disk code and restart on drift, so
+  future tooling changes do not need a manual restart.
 
 - **Vendored extractors drift from official yt-dlp.** Pornhub, RedTube,
   Eporner and TNAFlix join Nuvid, Thumbzilla and others as local copies of
