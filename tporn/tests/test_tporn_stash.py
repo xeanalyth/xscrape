@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 SCRAPER = Path(__file__).parents[1] / "tporn_scraper.py"
 SPEC = importlib.util.spec_from_file_location("tporn_scraper", SCRAPER)
 tporn = importlib.util.module_from_spec(SPEC)
@@ -54,3 +56,40 @@ def test_scene_from_filename_uses_search(monkeypatch):
                    "/media/Deliverance Hot Wife Interrogation Episode 87.mp4"}],
     })
     assert scene["code"] == "49291410"
+
+
+def test_http_text_retries_transient_404(monkeypatch):
+    calls = []
+
+    def fake_fetch(url, proxy):
+        calls.append(url)
+        if len(calls) == 1:
+            raise tporn.ScraperError(
+                "Request failed for https://tporn.xxx/x: "
+                "curl: (22) The requested URL returned error: 404")
+        return "ok"
+
+    monkeypatch.setattr(tporn, "_proxy", lambda: None)
+    monkeypatch.setattr(tporn, "_urllib_text", fake_fetch)
+    monkeypatch.setattr(tporn.time, "sleep", lambda _seconds: None)
+
+    assert tporn.http_text("https://tporn.xxx/x") == "ok"
+    assert len(calls) == 2
+
+
+def test_http_text_does_not_retry_a_bad_request(monkeypatch):
+    calls = []
+
+    def fake_fetch(url, proxy):
+        calls.append(url)
+        raise tporn.ScraperError(
+            "Request failed for https://tporn.xxx/x: "
+            "curl: (22) The requested URL returned error: 400")
+
+    monkeypatch.setattr(tporn, "_proxy", lambda: None)
+    monkeypatch.setattr(tporn, "_urllib_text", fake_fetch)
+
+    with pytest.raises(tporn.ScraperError):
+        tporn.http_text("https://tporn.xxx/x")
+    assert len(calls) == 1
+

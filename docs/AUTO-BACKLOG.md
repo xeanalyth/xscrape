@@ -39,6 +39,17 @@ trailing number in a title as a video id (fixed 2026-12-11 with a regression
 test; see the archive). The same session reproduced the Stash `null`-output
 panic and the false EOF attribution; both are extended below.
 
+A follow-up pass at 02:27-02:29 traced the `RealityLovers` script EOF at
+02:27:49 to its unbounded four-domain title search: each search attempt could
+spend 30 s in three retries, so a slow proxy pushed the whole script past the
+Scrape Orchestrator's 45 s preview deadline and Stash killed it before it could
+print JSON. Search now has an 8 s per-attempt budget, two attempts and partial
+results when one domain fails. The `TPorn` search 404 at 02:27:57 was
+transient (the same query returns HTTP 200 and the expected result); TPorn now
+retries transient 404/429/5xx responses once and reports genuine 4xx without a
+retry. Both packages pass their unit tests and were re-run live through the
+CLI; deploy and a full live run are still pending.
+
 ## Live failures to fix
 
 No live-test package failure is open as of the 2026-12-10 16:04:16 full run.

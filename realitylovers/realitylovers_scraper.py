@@ -79,7 +79,14 @@ PROXY_ENV_VARS = (
     "ALL_PROXY",
     "all_proxy",
 )
-TIMEOUT = 30
+# Keep every action comfortably inside Stash's 60 s script timeout and the
+# Scrape Orchestrator's 45 s preview deadline.  Search fans out to four
+# domains, so it gets a shorter per-attempt budget; a slow domain must not hold
+# the whole script past the caller's timeout (which Stash reports as an empty
+# stdout / "could not unmarshal json from script output: EOF").
+TIMEOUT = 20
+SEARCH_TIMEOUT = 8
+SEARCH_ATTEMPTS = 2
 
 _proxy_override: Optional[str] = None
 
@@ -109,9 +116,10 @@ def _headers(accept: str, referer: Optional[str] = None) -> Dict[str, str]:
     return headers
 
 
-def _curl_text(url: str, proxy: str, headers: Dict[str, str]) -> str:
+def _curl_text(url: str, proxy: str, headers: Dict[str, str],
+               timeout: float = TIMEOUT) -> str:
     cmd = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-fsSL", "--compressed", "--max-time", str(timeout),
         "--proxy", proxy,
         "-A", USER_AGENT,
     ]
@@ -130,7 +138,8 @@ def _curl_text(url: str, proxy: str, headers: Dict[str, str]) -> str:
     return proc.stdout
 
 
-def _urllib_text(url: str, proxy: Optional[str], headers: Dict[str, str]) -> str:
+def _urllib_text(url: str, proxy: Optional[str], headers: Dict[str, str],
+                 timeout: float = TIMEOUT) -> str:
     request = urllib.request.Request(url, headers=headers)
     if proxy:
         opener = urllib.request.build_opener(
@@ -140,7 +149,7 @@ def _urllib_text(url: str, proxy: Optional[str], headers: Dict[str, str]) -> str
         open_request = urllib.request.urlopen
 
     try:
-        with open_request(request, timeout=TIMEOUT) as response:
+        with open_request(request, timeout=timeout) as response:
             body = response.read()
     except urllib.error.HTTPError as exc:
         raise ScraperError(f"HTTP {exc.code} for {url}") from exc
@@ -173,7 +182,9 @@ def _transient_error(exc: ScraperError) -> bool:
 
 def http_text(url: str, proxy: Optional[str] = None,
               accept: str = "application/json",
-              referer: Optional[str] = None) -> str:
+              referer: Optional[str] = None,
+              timeout: float = TIMEOUT,
+              attempts: int = 2) -> str:
     """GET *url* as text, using the configured proxy when present."""
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
@@ -184,27 +195,28 @@ def http_text(url: str, proxy: Optional[str] = None,
     def fetch_once() -> str:
         if proxy:
             if shutil.which("curl"):
-                return _curl_text(url, proxy, headers)
+                return _curl_text(url, proxy, headers, timeout)
             if proxy.lower().startswith("socks"):
                 raise ScraperError(
                     "curl is required for SOCKS proxies; install curl or "
                     "unset the proxy environment variables")
-            return _urllib_text(url, proxy, headers)
-        return _urllib_text(url, None, headers)
+            return _urllib_text(url, proxy, headers, timeout)
+        return _urllib_text(url, None, headers, timeout)
 
     last: Optional[ScraperError] = None
-    for attempt in range(3):
+    for attempt in range(max(1, attempts)):
         try:
             return fetch_once()
         except ScraperError as exc:
             last = exc
-            if attempt >= 2 or not _transient_error(exc):
+            if attempt >= attempts - 1 or not _transient_error(exc):
                 raise
             time.sleep(1.5 * (attempt + 1))
     raise last  # pragma: no cover - loop always returns or raises
 
 
-def api_get(domain: str, endpoint: str, **params: Any) -> Any:
+def api_get(domain: str, endpoint: str, timeout: float = TIMEOUT,
+            attempts: int = 2, **params: Any) -> Any:
     if domain not in DOMAINS:
         raise ScraperError(f"Unsupported RealityLovers host: {domain}")
     query = urllib.parse.urlencode(params)
@@ -212,7 +224,8 @@ def api_get(domain: str, endpoint: str, **params: Any) -> Any:
     if query:
         url = f"{url}?{query}"
     body = http_text(url, accept="application/json",
-                     referer=f"https://{domain}/")
+                     referer=f"https://{domain}/",
+                     timeout=timeout, attempts=attempts)
     try:
         return json.loads(body)
     except json.JSONDecodeError as exc:
@@ -368,6 +381,7 @@ def search_domain(domain: str, query: str, limit: int = 50) -> List[Dict[str, An
     data = api_get(
         domain, "search", max=limit, page=0, pornstar=0, category=0,
         perspective="", sort="", s=query,
+        timeout=SEARCH_TIMEOUT, attempts=SEARCH_ATTEMPTS,
     )
     contents = data.get("contents") if isinstance(data, dict) else None
     return [item for item in contents or [] if isinstance(item, dict)]
@@ -388,10 +402,19 @@ def scene_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     if not query:
         return []
     with ThreadPoolExecutor(max_workers=len(DOMAINS)) as executor:
-        per_domain = list(executor.map(
-            lambda domain: search_domain(domain, query, limit=limit),
-            DOMAINS,
-        ))
+        futures = {
+            domain: executor.submit(search_domain, domain, query, limit=limit)
+            for domain in DOMAINS
+        }
+        per_domain = []
+        for domain in DOMAINS:
+            try:
+                per_domain.append(futures[domain].result())
+            except Exception:
+                # One unreachable network is not a reason to drop the matches
+                # the other domains returned; a title search should degrade to
+                # partial results instead of failing the whole action.
+                per_domain.append([])
     results: List[Dict[str, Any]] = []
     seen = set()
     for domain, items in zip(DOMAINS, per_domain):

@@ -633,6 +633,36 @@ Priority: none.
 
 ## Resolved live failures
 
+### ~~RealityLovers — slow four-domain search surfaced as script EOF~~ (fixed 2026-12-11)
+
+`scene_search()` ran four domain searches through a thread pool with a 30 s
+timeout and three attempts per request, so a slow or flapping proxy pushed a
+single title lookup past the Scrape Orchestrator's 45 s preview deadline.
+Stash cancelled the script before it printed anything, which surfaced as
+`could not unmarshal json from script output: EOF` at 02:27:49 (45.1 s after
+the preview started). The search also discarded every domain's results as soon
+as one domain raised.
+
+Search now uses an 8 s per-attempt budget with two attempts, and each domain is
+collected independently so one failure yields partial results. The detail and
+performer paths use a 20 s timeout with two attempts, keeping every action
+inside the 45 s orchestrator deadline. A regression test makes one domain raise
+`ScraperError` and asserts the other three still contribute. Live `sceneByName`
+for the scene 2847 title returned `[]` in 2 s on 2026-12-11.
+
+### ~~TPorn — intermittent 404 on a search redirect~~ (fixed 2026-12-11)
+
+The 02:27:57 search for `MissesGrey an Der Wand Bestraft ruepalazzo` returned
+`curl: (22) The requested URL returned error: 404`. The same query returned
+HTTP 200 and the matching video moments later, so this was a transient redirect
+miss, not a parser change.
+
+`http_text()` now retries 404/429/5xx responses and timeouts once with a short
+backoff; genuine 4xx errors still fail immediately. The per-request timeout is
+25 s so two attempts stay inside Stash's 60 s script limit. Tests cover the
+retry and the no-retry 400 path. Live `sceneByName` returned the expected
+`MissesGrey - An der Wand bestraft!` result on 2026-12-11.
+
 ### ~~Rule34Video — title-ending digits treated as a video id~~ (fixed 2026-12-11)
 
 `scene_from_fragment` applied the `VIDEO_ID_RE` shortcut to the fragment

@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -49,7 +50,8 @@ PROXY_ENV_VARS = (
     "ALL_PROXY",
     "all_proxy",
 )
-TIMEOUT = 40
+TIMEOUT = 25
+ATTEMPTS = 2
 
 VIDEO_PATH_RE = re.compile(
     r"/(?:[a-z]{2}/)?video/(?P<id>\d+)/(?P<dir>[^/?#]+)", re.I)
@@ -137,20 +139,56 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
-def http_text(url: str, proxy: Optional[str] = None) -> str:
+def _transient_error(exc: ScraperError) -> bool:
+    """Return True for errors that are worth one quick retry.
+
+    TPorn intermittently answers a search redirect with 404 (the redirect
+    target appears a moment later) and the proxy occasionally returns 5xx or
+    times out.  Treat those as transient but leave genuine 4xx failures alone.
+    """
+    text = str(exc).casefold()
+    if any(marker in text for marker in (
+            "timed out", "timeout", "temporary failure",
+            "connection reset", "tls connect error")):
+        return True
+    match = re.search(r"returned error: (\d{3})", text)
+    status = match.group(1) if match else ""
+    if not status:
+        match = re.search(r"\bhttp (\d{3})\b", text)
+        status = match.group(1) if match else ""
+    return bool(status and (status == "404"
+                            or status == "429"
+                            or status.startswith("5")))
+
+
+def http_text(url: str, proxy: Optional[str] = None,
+              attempts: int = ATTEMPTS) -> str:
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset the "
-                "proxy environment variables")
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+
+    def fetch_once() -> str:
+        if proxy:
+            if shutil.which("curl"):
+                return _curl_text(url, proxy)
+            if proxy.lower().startswith("socks"):
+                raise ScraperError(
+                    "curl is required for SOCKS proxies; install curl or unset the "
+                    "proxy environment variables")
+            return _urllib_text(url, proxy)
+        return _urllib_text(url, None)
+
+    last: Optional[ScraperError] = None
+    for attempt in range(max(1, attempts)):
+        try:
+            return fetch_once()
+        except ScraperError as exc:
+            last = exc
+            if attempt >= attempts - 1 or not _transient_error(exc):
+                raise
+            time.sleep(1.5 * (attempt + 1))
+    raise last  # pragma: no cover - loop always returns or raises
 
 
 # ---------------------------------------------------------------------------

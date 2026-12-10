@@ -114,6 +114,25 @@ def test_scene_search_dedupes_and_builds_urls(monkeypatch):
     assert scenes[1]["studio"] == {"name": "Reality Lovers"}
 
 
+def test_scene_search_tolerates_a_failing_domain(monkeypatch):
+    item = fixture("search.json")["contents"][0]
+
+    def fake_search(domain, query, limit=50):
+        if domain == "tsvirtuallovers.com":
+            raise rl.ScraperError("HTTP 503 for search")
+        return [item]
+
+    monkeypatch.setattr(rl, "search_domain", fake_search)
+
+    scenes = rl.scene_search("Perfect Together", limit=20)
+
+    assert [scene["urls"][0] for scene in scenes] == [
+        "https://playgirlstories.com/vd/183643070/Perfect-Together",
+        "https://realitylovers.com/vd/183643070/Perfect-Together",
+        "https://wearecrazy.com/vd/183643070/Perfect-Together",
+    ]
+
+
 def test_search_actors_filters_catalogue(monkeypatch):
     monkeypatch.setattr(rl, "_actor_catalogues", {
         "realitylovers.com": fixture("actors.json")["itemList"],
