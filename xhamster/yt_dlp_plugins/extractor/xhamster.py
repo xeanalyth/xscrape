@@ -13,7 +13,7 @@ deciphered with the bundled extractor's helpers.
 import base64
 import json
 import re
-from urllib.parse import quote_plus, urlsplit
+from urllib.parse import quote_plus, urlsplit, urlunsplit
 
 from yt_dlp.extractor.xhamster import XHamsterIE as _BuiltinXHamsterIE
 from yt_dlp.utils import (
@@ -359,6 +359,73 @@ def _cipher_key_from_player_js(source):
     return None
 
 
+# yt-dlp dropped hex ciphertext support in 2026.12.09 when it moved to the
+# base64 scheme, but xHamster still serves hex sources on some older pages and
+# embedded players. Keep the pre-2026.12.09 algorithm locally: the first byte is
+# the algorithm id, bytes 1-4 are a little-endian signed seed and the rest is
+# XORed with the keystream.
+def _legacy_cipher_stream(algo, seed):
+    """Return the next (seed, keystream byte) for the legacy hex ciphertext."""
+    seed = _u32(seed)
+    if algo == 1:
+        state = _u32(seed * 1664525 + 1013904223)
+        value = state
+    elif algo == 2:
+        state = _u32(seed ^ (seed << 13))
+        value = _u32(state ^ (state >> 17))
+        value = _u32(value ^ (value << 5))
+    elif algo == 3:
+        state = _u32(seed + 0x9E3779B9)
+        value = _u32(state ^ (state >> 16))
+        value = _u32(value * 0x85EBCA77)
+        value = _u32(value ^ (value >> 13))
+        value = _u32(value * 0xC2B2AE3D)
+        value = _u32(value ^ (value >> 16))
+    elif algo == 4:
+        state = _u32(seed + 0x6D2B79F5)
+        value = _u32((state << 7) | (state >> 25))
+        value = _u32(value + 0x9E3779B9)
+        value = _u32(value ^ (value >> 11))
+        value = _u32(value * 0x27D4EB2D)
+    elif algo == 5:
+        state = _u32(seed ^ (seed << 7))
+        value = _u32(state ^ (state >> 9))
+        value = _u32(value ^ (value << 8))
+        value = _u32(value + 0xA5A5A5A5)
+    elif algo == 6:
+        state = _u32(seed * 0x2C9277B5 + 0xAC564B05)
+        value = _u32(state ^ (state >> 18))
+        value = _u32(value >> ((state >> 27) & 31))
+    elif algo == 7:
+        state = _u32(seed + 0x9E3779B9)
+        value = _u32(state ^ (state << 5))
+        value = _u32(value * 0x7FEB352D)
+        value = _u32(value ^ (value >> 15))
+        value = _u32(value * 0x846CA68B)
+    else:
+        return None
+    return state, value & 0xFF
+
+
+def _decipher_legacy_hex(hex_string):
+    """Decrypt the pre-2026 hex ciphertext, or None for an unknown algorithm."""
+    try:
+        data = bytes.fromhex(hex_string)
+    except ValueError:
+        return None
+    if len(data) < 6:
+        return None
+    seed = int.from_bytes(data[1:5], byteorder="little", signed=True)
+    plain = bytearray()
+    for byte in data[5:]:
+        result = _legacy_cipher_stream(data[0], seed)
+        if result is None:
+            return None
+        seed, mask = result
+        plain.append(byte ^ mask)
+    return plain.decode("latin-1")
+
+
 class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
     _VALID_URL = rf"""(?x)
                     https?://
@@ -403,16 +470,30 @@ class XHamsterIE(_BuiltinXHamsterIE, plugin_name="local"):
         return formats
 
     def _decipher_format_url(self, format_url, format_id):
-        # New style is bare base64 ciphertext. Keep the bundled handler for
-        # legacy hex strings and URLs containing an encrypted path segment.
-        if (not re.fullmatch(_LEGACY_HEX_RE, format_url or "")
-                and not url_or_none(format_url)):
-            deciphered = _decipher_ciphertext(format_url, self._cipher_key)
-            if deciphered:
-                return deciphered
-        handler = getattr(
-            super(), "_decipher_format_url", None)
-        return handler(format_url, format_id) if handler else None
+        # Handle every ciphertext shape locally: newer yt-dlp only understands
+        # the base64 variant and raises on the legacy hex strings.
+        if not isinstance(format_url, str):
+            return None
+        if re.fullmatch(_LEGACY_HEX_RE, format_url):
+            return _decipher_legacy_hex(format_url)
+        parsed = urlsplit(format_url) if url_or_none(format_url) else None
+        if parsed is not None:
+            match = re.match(
+                rf"^/(?P<hex>{_LEGACY_HEX_RE})(?P<rest>[/,].+)$", parsed.path)
+            if match:
+                deciphered = _decipher_legacy_hex(match.group("hex"))
+                if deciphered:
+                    rest = match.group("rest")
+                    return urlunsplit(
+                        (parsed.scheme, parsed.netloc, f"/{deciphered}{rest}",
+                         parsed.query, parsed.fragment))
+        if re.fullmatch(r"[0-9a-fA-F]+", format_url):
+            # Short dummy ciphertext for formats that have no source URL.
+            return None
+        deciphered = _decipher_ciphertext(format_url, self._cipher_key)
+        if deciphered:
+            return deciphered
+        return None
 
     def _discover_cipher_key(self, webpage, video_id):
         """Fetch the player bundle and look for a newer cipher table."""

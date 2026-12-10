@@ -277,6 +277,22 @@ def test_cipher_rejects_wrong_key():
     assert xhamster._decipher_ciphertext(NEW_CIPHER_AV1, wrong_key) is None
 
 
+def test_legacy_hex_ciphertext_decrypts():
+    """Hex sources are decrypted locally since yt-dlp 2026.12.09 dropped them."""
+    data = _initials(VIDEO_MOBILE)
+    ciphertext = data["xplayerSettings"]["sources"]["hls"]["h264"]["url"]
+
+    decoded = xhamster._decipher_legacy_hex(ciphertext)
+
+    assert decoded.startswith("https://video-nss-h.xhcdn.com/")
+    assert ".m3u8" in decoded
+
+
+def test_legacy_hex_rejects_unknown_algorithm():
+    assert xhamster._decipher_legacy_hex("ed" + "00" * 16) is None
+    assert xhamster._decipher_legacy_hex("zz") is None
+
+
 def test_extracts_scene_from_mobile_fallback(extractor):
     ie, requests, m3u8_calls = extractor
 

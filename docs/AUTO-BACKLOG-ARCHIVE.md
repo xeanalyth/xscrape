@@ -170,6 +170,54 @@ compared against every xscrape package and local plugin.
   nightly is a development build, so roll back with `upgrade_ytdlp.py --version
   2026.12.06` if a stable install is preferred.
 
+### Nightly re-audit (2026-12-10, 2026.12.8.232658 → 2026.12.9.232724)
+
+The installed nightly was one build behind: stable is still 2026.12.06, so the
+venv was upgraded on the nightly channel with
+`.opencode/skills/ytdlp-upgrade/scripts/upgrade_ytdlp.py --channel nightly`
+(`2026.12.08.232658` → `2026.12.09.232724`). Delta from
+`extractor_diff.py`, including core files:
+
+- **Added/removed extractors:** none.
+- **Modified extractors (1):** `xhamster`. The official extractor replaced the
+  hex ciphertext path with the base64 scheme (`decode_base_n`, a custom 64-char
+  table, `_KEY = 1237489019`, `_ORDER = [4, 5, 1, 0, 2, 3]` and six new
+  keystream algorithms). It also dropped the `__needs_testing` marker on HTTP
+  formats.
+- **Core changes:** `update.py` (release-check handling) and `version.py`
+  (version string only). Neither affects extraction.
+- **xscrape impact: `xhamster` only.** `bigvideo` and `prnvids` merely rewrite
+  their own embeds to `xhamster.com` URLs, so they inherit the same extractor.
+  No Stash scraper is affected, because the Stash metadata path does not use
+  yt-dlp.
+
+**Correction to the 2026-12-09 audit:** the earlier "xHamster — legacy ciphertext
+delegates to the bundled handler" note is no longer valid. The local plugin's
+cipher constants and algorithms already matched the new official base64 scheme,
+but its hex fallback relied on upstream's `_decipher_format_url`, which upstream
+deleted in 2026.12.09. Under the new release, legacy hex sources fell through to
+the base64 decoder and raised `UnicodeDecodeError: 'utf-8' codec can't decode
+byte 0x9c` (or returned an "Unable to decipher URL" warning). xHamster still
+serves hex ciphertext on older pages and embedded players, so six offline tests
+(mobile HLS, mobile-fallback extraction, thumbnail search upgrade, HTTP-only
+formats) failed against the upgraded venv.
+
+Action taken: ported the removed hex path into
+`xhamster/yt_dlp_plugins/extractor/xhamster.py` as module-local helpers
+(`_legacy_cipher_stream` for algorithms 1-7, `_decipher_legacy_hex`, plus the
+URL-with-ciphertext-segment handling). `_decipher_format_url` now decrypts bare
+hex, hex path segments and base64 locally and no longer calls the upstream
+handler. The full offline suite passes, and a live `--simulate` against
+`https://xhamster.com/videos/malena-morgan-and-sara-jaymes-dirty-talk-sex-13243843`
+reported `XHamster+local`, 773 s, 720p.
+
+getdown state: the venv was force-reloaded with user approval; the daemon
+reported 41 active downloads that were interrupted and requeued. No live retest
+of the mobile hex fallback was run — it is only reachable when the desktop page
+exposes no formats, and the offline fixtures cover it. The upgrade stays on the
+nightly channel; roll back with `upgrade_ytdlp.py --version 2026.12.06` for a
+stable install.
+
 ### Local-to-upstream replication audit (2026-12-09)
 
 Snapshot: yt-dlp nightly `2026.12.08.232658`, 68 local extractor modules

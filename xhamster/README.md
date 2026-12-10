@@ -56,9 +56,13 @@ instead of the older hex ciphertext. The plugin supports both. If xHamster
 rotates the key table that ships in its player bundle, extraction retries once
 with the table discovered from the current `xplayer.js`.
 
+yt-dlp 2026.12.09 replaced its own hex ciphertext code with the base64 scheme,
+so the plugin now decrypts hex sources itself (`_decipher_legacy_hex`) instead
+of delegating to the bundled extractor. Older pages and embedded players still
+serve hex, and the upstream base64 decoder raises on it.
+
 The plugin also carries a local `_fixup_formats` fallback so it works with
-yt-dlp releases that predate that helper (the getdown environment currently
-uses 2026.12.06).
+yt-dlp releases that predate that helper. It was audited against 2026.12.09.
 
 ## Install
 
