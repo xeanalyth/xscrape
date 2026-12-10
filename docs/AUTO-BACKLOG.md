@@ -31,42 +31,20 @@ the detailed history is in [AUTO-BACKLOG-ARCHIVE.md](AUTO-BACKLOG-ARCHIVE.md).
 
 Triage window 2026-12-11 01:00-02:20 (logs only; no new full run): the log
 collector and both flock guards are healthy, and the two manual reruns under
-`logs/live-tests/manual-nasty-reality*` passed. Two first-party action bugs were
-fixed and verified: SexyHub title-only `sceneByQueryFragment` (commit 421e7f3)
-and YouJizz `sceneByName` returning an object instead of a list (the final
-package added at 02:10 now returns a list). One new first-party bug remains
-open: Rule34Video mistakes a trailing number in a title for a video id. The
-same session reproduced the Stash `null`-output panic and the false EOF
-attribution; both are extended below.
+`logs/live-tests/manual-nasty-reality*` passed. Three first-party action bugs
+were fixed and verified: SexyHub title-only `sceneByQueryFragment` (commit
+421e7f3), YouJizz `sceneByName` returning an object instead of a list (the
+final package added at 02:10 now returns a list), and Rule34Video treating a
+trailing number in a title as a video id (fixed 2026-12-11 with a regression
+test; see the archive). The same session reproduced the Stash `null`-output
+panic and the false EOF attribution; both are extended below.
 
 ## Live failures to fix
 
 No live-test package failure is open as of the 2026-12-10 16:04:16 full run.
-One first-party action bug is open outside that suite. Add a new repeated
-failure here with the package, type, target URL, decisive error line and
-whether the installed copy matches the tree; move it to the archive once it is
-fixed and verified.
-
-### Rule34Video — title-ending digits treated as a video id (2026-12-11)
-
-`scene_from_fragment` applies the `VIDEO_ID_RE` shortcut to the `title` before
-the title search. A title-only `sceneByQueryFragment` whose title ends in a
-5-18 digit run (for example `Threeway facefucked sub gags on maledom cock
-8382530`) is therefore fetched as `https://rule34video.com/video/8382530/`.
-That URL returns HTTP 404 and the script aborts before `scene_for_title` runs,
-so a search that could have matched never happens. Observed at 01:57:03 and
-01:58:04, and reproduced on 2026-12-11:
-
-```sh
-printf '%s' '{"title":"Threeway facefucked sub gags on maledom cock 8382530"}' \
-  | python3 rule34video/rule34video_scraper.py --stash sceneByQueryFragment
-# Operation sceneByQueryFragment failed: HTTP 404 for https://rule34video.com/video/8382530/
-# {}
-```
-
-The installed copy matches the working tree. Apply the numeric-id shortcut only
-to `code`, `filename` or a real URL, or catch the 404 and fall through to the
-title search. Add a regression test for a title that ends in digits.
+Add a new repeated failure here with the package, type, target URL, decisive
+error line and whether the installed copy matches the tree; move it to the
+archive once it is fixed and verified.
 
 ## Known issues
 
@@ -331,13 +309,11 @@ archive or is ignored on retry.
 
 ## Suggested order of work
 
-1. Fix the Rule34Video numeric-id shortcut so a title ending in digits falls
-   through to the title search, and add a regression test.
-2. Run a full live suite to refresh the baseline and cover the packages added
+1. Run a full live suite to refresh the baseline and cover the packages added
    on 2026-12-11.
-3. Re-check the getdown stale-listener fix upstream, and the Scrape Orchestrator
+2. Re-check the getdown stale-listener fix upstream, and the Scrape Orchestrator
    stale-preview item (both outside this repository).
-4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
+3. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo
    catalogue) if a working route, cookie or upstream fix becomes available.
-5. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
+4. Optional: the `faplane` yt-dlp metadata plugin, if the generic result proves
    too thin in practice.

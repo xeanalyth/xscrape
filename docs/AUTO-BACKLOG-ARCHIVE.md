@@ -633,6 +633,21 @@ Priority: none.
 
 ## Resolved live failures
 
+### ~~Rule34Video — title-ending digits treated as a video id~~ (fixed 2026-12-11)
+
+`scene_from_fragment` applied the `VIDEO_ID_RE` shortcut to the fragment
+`title` as well as the filename, so a title-only `sceneByQueryFragment` whose
+title ended in a 5-18 digit run (for example `Threeway facefucked sub gags on
+maledom cock 8382530`) was fetched as `https://rule34video.com/video/8382530/`.
+That URL returned HTTP 404 and the script aborted before `scene_for_title` ran.
+Observed in the interactive session at 01:57:03 and 01:58:04.
+
+The numeric-id shortcut now applies only to `code`, `filename` and real scene
+URLs. A title that is *only* a 5-18 digit id still resolves as a video id; a
+title with words followed by a number goes through the title search. Regression
+tests cover both the trailing-number title and the bare-numeric title, and the
+package manifest version was bumped.
+
 ### ~~SexyHub — title-only `sceneByQueryFragment` raised `KeyError: 'id'`~~ (fixed 2026-12-11)
 
 The first-party `sexyhub` script passed title-only query fragments straight to

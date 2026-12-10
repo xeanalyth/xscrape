@@ -118,6 +118,43 @@ def test_scene_by_fragment_numeric_filename(monkeypatch):
     assert seen == ["https://rule34video.com/video/3126435/"]
 
 
+def test_scene_by_fragment_title_with_trailing_number_searches(monkeypatch):
+    seen = []
+
+    def fake_scene(url):
+        seen.append(url)
+        return {"title": "From id", "urls": [url]}
+
+    def fake_search(title):
+        seen.append(f"search:{title}")
+        return {"title": title, "urls": ["https://rule34video.com/video/1/"]}
+
+    monkeypatch.setattr(rule34video, "scene_from_url", fake_scene)
+    monkeypatch.setattr(rule34video, "scene_for_title", fake_search)
+
+    scene = rule34video.scene_from_fragment(
+        {"title": "Threeway facefucked sub gags on maledom cock 8382530"})
+
+    assert scene["title"] == "Threeway facefucked sub gags on maledom cock 8382530"
+    assert seen == [
+        "search:Threeway facefucked sub gags on maledom cock 8382530"
+    ]
+
+
+def test_scene_by_fragment_bare_numeric_title(monkeypatch):
+    seen = []
+
+    def fake_scene(url):
+        seen.append(url)
+        return {"title": "From id", "urls": [url]}
+
+    monkeypatch.setattr(rule34video, "scene_from_url", fake_scene)
+
+    rule34video.scene_from_fragment({"title": "3126435"})
+
+    assert seen == ["https://rule34video.com/video/3126435/"]
+
+
 def test_scene_by_fragment_miss_returns_empty(monkeypatch):
     monkeypatch.setattr(
         rule34video, "scene_search", lambda *a, **k: [])

@@ -605,14 +605,20 @@ def scene_from_fragment(fragment: Dict[str, Any]) -> Dict[str, Any]:
     code = str(fragment.get("code") or "").strip()
     if code.isdigit():
         return scene_from_url(f"{BASE}/video/{code}/")
-    for value in (fragment.get("filename"), fragment.get("title")):
-        if value:
-            match = VIDEO_ID_RE.search(str(value))
-            if match:
-                return scene_from_url(f"{BASE}/video/{match.group(1)}/")
+    filename = fragment.get("filename")
+    if filename:
+        match = VIDEO_ID_RE.search(str(filename))
+        if match:
+            return scene_from_url(f"{BASE}/video/{match.group(1)}/")
     title = fragment.get("title") or fragment.get("name")
     if title:
-        scene = scene_for_title(str(title))
+        title = str(title)
+        # A title that is only a numeric id is an id; a title with words and a
+        # trailing number ("... cock 8382530") must go through the search.
+        bare = title.strip()
+        if bare.isdigit() and 5 <= len(bare) <= 18:
+            return scene_from_url(f"{BASE}/video/{bare}/")
+        scene = scene_for_title(title)
         if scene:
             return scene
     return {}
