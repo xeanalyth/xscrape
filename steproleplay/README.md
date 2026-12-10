@@ -33,9 +33,9 @@ titles, and resolves the top results from their `/video/<slug>/` URLs.
 Scene pages expose an HLS manifest in JSON-LD (`embedUrl`/`contentURL`), but
 the on-page player is injected by an ad SDK. During development every sampled
 manifest URL on `cdn1.steproleplay.com` returned HTTP 404, so the yt-dlp
-extractor reports that error without pretending to have formats. The live test
-marks the yt-dlp half as skipped until the CDN works again. Metadata scraping
-is unaffected.
+extractor reports the failing URL together with the underlying HTTP error
+instead of pretending to have formats. The live test marks the yt-dlp half as
+skipped until the CDN works again. Metadata scraping is unaffected.
 
 ## Tests
 

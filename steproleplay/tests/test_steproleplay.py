@@ -102,6 +102,7 @@ def test_stash_scene_by_url(monkeypatch, capsys):
 
 yt_dlp = pytest.importorskip("yt_dlp")
 from yt_dlp import YoutubeDL  # noqa: E402
+from yt_dlp.utils import ExtractorError  # noqa: E402
 
 PLUGIN = PACKAGE / "yt_dlp_plugins" / "extractor" / "steproleplay.py"
 PLUGIN_SPEC = importlib.util.spec_from_file_location("steproleplay_yt_dlp", PLUGIN)
@@ -113,6 +114,24 @@ def test_ytdlp_suitable():
     assert plugin.StepRoleplayIE.suitable(SCENE_URL)
     assert plugin.StepRoleplayIE.suitable(
         "https://steproleplay.com/video/pornbox-greta-foss/")
+
+
+def test_ytdlp_manifest_error_includes_http_error(monkeypatch):
+    ie = plugin.StepRoleplayIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    monkeypatch.setattr(
+        ie, "_download_webpage", lambda *args, **kwargs: SCENE_HTML)
+
+    def fail_manifest(*args, **kwargs):
+        raise ExtractorError(
+            "Failed to download m3u8 information: HTTP Error 404: Not Found")
+
+    monkeypatch.setattr(ie, "_extract_m3u8_formats", fail_manifest)
+
+    with pytest.raises(
+            ExtractorError,
+            match=r"Media manifest is unavailable: .*ts\.m3u8: "
+                  r"Failed to download m3u8 information: HTTP Error 404"):
+        ie._real_extract(SCENE_URL)
 
 
 def test_ytdlp_extract_with_direct_source(monkeypatch):

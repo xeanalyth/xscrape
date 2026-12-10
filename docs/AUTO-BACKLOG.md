@@ -115,8 +115,16 @@ Scene metadata scraping works, but the JSON-LD `embedUrl`
 (`cdn1.steproleplay.com/.../ts.m3u8`) and the ad-SDK player behind it return
 HTTP 404 for every sampled scene, so `tools/live_targets.toml` sets
 `skip_ytdlp = true`. Re-checked 2026-12-10: the scene page still returns 200 and
-the manifest still 404s. Keep the skip until the CDN works, then remove it and
-confirm the extractor resolves formats.
+the manifest still 404s. The yt-dlp extractor now reports the underlying fetch
+error alongside the failing URL, for example:
+
+```text
+Media manifest is unavailable: https://cdn1.steproleplay.com/ts/<hash>/ts.m3u8:
+Failed to download m3u8 information: HTTP Error 404: Not Found
+```
+
+Keep the skip until the CDN works, then remove it and confirm the extractor
+resolves formats.
 
 Priority: low (upstream CDN).
 

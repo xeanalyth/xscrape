@@ -7,7 +7,8 @@ plugin can resolve without a browser.
 
 The CDN has returned HTTP 404 for some/all manifests during development, even
 though the metadata is present.  When that happens the plugin reports an
-expected error naming the failing URL instead of silently returning no formats.
+expected error naming the failing URL and includes the underlying HTTP/parser
+error instead of replacing it with a generic "no formats" message.
 
 Install from this folder:
 
@@ -135,11 +136,23 @@ class StepRoleplayIE(InfoExtractor):
 
         ext = determine_ext(media_url.split("?")[0])
         if ext == "m3u8":
-            formats = self._extract_m3u8_formats(
-                media_url, video_id, "mp4", m3u8_id="hls", fatal=False)
+            try:
+                formats = self._extract_m3u8_formats(
+                    media_url, video_id, "mp4", m3u8_id="hls", fatal=True)
+            except ExtractorError as error:
+                message = getattr(error, "orig_msg", None) or str(error)
+                raise ExtractorError(
+                    f"Media manifest is unavailable: {media_url}: {message}",
+                    expected=True) from error
         elif ext == "mpd":
-            formats = self._extract_mpd_formats(
-                media_url, video_id, mpd_id="dash", fatal=False)
+            try:
+                formats = self._extract_mpd_formats(
+                    media_url, video_id, mpd_id="dash", fatal=True)
+            except ExtractorError as error:
+                message = getattr(error, "orig_msg", None) or str(error)
+                raise ExtractorError(
+                    f"Media manifest is unavailable: {media_url}: {message}",
+                    expected=True) from error
         else:
             formats = [{
                 "url": media_url,
