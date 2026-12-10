@@ -63,10 +63,10 @@ regression appeared. One first-party action bug did: SexyHub's title-only
 `sceneByQueryFragment` raises `Operation sceneByQueryFragment failed: 'id'`
 because it does not apply the `fragment['id']` guard used by the shared Aylo
 dispatcher. It is recorded below. Per the community-scraper adoption standing
-order, YouPorn, Rule34Video, KinkMen, KinkTrans and pornolab are now queued as
-xscrape packages; no community copy was patched. As of 2026-12-11 00:53 the
-scheduled 04:17 full run has not started yet, so the 16:04 run remains the
-baseline.
+order, Rule34Video, YouPorn and pornolab are adopted, KinkMen and KinkTrans
+are covered by the existing `kink` package, and no community copy was
+patched. As of 2026-12-11 00:53 the scheduled 04:17 full run has not started
+yet, so the 16:04 run remains the baseline.
 
 ## Live failures to fix
 
@@ -200,6 +200,46 @@ Priority: medium (upstream).
 
 ## Added capabilities
 
+### YouPorn package (2026-12-11)
+
+Adopted the community `YouPorn` scraper as a first-party script package. It
+replaces the XPath YAML that declared `sceneByQueryFragment` with
+`queryURL: "{url}"` (the literal `%7Burl%7D` failure) and adds capabilities the
+community copy never had: scene URL/name/fragment/query-fragment with a title
+search, and performer URL/name/fragment actions with biography fields.
+
+Scenes read the schema.org `VideoObject`/`ImageObject` graph for title,
+details, date, duration and image, plus the categories wrapper for studio,
+cast and tags. Performers read the `li.info-stat` pairs (aliases, birthdate,
+birth place, ethnicity, hair, measurements, height in cm, weight, tattoos,
+career length) and the avatar. A miss returns `{}`.
+
+No local yt-dlp plugin: the bundled `YouPorn` extractor was tested with
+`YTDLP_NO_PLUGINS=1` on the sample target (720 s, 720p) and works. The
+community directory was moved to `/root/.stash/scrapers-disabled/YouPorn` and
+the index reloaded. Verified 2026-12-11 through GraphQL for `scrapeSceneURL`,
+`scrapeSingleScene` by title, `scrapePerformerURL` and
+`scrapeSinglePerformer`, plus `live_plugin_tests.py`; offline tests:
+`youporn/tests`.
+
+### PornoLab package (2026-12-11)
+
+Adopted the community `pornolab` script as a first-party package with explicit
+`--stash` operations. It covers scene URL/fragment/query-fragment and
+`groupByURL`, returns `{}` on a miss, and parses the Russian label/value post
+fields (title, description, year, duration, studio, code, director, site URLs,
+genre, cast) with shared tag normalisation.
+
+The tracker has no performer pages and its search needs a logged-in session,
+so no performer or name actions are declared, and title-only fragments return
+`{}`. There is no free media endpoint (release content is behind tracker
+downloads), so no yt-dlp extractor is shipped. The community directory was
+moved to `/root/.stash/scrapers-disabled/pornolab` and the index reloaded.
+
+Verified 2026-12-11 through GraphQL (`scrapeSceneURL`, `scrapeSingleScene`,
+`scrapeGroupURL`) and `live_plugin_tests.py`; group output is a `ScrapedMovie`
+with a string duration. Offline tests: `pornolab/tests`.
+
 ### AnalVids / PissVids / BustyWorld package (2026-12-11)
 
 Adopted the abandoned community `AnalVids` scraper as a first-party xscrape
@@ -256,35 +296,45 @@ error under the lowercase `realitylovers` id; the installed and working-tree
 package cast both fields to strings and post-reload GraphQL checks passed.
 Treat those lines as the pre-reload community copy unless they recur.
 
+### Rule34Video package (2026-12-11)
+
+Adopted the community `Rule34Video` scraper as a first-party script package
+covering scene URL/name/fragment/query-fragment and artist URL/name/fragment
+actions. It reads the redesigned KVS `flashvars` object first (media URLs,
+categories, tags, models, preview, duration and date), keeps the old
+`.col`/JSON-LD markup as a fallback, filters download-link noise out of tags,
+and returns `{}` on a fragment miss.
+
+The site is behind DDoS-Guard. The package accepts a browser cookie header
+through `RULE34VIDEO_COOKIES`/`RULE34VIDEO_COOKIE` and an optional
+`RULE34VIDEO_FLARESOLVERR_URL`/`FLARESOLVERR_URL`. The reported live URL works
+through the configured proxy; scene, search, fragment and artist actions were
+verified with the real page.
+
+A local yt-dlp plugin replaces the bundled extractor's pre-redesign parser: it
+reads `video_url`/`video_alt_url*` from `flashvars`, keeps the download links
+as a deduplicated fallback, and adds Referer/Origin headers. `yt-dlp
+--simulate` on the sample resolves 360p/480p/720p/1080p MP4s. Offline tests:
+`rule34video/tests`.
+
 ## Capability gaps
 
-### KinkMen, KinkTrans and pornolab fragment support (deferred 2026-12-11)
-
-The community `KinkMen`, `KinkTrans` and `pornolab` scrapers advertise
-`FRAGMENT` but fail `scrapeSingleScene` with `scraper operation not supported`
-when the Scrape Orchestrator reaches the fallback tier (seen at 2026-12-11
-00:23:29, 00:25:27/00:25:29 and throughout 00:36-00:50). Under the
-community-scraper adoption standing order these are adoption candidates, not
-local YAML patches. When adopted, declare both `sceneByFragment` and
-`sceneByQueryFragment` and return `{}` on a miss.
-
-### Community scraper adoptions required (2026-12-11)
+### Community scraper adoptions (2026-12-11)
 
 The 2026-12-11 triage found five community scrapers still producing errors.
-Per the standing order, none were patched in place. Adoption is pending:
+Per the standing order, none were patched in place; all five are now resolved:
 
-| Community scraper | Observed error | Source |
+| Community scraper | Observed error | Status |
 | --- | --- | --- |
-| `YouPorn` | literal `{url}` in query-fragment search; 27 errors | XPath YAML |
-| `Rule34Video` | literal `{url}` in query-fragment search; 24 errors | XPath YAML |
-| `KinkMen` | `scraper operation not supported`; 24 errors | script/YAML |
-| `KinkTrans` | `scraper operation not supported`; 24 errors | script/YAML |
-| `pornolab` | `scraper operation not supported`; 24 errors | script |
+| `YouPorn` | literal `{url}` in query-fragment search; 27 errors | adopted (see Added capabilities) |
+| `Rule34Video` | literal `{url}` in query-fragment search; 24 errors | adopted (see Added capabilities) |
+| `KinkMen` | `scraper operation not supported`; 24 errors | covered by the existing `kink` package; community copy moved out and index reloaded |
+| `KinkTrans` | `scraper operation not supported`; 24 errors | covered by the existing `kink` package; community copy moved out and index reloaded |
+| `pornolab` | `scraper operation not supported`; 24 errors | adopted (see Added capabilities) |
 
-Each adoption needs the full package layout (manifest, README, tests,
-`normalise_tag_list`, live target) and must move the community copy out of the
-scraper tree. The community directories are still installed, so they continue
-to appear in live interactive fallback runs until adoption and reload.
+Each adoption shipped the full package layout (manifest, README, tests,
+`normalise_tag_list`, live target) and moved the community copy out of the
+scraper tree before the index reload. Nothing remains open here.
 
 ### getdown reload endpoint leaves stale status listeners
 
@@ -380,12 +430,14 @@ Ruled out (no performer catalogue):
 pages still do not link models, so scene-to-performer attachment remains
 unavailable there.
 
-### Group/gallery coverage
+### Gallery coverage
 
-Only `adultfilmindex` and `iafd` declare group actions, and Stash's group
-scrape path is not currently exercised by the daily suite. `SexyHub` declares
-gallery actions. These are lower priority than scene/performer coverage but
-should be added once the group API path is confirmed.
+`tools/live_plugin_tests.py` now always runs a `groupByURL` test when a
+package declares one, in addition to its scene/performer test, so the group
+path is exercised for `adultfilmindex`, `iafd` and `pornolab` (verified
+2026-12-11). Gallery actions are still untested and `SexyHub` is the only
+package that declares them; add a gallery test to the harness once a live
+target exists.
 
 ### Scrape Orchestrator apply can use a stale preview
 
@@ -406,21 +458,12 @@ are recorded here so they are not lost.
   ffmpeg reports `[flv] Packet mismatch 134479872 2052 2052` for every seek.
   The file is likely truncated/corrupt; remux or replace it to restore
   previews.
-- **YouPorn and Rule34Video `{url}` literal** (community XPath scrapers).
-  Their `sceneByQueryFragment` blocks declare `queryURL: "{url}"`. When the
-  Scrape Orchestrator passes a title-only fragment (no `url` key), Stash cannot
-  substitute the placeholder and requests the literal `%7Burl%7D`:
-  `failed to load URL "{url}": Get "%7Burl%7D": unsupported protocol scheme ""`.
-  YouPorn recurred at 00:14:16, 00:22:10, 00:24:12, 00:26:11 and then
-  throughout 00:29-00:51; Rule34Video at 00:23:39, 00:25:38 and throughout
-  00:29-00:51 on 2026-12-11 (27 YouPorn and 24 Rule34Video occurrences in the
-  day's error log). The YAML should drop the `queryURL` for query-fragment
-  searches, use a real search URL such as
-  `https://rule34video.com/search/{}`, or the orchestrator should only pass
-  fragments with a URL to these scrapers. Neither community package is in this
-  repository. Under the community-scraper adoption standing order they should
-  be rewritten as xscrape script packages, not patched in place; adoption is
-  pending.
+- **~~YouPorn and Rule34Video `{url}` literal~~ (resolved 2026-12-11).**
+  Both community XPath scrapers declared `queryURL: "{url}"` for
+  `sceneByQueryFragment`, so a title-only fragment requested the literal
+  `%7Burl%7D` (27 YouPorn and 24 Rule34Video occurrences that day). Both are
+  now first-party script packages with real search URLs; see Added
+  capabilities.
 
 - **Stash panic on `null` script fragment output (2026-12-11).** A fragment
   script scraper that prints `null` (the py_common default for "no match")
@@ -632,7 +675,8 @@ are recorded here so they are not lost.
    where the scene pages do not link models.
 2. Add yt-dlp extractors for the remaining published packages where a free
    media endpoint exists (`adultfilmindex`, `iafd`). SexyHub is member-gated
-   (trailer only) and ruled out; `kink`, `porntry` and `yousex` are done.
+   (trailer only) and ruled out; `kink`, `porntry`, `yousex` and
+   `rule34video` are done.
 3. Exercise Stash's group scrape path and add group actions where the API is
    confirmed.
 4. Revisit HQPorner (Cloudflare), xRedWap (egress) and BangBros (Aylo

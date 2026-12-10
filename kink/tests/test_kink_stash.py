@@ -33,6 +33,19 @@ def test_scene_query_fragment_is_supported():
     assert definition["sceneByName"]["action"] == "script"
 
 
+def test_kinkmen_and_kinktrans_domains_are_covered():
+    definition = load_definition()
+    scene_urls = definition["sceneByURL"][0]["url"]
+    performer_urls = definition["performerByURL"][0]["url"]
+    for domain in ("kinkmen.com", "kinktrans.com"):
+        assert any(domain in value for value in scene_urls)
+        assert any(domain in value for value in performer_urls)
+    assert kink.extract_shoot_id(
+        "https://www.kinkmen.com/shoot/108500") == "108500"
+    assert kink.extract_shoot_id(
+        "https://www.kinktrans.com/shoot/108643") == "108643"
+
+
 def test_scene_selectors():
     definition = load_definition()
     scene = definition["xPathScrapers"]["sceneScraper"]["scene"]

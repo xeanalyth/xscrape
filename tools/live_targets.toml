@@ -84,6 +84,12 @@ performer_name = "Erika Heiss"
 search_query = "Perfect Together"
 skip_ytdlp = true
 
+[packages.rule34video]
+scene_url = "https://rule34video.com/video/3065157/shot-it-mmd-hmv/"
+performer_url = "https://rule34video.com/models/aphy3d/"
+performer_name = "Aphy3d"
+search_query = "Shot It"
+
 [packages.realitykings]
 scene_url = "https://www.realitykings.com/scene/2957411/working-it"
 search_query = "Working It"

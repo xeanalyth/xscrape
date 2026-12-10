@@ -1,0 +1,68 @@
+name: Rule34Video
+
+# Script scraper for rule34video.com. Every operation accepts the explicit
+# --stash <camelCaseOperation> form. The site is behind DDoS-Guard; set
+# RULE34VIDEO_COOKIES (browser cookie header) or configure FlareSolverr.
+# Fragment actions accept a URL, a numeric video id/code or a title, and a
+# miss returns {}.
+
+sceneByURL:
+  - action: script
+    url:
+      - rule34video.com/videos/
+      - rule34video.com/video/
+    script:
+      - python3
+      - rule34video_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - rule34video_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - rule34video_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - rule34video_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - rule34video.com/models/
+    script:
+      - python3
+      - rule34video_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - rule34video_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - rule34video_scraper.py
+    - --stash
+    - performerByFragment

@@ -1,0 +1,16 @@
+id: rule34video
+name: Rule34Video
+metadata:
+  description: Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.
+  performer_urls:
+  - rule34video.com/models/
+  scene_urls:
+  - rule34video.com/videos/
+  - rule34video.com/video/
+version: 34e09bbf
+date: "2026-12-11 01:30:00"
+requires: []
+source_repository: ""
+files:
+- rule34video.yml
+- rule34video_scraper.py
