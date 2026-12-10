@@ -32,6 +32,16 @@ Stash no longer logs 403s. `bump_manifest_versions.py` now writes UTC dates.
 A targeted live run of Pornhub, StepRoleplay, Pimpbunny, ManyVids and Eporner
 passed 9/9 (StepRoleplay yt-dlp still skipped for its HLS 404).
 
+**2026-12-10 tag-normalisation follow-up.** The backlog pass above assumed every
+active script scraper normalised tags, but a full audit found three gaps:
+`iporntv` called `_normalise_tag_list()` without defining or importing it, so
+tagged scenes raised `NameError`; `faplane` and `vidzx` carried the same latent
+bug in their performer-only fragments; and `torrent` emitted raw tag names. The
+shared helper was added to all four, manifests were re-hashed, and
+`_xscrape_shared/tests/test_tag_normalisation.py` now enforces tag
+normalisation for every installed package and the `_xscrape_aylo` family path.
+The remaining duplicated helper boilerplate is tracked in the auto backlog.
+
 The 00:55 failures were then fixed or reclassified: `fuxxx`, `pornzog` and
 `stiefmutter` pass after title-window search and lenient stdin fixes;
 `kvs/sleazyneasy` had a Pinterest share URL saved as a scene URL and now has a
