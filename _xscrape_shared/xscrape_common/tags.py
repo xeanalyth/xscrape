@@ -19,6 +19,12 @@ ACRONYM_TAGS = {
     "60fps",
 }
 
+# Acronyms that also stay uppercase when glued to another word, for example
+# ``bbcs`` -> ``BBCs`` or ``bbcslut`` -> ``BBCslut``. Kept deliberately small:
+# matching short acronyms inside words would corrupt ordinary words (``pov``
+# would turn ``poverty`` into ``POVerty``).
+EMBEDDED_ACRONYM_TAGS = ("bbc",)
+
 
 def _cap_tag_word(word: str) -> str:
     if not word:
@@ -29,11 +35,16 @@ def _cap_tag_word(word: str) -> str:
     key = word.casefold()
     if key in ACRONYM_TAGS:
         return word.upper()
-    # Keep deliberate mixed casing such as 60FPS, 4K or FMM.
-    if re.search(r"[A-Z]", word[1:]) or (
+    # Keep deliberate mixed casing such as 60FPS, 4K or FMM; otherwise
+    # title-case the word, then restore embedded acronym runs (``bbcs`` ->
+    # ``BBCs``, ``CheatingWithBbc`` -> ``CheatingWithBBC``).
+    if not re.search(r"[A-Z]", word[1:]) and not (
             re.search(r"\d", word) and re.search(r"[A-Z]", word)):
-        return word
-    return word[:1].upper() + word[1:].lower()
+        word = word[:1].upper() + word[1:].lower()
+    for acronym in EMBEDDED_ACRONYM_TAGS:
+        if acronym in word.casefold():
+            word = re.sub(acronym, acronym.upper(), word, flags=re.IGNORECASE)
+    return word
 
 
 def normalise_tag_name(value: str) -> str:

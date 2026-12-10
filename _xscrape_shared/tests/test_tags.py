@@ -16,10 +16,24 @@ def test_normalise_tag_name_title_cases_and_preserves_acronyms():
     assert tags.normalise_tag_name("hd porn") == "HD Porn"
     assert tags.normalise_tag_name("hq porn") == "HQ Porn"
     assert tags.normalise_tag_name("pov") == "POV"
+    assert tags.normalise_tag_name("pov blowjob") == "POV Blowjob"
+    assert tags.normalise_tag_name("bbc") == "BBC"
+    assert tags.normalise_tag_name("cheating with bbc") == "Cheating With BBC"
     assert tags.normalise_tag_name("milf") == "MILF"
     assert tags.normalise_tag_name("  Teen   ") == "Teen"
     assert tags.normalise_tag_name("OnlyFans") == "OnlyFans"
     assert tags.normalise_tag_name("60fps") == "60FPS"
+
+
+def test_bbc_stays_uppercase_when_adjacent_to_another_word():
+    assert tags.normalise_tag_name("bbcs") == "BBCs"
+    assert tags.normalise_tag_name("8 bbcs") == "8 BBCs"
+    assert tags.normalise_tag_name("bbcslut") == "BBCslut"
+    assert tags.normalise_tag_name("bigbbc") == "BigBBC"
+    assert tags.normalise_tag_name("OnlyFansbbc") == "OnlyFansBBC"
+    assert tags.normalise_tag_name("bbc-addict") == "BBC Addict"
+    # Short embedded acronyms must not corrupt ordinary words.
+    assert tags.normalise_tag_name("poverty") == "Poverty"
 
 
 def test_dedupe_names_is_case_insensitive_after_normalisation():
