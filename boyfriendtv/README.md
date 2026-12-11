@@ -43,10 +43,35 @@ country that does not require age verification also works:
 export BOYFRIENDTV_PROXY='http://user:pass@host:port'
 ```
 
+The exported header is stored in the shared persistent cookie jar (see
+`_xscrape_shared/COOKIES.md`), so later scrapes reuse it without re-exporting.
+
 The standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower
 case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
 `curl_cffi` is used when installed; otherwise the scraper falls back to
 `curl`/`urllib`.
+
+### FlareSolverr
+
+A proxy in a non-gated country avoids the age gate but Cloudflare usually
+answers it with a JavaScript challenge. On a blocked or gated response the
+scraper retries through FlareSolverr at
+`BOYFRIENDTV_FLARESOLVERR_URL` / `FLARESOLVERR_URL` (default
+`http://flaresolverr:8191/v1`), forwarding the configured proxy to the solver.
+
+The scraper reuses a named FlareSolverr session
+(`BOYFRIENDTV_FLARESOLVERR_SESSION`, default `boyfriendtv`) so the solved
+Cloudflare clearance stays warm: later scrapes return in seconds. Solving the
+challenge the first time takes roughly 80 seconds, which is longer than Stash's
+60-second scraper timeout, so warm the session after FlareSolverr restarts or
+when the clearance expires:
+
+```sh
+python3 boyfriendtv_scraper.py --warm '<site>/videos/<id>/<slug>/'
+```
+
+The yt-dlp plugin uses the same session and warms it as part of a normal
+download.
 
 ## Actions
 
@@ -66,10 +91,11 @@ batches continue; the CLI prints the underlying error to stderr.
 ## CLI
 
 ```bash
-python3 boyfriendtv_scraper.py scene "https://www.boyfriendtv.in/videos/<id>/<slug>/"
+python3 boyfriendtv_scraper.py scene "<site>/videos/<id>/<slug>/"
 python3 boyfriendtv_scraper.py search "white bull"
-python3 boyfriendtv_scraper.py performer "https://www.boyfriend.tv/pornstars/<name>-<id>/"
+python3 boyfriendtv_scraper.py performer "<site>/pornstars/<name>-<id>/"
 python3 boyfriendtv_scraper.py batch urls.txt --out scenes.jsonl
+python3 boyfriendtv_scraper.py --warm "<site>/videos/<id>/<slug>/"
 ```
 
 ## yt-dlp
@@ -79,14 +105,18 @@ returns MP4 and HLS formats. Because the URLs are signed per request, the
 plugin always fetches the page first.
 
 ```bash
-yt-dlp "https://www.boyfriendtv.in/videos/<id>/<slug>/"
+yt-dlp "<site>/videos/<id>/<slug>/"
 ```
 
 If the age gate is active, pass the same cookie jar you use in the browser:
 
 ```bash
-yt-dlp --cookies cookies.txt "https://www.boyfriendtv.in/videos/<id>/..."
+yt-dlp --cookies cookies.txt "<site>/videos/<id>/..."
 ```
+
+The extractor retries blocked requests through FlareSolverr using the same
+named session as the Stash scraper, so a normal download warms the session for
+later Stash scrapes.
 
 ## Tests
 
@@ -101,8 +131,9 @@ validate the JSON-LD and player parsing.
 ## Limitations
 
 - Australian egresses hit the mandatory age-verification gate; a verified
-  cookie or a non-gated proxy is required. The daily live harness runs through
-  the shared NL proxy, which Cloudflare currently challenges with HTTP 403.
+  cookie or a non-gated proxy is required. The shared proxy is non-gated but
+  Cloudflare challenges it, so the FlareSolverr session must be warm before a
+  Stash scrape can finish inside the 60-second limit.
 - Some mirror domains use the same markup; only the domains listed in the YAML
   are routed to this scraper.
 - The site has no studio/channel field on a scene page and no group/gallery

@@ -7,13 +7,20 @@ upload date.
 
 The site age-gates Australian and some other egresses. Use ``--cookies`` with a
 verified browser session when the page shows ``Age Verification is required``.
+When the direct request is blocked the extractor retries through FlareSolverr
+(``BOYFRIENDTV_FLARESOLVERR_URL`` or ``FLARESOLVERR_URL``, default
+``http://flaresolverr:8191/v1``), forwarding yt-dlp's proxy to the solver.
 """
 
 from __future__ import annotations
 
 import html as _html
 import json
+import os
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import (
@@ -23,6 +30,119 @@ from yt_dlp.utils import (
 )
 
 __all__ = ["BoyFriendTVIE"]
+
+FLARESOLVERR_URL = (
+    os.environ.get("BOYFRIENDTV_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+FLARESOLVERR_TIMEOUT = 120000
+FLARESOLVERR_SESSION = (
+    os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv")
+
+
+def _solver_proxy_config(proxy):
+    if not proxy:
+        return None
+    parts = urllib.parse.urlsplit(proxy)
+    if not parts.hostname:
+        return None
+    host = parts.hostname
+    if parts.port:
+        host = f"{host}:{parts.port}"
+    config = {"url": f"{parts.scheme or 'http'}://{host}"}
+    if parts.username:
+        config["username"] = urllib.parse.unquote(parts.username)
+        config["password"] = urllib.parse.unquote(parts.password or "")
+    return config
+
+
+def _flaresolverr_payload(url, proxy):
+    payload = {
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }
+    solver_proxy = _solver_proxy_config(proxy)
+    if solver_proxy:
+        payload["proxy"] = solver_proxy
+    if FLARESOLVERR_SESSION:
+        payload["session"] = FLARESOLVERR_SESSION
+    return payload
+
+
+def _flaresolverr_post(payload, timeout):
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"})
+    # FlareSolverr is a local service; do not route it through yt-dlp's proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as exc:
+        try:
+            data = json.load(exc)
+        except (OSError, ValueError):
+            return None
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _flaresolverr_session(proxy=None, recreate=False):
+    session = FLARESOLVERR_SESSION
+    if not session or not FLARESOLVERR_URL:
+        return None
+    if recreate:
+        _flaresolverr_post(
+            {"cmd": "sessions.destroy", "session": session}, timeout=15)
+    create = {"cmd": "sessions.create", "session": session}
+    solver_proxy = _solver_proxy_config(proxy)
+    if solver_proxy:
+        create["proxy"] = solver_proxy
+    data = _flaresolverr_post(create, timeout=15)
+    if not data or str(data.get("status") or "").casefold() != "ok":
+        return None
+    return session
+
+
+def _session_failed(data):
+    message = str((data or {}).get("message") or "").casefold()
+    return "session" in message and any(
+        token in message for token in ("invalid", "deleted", "not found"))
+
+
+def _flaresolverr_page(url, proxy=None):
+    """Return *url* through FlareSolverr, or None when it is unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    session = _flaresolverr_session(proxy)
+    payload = _flaresolverr_payload(url, proxy)
+    if session:
+        payload["session"] = session
+    else:
+        payload.pop("session", None)
+    data = _flaresolverr_post(payload, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20)
+    if _session_failed(data) and session:
+        session = _flaresolverr_session(proxy, recreate=True)
+        if session:
+            payload["session"] = session
+            data = _flaresolverr_post(
+                payload, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20)
+    if not data or str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
+
+
+def _looks_blocked(webpage):
+    return (
+        "Age Verification is required" in webpage
+        or "Just a moment..." in webpage
+        or "cf-chl-" in webpage
+    )
 
 
 def _clean(value):
@@ -101,6 +221,21 @@ def _sources(webpage):
             continue
         if isinstance(parsed, list):
             raw_sources.extend(item for item in parsed if isinstance(item, dict))
+    for raw in re.findall(
+            r"\bsources\s*:\s*(\{[^{}]*\})", webpage or "", re.S | re.I):
+        try:
+            parsed = json.loads(_html.unescape(raw))
+        except (ValueError, TypeError):
+            continue
+        if isinstance(parsed, dict):
+            for key, value in parsed.items():
+                if not isinstance(value, str) or not value.strip():
+                    continue
+                raw_sources.append({
+                    "src": value.strip(),
+                    "desc": str(key),
+                    "hls": "hls" in str(key).casefold(),
+                })
     for match in re.finditer(
             r'<source\b[^>]*\bsrc="([^"]+)"[^>]*>', webpage or "", re.I):
         raw_sources.append({"src": _html.unescape(match.group(1)),
@@ -134,9 +269,34 @@ class BoyFriendTVIE(InfoExtractor):
         },
     ]
 
+    def _solver_proxy(self):
+        proxy = self.get_param("proxy")
+        if proxy:
+            return proxy
+        for name in ("BOYFRIENDTV_PROXY", "HTTPS_PROXY", "https_proxy",
+                     "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
+            value = os.environ.get(name)
+            if value and value.strip():
+                return value.strip()
+        return None
+
     def _real_extract(self, url):
         video_id = self._match_id(url)
-        webpage = self._download_webpage(url, video_id)
+        webpage = None
+        error = None
+        try:
+            webpage = self._download_webpage(url, video_id)
+        except Exception as exc:  # noqa: BLE001 - retried through FlareSolverr
+            error = exc
+        if webpage is None or _looks_blocked(webpage):
+            solved = _flaresolverr_page(url, self._solver_proxy())
+            if solved is not None:
+                webpage = solved
+        if webpage is None:
+            if error is not None:
+                raise error
+            raise ExtractorError("Unable to download the scene page",
+                                 expected=True)
         if "Age Verification is required" in webpage:
             raise ExtractorError(
                 "Age verification required. Use --cookies with a verified "

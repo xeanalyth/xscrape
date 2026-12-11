@@ -81,6 +81,97 @@ def test_gate_raises_clear_error(monkeypatch):
         bf.fetch_scene(SCENE_URL)
 
 
+def test_http_text_falls_back_to_flaresolverr(monkeypatch):
+    gate = "<html><body><h1>Age Verification is required</h1></body></html>"
+    seen = {}
+
+    monkeypatch.setattr(bf, "_proxy", lambda: "http://user:pass@proxy:3128")
+    monkeypatch.setattr(bf, "_bypass_proxy", lambda url: False)
+    monkeypatch.setattr(bf, "_direct_text", lambda *a, **k: gate)
+
+    def fake_solver(url, proxy=None):
+        seen["url"] = url
+        seen["proxy"] = proxy
+        return fixture("scene.html")
+
+    monkeypatch.setattr(bf, "_flaresolverr_text", fake_solver)
+
+    page = bf.http_text(SCENE_URL)
+
+    assert "VideoObject" in page
+    assert seen == {"url": SCENE_URL, "proxy": "http://user:pass@proxy:3128"}
+
+
+def test_http_text_reports_block_when_solver_cannot_help(monkeypatch):
+    gate = "<html><body><h1>Age Verification is required</h1></body></html>"
+
+    monkeypatch.setattr(bf, "_proxy", lambda: None)
+    monkeypatch.setattr(bf, "_direct_text", lambda *a, **k: gate)
+    monkeypatch.setattr(bf, "_flaresolverr_text", lambda *a, **k: gate)
+
+    with pytest.raises(bf.ScraperError, match="Age verification"):
+        bf.http_text(SCENE_URL)
+
+
+def test_flaresolverr_payload_forwards_proxy_credentials():
+    payload = bf._flaresolverr_payload(
+        SCENE_URL, "http://user:p%40ss@proxy.example:3128")
+
+    assert payload["proxy"] == {
+        "url": "http://proxy.example:3128",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_flaresolverr_text_uses_named_session(monkeypatch):
+    calls = []
+
+    def fake_post(payload, timeout):
+        calls.append(payload)
+        if payload["cmd"] == "sessions.create":
+            return {"status": "ok"}
+        return {"status": "ok", "solution": {"response": "page"}}
+
+    monkeypatch.setattr(bf, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert bf._flaresolverr_text(SCENE_URL) == "page"
+    assert calls[0]["cmd"] == "sessions.create"
+    assert calls[1]["cmd"] == "request.get"
+    assert calls[1]["session"] == bf.FLARESOLVERR_SESSION
+
+
+def test_flaresolverr_text_recreates_dead_session(monkeypatch):
+    calls = []
+    responses = [
+        {"status": "ok"},
+        {"status": "error", "message": "invalid session id"},
+        {"status": "ok"},
+        {"status": "ok"},
+        {"status": "ok", "solution": {"response": "recovered"}},
+    ]
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(bf, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert bf._flaresolverr_text(SCENE_URL) == "recovered"
+    assert calls == ["sessions.create", "request.get", "sessions.destroy",
+                     "sessions.create", "request.get"]
+
+
+def test_tags_ignore_see_more_links():
+    block = (
+        '<a href="/tags/anal/">Anal</a>'
+        '<a href="/tags/creators/">&gt;&gt;&gt; See more &gt;&gt;&gt;</a>'
+    )
+    assert bf._tags(block, {}) == [{"name": "Anal"}]
+
+
 def test_fragment_url_and_title(monkeypatch):
     monkeypatch.setattr(bf, "fetch_scene", lambda url: {"title": "from url"})
     assert bf._scene_from_fragment({"url": SCENE_URL}) == {"title": "from url"}

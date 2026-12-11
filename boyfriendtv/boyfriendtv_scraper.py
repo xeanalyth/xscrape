@@ -19,6 +19,12 @@ Cloudflare may challenge datacentre proxies.  Set ``BOYFRIENDTV_COOKIES`` to a
 the gate is active.  ``BOYFRIENDTV_PROXY`` overrides the standard proxy
 variables.
 
+When a request is age-gated or Cloudflare-challenged the scraper retries the
+page through FlareSolverr (``BOYFRIENDTV_FLARESOLVERR_URL`` or
+``FLARESOLVERR_URL``, default ``http://flaresolverr:8191/v1``).  The configured
+proxy is handed to FlareSolverr as well, because a direct browser on an
+age-gated egress only sees the gate.
+
 No third-party Python packages are required.  ``curl_cffi`` is used when it is
 installed to improve Cloudflare tolerance, with a urllib/curl fallback.
 """
@@ -44,6 +50,7 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.cookies import CookieStore
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 BASE = "https://www.boyfriend.tv"
@@ -62,6 +69,16 @@ PROXY_ENV_VARS = (
 )
 COOKIES_ENV = "BOYFRIENDTV_COOKIES"
 TIMEOUT = 30
+FLARESOLVERR_URL = (
+    os.environ.get("BOYFRIENDTV_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+# Stash kills a scraper after 60 seconds, so keep the solver window short.
+FLARESOLVERR_TIMEOUT = 45000
+FLARESOLVERR_WARM_TIMEOUT = 150000
+FLARESOLVERR_SESSION = (
+    os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv")
 
 SCENE_PATH_RE = re.compile(r"/(?:videos|embed)/(?P<id>\d+)(?:/|$)")
 PERFORMER_PATH_RE = re.compile(r"/(?:pornstars|creators)/[^/?#]+")
@@ -98,22 +115,29 @@ def _proxy() -> Optional[str]:
     return None
 
 
-def _cookies() -> Optional[str]:
+def _cookie_store() -> CookieStore:
+    return CookieStore()
+
+
+def _cookies(url: Optional[str] = None) -> Optional[str]:
     if _cookies_override:
         return _cookies_override
-    value = os.environ.get(COOKIES_ENV)
-    if value and value.strip():
-        return value.strip()
-    return None
+    target = url or BASE
+    store = _cookie_store()
+    value = store.seed_from_env((COOKIES_ENV,), target)
+    if value:
+        return value
+    return store.header(target)
 
 
-def _headers(referer: Optional[str] = None) -> Dict[str, str]:
+def _headers(referer: Optional[str] = None,
+             url: Optional[str] = None) -> Dict[str, str]:
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
     }
-    cookies = _cookies()
+    cookies = _cookies(url)
     if cookies:
         headers["Cookie"] = cookies
     if referer:
@@ -135,12 +159,14 @@ def _cffi_text(url: str, proxy: Optional[str],
     proxies = {"http": proxy, "https": proxy} if proxy else None
     try:
         response = cffi_requests.get(
-            url, headers=_headers(referer), proxies=proxies,
+            url, headers=_headers(referer, url), proxies=proxies,
             impersonate="chrome", timeout=TIMEOUT, allow_redirects=True)
     except Exception as exc:  # pragma: no cover - network path
         raise ScraperError(
             f"Request failed for {url}: {exc}. Set BOYFRIENDTV_PROXY/HTTPS_PROXY "
             "or BOYFRIENDTV_COOKIES if the site is blocked.") from exc
+    _cookie_store().update_from_url(
+        url, cookies=getattr(response, "cookies", None))
     if response.status_code >= 400:
         hint = ""
         if response.status_code == 403:
@@ -159,7 +185,7 @@ def _curl_text(url: str, proxy: str, referer: Optional[str]) -> str:
         "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "-H", "Accept-Language: en-US,en;q=0.9",
     ]
-    cookies = _cookies()
+    cookies = _cookies(url)
     if cookies:
         cmd += ["-H", f"Cookie: {cookies}"]
     if referer:
@@ -183,7 +209,7 @@ def _curl_text(url: str, proxy: str, referer: Optional[str]) -> str:
 
 def _urllib_text(url: str, proxy: Optional[str],
                  referer: Optional[str]) -> str:
-    request = urllib.request.Request(url, headers=_headers(referer))
+    request = urllib.request.Request(url, headers=_headers(referer, url))
     if proxy:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
@@ -193,6 +219,7 @@ def _urllib_text(url: str, proxy: Optional[str],
     try:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
+            set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
         hint = ""
         if exc.code == 403:
@@ -203,14 +230,12 @@ def _urllib_text(url: str, proxy: Optional[str],
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set BOYFRIENDTV_PROXY, "
             "HTTPS_PROXY or HTTP_PROXY if the site is blocked.") from exc
+    _cookie_store().update_from_url(url, set_cookies)
     return body.decode("utf-8", "replace")
 
 
-def http_text(url: str, proxy: Optional[str] = None,
-              referer: Optional[str] = None) -> str:
-    proxy = proxy or _proxy()
-    if proxy and _bypass_proxy(url):
-        proxy = None
+def _direct_text(url: str, proxy: Optional[str],
+                 referer: Optional[str]) -> str:
     if not proxy:
         text = _cffi_text(url, None, referer)
         if text is None:
@@ -223,8 +248,158 @@ def http_text(url: str, proxy: Optional[str] = None,
         text = _cffi_text(url, proxy, referer)
         if text is None:
             text = _urllib_text(url, proxy, referer)
-    _check_blocked(text, url)
     return text
+
+
+def _solver_proxy_config(proxy: Optional[str]) -> Optional[Dict[str, str]]:
+    if not proxy:
+        return None
+    parts = urllib.parse.urlsplit(proxy)
+    if not parts.hostname:
+        return None
+    host = parts.hostname
+    if parts.port:
+        host = f"{host}:{parts.port}"
+    config: Dict[str, str] = {"url": f"{parts.scheme or 'http'}://{host}"}
+    if parts.username:
+        config["username"] = urllib.parse.unquote(parts.username)
+        config["password"] = urllib.parse.unquote(parts.password or "")
+    return config
+
+
+def _flaresolverr_payload(url: str, proxy: Optional[str]) -> Dict[str, Any]:
+    payload: Dict[str, Any] = {
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }
+    solver_proxy = _solver_proxy_config(proxy)
+    if solver_proxy:
+        payload["proxy"] = solver_proxy
+    if FLARESOLVERR_SESSION:
+        payload["session"] = FLARESOLVERR_SESSION
+    return payload
+
+
+def _flaresolverr_post(payload: Dict[str, Any],
+                       timeout: float) -> Optional[Dict[str, Any]]:
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"})
+    # FlareSolverr is a local service; never send it through the external proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as exc:
+        try:
+            data = json.load(exc)
+        except (OSError, ValueError):
+            return None
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _flaresolverr_session(proxy: Optional[str],
+                          recreate: bool = False) -> Optional[str]:
+    session = FLARESOLVERR_SESSION
+    if not session or not FLARESOLVERR_URL:
+        return None
+    if recreate:
+        _flaresolverr_post(
+            {"cmd": "sessions.destroy", "session": session}, timeout=15)
+    create: Dict[str, Any] = {"cmd": "sessions.create", "session": session}
+    solver_proxy = _solver_proxy_config(proxy)
+    if solver_proxy:
+        create["proxy"] = solver_proxy
+    data = _flaresolverr_post(create, timeout=15)
+    if not data or str(data.get("status") or "").casefold() != "ok":
+        return None
+    return session
+
+
+def _session_failed(data: Optional[Dict[str, Any]]) -> bool:
+    message = str((data or {}).get("message") or "").casefold()
+    return "session" in message and any(
+        token in message for token in ("invalid", "deleted", "not found"))
+
+
+def _flaresolverr_fetch(url: str, proxy: Optional[str],
+                        session: Optional[str],
+                        max_timeout: int) -> Optional[Dict[str, Any]]:
+    payload = _flaresolverr_payload(url, proxy)
+    payload["maxTimeout"] = max_timeout
+    if session:
+        payload["session"] = session
+    else:
+        payload.pop("session", None)
+    data = _flaresolverr_post(
+        payload, timeout=max_timeout / 1000 + 10)
+    if _session_failed(data) and session:
+        session = _flaresolverr_session(proxy, recreate=True)
+        if session:
+            payload["session"] = session
+            data = _flaresolverr_post(payload, timeout=max_timeout / 1000 + 10)
+    return data
+
+
+def _flaresolverr_text(url: str, proxy: Optional[str] = None,
+                       max_timeout: int = FLARESOLVERR_TIMEOUT) -> Optional[str]:
+    """Fetch *url* through FlareSolverr, or return None when unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    # A named session keeps the solved Cloudflare clearance warm: the first
+    # request pays for the challenge, later requests return in seconds.
+    session = _flaresolverr_session(proxy)
+    data = _flaresolverr_fetch(url, proxy, session, max_timeout)
+    if not data or str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    html_text = solution.get("response")
+    return str(html_text) if html_text else None
+
+
+def warm_session(url: str = BASE) -> Dict[str, Any]:
+    """Solve the challenge once so later Stash scrapes return quickly."""
+    if not FLARESOLVERR_URL:
+        raise ScraperError("FlareSolverr is not configured")
+    proxy = _proxy()
+    session = _flaresolverr_session(proxy, recreate=True)
+    if not session:
+        raise ScraperError(
+            f"Could not create a FlareSolverr session at {FLARESOLVERR_URL}")
+    data = _flaresolverr_fetch(url, proxy, session, FLARESOLVERR_WARM_TIMEOUT)
+    if not data or str(data.get("status") or "").casefold() != "ok":
+        message = str((data or {}).get("message") or "no response")
+        raise ScraperError(f"FlareSolverr warm-up failed: {message}")
+    solution = data.get("solution") or {}
+    text = str(solution.get("response") or "")
+    _check_blocked(text, url)
+    return {"session": session, "url": url, "bytes": len(text)}
+
+
+def http_text(url: str, proxy: Optional[str] = None,
+              referer: Optional[str] = None) -> str:
+    proxy = proxy or _proxy()
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    error: Optional[ScraperError] = None
+    try:
+        text = _direct_text(url, proxy, referer)
+        _check_blocked(text, url)
+        return text
+    except ScraperError as exc:
+        error = exc
+    solved = _flaresolverr_text(url, proxy)
+    if solved is not None:
+        try:
+            _check_blocked(solved, url)
+            return solved
+        except ScraperError as exc:
+            error = exc
+    assert error is not None
+    raise error
 
 
 def _check_blocked(text: str, url: str) -> None:
@@ -371,7 +546,9 @@ def _tags(text: str, video: Dict[str, Any]) -> List[str]:
         names.append(_clean(raw))
     for raw in TAG_ITEM_RE.findall(text or ""):
         names.append(_clean(raw))
-    names = [name for name in names if name.casefold() not in TAG_NOISE]
+    names = [name for name in names
+             if name and name[0].isalnum()
+             and name.casefold() not in TAG_NOISE]
     return _normalise_tag_list(names)
 
 
@@ -482,7 +659,8 @@ def parse_performer(text: str, url: str) -> Dict[str, Any]:
     tag_names = [_clean(raw) for raw in TAG_LINK_RE.findall(text or "")]
     tag_names += [_clean(raw) for raw in TAG_ITEM_RE.findall(text or "")]
     tags = _normalise_tag_list(
-        name for name in tag_names if name.casefold() not in TAG_NOISE)
+        name for name in tag_names
+        if name and name[0].isalnum() and name.casefold() not in TAG_NOISE)
 
     details = _meta(text, "og:description") or None
     extras = []
@@ -789,6 +967,13 @@ def build_parser() -> argparse.ArgumentParser:
                  "sceneByQueryFragment", "performerByURL", "performerByName",
                  "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write JSON on stdout")
+    parser.add_argument(
+        "--warm",
+        nargs="?",
+        const=BASE,
+        metavar="URL",
+        help=("Create or refresh the FlareSolverr session and solve the "
+              "Cloudflare challenge for URL (default: the site home page)"))
     sub = parser.add_subparsers(dest="command")
     scene = sub.add_parser("scene", help="Print a scene fragment")
     scene.add_argument("target")
@@ -816,6 +1001,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     _proxy_override = args.proxy
     _cookies_override = args.cookies
     try:
+        if args.warm:
+            print(json.dumps(warm_session(args.warm), ensure_ascii=False))
+            return 0
         if args.stash:
             payload = json.load(sys.stdin)
             if not isinstance(payload, dict):

@@ -53,12 +53,54 @@ def test_extract(monkeypatch):
                for fmt in info["formats"])
 
 
+def test_sources_player_config():
+    page = (
+        "<script>var playerConfig = {\n"
+        '  sources: {"hlsAuto": "https:\\/\\/cdn.example\\/key=abc\\/'
+        'multi=854x480:abc,_TPL_.mp4"},\n'
+        "  videoDuration: 10,\n"
+        "};</script>"
+    )
+
+    sources = plugin._sources(page)
+
+    assert sources == [{
+        "src": "https://cdn.example/key=abc/multi=854x480:abc,_TPL_.mp4",
+        "desc": "hlsAuto",
+        "hls": True,
+    }]
+
+
 def test_age_gate(monkeypatch):
     ie = plugin.BoyFriendTVIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     monkeypatch.setattr(
         ie, "_download_webpage",
         lambda *args, **kwargs: (
             "<html><body><h1>Age Verification is required</h1></body></html>"))
+    monkeypatch.setattr(plugin, "_flaresolverr_page", lambda *a, **k: None)
 
     with pytest.raises(ExtractorError):
         ie._real_extract(SCENE_URL)
+
+
+def test_flaresolverr_fallback(monkeypatch):
+    ie = plugin.BoyFriendTVIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    page = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    seen = {}
+
+    def blocked(*args, **kwargs):
+        raise RuntimeError("HTTP Error 403: Forbidden")
+
+    def solved(url, proxy=None):
+        seen["url"] = url
+        seen["proxy"] = proxy
+        return page
+
+    monkeypatch.setattr(ie, "_download_webpage", blocked)
+    monkeypatch.setattr(plugin, "_flaresolverr_page", solved)
+    monkeypatch.setattr(ie, "_solver_proxy", lambda: "http://proxy:3128")
+
+    info = ie._real_extract(SCENE_URL)
+
+    assert info["title"] == "Stripped and Fucked raw by a Muscle cop"
+    assert seen == {"url": SCENE_URL, "proxy": "http://proxy:3128"}
