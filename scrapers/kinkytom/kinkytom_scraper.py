@@ -835,8 +835,17 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _index_entries(_index_url, _timeout, limit, kind):
+    """Return the latest scenes from the site's updates feed."""
+    if kind not in {"scene", "auto", "all"}:
+        return []
+    scenes = _scene_cards(http_text(f"{BASE}/updates"), limit=limit or 20)
+    return [{"url": scene["url"], "title": scene["title"]} for scene in scenes]
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    _index_result = run_index_cli(
+        argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603

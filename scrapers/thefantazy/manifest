@@ -2,6 +2,7 @@ id: thefantazy
 name: TheFantazy
 metadata:
   description: Scene metadata for thefantazy.com (Next.js JSON-LD + media API).
+  index_url: https://thefantazy.com/latest
   performer_urls: []
   scene_urls:
   - thefantazy.com/video/

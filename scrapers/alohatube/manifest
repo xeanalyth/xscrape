@@ -2,6 +2,7 @@ id: alohatube
 name: Aloha Tube
 metadata:
   description: Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).
+  index_url: https://alohatube.com/latest-updates
   scene_urls:
   - alohatube.com/ktm/view.cgi
 # First 8 characters of SHA-256(alohatube.yml + alohatube_scraper.py).

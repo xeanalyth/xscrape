@@ -38,7 +38,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
-from xscrape_common.index import run_index_cli
+from xscrape_common.index import kvs_index_entries, run_index_cli
 
 BASE = "https://fuxxx.com"
 USER_AGENT = (
@@ -744,8 +744,14 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _index_entries(_index_url, _timeout, limit, kind):
+    """Return the latest scenes from the site's KVS JSON listing API."""
+    return kvs_index_entries(http_json, lambda video: _slug_url(video), BASE, limit, kind)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    _index_result = run_index_cli(
+        argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option

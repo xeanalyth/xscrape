@@ -69,6 +69,9 @@ _CODE_TITLE_MARKERS = (
     "(function", "=>", "document.", "window.", "var ", "const ", "let ",
     "function(", "try{", "catch{",
 )
+_GENERIC_TITLE_MARKERS = (
+    "advertisement", "this is an ad", "sponsored", "placeholder",
+)
 # Path segments used by listing/navigation pages.  These are filtered for
 # scene index pages so a broad package URL pattern such as "xhamster" does not
 # turn the site menu into fake scenes.  Performer/group lookups keep them.
@@ -314,6 +317,8 @@ def _anchor_title(anchor: Dict[str, Any]) -> str:
         if candidate and not _is_badge(candidate)
         and not _looks_like_code(candidate)
         and candidate.lower() not in _GENERIC_TITLES
+        and not any(marker in candidate.lower()
+                    for marker in _GENERIC_TITLE_MARKERS)
         and re.search(r"[A-Za-z]", candidate)
     ]
     if usable:
@@ -659,6 +664,44 @@ def _fetch_url(url: str, timeout: float) -> str:
 def fetch_index_html(url: str, timeout: float = 20.0) -> str:
     """Fetch an index page, honouring the standard proxy environment."""
     return _fetch_url(url, timeout)
+
+
+def kvs_index_entries(
+    fetch_json: Any,
+    url_builder: Any,
+    base_url: str,
+    limit: Optional[int],
+    kind: str = "scene",
+) -> List[Dict[str, str]]:
+    """Return the latest scenes from a KVS ``videos2`` JSON listing.
+
+    ``fetch_json`` is the site scraper's own JSON helper (so it keeps that
+    site's proxy/cookie handling) and ``url_builder`` turns a video object into
+    the site's canonical scene URL.
+    """
+    if kind not in {"scene", "auto", "all"}:
+        return []
+    count = max(1, min(int(limit or 20), 100))
+    url = (
+        f"{base_url}/api/json/videos2/86400/str/latest-updates/{count}/"
+        "..1.all....json"
+    )
+    data = fetch_json(url)
+    videos = data.get("videos") if isinstance(data, dict) else None
+    if not isinstance(videos, list):
+        return []
+    entries = []
+    seen = set()
+    for video in videos:
+        if not isinstance(video, dict):
+            continue
+        scene_url = str(url_builder(video) or "").strip()
+        title = str(video.get("title") or "").strip()
+        if not scene_url or not title or scene_url in seen:
+            continue
+        seen.add(scene_url)
+        entries.append({"url": scene_url, "title": title})
+    return entries
 
 
 def _site_hint(argv: Sequence[str]) -> Optional[str]:

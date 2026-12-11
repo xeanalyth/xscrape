@@ -2,6 +2,7 @@ id: PornoLab
 name: PornoLab
 metadata:
   description: Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).
+  index_url: https://pornolab.net/forum/
   scene_urls:
   - pornolab.net/forum/viewtopic.php?t=
   group_urls:

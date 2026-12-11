@@ -10,9 +10,9 @@ metadata:
   - keporn.com/video/
   - f1.keporn.com/videos/
   - keporn.com/embed/
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 6a7edba2dfa62ae444a2348ce1b083e126133d56c787501bae990683c234689c
+version: "20261211.095733"
+date: "2026-12-11 09:57:33"
+content_hash: 149d030000d68a8862459168721351b337512237a6ff6683de885dbcd3246c7f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

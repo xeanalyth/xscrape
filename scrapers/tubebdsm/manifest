@@ -2,6 +2,7 @@ id: tubebdsm
 name: Tube BDSM
 metadata:
   description: Scene and performer metadata for the tubebdsm.com aggregator.
+  index_url: https://tubebdsm.com/new
   performer_urls:
   - tubebdsm.com/pornstar/
   scene_urls:

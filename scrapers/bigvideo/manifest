@@ -2,6 +2,7 @@ id: bigvideo
 name: BigVideo
 metadata:
   description: Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).
+  index_url: https://bigvideo.net/best
   scene_urls:
   - bigvideo.net/video-
   - bigvideo.net/embed/

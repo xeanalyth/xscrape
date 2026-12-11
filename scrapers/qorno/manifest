@@ -2,6 +2,7 @@ id: qorno
 name: Qorno
 metadata:
   description: Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware).
+  index_url: https://qorno.com/new
   performer_urls:
   - qorno.com/pornstar/
   scene_urls:

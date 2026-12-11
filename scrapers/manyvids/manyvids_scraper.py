@@ -501,8 +501,19 @@ def _stash_result(value):
     return value
 
 
+def _index_entries(_index_url, _timeout, limit, kind):
+    """Return current storefront results from a broad search term."""
+    if kind not in {"scene", "auto", "all"}:
+        return []
+    return [
+        {"url": scene["url"], "title": scene["title"]}
+        for scene in search_scenes("sex", limit=limit or 20)
+    ]
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    _index_result = run_index_cli(
+        argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:
         return _index_result
     global _proxy_override

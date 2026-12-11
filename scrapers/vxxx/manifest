@@ -8,9 +8,9 @@ metadata:
   - vxxx.com/video-
   - vxxx.com/videos/
   - vxxx.com/embed/
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: eb700104e197d600d69c3921a3be649c628879b0804d3bad3bd84cc02751bbfe
+version: "20261211.095733"
+date: "2026-12-11 09:57:33"
+content_hash: 7193e6e6c6a1d6816e9f9d0f58d52023c68ff935be8ab27e06218584a43d819e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

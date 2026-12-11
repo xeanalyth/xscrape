@@ -2,6 +2,7 @@ id: Mofos
 name: Mofos
 metadata:
   description: Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API.
+  index_url: https://www.mofos.com/scenes
   gallery_urls:
   - hesgotrizz.com/scene/
   - iknowthatgirl.com/scene/

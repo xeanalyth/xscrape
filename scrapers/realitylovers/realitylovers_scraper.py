@@ -837,8 +837,21 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _index_entries(_index_url, _timeout, limit, kind):
+    """Return current scenes from the network's search API."""
+    if kind not in {"scene", "auto", "all"}:
+        return []
+    entries = []
+    for scene in scene_search("sex", limit=limit or 20):
+        urls = scene.get("urls") or []
+        if urls:
+            entries.append({"url": urls[0], "title": scene["title"]})
+    return entries
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    _index_result = run_index_cli(
+        argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option

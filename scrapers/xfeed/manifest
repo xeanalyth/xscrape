@@ -5,9 +5,9 @@ metadata:
   scene_urls:
   - xfeed.com/video/
 # First 8 characters of SHA-256(xfeed.yml + xfeed_scraper.py).
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 45fefc46d59225afb74eef3ba5ac198a3e3caaef00d854d4b5ec92a167fb628d
+version: "20261211.095733"
+date: "2026-12-11 09:57:33"
+content_hash: e75c348a8d186412015ee6f0f7fd8c2bb9616963e149891067ebcf84833539ab
 requires: []
 # URL of the source index.yml this package is published from.
 source_repository: ""

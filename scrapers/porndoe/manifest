@@ -9,9 +9,9 @@ metadata:
   - porndoe.com/embed/
 # First 8 characters of SHA-256(porndoe.yml + porndoe_scraper.py), so script
 # changes also bump the package version.
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 158f37890b8eb81582fa99f68f76c0f2d2734b37bd8cba1bf22089cac4c9e791
+version: "20261211.095733"
+date: "2026-12-11 09:57:33"
+content_hash: e2124a430b99329fe9c23578eafe323ebce85c336cbe0a90cade411ab3517c49
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

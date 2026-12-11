@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - fuxxx.com/videos/
   - fuxxx.com/embed/
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: e845e2fdd2968d6c35c6b622c737997c0c8019099914926139816b5682888af9
+version: "20261211.095733"
+date: "2026-12-11 09:57:33"
+content_hash: f3a62823ef67c96cf33d59d377021dc8d18b5af0a8db4071accad96a339749da
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

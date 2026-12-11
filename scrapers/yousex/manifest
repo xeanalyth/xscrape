@@ -2,6 +2,7 @@ id: yousex
 name: YouSexMe
 metadata:
   description: Scene metadata for yousex.me (Article JSON-LD and page metadata).
+  index_url: https://yousex.me/best
   scene_urls:
   - yousex.me/id-
 version: "20261211.090115"

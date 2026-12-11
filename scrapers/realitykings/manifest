@@ -2,6 +2,7 @@ id: RealityKings
 name: Reality Kings
 metadata:
   description: Scene, gallery and performer metadata for the Reality Kings network via the Aylo catalogue API.
+  index_url: https://www.realitykings.com/scenes
   gallery_urls:
   - 8thstreetlatinas.com/scene/
   - bignaturals.com/scene/
