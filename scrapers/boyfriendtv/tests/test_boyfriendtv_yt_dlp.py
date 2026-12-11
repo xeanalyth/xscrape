@@ -83,6 +83,40 @@ def test_age_gate(monkeypatch):
         ie._real_extract(SCENE_URL)
 
 
+def test_flaresolverr_session_reuses_established_session(monkeypatch):
+    calls = []
+
+    def fake_post(payload, timeout):
+        calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": [plugin.FLARESOLVERR_SESSION]}
+        if payload["cmd"] == "sessions.create":
+            raise AssertionError("should reuse the existing session")
+        return {"status": "ok"}
+
+    monkeypatch.setattr(plugin, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert plugin._flaresolverr_session() == plugin.FLARESOLVERR_SESSION
+    assert [call["cmd"] for call in calls] == ["sessions.list"]
+
+
+def test_flaresolverr_session_creates_when_missing(monkeypatch):
+    calls = []
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": []}
+        return {"status": "ok"}
+
+    monkeypatch.setattr(plugin, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert plugin._flaresolverr_session() == plugin.FLARESOLVERR_SESSION
+    assert calls == ["sessions.list", "sessions.create"]
+
+
 def test_flaresolverr_fallback(monkeypatch):
     ie = plugin.BoyFriendTVIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     page = (FIXTURES / "scene.html").read_text(encoding="utf-8")

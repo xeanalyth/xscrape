@@ -295,6 +295,14 @@ def _flaresolverr_session(proxy: Optional[str],
     if recreate:
         _flaresolverr_post(
             {"cmd": "sessions.destroy", "session": session}, timeout=15)
+    else:
+        # A session created by the other client (Stash or yt-dlp) is already
+        # warm. Reuse it instead of calling sessions.create, which closes the
+        # browser tab the other request is using.
+        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
+        if (status and str(status.get("status") or "").casefold() == "ok"
+                and session in (status.get("sessions") or [])):
+            return session
     create: Dict[str, Any] = {"cmd": "sessions.create", "session": session}
     solver_proxy = _solver_proxy_config(proxy)
     if solver_proxy:

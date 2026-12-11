@@ -129,6 +129,8 @@ def test_flaresolverr_text_uses_named_session(monkeypatch):
 
     def fake_post(payload, timeout):
         calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": []}
         if payload["cmd"] == "sessions.create":
             return {"status": "ok"}
         return {"status": "ok", "solution": {"response": "page"}}
@@ -137,14 +139,34 @@ def test_flaresolverr_text_uses_named_session(monkeypatch):
     monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
 
     assert bf._flaresolverr_text(SCENE_URL) == "page"
-    assert calls[0]["cmd"] == "sessions.create"
-    assert calls[1]["cmd"] == "request.get"
+    assert [call["cmd"] for call in calls] == [
+        "sessions.list", "sessions.create", "request.get"]
+    assert calls[2]["session"] == bf.FLARESOLVERR_SESSION
+
+
+def test_flaresolverr_text_reuses_established_session(monkeypatch):
+    calls = []
+
+    def fake_post(payload, timeout):
+        calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": [bf.FLARESOLVERR_SESSION]}
+        if payload["cmd"] == "sessions.create":
+            raise AssertionError("should reuse the existing session")
+        return {"status": "ok", "solution": {"response": "page"}}
+
+    monkeypatch.setattr(bf, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert bf._flaresolverr_text(SCENE_URL) == "page"
+    assert [call["cmd"] for call in calls] == ["sessions.list", "request.get"]
     assert calls[1]["session"] == bf.FLARESOLVERR_SESSION
 
 
 def test_flaresolverr_text_recreates_dead_session(monkeypatch):
     calls = []
     responses = [
+        {"status": "ok", "sessions": []},
         {"status": "ok"},
         {"status": "error", "message": "invalid session id"},
         {"status": "ok"},
@@ -160,8 +182,8 @@ def test_flaresolverr_text_recreates_dead_session(monkeypatch):
     monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
 
     assert bf._flaresolverr_text(SCENE_URL) == "recovered"
-    assert calls == ["sessions.create", "request.get", "sessions.destroy",
-                     "sessions.create", "request.get"]
+    assert calls == ["sessions.list", "sessions.create", "request.get",
+                     "sessions.destroy", "sessions.create", "request.get"]
 
 
 def test_tags_ignore_see_more_links():

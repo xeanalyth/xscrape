@@ -97,6 +97,13 @@ def _flaresolverr_session(proxy=None, recreate=False):
     if recreate:
         _flaresolverr_post(
             {"cmd": "sessions.destroy", "session": session}, timeout=15)
+    else:
+        # Stash and the downloader share this named session. Reuse the live
+        # one rather than recreating it under the other client's request.
+        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
+        if (status and str(status.get("status") or "").casefold() == "ok"
+                and session in (status.get("sessions") or [])):
+            return session
     create = {"cmd": "sessions.create", "session": session}
     solver_proxy = _solver_proxy_config(proxy)
     if solver_proxy:
