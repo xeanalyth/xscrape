@@ -13,10 +13,10 @@ import re
 from typing import Any, Iterable, List
 
 ACRONYM_TAGS = {
-    "a2m", "atm", "bbc", "bbg", "bbw", "bdsm", "bgg", "bj", "bwc", "cd", "cfnm",
-    "cmnf", "dilf", "dp", "dvp", "ffm", "fmm", "gfe", "ggg", "gilf", "hd",
-    "hq", "milf", "mmf", "pov", "pse", "ts", "tsr", "uhd", "vr", "4k", "8k",
-    "60fps",
+    "a2m", "atm", "bbc", "bbg", "bbw", "bdsm", "bgg", "bj", "bts", "bwc", "cd",
+    "cfnm", "cmnf", "dilf", "dp", "dvp", "ffm", "fmm", "gfe", "ggg", "gilf",
+    "hd", "hq", "milf", "mmf", "pov", "pse", "ts", "tsr", "uhd", "vr", "4k",
+    "8k", "60fps",
 }
 
 # Acronyms that also stay uppercase when glued to another word, for example

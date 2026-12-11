@@ -18,6 +18,7 @@ def test_normalise_tag_name_title_cases_and_preserves_acronyms():
     assert tags.normalise_tag_name("pov") == "POV"
     assert tags.normalise_tag_name("pov blowjob") == "POV Blowjob"
     assert tags.normalise_tag_name("bbc") == "BBC"
+    assert tags.normalise_tag_name("bts") == "BTS"
     assert tags.normalise_tag_name("cheating with bbc") == "Cheating With BBC"
     assert tags.normalise_tag_name("milf") == "MILF"
     assert tags.normalise_tag_name("  Teen   ") == "Teen"
