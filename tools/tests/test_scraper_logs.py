@@ -1,4 +1,4 @@
-"""Tests for the Stash/getdown scraper log collector."""
+"""Tests for the Stash/downloader scraper log collector."""
 
 import pathlib
 import sys
@@ -175,3 +175,19 @@ def test_code_fingerprint_tracks_source_content(monkeypatch, tmp_path):
 
 def test_code_fingerprint_is_stable():
     assert scraper_logs._code_fingerprint() == scraper_logs._code_fingerprint()
+
+
+def test_downloader_errors_are_classified():
+    event = scraper_logs.classify_downloader(
+        "[2026-12-09 21:49:00] [ERROR] stash scene failed")
+
+    assert event is not None
+    assert event["source"] == "downloader"
+    assert event["level"] == "error"
+    assert event["kind"] == "downloader_error"
+
+
+def test_downloader_log_is_optional(monkeypatch):
+    monkeypatch.setattr(scraper_logs, "DOWNLOADER_LOG", None)
+
+    assert scraper_logs.follow_downloader() is None

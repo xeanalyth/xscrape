@@ -26,6 +26,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,14 +42,33 @@ try:
 except ImportError:  # pragma: no cover - host Python has PyYAML
     yaml = None
 
+from local_env import load_local_env
+
+load_local_env()
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_GRAPHQL = os.environ.get(
     "STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 DEFAULT_TARGETS = ROOT / "tools" / "live_targets.toml"
 DEFAULT_OUTPUT = ROOT / "logs" / "live-tests"
-YTDLP = pathlib.Path("/home/jared/getdown/.venv/bin/yt-dlp")
-GETDOWN_CONFIG = pathlib.Path("/home/jared/getdown/yt-dlp.conf")
+
+
+def _default_ytdlp() -> pathlib.Path:
+    configured = os.environ.get("XSCRAPE_YTDLP_BIN")
+    if configured:
+        return pathlib.Path(configured).expanduser()
+    found = shutil.which("yt-dlp")
+    return pathlib.Path(found or "yt-dlp")
+
+
+def _default_ytdlp_config() -> pathlib.Path | None:
+    configured = os.environ.get("XSCRAPE_YTDLP_CONFIG")
+    return pathlib.Path(configured).expanduser() if configured else None
+
+
+YTDLP = _default_ytdlp()
+YTDLP_CONFIG = _default_ytdlp_config()
 # Keep the harness on the working-tree plugins only. Without an isolated
 # XDG_CONFIG_HOME, yt-dlp also loads ~/.config/yt-dlp/plugins and an older
 # installed copy can shadow the repo extractor under test.
@@ -847,8 +867,10 @@ def ytdlp_proxy() -> Optional[str]:
         value = os.environ.get(name)
         if value:
             return value
+    if YTDLP_CONFIG is None:
+        return None
     try:
-        text = GETDOWN_CONFIG.read_text(encoding="utf-8")
+        text = YTDLP_CONFIG.read_text(encoding="utf-8")
     except OSError:
         return None
     match = re.search(r'--proxy\s+"([^"]+)"', text)

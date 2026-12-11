@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Install every scraper package into getdown (yt-dlp plugins) and Stash
-# (script/XPath scrapers), then reload Stash's scraper index.
+# Install every scraper package into Stash (script/XPath scrapers) and sync
+# every yt-dlp extractor plugin, then reload Stash's scraper index.
 #
-# yt-dlp plugins are merged into one <GETDOWN_PLUGINS>/xscrape/yt_dlp_plugins
-# package by tools/install_ytdlp_plugins.py, which also removes the per-site
-# plugin directories left by earlier installs.
+# yt-dlp plugins are merged into one
+# <yt-dlp plugin dir>/xscrape/yt_dlp_plugins package by
+# tools/install_ytdlp_plugins.py, which also removes the per-site plugin
+# directories left by earlier installs.
 #
 # Each package installs its <site>.yml; any other installed YAML variant is
 # removed so Stash never sees two scrapers declaring the same URLs. kvs keeps
@@ -19,19 +20,16 @@
 # Package sources are discovered under scrapers/ (manifest-driven), matching
 # the community scrapers-repo-template layout. Installed paths do not change.
 #
-# getdown loads yt-dlp plugins once at daemon startup, so the running process
-# keeps using the previous plugin code after a sync. At the end the daemon is
-# asked to reload through its HTTP API (which re-execs in place and requeues
-# active downloads); a systemd restart is the fallback. Set GETDOWN_RESTART=0
-# to skip both.
+# yt-dlp plugins install into the standard user directory by default. A
+# custom target can be supplied through .env.dev (gitignored) as
+# XSCRAPE_YTDLP_PLUGIN_DIR; the file is optional, so public checkouts need no
+# host-specific settings. Reloading a long-running local daemon after a sync
+# is a separate local-only step.
 #
 # Overridable paths:
 # Package sources live under scrapers/ (manifest-driven).
 #
-#   GETDOWN_PLUGINS           default /home/jared/getdown/plugins
-#   GETDOWN_SERVICE           default getdown
-#   GETDOWN_RELOAD_URL        default http://127.0.0.1:7093/api/reload-plugins
-#   GETDOWN_RESTART           default 1
+#   XSCRAPE_YTDLP_PLUGIN_DIR  default ~/.config/yt-dlp/plugins
 #   STASH_SCRAPERS            default /data/stash/config/scrapers/xscrape
 #   STASH_GRAPHQL_URL         default http://10.10.10.6:9999/graphql
 #   STASH_CONTAINER           default stash
@@ -39,11 +37,17 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# Local-only settings (proxy, plugin paths). Optional.
+if [ -f "$ROOT/.env.dev" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT/.env.dev"
+  set +a
+fi
+
 PACKAGES="$ROOT/scrapers"
-GETDOWN_PLUGINS="${GETDOWN_PLUGINS:-/home/jared/getdown/plugins}"
-GETDOWN_SERVICE="${GETDOWN_SERVICE:-getdown}"
-GETDOWN_RELOAD_URL="${GETDOWN_RELOAD_URL:-http://127.0.0.1:7093/api/reload-plugins}"
-GETDOWN_RESTART="${GETDOWN_RESTART:-1}"
+YTDLP_PLUGIN_DIR="${XSCRAPE_YTDLP_PLUGIN_DIR:-$HOME/.config/yt-dlp/plugins}"
 STASH_SCRAPERS="${STASH_SCRAPERS:-/data/stash/config/scrapers/xscrape}"
 STASH_GRAPHQL_URL="${STASH_GRAPHQL_URL:-http://10.10.10.6:9999/graphql}"
 STASH_CONTAINER="${STASH_CONTAINER:-stash}"
@@ -51,7 +55,6 @@ STASH_CONTAINER_SCRAPERS="${STASH_CONTAINER_SCRAPERS:-/root/.stash/scrapers/xscr
 
 installed=0
 skipped=0
-plugins_changed=0
 
 # Overwrite an existing file in place (the Stash directories are root-owned but
 # the deployed files themselves are writable by jared).  Fall back to `install`
@@ -115,19 +118,6 @@ put_tree() {
     mkdir -p "$STASH_CONTAINER_SCRAPERS/$rel" >/dev/null 2>&1 || return 1
   docker cp "$src/." \
     "$STASH_CONTAINER:$STASH_CONTAINER_SCRAPERS/$rel" >/dev/null 2>&1
-}
-
-# Hash the installed yt-dlp plugin tree (contents, deletions included) so the
-# getdown reload below only runs when something actually changed.
-plugins_hash() {
-  local root=$1
-  [ -d "$root" ] || return 0
-  command -v sha256sum >/dev/null 2>&1 || return 0
-  ( cd "$root" \
-      && find . -type f ! -path '*/__pycache__/*' ! -name '*.pyc' \
-           ! -name '*.pyo' ! -name '*.swp' -print0 2>/dev/null \
-      | sort -z | xargs -0r sha256sum ) 2>/dev/null \
-    | sha256sum | cut -d' ' -f1
 }
 
 for src in "$PACKAGES"/*/; do
@@ -263,15 +253,9 @@ done
 # package's extractors into one xscrape/yt_dlp_plugins package instead of one
 # directory per site; the installer also prunes the per-site directories left
 # by earlier versions of this script.
-plugins_before="$(plugins_hash "$GETDOWN_PLUGINS")"
-if python3 "$ROOT/tools/install_ytdlp_plugins.py" \
-    --getdown "$GETDOWN_PLUGINS" --no-user --no-reload; then
-  plugins_after="$(plugins_hash "$GETDOWN_PLUGINS")"
-  if [ "$plugins_before" != "$plugins_after" ]; then
-    plugins_changed=1
-  fi
-else
-  echo "getdown: yt-dlp plugin install failed (see above)" >&2
+if ! python3 "$ROOT/tools/install_ytdlp_plugins.py" \
+    --target "$YTDLP_PLUGIN_DIR" --no-user; then
+  echo "yt-dlp: plugin install failed (see above)" >&2
 fi
 
 if command -v curl >/dev/null 2>&1; then
@@ -282,50 +266,6 @@ if command -v curl >/dev/null 2>&1; then
   echo "Stash scraper index reloaded."
 else
   echo "curl not found; reload Stash scrapers manually." >&2
-fi
-
-# getdown caches imported plugin modules for the life of the process, so a
-# freshly synced extractor is ignored until the daemon restarts. Do it here so
-# a redeploy never leaves getdown running the previous plugin code.
-if [ "$GETDOWN_RESTART" = "1" ]; then
-  if [ "$plugins_changed" -eq 0 ]; then
-    echo "getdown: no plugin changes; not reloading."
-  else
-    reloaded=0
-    if command -v curl >/dev/null 2>&1; then
-      # getdown re-execs itself and requeues active downloads, so no sudo or
-      # systemd restart is needed. Honour the ingest token when configured.
-      reload_auth=()
-      if [ -n "${GETDOWN_INGEST_TOKEN:-}" ]; then
-        reload_auth=(-H "X-API-Key: $GETDOWN_INGEST_TOKEN")
-      fi
-      # getdown's in-place re-exec can leave stale inherited listener sockets,
-      # so a request may time out even though the endpoint is up. Retry briefly.
-      attempt=0
-      while [ "$attempt" -lt 3 ]; do
-        if curl -fsS --noproxy '*' --max-time 5 "${reload_auth[@]}" \
-            -X POST "$GETDOWN_RELOAD_URL" >/dev/null 2>&1; then
-          echo "getdown: plugin reload requested; active downloads will be requeued."
-          reloaded=1
-          break
-        fi
-        attempt=$((attempt + 1))
-        sleep 1
-      done
-    fi
-    if [ "$reloaded" -eq 0 ] && command -v systemctl >/dev/null 2>&1; then
-      if [ "$(systemctl is-active "$GETDOWN_SERVICE" 2>/dev/null || true)" = "active" ]; then
-        echo "Restarting $GETDOWN_SERVICE to load the synced yt-dlp plugins..."
-        if systemctl --no-ask-password try-restart "$GETDOWN_SERVICE" 2>/dev/null; then
-          echo "$GETDOWN_SERVICE restarted."
-          reloaded=1
-        fi
-      fi
-    fi
-    if [ "$reloaded" -eq 0 ]; then
-      echo "Could not reload $GETDOWN_SERVICE; POST $GETDOWN_RELOAD_URL or run 'sudo systemctl restart $GETDOWN_SERVICE'." >&2
-    fi
-  fi
 fi
 
 echo "Installed $installed package(s); skipped $skipped."

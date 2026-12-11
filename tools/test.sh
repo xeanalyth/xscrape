@@ -5,14 +5,21 @@
 #   tools/test.sh [pytest args...]
 #
 # Selection order:
-#   1. $XSCRAPE_TEST_PYTHON
-#   2. the getdown virtualenv (the host's only complete dev environment)
-#   3. python3, if pytest is importable
-#   4. `uv run --no-project --with ...` as a last resort
+#   1. $XSCRAPE_TEST_PYTHON (also read from the gitignored .env.dev)
+#   2. python3, if pytest is importable
+#   3. `uv run --no-project --with ...` as a last resort
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+
+# Optional local-only settings, including XSCRAPE_TEST_PYTHON.
+if [[ -f "$ROOT/.env.dev" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env.dev"
+  set +a
+fi
 
 has_pytest() {
   "$1" -c 'import pytest' >/dev/null 2>&1
@@ -20,9 +27,6 @@ has_pytest() {
 
 if [[ -n "${XSCRAPE_TEST_PYTHON:-}" ]]; then
   python="$XSCRAPE_TEST_PYTHON"
-elif [[ -x /home/jared/getdown/.venv/bin/python ]] \
-    && has_pytest /home/jared/getdown/.venv/bin/python; then
-  python=/home/jared/getdown/.venv/bin/python
 elif command -v python3 >/dev/null && has_pytest python3; then
   python=python3
 else

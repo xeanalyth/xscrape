@@ -6,6 +6,15 @@ daemon names or deep links to adult-site pages.
 
 ## Unreleased
 
+- Host integration for a local yt-dlp daemon is now configured in the
+  gitignored `.env.dev` and applied by local-only scripts rather than by the
+  public installers. `install-scrapers.sh` and
+  `tools/install_ytdlp_plugins.py` install into the standard user plugin
+  directory by default (or an explicit `--target`/`XSCRAPE_YTDLP_PLUGIN_DIR`),
+  and the daemon reload step has been removed from public code. The downloader
+  log path and yt-dlp binary/config used by triage tools are likewise read from
+  the local env file.
+
 - Repository layout now follows the community `scrapers-repo-template`:
   packages (including shared and family packages) live under `scrapers/`, and
   `build_site.sh` builds a GitHub Pages artifact with a template-style

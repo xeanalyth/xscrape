@@ -165,8 +165,9 @@ paywalled".
   version is raised.
 - Test dependencies are `pytest`, `PyYAML`, `requests`, `lxml`, `curl_cffi`,
   `fastbencode` and `yt-dlp`.
-- `.env.dev` holds local development tokens/fixtures. It is gitignored; never
-  commit real values. Use `.env.example` as the template.
+- `.env.dev` holds local development tokens/fixtures and optional host
+  integration settings. It is gitignored; never commit real values. Use
+  `.env.example` as the template.
 
 ## Deploying development builds
 
@@ -184,22 +185,21 @@ no_proxy="$NO_PROXY" ./install-scrapers.sh
 ```
 
 `install-scrapers.sh` installs **all** packages (there is no per-site filter)
-and performs four steps:
+and performs three steps:
 
-1. Merges every package's `yt_dlp_plugins/` into one local yt-dlp daemon plugin
-   package (`xscrape/yt_dlp_plugins`) and removes the per-site plugin
-   directories left by earlier installs (excluding `__pycache__` and `*.swp`).
-   The exact path and variable name are in `docs/LOCAL-ENVIRONMENT.md`.
+1. Merges every package's `yt_dlp_plugins/` into one plugin package
+   (`xscrape/yt_dlp_plugins`) in the target plugin directory and removes the
+   per-site plugin directories left by earlier installs (excluding
+   `__pycache__` and `*.swp`). The target is the standard user directory, or
+   `XSCRAPE_YTDLP_PLUGIN_DIR` from the gitignored local env file when set.
 2. Copies the Stash YAML, `*_scraper.py`, README (if already present), and the
    `manifest` into `/data/stash/config/scrapers/xscrape/<site>/`. For
    `_xscrape_shared`, the `xscrape_common/` subtree is synced as well.
 3. Calls `mutation { reloadScrapers }` on the Stash GraphQL endpoint.
-4. Reloads the local yt-dlp plugin daemon, if one is running, through its plugin
-   reload API. The daemon imports plugins once at startup, so without a reload
-   it keeps running the previous code even though the files on disk are new.
-   The reload is best-effort: it falls back to a systemd restart when the API is
-   unavailable, and can be skipped with an environment variable. See
-   `docs/LOCAL-ENVIRONMENT.md` for the endpoint, variables and fallback.
+
+Reloading a long-running local daemon after a plugin sync is deliberately not
+part of this script. Hosts that need it use a local-only post-install step, so
+public checkouts have no daemon-specific behaviour.
 
 The script skips `.*`, `__pycache__`, `*-legacy` and `torrent`.
 `kvs` is special-cased to sync every YAML in that package. Other packages use
@@ -221,6 +221,7 @@ Overridable variables:
 
 | Variable | Default |
 | --- | --- |
+| `XSCRAPE_YTDLP_PLUGIN_DIR` | `~/.config/yt-dlp/plugins` |
 | `STASH_SCRAPERS` | `/data/stash/config/scrapers/xscrape` |
 | `STASH_GRAPHQL_URL` | `http://10.10.10.6:9999/graphql` |
 | `STASH_CONTAINER` | `stash` |
@@ -263,18 +264,20 @@ endpoint.
 
 ### yt-dlp plugins
 
-`install-scrapers.sh` syncs yt-dlp plugins only to the local daemon tree. To
-install them into the standard user yt-dlp plugin directory as well:
+`install-scrapers.sh` syncs yt-dlp plugins into the standard user plugin
+directory, or into `XSCRAPE_YTDLP_PLUGIN_DIR` when the gitignored local env
+file sets one. To install them without touching Stash:
 
 ```sh
 python3 tools/install_ytdlp_plugins.py
 ```
 
-The standard target is one merged plugin package,
+The default target is one merged plugin package,
 `~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`, built from every package's
-`yt_dlp_plugins/` tree; the local daemon target is documented in
-`docs/LOCAL-ENVIRONMENT.md`. The installer also removes the per-site
-`<package>/yt_dlp_plugins` directories that earlier versions created.
+`yt_dlp_plugins/` tree. Pass `--target` to install somewhere else. The
+installer also removes the per-site `<package>/yt_dlp_plugins` directories that
+earlier versions created. Reloading a long-running daemon is a local-only step,
+not part of the public installer.
 
 ### Container runtime dependencies
 

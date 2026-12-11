@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .state/
 logs/
+.local/
 .community-backup/
 .env
 .env.*

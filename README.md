@@ -40,10 +40,9 @@ python3 tools/install_ytdlp_plugins.py
 ```
 
 This merges every extractor into one yt-dlp plugin package,
-`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; a configured local daemon
-tree is synced too when one is present (see the local-only environment notes).
-Re-running it also removes the per-site plugin directories left by older
-installs. Every plugin is optional: yt-dlp falls back to its bundled
+`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--target` to install
+somewhere else. Re-running it also removes the per-site plugin directories left
+by older installs. Every plugin is optional: yt-dlp falls back to its bundled
 extractors when a plugin is absent.
 
 ### What is supported where
@@ -140,12 +139,11 @@ no_proxy="$NO_PROXY" ./install-scrapers.sh
 ```
 
 This syncs yt-dlp plugins, copies every package into Stash's scraper directory,
-reloads the scraper index, and reloads the local yt-dlp plugin daemon if one is
-running. `./stash-container-setup.sh` reinstalls container runtime dependencies
-(`curl`, `curl_cffi`) after a Stash image update, and `./install-plugins.sh`
-deploys the Stash UI/backend plugins.
+and reloads the scraper index. `./stash-container-setup.sh` reinstalls
+container runtime dependencies (`curl`, `curl_cffi`) after a Stash image update,
+and `./install-plugins.sh` deploys the Stash UI/backend plugins.
 
-The machine-specific paths and daemon endpoints are documented in
+Host-specific paths and any local daemon integration are documented in
 `docs/LOCAL-ENVIRONMENT.md`, which is gitignored.
 
 ### Adding or adopting a site

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Collect scraper-related log output from Stash and getdown.
+"""Collect scraper-related log output from Stash and a local downloader daemon.
 
 Stash already logs every scraper invocation, script stderr and HTTP error to
-its container stdout/stderr.  getdown logs its own Stash/finalizer activity to
-``downloader.log``.  This collector tails both and writes:
+its container stdout/stderr.  A local downloader daemon logs its own
+Stash/finalizer activity to a file configured with ``XSCRAPE_DOWNLOADER_LOG``
+in the gitignored ``.env.dev``.  This collector tails both and writes:
 
 * ``logs/events-YYYY-MM-DD.jsonl`` - one structured JSON object per event
 * ``logs/errors-YYYY-MM-DD.log`` - human-readable warnings/errors
@@ -31,6 +32,10 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from local_env import load_local_env, get as env_get
+
+load_local_env()
+
 ROOT = Path(__file__).resolve().parents[1]
 CODE_FILE = Path(__file__).resolve()
 LOG_DIR = Path(os.environ.get("SCRAPER_LOG_DIR", ROOT / "logs"))
@@ -38,8 +43,9 @@ STATE_FILE = LOG_DIR / "collector-state.json"
 PID_FILE = LOG_DIR / "collector.pid"
 CODE_FINGERPRINT_FILE = LOG_DIR / "collector.code"
 STATUS_FILE = LOG_DIR / "scraper-status.json"
-GETDOWN_LOG = Path(
-    os.environ.get("GETDOWN_LOG", "/home/jared/getdown/logs/downloader.log")
+_downloader_log = env_get("XSCRAPE_DOWNLOADER_LOG")
+DOWNLOADER_LOG: Optional[Path] = (
+    Path(_downloader_log).expanduser() if _downloader_log else None
 )
 STASH_CONTAINER = os.environ.get("STASH_CONTAINER", "stash")
 RETENTION_DAYS = int(os.environ.get("SCRAPER_LOG_RETENTION_DAYS", "21"))
@@ -48,7 +54,7 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 STASH_RE = re.compile(
     r"^(?P<level>DEBU|INFO|WARN|ERRO|FATA)\[(?P<ts>[^\]]+)\]\s*(?P<msg>.*)$"
 )
-GETDOWN_RE = re.compile(
+DOWNLOADER_RE = re.compile(
     r"^\[(?P<ts>[^\]]+)\]\s+\[(?P<level>[A-Z]+)\]\s*(?P<msg>.*)$"
 )
 SCRAPE_TAG_RE = re.compile(r"\[Scrape\s*/\s*([^\]]+)\]")
@@ -75,7 +81,7 @@ STASH_LEVELS = {
     "ERRO": "error",
     "FATA": "fatal",
 }
-GETDOWN_LEVELS = {
+DOWNLOADER_LEVELS = {
     "DEBUG": "debug",
     "INFO": "info",
     "WARNING": "warning",
@@ -335,14 +341,14 @@ def classify_stash(line: str) -> Optional[Dict[str, Any]]:
     return _event("stash", text, level, message, match.group("ts"), scraper, kind)
 
 
-def classify_getdown(line: str) -> Optional[Dict[str, Any]]:
+def classify_downloader(line: str) -> Optional[Dict[str, Any]]:
     text = _clean(line)
     if not text:
         return None
-    match = GETDOWN_RE.match(text)
+    match = DOWNLOADER_RE.match(text)
     if not match:
         return None
-    level = GETDOWN_LEVELS.get(match.group("level"), match.group("level").lower())
+    level = DOWNLOADER_LEVELS.get(match.group("level"), match.group("level").lower())
     message = match.group("msg").strip()
     lower = message.lower()
     scraper = _extract_scraper(text)
@@ -365,7 +371,7 @@ def classify_getdown(line: str) -> Optional[Dict[str, Any]]:
     )
     if not relevant:
         return None
-    return _event("getdown", text, level, message, match.group("ts"), scraper, kind)
+    return _event("downloader", text, level, message, match.group("ts"), scraper, kind)
 
 
 # ---------------------------------------------------------------------------
@@ -536,45 +542,48 @@ def _dirty_to_save() -> None:
     _dirty = True
 
 
-def follow_getdown() -> None:
+def follow_downloader() -> None:
+    if DOWNLOADER_LOG is None:
+        return
     while not _stop.is_set():
         try:
-            stat = GETDOWN_LOG.stat()
+            stat = DOWNLOADER_LOG.stat()
         except OSError:
             _stop.wait(2)
             continue
 
         with _state_lock:
-            inode = _state.get("getdown_inode")
-            offset = int(_state.get("getdown_offset") or 0)
+            inode = _state.get("downloader_inode")
+            offset = int(_state.get("downloader_offset") or 0)
             if inode is None:
-                # First run: only follow new getdown events. The existing log
-                # is still readable directly if historical detail is needed.
+                # First run: only follow new downloader events. The existing
+                # log is still readable directly if historical detail is
+                # needed.
                 inode = stat.st_ino
                 offset = stat.st_size
-                _state["getdown_inode"] = inode
-                _state["getdown_offset"] = offset
+                _state["downloader_inode"] = inode
+                _state["downloader_offset"] = offset
                 _dirty_to_save()
         if inode != stat.st_ino or stat.st_size < offset:
             offset = 0
         try:
-            with GETDOWN_LOG.open("r", encoding="utf-8", errors="replace") as handle:
+            with DOWNLOADER_LOG.open("r", encoding="utf-8", errors="replace") as handle:
                 handle.seek(offset)
                 while not _stop.is_set():
                     line = handle.readline()
                     if line:
                         offset = handle.tell()
-                        event = classify_getdown(line)
+                        event = classify_downloader(line)
                         if event:
                             write_event(event)
                         with _state_lock:
-                            _state["getdown_inode"] = stat.st_ino
-                            _state["getdown_offset"] = offset
+                            _state["downloader_inode"] = stat.st_ino
+                            _state["downloader_offset"] = offset
                             _dirty_to_save()
                         continue
                     time.sleep(1)
                     try:
-                        new_stat = GETDOWN_LOG.stat()
+                        new_stat = DOWNLOADER_LOG.stat()
                     except OSError:
                         break
                     if new_stat.st_ino != stat.st_ino or new_stat.st_size < offset:
@@ -600,8 +609,10 @@ def run_follow(backfill_hours: float) -> int:
 
     threads = [
         threading.Thread(target=follow_stash, args=(backfill_hours,), daemon=True),
-        threading.Thread(target=follow_getdown, daemon=True),
     ]
+    if DOWNLOADER_LOG is not None:
+        threads.append(
+            threading.Thread(target=follow_downloader, daemon=True))
     for thread in threads:
         thread.start()
 
