@@ -33,6 +33,15 @@ def test_parse_video():
     assert scene["image"].endswith("49291410_3.webp")
 
 
+def test_parse_video_falls_back_to_site_for_studio():
+    markup = VIDEO_HTML.replace(
+        '<span>Source:</span>\n'
+        '          <a target="_blank" href="/en/sites/dirty-games/best-now/1/">'
+        'Dirty Games</a>', "")
+    scene = tporn.parse_video(markup, VIDEO_URL)
+    assert scene["studio"] == {"name": "PornL"}
+
+
 def test_parse_scene_list():
     scenes = tporn.parse_scene_list(SEARCH_HTML)
     assert len(scenes) == 2

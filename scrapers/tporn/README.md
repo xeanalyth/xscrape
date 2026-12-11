@@ -12,7 +12,8 @@ thumbnail and embed URL. The actual player is an embed from a partner site
 ## Features
 
 * `sceneByURL`: parses the video page: title, code, details, date, duration,
-  thumbnail, source studio, categories and any performer links.
+  thumbnail, source studio (falling back to the hosting site when the page has
+  no source row), categories and any performer links.
 * `sceneByName` / `sceneByQueryFragment` / `sceneByFragment`: searches TPorn
   and parses result cards. The best match is then read from its video page, so
   filename and title lookups still return tags, performers, studio, date and

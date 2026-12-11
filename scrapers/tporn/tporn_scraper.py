@@ -292,6 +292,13 @@ def _video_details(markup: str) -> Dict[str, Any]:
         markup or "", re.S | re.I)
     if source_match:
         source = _strip_tags(source_match.group(1))
+    if not source:
+        # Some videos have no producer/source row, only the hosting site.
+        site_match = re.search(
+            r"<span>\s*Site:\s*</span>\s*<a\b[^>]*>(.*?)</a>",
+            markup or "", re.S | re.I)
+        if site_match:
+            source = _strip_tags(site_match.group(1))
 
     tags = []
     categories_match = re.search(

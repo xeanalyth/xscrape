@@ -5,6 +5,9 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-12
 
+- **TPorn studio fallback.** Video pages without a `Source:` row now use the
+  hosting `Site:` as the studio instead of leaving it empty, while pages with a
+  producer source still prefer that.
 - **TPorn title lookups return full scene metadata.** `sceneByName`,
   `sceneByFragment` and `sceneByQueryFragment` used to return only the search
   result card, so the best match was applied without tags, performers, studio,
