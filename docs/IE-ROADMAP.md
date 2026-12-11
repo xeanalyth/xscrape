@@ -2,9 +2,10 @@
 
 Research date: 2026-12-03
 
-Status: the quick wins, local overrides, and new-site IEs from this roadmap have
-been implemented. See **Implemented** at the end for the file layout and live
-verification notes.
+Status: the quick wins, local overrides and new-site IEs from this roadmap were
+implemented. It is retained as a decision record: see **Implemented** for the
+file layout and live-verification notes, and **Not built** for the candidates
+that were deliberately skipped.
 
 Scope: which yt-dlp `InfoExtractor` plugins ("IEs") are worth building next for
 this collection. "IE" is yt-dlp's name for a site extractor; it has nothing to do
@@ -12,8 +13,8 @@ with Internet Explorer.
 
 Method:
 
-- yt-dlp `2026.11.23` (the version used by the local downloader), including its
-  built-in extractor list and generic/html5 fallbacks.
+- yt-dlp `2026.11.23` (the version in use at the time), including its built-in
+  extractor list and generic/html5 fallbacks.
 - Public traffic snapshots (Semrush-derived, WebTraffic.cc) for rough priority.
 - Live page/player probes against each candidate, without downloading media.
 
@@ -38,19 +39,17 @@ of future sites per line of code.
 ## Track 1: local overrides (highest traffic impact)
 
 These are not new sites. They are xhamster-style local extractors that take over
-from a built-in extractor that currently returns no formats or a 403 from this
-environment.
+from a built-in extractor that returns no formats or a 403 in some environments.
 
 | Site | Approx. traffic | What happens with stock yt-dlp now | Why an override is worth it |
 | --- | --- | --- | --- |
 | **XVideos** | ~2.6B/mo | Current video page: `No video formats found!`. The page now boots an `HTML5Player`/HLS path instead of the old `setVideoUrl*` keys. | #2 adult site. A local extractor can read the current player payload or mobile page, same approach as the xhamster plugin. |
 | **XNXX** | ~1.16B/mo | Current page: `No video formats found!`. Same player family as XVideos. | #4 adult site, and this repo already has a XNXX Stash scraper, so the metadata side is done. |
 | **SpankBang** | ~500M/mo | Homepage and video pages return `403 Forbidden` to plain HTTP clients. | Needs the same impersonation/fallback treatment as xhamster. High traffic, and the fix is well understood. |
-| **PornHub** | ~4B/mo | Generally works upstream, but is geo/age-gated in many networks. | Only build an override if it actually fails on your IP; otherwise leave it. |
+| **PornHub** | ~4B/mo | Generally works upstream, but is geo/age-gated in many networks. | Only build an override if it actually fails from the deployment's egress; otherwise leave it. |
 
 Suggested order: **XVideos → SpankBang → XNXX**. Verify each against 3–5 current
-URLs before committing; the failures above are real from this host, but may be
-IP-dependent.
+URLs before committing; the failures above may be IP- or environment-dependent.
 
 ## Track 2: new-site IEs
 
@@ -74,7 +73,7 @@ yt-dlp does today with no site extractor.
 | **Tktube** | ~106M/mo | No upstream IE | No | Unknown | Unknown | Skip for now: `tktube.com` did not resolve during research |
 | **Qorno** | ~105–138M/mo | `Unsupported URL` (`myapi.agego.com/noJS`) | No | JS SPA + AgeGo | High | Defer |
 | **Erome** | ~337M/mo | No upstream IE | No | Image/GIF albums, not a video player | Different | Not an IE; different extractor type |
-| **PornDoe** | Mid (tier B) | n/a | No | Custom/HLS; returns 403 to this host | High | Defer |
+| **PornDoe** | Mid (tier B) | n/a | No | Custom/HLS; returns 403 in some environments | High | Defer |
 | **ManyVids / ThisVid / Clips4Sale** | Various | Already supported upstream (or Stash-only for Clips4Sale) | Yes | — | — | No IE needed |
 | **Motherless** | Large | Deliberately unsupported upstream (`KnownLiabilityIE`) | No | — | — | Not worth fighting upstream policy |
 
@@ -197,17 +196,17 @@ New sites:
 | `nuvid/` | `NuvidIE` | player config JSON; direct MP4 qualities on desktop and mobile URLs |
 | `teentuber/` | `TeenTuberIE` | schema.org JSON-LD direct MP4; data-attribute search cards |
 
-Tests: the full repository suite is green (557 tests at the time of writing).
+Tests: the full repository suite is green.
 
 Live verification:
 
 ```bash
-yt-dlp --plugin-dirs /home/jared/xscrape -F '<url>'
+yt-dlp --plugin-dirs . -F '<url>'
 ```
 
 `spankbang` needs `curl_cffi` (`pip install curl_cffi`); without it the plugin
-raises a clear error instead of a bare 403. It was installed in the local
-downloader virtualenv during this work.
+raises a clear error instead of a bare 403. It is installed in the environment
+used for development.
 
 Every package now has both a Stash scraper and a yt-dlp extractor:
 HQPorner, Porn300, PornHat, PornOne, DefineBabe, Aznude, SpankBang, XVideos,
@@ -222,10 +221,9 @@ Not built:
 - FapHouse — paywalled/DRM.
 - MissAV — piracy-heavy; skipped.
 
-SpankBang and PornDoe default to direct egress because the shared SOCKS proxy
-is Cloudflare-blocked; PimpBunny needs the proxy. Run
-`stash-container-setup.sh` after updating the Stash container to restore
-`curl` and `curl_cffi`.
+SpankBang and PornDoe use direct egress in some environments because a shared
+proxy is Cloudflare-blocked; PimpBunny needs the proxy. Re-run the container
+setup script after a Stash container update to restore `curl` and `curl_cffi`.
 
 ## Sources
 
