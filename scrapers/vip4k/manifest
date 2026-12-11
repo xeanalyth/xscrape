@@ -31,9 +31,9 @@ metadata:
   - tutor4k.com/en/videos/
 # First 8 characters of SHA-256(vip4k.yml + vip4k_scraper.py), so script
 # changes also bump the package version.
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 5a494b6ebe8a3598f03318ce230c42a549d8348c8f8a2fc6ad103487a2187451
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 14bba8f9216caf06856ba3225eb51a427f4411aa4c2114bc0fba45856982ed9a
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

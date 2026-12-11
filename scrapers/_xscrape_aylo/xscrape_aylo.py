@@ -44,6 +44,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
+from xscrape_common.index import run_index_cli  # noqa: E402
+
 from AyloAPI.scrape import (  # noqa: E402
     gallery_from_fragment,
     gallery_from_url,
@@ -200,6 +202,12 @@ def stash_result(value: Any) -> Any:
 
 
 def main_for(key: str, argv: Optional[list] = None) -> int:
+    package_dir = Path(__file__).resolve().parents[1] / key
+    _index_result = run_index_cli(
+        argv, Path(__file__).resolve(), package_dir=package_dir)
+    if _index_result is not None:
+        return _index_result
+
     config = get_site(key)
     parser = argparse.ArgumentParser(
         description=f"Scrape {config.name} metadata for Stash script scrapers.")

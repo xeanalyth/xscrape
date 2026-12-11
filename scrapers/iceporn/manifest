@@ -10,9 +10,9 @@ metadata:
   - iceporn.com/embed/
   - iceporn.tv/video/
 # First 8 characters of SHA-256(iceporn.yml + iceporn_scraper.py).
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: d0bf818b6dbf50e185189bb82e5178b5955ca32bd2d7d56fbfb10de15791aa04
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 0b90b11d924bb7f1bd2b5757dbea7f085bedcfcc70e047d97e8832b08735ade3
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

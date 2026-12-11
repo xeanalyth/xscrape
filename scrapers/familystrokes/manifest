@@ -6,9 +6,9 @@ metadata:
   - familystrokes.com/models/
   scene_urls:
   - familystrokes.com/movies/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 77c4e711f84d413e8c2684f1e2344ba81f5273c8fe30cd4cceab7694a1f5e213
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: bf1f656b460f67e4ffd2b0bd657c6f600e3fdf12a7008ccb0f3aab0cdef470a2
 requires: []
 source_repository: ""
 files:

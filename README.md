@@ -128,6 +128,34 @@ shipped code compatible with 3.9 unless the minimum is raised. Test
 dependencies are `pytest`, `PyYAML`, `requests`, `lxml`, `curl_cffi`,
 `fastbencode` and `yt-dlp`.
 
+### Discovering fresh live targets
+
+Every site script has an `--index` option that returns the content links and
+titles found on an index or listing page. It is useful when a live-test target
+has gone stale: run it against the site's home page (or any listing page) and
+pick a current URL from the JSON result.
+
+```bash
+# Infer the home page from the script BASE or manifest URL patterns
+python3 scrapers/<site>/<site>_scraper.py --index
+
+# Use a specific index page and limit the result
+python3 scrapers/<site>/<site>_scraper.py \
+  --index 'https://<site>/<listing-path>' --index-limit 10
+
+# Multi-site packages can select the site YAML to read patterns from
+python3 scrapers/kvs/kvs_scraper.py --index --site <site-key>
+
+# One JSON object per line, or another URL kind
+python3 scrapers/<site>/<site>_scraper.py --index --index-jsonl \
+  --index-kind performer
+```
+
+The result is a JSON array of `{"url": ..., "title": ...}` entries. Patterns
+come from the package's Stash YAML URL lists, with the manifest `metadata`
+values as a fallback. The option honours the standard proxy environment
+variables and never reads Stash stdin.
+
 ### Package and documentation checks
 
 These run in CI and fail on drift:

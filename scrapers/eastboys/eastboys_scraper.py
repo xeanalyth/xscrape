@@ -31,6 +31,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.index import run_index_cli
 
 BASE = "https://www.eastboys.com"
 USER_AGENT = (
@@ -632,6 +633,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    _index_result = run_index_cli(argv, __file__)
+    if _index_result is not None:
+        return _index_result
     global _proxy_override  # noqa: PLW0603
     parser = build_parser()
     args = parser.parse_args(argv)

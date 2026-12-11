@@ -47,6 +47,7 @@ from xscrape_common.names import (
     normalise_performer_name as _normalise_performer_name,
     sanitise_performer_names as _sanitise_performer_names,
 )
+from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 BASE = "https://fakings.com"
@@ -997,6 +998,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    _index_result = run_index_cli(argv, __file__)
+    if _index_result is not None:
+        return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option
     parser = build_parser()
     args = parser.parse_args(argv)

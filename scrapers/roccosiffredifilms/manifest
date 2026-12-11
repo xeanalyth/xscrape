@@ -8,9 +8,9 @@ metadata:
   scene_urls:
   - roccosiffredifilms.com/watch/
   - roccosiffredi.fr/watch/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 6dc24a544179932b086972d84f4c8c190fb1bec014845723681001410e7dae0f
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: beac65cd5fe4376c645f6ccb60adb782cd81d0e3ee3554bb391084bd0d426b53
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -11,9 +11,9 @@ metadata:
   - xnxx.es/video
   - xnxx.gold/video
   - xnxx.com/embedframe/
-version: "20261208.225939"
-date: "2026-12-08 22:59:39"
-content_hash: 9dced2731f1a340066dc1c00a915c8f9f2a076e791e59c2aad36be736300a388
+version: "20261211.090312"
+date: "2026-12-11 09:03:12"
+content_hash: 00cddf5531e43a7b25a953926695ed3838e8d2a1a5875cd538c51e370598f1da
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
@@ -21,3 +21,4 @@ requires: []
 source_repository: ""
 files:
 - xnxx.yml
+- xnxx_scraper.py

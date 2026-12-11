@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - xcavy.com/videos/
   - xcavy.com/embed/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 25fbbe20864a23d4dc5d9c2c0f2b153a79ff232c154024dc07b99975c4ef6f42
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: ff69ea89d6adff03eb5debe8b2863bf3f4897f9ec3e4f4abe19d430e07b1d0a4
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

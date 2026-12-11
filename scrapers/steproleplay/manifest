@@ -6,9 +6,9 @@ metadata:
   - steproleplay.com/models/
   scene_urls:
   - steproleplay.com/videos/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 5a04066be024ce55f5a3ed9658f568130dd9ee72070344c9a7678a3aa5ccb432
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: da25eeb3e8b3afeaf3ffb340f4709c667ab545f69609d8ee4d1747b5ef0a3802
 requires: []
 source_repository: ""
 files:

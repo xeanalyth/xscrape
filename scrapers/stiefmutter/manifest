@@ -8,9 +8,9 @@ metadata:
   - stiefmutter.com/watch/
   - stiefmutter.com/embed/
 # First 8 characters of SHA-256(stiefmutter.yml + stiefmutter_scraper.py).
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 0d6fd651ef10650617e59c056814be9902184a975927b4a2503536b44a8c8081
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 840b35a71b05f16fc99af17e58645209ecfbe2f8ea2713cdda1224009cc8108c
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -15,9 +15,9 @@ metadata:
   - xvideos2.com/video
   - xvideos.red/video
 # First 8 characters of SHA-256(xvideos.yml + xvideos_scraper.py).
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 12a9f47c1683d18819e91b93f69ca218ef1b0538faf3894f395e9eb052e6dca0
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 2efed8bb8bb583bd3ee99d9a1aa78c69c98483c6a48d4e60efdb3c40ad80e986
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

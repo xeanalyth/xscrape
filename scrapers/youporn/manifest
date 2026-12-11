@@ -9,9 +9,9 @@ metadata:
   scrapes:
   - YouPorn
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261210.142557"
-date: "2026-12-10 14:25:57"
-content_hash: 97c7ae802688120813c63d20c5d00e3fb3361f767935d9c1567b5aaef5d30b50
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 8720cb3f25ae104f22929d826c278a75d642513dd6e6f6d418c8363ee2278d0a
 requires: []
 source_repository: ""
 files:

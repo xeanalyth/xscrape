@@ -46,9 +46,9 @@ metadata:
   - trahkino.net/video/
 # First 8 characters of SHA-256() over every file listed below, so changes to
 # any site YAML or the shared script bump the version.
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: c553ac3ffe0dd5b6f86e4af80542478d6bf6c256615a58e0bc0d08dc45178b15
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: a9f69f4175805180780ff9ec2295e7a01a0131f706514072d7e1582f76679b92
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

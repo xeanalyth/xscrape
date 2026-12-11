@@ -6,9 +6,9 @@ metadata:
   - manporn.xxx/models/
   scene_urls:
   - manporn.xxx/videos/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 3e693e30601cc1fd51a9763ac2f33b3ee34f2c7e12d414a418d72182f2b26bde
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 28e2aff95f1f869274e518ba8e2a8e4f6c71ae1ccd6a34415dc3547c28c3aec5
 requires: []
 source_repository: ""
 files:

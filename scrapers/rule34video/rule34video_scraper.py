@@ -39,6 +39,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.cookies import CookieStore
+from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 try:
@@ -842,6 +843,9 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    _index_result = run_index_cli(argv, __file__)
+    if _index_result is not None:
+        return _index_result
     parser = argparse.ArgumentParser(
         description="Scrape Rule34Video metadata for Stash script scrapers.")
     parser.add_argument(

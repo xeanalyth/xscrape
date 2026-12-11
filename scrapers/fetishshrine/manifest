@@ -8,9 +8,9 @@ metadata:
   - fetishshrine.com/videos/
   - fetishshrine.com/embed/
 # First 8 characters of SHA-256(fetishshrine.yml + fetishshrine_scraper.py).
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: dc65e8fbadcce1fd8a8641a76bcf020e3c885efd43eb96afff512b82a76880a9
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 40b401b0c4651dd936152043d8bf5471cd96801786a8ff120d5e2b75182f8c67
 requires: []
 # URL of the source index.yml this package is published from.
 source_repository: ""

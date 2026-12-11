@@ -6,9 +6,9 @@ metadata:
   - beeg.com/
   performer_urls:
   - beeg.com/tag/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 48b0b57a84c025a4ee89eea4c4496a8ff70ee36f619d2ffd68c38a8785313f88
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: ae89b873aaf17d1aaf38a2310113f4afbfe5ed599e4beed118b3aae39bc8b03f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

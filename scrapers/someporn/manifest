@@ -11,9 +11,9 @@ metadata:
   - some.porn/embed/
 # First 8 characters of SHA-256(someporn.yml + someporn_scraper.py), so script
 # changes also bump the package version.
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 149104e7ff3cb9e212f0fdf785e75f37a39aaf73f5bcc9bece9abb9dde47c580
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 5933c00cc42c4601374a69542c68035621938c3357a63d9e539878df7ea85c21
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

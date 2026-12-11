@@ -7,9 +7,9 @@ metadata:
   - bigvideo.net/embed/
   performer_urls:
   - bigvideo.net/star/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: 1babd6b15630aeda96a32feb63e0e83d16f2c17894ff3d5197f68f5d611a98de
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 8c2a9ad3effb41b324c1eb5f2123e235c3593d86a7e349365badece13acc47cc
 requires: []
 source_repository: ""
 files:

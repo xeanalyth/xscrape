@@ -8,9 +8,9 @@ metadata:
   - iafd.com/title.rme/
   group_urls:
   - iafd.com/title.rme/
-version: "20261210.143043"
-date: "2026-12-10 14:30:43"
-content_hash: 83dbfa710a0df371a679c1d64be4680f2cd5a0a085ae68d45034921df39172dc
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: d7a926eb170bc3c8a1aba3d271bd44504583e8658942459d8bd34fe8b27f85d2
 requires: []
 source_repository: ""
 files:

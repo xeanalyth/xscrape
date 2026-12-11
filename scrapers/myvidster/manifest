@@ -6,9 +6,9 @@ metadata:
   - myvidster.com/video/
   - myvidster.com/vsearch/
   - myvidster.com/mobile/video/
-version: "20261210.050652"
-date: "2026-12-10 05:06:52"
-content_hash: b2268d7ab6d808d3c0b4c85306513a0e6801936770a93a562e66c7bc6edcaf39
+version: "20261211.090115"
+date: "2026-12-11 09:01:15"
+content_hash: 9ea6bfe9165cd2037a9c6c7528406883e6d6675db4fafd551d139fcade48a2f9
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

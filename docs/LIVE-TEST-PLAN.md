@@ -132,6 +132,9 @@ When a daily test fails, classify it before changing code:
 - Add a `[packages.<id>]` block to `builder/live_targets.toml` when a package has
   no reliable library target.
 - When a target dies permanently, replace the override with a fresh real URL.
+  Every site script supports `--index [URL]`, which lists the links and titles
+  on the home page (or a given listing page) using the package's URL patterns.
+  Use it to find a current replacement instead of guessing from stale fixtures.
 - When a site changes URL shape, update the manifest patterns and the package
   README/tests first, then the live target.
 - Run the offline suite before deploying changes:

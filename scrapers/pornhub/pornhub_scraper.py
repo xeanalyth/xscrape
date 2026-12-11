@@ -24,6 +24,7 @@ from xscrape_common.tags import (
     normalise_tag_list as _normalise_tag_list,
     normalise_tag_name,
 )
+from xscrape_common.index import run_index_cli
 from py_common import log
 from py_common.deps import ensure_requirements
 from py_common.types import ScrapedPerformer, ScrapedScene, ScrapedStudio
@@ -580,6 +581,9 @@ def stash_action(action: str, payload: dict):
 
 
 def main(argv=None):
+    _index_result = run_index_cli(argv, __file__)
+    if _index_result is not None:
+        return _index_result
     parser = argparse.ArgumentParser(
         description="Scrape Pornhub metadata for Stash script scrapers."
     )
