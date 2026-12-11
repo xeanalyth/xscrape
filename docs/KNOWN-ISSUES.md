@@ -1,0 +1,88 @@
+# Known issues
+
+These are the live-test failures that are caused by the site, the network
+route or an upstream service rather than by an xscrape parser change. They are
+tracked as `known_issue_stash` / `known_issue_ytdlp` entries in
+`builder/live_targets.toml`, so the daily job reports them separately from
+unexpected regressions. Retest an item before treating it as a new regression.
+
+Permanent limitations — paid or member-gated media, and features the site does
+not expose — are recorded in the package manifests and therefore in
+[SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
+
+Last verified: 2026-12-11.
+
+## 12milf — HTTP 429 under repeated runs
+
+`12milf` rate-limits repeated live-test runs with HTTP 429 on both the Stash and
+yt-dlp paths. A single daily run usually passes; back-to-back full runs can hit
+the limit on the search action, and the local downloader can hit it for the
+same scene.
+
+Priority: low (site rate limit).
+
+## xRedWap — egress returns HTTP 503
+
+The configured HTTP proxy returns `CONNECT 503` for the site and a direct
+connection times out, so neither the Stash scraper nor the yt-dlp extractor can
+load a page. The Stash script can surface
+`curl: (22) The requested URL returned error: 503` when the proxy passes the
+error through as a response; that is the same egress failure, not a parse bug.
+The SOCKS5 route also times out.
+
+FlareSolverr fallback is implemented for Cloudflare/403/429/503 responses (and
+for any failure when `XREDWAP_FLARESOLVERR_URL`/`FLARESOLVERR_URL` is set
+explicitly), but it does not help while the solver cannot reach the site
+either. This stays a documented environment limitation until a working route
+exists.
+
+Priority: medium (environment-dependent).
+
+## HQPorner — Cloudflare challenge returns 403
+
+Both the Stash scraper and the yt-dlp extractor receive a Cloudflare
+`Just a moment...` page with HTTP 403. Browser headers do not help and
+`curl_cffi` impersonation still gets the challenge. Both paths retry through
+`FLARESOLVERR_URL` when the direct request is blocked or returns a challenge
+page.
+
+The solver occasionally clears the challenge, but subsequent requests time out
+for 60-120 seconds until the service is restarted. The Stash path uses a
+45-second cap to stay inside Stash's scraper timeout; the yt-dlp path allows
+120 seconds. A recent retest found the solver healthy but the challenge solve
+timing out after 60 seconds, and the Stash path reported that timeout as
+"FlareSolverr is unavailable". Treat this as an anti-bot/egress block, not a
+parser change; retest after a solver restart before filing a regression.
+
+Priority: medium (environment-dependent).
+
+## StepRoleplay — HLS CDN returns 404
+
+Scene metadata scraping works, but the JSON-LD `embedUrl` and the ad-SDK player
+behind it return HTTP 404, so `builder/live_targets.toml` sets
+`skip_ytdlp = true`. The scene page still returns 200. The yt-dlp extractor
+reports the underlying fetch error alongside the failing URL:
+
+```text
+Media manifest is unavailable: https://cdn1.<site>/ts/<hash>/ts.m3u8:
+Failed to download m3u8 information: HTTP Error 404: Not Found
+```
+
+Keep the skip until the CDN serves a manifest again, then remove it and confirm
+the extractor resolves formats.
+
+Priority: low (upstream CDN).
+
+## BoyFriendTV — needs a warm FlareSolverr session
+
+The non-gated proxy clears the age gate, but Cloudflare then challenges the
+request. The first solve takes about 80 seconds, longer than Stash's 60-second
+scraper cap. Subsequent requests reuse the named `boyfriendtv` session and
+return in seconds.
+
+Run the scraper's `--warm <scene url>` mode after a FlareSolverr restart or when
+the clearance expires. A yt-dlp run through the same plugin warms the shared
+session as a side effect. The scraper recreates a dead session once and
+retries.
+
+Priority: medium (anti-bot timing).

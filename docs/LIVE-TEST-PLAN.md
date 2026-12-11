@@ -106,7 +106,8 @@ logs/live-tests/latest -> <latest run>
 `known_issue_ytdlp` for a package. The test still runs; a failure becomes a
 `known` result with the configured reason, so a permanent site limitation does
 not keep the daily job red. If a known issue starts passing, it is reported as
-a pass.
+a pass. The published list and retest guidance are in
+[KNOWN-ISSUES.md](KNOWN-ISSUES.md).
 
 The tool exits non-zero when any **unexpected** test fails, which makes the
 cron run usable from monitoring or notification tooling.

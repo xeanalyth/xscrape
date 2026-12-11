@@ -240,6 +240,7 @@ documentation hygiene and commit expectations.
 | `docs/SUPPORTED-FEATURES.md` | Per-site Stash actions and yt-dlp coverage (generated) |
 | `docs/SCRAPER-CLASSES.md` | Which sites use which scraper architecture and why |
 | `docs/LIVE-TEST-PLAN.md` | Daily live-test target selection, triage and maintenance |
+| `docs/KNOWN-ISSUES.md` | Published site, egress and upstream failures; retest guidance |
 | `docs/TAGS.md` | Tag normalisation and mapping |
 | `builder/README.md` | Build, release, test and benchmark tooling |
 
