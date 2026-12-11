@@ -47,8 +47,8 @@ search_query = "Booty For Days"
 scene_url = "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
 performer_url = "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
 search_query = "white bull"
-known_issue_stash = "AU direct access hits the AgeVerif gate; needs a warm FlareSolverr session, and the concurrent Stash+yt-dlp run races the shared solver session (recheck with --concurrency 1)"
-known_issue_ytdlp = "AU direct access hits the AgeVerif gate; retries through FlareSolverr, and the concurrent Stash+yt-dlp run races the shared solver session (recheck with --concurrency 1)"
+known_issue_stash = "AU direct access hits the AgeVerif gate; a cold solve exceeds Stash's 60s cap, while a stored clearance replays on the direct path after --warm"
+known_issue_ytdlp = "AU direct access hits the AgeVerif gate; a cold solve can exceed the timeout, while the shared solver session is reused after --warm"
 
 [packages.beeg]
 scene_url = "https://beeg.com/1277207756"
@@ -299,7 +299,7 @@ skip_ytdlp = true
 scene_url = "https://gayhdporno.com/videos/bisex-guys-cum-swapping-6438313537373634383438.html"
 
 [packages.hqporner]
-known_issue_stash = "Cloudflare challenge is intermittent; a clear attempt passes, but the 45s cap can expire while FlareSolverr solves it"
+known_issue_stash = "Cloudflare challenge is intermittent; a cold solve can exceed the 45s cap, but a stored clearance replays on the direct path"
 known_issue_ytdlp = "Direct requests get Cloudflare 403; the 120s FlareSolverr retry clears the challenge intermittently"
 
 [packages.loyalfans]

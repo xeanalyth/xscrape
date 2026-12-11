@@ -10,7 +10,7 @@ Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
 
-Last verified: 2026-12-11.
+Last verified: 2026-12-12.
 
 ## 12milf — HTTP 429 under repeated runs
 
@@ -69,6 +69,14 @@ run can fail in a few seconds even though the same request succeeds later.
 The result depends on whether the request is challenged and on solver
 stability, so both known-issue flags stay.
 
+Rechecked 2026-12-12 after adding solver-clearance replay. Once any solver
+request succeeds, the `cf_clearance` cookie and the solver's User-Agent are
+stored against the solving proxy and the Stash direct path returns the scene in
+about a second without re-solving. A cold solve still takes about 80 seconds,
+which exceeds Stash's 45-second solver cap, so an unprepped daily run keeps the
+Stash flag; the yt-dlp 120-second path can still solve but remains intermittent
+when the solver's browser crashes.
+
 Priority: medium (environment-dependent).
 
 ## StepRoleplay — HLS CDN returns 404
@@ -102,10 +110,20 @@ retries.
 
 Retested 2026-12-11 22:08-22:18 after a solver restart and `--warm`: both
 paths pass when run one at a time (Stash in about 10 s, yt-dlp in about 9 s).
-The warm step is still required, and the harness runs the Stash and yt-dlp
-checks concurrently, so both clients create/destroy the same named solver
-session at once and the browser closes under the other request. Run this
-package with `--concurrency 1` (or separate `--kind` runs) when triaging. Both
-known-issue flags stay for the daily concurrent run.
+The scraper and extractor now check `sessions.list` and reuse the established
+`solver` session instead of recreating it, so the concurrent harness no longer
+closes the browser under the other request.
+
+Rechecked 2026-12-12 with solver-clearance replay: after one successful solve,
+the Stash direct path gets the scene in about a second using the stored
+`cf_clearance` and the solver's User-Agent; the same egress is required. A cold
+solve after the clearance expires still takes about 80 seconds, over Stash's
+60-second cap, so both known-issue flags stay for an unprepped daily run. Use
+`--warm <scene url>` (or any yt-dlp run through the plugin) after a solver
+restart.
+
+The `sceneByName` target also works again: search results moved to `mtile-x7`
+markup and the parser now accepts it, and the live query is the shorter
+`white bull` phrase the site indexes.
 
 Priority: medium (anti-bot timing).
