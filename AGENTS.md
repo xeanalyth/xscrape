@@ -2,8 +2,7 @@
 
 ## Network access
 
-This machine is in Australia. Several adult sites geo-block, age-gate, or return
-different content to Australian IPs.
+Several adult sites geo-block, age-gate, or return different content by region.
 
 - Use the configured proxy for external network calls and live scraper tests by
   default.
@@ -151,7 +150,7 @@ paywalled".
 
 ## Development environment
 
-- This host is in Australia and is also the Docker host for Stash. The local
+- This host is also the Docker host for Stash. The local
   Stash instance **is** the development instance; there is no separate staging
   or dev container.
 - Stash runs as the Docker container `stash`
