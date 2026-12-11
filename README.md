@@ -10,33 +10,18 @@ change gets caught by the test run instead of by you.
 
 ## Why xscrape
 
-Most Stash scrapers in the community collection are single-maintainer YAML/XPath
-definitions, tested by hand when someone notices a site has changed. xscrape is
-built to keep working without constant manual attention:
+Most scraper collections are hand-maintained lists of site rules. When a site
+changes, something quietly stops working until someone notices. xscrape is
+built to keep working:
 
-- **Tests, offline and live.** Every package has unit tests covering parsing and
-  Stash protocol output. `./builder/test.sh` runs the full offline suite; the
-  daily live run (`builder/daily_plugin_tests.sh`, 04:17 cron under `flock`)
-  invokes the installed Stash scraper through GraphQL and each yt-dlp extractor
-  with `--simulate` against real library URLs and curated targets from
-  `builder/live_targets.toml`. Per-target results land in `logs/live-tests/` and
-  feed triage in `docs/BACKLOG.md`.
-- **Proxy support, per site and globally.** Scrapers honour `HTTPS_PROXY`,
-  `HTTP_PROXY` and `ALL_PROXY` (and their lowercase forms), and a site-specific
-  override such as `<SITE>_PROXY` can pin one site to a particular exit point.
-  This matters where sites geo-block, age-gate or serve different content.
-  Local and LAN hosts (`localhost`, `127.0.0.1`, `::1`, `10.10.0.0/16`,
-  `flaresolverr`, `jellyfin`) bypass the proxy via `NO_PROXY`.
-- **FlareSolverr where it is needed.** Sites behind Cloudflare or similar
-  challenges use FlareSolverr automatically, with the URL configurable per
-  package. Packages that do not need it do not depend on it.
-- **Script scrapers, not just XPath.** Parsing YAML cannot express (JSON APIs,
-  signed URLs, multi-step requests, per-site tolerances) is written in Python
-  against the shared `xscrape_common` helpers, using the explicit
-  `--stash <camelCaseOperation>` convention.
-- **Adoption rather than patching.** A failing community scraper is rewritten
-  and brought into xscrape, and the community copy is moved out of the scrapers
-  tree so only one scraper answers for the site.
+- **Checked every day.** The whole collection is tested against the real sites
+  daily, so breakage is usually found before you run into it.
+- **Complete metadata.** Performers, dates, tags and artwork come from wherever
+  the site keeps them, not just the title on the page.
+- **Works from regions the sites dislike.** Proxies and site challenges are
+  handled, so geo-blocked and age-gated sites still return their metadata.
+- **Maintained, not abandoned.** When a community scraper breaks, the site is
+  brought into xscrape and looked after here.
 
 ## Quick start
 
