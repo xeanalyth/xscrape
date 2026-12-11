@@ -9,6 +9,12 @@ Outputs (under dist/):
     catalog.json
     index.yml
     release-version.txt
+
+With --site, output is a GitHub Pages tree instead:
+    <output>/main/<id>.zip
+    <output>/main/index.yml   relative paths (template source index)
+    <output>/main/catalog.json
+    <output>/index.yml        legacy absolute paths for the previous URL
 """
 
 from __future__ import annotations
