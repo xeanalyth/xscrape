@@ -117,6 +117,26 @@ def test_parse_performer():
         "Big Tits", "Blonde Big Tits"}
 
 
+def test_parse_tags_strips_usage_counts():
+    markup = """
+        <a href="/c/big-ass">Big Ass
+          <span class="badge badge-text badge-xsm">16.8M</span></a>
+        <a href="/c/perfect-body-teen">Perfect Body Teen
+          <span class="badge badge-xsm">18+</span>
+          <span class="badge badge-text badge-xsm">208K</span></a>
+        <a href="/c/obscure">Obscure
+          <span class="badge badge-text badge-xsm">846</span></a>
+        <a href="/c/4k">4K</a>
+    """
+
+    assert ixxx._parse_tags(markup, BASE) == [
+        {"name": "Big Ass"},
+        {"name": "Perfect Body Teen 18+"},
+        {"name": "Obscure"},
+        {"name": "4K"},
+    ]
+
+
 def test_parse_performer_list():
     performers = ixxx.parse_performer_list(PERFORMER_HTML)
 

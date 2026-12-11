@@ -802,6 +802,21 @@ def _parse_performers(html_text: str, base: str) -> List[Dict[str, str]]:
     return performers
 
 
+_TAG_BADGE_RE = re.compile(
+    r"<span\b(?P<attrs>[^>]*)>(?P<body>.*?)</span\s*>", re.I | re.S)
+
+
+def _strip_tag_count_badges(markup: str) -> str:
+    """Drop iXXX's category usage-count badge from a tag link body."""
+    def replace(match: "re.Match[str]") -> str:
+        classes = _attrs(match.group("attrs")).get("class", "").split()
+        if "badge-text" in classes:
+            return " "
+        return match.group(0)
+
+    return _TAG_BADGE_RE.sub(replace, markup)
+
+
 def _parse_tags(html_text: str, base: str) -> List[Dict[str, str]]:
     tags: List[Dict[str, str]] = []
     seen = set()
@@ -813,7 +828,7 @@ def _parse_tags(html_text: str, base: str) -> List[Dict[str, str]]:
         path = urllib.parse.urlsplit(_absolute(href, base) or "").path
         if not re.match(r"^/(?:c|category)/[^/?#]+/?$|^/tag/.+", path, re.I):
             continue
-        name = _clean_text(match.group("body"))
+        name = _clean_text(_strip_tag_count_badges(match.group("body")))
         if not name or name.casefold() in seen:
             continue
         seen.add(name.casefold())
