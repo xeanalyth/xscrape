@@ -6,6 +6,11 @@ daemon names or deep links to adult-site pages.
 
 ## Unreleased
 
+- Shared cookie store: script scrapers keep self-issued session cookies and
+  imported environment overrides across process restarts in a domain-keyed
+  jar, with a Netscape export for yt-dlp `--cookies`. Adopted by iXXX,
+  Rule34Video, PornDoe and BoyFriendTV; `tools/cookies.py` lists, seeds,
+  exports and clears the jar.
 - BoyFriendTV: blocked or age-gated pages are retried through FlareSolverr with
   a warm named session, the scraper gained a `--warm` command, and the yt-dlp
   plugin now reads the current `playerConfig` HLS source.
