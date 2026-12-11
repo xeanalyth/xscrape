@@ -18,6 +18,11 @@ built to keep working:
   daily, so breakage is usually found before you run into it.
 - **Complete metadata.** Performers, dates, tags and artwork come from wherever
   the site keeps them, not just the title on the page.
+- **Clean, consistent tags.** Formatting noise is normalised, duplicates and
+  variants are merged, and generic, oversized or unreadable tags are dropped so
+  your library stays searchable.
+- **Tidy performer names.** Separators and run-together names are fixed, names
+  are de-duplicated, and stray fragments of a full name are removed.
 - **Works from regions the sites dislike.** Proxies and site challenges are
   handled, so geo-blocked and age-gated sites still return their metadata.
 - **Maintained, not abandoned.** When a community scraper breaks, the site is
