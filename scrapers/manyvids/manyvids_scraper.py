@@ -354,13 +354,30 @@ def _performer_from_data(data: Dict[str, Any]) -> Dict[str, Any]:
     return _without_empty(performer)
 
 
+def _profile_payload(payload: Any) -> Optional[Dict[str, Any]]:
+    """Return the profile object from either API response shape.
+
+    The endpoint used to wrap the profile in ``{"data": {...}}``; it now
+    returns the profile object directly. Accept both so a future switch back
+    does not break the action.
+    """
+    if not isinstance(payload, dict):
+        return None
+    inner = payload.get("data")
+    if isinstance(inner, dict):
+        return inner
+    if payload.get("displayName") or payload.get("username"):
+        return payload
+    return None
+
+
 def fetch_performer(value: Any) -> Dict[str, Any]:
     profile_id = _profile_id(value)
     if not profile_id:
         raise ScraperError(f"Could not find a ManyVids profile id in {value!r}")
     payload = http_json(f"{API}/profile/profile/{profile_id}")
-    data = payload.get("data") if isinstance(payload, dict) else payload
-    if not isinstance(data, dict):
+    data = _profile_payload(payload)
+    if data is None:
         raise ScraperError(f"No ManyVids profile found for id {profile_id}")
     return _performer_from_data(data)
 

@@ -3,6 +3,7 @@ import importlib.util
 import re
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).parents[1]
@@ -89,6 +90,29 @@ def test_fetch_performer_maps_social_urls(monkeypatch):
         "https://twitter.com/alex",
     ]
     assert performer["careerStart"] == "2020"
+
+
+def test_fetch_performer_accepts_unwrapped_profile(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {
+        "displayName": "Alex Doe",
+        "legacyUserId": 42,
+        "urlHandle": "alex-doe",
+        "socLinkTwitter": "https://twitter.com/alex",
+        "portrait": "https://cdn.example/alex.jpg",
+    })
+    performer = mv.fetch_performer("https://www.manyvids.com/Profile/42/alex-doe")
+    assert performer["name"] == "Alex Doe"
+    assert performer["urls"] == [
+        "https://www.manyvids.com/Profile/42/alex-doe/Store/Videos",
+        "https://twitter.com/alex",
+    ]
+    assert performer["image"] == "https://cdn.example/alex.jpg"
+
+
+def test_fetch_performer_rejects_empty_payload(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {"data": None})
+    with pytest.raises(mv.ScraperError, match="No ManyVids profile found"):
+        mv.fetch_performer("https://www.manyvids.com/Profile/42/alex-doe")
 
 
 def test_scene_actions_are_scripts():
