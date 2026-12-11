@@ -1243,6 +1243,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                         "package": pid, "type": "stash",
                         "scraper_id": scraper_id,
                         "known_issue": overrides.get("known_issue_stash"),
+                        "stash_timeout": overrides.get("stash_timeout"),
                     })
                     tasks.append(test)
                     # Group scraping is always tested when the package declares
@@ -1257,6 +1258,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                             "url": targets["group_url"],
                             "scraper_id": scraper_id,
                             "known_issue": overrides.get("known_issue_stash"),
+                        "stash_timeout": overrides.get("stash_timeout"),
                         })
                     if (test["kind"] != "gallery"
                             and "galleryByURL" in package["actions"]
@@ -1267,6 +1269,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                             "url": targets["gallery_url"],
                             "scraper_id": scraper_id,
                             "known_issue": overrides.get("known_issue_stash"),
+                        "stash_timeout": overrides.get("stash_timeout"),
                         })
 
         if args.kind in {"all", "ytdlp"} and package["has_ytdlp"]:
@@ -1307,26 +1310,28 @@ def main(argv: Optional[List[str]] = None) -> int:
             "error": "",
         }
         if task["type"] == "stash":
+            stash_seconds = float(
+                task.get("stash_timeout") or stash_timeout)
             if task["kind"] == "scene":
                 result = stash_scene_url_test(
-                    args.graphql, task["url"], stash_timeout)
+                    args.graphql, task["url"], stash_seconds)
             elif task["kind"] == "scene_search":
                 result = stash_scene_search_test(
                     args.graphql, task["scraper_id"], task["title"],
-                    stash_timeout)
+                    stash_seconds)
             elif task["kind"] == "performer":
                 result = stash_performer_url_test(
-                    args.graphql, task["url"], stash_timeout)
+                    args.graphql, task["url"], stash_seconds)
             elif task["kind"] == "performer_search":
                 result = stash_performer_search_test(
                     args.graphql, task["scraper_id"], task["name"],
-                    stash_timeout)
+                    stash_seconds)
             elif task["kind"] == "group":
                 result = stash_group_url_test(
-                    args.graphql, task["url"], stash_timeout)
+                    args.graphql, task["url"], stash_seconds)
             elif task["kind"] == "gallery":
                 result = stash_gallery_url_test(
-                    args.graphql, task["url"], stash_timeout)
+                    args.graphql, task["url"], stash_seconds)
             else:
                 result = {
                     "status": "skip", "seconds": 0.0,

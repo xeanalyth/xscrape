@@ -36,7 +36,19 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-FLARESOLVERR_TIMEOUT = 120000
+def _timeout_ms(name, default):
+    raw = os.environ.get(name)
+    if not raw:
+        return default
+    try:
+        value = int(float(raw))
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+FLARESOLVERR_TIMEOUT = _timeout_ms(
+    "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000)
 FLARESOLVERR_SESSION = (
     os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv")
 

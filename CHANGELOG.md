@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-12
 
+- **BoyFriendTV cold solves.** The Stash scraper's FlareSolverr window is now
+  120 seconds instead of 45, so an unattended cold Cloudflare solve (about
+  85-90 seconds) can finish. `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` overrides
+  the window for both the Stash scraper and the yt-dlp extractor. The live-test
+  harness now accepts a per-package `stash_timeout`, and BoyFriendTV uses
+  120 seconds.
 - **TPorn title lookups return full scene metadata.** `sceneByName`,
   `sceneByFragment` and `sceneByQueryFragment` used to return only the search
   result card, so the best match was applied without tags, performers, studio,

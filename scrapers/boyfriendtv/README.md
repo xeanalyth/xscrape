@@ -62,16 +62,22 @@ scraper retries through FlareSolverr at
 The scraper reuses a named FlareSolverr session
 (`BOYFRIENDTV_FLARESOLVERR_SESSION`, default `boyfriendtv`) so the solved
 Cloudflare clearance stays warm: later scrapes return in seconds. Solving the
-challenge the first time takes roughly 80 seconds, which is longer than Stash's
-60-second scraper timeout, so warm the session after FlareSolverr restarts or
-when the clearance expires:
+challenge the first time takes roughly 80 seconds. The script scraper's solver
+window defaults to 120 seconds, so an unattended cold scrape can complete;
+override it in milliseconds with `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS`. Warming
+the session is still the fastest option after a FlareSolverr restart or when
+the clearance expires:
 
 ```sh
 python3 boyfriendtv_scraper.py --warm '<site>/videos/<id>/<slug>/'
 ```
 
-The yt-dlp plugin uses the same session and warms it as part of a normal
-download.
+The Scrape Orchestrator plugin's preview has a separate 45-second deadline
+(`timeout_seconds` in its `priority.toml`), so raise that as well if you expect
+the first cold solve to happen inside a preview.
+
+The yt-dlp plugin uses the same session and timeout variable, and warms it as
+part of a normal download.
 
 ## Actions
 

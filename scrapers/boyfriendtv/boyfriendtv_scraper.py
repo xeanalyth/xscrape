@@ -80,9 +80,26 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-# Stash kills a scraper after 60 seconds, so keep the solver window short.
-FLARESOLVERR_TIMEOUT = 45000
-FLARESOLVERR_WARM_TIMEOUT = 150000
+# FlareSolverr solve window in milliseconds. A cold Cloudflare solve takes
+# roughly 80 seconds on the current proxy, so allow enough time for an
+# unattended scrape. Stash's built-in 60-second HTTP fetch timeout applies to
+# YAML scrapers, not script scrapers; the Scrape Orchestrator plugin has its own
+# preview timeout (45 seconds by default) and must be raised separately.
+def _timeout_ms(name: str, default: int) -> int:
+    raw = os.environ.get(name)
+    if not raw:
+        return default
+    try:
+        value = int(float(raw))
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+FLARESOLVERR_TIMEOUT = _timeout_ms(
+    "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000)
+FLARESOLVERR_WARM_TIMEOUT = _timeout_ms(
+    "BOYFRIENDTV_FLARESOLVERR_WARM_TIMEOUT_MS", 150000)
 FLARESOLVERR_SESSION = (
     os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv")
 

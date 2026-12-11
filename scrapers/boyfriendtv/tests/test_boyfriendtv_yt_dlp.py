@@ -27,6 +27,15 @@ def test_valid_url():
     assert re.match(plugin.BoyFriendTVIE._VALID_URL, SCENE_URL)
 
 
+def test_flaresolverr_timeout_env_override(monkeypatch):
+    monkeypatch.setenv("BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", "90000")
+    assert plugin._timeout_ms(
+        "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000) == 90000
+    monkeypatch.setenv("BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", "bad")
+    assert plugin._timeout_ms(
+        "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000) == 120000
+
+
 def test_extract(monkeypatch):
     ie = plugin.BoyFriendTVIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     page = (FIXTURES / "scene.html").read_text(encoding="utf-8")

@@ -161,6 +161,15 @@ def test_flaresolverr_payload_forwards_proxy_credentials():
     }
 
 
+def test_flaresolverr_timeout_env_override(monkeypatch):
+    monkeypatch.setenv("BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", "90000")
+    assert bf._timeout_ms(
+        "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000) == 90000
+    monkeypatch.setenv("BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", "not-a-number")
+    assert bf._timeout_ms(
+        "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000) == 120000
+
+
 def test_flaresolverr_text_uses_named_session(monkeypatch):
     calls = []
 

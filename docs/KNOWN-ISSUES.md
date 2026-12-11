@@ -10,7 +10,7 @@ Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
 
-Last verified: 2026-12-12 01:56 (targeted recheck of all flagged packages).
+Last verified: 2026-12-12 02:14 (targeted recheck of all flagged packages).
 
 ## 12milf — HTTP 429 under repeated runs
 
@@ -114,9 +114,10 @@ Priority: low (upstream CDN).
 ## BoyFriendTV — needs a warm FlareSolverr session
 
 The non-gated proxy clears the age gate, but Cloudflare then challenges the
-request. The first solve takes about 80 seconds, longer than Stash's 60-second
-scraper cap. Subsequent requests reuse the named `boyfriendtv` session and
-return in seconds.
+request. The first solve takes about 85 seconds. The Stash script's solver
+window is 120 seconds by default, so a cold Stash scrape can complete;
+`BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` overrides it. Subsequent requests reuse
+the named `boyfriendtv` session and return in seconds.
 
 Run the scraper's `--warm <scene url>` mode after a FlareSolverr restart or when
 the clearance expires. A yt-dlp run through the same plugin warms the shared
@@ -132,8 +133,7 @@ closes the browser under the other request.
 Rechecked 2026-12-12 with solver-clearance replay: after one successful solve,
 the Stash direct path gets the scene in about a second using the stored
 `cf_clearance` and the solver's User-Agent; the same egress is required. A cold
-solve after the clearance expires still takes about 80 seconds, over Stash's
-60-second cap, so both known-issue flags stay for an unprepped daily run. Use
+solve after the clearance expires still takes about 85 seconds. Use
 `--warm <scene url>` (or any yt-dlp run through the plugin) after a solver
 restart.
 
@@ -141,8 +141,13 @@ The `sceneByName` target also works again: search results moved to `mtile-x7`
 markup and the parser now accepts it, and the live query is the shorter
 `white bull` phrase the site indexes.
 
-Rechecked 2026-12-12 01:56 on a cold run: both paths were challenged. The Stash
-search path failed at the 60 s cap (62.7 s total) and yt-dlp got HTTP 403 in
-54.2 s, so the warm-session caveat still applies.
+Rechecked 2026-12-12 01:56 on a cold run with the old 45-second window: the
+Stash search path gave up after 62.7 s and yt-dlp got HTTP 403 in 54.2 s. After
+raising the Stash solver window to 120 seconds, a cold `sceneByURL` completed
+in 88.8 s and returned the scene, so the Stash path no longer needs a warm
+session to succeed. The Stash known-issue flag is removed and the per-package
+live-test timeout is raised to 120 seconds; the yt-dlp flag stays because its
+direct request still gets 403 on cold runs. Warm the session when a preview
+must return quickly.
 
 Priority: medium (anti-bot timing).
