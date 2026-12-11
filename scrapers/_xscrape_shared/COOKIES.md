@@ -92,6 +92,30 @@ Solver-bound entries are omitted from the export, so yt-dlp never replays a
 challenge clearance from a different egress; the extractor's own FlareSolverr
 fallback re-solves instead.
 
+### Mounting one shared cookies file
+
+It is tempting to bind-mount a single `cookies.txt` into both runtimes, but
+that file cannot safely be the shared source of truth:
+
+- yt-dlp rewrites the file in place on exit whenever `--cookies` is set — even
+  when extraction fails — truncating first rather than writing a temp file and
+  renaming it, and it takes no lock. A crash or a concurrent reader can see a
+  partial file, and a concurrent writer can lose updates.
+- The Netscape format has no fields for the egress and solver User-Agent that
+  challenge cookies are bound to, so solver clearances cannot live in it
+  without a second metadata file.
+- A read-only mount is not an option: yt-dlp still tries to save and raises
+  `PermissionError`.
+
+Mount the *directory* instead and keep `cookies.json` authoritative: expose
+`cookies.txt` from it for yt-dlp, and seed yt-dlp's updates back when they
+matter. If the downloader runs as the same user, sharing `XSCRAPE_COOKIE_DIR`
+gives both runtimes the same directory without sharing a writable file.
+
+`CookieStore.cookiefile()` is not called automatically, so `cookies.txt` is
+only as fresh as the last export. Run the export before a download that needs
+the metadata scrape's session, and re-export after the scrape refreshes it.
+
 ### Same user, shared store directory
 
 When Stash and the downloader run as the same UID, point both at one directory
@@ -107,10 +131,6 @@ Then pass the exported file to yt-dlp:
 ```sh
 yt-dlp --cookies "$XSCRAPE_COOKIE_DIR/cookies.txt" '<scene url>'
 ```
-
-`cookiefile()` is not called automatically, so export after a scrape that
-refreshed the session cookies (or from the downloader's wrapper script) before
-the next download.
 
 ### Different users or namespaces
 
