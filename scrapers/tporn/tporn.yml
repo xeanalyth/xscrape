@@ -7,7 +7,9 @@ sceneByURL:
   - action: script
     url:
       - tporn.xxx/en/video/
+      - tporn.xxx//en/video/
       - tporn.xxx/video/
+      - tporn.xxx//video/
     script:
       - python3
       - tporn_scraper.py
@@ -43,7 +45,9 @@ performerByURL:
   - action: script
     url:
       - tporn.xxx/en/pornstars/
+      - tporn.xxx//en/pornstars/
       - tporn.xxx/pornstars/
+      - tporn.xxx//pornstars/
     script:
       - python3
       - tporn_scraper.py

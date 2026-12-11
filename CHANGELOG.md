@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-12
 
+- **TPorn title lookups return full scene metadata.** `sceneByName`,
+  `sceneByFragment` and `sceneByQueryFragment` used to return only the search
+  result card, so the best match was applied without tags, performers, studio,
+  date or details. The best match is now re-read from its video page, which
+  also fixes TPorn scenes scraped by filename in the Scrape Orchestrator.
+  Slash-doubled TPorn URLs also match the scene/performer URL patterns now.
 - **FlareSolverr clearance replay.** Solver-backed script scrapers now store
   the cookies from a successful solve (including `cf_clearance`) with the
   solver's exact User-Agent and the proxy that solved it. Later requests reuse

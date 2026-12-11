@@ -58,6 +58,40 @@ def test_scene_from_filename_uses_search(monkeypatch):
     assert scene["code"] == "49291410"
 
 
+def test_scene_from_filename_enriches_best_match(monkeypatch):
+    def fake_http(url, proxy=None):
+        if "/video/" in url:
+            return VIDEO_HTML
+        return SEARCH_HTML
+
+    monkeypatch.setattr(tporn, "http_text", fake_http)
+    scene = tporn.stash_action("sceneByFragment", {
+        "files": [{"path":
+                   "/media/Deliverance Hot Wife Interrogation Episode 87.mp4"}],
+    })
+    assert scene["code"] == "49291410"
+    assert scene["tags"] == [{"name": "Cartoon"}]
+    assert scene["studio"] == {"name": "Dirty Games"}
+    assert scene["date"] == "2026-12-07"
+    assert "Deliverance" in scene["details"]
+
+
+def test_scene_by_name_enriches_best_match(monkeypatch):
+    def fake_http(url, proxy=None):
+        if "/video/" in url:
+            return VIDEO_HTML
+        return SEARCH_HTML
+
+    monkeypatch.setattr(tporn, "http_text", fake_http)
+    scenes = tporn.stash_action(
+        "sceneByName", {"name": "Deliverance Hot Wife Interrogation Episode 87"})
+    assert scenes[0]["tags"] == [{"name": "Cartoon"}]
+    assert scenes[0]["studio"] == {"name": "Dirty Games"}
+    # Other cards still work and are not fetched.
+    assert scenes[1]["code"] == "39256615"
+    assert "tags" not in scenes[1]
+
+
 def test_http_text_retries_transient_404(monkeypatch):
     calls = []
 

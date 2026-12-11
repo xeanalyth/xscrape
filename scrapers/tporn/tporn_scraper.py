@@ -489,11 +489,39 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     return parse_video(http_text(url), url)
 
 
+def _enrich_scene(scene: Dict[str, Any]) -> Dict[str, Any]:
+    """Replace a search card with the fully parsed video page.
+
+    Search result cards only carry a title, URL, code, image and duration.
+    Stash's ``sceneByFragment``/``sceneByQueryFragment`` path (used by the
+    Scrape Orchestrator and filename lookups) consumes those cards directly,
+    so without this the tags, performers, studio and details from the video
+    page never reach Stash.
+    """
+    for candidate in scene.get("urls") or []:
+        if VIDEO_PATH_RE.search(str(candidate)):
+            try:
+                return fetch_scene(candidate)
+            except ScraperError:
+                continue
+    return scene
+
+
+def _enrich_best(
+        scenes: List[Dict[str, Any]], title: str) -> List[Dict[str, Any]]:
+    best = pick_best(scenes, title)
+    if best is None:
+        return scenes
+    return [_enrich_scene(scene) if scene is best else scene
+            for scene in scenes]
+
+
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
     query = clean_title(title)
     if not query:
         return None
-    return pick_best(search_scenes(query, limit=limit), query)
+    best = pick_best(search_scenes(query, limit=limit), query)
+    return _enrich_scene(best) if best else None
 
 
 # ---------------------------------------------------------------------------
@@ -600,7 +628,8 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
     if action == "sceneByName":
-        return search_scenes(str(payload.get("name") or ""), limit=20)
+        name = str(payload.get("name") or "")
+        return _enrich_best(search_scenes(name, limit=20), name)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
     if action == "performerByURL":

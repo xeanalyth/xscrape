@@ -14,7 +14,9 @@ thumbnail and embed URL. The actual player is an embed from a partner site
 * `sceneByURL`: parses the video page: title, code, details, date, duration,
   thumbnail, source studio, categories and any performer links.
 * `sceneByName` / `sceneByQueryFragment` / `sceneByFragment`: searches TPorn
-  and parses result cards.
+  and parses result cards. The best match is then read from its video page, so
+  filename and title lookups still return tags, performers, studio, date and
+  details instead of only the search card.
 * `performerByURL` / `performerByName` / `performerByFragment`: parses
   `/pornstars/<slug>/...` pages.
 * yt-dlp plugin: reads the page's `embedUrl` and delegates the partner embed
