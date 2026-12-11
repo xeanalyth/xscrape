@@ -18,14 +18,14 @@ independent of this plugin.
 Put this folder's `yt_dlp_plugins` package in a yt-dlp plugin root:
 
 ```bash
-mkdir -p ~/getdown/plugins/xnxx
-cp -r yt_dlp_plugins ~/getdown/plugins/xnxx/
+mkdir -p ~/.config/yt-dlp/plugins/xnxx
+cp -r yt_dlp_plugins ~/.config/yt-dlp/plugins/xnxx/
 ```
 
 Then point yt-dlp at the root that contains the site folder:
 
 ```bash
-~/getdown/.venv/bin/yt-dlp --plugin-dirs ~/getdown/plugins '<url>'
+yt-dlp --plugin-dirs ~/.config/yt-dlp/plugins '<url>'
 ```
 
 ## Why it exists

@@ -36,9 +36,9 @@ sparse; values shown as "Unknown" are omitted. The site's fake
 ## CLI
 
 ```bash
-python3 definebabe_scraper.py scene https://www.definebabe.com/video/2us2/example/
+python3 definebabe_scraper.py scene https://www.definebabe.com/video/<id>/example/
 python3 definebabe_scraper.py search "Miley Miles"
-python3 definebabe_scraper.py performer https://www.definebabe.com/models/lw32/Miley-Miles/
+python3 definebabe_scraper.py performer https://www.definebabe.com/models/<id>/<name>/
 python3 definebabe_scraper.py performers "Miley Miles"
 python3 definebabe_scraper.py batch urls.txt --out scenes.jsonl
 ```

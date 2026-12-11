@@ -68,8 +68,7 @@ The hub feed is used for URL lookup and title search.
 ## Proxy
 
 The script follows `NASTYCLUB_PROXY`, then `HTTPS_PROXY`/`HTTP_PROXY`/
-`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. The
-local Stash and getdown hosts should stay in `NO_PROXY`.
+`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. Local Stash and downloader hosts should stay in `NO_PROXY`.
 
 ## CLI
 

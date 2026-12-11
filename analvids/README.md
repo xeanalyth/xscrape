@@ -61,21 +61,20 @@ The pages expose direct MP4 sources for every available resolution, so the
 extractor returns them as separate formats with a `Referer` header:
 
 ```bash
-yt-dlp --simulate 'https://www.analvids.com/watch/5608727/...'
+yt-dlp --simulate 'https://www.analvids.com/watch/<id>/...'
 ```
 
 ## Proxy
 
 The script follows `ANALVIDS_PROXY`, then `HTTPS_PROXY`/`HTTP_PROXY`/
-`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. The
-local Stash and getdown hosts should stay in `NO_PROXY`.
+`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. Local Stash and downloader hosts should stay in `NO_PROXY`.
 
 ## CLI
 
 ```bash
-python3 analvids_scraper.py scene 'https://www.analvids.com/watch/5608727/...'
+python3 analvids_scraper.py scene 'https://www.analvids.com/watch/<id>/...'
 python3 analvids_scraper.py search 'Handyman GP3561'
-python3 analvids_scraper.py performer 'https://www.analvids.com/model/319211/cherry_kiss_ls'
+python3 analvids_scraper.py performer 'https://www.analvids.com/model/<id>/<name>'
 python3 analvids_scraper.py performers 'Cherry Kiss'
 python3 analvids_scraper.py batch urls.txt --out scenes.jsonl
 ```

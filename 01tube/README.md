@@ -77,13 +77,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 01tube_scraper.py scene https://01tube.com/videos/772911/mila-pie-blonde-babe-in-white-shirt/
+python3 01tube_scraper.py scene https://01tube.com/videos/<id>/<slug>/
 
 # Search by full title; marks the best match. Branding/noise is stripped.
 python3 01tube_scraper.py search "Mila Pie - Blonde Babe In White Shirt - 01Tube.com - XXX Videos"
 
 # Performer from URL or directory name
-python3 01tube_scraper.py model https://01tube.com/model/mila-pie/
+python3 01tube_scraper.py model https://01tube.com/model/<name>/
 python3 01tube_scraper.py models mila
 
 # Many scenes: one URL or id per line, write JSONL
@@ -140,7 +140,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/01tube/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://01tube.com/videos/772911/mila-pie-blonde-babe-in-white-shirt/"
+yt-dlp "https://01tube.com/videos/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

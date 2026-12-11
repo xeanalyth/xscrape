@@ -31,7 +31,7 @@ The plugin reads `/player_config_json/` and exposes every available MP4
 quality (`360p`, `720p`, `4k` when present).
 
 ```sh
-yt-dlp 'https://www.nuvid.com/video/6513023/italian-babe'
+yt-dlp 'https://www.nuvid.com/video/<id>/<slug>'
 ```
 
 ## Proxy

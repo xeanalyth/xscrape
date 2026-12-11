@@ -60,9 +60,9 @@ yt-dlp --verbose --simulate '<pornzog url>' 2>&1 | grep 'Extractor Plugins'
 ## Use
 
 ```bash
-yt-dlp -F 'https://pornzog.com/video/27793390/threesome-sensual-tickle-challenge/'
-yt-dlp 'https://pornzog.com/video/27793390/threesome-sensual-tickle-challenge/'
-yt-dlp --simulate --dump-json 'https://pornzog.com/video/27793390/'
+yt-dlp -F 'https://pornzog.com/video/<id>/<slug>/'
+yt-dlp 'https://pornzog.com/video/<id>/<slug>/'
+yt-dlp --simulate --dump-json 'https://pornzog.com/video/<id>/'
 ```
 
 Supported URL forms:
@@ -154,13 +154,13 @@ The same script works without Stash:
 
 ```bash
 # Scene from URL or numeric id
-python3 pornzog_scraper.py scene 'https://pornzog.com/video/27793390/'
+python3 pornzog_scraper.py scene 'https://pornzog.com/video/<id>/'
 
 # Search by full title; marks the best match and strips downloader noise
 python3 pornzog_scraper.py search 'Threesome Sensual Tickle Challenge - PornZog.com - XXX Videos'
 
 # Performer from URL or slug
-python3 pornzog_scraper.py performer 'https://pornzog.com/pornstar/dani-daniels/'
+python3 pornzog_scraper.py performer 'https://pornzog.com/pornstar/<name>/'
 python3 pornzog_scraper.py performers dani
 
 # Many scenes: one URL or id per line, write JSONL

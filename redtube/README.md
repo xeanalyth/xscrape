@@ -29,7 +29,7 @@ Performers work from `/pornstar/<slug>` and by name.
 ## CLI
 
 ```bash
-python3 redtube_scraper.py scene https://www.redtube.com/102090921
+python3 redtube_scraper.py scene https://www.redtube.com/<id>
 python3 redtube_scraper.py search "latina"
 python3 redtube_scraper.py model "Marseline Black"
 python3 redtube_scraper.py batch urls.txt --out scenes.jsonl
@@ -48,7 +48,7 @@ install it like any other xscrape yt-dlp plugin (for example with
 `tools/install_ytdlp_plugins.py`) and run:
 
 ```bash
-yt-dlp "https://www.redtube.com/102090921"
+yt-dlp "https://www.redtube.com/<id>"
 ```
 
 Supported URLs are `/<id>` watch pages on `redtube.com`, country/language

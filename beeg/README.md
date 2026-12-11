@@ -44,7 +44,7 @@ ln -sfn "$PWD/yt_dlp_plugins" \
 Then:
 
 ```bash
-yt-dlp "https://beeg.com/1277207756"
+yt-dlp "https://beeg.com/<id>"
 ```
 
 This replaces the older built-in yt-dlp extractor, which expects an
@@ -54,7 +54,7 @@ current `/video/play_url/<id>` descriptor and builds the HLS URL from it.
 ## Standalone CLI
 
 ```bash
-python3 beeg_scraper.py scene "https://beeg.com/1277207756"
+python3 beeg_scraper.py scene "https://beeg.com/<id>"
 python3 beeg_scraper.py batch urls.txt --out scenes.jsonl
 ```
 

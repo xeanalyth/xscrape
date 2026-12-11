@@ -36,15 +36,15 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornbaker/yt_dlp_plugins
 Then:
 
 ```bash
-yt-dlp "https://pornbaker.com/33976-fantasy-rough-horror-gangbang/"
+yt-dlp "https://pornbaker.com/<id>-<slug>/"
 ```
 
 ## Standalone CLI
 
 ```bash
-python3 pornbaker_scraper.py scene https://pornbaker.com/33976-fantasy-rough-horror-gangbang/
+python3 pornbaker_scraper.py scene https://pornbaker.com/<id>-<slug>/
 python3 pornbaker_scraper.py search "fantasy gangbang"
-python3 pornbaker_scraper.py model https://pornbaker.com/actor/13245-vyxen-steel/
+python3 pornbaker_scraper.py model https://pornbaker.com/actor/<id>-<name>/
 python3 pornbaker_scraper.py models "Vyxen Steel"
 python3 pornbaker_scraper.py batch urls.txt --out scenes.jsonl
 ```

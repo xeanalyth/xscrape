@@ -67,8 +67,8 @@ optional.
 
 ```bash
 python3 alohatube_scraper.py search "skinny big tits stepsister"
-python3 alohatube_scraper.py decode 'https://www.alohatube.com/ktm/view.cgi?gid=240255123&u=https://www.3movs.com/videos/469730/...'
-python3 alohatube_scraper.py scene 'https://www.alohatube.com/ktm/view.cgi?gid=240255123&u=https://www.3movs.com/videos/469730/...'
+python3 alohatube_scraper.py decode 'https://www.alohatube.com/ktm/view.cgi?gid=<id>&u=<target-url>'
+python3 alohatube_scraper.py scene 'https://www.alohatube.com/ktm/view.cgi?gid=<id>&u=<target-url>'
 python3 alohatube_scraper.py batch urls.txt --out scenes.jsonl
 ```
 
@@ -76,7 +76,7 @@ Stash mode reads one JSON fragment from stdin and writes one JSON fragment (or
 array) to stdout:
 
 ```bash
-echo '{"url":"https://www.alohatube.com/ktm/view.cgi?gid=240255123&u=..."}' \
+echo '{"url":"https://www.alohatube.com/ktm/view.cgi?gid=<id>&u=<target-url>"}' \
   | python3 alohatube_scraper.py --stash sceneByURL
 ```
 

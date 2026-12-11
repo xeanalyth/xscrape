@@ -77,13 +77,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 vxxx_scraper.py scene https://vxxx.com/video-146609/
+python3 vxxx_scraper.py scene https://vxxx.com/video-<id>/
 
 # Search by full title; marks the best match
 python3 vxxx_scraper.py search "A Positive Pregnancy Test"
 
 # Performer from URL or directory name
-python3 vxxx_scraper.py model https://vxxx.com/pornstar/cherry-kiss_15715/
+python3 vxxx_scraper.py model https://vxxx.com/pornstar/<name>_<id>/
 python3 vxxx_scraper.py models cherry
 
 # Many scenes: one URL or id per line, write JSONL
@@ -140,7 +140,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/vxxx/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://vxxx.com/video-146609/"
+yt-dlp "https://vxxx.com/video-<id>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

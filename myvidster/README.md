@@ -43,7 +43,7 @@ ln -sfn "$PWD/yt_dlp_plugins" \
 Then:
 
 ```bash
-yt-dlp "https://www.myvidster.com/video/798488811/..."
+yt-dlp "https://www.myvidster.com/video/<id>/..."
 ```
 
 The extractor follows the bookmark's embed/original source and understands:
@@ -59,7 +59,7 @@ to processing the original source URL with its normal URL handling.
 
 ```bash
 python3 myvidster_scraper.py scene \
-  "https://www.myvidster.com/video/798488811/..."
+  "https://www.myvidster.com/video/<id>/..."
 python3 myvidster_scraper.py search "MateoTomas"
 python3 myvidster_scraper.py batch urls.txt --out scenes.jsonl
 ```

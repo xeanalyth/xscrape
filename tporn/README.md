@@ -56,9 +56,9 @@ Proxy support follows the environment Stash runs in: `TPORN_PROXY` (or
 ## CLI
 
 ```bash
-python3 tporn_scraper.py scene 'https://tporn.xxx/en/video/49291410/...'
+python3 tporn_scraper.py scene 'https://tporn.xxx/en/video/<id>/...'
 python3 tporn_scraper.py search "deliverance hot wife"
-python3 tporn_scraper.py model 'https://tporn.xxx/en/pornstars/rocco-siffredi/popular-now/1/'
+python3 tporn_scraper.py model 'https://tporn.xxx/en/pornstars/<name>/popular-now/1/'
 python3 tporn_scraper.py models "Rocco Siffredi"
 python3 tporn_scraper.py batch urls.txt --out scenes.jsonl
 ```
@@ -67,7 +67,7 @@ Stash mode reads one JSON fragment from stdin and writes one JSON fragment (or
 array) to stdout:
 
 ```bash
-echo '{"url":"https://tporn.xxx/en/video/49291410/..."}' \
+echo '{"url":"https://tporn.xxx/en/video/<id>/..."}' \
   | python3 tporn_scraper.py --stash sceneByURL
 ```
 

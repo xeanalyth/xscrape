@@ -26,7 +26,7 @@ has no performer catalogue, so performer actions are not provided.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/xredwap
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xredwap/yt_dlp_plugins
-yt-dlp "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
+yt-dlp "https://xredwap.com/xvid/video/<id>/<slug>"
 ```
 
 The plugin returns the 3GP and MP4 XVideos CDN sources exposed on the page.

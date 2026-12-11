@@ -79,13 +79,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 keporn_scraper.py scene https://keporn.com/videos/191530/i-wont-tell-abella-danger/
+python3 keporn_scraper.py scene https://keporn.com/videos/<id>/<slug>/
 
 # Search by full title; marks the best match
 python3 keporn_scraper.py search "I Wont Tell - Abella Danger"
 
 # Performer from URL or directory name
-python3 keporn_scraper.py model https://keporn.com/model/abella-danger_16336/
+python3 keporn_scraper.py model https://keporn.com/model/<name>_<id>/
 python3 keporn_scraper.py models "Abella Danger"
 
 # Many scenes: one URL or id per line, write JSONL
@@ -121,7 +121,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/keporn/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://keporn.com/videos/191530/i-wont-tell-abella-danger/"
+yt-dlp "https://keporn.com/videos/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

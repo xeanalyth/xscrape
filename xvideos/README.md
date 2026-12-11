@@ -58,14 +58,14 @@ Performers: name, URL, image, aliases, gender, country and a details summary
 
 ```bash
 # Scene from URL or id
-python3 xvideos_scraper.py scene 'https://www.xvideos.com/video.ahltct2658/x'
+python3 xvideos_scraper.py scene 'https://www.xvideos.com/video.<id>/<slug>'
 python3 xvideos_scraper.py scene ahltct2658
 
 # Search by title
 python3 xvideos_scraper.py search 'Nomi Melone'
 
 # Performer from URL or slug, or search by name
-python3 xvideos_scraper.py performer 'https://www.xvideos.com/models/nomi-melone'
+python3 xvideos_scraper.py performer 'https://www.xvideos.com/models/<name>'
 python3 xvideos_scraper.py performer nomi-melone
 python3 xvideos_scraper.py performers nomi
 

@@ -29,7 +29,7 @@ scraper talks to the public JSON API directly.
 ## yt-dlp
 
 ```sh
-yt-dlp 'https://privatehomeclips.com/videos/3630599/malena-morgan-cam-show/'
+yt-dlp 'https://privatehomeclips.com/videos/<id>/<slug>/'
 ```
 
 The plugin reads `/api/videofile.php` and `/api/json/video/...` and decodes the

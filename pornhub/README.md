@@ -10,8 +10,8 @@ Local Stash scraper for Pornhub.
   helper and returns the first result.
 - `sceneByQueryFragment` now opens the matched scene page and returns the full
   metadata (code, date, duration, image, studio, performers and tags) instead of
-  only the search hit. This is what Stash's `scrapeSingleScene` uses, so the
-  orchestrator no longer loses performers and tags when scraping by title/URL.
+  only the search hit. This is what Stash's `scrapeSingleScene` uses, so
+  title/URL scraping no longer loses performers and tags.
 - Scene page fetches now reject redirects to the Pornhub homepage, which the
   site returns for blocked or removed videos instead of an error.
 - When the plain request is redirected or blocked, the script retries with
@@ -37,7 +37,7 @@ paths, age cookies and optional netrc login. Playlist, user, channel and paged
 listing support are intentionally not included.
 
 ```bash
-yt-dlp "https://pornhub.com/view_video.php?viewkey=ph59fc6d2be90ab"
+yt-dlp "https://pornhub.com/view_video.php?viewkey=<key>"
 ```
 
 Pornhub redirects some plain HTTP clients to the homepage. The extractor asks

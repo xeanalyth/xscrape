@@ -15,3 +15,8 @@ build/
 .coverage
 .mypy_cache/
 .ruff_cache/
+
+# Local-only working documents
+docs/BACKLOG.md
+docs/BACKLOG-ARCHIVE.md
+docs/LOCAL-ENVIRONMENT.md

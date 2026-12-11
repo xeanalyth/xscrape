@@ -16,7 +16,7 @@ built to stay working without constant manual attention:
   and the local yt-dlp extractor with `--simulate`, using real library URLs
   first and curated targets from `tools/live_targets.toml` second. Results,
   including per-target failures, land in `logs/live-tests/` and feed triage in
-  `docs/AUTO-BACKLOG.md`, so breakage is found by the test run instead of by a
+  `docs/BACKLOG.md`, so breakage is found by the test run instead of by a
   user. `./tools/test.sh` runs the full local suite.
 - **First-class proxy support, per site and globally.** Scrapers honour the
   standard `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` variables (and their
@@ -76,10 +76,12 @@ Install them with:
 python3 tools/install_ytdlp_plugins.py
 ```
 
-By default this copies them to both:
+By default this copies them to the standard user plugin directory:
 
-- `~/getdown/plugins/<package>/yt_dlp_plugins`
 - `~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`
+
+A configured local daemon tree is also synced when one is present; the path is
+documented in the local-only environment notes.
 
 ## Dependencies
 

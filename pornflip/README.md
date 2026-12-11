@@ -50,9 +50,9 @@ Scene URLs include canonical `/<id>/<slug>`, `/<id>/pc/<slug>`, `/v/<id>`,
 ## Standalone CLI
 
 ```bash
-python3 pornflip_scraper.py scene https://www.pornflip.com/47Z1KrGKJmS/two-young-damsels-smooching-and-sharing-his-large-dick
+python3 pornflip_scraper.py scene https://www.pornflip.com/<id>/<slug>
 python3 pornflip_scraper.py search "Scene title - PornFlip.com - XXX Videos"
-python3 pornflip_scraper.py performer https://www.pornflip.com/pornstar/Chanel-Preston
+python3 pornflip_scraper.py performer https://www.pornflip.com/pornstar/<name>
 python3 pornflip_scraper.py performers chanel
 python3 pornflip_scraper.py batch urls.txt --out scenes.jsonl
 ```
@@ -76,7 +76,7 @@ challenge, the scraper retries with `curl_cffi` and Chrome TLS impersonation; if
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/pornflip
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornflip/yt_dlp_plugins
-yt-dlp "https://www.pornflip.com/47Z1KrGKJmS/two-young-damsels-smooching-and-sharing-his-large-dick"
+yt-dlp "https://www.pornflip.com/<id>/<slug>"
 ```
 
 The plugin extracts the HLS variants (or DASH/direct media when present),

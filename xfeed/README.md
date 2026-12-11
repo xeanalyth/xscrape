@@ -23,7 +23,7 @@ watch page; `/s/?q=` search results are parsed from `window.VIDEOS_JSON`.
 ## CLI
 
 ```bash
-python3 xfeed_scraper.py scene https://xfeed.com/video/Sara-B-2-X1Vc
+python3 xfeed_scraper.py scene https://xfeed.com/video/<name>-<id>
 ```
 
 ## Proxy

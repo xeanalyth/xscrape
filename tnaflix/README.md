@@ -29,7 +29,7 @@ Performers work from `/profile/<slug>` and by name.
 ## CLI
 
 ```bash
-python3 tnaflix_scraper.py scene "https://www.tnaflix.com/anal-porn/example/video7555021"
+python3 tnaflix_scraper.py scene "https://www.tnaflix.com/<category>/example/video<id>"
 python3 tnaflix_scraper.py search "petite anal"
 python3 tnaflix_scraper.py model "Lacey Starr"
 python3 tnaflix_scraper.py batch urls.txt --out scenes.jsonl
@@ -47,7 +47,7 @@ The plugin (adapted from the official `TNAFlixIE` in yt-dlp 2026.12.06) accepts
 `tnaflix.com`/`www.tnaflix.com` and `player.tnaflix.com/video/<id>` embeds:
 
 ```bash
-yt-dlp "https://www.tnaflix.com/hd-videos/NEBRASKACOEDS-pulling-a-train-on-that-hoe/video1040018"
+yt-dlp "https://www.tnaflix.com/<category>/<slug>/video<id>"
 ```
 
 It exposes the 720p/480p/360p/240p/144p sources the player lists, with the

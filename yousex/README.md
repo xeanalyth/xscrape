@@ -65,7 +65,7 @@ returns no results.
 
 ```bash
 python3 yousex_scraper.py scene \
-  "https://yousex.me/id-26432613/amateur-couples-swinging-at-home-party/"
+  "https://yousex.me/id-<id>/<slug>/"
 python3 yousex_scraper.py search "Amateur Couples Swinging"
 python3 yousex_scraper.py batch urls.txt --out scenes.jsonl
 ```

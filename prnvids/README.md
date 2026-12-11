@@ -40,7 +40,7 @@ ln -sfn "$PWD/yt_dlp_plugins" \
 Then:
 
 ```bash
-yt-dlp "https://prnvids.com/anal-intercourse/he-is-fucking-my-ass-close-up-cum-in-my-ass/"
+yt-dlp "https://prnvids.com/<category>/<slug>/"
 ```
 
 PRNVIDS usually embeds an external player such as xHamster. The plugin returns
@@ -51,7 +51,7 @@ the media. Direct MP4/M3U8 pages are handled natively.
 
 ```bash
 python3 prnvids_scraper.py scene \
-  "https://prnvids.com/anal-intercourse/he-is-fucking-my-ass-close-up-cum-in-my-ass/"
+  "https://prnvids.com/<category>/<slug>/"
 python3 prnvids_scraper.py search "anal orgie"
 python3 prnvids_scraper.py batch urls.txt --out scenes.jsonl
 ```

@@ -31,7 +31,7 @@ client-rendered, so the scraper talks to the public JSON API directly.
 ## yt-dlp
 
 ```sh
-yt-dlp 'https://txxx.com/videos/16574965/digital-desire-malena-morgan/'
+yt-dlp 'https://txxx.com/videos/<id>/<slug>/'
 ```
 
 The plugin reads `/api/videofile.php` and `/api/json/video/...` and decodes the

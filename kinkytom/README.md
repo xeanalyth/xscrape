@@ -36,7 +36,7 @@ ln -sfn "$PWD/yt_dlp_plugins" \
 Then:
 
 ```bash
-yt-dlp "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-melia-avelin-dicked-down-by-enzo-east"
+yt-dlp "https://www.kinkytom.com/<date>/<slug>"
 ```
 
 The plugin returns the page's direct MP4 source.
@@ -45,9 +45,9 @@ The plugin returns the page's direct MP4 source.
 
 ```bash
 python3 kinkytom_scraper.py scene \
-  "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-melia-avelin-dicked-down-by-enzo-east"
+  "https://www.kinkytom.com/<date>/<slug>"
 python3 kinkytom_scraper.py model \
-  "https://www.kinkytom.com/model/mhkmlfkkxg/melia-avelin"
+  "https://www.kinkytom.com/model/<id>/<name>"
 python3 kinkytom_scraper.py models "Melia Avelin"
 python3 kinkytom_scraper.py search "Early Christmas Gift Exchange"
 python3 kinkytom_scraper.py batch urls.txt --out scenes.jsonl

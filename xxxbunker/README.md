@@ -33,7 +33,7 @@ that as an error instead of returning a false miss.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/xxxbunker
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xxxbunker/yt_dlp_plugins
-yt-dlp "https://xxxbunker.com/10612459"
+yt-dlp "https://xxxbunker.com/<id>"
 ```
 
 The plugin fetches the scene page for metadata, then the `/player/<id>` page
@@ -42,7 +42,7 @@ for the direct MP4 sources.
 ## CLI
 
 ```bash
-python3 xxxbunker_scraper.py scene https://xxxbunker.com/10612459
+python3 xxxbunker_scraper.py scene https://xxxbunker.com/<id>
 python3 xxxbunker_scraper.py search "latina"
 python3 xxxbunker_scraper.py batch urls.txt --out scenes.jsonl
 ```

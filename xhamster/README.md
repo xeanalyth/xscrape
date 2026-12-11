@@ -69,36 +69,28 @@ yt-dlp releases that predate that helper. It was audited against 2026.12.09.
 Copy (or symlink) the plugin package into a yt-dlp plugin directory:
 
 ```bash
-mkdir -p ~/getdown/plugins/xhamster
-cp -r yt_dlp_plugins ~/getdown/plugins/xhamster/
+mkdir -p ~/.config/yt-dlp/plugins/xhamster
+cp -r yt_dlp_plugins ~/.config/yt-dlp/plugins/xhamster/
 ```
 
 Confirm it was loaded:
 
 ```bash
-~/getdown/.venv/bin/yt-dlp --verbose --simulate '<xhamster url>' 2>&1 \
+yt-dlp --verbose --simulate '<xhamster url>' 2>&1 \
   | grep 'Extractor Plugins'
 # [debug] Extractor Plugins: ... XHamsterIE (local)
 ```
 
-Reload getdown after updating this plugin. getdown imports yt-dlp plugins once
-at startup, so a running daemon keeps the old module in memory and keeps
-reporting `No video formats found` until it reloads:
-
-```bash
-curl -fsS -X POST http://127.0.0.1:7093/api/reload-plugins
-# {"result": "restarting"}
-```
-
-The endpoint re-execs the daemon in place and requeues active downloads, so no
-sudo is needed. `sudo systemctl restart getdown` is the fallback if the API is
-unavailable.
+Reload the yt-dlp daemon after updating this plugin. It imports plugins once at
+startup, so a running daemon keeps the old module in memory and keeps reporting
+`No video formats found` until it reloads. The local-only environment notes
+document the reload command and the systemd fallback.
 
 ## Use
 
 ```bash
-~/getdown/.venv/bin/yt-dlp -F 'https://xhamster.com/videos/...'
-~/getdown/.venv/bin/yt-dlp 'https://xhamster.com/videos/...'
+yt-dlp -F 'https://xhamster.com/videos/...'
+yt-dlp 'https://xhamster.com/videos/...'
 ```
 
 Supported pages include `/videos/<slug>-<id>`, `/videos/<id>`, legacy

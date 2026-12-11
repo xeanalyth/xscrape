@@ -30,9 +30,9 @@ ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/fapnado/yt_dlp_plugins
 
 ```bash
 python3 fapnado_scraper.py scene 116610
-python3 fapnado_scraper.py scene https://www.fapnado.xxx/videos/116610/x/
+python3 fapnado_scraper.py scene https://www.fapnado.xxx/videos/<id>/<slug>/
 python3 fapnado_scraper.py search "after party foursome"
-python3 fapnado_scraper.py performer https://www.fapnado.xxx/models/karlee-grey/
+python3 fapnado_scraper.py performer https://www.fapnado.xxx/models/<name>/
 ```
 
 Proxy selection is `FAPNADO_PROXY`, then `HTTPS_PROXY` / `HTTP_PROXY` /

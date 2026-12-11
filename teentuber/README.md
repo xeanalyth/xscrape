@@ -28,7 +28,7 @@ The plugin reads the schema.org `VideoObject` and returns its direct signed MP4
 `contentUrl`.
 
 ```sh
-yt-dlp 'https://www.teentuber.xxx/v-nook/601548/daddy-i-want-you-to-fuck-your'
+yt-dlp 'https://www.teentuber.xxx/v-nook/<id>/<slug>'
 ```
 
 ## Proxy

@@ -33,7 +33,7 @@ Stream id through TeamSkeet's public stream endpoint and returns the HLS
 qualities for the free trailer, each labelled `Free public trailer`.
 
 ```sh
-yt-dlp 'https://www.familystrokes.com/movies/testing-limits-i-know-you-want-me-bro-just-take-me'
+yt-dlp 'https://www.familystrokes.com/movies/<slug>'
 ```
 
 ## Proxy

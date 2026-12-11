@@ -50,7 +50,7 @@ age-gated or unavailable, the scraper falls back to the API fields.
 ## CLI
 
 ```sh
-python3 eporner_scraper.py scene 'https://www.eporner.com/video-hpv3subbya1/gizelle-blanco-and-jane-rogers-compete-in-a-steamy-showdown-with-cute-haley-spades/'
+python3 eporner_scraper.py scene 'https://www.eporner.com/video-<id>/<slug>/'
 python3 eporner_scraper.py scene hpv3subbya1
 python3 eporner_scraper.py search 'Jane Rogers'
 python3 eporner_scraper.py batch urls.txt --out scenes.jsonl
@@ -65,7 +65,7 @@ the player API token and exposes every MP4 quality plus the HLS manifest when
 available.
 
 ```sh
-yt-dlp 'https://www.eporner.com/video-cWnyX0nJr06/fun-with-dildo-in-locker-room/'
+yt-dlp 'https://www.eporner.com/video-<id>/<slug>/'
 ```
 
 ## Proxy / geoblocking

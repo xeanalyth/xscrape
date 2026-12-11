@@ -65,7 +65,7 @@ The scraper honours `YOUPORN_PROXY`, then the standard `HTTPS_PROXY`,
 
 No local extractor is shipped: yt-dlp's bundled `YouPorn` extractor works for
 this site. Verified on 2026-12-11 with `YTDLP_NO_PLUGINS=1` against
-`https://www.youporn.com/watch/14691129/` (`YouPorn | 14691129 | 720 | 720p`).
+`https://www.youporn.com/watch/<id>/` (`YouPorn | 14691129 | 720 | 720p`).
 Re-check if YouPorn changes its player; if the bundled extractor regresses,
 adopt it as a local plugin.
 

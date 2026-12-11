@@ -29,7 +29,7 @@ work from `/models/<slug>/` and by name.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/manporn
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/manporn/yt_dlp_plugins
-yt-dlp "https://manporn.xxx/videos/3414133/example/"
+yt-dlp "https://manporn.xxx/videos/<id>/example/"
 ```
 
 The plugin returns the 480p and 1080p MP4s exposed by the page.

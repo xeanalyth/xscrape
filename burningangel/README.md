@@ -36,7 +36,7 @@ The full scenes are members-only. The plugin returns the free public trailer
 qualities (160p through 4k) and labels each format `Free public trailer`.
 
 ```sh
-yt-dlp 'https://www.burningangel.com/en/video/burningangel/Shadowbanned-Part-3/197448'
+yt-dlp 'https://www.burningangel.com/en/video/<site>/<slug>/<id>'
 ```
 
 ## Proxy

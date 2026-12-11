@@ -36,15 +36,15 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/darknessporn/yt_dlp_plugi
 Then:
 
 ```bash
-yt-dlp "https://darknessporn.com/123418-step-dad-punishes-in-dungeon/"
+yt-dlp "https://darknessporn.com/<id>-<slug>/"
 ```
 
 ## Standalone CLI
 
 ```bash
-python3 darknessporn_scraper.py scene https://darknessporn.com/123418-example/
+python3 darknessporn_scraper.py scene https://darknessporn.com/<id>-<slug>/
 python3 darknessporn_scraper.py search "step dad punishes"
-python3 darknessporn_scraper.py model https://darknessporn.com/actor/11478-lydia-black/
+python3 darknessporn_scraper.py model https://darknessporn.com/actor/<id>-<name>/
 python3 darknessporn_scraper.py models "Lydia Black"
 python3 darknessporn_scraper.py batch urls.txt --out scenes.jsonl
 ```

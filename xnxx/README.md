@@ -76,14 +76,14 @@ is configured.
 
 ```bash
 # Scene from URL or encoded id
-python3 xnxx_scraper.py scene https://www.xnxx.com/video-1ivs5yd9/step_dad_proves_i_m_not_a_lesbian_-_familytherapy
+python3 xnxx_scraper.py scene https://www.xnxx.com/video-<id>/<slug>
 python3 xnxx_scraper.py scene 1ivs5yd9
 
 # Search by title; marks the best match
 python3 xnxx_scraper.py search "Step Dad Proves I'm Not A Lesbian"
 
 # Performer from URL or profile slug
-python3 xnxx_scraper.py performer https://www.xnxx.com/pornstar/alex_adams69
+python3 xnxx_scraper.py performer https://www.xnxx.com/pornstar/<name>
 python3 xnxx_scraper.py performer alex_adams69
 
 # Many scenes: one URL or id per line, write JSONL

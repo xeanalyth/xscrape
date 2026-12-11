@@ -45,9 +45,9 @@ uploader is used for `studio`. Some older scenes have no performer links.
 ## CLI
 
 ```bash
-python3 pornone_scraper.py scene https://pornone.com/myvideo/example/278298257/
+python3 pornone_scraper.py scene https://pornone.com/<type>/<slug>/<id>/
 python3 pornone_scraper.py search "Lilly James"
-python3 pornone_scraper.py performer https://pornone.com/lisa-ann-porn-videos-10/
+python3 pornone_scraper.py performer https://pornone.com/<slug>/
 python3 pornone_scraper.py performers "Lisa Ann"
 python3 pornone_scraper.py batch urls.txt --out scenes.jsonl
 ```

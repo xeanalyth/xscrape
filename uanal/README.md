@@ -78,13 +78,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 uanal_scraper.py scene https://uanal.com/videos/114294/telari-love-anal-toys-at-home-alt-girl-telari-shows-it-all-2-busty-tattooed-milf-masturbating/
+python3 uanal_scraper.py scene https://uanal.com/videos/<id>/<slug>/
 
 # Search by full title; marks the best match
 python3 uanal_scraper.py search "Telari Love - Anal Toys At Home: Alt Girl Telari Shows It All 2 -..."
 
 # Performer from URL or directory name
-python3 uanal_scraper.py model https://uanal.com/model/telari-love/
+python3 uanal_scraper.py model https://uanal.com/model/<name>/
 python3 uanal_scraper.py models "Telari Love"
 
 # Many scenes: one URL or id per line, write JSONL
@@ -120,7 +120,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/uanal/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://uanal.com/videos/114294/telari-love-anal-toys-at-home-alt-girl-telari-shows-it-all-2-busty-tattooed-milf-masturbating/"
+yt-dlp "https://uanal.com/videos/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

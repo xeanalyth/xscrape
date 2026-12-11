@@ -2,8 +2,9 @@
 
 Stash already writes all scraper activity to its container log: `loadURL`
 lines, script stderr/tracebacks, parse warnings, HTTP errors and
-`scrapeSingleScene` failures. getdown writes its own Stash/finalizer activity
-to `/home/jared/getdown/logs/downloader.log`.
+`scrapeSingleScene` failures. A local downloader writes its own
+Stash/finalizer activity to a separate log file; the path is documented in the
+local-only environment notes.
 
 `scraper_logs.py` follows both and keeps a structured, greppable record for
 every scraper, not just the ones in this collection.
@@ -143,8 +144,8 @@ need to be fixed or removed.
   them; inspect `latest.jsonl` or the raw log if you need every line.
 - Stash writes logrus output to stderr, so the collector merges the Docker
   log's stderr into stdout before parsing.
-- The collector starts getdown at the end of `downloader.log` on first run to
-  avoid replaying the whole historical file. Stash is backfilled from the last
-  saved timestamp (six hours on a fresh start).
+- The collector starts the local downloader log at the end of the file on first
+  run to avoid replaying the whole historical file. Stash is backfilled from the
+  last saved timestamp (six hours on a fresh start).
 - No proxy or credentials are needed: the collector only reads local Docker
-  logs and the getdown log file.
+  logs and the local downloader log file.

@@ -94,9 +94,9 @@ missing.
 ## CLI
 
 ```bash
-python3 porndoe_scraper.py scene https://porndoe.com/watch/pd0e9i5x1l3x
+python3 porndoe_scraper.py scene https://porndoe.com/watch/<id>
 python3 porndoe_scraper.py search "Everything Lana"
-python3 porndoe_scraper.py performer https://porndoe.com/pornstars-profile/lana-rhoades-1
+python3 porndoe_scraper.py performer https://porndoe.com/pornstars-profile/<name>-<id>
 python3 porndoe_scraper.py performers "Lana Rhoades"
 python3 porndoe_scraper.py batch urls.txt --out scenes.jsonl
 ```

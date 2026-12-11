@@ -78,13 +78,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 bdsmx_scraper.py scene https://bdsmx-porn.com/video/245159/full-length-danni-jones-teases-cock-handjob-edge-cum-oiled-up-post-cum-jerking-danni2427-mature-milf-cougar/
+python3 bdsmx_scraper.py scene https://bdsmx-porn.com/video/<id>/<slug>/
 
 # Search by full title; marks the best match
 python3 bdsmx_scraper.py search "Full Length Danni Jones Teases Cock Handjob Edge Cum Oiled Up Post..."
 
 # Performer from URL or directory name
-python3 bdsmx_scraper.py model https://bdsmx-porn.com/pornstar/danni-jones/
+python3 bdsmx_scraper.py model https://bdsmx-porn.com/pornstar/<name>/
 python3 bdsmx_scraper.py models "Danni Jones"
 
 # Many scenes: one URL or id per line, write JSONL
@@ -120,7 +120,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/bdsmx/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://bdsmx-porn.com/video/245159/full-length-danni-jones-teases-cock-handjob-edge-cum-oiled-up-post-cum-jerking-danni2427-mature-milf-cougar/"
+yt-dlp "https://bdsmx-porn.com/video/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

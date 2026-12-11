@@ -26,7 +26,7 @@ Performers work from `/pornstar/<slug>` and by name.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/pornslash
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornslash/yt_dlp_plugins
-yt-dlp "https://www.pornslash.com/watch/P1xNo765gwa"
+yt-dlp "https://www.pornslash.com/watch/<id>"
 ```
 
 The plugin extracts the HLS master playlist from the watch page and exposes
@@ -35,7 +35,7 @@ the 144p–720p variants.
 ## CLI
 
 ```bash
-python3 pornslash_scraper.py scene "https://www.pornslash.com/watch/P1xNo765gwa"
+python3 pornslash_scraper.py scene "https://www.pornslash.com/watch/<id>"
 python3 pornslash_scraper.py search "latina"
 python3 pornslash_scraper.py model "Lucy Everleigh"
 python3 pornslash_scraper.py batch urls.txt --out scenes.jsonl

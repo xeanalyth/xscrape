@@ -40,6 +40,20 @@ test suite and manifest/build checks first, then include the changes in a
 commit with a descriptive message. The working tree should be clean afterwards
 apart from ignored local artifacts such as `logs/`, `dist/` and caches.
 
+### Documentation hygiene
+
+Committed documentation is public. Keep it free of:
+
+- local daemon, reference-tree, host path and service endpoint details — these
+  belong in `docs/LOCAL-ENVIRONMENT.md`, which is gitignored;
+- URLs to particular pages on adult sites. Use the site's URL shape with
+  placeholders, for example `<site>/videos/<id>/<slug>`, instead of a real
+  scene, movie or performer page.
+
+`docs/BACKLOG.md` and `docs/BACKLOG-ARCHIVE.md` are working documents and are
+gitignored. When an item is complete, sanitise the public-facing summary and
+record it in `CHANGELOG.md`; do not commit the raw backlog.
+
 ## Repository layout
 
 The working copy is `/home/jared/xscrape` on the development host. Run all
@@ -92,7 +106,7 @@ Do not add release-excluded packages to a release by hand.
 
 This is a standing order: when triage finds an error that comes from a
 community scraper, do not patch the community copy. Record the failure in
-`docs/AUTO-BACKLOG.md` and adopt the scraper as an xscrape package.
+`docs/BACKLOG.md` and adopt the scraper as an xscrape package.
 
 An adoption is a rewrite into the xscrape fold, not a copy:
 
@@ -137,13 +151,10 @@ paywalled".
   The scrapers stay on the mounted config volume and survive container/image
   updates.
 - Stash plugins live under `/data/stash/plugins` on the host.
-- `getdown` is at `/home/jared/getdown`, with yt-dlp plugins in
-  `/home/jared/getdown/plugins/<package>/yt_dlp_plugins`.
-- You may access `~/orchestrator` and `~/getdown`, but treat both as
-  **read-only**: inspect them for reference, and never create, edit, move or
-  delete files there directly. The only supported writes under `~/getdown` are
-  the normal plugin syncs performed by `install-scrapers.sh` and
-  `tools/install_ytdlp_plugins.py`.
+- Host-specific paths, the local yt-dlp plugin daemon, the local downloader and
+  any reference trees are documented in `docs/LOCAL-ENVIRONMENT.md`. That file
+  is local-only and gitignored. Never add its host names, daemon names or paths
+  to committed documentation.
 - CI uses Python 3.13. The shared package declares compatibility with
   Python >= 3.9, so avoid newer-only syntax in shipped code unless the minimum
   version is raised.
@@ -170,21 +181,19 @@ no_proxy="$NO_PROXY" ./install-scrapers.sh
 `install-scrapers.sh` installs **all** packages (there is no per-site filter)
 and performs four steps:
 
-1. Syncs each package's `yt_dlp_plugins/` to
-   `/home/jared/getdown/plugins/<site>/yt_dlp_plugins` with `rsync --delete`
-   (excluding `__pycache__` and `*.swp`).
+1. Syncs each package's `yt_dlp_plugins/` to the local yt-dlp daemon plugin
+   tree with `rsync --delete` (excluding `__pycache__` and `*.swp`). The exact
+   path and variable name are in `docs/LOCAL-ENVIRONMENT.md`.
 2. Copies the Stash YAML, `*_scraper.py`, README (if already present), and the
    `manifest` into `/data/stash/config/scrapers/xscrape/<site>/`. For
    `_xscrape_shared`, the `xscrape_common/` subtree is synced as well.
 3. Calls `mutation { reloadScrapers }` on the Stash GraphQL endpoint.
-4. Reloads the getdown yt-dlp plugins by POSTing to
-   `http://127.0.0.1:7093/api/reload-plugins`. getdown imports plugins once at
-   startup, so without a reload it keeps running the previous code even though
-   the files on disk are new. The endpoint re-execs the daemon in place and
-   requeues active downloads, so no sudo is needed. If the API is unavailable
-   the script falls back to a systemd restart. Set `GETDOWN_RESTART=0` to skip
-   the reload (for example while a large download is in progress), or override
-   the endpoint with `GETDOWN_RELOAD_URL`.
+4. Reloads the local yt-dlp plugin daemon, if one is running, through its plugin
+   reload API. The daemon imports plugins once at startup, so without a reload
+   it keeps running the previous code even though the files on disk are new.
+   The reload is best-effort: it falls back to a systemd restart when the API is
+   unavailable, and can be skipped with an environment variable. See
+   `docs/LOCAL-ENVIRONMENT.md` for the endpoint, variables and fallback.
 
 The script skips `.*`, `__pycache__`, `*-legacy` and `torrent`.
 `kvs` is special-cased to sync every YAML in that package. Other packages use
@@ -206,7 +215,6 @@ Overridable variables:
 
 | Variable | Default |
 | --- | --- |
-| `GETDOWN_PLUGINS` | `/home/jared/getdown/plugins` |
 | `STASH_SCRAPERS` | `/data/stash/config/scrapers/xscrape` |
 | `STASH_GRAPHQL_URL` | `http://10.10.10.6:9999/graphql` |
 | `STASH_CONTAINER` | `stash` |
@@ -249,17 +257,15 @@ endpoint.
 
 ### yt-dlp plugins
 
-`install-scrapers.sh` syncs yt-dlp plugins only to the getdown tree. To install
-them into both getdown and the standard user yt-dlp plugin directory:
+`install-scrapers.sh` syncs yt-dlp plugins only to the local daemon tree. To
+install them into the standard user yt-dlp plugin directory as well:
 
 ```sh
 python3 tools/install_ytdlp_plugins.py
 ```
 
-Targets are `~/getdown/plugins/<package>/yt_dlp_plugins` and
-`~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`. When the getdown service
-is active the tool also POSTs `/api/reload-plugins` so the running daemon picks
-up the new extractors without sudo; active downloads are requeued.
+The standard target is `~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`; the
+local daemon target is documented in `docs/LOCAL-ENVIRONMENT.md`.
 
 ### Container runtime dependencies
 
@@ -315,11 +321,11 @@ python3 tools/live_plugin_tests.py --dry-run
 Results go to `logs/live-tests/<timestamp>/` (`results.jsonl`, `summary.md`,
 `status.json`), with `logs/live-tests/latest` pointing at the newest run. Cron
 runs it daily at 04:17 under `flock`. See `docs/LIVE-TEST-PLAN.md` for target
-selection, triage and maintenance, and `docs/AUTO-BACKLOG.md` for the
+selection, triage and maintenance, and `docs/BACKLOG.md` for the
 current failure triage and capability backlog.
 
 Record any enhancement, non-urgent fix or deferred cleanup discovered during
-triage in `docs/AUTO-BACKLOG.md` before moving on, so it is not lost
+triage in `docs/BACKLOG.md` before moving on, so it is not lost
 between runs. A failure that comes from a community scraper is adopted as an
 xscrape package rather than patched; see
 [Community scraper adoption](#community-scraper-adoption). Permanent
@@ -340,9 +346,9 @@ Other useful tools:
   local media filenames through installed scene scrapers read-only and writes
   results under `logs/tests/`.
 - `python3 tools/scraper_logs.py start|status|stop|report` collects Stash and
-  getdown scraper logs into `logs/` for triage. Stash writes logrus output to
-  stderr, and the collector merges the Docker log's stderr into stdout before
-  parsing.
+  local downloader scraper logs into `logs/` for triage. Stash writes logrus
+  output to stderr, and the collector merges the Docker log's stderr into stdout
+  before parsing.
 
 ## Releases
 

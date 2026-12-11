@@ -61,9 +61,9 @@ TLS-impersonation fallback for browser challenges.
 ## CLI
 
 ```bash
-python3 drtuber_scraper.py scene 'https://www.drtuber.com/video/9307190/example'
+python3 drtuber_scraper.py scene 'https://www.drtuber.com/video/<id>/example'
 python3 drtuber_scraper.py search 'abella danger'
-python3 drtuber_scraper.py performer 'https://www.drtuber.com/pornstar/abella-danger'
+python3 drtuber_scraper.py performer 'https://www.drtuber.com/pornstar/<name>'
 python3 drtuber_scraper.py performers 'Abella Danger'
 python3 drtuber_scraper.py batch urls.txt --out scenes.jsonl
 ```
@@ -71,13 +71,13 @@ python3 drtuber_scraper.py batch urls.txt --out scenes.jsonl
 The yt-dlp plugin can be exercised from the repository root with:
 
 ```bash
-~/getdown/.venv/bin/yt-dlp --plugin-dirs /home/jared/xscrape -F '<scene url>'
+yt-dlp --plugin-dirs . -F '<scene url>'
 ```
 
 ## Tests
 
 ```bash
-~/getdown/.venv/bin/python -m pytest tests -q
+python3 -m pytest tests -q
 ```
 
 The tests use trimmed HTML/JSON fixtures and never touch the network.

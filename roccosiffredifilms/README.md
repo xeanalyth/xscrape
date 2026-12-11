@@ -43,7 +43,7 @@ ln -sfn "$PWD/yt_dlp_plugins" \
 Then:
 
 ```bash
-yt-dlp "https://www.roccosiffredifilms.com/watch/292641"
+yt-dlp "https://www.roccosiffredifilms.com/watch/<id>"
 ```
 
 The site exposes its 4K trailer as a plain MP4 on `trailers-fame.gammacdn.com`.
@@ -55,10 +55,10 @@ handling.
 
 ```bash
 python3 roccosiffredifilms_scraper.py scene \
-  "https://www.roccosiffredifilms.com/watch/292641"
+  "https://www.roccosiffredifilms.com/watch/<id>"
 python3 roccosiffredifilms_scraper.py search "Budapest"
 python3 roccosiffredifilms_scraper.py model \
-  "https://www.roccosiffredifilms.com/actor/Kelly-Stafford"
+  "https://www.roccosiffredifilms.com/actor/<name>"
 python3 roccosiffredifilms_scraper.py models "Kelly Stafford"
 python3 roccosiffredifilms_scraper.py batch urls.txt --out scenes.jsonl
 ```

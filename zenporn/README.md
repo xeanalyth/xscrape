@@ -31,7 +31,7 @@ The plugin follows the page's partner embed URL and reads the player's
 homoglyph-obfuscated base64 file URLs.
 
 ```sh
-yt-dlp 'https://zenporn.com/video/31291175/...'
+yt-dlp 'https://zenporn.com/video/<id>/...'
 ```
 
 ## Proxy

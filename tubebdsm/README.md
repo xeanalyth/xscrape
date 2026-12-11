@@ -53,7 +53,7 @@ regular extractors. Direct media destinations are returned directly.
 python3 tubebdsm_scraper.py decode "https://www.tubebdsm.com/out/?l=..."
 python3 tubebdsm_scraper.py scene "https://www.tubebdsm.com/out/?l=..."
 python3 tubebdsm_scraper.py search "step dad"
-python3 tubebdsm_scraper.py model https://www.tubebdsm.com/pornstar/tanner-mayes
+python3 tubebdsm_scraper.py model https://www.tubebdsm.com/pornstar/<name>
 python3 tubebdsm_scraper.py batch out-links.txt --out scenes.jsonl
 ```
 

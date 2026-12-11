@@ -33,7 +33,7 @@ xHamster, etc.). Affiliate wrappers such as `xh.partners` are resolved through
 the player's public `vp.privatez.link/data/<host>.json` mapping.
 
 ```sh
-yt-dlp 'https://bigvideo.net/video-jwvJs5efFwC/...'
+yt-dlp 'https://bigvideo.net/video-<id>/...'
 ```
 
 ## Proxy

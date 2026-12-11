@@ -35,7 +35,7 @@ The plugin reads the signed 720p JSON-LD URL plus the page's HLS/MP4
 `mediaDefinitions` block.
 
 ```sh
-yt-dlp 'https://www.thumbzilla.com/watch/314883491/'
+yt-dlp 'https://www.thumbzilla.com/watch/<id>/'
 ```
 
 ## Proxy

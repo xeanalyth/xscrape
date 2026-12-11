@@ -21,8 +21,8 @@ challenge page.
 
 Configure it with `HQPORNER_FLARESOLVERR_URL` or `FLARESOLVERR_URL`. The
 default is `http://flaresolverr:8191/v1`, which resolves inside the Stash
-container. getdown runs on the host, so set `FLARESOLVERR_URL` to a host-
-reachable address (for example `http://10.10.8.9:8191/v1`) in its service
+container. The local downloader runs on the host, so set `FLARESOLVERR_URL` to a
+host-reachable address (for example `http://10.10.8.9:8191/v1`) in its service
 environment.
 
 FlareSolverr is local and is always contacted without the external proxy. Its

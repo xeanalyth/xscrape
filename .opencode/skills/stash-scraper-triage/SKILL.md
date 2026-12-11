@@ -1,31 +1,31 @@
 ---
 name: Stash Scraper Log Triage
-description: Scan xscrape's flock-guarded cron output and Stash/getdown scraper logs, triage failures, and update docs/AUTO-BACKLOG.md.
+description: Scan xscrape's flock-guarded cron output and Stash/local downloader scraper logs, triage failures, and update docs/BACKLOG.md.
 ---
 
 # Stash scraper log triage
 
 Use this skill when asked to review recent scraper output, triage daily live
-tests or Stash/getdown logs, or refresh `docs/AUTO-BACKLOG.md`.
+tests or Stash/local downloader logs, or refresh `docs/BACKLOG.md`.
 
 The job is **read-only analysis first**. Do not change scraper code, targets or
 Stash data unless the user separately asks for fixes. The deliverable is an
-evidence-based update to `docs/AUTO-BACKLOG.md`.
+evidence-based update to `docs/BACKLOG.md`.
 
 ## Ground rules
 
 - Run everything from the repository root. Set the local no-proxy list for any
-  command that talks to Stash or getdown:
+  command that talks to Stash or the local downloader daemon:
 
   ```sh
   export NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin"
   export no_proxy="$NO_PROXY"
   ```
 
-- `~/getdown` and `~/orchestrator` are read-only reference trees. Never edit,
-  move or delete files there.
+- The local downloader and reference trees are read-only. Never edit, move or
+  delete files there. Host-specific paths are in `docs/LOCAL-ENVIRONMENT.md`.
 - `logs/` is gitignored. Read it freely, but never add it to git. Only
-  `docs/AUTO-BACKLOG.md` should be modified by this skill.
+  `docs/BACKLOG.md` should be modified by this skill.
 - Deploy first, then triage. The daily harness drives the scrapers installed in
   `/data/stash/config/scrapers/xscrape/`, not the working tree. If the working
   tree differs from the installed copy, a failure may already be fixed on disk.
@@ -154,13 +154,14 @@ tail -100 logs/live-tests/cron.log
 
 Useful extra sources:
 
-- `logs/events-YYYY-MM-DD.jsonl` — structured Stash/getdown events; filter by
-  scraper name, URL, or level when `report` is too coarse.
+- `logs/events-YYYY-MM-DD.jsonl` — structured Stash/local-downloader events;
+  filter by scraper name, URL, or level when `report` is too coarse.
 - `logs/scraper-status.json` — per-scraper counters and last error.
-- `/home/jared/getdown/logs/downloader.log` — getdown download/finaliser
-  failures (read-only). Ignore routine queue backoff noise unless it persists.
-- Installed scraper tree `/data/stash/config/scrapers/xscrape/` and installed
-  yt-dlp plugins under `/home/jared/getdown/plugins/`.
+- The local downloader log — rollback/finaliser failures (read-only; path in
+  `docs/LOCAL-ENVIRONMENT.md`). Ignore routine queue backoff noise unless it
+  persists.
+- Installed scraper tree `/data/stash/config/scrapers/xscrape/` and the
+  installed yt-dlp plugin root documented in `docs/LOCAL-ENVIRONMENT.md`.
 
 Filter out known noise before analysing: year-less date parsing warnings,
 cancelled image downloads, `context canceled`, routine `Stash busy ... backing
@@ -199,9 +200,9 @@ finding in exactly one bucket:
    `known_issue_ytdlp` in `tools/live_targets.toml`. If it now passes, say so
    and update or remove the known-issue entry only if asked.
 
-6. **Non-scraper finding** — Stash/getdown/plugin/tooling problem (transcode,
-   auth, queue, manifest drift, noisy plugin). Goes in the non-scraper or
-   repository/tooling section, not "Live failures to fix".
+6. **Non-scraper finding** — Stash/local downloader/plugin/tooling problem
+   (transcode, auth, queue, manifest drift, noisy plugin). Goes in the
+   non-scraper or repository/tooling section, not "Live failures to fix".
 
 7. **Noise / already covered** — do not add a new entry. Reuse the existing
    one if the evidence strengthens it.
@@ -210,10 +211,11 @@ For each real finding capture: package, type (Stash/yt-dlp), action if known,
 date/time and run ID, target URL, the shortest decisive error line, how many
 runs it recurred in, and whether the installed copy matches the tree.
 
-## Step 5 — Update `docs/AUTO-BACKLOG.md`
+## Step 5 — Update `docs/BACKLOG.md`
 
 Make a focused edit, not a rewrite. The backlog keeps only open items; resolved
-entries move to `docs/AUTO-BACKLOG-ARCHIVE.md` (see step 3).
+entries move to `docs/BACKLOG-ARCHIVE.md` (see step 3). Both files are
+local-only and gitignored.
 
 1. **Refresh the header status paragraph.** It starts with
    "Latest full run (...)". Update the timestamp, counters and package count
@@ -239,12 +241,12 @@ entries move to `docs/AUTO-BACKLOG-ARCHIVE.md` (see step 3).
 3. **Deduplicate.** Search first:
 
    ```sh
-   grep -niE 'package|url|error fragment' docs/AUTO-BACKLOG.md
+   grep -niE 'package|url|error fragment' docs/BACKLOG.md
    ```
 
    If an entry exists, extend it with the new evidence instead of adding a
    second bullet. If it is fixed, move the entry to
-   `docs/AUTO-BACKLOG-ARCHIVE.md` under a dated heading (or strike it
+   `docs/BACKLOG-ARCHIVE.md` under a dated heading (or strike it
    through and add a short `(resolved YYYY-MM-DD)` note when the user asked to
    keep it inline); update or remove the corresponding known-issue entry only
    when the user asked for fixes.
@@ -262,12 +264,12 @@ entries move to `docs/AUTO-BACKLOG-ARCHIVE.md` (see step 3).
 
 ```sh
 git diff --stat
-git diff -- docs/AUTO-BACKLOG.md
+git diff -- docs/BACKLOG.md
 ```
 
 Confirm:
 
-- only `docs/AUTO-BACKLOG.md` changed (plus skill files if that was the
+- only `docs/BACKLOG.md` changed (plus skill files if that was the
   task);
 - counters and timestamps match `logs/live-tests/<run>/status.json`;
 - every new failure has a target and a decisive error line;
@@ -292,6 +294,6 @@ Summarise briefly:
 - which run and log window were analysed;
 - cron/flock/collector health;
 - counts and names of real regressions vs stale/transient/known findings;
-- what was added or updated in `docs/AUTO-BACKLOG.md`;
+- what was added or updated in `docs/BACKLOG.md`;
 - anything still pending that needs a deploy, Stash data cleanup or a target
   refresh.

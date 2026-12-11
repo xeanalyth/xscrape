@@ -30,13 +30,13 @@ reload scrapers in **Settings → Metadata Providers**.
 
 ```bash
 python3 iafd_scraper.py title \
-  "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"
+  "https://www.iafd.com/title.rme/id=<id>"
 
 python3 iafd_scraper.py scene \
-  "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"
+  "https://www.iafd.com/title.rme/id=<id>"
 
 python3 iafd_scraper.py performer \
-  "https://www.iafd.com/person.rme/id=28674aa8-bcb3-43da-a979-d30f6aa7ef13"
+  "https://www.iafd.com/person.rme/id=<id>"
 
 python3 iafd_scraper.py batch titles.txt --out groups.jsonl
 ```

@@ -83,7 +83,7 @@ FapHouse renders a signed free-trailer preload on many video pages, for
 example:
 
 ```text
-https://video-nss.flixcdn.com/...,1796259600/jW/jWz804/trailer/720.mp4
+https://video-nss.flixcdn.com/...,<token>/<path>/trailer/720.mp4
 ```
 
 The extractor exposes that public file as one format:
@@ -124,9 +124,9 @@ missing.
 ## CLI
 
 ```bash
-python3 faphouse_scraper.py scene https://faphouse.com/videos/wrong-cum-stepsister-jWz804
+python3 faphouse_scraper.py scene https://faphouse.com/videos/<slug>-<id>
 python3 faphouse_scraper.py search "stepsister"
-python3 faphouse_scraper.py performer https://faphouse.com/pornstars/brianna-beach
+python3 faphouse_scraper.py performer https://faphouse.com/pornstars/<name>
 python3 faphouse_scraper.py performers "xev"
 python3 faphouse_scraper.py batch urls.txt --out scenes.jsonl
 ```

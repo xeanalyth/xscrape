@@ -26,7 +26,7 @@ not expose a separate performer catalogue.
 ```bash
 mkdir -p ~/.config/yt-dlp/plugins/thefantazy
 ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/thefantazy/yt_dlp_plugins
-yt-dlp "https://thefantazy.com/video/5e836692fb59747046875e53"
+yt-dlp "https://thefantazy.com/video/<id>"
 ```
 
 The plugin gets a client-token cookie from `api.thefantazy.com`, then fetches
@@ -36,7 +36,7 @@ higher/original qualities may be paywalled or marked blocked.
 ## CLI
 
 ```bash
-python3 thefantazy_scraper.py scene "https://thefantazy.com/video/5e836692fb59747046875e53"
+python3 thefantazy_scraper.py scene "https://thefantazy.com/video/<id>"
 python3 thefantazy_scraper.py search "zefirka"
 python3 thefantazy_scraper.py batch urls.txt --out scenes.jsonl
 ```

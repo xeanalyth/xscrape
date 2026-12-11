@@ -66,9 +66,9 @@ batches continue; the CLI prints the underlying error to stderr.
 ## CLI
 
 ```bash
-python3 boyfriendtv_scraper.py scene "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
+python3 boyfriendtv_scraper.py scene "https://www.boyfriendtv.in/videos/<id>/<slug>/"
 python3 boyfriendtv_scraper.py search "white bull"
-python3 boyfriendtv_scraper.py performer "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
+python3 boyfriendtv_scraper.py performer "https://www.boyfriend.tv/pornstars/<name>-<id>/"
 python3 boyfriendtv_scraper.py batch urls.txt --out scenes.jsonl
 ```
 
@@ -79,13 +79,13 @@ returns MP4 and HLS formats. Because the URLs are signed per request, the
 plugin always fetches the page first.
 
 ```bash
-yt-dlp "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
+yt-dlp "https://www.boyfriendtv.in/videos/<id>/<slug>/"
 ```
 
 If the age gate is active, pass the same cookie jar you use in the browser:
 
 ```bash
-yt-dlp --cookies cookies.txt "https://www.boyfriendtv.in/videos/814614/..."
+yt-dlp --cookies cookies.txt "https://www.boyfriendtv.in/videos/<id>/..."
 ```
 
 ## Tests

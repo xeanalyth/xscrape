@@ -70,15 +70,14 @@ call is made for the best match.
 ## Proxy
 
 The script follows `REALITYLOVERS_PROXY`, then `HTTPS_PROXY`/`HTTP_PROXY`/
-`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. The
-local Stash and getdown hosts should stay in `NO_PROXY`.
+`ALL_PROXY` (upper or lower case). Use `--proxy` for a one-off override. Local Stash and downloader hosts should stay in `NO_PROXY`.
 
 ## CLI
 
 ```bash
-python3 realitylovers_scraper.py scene 'https://realitylovers.com/vd/183643070/Perfect-Together/'
+python3 realitylovers_scraper.py scene 'https://realitylovers.com/vd/<id>/<slug>/'
 python3 realitylovers_scraper.py search 'Perfect Together'
-python3 realitylovers_scraper.py performer 'https://realitylovers.com/girl/183633441/Erika-Heiss'
+python3 realitylovers_scraper.py performer 'https://realitylovers.com/girl/<id>/<name>'
 python3 realitylovers_scraper.py performers 'Erika Heiss'
 python3 realitylovers_scraper.py batch urls.txt --out scenes.jsonl
 ```

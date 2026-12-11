@@ -57,7 +57,7 @@ plugins) and run:
 
 ```sh
 PYTHONPATH=/path/to/12milf yt-dlp --simulate --dump-json \
-  'https://www.12milf.com/helena-prices-steamy-solo-show/'
+  'https://www.12milf.com/<slug>/'
 ```
 
 The extractor supports www/non-www and language-prefixed scene URLs. It sets

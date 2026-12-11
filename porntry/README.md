@@ -32,7 +32,7 @@ so those fields are omitted rather than guessed.
 ## CLI
 
 ```bash
-python3 porntry_scraper.py scene 'https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/'
+python3 porntry_scraper.py scene 'https://www.porntry.com/videos/<id>/<hash>/'
 python3 porntry_scraper.py search "Lucianna Tahnee Rebel Girls"
 python3 porntry_scraper.py batch urls.txt --out scenes.jsonl
 ```
@@ -40,7 +40,7 @@ python3 porntry_scraper.py batch urls.txt --out scenes.jsonl
 Stash mode:
 
 ```bash
-echo '{"url":"https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/"}' \
+echo '{"url":"https://www.porntry.com/videos/<id>/<hash>/"}' \
   | python3 porntry_scraper.py --stash sceneByURL
 ```
 

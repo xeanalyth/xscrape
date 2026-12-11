@@ -51,15 +51,15 @@ years active, tattoos, piercings and gender when the profile exposes them.
 Standalone CLI:
 
 ```sh
-python3 stiefmutter_scraper.py scene https://en.stiefmutter.com/watch/285441231/
+python3 stiefmutter_scraper.py scene https://en.stiefmutter.com/watch/<id>/
 python3 stiefmutter_scraper.py search "TouchMyWife mature"
-python3 stiefmutter_scraper.py performer https://en.stiefmutter.com/pornstar/abella-danger/
+python3 stiefmutter_scraper.py performer https://en.stiefmutter.com/pornstar/<name>/
 ```
 
 Stash protocol:
 
 ```sh
-printf '%s' '{"url":"https://en.stiefmutter.com/watch/285441231/"}' \
+printf '%s' '{"url":"https://en.stiefmutter.com/watch/<id>/"}' \
   | python3 stiefmutter_scraper.py --stash sceneByURL
 ```
 
@@ -81,30 +81,30 @@ The plugin lives at `yt_dlp_plugins/extractor/stiefmutter.py`. Copy it into a
 yt-dlp plugin root:
 
 ```sh
-mkdir -p ~/getdown/plugins/stiefmutter
-cp -r yt_dlp_plugins ~/getdown/plugins/stiefmutter/
+mkdir -p ~/.config/yt-dlp/plugins/stiefmutter
+cp -r yt_dlp_plugins ~/.config/yt-dlp/plugins/stiefmutter/
 ```
 
 Then point yt-dlp at the root that contains the site folder:
 
 ```sh
-~/getdown/.venv/bin/yt-dlp --plugin-dirs ~/getdown/plugins --skip-download \
-  'https://en.stiefmutter.com/watch/285441231/'
+yt-dlp --plugin-dirs ~/.config/yt-dlp/plugins --skip-download \
+  'https://en.stiefmutter.com/watch/<id>/'
 ```
 
 Confirm it was loaded:
 
 ```sh
-~/getdown/.venv/bin/yt-dlp --verbose --simulate '<stiefmutter url>' 2>&1 \
+yt-dlp --verbose --simulate '<stiefmutter url>' 2>&1 \
   | grep 'Extractor Plugins'
 # [debug] Extractor Plugins: ... StiefmutterIE
 ```
 
-The getdown daemon loads plugins only at startup. After installing or updating
-this plugin, restart the daemon. Otherwise the generic extractor handles the
-URL: it follows the watch page's `/embed/<id>/` iframe and the log shows
-`Unsupported URL: https://www.stiefmutter.com/embed/<id>/` even though this
-plugin supports that URL.
+A yt-dlp daemon loads plugins only at startup. After installing or updating
+this plugin, reload or restart the daemon. Otherwise the generic extractor
+handles the URL: it follows the watch page's `/embed/<id>/` iframe and the log
+shows `Unsupported URL: https://www.stiefmutter.com/embed/<id>/` even though
+this plugin supports that URL.
 
 ## Tests
 

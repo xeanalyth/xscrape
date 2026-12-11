@@ -69,7 +69,7 @@ case.
 ```bash
 python3 fakings_scraper.py scene 'https://fakings.com/en/video/<slug>'
 python3 fakings_scraper.py search 'bukkake'
-python3 fakings_scraper.py performer 'https://fakings.com/en/actrices-porno/ainara'
+python3 fakings_scraper.py performer 'https://fakings.com/en/actrices-porno/<name>'
 python3 fakings_scraper.py performers 'Ainara'
 python3 fakings_scraper.py batch urls.txt --out scenes.jsonl
 ```

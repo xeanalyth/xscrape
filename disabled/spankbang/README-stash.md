@@ -96,15 +96,15 @@ channels with no bio).
 
 ```bash
 # Scene from URL or id
-python3 spankbang_scraper.py scene 'https://spankbang.com/63pfb/video/x'
+python3 spankbang_scraper.py scene 'https://spankbang.com/<id>/video/<slug>'
 python3 spankbang_scraper.py scene 63pfb
 
 # Search by title
 python3 spankbang_scraper.py search 'Riley Reid'
 
 # Performer/channel from URL, or search by name
-python3 spankbang_scraper.py performer 'https://spankbang.com/1f/pornstar/dani+daniels/'
-python3 spankbang_scraper.py performer 'https://spankbang.com/47/channel/vixen/'
+python3 spankbang_scraper.py performer 'https://spankbang.com/<id>/pornstar/<name>/'
+python3 spankbang_scraper.py performer 'https://spankbang.com/<id>/channel/<name>/'
 python3 spankbang_scraper.py performers riley
 
 # Many scenes: one URL/id per line, write JSONL

@@ -45,9 +45,9 @@ The standalone CLI is available for debugging:
 
 ```bash
 python3 ixxx_scraper.py performers angela
-python3 ixxx_scraper.py performer https://www.ixxx.com/pornstar/angela-white
+python3 ixxx_scraper.py performer https://www.ixxx.com/pornstar/<name>
 python3 ixxx_scraper.py search "angela white"
-python3 ixxx_scraper.py scene https://www.ixxx.com/video/12345/slug
+python3 ixxx_scraper.py scene https://www.ixxx.com/video/<id>/<slug>
 ```
 
 ## yt-dlp extractor
@@ -109,7 +109,7 @@ A verified browser session still works.  Export the cookie header and pass it:
 export IXXX_COOKIE='ageVerification=...; other=...'
 export IXXX_PROXY='socks5://user:pass@host:1080'   # optional
 python3 ixxx_scraper.py performer \
-  https://www.ixxx.com/pornstar/angela-white
+  https://www.ixxx.com/pornstar/<name>
 ```
 
 `IXXX_PROXY` (or `--proxy`) is normalised to `socks5h://` / `socks4a://` so

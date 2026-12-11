@@ -39,7 +39,7 @@ results.
 ## CLI
 
 ```bash
-python3 aznude_scraper.py scene https://www.aznude.com/azncdn/2fb55500d4ad413cad49f98ad2e7e244/2fb55500d4ad413cad49f98ad2e7e244-hd.html
+python3 aznude_scraper.py scene https://www.aznude.com/azncdn/<hash>/<hash>-hd.html
 python3 aznude_scraper.py search "Sara Boustany"
 python3 aznude_scraper.py batch urls.txt --out scenes.jsonl
 ```

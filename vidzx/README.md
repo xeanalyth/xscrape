@@ -54,7 +54,7 @@ thumbnails as a playlist and returns no formats. The bundled extractor uses the
 
 ```bash
 yt-dlp --plugin-dirs ~/xscrape \
-  'https://vidzx.org/video/136987/submissive-girlfriend-punished-by-two-black-men-682aeddb/'
+  'https://vidzx.org/video/<id>/<slug>/'
 ```
 
 Proxy support follows the environment: `VIDZX_PROXY` overrides the standard

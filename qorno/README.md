@@ -83,7 +83,7 @@ is resolved remotely).
 
 ```bash
 python3 qorno_scraper.py search "brandi love"
-python3 qorno_scraper.py performer https://www.qorno.com/pornstar/brandi-love
+python3 qorno_scraper.py performer https://www.qorno.com/pornstar/<name>
 python3 qorno_scraper.py scene 'https://www.qorno.com/out/?l=...'
 ```
 

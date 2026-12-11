@@ -12,8 +12,8 @@ with Internet Explorer.
 
 Method:
 
-- yt-dlp `2026.11.23` (the version in `~/getdown/.venv`), including its built-in
-  extractor list and generic/html5 fallbacks.
+- yt-dlp `2026.11.23` (the version used by the local downloader), including its
+  built-in extractor list and generic/html5 fallbacks.
 - Public traffic snapshots (Semrush-derived, WebTraffic.cc) for rough priority.
 - Live page/player probes against each candidate, without downloading media.
 
@@ -202,12 +202,12 @@ Tests: the full repository suite is green (557 tests at the time of writing).
 Live verification:
 
 ```bash
-~/getdown/.venv/bin/yt-dlp --plugin-dirs /home/jared/xscrape -F '<url>'
+yt-dlp --plugin-dirs /home/jared/xscrape -F '<url>'
 ```
 
 `spankbang` needs `curl_cffi` (`pip install curl_cffi`); without it the plugin
-raises a clear error instead of a bare 403. It was installed in
-`~/getdown/.venv` during this work.
+raises a clear error instead of a bare 403. It was installed in the local
+downloader virtualenv during this work.
 
 Every package now has both a Stash scraper and a yt-dlp extractor:
 HQPorner, Porn300, PornHat, PornOne, DefineBabe, Aznude, SpankBang, XVideos,
@@ -232,4 +232,4 @@ is Cloudflare-blocked; PimpBunny needs the proxy. Run
 - yt-dlp supported sites / extractor list: <https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md>
 - yt-dlp KVS generic extractor history: <https://github.com/yt-dlp/yt-dlp/pull/2328>
 - yt-dlp HQPorner policy discussion: <https://github.com/yt-dlp/yt-dlp/issues/7116>
-- Traffic snapshots: <https://pornrider.com/blog/top-10-adult-sites-worldwide-traffic-october-2025/> and <https://webtraffic.cc/category/adult-video-and-tubes>
+- Traffic snapshots: <https://pornrider.com/blog/...> and <https://webtraffic.cc/category/adult-video-and-tubes>

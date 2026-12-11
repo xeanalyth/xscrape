@@ -78,13 +78,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 teen21_scraper.py scene https://teen21.com/videos/129156/estefania-pahe-amber-rose-and-amber-black-in-big-tits-black-babe-and-hot-spanish-milf-posed/
+python3 teen21_scraper.py scene https://teen21.com/videos/<id>/<slug>/
 
 # Search by full title; marks the best match
 python3 teen21_scraper.py search "Estefania Pahe, Amber Rose And Amber Black In Big Tits Black Babe..."
 
 # Performer from URL or directory name
-python3 teen21_scraper.py model https://teen21.com/model/katie-kush_122970/
+python3 teen21_scraper.py model https://teen21.com/model/<name>_<id>/
 python3 teen21_scraper.py models "Katie Kush"
 
 # Many scenes: one URL or id per line, write JSONL
@@ -120,7 +120,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/teen21/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://teen21.com/videos/129156/estefania-pahe-amber-rose-and-amber-black-in-big-tits-black-babe-and-hot-spanish-milf-posed/"
+yt-dlp "https://teen21.com/videos/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

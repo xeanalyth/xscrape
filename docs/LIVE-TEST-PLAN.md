@@ -56,9 +56,9 @@ fallbacks in `tools/live_targets.toml`.
 - **Concurrency:** 4 by default (`--concurrency` to override).
 - **Timeouts:** 90 s per Stash scrape, 120 s per yt-dlp run.
 - **Proxy:** yt-dlp uses the standard proxy environment variables when set,
-  otherwise the proxy in `/home/jared/getdown/yt-dlp.conf`. Stash scrapers
-  inherit Stash's own proxy environment. The Stash GraphQL endpoint is always
-  local and bypasses the proxy. Packages marked `ytdlp_direct = true` in
+  otherwise the proxy in the local yt-dlp config. Stash scrapers inherit Stash's
+  own proxy environment. The Stash GraphQL endpoint is always local and bypasses
+  the proxy. Packages marked `ytdlp_direct = true` in
   `tools/live_targets.toml` bypass the proxy because the shared egress is
   blocked for that site (currently PornDoe and AlohaTube).
 - **Read-only:** the harness never writes to Stash. It only calls the scrape
@@ -158,4 +158,4 @@ packages are intentionally Stash-only. Gaps should be reviewed against the
 site's actual capabilities before being added to the enhancement backlog.
 
 The current triage and prioritised backlog live in
-[AUTO-BACKLOG.md](AUTO-BACKLOG.md).
+[BACKLOG.md](BACKLOG.md), which is a local-only working document.

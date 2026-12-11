@@ -87,13 +87,13 @@ is configured.
 
 ```bash
 # Scene from URL or numeric id
-python3 inporn_scraper.py scene https://inporn.com/video/1314319/watch-comely-and-porn-with-abella-dangers-abella-danger-and-manuel-ferrara/
+python3 inporn_scraper.py scene https://inporn.com/video/<id>/<slug>/
 
 # Search by full title; marks the best match
 python3 inporn_scraper.py search "Watch Comely And Porn With Abella Dangers"
 
 # Performer from URL or directory name
-python3 inporn_scraper.py model https://inporn.com/pornstar/abella-danger_16336/
+python3 inporn_scraper.py model https://inporn.com/pornstar/<name>_<id>/
 python3 inporn_scraper.py models abella
 
 # Many scenes: one URL or id per line, write JSONL
@@ -146,7 +146,7 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/inporn/yt_dlp_plugins
 Then download directly:
 
 ```bash
-yt-dlp "https://inporn.com/video/1314319/watch-comely-and-porn-with-abella-dangers-abella-danger-and-manuel-ferrara/"
+yt-dlp "https://inporn.com/video/<id>/<slug>/"
 ```
 
 The plugin resolves the site's JSON metadata and the player's

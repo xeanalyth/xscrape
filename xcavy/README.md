@@ -34,15 +34,15 @@ ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xcavy/yt_dlp_plugins
 Then:
 
 ```bash
-yt-dlp "https://xcavy.com/videos/1652/lala-and-the-bizarre-dungeon-gallery/"
+yt-dlp "https://xcavy.com/videos/<id>/<slug>/"
 ```
 
 ## Standalone CLI
 
 ```bash
-python3 xcavy_scraper.py scene https://xcavy.com/videos/1652/example/
+python3 xcavy_scraper.py scene https://xcavy.com/videos/<id>/example/
 python3 xcavy_scraper.py search "latex bondage"
-python3 xcavy_scraper.py model https://xcavy.com/models/mia-khalifa/
+python3 xcavy_scraper.py model https://xcavy.com/models/<name>/
 python3 xcavy_scraper.py batch urls.txt --out scenes.jsonl
 ```
 

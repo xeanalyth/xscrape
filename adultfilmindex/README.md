@@ -36,10 +36,10 @@ falls back to the original image URL.
 
 ```bash
 python3 adultfilmindex_scraper.py group \
-  "https://www.adultfilmindex.com/movie/698585/swingers-party-14-swinging-bi-couples"
+  "https://www.adultfilmindex.com/movie/<id>/<slug>"
 
 python3 adultfilmindex_scraper.py performer \
-  "https://www.adultfilmindex.com/actor/14776/mike"
+  "https://www.adultfilmindex.com/actor/<id>/<name>"
 
 python3 adultfilmindex_scraper.py batch movies.txt --out groups.jsonl
 ```

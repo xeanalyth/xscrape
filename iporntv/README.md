@@ -36,10 +36,10 @@ performer metadata is limited to name and profile URL.
 
 ```bash
 python3 iporntv_scraper.py scene \
-  "https://iporntv.net/video/735215/slim-brunette-natalie-brooks-pegs-her-sissy-hubby-then-brings-two-bbc-guys-in-front-of-him/"
+  "https://iporntv.net/video/<id>/<slug>/"
 
 python3 iporntv_scraper.py performer \
-  "https://iporntv.net/pornstar/natalie-brooks/"
+  "https://iporntv.net/pornstar/<name>/"
 
 python3 iporntv_scraper.py search "natalie brooks" --limit 10
 ```
