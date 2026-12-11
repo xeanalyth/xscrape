@@ -356,6 +356,22 @@ install_container_deps() {
   echo "Installing runtime dependencies in container '$CONTAINER'..."
   docker exec "$CONTAINER" sh -c \
     'command -v curl >/dev/null 2>&1 || apk add --no-cache curl' >/dev/null
+  # Only install the modules the runtime is actually missing, so an image that
+  # already ships requests/lxml keeps its pinned versions.
+  local modules=()
+  local module
+  while IFS= read -r module; do
+    [ -z "$module" ] && continue
+    case "$module" in
+      yaml) modules+=("PyYAML") ;;
+      *) modules+=("$module") ;;
+    esac
+  done < <(find_missing_modules)
+  if [ ${#modules[@]} -eq 0 ]; then
+    echo "Python modules OK."
+    return 0
+  fi
+  echo "Installing Python modules: ${modules[*]}"
   # pip itself breaks behind the container's global SOCKS proxy; clear it only
   # for the install.
   docker exec \
@@ -363,7 +379,7 @@ install_container_deps() {
     -e HTTP_PROXY= -e http_proxy= \
     -e ALL_PROXY= -e all_proxy= \
     "$CONTAINER" \
-    python3 -m pip install --no-cache-dir --break-system-packages curl_cffi
+    python3 -m pip install --no-cache-dir --break-system-packages "${modules[@]}"
 }
 
 # ---------------------------------------------------------------------------

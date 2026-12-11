@@ -5,6 +5,10 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-11
 
+- **Installer dependency repair.** `install.sh --install-deps` now installs
+  every runtime module the container's Python is missing instead of only
+  `curl_cffi`, so a base image without `PyYAML` no longer reports
+  `Missing: yaml` on every run.
 - **Index scraper CLI.** Every package now accepts `--index [URL]` and prints
   the content URLs and titles found on that index or home page. Live-test
   targets can be refreshed without editing the scraper; the option reuses the

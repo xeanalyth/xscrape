@@ -197,8 +197,8 @@ Choose the target explicitly:
 `install.sh` is the single public installer. A run:
 
 1. Checks the target environment for runtime dependencies (`curl`, `requests`,
-   `lxml`, `curl_cffi`). `--install-deps` installs the container-side
-   dependencies; `--skip-deps` skips the check.
+   `lxml`, `yaml`, `curl_cffi`). `--install-deps` installs whichever of these
+   the container's Python is missing; `--skip-deps` skips the check.
 2. Installs scraper packages from `scrapers/` into
    `<target>/scrapers/xscrape/<site>/`, using exactly the files listed in each
    manifest plus `manifest` and `README.md`. `_xscrape_shared` and the family
