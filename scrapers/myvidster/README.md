@@ -25,12 +25,17 @@ the underlying media when it can.
 2. In Stash: **Settings → Metadata Providers → Reload scrapers**.
 3. Scrape a scene from `https://www.myvidster.com/video/<id>/<slug>`,
    `/vsearch/<id>/<slug>`, or a mobile URL, or by filename when Stash passes
-   a URL in the fragment. Title search is intentionally not exposed: the site
-   returns loosely related bookmarks for any query.
+   a URL in the fragment. `sceneByName` is available but best-effort: the site
+   returns loosely related bookmarks for most queries, so the scraper keeps
+   only titles that match the query exactly, by prefix, or by high similarity.
+   A distinctive performer name usually works; a generic scene title may
+   return no results rather than a false positive.
 
-MyVidster does not publish performer pages for the cast; profiles are
-bookmarkers/curators, not performers, so this package provides scene actions
-only.
+MyVidster does not publish performer pages for the cast. `/profile/<name>`
+pages are bookmarkers/curators, not performers, and the `/pornstars`,
+`/models`, `/actors` and `/stars` pages are tag/collection pages for bookmarked
+videos. Performer credits usually come from the external source, so this
+package provides scene actions only and has no `performerByURL` action.
 
 ## Install the yt-dlp plugin
 

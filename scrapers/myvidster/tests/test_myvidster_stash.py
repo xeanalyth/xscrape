@@ -107,6 +107,34 @@ def test_loose_search_hits_are_rejected():
         "MateoTomas Nude Leaks Big Orgies Gangbangs")
 
 
+def test_scene_by_name_returns_only_matching_hits(monkeypatch):
+    monkeypatch.setattr(
+        mv, "search_scenes",
+        lambda query, limit=20: [
+            {"title": "MateoTomas Nude Leaks", "url": "https://x/video/1/"},
+            {"title": "Unrelated Rough Love", "url": "https://x/video/2/"},
+        ])
+    results = mv.stash_action("sceneByName", {"name": "MateoTomas"})
+    assert [result["url"] for result in results] == ["https://x/video/1/"]
+
+
+def test_yaml_declares_scene_by_name():
+    text = (Path(__file__).parents[1] / "myvidster.yml").read_text(
+        encoding="utf-8")
+    assert "sceneByName:" in text
+    assert "sceneByName" in text.split("sceneByName:", 1)[1]
+    assert "performerByURL" not in text
+
+
+def test_performer_limitation_is_documented():
+    manifest = (Path(__file__).parents[1] / "manifest").read_text(
+        encoding="utf-8")
+    readme = (Path(__file__).parents[1] / "README.md").read_text(
+        encoding="utf-8")
+    assert "no performer actions" in manifest
+    assert "no `performerByURL` action" in readme
+
+
 def test_scene_for_title_returns_none_for_unrelated_hits(monkeypatch):
     long_title = "Well oiled hole, welle fucked hole"
     monkeypatch.setattr(

@@ -18,9 +18,18 @@ sceneByURL:
       - --stash
       - sceneByURL
 
-# MyVidster's search endpoint is word-based and returns loosely related
-# bookmarks for almost any query, so a title search produces false positives.
-# Use URL or fragment scraping (which passes a URL) instead of sceneByName.
+# MyVidster's search is word-based and returns loosely related bookmarks for
+# almost any query. sceneByName keeps only hits whose titles match the query
+# (exact/prefix/high similarity), so distinctive performer names work while a
+# generic scene-title search may return no results instead of false positives.
+sceneByName:
+  action: script
+  script:
+    - python3
+    - myvidster_scraper.py
+    - --stash
+    - sceneByName
+
 sceneByQueryFragment:
   action: script
   script:

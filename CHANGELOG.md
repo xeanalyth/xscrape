@@ -16,6 +16,11 @@ changes are not listed here; see the commit history for those.
   actions in Bi Guys Fuck, Sugar Daddy Porn, ManyVids, GayHDPorno, Kink and
   Pornhub were rewritten as `--stash` script scrapers. Every packaged action
   now runs through a script, and a test guards against YAML parsers returning.
+- **MyVidster name search.** `sceneByName` is now exposed with strict title
+  filtering, so distinctive performer names work without returning loosely
+  related bookmarks. MyVidster profile pages belong to bookmarkers, not
+  performers, so the package still has no performer actions; that limitation
+  is recorded in its manifest and README.
 - **One installer.** `install.sh` replaces the separate scraper, container
   setup and extractor installers. Extractor-only is the default; add
   `--stash-local PATH` or `--stash-container NAME` to install Stash scrapers.

@@ -51,7 +51,7 @@ Generated from the packages and manifests in this repository.
 | ManyVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for manyvids.com (BFF search API and store API). |
 | Mofos | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API. |
 | MyPervyFamily | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API. |
-| MyVidster | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). |
+| MyVidster | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions. |
 | Nasty Club | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses. |
 | Nuvid | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for nuvid.com (player config JSON and site search). |
 | PimpBunny | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required. |
