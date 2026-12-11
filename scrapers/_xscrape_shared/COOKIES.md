@@ -73,14 +73,75 @@ a clearance into a different egress. Solver-bound entries are hidden from
 them from a different route. Use the yt-dlp extractor's own solver fallback
 when it needs a clearance.
 
-## yt-dlp handoff
+## Sharing cookies with yt-dlp
 
-`CookieStore.cookiefile()` exports the live jar as a standard Netscape cookie
-file and returns its path. Pass that path to yt-dlp as `--cookies` so a
-download uses the same session as the metadata scrape.
+yt-dlp cannot read the JSON jar; its `--cookies` option needs a Netscape cookie
+file. Two things bridge the runtimes: `CookieStore.cookiefile()`, which writes
+`cookies.txt` next to the jar and returns its path, and
+`builder/cookies.py export`, which copies that file wherever you point it.
+
+```sh
+# Export the jar as a Netscape file (defaults to <store>/cookies.txt).
+python3 builder/cookies.py export --output /somewhere/cookies.txt
+
+# Use the same session for a download.
+yt-dlp --cookies /somewhere/cookies.txt '<scene url>'
+```
+
+Solver-bound entries are omitted from the export, so yt-dlp never replays a
+challenge clearance from a different egress; the extractor's own FlareSolverr
+fallback re-solves instead.
+
+### Same user, shared store directory
+
+When Stash and the downloader run as the same UID, point both at one directory
+and let the jar and export live there:
+
+```sh
+# Both runtimes:
+export XSCRAPE_COOKIE_DIR=/shared/xscrape-cookies
+```
+
+Then pass the exported file to yt-dlp:
+
+```sh
+yt-dlp --cookies "$XSCRAPE_COOKIE_DIR/cookies.txt" '<scene url>'
+```
+
+`cookiefile()` is not called automatically, so export after a scrape that
+refreshed the session cookies (or from the downloader's wrapper script) before
+the next download.
+
+### Different users or namespaces
+
+The store hardens the directory to `0700` and files to `0600` on every write, so
+a second user cannot read the jar in place and `chmod` does not stick. Export
+from the runtime that owns the store to a path the downloader can read — for
+example, run `builder/cookies.py export` inside the Stash container to a
+bind-mounted directory owned by the downloader user — then point yt-dlp at that
+copy. Grant read access only to the downloader user (matching owner, group or
+an ACL); the exported file contains session credentials, so do not make it
+world-readable, commit it or publish it.
+
+### Returning cookies to the store
+
+yt-dlp writes `Set-Cookie` values back into the file given to `--cookies`. To
+merge them into the shared jar, seed the Netscape file; `seed` accepts a
+`cookies.txt` path as well as a header or browser JSON export:
+
+```sh
+python3 builder/cookies.py seed --url '<site url>' --cookie /somewhere/cookies.txt
+```
+
+A seeded value replaces the stored one for that domain, so run the seed after
+the download and before the next metadata scrape. There is no automatic
+two-way sync: the jar only reaches yt-dlp through an export, and yt-dlp's file
+only reaches the jar through a seed.
 
 ## Scope
 
-The store is shared by Stash script scrapers. The local downloader daemon runs
-in a different filesystem namespace, so it does not see the jar unless both
-runtimes are pointed at a shared `XSCRAPE_COOKIE_DIR`.
+The store is shared by Stash script scrapers. The yt-dlp extractor plugins run
+in the downloader's own process and cannot import `xscrape_common`, so the
+Netscape export and seed above are the supported bridge between the two
+runtimes.
+
