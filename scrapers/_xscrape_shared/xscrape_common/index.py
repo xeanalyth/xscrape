@@ -61,6 +61,14 @@ _NAVIGATION_QUERY_KEYS = {
     "page", "p", "sort", "order", "filter", "q", "search", "offset",
     "action", "trace",
 }
+_GENERIC_TITLES = {
+    "click here", "image", "photo", "play", "thumb", "thumbnail", "video",
+    "watch", "watch now",
+}
+_CODE_TITLE_MARKERS = (
+    "(function", "=>", "document.", "window.", "var ", "const ", "let ",
+    "function(", "try{", "catch{",
+)
 # Path segments used by listing/navigation pages.  These are filtered for
 # scene index pages so a broad package URL pattern such as "xhamster" does not
 # turn the site menu into fake scenes.  Performer/group lookups keep them.
@@ -281,6 +289,15 @@ class _AnchorParser(HTMLParser):
             self._stack[-1]["text"].append(data)
 
 
+def _looks_like_code(value: str) -> bool:
+    lowered = value.lower()
+    if len(value) > 300:
+        return True
+    if any(marker in lowered for marker in _CODE_TITLE_MARKERS):
+        return True
+    return bool(re.search(r"[{};`]", value))
+
+
 def _anchor_title(anchor: Dict[str, Any]) -> str:
     """Pick a real title instead of a duration/resolution card badge."""
     candidates: List[str] = []
@@ -295,6 +312,8 @@ def _anchor_title(anchor: Dict[str, Any]) -> str:
     usable = [
         candidate for candidate in candidates
         if candidate and not _is_badge(candidate)
+        and not _looks_like_code(candidate)
+        and candidate.lower() not in _GENERIC_TITLES
         and re.search(r"[A-Za-z]", candidate)
     ]
     if usable:
