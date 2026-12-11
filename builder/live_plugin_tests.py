@@ -995,8 +995,7 @@ def choose_stash_test(package: Dict[str, Any], targets: Dict[str, Any],
         url_choices.append({"kind": "performer",
                             "url": targets["performer_url"]})
     choices = list(url_choices)
-    if any(action in actions for action in (
-            "sceneByName", "sceneByQueryFragment", "sceneByFragment")):
+    if "sceneByName" in actions:
         if targets.get("search_query"):
             choices.append({"kind": "scene_search",
                             "title": targets["search_query"]})

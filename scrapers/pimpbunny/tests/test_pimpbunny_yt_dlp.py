@@ -77,6 +77,35 @@ def test_formats():
     assert formats[0]["http_headers"]["Referer"] == SCENE_URL
 
 
+def test_astro_player_parser():
+    import html
+    import json
+
+    props = {
+        "videoId": [0, 421519],
+        "initialSource": [0, "https://cdn.example/421519_720p.mp4"],
+        "sources": [1, [
+            [0, {
+                "name": [0, "1080p"],
+                "src": [0, "https://cdn.example/421519_1080p.mp4"],
+            }],
+        ]],
+    }
+    markup = (
+        '<astro-island component-url="/OpenPlayer.js" props="{props}">'
+        "</astro-island>"
+    ).format(props=html.escape(json.dumps(props)))
+
+    data = plugin._astro_player(markup)
+    assert data["video_id"] == 421519
+    assert data["video_url"].endswith("_720p.mp4")
+    assert data["video_alt_url"].endswith("_1080p.mp4")
+    assert data["video_alt_url_text"] == "1080p"
+
+    formats = plugin._formats(data, SCENE_URL)
+    assert [fmt["height"] for fmt in formats] == [720, 1080]
+
+
 def test_extract(monkeypatch):
     ie = plugin.PimpBunnyIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     monkeypatch.setattr(ie, "_download_webpage", lambda *a, **k: SCENE_HTML)

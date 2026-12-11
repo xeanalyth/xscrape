@@ -164,6 +164,8 @@ scene_url = "https://www.xozilla.com/videos/846072/vittoria-dolce-gets-her-itali
 
 [packages.pimpbunny]
 scene_url = "https://pimpbunny.com/videos/aria-taylor-gags-while-trying-to-fit-a-bbc-dildo-in-her-mouth/"
+performer_url = "https://pimpbunny.com/onlyfans-creators/aria-taylor-leaked/"
+performer_name = "Aria Taylor"
 
 [packages.pornbaker]
 scene_url = "https://pornbaker.com/33976-fantasy-rough-horror-gangbang/"
@@ -184,8 +186,9 @@ performer_url = "https://pornone.com/abella-danger-porn-videos-5686/"
 scene_url = "https://www.pornslash.com/watch/P1xNo765gwa"
 
 [packages.myvidster]
-ytdlp_url = "https://www.myvidster.com/video/798488811/"
-search_query = "Well oiled hole"
+# Bookmark whose own extractor resolves an HLS source. The previous target
+# (798488811) now returns no usable formats.
+ytdlp_url = "https://www.myvidster.com/video/801388633/Mathieu_de_Lyon_Max_la_Menace_-_Max_fucked_bareback_by_a_straight_guy_from_Lyon"
 
 [packages.privatehomeclips]
 scene_url = "https://privatehomeclips.com/videos/3630599/malena-morgan-cam-show/"
@@ -211,6 +214,8 @@ scene_url = "https://www.roccosiffredifilms.com/watch/292641"
 
 [packages.sugardaddyporn]
 scene_url = "https://www.sugardaddyporn.com/video/citlali-hall-comes-back-for-sugar-daddy-seconds"
+performer_url = "https://www.sugardaddyporn.com/model/citlali-hall"
+performer_name = "Citlali Hall"
 
 [packages.teentuber]
 scene_url = "https://www.teentuber.xxx/v-nook/601548/daddy-i-want-you-to-fuck-your"

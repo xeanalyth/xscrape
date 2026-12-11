@@ -197,6 +197,54 @@ def _find_flashvars(markup: str) -> Dict[str, Any]:
     return _parse_flashvars(block) if block else {}
 
 
+def _unwrap_astro(value: Any) -> Any:
+    """Flatten Astro's ``[0, value]`` / ``[1, [items]]`` island encoding."""
+    if isinstance(value, list):
+        if len(value) == 2 and value[0] in (0, 1):
+            return _unwrap_astro(value[1])
+        return [_unwrap_astro(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _unwrap_astro(item) for key, item in value.items()}
+    return value
+
+
+def _astro_player(markup: str) -> Dict[str, Any]:
+    """Read the OpenPlayer island props used by the current watch page."""
+    for match in re.finditer(
+            r"<astro-island\b[^>]*\bprops=\"([^\"]*)\"", markup, re.I):
+        try:
+            data = json.loads(html.unescape(match.group(1)))
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(data, dict) or not (
+                "videoId" in data or "sources" in data):
+            continue
+        data = _unwrap_astro(data)
+        sources = []
+        initial = data.get("initialSource")
+        if isinstance(initial, str) and initial:
+            sources.append({"src": initial, "name": "source"})
+        raw_sources = data.get("sources")
+        if isinstance(raw_sources, list):
+            sources.extend(
+                item for item in raw_sources
+                if isinstance(item, dict) and item.get("src"))
+        if not sources:
+            continue
+        out: Dict[str, Any] = {}
+        if data.get("videoId") is not None:
+            out["video_id"] = data["videoId"]
+        keys = ["video_url", "video_alt_url"]
+        keys += [f"video_alt_url{index}" for index in range(2, 9)]
+        for index, source in enumerate(sources[:len(keys)]):
+            key = keys[index]
+            out[key] = source.get("src")
+            out[f"{key}_text"] = (
+                source.get("name") or source.get("quality") or "")
+        return out
+    return {}
+
+
 def _json_ld(markup: str) -> Dict[str, Any]:
     for match in re.finditer(
             r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>'
@@ -373,7 +421,10 @@ class PimpBunnyIE(InfoExtractor):
             "timeout": 30,
             "headers": {
                 "User-Agent": _USER_AGENT,
-                "Accept": "text/html,application/xhtml+xml",
+                "Accept": (
+                    "text/html,application/xhtml+xml,application/xml;q=0.9,"
+                    "image/avif,image/webp,*/*;q=0.8"
+                ),
                 "Accept-Language": "en-US,en;q=0.9",
                 "Referer": f"{_BASE}/",
             },
@@ -427,6 +478,9 @@ class PimpBunnyIE(InfoExtractor):
 
         canonical = _canonical_url(webpage, page_url)
         flashvars = _find_flashvars(webpage)
+        astro = _astro_player(webpage)
+        if astro:
+            flashvars = {**astro, **flashvars}
         jsonld = _json_ld(webpage)
 
         title = _clean_title(flashvars.get("video_title"))
