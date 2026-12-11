@@ -143,6 +143,17 @@ After changing a packaged file, refresh manifest versions with
 `python3 builder/bump_manifest_versions.py`. Publishing is manual: run the
 **Release scrapers index** workflow when a release is intended.
 
+### Proxy configuration
+
+Scrapers honour the standard proxy environment variables, in both upper and
+lower case: `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY`. Every external request
+should go through the configured proxy by default.
+
+A site-specific override can be set with `<SITE>_PROXY` (for example
+`PORNHUB_PROXY`), which takes precedence over the generic variables for that
+site. Proxy credentials and addresses must not be hard-coded in source files;
+supply them through the environment instead.
+
 ### Deploying a development build
 
 Development builds go straight from the working tree to the local Stash
