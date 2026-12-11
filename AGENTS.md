@@ -70,13 +70,14 @@ Run all commands from the repository root.
   contains a `manifest`, one or more Stash YAML files, a `*_scraper.py`, a
   `README.md`, `tests/`, and optionally `yt_dlp_plugins/`. The layout follows
   the community `scrapers-repo-template`.
-- `install.sh` and `install_ytdlp_plugins.py` — the public installers, kept at
-  the repository root so a checkout has obvious entry points.
+- `install.sh` — the public installer, kept at the repository root as the
+  single entry point for installing scrapers, extractors and dependencies.
 - `builder/build_site.sh` — builds the GitHub Pages artifact
   (`_site/main/index.yml` plus zips, and a legacy `_site/index.yml`) through
   `builder/build_release.py --site`.
 - `tools/` — installer runtime helpers shared by `install.sh` and the builder
-  tools: package selection and `local_env` loading.
+  tools: package selection, `local_env` loading and the standalone yt-dlp
+  extractor installer (`tools/install_ytdlp_plugins.py`).
 - `builder/` — build, release, test, benchmark and live-test tooling, plus
   `packages.toml`, `live_targets.toml` and its own tests. Developer-only.
 - `.local/` — gitignored, host-specific helpers such as the yt-dlp daemon
@@ -214,6 +215,8 @@ Selection and options:
 | `--scrapers-path PATH` | install directory override |
 | `--ytdlp` / `--no-ytdlp` | install or skip yt-dlp extractors (default: install) |
 | `--ytdlp-dir PATH` | extractor install directory (repeatable) |
+| `--no-stash` | install only yt-dlp extractors; no Stash target needed |
+| `--list` | list packages and whether each ships extractors |
 | `--install-deps` | install missing container runtime dependencies |
 | `--skip-deps` | skip the dependency check |
 | `--graphql-url URL` | Stash GraphQL endpoint |
@@ -256,7 +259,7 @@ docker logs --since 10m stash 2>&1 | grep -iE 'scraper|reload|error|panic'
 `--no-ytdlp` to skip them. To install them without touching Stash:
 
 ```sh
-python3 install_ytdlp_plugins.py
+python3 tools/install_ytdlp_plugins.py
 ```
 
 The default target is one merged package,

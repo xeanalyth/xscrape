@@ -37,7 +37,7 @@ The unified installer merges every package's extractors into one yt-dlp
 extractor package by default. To install them without touching Stash:
 
 ```bash
-python3 install_ytdlp_plugins.py
+python3 tools/install_ytdlp_plugins.py
 ```
 
 This writes one merged package,
@@ -90,13 +90,13 @@ built to keep working without constant manual attention:
 scrapers/_xscrape_shared/  shared runtime, cookie store, parsing and Stash protocol helpers
 scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catalogue, and the shared runtime)
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
-tools/                     installer runtime helpers (package selection, local env)
+tools/                     installer helpers: package selection, local env, extractor installer
 builder/                   build, release, test and live-test tooling (developer-only)
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
 builder/build_site.sh      build the GitHub Pages package-index artifact
 install.sh                 deploy scrapers (and optionally extractors) to Stash
-install_ytdlp_plugins.py   install merged yt-dlp extractors without Stash
+tools/install_ytdlp_plugins.py  install merged yt-dlp extractors without Stash
 ```
 
 Each site package follows the community `scrapers-repo-template` layout, so
@@ -151,6 +151,8 @@ yt-dlp extractors, then reloads the scraper index. Useful options:
 
 - `--scrapers pornhub,kvs` (or `none`) instead of the whole collection
 - `--no-ytdlp` to skip extractors; `--ytdlp-dir PATH` to choose their target
+- `--no-stash` to install only extractors, without a Stash target
+- `--list` to see every package and whether it ships extractors
 - `--install-deps` to install missing runtime dependencies in a container
 - `--dry-run`, `--no-reload` and `--help`
 

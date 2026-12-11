@@ -61,3 +61,9 @@ def test_family_map_reads_site_mappings():
 
     assert mapping["pornhub"] == "aylo"
     assert mapping["01tube"] == "spa"
+
+
+def test_has_extractors_matches_package_layout():
+    assert select_packages.has_extractors(ROOT / "scrapers" / "pornhub")
+    assert not select_packages.has_extractors(
+        ROOT / "scrapers" / "adultfilmindex")

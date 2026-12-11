@@ -45,7 +45,7 @@ Proxy order: `--proxy`, `REDTUBE_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 The package ships a local extractor plugin, derived from the official `RedTubeIE`
 shipped with yt-dlp 2026.12.06. Re-check upstream when extraction regresses, so
 install it like any other xscrape yt-dlp plugin (for example with
-`install_ytdlp_plugins.py`) and run:
+`tools/install_ytdlp_plugins.py`) and run:
 
 ```bash
 yt-dlp "https://www.redtube.com/<id>"

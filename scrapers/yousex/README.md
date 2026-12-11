@@ -107,4 +107,4 @@ XVideos/XNXX embeds and only links out to third-party pornstar directories.
 `yousex.me/embed/<id>` URLs. It emits the player's HLS variants (360p/480p/720p
 when offered) and the direct MP4, then writes the YouSex title, poster,
 duration, tags and date. Run it with the plugin directory on `--plugin-dirs`
-or after `install_ytdlp_plugins.py`.
+or after `tools/install_ytdlp_plugins.py`.

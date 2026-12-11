@@ -10,6 +10,7 @@ Usage::
     python3 tools/select_packages.py --all
     python3 tools/select_packages.py pornhub kvs
     python3 tools/select_packages.py --files pornhub
+    python3 tools/select_packages.py --list
 
 Package names may be directory names or manifest ``id`` values; matching is
 case-insensitive. Output is one package directory name per line, shared and
@@ -48,6 +49,11 @@ def package_directories(root: Path = PACKAGES) -> List[Path]:
             continue
         directories.append(entry)
     return directories
+
+
+def has_extractors(directory: Path) -> bool:
+    """True when the package ships yt-dlp extractors."""
+    return (directory / "yt_dlp_plugins").is_dir()
 
 
 def manifest_id(directory: Path) -> str:
@@ -163,7 +169,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="select every installable package")
     parser.add_argument("--files", metavar="PACKAGE",
                         help="print the manifest file list for one package")
+    parser.add_argument("--list", action="store_true",
+                        help="list every package and whether it has "
+                             "yt-dlp extractors")
     args = parser.parse_args(argv)
+
+    if args.list:
+        for entry in package_directories():
+            flag = "yes" if has_extractors(entry) else "-"
+            print(f"{entry.name}\t{flag}")
+        return 0
 
     if args.files:
         entry = (PACKAGES / args.files)

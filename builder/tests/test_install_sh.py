@@ -24,11 +24,21 @@ def test_no_arguments_prints_usage_and_fails():
     assert "--stash-container NAME" in result.stderr
 
 
+def test_list_shows_extractor_coverage_without_a_target():
+    result = run("--list")
+
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    assert lines[0].split() == ["PACKAGE", "EXTRACTOR"]
+    assert any(line.split() == ["pornhub", "yes"] for line in lines[1:])
+    assert any(line.split() == ["adultfilmindex", "-"] for line in lines[1:])
+    assert "with yt-dlp extractors" in result.stdout
+
+
 def test_help_succeeds():
     result = run("--help")
 
     assert result.returncode == 0
-    assert "--stash-plugins DIR" in result.stdout
     assert "--scrapers LIST" in result.stdout
 
 
@@ -93,24 +103,6 @@ def test_unknown_package_fails_before_writing(tmp_path):
     assert not (tmp_path / "scrapers").exists()
 
 
-def test_stash_plugin_install(tmp_path):
-    source = tmp_path / "plugin-source"
-    plugin = source / "sample"
-    plugin.mkdir(parents=True)
-    (plugin / "plugin.yml").write_text("id: sample\n", encoding="utf-8")
-    (plugin / "sample.py").write_text("print('sample')\n", encoding="utf-8")
-
-    result = run(
-        "--stash-local", str(tmp_path), "--scrapers", "none",
-        "--no-ytdlp", "--no-reload", "--skip-deps",
-        "--stash-plugins", str(source),
-    )
-
-    assert result.returncode == 0, result.stderr
-    assert (tmp_path / "plugins" / "sample" / "plugin.yml").is_file()
-    assert (tmp_path / "plugins" / "sample" / "sample.py").is_file()
-
-
 def test_extractor_install_into_explicit_directory(tmp_path):
     extractors = tmp_path / "ytdlp"
 
@@ -123,3 +115,27 @@ def test_extractor_install_into_explicit_directory(tmp_path):
     bundle = extractors / "xscrape" / "yt_dlp_plugins"
     assert bundle.is_dir()
     assert any(bundle.rglob("*.py"))
+
+
+def test_no_stash_installs_extractors_without_a_target(tmp_path):
+    extractors = tmp_path / "ytdlp"
+
+    result = run("--no-stash", "--ytdlp-dir", str(extractors), "--skip-deps")
+
+    assert result.returncode == 0, result.stderr
+    assert (extractors / "xscrape" / "yt_dlp_plugins").is_dir()
+    assert not (tmp_path / "scrapers").exists()
+
+
+def test_no_stash_rejects_stash_target(tmp_path):
+    result = run("--no-stash", "--stash-local", str(tmp_path))
+
+    assert result.returncode == 1
+    assert "cannot be combined with --stash-local" in result.stderr
+
+
+def test_no_stash_requires_extractors():
+    result = run("--no-stash", "--no-ytdlp")
+
+    assert result.returncode == 1
+    assert "do not combine with --no-ytdlp" in result.stderr

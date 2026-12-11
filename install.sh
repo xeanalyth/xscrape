@@ -2,9 +2,8 @@
 # Unified xscrape installer.
 #
 # Installs scraper packages into a local Stash config directory or a running
-# Stash Docker container, optionally installs the merged yt-dlp extractors and
-# any Stash backend/UI plugins, checks (and optionally installs) runtime
-# dependencies, then reloads Stash.
+# Stash Docker container, optionally installs the merged yt-dlp extractors,
+# checks (and optionally installs) runtime dependencies, then reloads Stash.
 #
 # Run with no arguments for usage.
 set -euo pipefail
@@ -19,16 +18,17 @@ load_local_env "$ROOT/.env.dev"
 PROG="$(basename "$0")"
 
 MODE=""
+NO_STASH=0
 CONFIG_DIR=""
 CONTAINER=""
 SCRAPERS_REQUEST="all"
+SCRAPERS_GIVEN=0
 SCRAPERS_PATH=""
-PLUGINS_PATH=""
 YTDLP_ENABLED=1
 YTDLP_DIRS=()
-PLUGIN_SOURCES=()
 INSTALL_DEPS=0
 SKIP_DEPS=0
+LIST=0
 RELOAD=1
 DRY_RUN=0
 GRAPHQL_URL="${STASH_GRAPHQL_URL:-http://127.0.0.1:9999/graphql}"
@@ -37,14 +37,14 @@ usage() {
   cat <<EOF
 Usage: $PROG (--stash-local PATH | --stash-container NAME) [options]
 
-Install xscrape scrapers into Stash and optionally yt-dlp extractors and
-Stash plugins.
+Install xscrape scrapers into Stash and optionally yt-dlp extractors.
 
 Target (choose one):
   --stash-local PATH      Stash config directory on this machine; the one that
-                          contains scrapers/ and plugins/ (for example
-                          /data/stash/config)
+                          contains scrapers/ (for example /data/stash/config)
   --stash-container NAME  Name of a running Stash Docker container
+  --no-stash              Install only yt-dlp extractors; no Stash target
+                          is needed
 
 Scrapers:
   --scrapers LIST         Comma-separated package names, or "all" (default),
@@ -53,6 +53,8 @@ Scrapers:
                           automatically.
   --scrapers-path PATH    Override the install directory
                           (default: <target>/scrapers/xscrape)
+  --list                  List every scraper package and whether it ships
+                          yt-dlp extractors, then exit
 
 yt-dlp extractors:
   --ytdlp                 Install the merged yt-dlp extractor package (default)
@@ -60,12 +62,6 @@ yt-dlp extractors:
   --ytdlp-dir PATH        Extractor directory to install into (repeatable;
                           default: \$XSCRAPE_YTDLP_PLUGIN_DIR or
                           ~/.config/yt-dlp/plugins)
-
-Stash plugins:
-  --stash-plugins DIR     Install Stash plugin directories from DIR
-                          (repeatable; DIR may also be a single plugin)
-  --plugins-path PATH     Override the Stash plugins directory
-                          (default: <target>/plugins)
 
 Runtime:
   --install-deps          Install missing runtime dependencies (container
@@ -81,7 +77,6 @@ Runtime:
 Examples:
   $PROG --stash-local /data/stash/config
   $PROG --stash-container stash --scrapers pornhub,kvs
-  $PROG --stash-container stash --scrapers none --stash-plugins ./plugins
   $PROG --stash-container stash --no-ytdlp --skip-deps
 EOF
 }
@@ -119,8 +114,8 @@ while [ $# -gt 0 ]; do
       need_value "$@"; MODE=container; CONTAINER=$2; shift 2 ;;
     --stash-container=*) MODE=container; CONTAINER=${1#*=}; shift ;;
     --scrapers)
-      need_value "$@"; add_csv "$2"; shift 2 ;;
-    --scrapers=*) add_csv "${1#*=}"; shift ;;
+      need_value "$@"; SCRAPERS_GIVEN=1; add_csv "$2"; shift 2 ;;
+    --scrapers=*) SCRAPERS_GIVEN=1; add_csv "${1#*=}"; shift ;;
     --scrapers-path)
       need_value "$@"; SCRAPERS_PATH=$2; shift 2 ;;
     --scrapers-path=*) SCRAPERS_PATH=${1#*=}; shift ;;
@@ -129,12 +124,8 @@ while [ $# -gt 0 ]; do
     --ytdlp-dir)
       need_value "$@"; YTDLP_DIRS+=("$2"); shift 2 ;;
     --ytdlp-dir=*) YTDLP_DIRS+=("${1#*=}"); shift ;;
-    --stash-plugins)
-      need_value "$@"; PLUGIN_SOURCES+=("$2"); shift 2 ;;
-    --stash-plugins=*) PLUGIN_SOURCES+=("${1#*=}"); shift ;;
-    --plugins-path)
-      need_value "$@"; PLUGINS_PATH=$2; shift 2 ;;
-    --plugins-path=*) PLUGINS_PATH=${1#*=}; shift ;;
+    --no-stash) NO_STASH=1; shift ;;
+    --list) LIST=1; shift ;;
     --install-deps) INSTALL_DEPS=1; shift ;;
     --skip-deps) SKIP_DEPS=1; shift ;;
     --graphql-url)
@@ -146,6 +137,65 @@ while [ $# -gt 0 ]; do
     *) echo "$PROG: unknown option: $1" >&2; echo >&2; usage >&2; exit 2 ;;
   esac
 done
+
+if [ "$LIST" -eq 1 ]; then
+  printf '%-24s %s\n' "PACKAGE" "EXTRACTOR"
+  with_extractors=0
+  total=0
+  while IFS=$'\t' read -r name flag; do
+    [ -n "$name" ] || continue
+    total=$((total + 1))
+    case "$flag" in
+      yes) label=yes; with_extractors=$((with_extractors + 1)) ;;
+      *) label=- ;;
+    esac
+    printf '%-24s %s\n' "$name" "$label"
+  done < <(python3 "$ROOT/tools/select_packages.py" --list)
+  echo
+  echo "$total package(s), $with_extractors with yt-dlp extractors."
+  exit 0
+fi
+
+# ---------------------------------------------------------------------------
+# yt-dlp extractors
+# ---------------------------------------------------------------------------
+
+install_extractors() {
+  local dir
+  local -a ytdlp_args
+  if [ ${#YTDLP_DIRS[@]} -eq 0 ]; then
+    YTDLP_DIRS=("${XSCRAPE_YTDLP_PLUGIN_DIR:-$HOME/.config/yt-dlp/plugins}")
+  fi
+  ytdlp_args=(--source "$ROOT/scrapers" --no-user)
+  for dir in "${YTDLP_DIRS[@]}"; do
+    ytdlp_args+=(--target "$dir")
+  done
+  if [ "$DRY_RUN" -eq 1 ]; then
+    python3 "$ROOT/tools/install_ytdlp_plugins.py" "${ytdlp_args[@]}" --dry-run
+  else
+    python3 "$ROOT/tools/install_ytdlp_plugins.py" "${ytdlp_args[@]}"
+  fi
+}
+
+if [ "$NO_STASH" -eq 1 ]; then
+  [ "$YTDLP_ENABLED" -eq 1 ] \
+    || die "--no-stash installs extractors only; do not combine with --no-ytdlp"
+  [ -z "$MODE" ] \
+    || die "--no-stash cannot be combined with --stash-local/--stash-container"
+  [ "$SCRAPERS_GIVEN" -eq 0 ] \
+    || die "--no-stash cannot be combined with --scrapers"
+  [ -z "$SCRAPERS_PATH" ] \
+    || die "--no-stash cannot be combined with --scrapers-path"
+  [ "$INSTALL_DEPS" -eq 0 ] \
+    || die "--no-stash has no Stash environment to install dependencies into"
+  command -v python3 >/dev/null 2>&1 \
+    || die "python3 is required to install extractors"
+  install_extractors
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "Dry run complete; nothing was changed."
+  fi
+  exit 0
+fi
 
 if [ -z "$MODE" ]; then
   echo "$PROG: choose an install target." >&2
@@ -170,12 +220,10 @@ if is_container; then
   docker inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null \
     | grep -qx true || die "container '$CONTAINER' is not running"
   SCRAPERS_DIR="${SCRAPERS_PATH:-/root/.stash/scrapers/xscrape}"
-  PLUGINS_DIR="${PLUGINS_PATH:-/root/.stash/plugins}"
 else
   [ -d "$CONFIG_DIR" ] || die "local config directory not found: $CONFIG_DIR"
   CONFIG_DIR="$(cd "$CONFIG_DIR" && pwd)"
   SCRAPERS_DIR="${SCRAPERS_PATH:-$CONFIG_DIR/scrapers/xscrape}"
-  PLUGINS_DIR="${PLUGINS_PATH:-$CONFIG_DIR/plugins}"
 fi
 
 # ---------------------------------------------------------------------------
@@ -404,47 +452,6 @@ install_package() { # directory name
 }
 
 # ---------------------------------------------------------------------------
-# Stash plugin installation
-# ---------------------------------------------------------------------------
-
-install_plugins() {
-  local source plugin src dst
-  local installed=0
-  for source in "${PLUGIN_SOURCES[@]}"; do
-    [ -d "$source" ] || die "plugin directory not found: $source"
-    # Accept either a collection of plugins or a single plugin directory.
-    if [ -f "$source/plugin.yml" ] || compgen -G "$source/*.py" >/dev/null; then
-      plugin="$(basename "$(cd "$source" && pwd)")"
-      src=$source
-      dst="$PLUGINS_DIR/$plugin"
-      if [ "$DRY_RUN" -eq 1 ]; then
-        echo "plugin:  $plugin -> $dst"
-      else
-        make_dir "$dst"
-        copy_tree "$src" "$dst"
-        echo "plugin:  $plugin"
-      fi
-      installed=$((installed + 1))
-      continue
-    fi
-    for src in "$source"/*/; do
-      [ -d "$src" ] || continue
-      plugin="$(basename "$src")"
-      dst="$PLUGINS_DIR/$plugin"
-      if [ "$DRY_RUN" -eq 1 ]; then
-        echo "plugin:  $plugin -> $dst"
-      else
-        make_dir "$dst"
-        copy_tree "${src%/}" "$dst"
-        echo "plugin:  $plugin"
-      fi
-      installed=$((installed + 1))
-    done
-  done
-  [ "$installed" -gt 0 ] || echo "No Stash plugins found in: ${PLUGIN_SOURCES[*]}" >&2
-}
-
-# ---------------------------------------------------------------------------
 # Reload
 # ---------------------------------------------------------------------------
 
@@ -487,28 +494,11 @@ if [ ${#SELECTED[@]} -gt 0 ]; then
 fi
 
 if [ "$YTDLP_ENABLED" -eq 1 ]; then
-  if [ ${#YTDLP_DIRS[@]} -eq 0 ]; then
-    YTDLP_DIRS=("${XSCRAPE_YTDLP_PLUGIN_DIR:-$HOME/.config/yt-dlp/plugins}")
-  fi
-  ytdlp_args=(--source "$ROOT/scrapers" --no-user)
-  for dir in "${YTDLP_DIRS[@]}"; do
-    ytdlp_args+=(--target "$dir")
-  done
-  if [ "$DRY_RUN" -eq 1 ]; then
-    python3 "$ROOT/install_ytdlp_plugins.py" "${ytdlp_args[@]}" --dry-run
-  else
-    python3 "$ROOT/install_ytdlp_plugins.py" "${ytdlp_args[@]}"
-  fi
-fi
-
-if [ ${#PLUGIN_SOURCES[@]} -gt 0 ]; then
-  install_plugins
-  reload_stash reloadPlugins
+  install_extractors
 fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "Dry run complete; nothing was changed."
-elif [ ${#SELECTED[@]} -eq 0 ] && [ "$YTDLP_ENABLED" -eq 0 ] \
-    && [ ${#PLUGIN_SOURCES[@]} -eq 0 ]; then
-  echo "Nothing selected; use --scrapers, --ytdlp or --stash-plugins." >&2
+elif [ ${#SELECTED[@]} -eq 0 ] && [ "$YTDLP_ENABLED" -eq 0 ]; then
+  echo "Nothing selected; use --scrapers or --ytdlp." >&2
 fi
