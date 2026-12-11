@@ -8,6 +8,36 @@ shared runtime rather than one-off XPath files. Every package is unit tested,
 and the whole collection is exercised against the live sites daily, so a site
 change gets caught by the test run instead of by you.
 
+## Why xscrape
+
+Most Stash scrapers in the community collection are single-maintainer YAML/XPath
+definitions, tested by hand when someone notices a site has changed. xscrape is
+built to keep working without constant manual attention:
+
+- **Tests, offline and live.** Every package has unit tests covering parsing and
+  Stash protocol output. `./builder/test.sh` runs the full offline suite; the
+  daily live run (`builder/daily_plugin_tests.sh`, 04:17 cron under `flock`)
+  invokes the installed Stash scraper through GraphQL and each yt-dlp extractor
+  with `--simulate` against real library URLs and curated targets from
+  `builder/live_targets.toml`. Per-target results land in `logs/live-tests/` and
+  feed triage in `docs/BACKLOG.md`.
+- **Proxy support, per site and globally.** Scrapers honour `HTTPS_PROXY`,
+  `HTTP_PROXY` and `ALL_PROXY` (and their lowercase forms), and a site-specific
+  override such as `<SITE>_PROXY` can pin one site to a particular exit point.
+  This matters where sites geo-block, age-gate or serve different content.
+  Local and LAN hosts (`localhost`, `127.0.0.1`, `::1`, `10.10.0.0/16`,
+  `flaresolverr`, `jellyfin`) bypass the proxy via `NO_PROXY`.
+- **FlareSolverr where it is needed.** Sites behind Cloudflare or similar
+  challenges use FlareSolverr automatically, with the URL configurable per
+  package. Packages that do not need it do not depend on it.
+- **Script scrapers, not just XPath.** Parsing YAML cannot express (JSON APIs,
+  signed URLs, multi-step requests, per-site tolerances) is written in Python
+  against the shared `xscrape_common` helpers, using the explicit
+  `--stash <camelCaseOperation>` convention.
+- **Adoption rather than patching.** A failing community scraper is rewritten
+  and brought into xscrape, and the community copy is moved out of the scrapers
+  tree so only one scraper answers for the site.
+
 ## Quick start
 
 ### Stash scrapers (recommended: Stash's package UI)
@@ -74,36 +104,6 @@ per site, which Stash actions (scene/performer by URL, name, fragment, query
 fragment) and which yt-dlp extractor are available. Check there before
 reporting a missing action — if a site does not expose the data, it is recorded
 as a limitation rather than a bug.
-
-## Why xscrape
-
-Most Stash scrapers in the community collection are single-maintainer YAML/XPath
-definitions, tested by hand when someone notices a site has changed. xscrape is
-built to keep working without constant manual attention:
-
-- **Tests, offline and live.** Every package has unit tests covering parsing and
-  Stash protocol output. `./builder/test.sh` runs the full offline suite; the
-  daily live run (`builder/daily_plugin_tests.sh`, 04:17 cron under `flock`)
-  invokes the installed Stash scraper through GraphQL and each yt-dlp extractor
-  with `--simulate` against real library URLs and curated targets from
-  `builder/live_targets.toml`. Per-target results land in `logs/live-tests/` and
-  feed triage in `docs/BACKLOG.md`.
-- **Proxy support, per site and globally.** Scrapers honour `HTTPS_PROXY`,
-  `HTTP_PROXY` and `ALL_PROXY` (and their lowercase forms), and a site-specific
-  override such as `<SITE>_PROXY` can pin one site to a particular exit point.
-  This matters where sites geo-block, age-gate or serve different content.
-  Local and LAN hosts (`localhost`, `127.0.0.1`, `::1`, `10.10.0.0/16`,
-  `flaresolverr`, `jellyfin`) bypass the proxy via `NO_PROXY`.
-- **FlareSolverr where it is needed.** Sites behind Cloudflare or similar
-  challenges use FlareSolverr automatically, with the URL configurable per
-  package. Packages that do not need it do not depend on it.
-- **Script scrapers, not just XPath.** Parsing YAML cannot express (JSON APIs,
-  signed URLs, multi-step requests, per-site tolerances) is written in Python
-  against the shared `xscrape_common` helpers, using the explicit
-  `--stash <camelCaseOperation>` convention.
-- **Adoption rather than patching.** A failing community scraper is rewritten
-  and brought into xscrape, and the community copy is moved out of the scrapers
-  tree so only one scraper answers for the site.
 
 ## What is in the tree
 
