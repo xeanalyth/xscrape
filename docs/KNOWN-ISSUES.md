@@ -36,6 +36,10 @@ explicitly), but it does not help while the solver cannot reach the site
 either. This stays a documented environment limitation until a working route
 exists.
 
+Retested 2026-12-11 21:58: both paths still fail with proxy `CONNECT 503`; the
+solver's browser also reports `ERR_TUNNEL_CONNECTION_FAILED` for the same
+route. Unchanged.
+
 Priority: medium (environment-dependent).
 
 ## HQPorner — Cloudflare challenge returns 403
@@ -53,6 +57,14 @@ for 60-120 seconds until the service is restarted. The Stash path uses a
 timing out after 60 seconds, and the Stash path reported that timeout as
 "FlareSolverr is unavailable". Treat this as an anti-bot/egress block, not a
 parser change; retest after a solver restart before filing a regression.
+
+Retested 2026-12-11 21:54-22:10 after a solver restart. Both paths are
+intermittent rather than permanently blocked: the Stash path passed in 8 s on
+one attempt, while yt-dlp's direct request got 403 and its FlareSolverr retry
+did not return a page in the same run. A direct solver request for the scene
+did clear the challenge in about 81 s, which is longer than Stash's 45 s cap
+but inside the yt-dlp 120 s budget. The result depends on whether the request
+is challenged and on solver timing, so both known-issue flags stay.
 
 Priority: medium (environment-dependent).
 
@@ -84,5 +96,10 @@ Run the scraper's `--warm <scene url>` mode after a FlareSolverr restart or when
 the clearance expires. A yt-dlp run through the same plugin warms the shared
 session as a side effect. The scraper recreates a dead session once and
 retries.
+
+Retested 2026-12-11 22:08 after a solver restart and `--warm`: both Stash
+(9.9 s) and yt-dlp (9.0 s) passed. The warm step is still required; an
+unwarmed first request can hit the 60-second Stash cap, so both known-issue
+flags stay.
 
 Priority: medium (anti-bot timing).

@@ -299,8 +299,8 @@ skip_ytdlp = true
 scene_url = "https://gayhdporno.com/videos/bisex-guys-cum-swapping-6438313537373634383438.html"
 
 [packages.hqporner]
-known_issue_stash = "Cloudflare challenge returns 403; curl_cffi impersonation and FlareSolverr both time out"
-known_issue_ytdlp = "Cloudflare challenge returns 403 from this egress"
+known_issue_stash = "Cloudflare challenge is intermittent; a clear attempt passes, but the 45s cap can expire while FlareSolverr solves it"
+known_issue_ytdlp = "Direct requests get Cloudflare 403; the 120s FlareSolverr retry clears the challenge intermittently"
 
 [packages.loyalfans]
 scene_url = "https://www.loyalfans.com/cosplaycougar/video/forget-diamonds-1850281518583"
