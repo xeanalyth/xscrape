@@ -124,15 +124,15 @@ def _plugin_class_names(module):
 
 def test_ytdlp_cli_loads_the_merged_plugin_tree(tmp_path):
     # yt-dlp searches <plugin-dir>/<package>/yt_dlp_plugins, so mirror the
-    # installed layout with one entry per package.
+    # installed merged layout with a single xscrape plugin package.
     plugin_dir = tmp_path / "plugins"
-    plugin_dir.mkdir()
+    extractor_dir = plugin_dir / "xscrape" / "yt_dlp_plugins" / "extractor"
+    extractor_dir.mkdir(parents=True)
     expected = set()
     for path in _plugin_files():
-        package = path.parent.parent.parent
-        link = plugin_dir / package.name
+        link = extractor_dir / path.name
         if not link.exists():
-            link.symlink_to(package)
+            link.symlink_to(path)
         expected.update(_plugin_class_names(_load(path)))
 
     # Loading an info JSON exercises CLI startup (and therefore plugin

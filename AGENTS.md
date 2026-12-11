@@ -186,9 +186,10 @@ no_proxy="$NO_PROXY" ./install-scrapers.sh
 `install-scrapers.sh` installs **all** packages (there is no per-site filter)
 and performs four steps:
 
-1. Syncs each package's `yt_dlp_plugins/` to the local yt-dlp daemon plugin
-   tree with `rsync --delete` (excluding `__pycache__` and `*.swp`). The exact
-   path and variable name are in `docs/LOCAL-ENVIRONMENT.md`.
+1. Merges every package's `yt_dlp_plugins/` into one local yt-dlp daemon plugin
+   package (`xscrape/yt_dlp_plugins`) and removes the per-site plugin
+   directories left by earlier installs (excluding `__pycache__` and `*.swp`).
+   The exact path and variable name are in `docs/LOCAL-ENVIRONMENT.md`.
 2. Copies the Stash YAML, `*_scraper.py`, README (if already present), and the
    `manifest` into `/data/stash/config/scrapers/xscrape/<site>/`. For
    `_xscrape_shared`, the `xscrape_common/` subtree is synced as well.
@@ -269,8 +270,11 @@ install them into the standard user yt-dlp plugin directory as well:
 python3 tools/install_ytdlp_plugins.py
 ```
 
-The standard target is `~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`; the
-local daemon target is documented in `docs/LOCAL-ENVIRONMENT.md`.
+The standard target is one merged plugin package,
+`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`, built from every package's
+`yt_dlp_plugins/` tree; the local daemon target is documented in
+`docs/LOCAL-ENVIRONMENT.md`. The installer also removes the per-site
+`<package>/yt_dlp_plugins` directories that earlier versions created.
 
 ### Container runtime dependencies
 

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Install xscrape yt-dlp extractor plugins.
 
-Copies each package's yt_dlp_plugins directory into the getdown plugin
-directory and/or the standard user yt-dlp plugin directory.
+Every package's ``yt_dlp_plugins`` tree is merged into a single yt-dlp plugin
+package, ``<target>/xscrape/yt_dlp_plugins``. yt-dlp treats each entry in a
+plugin directory as a plugin root, so one merged package is equivalent to the
+per-site directories earlier versions created, without cluttering the plugin
+directory with one entry per site. The per-site directories left by those older
+installs are pruned after a successful merge.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -23,6 +28,8 @@ DEFAULT_GETDOWN = Path.home() / "getdown" / "plugins"
 DEFAULT_USER = Path.home() / ".config" / "yt-dlp" / "plugins"
 GETDOWN_RELOAD_URL = "http://127.0.0.1:7093/api/reload-plugins"
 EXCLUDE = {"disabled", "torrent"}
+BUNDLE = "xscrape"
+IGNORED_SUFFIXES = {".pyc", ".pyo", ".swp"}
 
 
 def plugin_sources(root: Path) -> list[tuple[str, Path]]:
@@ -38,23 +45,98 @@ def plugin_sources(root: Path) -> list[tuple[str, Path]]:
     return sources
 
 
-def install(sources: list[tuple[str, Path]], target: Path,
-            dry_run: bool) -> int:
-    count = 0
+def plugin_modules(sources: list[tuple[str, Path]]) -> dict[str, tuple[str, Path]]:
+    """Map each merged relative path to the package that provides it.
+
+    yt-dlp imports modules by name from the merged namespace package, so two
+    packages providing the same path would silently shadow each other. Refuse
+    to install rather than pick one at random.
+    """
+    modules: dict[str, tuple[str, Path]] = {}
+    collisions = []
     for name, source in sources:
-        destination = target / name / "yt_dlp_plugins"
-        print(f"{'would copy' if dry_run else 'copying'} {name} -> {destination}")
-        if dry_run:
-            count += 1
-            continue
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(
-            source, destination, dirs_exist_ok=True,
-            ignore=shutil.ignore_patterns(
-                "__pycache__", "*.pyc", "*.pyo", "*.swp"),
-        )
-        count += 1
-    return count
+        for path in sorted(source.rglob("*")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(source)
+            if "__pycache__" in relative.parts:
+                continue
+            if path.suffix in IGNORED_SUFFIXES:
+                continue
+            key = relative.as_posix()
+            if key in modules:
+                collisions.append(f"yt_dlp_plugins/{key}: "
+                                  f"{modules[key][0]} and {name}")
+                continue
+            modules[key] = (name, path)
+    if collisions:
+        raise ValueError(
+            "packages provide the same plugin file and would shadow each "
+            "other when merged:\n  " + "\n  ".join(collisions))
+    return modules
+
+
+def stale_directories(sources: list[tuple[str, Path]],
+                      target: Path) -> list[Path]:
+    """Per-site plugin directories created by earlier installs."""
+    names = {name for name, _ in sources}
+    if not target.is_dir():
+        return []
+    return [entry for entry in sorted(target.iterdir())
+            if entry.name in names and entry.name != BUNDLE
+            and (entry.is_dir() or entry.is_symlink())]
+
+
+def install(sources: list[tuple[str, Path]],
+            modules: dict[str, tuple[str, Path]], target: Path,
+            dry_run: bool) -> tuple[int, int]:
+    destination = target / BUNDLE
+    stale = stale_directories(sources, target)
+    print(f"{'would merge' if dry_run else 'merging'} {len(modules)} module(s) "
+          f"into {destination}")
+    for entry in stale:
+        print(f"{'would remove' if dry_run else 'removing'} stale plugin "
+              f"directory {entry}")
+    if dry_run:
+        return len(modules), len(stale)
+
+    target.mkdir(parents=True, exist_ok=True)
+    # Build the merged tree beside the destination so the final rename stays on
+    # one filesystem and never leaves a half-written plugin package behind.
+    staging = Path(tempfile.mkdtemp(prefix=".xscrape-plugins-", dir=target))
+    try:
+        for key, (_, path) in modules.items():
+            copy = staging / "yt_dlp_plugins" / key
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, copy)
+        if destination.is_symlink() or destination.is_file():
+            destination.unlink()
+        elif destination.exists():
+            shutil.rmtree(destination)
+        os.replace(staging, destination)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+
+    for entry in stale:
+        if entry.is_symlink() or entry.is_file():
+            try:
+                entry.unlink()
+            except OSError as exc:
+                print(f"warning: could not remove {entry}: {exc}",
+                      file=sys.stderr)
+        else:
+            try:
+                shutil.rmtree(entry)
+            except OSError as exc:
+                # The daemon or an earlier root run can leave root-owned
+                # __pycache__ entries behind. Remove what we can and report the
+                # rest rather than aborting the whole install.
+                shutil.rmtree(entry, ignore_errors=True)
+                print(f"warning: could not fully remove {entry}: {exc} "
+                      "(run as root to clear the remaining files)",
+                      file=sys.stderr)
+    return len(modules), len(stale)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -67,20 +149,37 @@ def main(argv: list[str] | None = None) -> int:
                         help="user yt-dlp plugins directory")
     parser.add_argument("--no-getdown", action="store_true")
     parser.add_argument("--no-user", action="store_true")
+    parser.add_argument("--no-reload", action="store_true",
+                        help="do not ask getdown to reload its plugins")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     sources = plugin_sources(Path(args.source))
     if not sources:
         print("no yt_dlp_plugins directories found", file=sys.stderr)
         return 1
-    total = 0
+    try:
+        modules = plugin_modules(sources)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    targets = []
     if not args.no_getdown:
-        total += install(sources, Path(args.getdown).expanduser(), args.dry_run)
+        targets.append(Path(args.getdown).expanduser())
     if not args.no_user:
-        total += install(sources, Path(args.user).expanduser(), args.dry_run)
+        targets.append(Path(args.user).expanduser())
+    try:
+        for target in targets:
+            install(sources, modules, target, args.dry_run)
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
     print(f"{'would install' if args.dry_run else 'installed'} "
-          f"{len(sources)} plugin package(s) ({total} target copies)")
-    if not args.no_getdown and not args.dry_run and _getdown_active():
+          f"{len(modules)} yt-dlp extractor module(s) from "
+          f"{len(sources)} package(s)")
+    if (not args.no_getdown and not args.no_reload and not args.dry_run
+            and _getdown_active()):
         # getdown caches imported plugin modules for the life of the process.
         if _reload_getdown():
             print("getdown: plugin reload requested; active downloads will be "

@@ -111,12 +111,15 @@ yt_dlp_plugins/
 Each site class should be mostly `_SITE`, `_VALID_URL`, and tests. That is the
 same pattern as the current two plugins, just not duplicated.
 
-One packaging caveat: each folder currently has its own `yt_dlp_plugins`
-package, so a shared `_kvs.py` cannot be imported across site folders when they
-are installed as separate plugin packages. Either:
+One packaging caveat: each folder has its own `yt_dlp_plugins` package, so a
+shared `_kvs.py` cannot be imported across site folders while the repository
+keeps them separate. The installers therefore merge every package's
+`yt_dlp_plugins/` tree into a single `xscrape` plugin package
+(`<plugin root>/xscrape/yt_dlp_plugins`) before copying it into a yt-dlp plugin
+directory. That merged package is where a shared base belongs:
 
-- keep one combined `yt_dlp_plugins` package at the repo root and install that,
-  or
+- move `_kvs.py` into the shared tree (one copy in the bundle), or
+- keep it in one package and have the installer include it, or
 - accept one vendored `_kvs.py` per package.
 
 The combined package is cleaner and makes the "add a KVS site" change a

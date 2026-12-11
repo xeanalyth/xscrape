@@ -2,6 +2,10 @@
 # Install every scraper package into getdown (yt-dlp plugins) and Stash
 # (script/XPath scrapers), then reload Stash's scraper index.
 #
+# yt-dlp plugins are merged into one <GETDOWN_PLUGINS>/xscrape/yt_dlp_plugins
+# package by tools/install_ytdlp_plugins.py, which also removes the per-site
+# plugin directories left by earlier installs.
+#
 # Each package installs its <site>.yml; any other installed YAML variant is
 # removed so Stash never sees two scrapers declaring the same URLs. kvs keeps
 # all of its site YAMLs.
@@ -113,6 +117,19 @@ put_tree() {
     "$STASH_CONTAINER:$STASH_CONTAINER_SCRAPERS/$rel" >/dev/null 2>&1
 }
 
+# Hash the installed yt-dlp plugin tree (contents, deletions included) so the
+# getdown reload below only runs when something actually changed.
+plugins_hash() {
+  local root=$1
+  [ -d "$root" ] || return 0
+  command -v sha256sum >/dev/null 2>&1 || return 0
+  ( cd "$root" \
+      && find . -type f ! -path '*/__pycache__/*' ! -name '*.pyc' \
+           ! -name '*.pyo' ! -name '*.swp' -print0 2>/dev/null \
+      | sort -z | xargs -0r sha256sum ) 2>/dev/null \
+    | sha256sum | cut -d' ' -f1
+}
+
 for src in "$PACKAGES"/*/; do
   src="${src%/}"
   site="$(basename "$src")"
@@ -132,21 +149,6 @@ for src in "$PACKAGES"/*/; do
       && ! compgen -G "$src/*.yml" >/dev/null \
       && ! compgen -G "$src/*_scraper.py" >/dev/null; then
     continue
-  fi
-
-  if [ -d "$src/yt_dlp_plugins" ]; then
-    dst="$GETDOWN_PLUGINS/$site/yt_dlp_plugins"
-    mkdir -p "$(dirname "$dst")"
-    sync_out="$(rsync -a --delete --itemize-changes \
-      --exclude='__pycache__' --exclude='*.swp' \
-      "$src/yt_dlp_plugins/" "$dst/")" \
-      || echo "getdown: $site (partial sync; check permissions)" >&2
-    # Ignore pure directory attribute noise (".d..t......"); only a transferred
-    # file, symlink change or deletion means the daemon needs to reload.
-    if printf '%s\n' "$sync_out" | grep -qE '^(>f|\*deleting|cL)'; then
-      plugins_changed=1
-    fi
-    echo "getdown: $site"
   fi
 
   dst="$STASH_SCRAPERS/$site"
@@ -256,6 +258,21 @@ for src in "$PACKAGES"/*/; do
   echo "stash:   $site"
   installed=$((installed + 1))
 done
+
+# yt-dlp treats every entry in a plugin directory as a plugin root. Merge every
+# package's extractors into one xscrape/yt_dlp_plugins package instead of one
+# directory per site; the installer also prunes the per-site directories left
+# by earlier versions of this script.
+plugins_before="$(plugins_hash "$GETDOWN_PLUGINS")"
+if python3 "$ROOT/tools/install_ytdlp_plugins.py" \
+    --getdown "$GETDOWN_PLUGINS" --no-user --no-reload; then
+  plugins_after="$(plugins_hash "$GETDOWN_PLUGINS")"
+  if [ "$plugins_before" != "$plugins_after" ]; then
+    plugins_changed=1
+  fi
+else
+  echo "getdown: yt-dlp plugin install failed (see above)" >&2
+fi
 
 if command -v curl >/dev/null 2>&1; then
   echo "Reloading Stash scrapers..."

@@ -25,3 +25,8 @@ daemon names or deep links to adult-site pages.
   placeholders instead of real scene, movie or performer pages.
 - Moved the yt-dlp extractor research record from `IE-ROADMAP.md` to
   `docs/IE-ROADMAP.md` and generalised its environment-specific wording.
+- yt-dlp extractors are now installed as one merged `xscrape` plugin package
+  instead of one directory per site. `install-scrapers.sh` and
+  `tools/install_ytdlp_plugins.py` build the shared tree from every package's
+  `yt_dlp_plugins/`, prune the per-site directories left by earlier installs,
+  and refuse to install when two packages ship the same plugin filename.

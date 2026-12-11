@@ -39,11 +39,12 @@ Extractor plugins are installed separately from the Stash packages:
 python3 tools/install_ytdlp_plugins.py
 ```
 
-This copies them to the standard user plugin directory,
-`~/.config/yt-dlp/plugins/<package>/yt_dlp_plugins`; a configured local daemon
+This merges every extractor into one yt-dlp plugin package,
+`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; a configured local daemon
 tree is synced too when one is present (see the local-only environment notes).
-Every plugin is optional: yt-dlp falls back to its bundled extractors when a
-plugin is absent.
+Re-running it also removes the per-site plugin directories left by older
+installs. Every plugin is optional: yt-dlp falls back to its bundled
+extractors when a plugin is absent.
 
 ### What is supported where
 
