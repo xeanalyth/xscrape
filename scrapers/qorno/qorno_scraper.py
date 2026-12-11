@@ -60,6 +60,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.index import run_index_cli
 
 BASE = "https://www.qorno.com"
 USER_AGENT = (
@@ -881,13 +882,14 @@ def performer_url_from(value: Any) -> str:
         if not _is_qorno_url(text):
             raise ScraperError(f"Not a Qorno performer URL: {value!r}")
         if PERFORMER_PATH_RE.match(parsed.path):
+            # Qorno serves /pornstar/<slug> but 404s the trailing-slash form.
             return urllib.parse.urlunsplit(
-                ("https", "www.qorno.com", parsed.path.rstrip("/") + "/", "", ""))
+                ("https", "www.qorno.com", parsed.path.rstrip("/"), "", ""))
         raise ScraperError(f"Not a Qorno performer URL: {value!r}")
     slug = performer_slug(text)
     if not slug:
         raise ScraperError("Performer name is empty")
-    return f"{BASE}/pornstar/{slug}/"
+    return f"{BASE}/pornstar/{slug}"
 
 
 def fetch_performer(value: Any) -> Dict[str, Any]:
@@ -1095,6 +1097,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    _index_result = run_index_cli(argv, __file__)
+    if _index_result is not None:
+        return _index_result
     global _proxy_override
     args = build_parser().parse_args(argv)
     if args.proxy:

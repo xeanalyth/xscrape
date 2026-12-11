@@ -115,9 +115,9 @@ def test_duration_parser():
 
 def test_performer_url_from():
     assert qorno.performer_url_from("Brandi Love") == (
-        "https://www.qorno.com/pornstar/brandi-love/")
+        "https://www.qorno.com/pornstar/brandi-love")
     assert qorno.performer_url_from(PERFORMER_URL) == (
-        "https://www.qorno.com/pornstar/brandi-love/")
+        "https://www.qorno.com/pornstar/brandi-love")
     with pytest.raises(qorno.ScraperError):
         qorno.performer_url_from("https://example.com/pornstar/x")
 
