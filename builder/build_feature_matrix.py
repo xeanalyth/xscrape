@@ -40,7 +40,6 @@ EXTRA_NOTES: Dict[str, str] = {
     "xhamster": "YT-DLP: impersonation via curl_cffi.",
     "SpankBang": "Stash/YT-DLP: curl_cffi impersonation required; optional FlareSolverr fallback. Disabled package.",
     "_xscrape_shared": "Shared runtime and dependency discovery package; no scraper actions.",
-    "torrent": "Utility helper for local torrent files; not published.",
     "iporntv": "Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS.",
 }
 

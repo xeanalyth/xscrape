@@ -10,7 +10,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PACKAGES = ROOT / "scrapers"
-SKIP_PACKAGES = {"disabled", "torrent", "_xscrape_shared"}
+SKIP_PACKAGES = {"disabled", "_xscrape_shared"}
 
 
 def _scraper_files():

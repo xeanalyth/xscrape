@@ -121,7 +121,6 @@ packages are older copies of the Hot Guys Fuck, Kink, and ManyVids entries.
 | Name | Stash ID |
 | --- | --- |
 | kvs | `kvs` |
-| torrent | `torrent` |
 
 ## Edge cases
 

@@ -17,7 +17,6 @@ def test_all_includes_shared_and_every_site():
     assert names[0] == "_xscrape_shared"
     assert "pornhub" in names
     assert "kvs" in names
-    assert "torrent" not in names
     assert not any(name.endswith("-legacy") for name in names)
 
 

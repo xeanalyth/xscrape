@@ -31,7 +31,7 @@ OPERATIONS = {
 }
 
 # Local reference packages that are never installed or released.
-SKIP = {"torrent"}
+SKIP = set()
 
 
 def _packages():

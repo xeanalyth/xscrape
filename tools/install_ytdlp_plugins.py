@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_USER = Path.home() / ".config" / "yt-dlp" / "plugins"
-EXCLUDE = {"disabled", "torrent"}
+EXCLUDE = {"disabled"}
 BUNDLE = "xscrape"
 IGNORED_SUFFIXES = {".pyc", ".pyo", ".swp"}
 

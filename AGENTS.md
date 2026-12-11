@@ -226,7 +226,7 @@ Selection and options:
 Running `./install.sh` with no options prints usage; passing any other option
 without a target installs extractors only.
 
-The installer skips `.*`, `__pycache__`, `*-legacy` and `torrent`. For each
+The installer skips `.*`, `__pycache__` and `*-legacy`. For each
 package it keeps only the YAML files the manifest lists, so Stash does not load
 two scrapers for the same URLs, and removes case-variant directories left by
 older installs.

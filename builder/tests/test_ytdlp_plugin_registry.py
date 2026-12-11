@@ -26,7 +26,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PACKAGES = ROOT / "scrapers"
 # Local reference directories that are not deployed.
-SKIP_PACKAGES = {"disabled", "torrent"}
+SKIP_PACKAGES = {"disabled"}
 
 info_extractor = pytest.importorskip("yt_dlp.extractor.common").InfoExtractor
 

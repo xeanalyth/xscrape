@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 PACKAGES_TOML = ROOT / "builder" / "packages.toml"
 SHARED = "_xscrape_shared"
-EXCLUDE = {"torrent"}
 
 _ID_RE = re.compile(r"^id:\s*(.+?)\s*$", re.M)
 _FILES_SECTION_RE = re.compile(r"^files:\s*$", re.M)
@@ -43,7 +42,7 @@ def package_directories(root: Path = PACKAGES) -> List[Path]:
             continue
         if entry.name.startswith(".") or entry.name == "__pycache__":
             continue
-        if entry.name.endswith("-legacy") or entry.name in EXCLUDE:
+        if entry.name.endswith("-legacy"):
             continue
         if not (entry / "manifest").is_file():
             continue
