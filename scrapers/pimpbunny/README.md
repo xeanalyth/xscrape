@@ -5,8 +5,9 @@ Stash script scraper and yt-dlp extractor for `pimpbunny.com`.
 ## Files
 
 - `pimpbunny.yml` / `pimpbunny_scraper.py` — Stash script scraper.
-- `manifest` — Stash package metadata. `version` is the first 8 characters of
-  `SHA-256(pimpbunny.yml + pimpbunny_scraper.py)`.
+- `manifest` — Stash package metadata. `version` is a compact UTC timestamp
+  (`YYYYMMDD.HHMMSS`) matching `date`; `content_hash` is the SHA-256 of
+  `pimpbunny.yml` + `pimpbunny_scraper.py`.
 - `yt_dlp_plugins/extractor/pimpbunny.py` — yt-dlp extractor plugin.
 - `tests/` — offline tests using recovered live HTML fixtures.
 

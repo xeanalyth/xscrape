@@ -36,16 +36,16 @@ jobs:
           python -m pip install PyYAML
 
       - name: Check manifest versions
-        run: python tools/bump_manifest_versions.py --check
+        run: python builder/bump_manifest_versions.py --check
 
       - name: Validate packages
-        run: python tools/build_release.py --check
+        run: python builder/build_release.py --check
 
       - name: Check feature matrix is current
-        run: python tools/build_feature_matrix.py --check
+        run: python builder/build_feature_matrix.py --check
 
       - name: Build pages site
-        run: ./build_site.sh _site
+        run: ./builder/build_site.sh _site
 
       - uses: actions/configure-pages@v5
 

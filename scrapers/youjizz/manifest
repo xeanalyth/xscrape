@@ -7,8 +7,9 @@ metadata:
   scrapes:
   - YouJizz
 # First 8 characters of SHA-256() over every file listed below.
-version: 03282cb4
+version: "20261210.150947"
 date: "2026-12-10 15:09:47"
+content_hash: 03282cb4c5b84ad6a2ff17e783e668d577670d77703785d89ccae0ade3da666a
 requires: []
 source_repository: ""
 files:

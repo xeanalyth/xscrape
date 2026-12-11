@@ -21,7 +21,7 @@ ACTION_COLUMNS = [
     ("performerByName", "Performer name"),
     ("performerByFragment", "Performer fragment"),
 ]
-SKIP = {"docs", "logs", "tools", "plugins", "__pycache__", ".git",
+SKIP = {"docs", "logs", "builder", ".local", "plugins", "__pycache__", ".git",
         ".community-backup", "disabled"}
 
 # Notes that cannot be inferred from the manifest.
@@ -189,7 +189,7 @@ def main(check: bool = False) -> int:
         except OSError:
             current = None
         if current != rendered:
-            print(f"{OUTPUT} is stale; run python3 tools/build_feature_matrix.py",
+            print(f"{OUTPUT} is stale; run python3 builder/build_feature_matrix.py",
                   file=sys.stderr)
             return 1
         print(f"{OUTPUT} is up to date")

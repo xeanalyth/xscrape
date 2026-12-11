@@ -18,8 +18,9 @@ metadata:
   - Nasty Club
   - Pickup Club
 # First 8 characters of SHA-256() over every file listed below.
-version: 29c0fe48
+version: "20261210.134936"
 date: "2026-12-10 13:49:36"
+content_hash: 29c0fe488f9b0ec46812fff22e7acb05cbfe59ebe54a5fb80ace97aefc19ac30
 requires: []
 source_repository: ""
 files:

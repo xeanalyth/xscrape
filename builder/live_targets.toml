@@ -1,4 +1,4 @@
-# Live-test target overrides for tools/live_plugin_tests.py.
+# Live-test target overrides for builder/live_plugin_tests.py.
 #
 # The harness discovers targets from the Stash library first, using each
 # package's manifest URL patterns. Entries here are fallbacks for packages

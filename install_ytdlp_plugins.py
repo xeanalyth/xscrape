@@ -23,7 +23,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 PACKAGES = ROOT / "scrapers"
 DEFAULT_USER = Path.home() / ".config" / "yt-dlp" / "plugins"
 EXCLUDE = {"disabled", "torrent"}

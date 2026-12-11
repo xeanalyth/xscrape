@@ -9,8 +9,9 @@ metadata:
   - pornhat.com/embed/
 # First 8 characters of SHA-256(pornhat.yml + pornhat_scraper.py), so script
 # changes also bump the package version.
-version: 3729c7fd
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 3729c7fd829d0fc5331876075077d7181e2014a929e289b71bf7e7e0150e6e3d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

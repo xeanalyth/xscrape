@@ -5,8 +5,9 @@ metadata:
   scene_urls:
   - alohatube.com/ktm/view.cgi
 # First 8 characters of SHA-256(alohatube.yml + alohatube_scraper.py).
-version: 3d15bf20
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 3d15bf2024cedf053dc452ffab722774577e14dd1616a561958c5ac28e9c0776
 requires: []
 source_repository: ""
 files:

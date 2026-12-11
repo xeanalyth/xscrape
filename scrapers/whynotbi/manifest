@@ -11,8 +11,9 @@ metadata:
   scrapes:
   - Why Not Bi
 # First 8 characters of SHA-256() over every file listed below.
-version: d8ad5f0e
+version: "20261210.042006"
 date: "2026-12-10 04:20:06"
+content_hash: d8ad5f0e53c88f50629128e9d871c912eedd0736700ece0a8092f8ecb094c829
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

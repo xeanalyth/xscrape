@@ -9,8 +9,9 @@ metadata:
   - tporn.xxx/en/video/
   - tporn.xxx/video/
 # First 8 characters of SHA-256(tporn.yml + tporn_scraper.py).
-version: cc864dd1
+version: "20261210.154018"
 date: "2026-12-10 15:40:18"
+content_hash: cc864dd189dead7b6bf3ec2fb34ff4ef40dd0af12ec023f58a0c162ae717b979
 requires: []
 source_repository: ""
 files:

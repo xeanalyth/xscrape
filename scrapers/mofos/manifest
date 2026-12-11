@@ -44,8 +44,9 @@ metadata:
   - Real Slut Party
   - She's A Freak
 # First 8 characters of SHA-256() over every file listed below.
-version: e4dc3705
+version: "20261210.042006"
 date: "2026-12-10 04:20:06"
+content_hash: e4dc37056d68846025cfb12bd23f62c729e53bcc589d32b5d44c0bcddf538a7e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

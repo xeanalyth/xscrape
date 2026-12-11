@@ -20,8 +20,8 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
       - name: Check manifest versions
-        run: python tools/build_release.py --check
+        run: python builder/build_release.py --check
       - name: Check feature matrix is current
-        run: python tools/build_feature_matrix.py --check
+        run: python builder/build_feature_matrix.py --check
       - name: Validate package build
-        run: python tools/build_release.py --all --dry-run --output /tmp/xscrape-dist
+        run: python builder/build_release.py --all --dry-run --output /tmp/xscrape-dist

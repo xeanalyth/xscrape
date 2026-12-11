@@ -8,14 +8,14 @@ limit.  It is deliberately read-only: it never writes to Stash.
 Examples:
 
     # Every installed scene scraper, 6 at a time, 90s deadline
-    python3 tools/scraper_benchmark.py --query "Taylor Rain Double The Pleasure"
+    python3 builder/scraper_benchmark.py --query "Taylor Rain Double The Pleasure"
 
     # Only the collection scrapers
-    python3 tools/scraper_benchmark.py --collection \
+    python3 builder/scraper_benchmark.py --collection \
         --query "Taylor Rain Double The Pleasure"
 
     # A specific list, with no concurrency limit
-    python3 tools/scraper_benchmark.py --query "..." \
+    python3 builder/scraper_benchmark.py --query "..." \
         --scrapers kink,xfeed,someporn --concurrency 0
 
 Exit status is 0 even when individual scrapers fail; use the table to decide
@@ -38,7 +38,7 @@ from typing import Any, Dict, Iterable, List, Optional
 DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
-COLLECTION_EXCLUDE = {".community-backup", "logs", "tools"}
+COLLECTION_EXCLUDE = {".community-backup", "logs", "builder", ".local"}
 
 
 def graphql(url: str, query: str, variables: Optional[Dict[str, Any]] = None,

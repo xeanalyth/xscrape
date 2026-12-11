@@ -21,8 +21,9 @@ metadata:
   - LetsDoeIt
   - DoeGirls
 # First 8 characters of SHA-256() over every file listed below.
-version: 5003b8f3
+version: "20261210.042006"
 date: "2026-12-10 04:20:06"
+content_hash: 5003b8f3ca9e4010e22637c65ebf107ab0899d59d58756280aff7ba83c4e9083
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -5,13 +5,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_manifest_version_matches_files():
+def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)
     digest = hashlib.sha256()
     for name in files:
         digest.update((ROOT / name).read_bytes())
-    assert f"version: {digest.hexdigest()[:8]}" in manifest
+    assert f"content_hash: {digest.hexdigest()}" in manifest
 
 
 def test_yaml_declares_expected_stash_actions():

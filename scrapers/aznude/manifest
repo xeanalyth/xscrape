@@ -8,8 +8,9 @@ metadata:
   performer_urls:
   - aznude.com/view/celeb/
 # First 8 characters of SHA-256(aznude.yml + aznude_scraper.py).
-version: 18a1d183
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 18a1d183203ed255281d2538752639f764452d324eacb2663f7b5e661307cdae
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

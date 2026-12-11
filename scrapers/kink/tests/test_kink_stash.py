@@ -158,11 +158,11 @@ def test_script_fragment_with_id_fetches_scene(monkeypatch):
     assert scene["date"] == "2011-05-20"
 
 
-def test_manifest_version_matches_files():
+def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)
     assert files == ["kink.yml", "kink_scraper.py"]
     digest = hashlib.sha256()
     for name in files:
         digest.update((ROOT / name).read_bytes())
-    assert f"version: {digest.hexdigest()[:8]}" in manifest
+    assert f"content_hash: {digest.hexdigest()}" in manifest

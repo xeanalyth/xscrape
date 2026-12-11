@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Load optional local KEY=VALUE settings without overriding the caller.
 #
-# Mirrors tools/local_env.py: values from the gitignored .env.dev fill only
+# Mirrors builder/local_env.py: values from the gitignored .env.dev fill only
 # variables that are not already set in the environment, so an explicit
 # `VAR=value ./script.sh` always wins over the file.
 

@@ -3,13 +3,13 @@
 
 Examples::
 
-    python3 tools/cookies.py list
-    python3 tools/cookies.py seed --url https://www.example.com/ \
+    python3 builder/cookies.py list
+    python3 builder/cookies.py seed --url https://www.example.com/ \
         --cookie 'session=value; other=value'
-    python3 tools/cookies.py seed --url https://www.example.com/ \
+    python3 builder/cookies.py seed --url https://www.example.com/ \
         --cookie /path/to/cookies.txt
-    python3 tools/cookies.py export --output /tmp/cookies.txt
-    python3 tools/cookies.py clear
+    python3 builder/cookies.py export --output /tmp/cookies.txt
+    python3 builder/cookies.py clear
 
 Cookie values are credentials: the tool prints names and expiry only unless
 ``--show-values`` is passed.

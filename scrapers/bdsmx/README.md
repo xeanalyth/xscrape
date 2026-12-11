@@ -28,17 +28,20 @@ id, name, metadata, version, date, requires, source_repository, files
 It describes the installable script scraper plus its Python helper
 (`files: [bdsmx.yml, bdsmx_scraper.py]`).
 
-- `version` is the first 8 characters of the SHA-256 of `bdsmx.yml` +
-  `bdsmx_scraper.py`, so script changes also bump the package version.
-- `date` is UTC in Stash's `YYYY-MM-DD HH:MM:SS` format.
+- `version` is a compact UTC timestamp (`YYYYMMDD.HHMMSS`) that matches `date`,
+  so a changed package gets a newer version.
+- `date` is UTC in Stash's `YYYY-MM-DD HH:MM:SS` format. Stash compares this
+  field when deciding whether to update an installed package.
+- `content_hash` is the SHA-256 of `bdsmx.yml` + `bdsmx_scraper.py`, used to
+  detect changes without bumping unchanged packages.
 - Set `source_repository` to the published `index.yml` URL when hosting this as
   a Stash package source. It is empty for a locally managed package.
 
-After editing either file, refresh the manifest values:
+After editing packaged files, refresh the manifest values from the
+repository root:
 
 ```bash
-cat bdsmx.yml bdsmx_scraper.py | sha256sum | cut -c1-8   # version
-date -u '+%Y-%m-%d %H:%M:%S'                                # date
+python3 builder/bump_manifest_versions.py
 ```
 
 ## Install the scraper

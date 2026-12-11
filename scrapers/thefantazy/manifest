@@ -5,8 +5,9 @@ metadata:
   performer_urls: []
   scene_urls:
   - thefantazy.com/video/
-version: 3549987e
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 3549987e0afe5317814d99b450df5f0ecf4137b4f2902b361b8e072cf9d84efe
 requires: []
 source_repository: ""
 files:

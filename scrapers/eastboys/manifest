@@ -7,8 +7,9 @@ metadata:
   - eastboys.com/tour/actor-from-eastboys/
   scene_urls:
   - eastboys.com/tour/eastboys-trailer/
-version: 68dfb2df
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 68dfb2df51ec44b548523425c503e6eccca2fede1abb7c5f7622b6f9d9f94373
 requires: []
 source_repository: ""
 files:

@@ -6,8 +6,9 @@ metadata:
   - prnvids.com/
   performer_urls:
   - prnvids.com/actor/
-version: 431ddc5b
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 431ddc5b71e99e559161ce2aac9abfc7988132f444684c0d0a9d9db65d81d099
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -6,8 +6,9 @@ metadata:
   - vidzx.org/video/
   performer_urls:
   - vidzx.org/model/
-version: fa5bff4b
+version: "20261210.143849"
 date: "2026-12-10 14:38:49"
+content_hash: fa5bff4b82989bb9683ef8e371497af3a18e99398fb436fcfb8b8a93f4d2f6f7
 requires: []
 source_repository: ""
 files:

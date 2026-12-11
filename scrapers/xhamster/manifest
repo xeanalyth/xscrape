@@ -14,8 +14,9 @@ metadata:
   - xhms.pro
   - xhday.com
   - xhvid.com
-version: 00c11753
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 00c117533498c25fee2dda0d3c88f117cc178464acb011c2381026bd7918f270
 requires: []
 source_repository: ""
 files:

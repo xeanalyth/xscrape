@@ -10,7 +10,7 @@ Each package is exercised against a real site target:
 
 Targets are discovered from the Stash library first (a real scene URL that
 matches the package's manifest URL patterns). Packages without a matching
-library scene use the curated fallbacks in ``tools/live_targets.toml``.
+library scene use the curated fallbacks in ``builder/live_targets.toml``.
 
 Results are written under ``logs/live-tests/<timestamp>/`` as JSONL plus a
 Markdown summary. The tool is read-only: it never writes to Stash.
@@ -50,7 +50,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_GRAPHQL = os.environ.get(
     "STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
-DEFAULT_TARGETS = ROOT / "tools" / "live_targets.toml"
+DEFAULT_TARGETS = ROOT / "builder" / "live_targets.toml"
 DEFAULT_OUTPUT = ROOT / "logs" / "live-tests"
 
 
@@ -75,8 +75,8 @@ YTDLP_CONFIG = _default_ytdlp_config()
 YTDLP_CONFIG_HOME = tempfile.mkdtemp(prefix="xscrape-ytdlp-config-")
 
 EXCLUDE_DIRS = {
-    ".git", ".community-backup", "disabled", "dist", "docs", "logs",
-    "plugins", "tools", "__pycache__",
+    ".git", ".community-backup", "disabled", "dist", "docs", "logs", ".local",
+    "plugins", "builder", "__pycache__",
 }
 EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo", "torrent"}
 

@@ -21,14 +21,14 @@ plus direct MP4/WebM sources.
 
 ## Package manifest
 
-`version` is the first 8 characters of the SHA-256 of the manifest files
-concatenated in list order (`pornflip.yml` + `pornflip_scraper.py`). `date` is
-UTC in Stash's `YYYY-MM-DD HH:MM:SS` format.
+`version` is a compact UTC timestamp (`YYYYMMDD.HHMMSS`) matching `date`,
+and `content_hash` is the SHA-256 of the manifest files concatenated in
+list order (`pornflip.yml` + `pornflip_scraper.py`). `date` is UTC in
+Stash's `YYYY-MM-DD HH:MM:SS` format; Stash compares it when deciding
+whether to update an installed package.
 
 ```bash
-cd pornflip
-cat pornflip.yml pornflip_scraper.py | sha256sum | cut -c1-8   # version
-date -u '+%Y-%m-%d %H:%M:%S'                                  # date
+python3 builder/bump_manifest_versions.py
 ```
 
 `source_repository` is empty for a locally managed package.

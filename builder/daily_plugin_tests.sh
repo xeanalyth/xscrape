@@ -2,7 +2,7 @@
 # Daily live-test runner for the xscrape collection.
 #
 # Cron entry:
-#   17 4 * * * /home/jared/xscrape/tools/daily_plugin_tests.sh
+#   17 4 * * * <repo>/builder/daily_plugin_tests.sh
 #
 # Writes detailed results under logs/live-tests/ and appends stdout/stderr to
 # logs/live-tests/cron.log. Uses flock so a manual run cannot overlap the cron
@@ -23,4 +23,4 @@ if ! /usr/bin/flock -n 9; then
 fi
 
 cd "$ROOT"
-exec /usr/bin/python3 "$ROOT/tools/live_plugin_tests.py" "$@" >>"$LOG_DIR/cron.log" 2>&1
+exec /usr/bin/python3 "$ROOT/builder/live_plugin_tests.py" "$@" >>"$LOG_DIR/cron.log" 2>&1

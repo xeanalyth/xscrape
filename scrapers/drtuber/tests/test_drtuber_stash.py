@@ -177,7 +177,7 @@ def test_stash_protocol(monkeypatch, capsys):
     assert output == {"title": "Scene", "urls": [SCENE_URL]}
 
 
-def test_manifest_version_matches_files():
+def test_manifest_content_hash_matches_files():
     import hashlib
     import re
 
@@ -188,4 +188,4 @@ def test_manifest_version_matches_files():
     digest = hashlib.sha256()
     for name in files:
         digest.update((root / name).read_bytes())
-    assert f"version: {digest.hexdigest()[:8]}" in manifest
+    assert f"content_hash: {digest.hexdigest()}" in manifest

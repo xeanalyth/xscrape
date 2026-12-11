@@ -4,8 +4,9 @@ metadata:
   description: Scene metadata for yousex.me (Article JSON-LD and page metadata).
   scene_urls:
   - yousex.me/id-
-version: 825e5f4c
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 825e5f4cf4f6a634052418ace154d2bc9f30ebc60bde2faa50c7d2596ad175e5
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

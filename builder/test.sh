@@ -2,7 +2,7 @@
 # Run the offline test suite with whichever Python has the test dependencies.
 #
 # Usage:
-#   tools/test.sh [pytest args...]
+#   builder/test.sh [pytest args...]
 #
 # Selection order:
 #   1. $XSCRAPE_TEST_PYTHON (also read from the gitignored .env.dev)
@@ -15,8 +15,8 @@ cd "$ROOT"
 
 # Optional local-only settings, including XSCRAPE_TEST_PYTHON. Values already
 # set in the environment win over the file.
-# shellcheck source=tools/local_env.sh
-. "$ROOT/tools/local_env.sh"
+# shellcheck source=builder/local_env.sh
+. "$ROOT/builder/local_env.sh"
 load_local_env "$ROOT/.env.dev"
 
 has_pytest() {

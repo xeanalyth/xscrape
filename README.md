@@ -36,7 +36,7 @@ https://xeanalyth.github.io/xscrape/index.yml
 Extractor plugins are installed separately from the Stash packages:
 
 ```bash
-python3 tools/install_ytdlp_plugins.py
+python3 install_ytdlp_plugins.py
 ```
 
 This merges every extractor into one yt-dlp plugin package,
@@ -60,11 +60,11 @@ definitions, tested by hand when someone notices a site has changed. xscrape is
 built to keep working without constant manual attention:
 
 - **Tests, offline and live.** Every package has unit tests covering parsing and
-  Stash protocol output. `./tools/test.sh` runs the full offline suite; the
-  daily live run (`tools/daily_plugin_tests.sh`, 04:17 cron under `flock`)
+  Stash protocol output. `./builder/test.sh` runs the full offline suite; the
+  daily live run (`builder/daily_plugin_tests.sh`, 04:17 cron under `flock`)
   invokes the installed Stash scraper through GraphQL and each yt-dlp extractor
   with `--simulate` against real library URLs and curated targets from
-  `tools/live_targets.toml`. Per-target results land in `logs/live-tests/` and
+  `builder/live_targets.toml`. Per-target results land in `logs/live-tests/` and
   feed triage in `docs/BACKLOG.md`.
 - **Proxy support, per site and globally.** Scrapers honour `HTTPS_PROXY`,
   `HTTP_PROXY` and `ALL_PROXY` (and their lowercase forms), and a site-specific
@@ -90,9 +90,13 @@ scrapers/_xscrape_shared/  shared runtime, cookie store, parsing and Stash proto
 scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catalogue, and the shared runtime)
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
 plugins/                   Stash backend/UI plugins
-tools/                     build, release, testing and log-triage tooling
+builder/                   build, release, test and live-test tooling (developer-only)
+.local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
-build_site.sh              build the GitHub Pages package-index artifact
+builder/build_site.sh      build the GitHub Pages package-index artifact
+install-scrapers.sh        deploy packages to Stash
+install_ytdlp_plugins.py   install merged yt-dlp extractor plugins
+install-plugins.sh         deploy Stash plugins
 ```
 
 Each site package follows the community `scrapers-repo-template` layout, so
@@ -104,7 +108,7 @@ the site packages also ship a `yt_dlp_plugins/` extractor.
 ### Running the test suite
 
 ```bash
-./tools/test.sh            # picks a Python that has the test dependencies
+./builder/test.sh            # picks a Python that has the test dependencies
 python -m pytest -q        # or run pytest directly
 ```
 
@@ -118,14 +122,14 @@ dependencies are `pytest`, `PyYAML`, `requests`, `lxml`, `curl_cffi`,
 These run in CI and fail on drift:
 
 ```bash
-python tools/build_release.py --check              # manifest versions match file hashes
-python tools/build_feature_matrix.py --check       # SUPPORTED-FEATURES.md is current
-python tools/build_release.py --all --dry-run \
+python builder/build_release.py --check              # versions, dates and content hashes match
+python builder/build_feature_matrix.py --check       # SUPPORTED-FEATURES.md is current
+python builder/build_release.py --all --dry-run \
   --output /tmp/xscrape-dist                        # every package zip builds
 ```
 
 After changing a packaged file, refresh manifest versions with
-`python3 tools/bump_manifest_versions.py`. Publishing is manual: run the
+`python3 builder/bump_manifest_versions.py`. Publishing is manual: run the
 **Release scrapers index** workflow when a release is intended.
 
 ### Deploying a development build
@@ -138,10 +142,11 @@ NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin" \
 no_proxy="$NO_PROXY" ./install-scrapers.sh
 ```
 
-This syncs yt-dlp plugins, copies every package into Stash's scraper directory,
-and reloads the scraper index. `./stash-container-setup.sh` reinstalls
-container runtime dependencies (`curl`, `curl_cffi`) after a Stash image update,
-and `./install-plugins.sh` deploys the Stash UI/backend plugins.
+This merges every package's yt-dlp extractors into one plugin package, copies
+the scrapers into Stash's scraper directory, and reloads the scraper index.
+`./stash-container-setup.sh` reinstalls container runtime dependencies (`curl`,
+`curl_cffi`) after a Stash image update, and `./install-plugins.sh` deploys the
+Stash UI/backend plugins.
 
 Host-specific paths and any local daemon integration are documented in
 `docs/LOCAL-ENVIRONMENT.md`, which is gitignored.
@@ -150,12 +155,12 @@ Host-specific paths and any local daemon integration are documented in
 
 - **New package:** copy the shape of an existing `scrapers/<site>/` package —
   manifest, Stash YAML, `*-_scraper.py`, `README.md`, `tests/` — and add a live
-  test target in `tools/live_targets.toml`.
+  test target in `builder/live_targets.toml`.
 - **Adopting a community scraper:** rewrite it as a script scraper (YAML/XPath
   scrapers are not carried over as-is), support every Stash action the site can
   actually provide, return `{}` on a fragment miss rather than `null`, and move
   the community copy out of the scrapers tree.
-- Register any release exclusions or family mapping in `tools/packages.toml`
+- Register any release exclusions or family mapping in `builder/packages.toml`
   and regenerate the feature matrix afterwards.
 
 `AGENTS.md` has the full conventions for scraper code, proxy handling,
@@ -169,7 +174,7 @@ documentation hygiene and commit expectations.
 | `docs/SCRAPER-CLASSES.md` | Which sites use which scraper architecture and why |
 | `docs/LIVE-TEST-PLAN.md` | Daily live-test target selection, triage and maintenance |
 | `docs/TAGS.md` | Tag normalisation and mapping |
-| `tools/README.md` | Build, release, log collection and benchmark tooling |
+| `builder/README.md` | Build, release, test and benchmark tooling |
 
 ## Dependencies
 

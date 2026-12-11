@@ -7,8 +7,9 @@ metadata:
   scene_urls:
   - darknessporn.com/
   - darknessporn.com/embed/
-version: ef24eba4
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: ef24eba4c290a534d8139f657bd1fae1197e7a47aadd832339d3c39dad87334e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

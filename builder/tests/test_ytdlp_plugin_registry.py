@@ -9,7 +9,7 @@ the merged plugin tree so import/registration failures fail in CI instead of
 during a bulk scan.
 
 The per-package live ``yt-dlp --simulate`` check already runs daily through
-``tools/live_plugin_tests.py``; it is deliberately not repeated here because CI
+``builder/live_plugin_tests.py``; it is deliberately not repeated here because CI
 runners have no route to these sites.
 """
 

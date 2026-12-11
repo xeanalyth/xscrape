@@ -23,6 +23,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tomllib
@@ -38,9 +39,12 @@ except ImportError:  # pragma: no cover - build environment
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
-CONFIG_PATH = ROOT / "tools" / "packages.toml"
+CONFIG_PATH = ROOT / "builder" / "packages.toml"
 DIST = ROOT / "dist"
 LICENSE_PATH = ROOT / "LICENSE"
+VERSION_PATTERN = re.compile(r"^\d{8}\.\d{6}$")
+VERSION_FORMAT = "%Y%m%d.%H%M%S"
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 
 class BuildError(RuntimeError):
@@ -95,11 +99,19 @@ def read_manifest(directory: Path) -> Dict[str, Any]:
     text = path.read_text(encoding="utf-8")
     if yaml is not None:
         data = yaml.safe_load(text)
+        if isinstance(data, dict):
+            # SafeLoader turns a date-like version into a float and drops
+            # trailing zeroes. Keep the scalar text for these fields.
+            for key in ("version", "date", "content_hash"):
+                match = re.search(rf"^{key}:\s*(.+)$", text, re.M)
+                if match:
+                    data[key] = match.group(1).strip().strip('"\'')
     else:
         # Minimal fallback for the manifest fields used by this tool.
         data = {}
         for line in text.splitlines():
-            if line.startswith(("id:", "name:", "version:")):
+            if line.startswith(("id:", "name:", "version:", "date:",
+                                "content_hash:")):
                 key, value = line.split(":", 1)
                 data[key] = value.strip().strip('"\'')
     if not isinstance(data, dict):
@@ -142,16 +154,29 @@ def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
         if not files:
             raise BuildError(f"{pid}: manifest has no files")
         version = str(manifest.get("version") or "")
-        if (len(version) == 8
-                and all(char in "0123456789abcdef" for char in version)):
-            digest = hashlib.sha256()
-            for path in files:
-                digest.update(path.read_bytes())
-            expected = digest.hexdigest()[:8]
-            if expected != version:
+        stored_hash = str(manifest.get("content_hash") or "")
+        digest = hashlib.sha256()
+        for path in files:
+            digest.update(path.read_bytes())
+        expected_hash = digest.hexdigest()
+        if stored_hash != expected_hash:
+            version_errors.append(
+                f"{pid}: content_hash {stored_hash or '<missing>'} does not "
+                f"match files hash {expected_hash}")
+        if not VERSION_PATTERN.match(version):
+            version_errors.append(
+                f"{pid}: manifest version {version!r} is not a "
+                f"YYYYMMDD.HHMMSS date")
+        else:
+            date_text = str(manifest.get("date") or "").strip("\"'")
+            try:
+                parsed = dt.datetime.strptime(date_text, DATE_FORMAT)
+            except ValueError:
+                parsed = None
+            if parsed is not None and version != parsed.strftime(VERSION_FORMAT):
                 version_errors.append(
                     f"{pid}: manifest version {version} does not match "
-                    f"files hash {expected}")
+                    f"date {date_text}")
         packages[pid] = Package(
             directory=directory,
             manifest=manifest,
@@ -163,7 +188,7 @@ def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
         )
     if version_errors:
         raise BuildError(
-            "manifest version mismatches:\n  " + "\n  ".join(version_errors))
+            "manifest validation errors:\n  " + "\n  ".join(version_errors))
     return packages
 
 
@@ -222,11 +247,16 @@ def build_zip(pkg: Package, config: Dict[str, Any], output_dir: Path) -> Path:
 
 
 def collection_version(packages: Dict[str, Package]) -> str:
-    digest = hashlib.sha256()
-    for pid in sorted(packages):
-        digest.update(f"{pid}:{packages[pid].version}\n".encode())
-    date = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
-    return f"0.1.{date}-{digest.hexdigest()[:8]}"
+    stamps = []
+    for pkg in packages.values():
+        try:
+            stamps.append(dt.datetime.strptime(
+                str(pkg.manifest.get("date") or "").strip("\"'"), DATE_FORMAT))
+        except ValueError:
+            continue
+    if stamps:
+        return max(stamps).strftime(VERSION_FORMAT)
+    return dt.datetime.now(dt.timezone.utc).strftime(VERSION_FORMAT)
 
 
 def release_url(config: Dict[str, Any], pkg: Package,
@@ -293,7 +323,7 @@ def changed_packages(from_rev: str, packages: Dict[str, Package]) -> set[str]:
     selected = {
         pid for pid, pkg in packages.items() if pkg.directory.name in dirs
     }
-    if dirs & {"tools", "LICENSE"} or any(
+    if dirs & {"builder", "LICENSE"} or any(
             name.startswith("_xscrape") for name in dirs):
         return set(packages)
     return selected
@@ -331,7 +361,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.check:
         print(f"checked {len(packages)} package manifests; "
-              "versions match their files")
+              "versions and content hashes match their files")
         return 0
 
     if args.changed_from:

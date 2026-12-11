@@ -24,10 +24,17 @@ def test_files_exist():
         assert (ROOT / name).is_file(), name
 
 
-def test_version_is_hash_of_listed_files():
+def test_content_hash_matches_listed_files():
     data = b"".join((ROOT / name).read_bytes() for name in _files())
-    expected = hashlib.sha256(data).hexdigest()[:8]
-    assert _field("version") == expected
+    expected = hashlib.sha256(data).hexdigest()
+    assert _field("content_hash") == expected
+
+
+def test_version_matches_date():
+    value = _field("version")
+    parsed = datetime.datetime.strptime(
+        _field("date"), "%Y-%m-%d %H:%M:%S")
+    assert value == parsed.strftime("%Y%m%d.%H%M%S")
 
 
 def test_date_is_valid_and_not_future():

@@ -56,8 +56,7 @@ record it in `CHANGELOG.md`; do not commit the raw backlog.
 
 ## Repository layout
 
-The working copy is `/home/jared/xscrape` on the development host. Run all
-commands from the repository root.
+Run all commands from the repository root.
 
 - `scrapers/_xscrape_shared/xscrape_common/` — shared runtime, parsing and
   Stash protocol helpers. It builds as the `xscrape-common` distribution
@@ -71,12 +70,18 @@ commands from the repository root.
   contains a `manifest`, one or more Stash YAML files, a `*_scraper.py`, a
   `README.md`, `tests/`, and optionally `yt_dlp_plugins/`. The layout follows
   the community `scrapers-repo-template`.
-- `build_site.sh` — builds the GitHub Pages artifact (`_site/main/index.yml`
-  plus zips, and a legacy `_site/index.yml`) through
-  `tools/build_release.py --site`.
+- `install-scrapers.sh`, `install-plugins.sh`, `stash-container-setup.sh` and
+  `install_ytdlp_plugins.py` — the public installers, kept at the repository
+  root so a checkout has obvious entry points.
+- `builder/build_site.sh` — builds the GitHub Pages artifact
+  (`_site/main/index.yml` plus zips, and a legacy `_site/index.yml`) through
+  `builder/build_release.py --site`.
 - `plugins/` — Stash backend/UI plugins, installed by `install-plugins.sh`.
-- `tools/` — package build, release, yt-dlp install, log collection and
-  benchmarking tools.
+- `builder/` — build, release, test, benchmark and live-test tooling, plus
+  `packages.toml`, `live_targets.toml` and its own tests. Developer-only.
+- `.local/` — gitignored, host-specific helpers such as the yt-dlp daemon
+  reload hook and the scraper log collector. Nothing here is committed or
+  released.
 - `docs/` — feature and classification documentation.
 - `disabled/`, `*-legacy/`, `.community-backup/`, `logs/` and `dist/` are local
   reference/output directories and are not deployed or released.
@@ -104,7 +109,7 @@ Do not use py_common's kebab-case `scraper_args()` operations such as
 enforces both rules across every installed package.
 
 Package manifests drive builds and installs. Publishing exclusions, family
-packages and site-to-family mappings are configured in `tools/packages.toml`.
+packages and site-to-family mappings are configured in `builder/packages.toml`.
 Do not add release-excluded packages to a release by hand.
 
 ## Community scraper adoption
@@ -125,7 +130,7 @@ An adoption is a rewrite into the xscrape fold, not a copy:
 - Bring it fully into xscrape: package directory, `manifest`, `README.md`,
   `tests/`, shared `xscrape_common` helpers (including
   `normalise_tag_list`), server-specific tolerances (proxy, FlareSolverr,
-  impersonation) where needed, and `tools/live_targets.toml` coverage.
+  impersonation) where needed, and `builder/live_targets.toml` coverage.
 - Move the community copy out of the scrapers tree (for example to
   `.community-backup/`) and reload the scraper index, so only one scraper
   answers for the site.
@@ -269,7 +274,7 @@ directory, or into `XSCRAPE_YTDLP_PLUGIN_DIR` when the gitignored local env
 file sets one. To install them without touching Stash:
 
 ```sh
-python3 tools/install_ytdlp_plugins.py
+python3 install_ytdlp_plugins.py
 ```
 
 The default target is one merged plugin package,
@@ -297,7 +302,7 @@ scrapers. The script deliberately clears proxy environment variables for the
 Run the full test suite from the repository root:
 
 ```sh
-./tools/test.sh          # picks a Python with the test dependencies
+./builder/test.sh          # picks a Python with the test dependencies
 python -m pytest -q
 ```
 
@@ -305,29 +310,32 @@ Validate that all package manifests and zips build correctly without
 publishing:
 
 ```sh
-python tools/build_release.py --all --dry-run --output /tmp/xscrape-dist
+python builder/build_release.py --all --dry-run --output /tmp/xscrape-dist
 ```
 
-Manifest `version` values are the first eight hex characters of the SHA-256 over
-the manifest's `files`. After changing a packaged file, run
-`python3 tools/bump_manifest_versions.py` (or `--check` to verify without
-writing), then `python3 tools/build_release.py --check`. The bump tool also
-covers release-excluded packages that the builder skips.
+Manifest `version` values are compact UTC timestamps (`YYYYMMDD.HHMMSS`) and
+must match the manifest's `date` (`YYYY-MM-DD HH:MM:SS`). Stash compares `date`
+to decide whether a package is upgradable. A `content_hash` field holds the
+SHA-256 over the manifest's `files`; the bump tool changes it, `version` and
+`date` together only when a packaged file changes. After changing a packaged
+file, run `python3 builder/bump_manifest_versions.py` (or `--check` to verify
+without writing), then `python3 builder/build_release.py --check`. The bump tool
+also covers release-excluded packages that the builder skips.
 
 ### Daily live tests
 
 Every package is tested daily against real sites. The harness invokes the
 installed Stash scraper through GraphQL and the local yt-dlp extractor with
 `--simulate`, using real scene/performer URLs from the Stash library first and
-curated fallbacks in `tools/live_targets.toml` second. `kvs` is tested per site
+curated fallbacks in `builder/live_targets.toml` second. `kvs` is tested per site
 YAML.
 
 ```sh
 # Full run (cron uses this wrapper)
-tools/daily_plugin_tests.sh
+builder/daily_plugin_tests.sh
 
 # Target resolution only
-python3 tools/live_plugin_tests.py --dry-run
+python3 builder/live_plugin_tests.py --dry-run
 ```
 
 Results go to `logs/live-tests/<timestamp>/` (`results.jsonl`, `summary.md`,
@@ -350,14 +358,14 @@ them outside the scrapers tree and reload.
 
 Other useful tools:
 
-- `python3 tools/scraper_benchmark.py --collection --query "<title>"`
+- `python3 builder/scraper_benchmark.py --collection --query "<title>"`
   benchmarks installed scene scrapers against the Stash GraphQL endpoint.
   Stash enforces a 60-second scraper HTTP timeout; raising the queue deadline
   does not help a scraper that cannot finish inside it.
-- `python3 tools/scraper_files_test.py --collection "<filename>" ...` runs
+- `python3 builder/scraper_files_test.py --collection "<filename>" ...` runs
   local media filenames through installed scene scrapers read-only and writes
   results under `logs/tests/`.
-- `python3 tools/scraper_logs.py start|status|stop|report` collects Stash and
+- `python3 .local/scraper_logs.py start|status|stop|report` collects Stash and
   local downloader scraper logs into `logs/` for triage. Stash writes logrus
   output to stderr, and the collector merges the Docker log's stderr into stdout
   before parsing.
@@ -367,7 +375,7 @@ Other useful tools:
 Releases are **manual-only**. Pushing to `main` does not publish packages.
 Run `Actions -> Release scrapers index -> Run workflow` when a release is
 intended. The workflow checks manifest versions and the feature matrix, then
-builds and deploys the GitHub Pages artifact with `build_site.sh`.
+builds and deploys the GitHub Pages artifact with `builder/build_site.sh`.
 
 The Pages artifact follows the community `scrapers-repo-template` layout:
 
@@ -395,7 +403,7 @@ xscrape/community scraper directories before switching, so Stash does not load
 duplicate scrapers. This published-index flow is for stable releases only;
 development deployments use `install-scrapers.sh` as described above.
 
-Local release build output goes to `dist/` (gitignored). `tools/packages.toml`
+Local release build output goes to `dist/` (gitignored). `builder/packages.toml`
 defines the release repository, branch, tag prefix, exclusions and package
 families. Family packages are added as `requires` only when the family
 directory exists.

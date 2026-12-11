@@ -4,8 +4,9 @@ metadata:
   description: Shared runtime, dependency discovery and Stash protocol helpers for xscrape.
   scene_urls: []
   performer_urls: []
-version: 1318974a
+version: "20261211.055832"
 date: "2026-12-11 05:58:32"
+content_hash: 1318974a4c89a7d92c92e61d5dcdc6e7380bcb6c243d734de82ac2185a65c39c
 requires: []
 source_repository: ""
 files:

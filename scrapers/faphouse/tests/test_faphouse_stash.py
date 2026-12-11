@@ -481,7 +481,7 @@ def test_manifest_and_yaml():
     digest = hashlib.sha256()
     for name in files:
         digest.update((package / name).read_bytes())
-    assert f"version: {digest.hexdigest()[:8]}" in manifest
+    assert f"content_hash: {digest.hexdigest()}" in manifest
     assert re.search(r'^date: "\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}"$',
                      manifest, re.M)
 

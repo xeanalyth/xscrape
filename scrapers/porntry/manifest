@@ -8,8 +8,9 @@ metadata:
   performer_urls:
   - porntry.com/models/
 # First 8 characters of SHA-256(porntry.yml + porntry_scraper.py).
-version: 24e4d7bf
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 24e4d7bfc376fe20b439cd4abc063a9309f2bd0c9f51c4ae91b24f6d40296b41
 requires: []
 source_repository: ""
 files:

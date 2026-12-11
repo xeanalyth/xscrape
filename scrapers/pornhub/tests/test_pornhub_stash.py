@@ -252,13 +252,13 @@ def test_search_retries_blocked_request_with_impersonation(monkeypatch):
     assert FakeCurl.called
 
 
-def test_manifest_version_matches_files():
+def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)
     digest = hashlib.sha256()
     for name in files:
         digest.update((ROOT / name).read_bytes())
-    assert f"version: {digest.hexdigest()[:8]}" in manifest
+    assert f"content_hash: {digest.hexdigest()}" in manifest
 
 
 def test_scene_by_url_normalises_shorties_links(monkeypatch):

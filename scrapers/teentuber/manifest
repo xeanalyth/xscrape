@@ -6,8 +6,9 @@ metadata:
   - teentuber.xxx/v-nook/
   - teentuber.xxx/v/
   - teentuber.xxx/embed/
-version: 6ad39261
+version: "20261210.050652"
 date: "2026-12-10 05:06:52"
+content_hash: 6ad392618af458fa40dd53ed829764f4cb524f33cd4e9e47180142735e2f956a
 requires: []
 source_repository: ""
 files:

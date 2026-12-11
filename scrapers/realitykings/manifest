@@ -96,8 +96,9 @@ metadata:
   - Sneaky Sex
   - We Live Together
 # First 8 characters of SHA-256() over every file listed below.
-version: ddda5324
+version: "20261210.042006"
 date: "2026-12-10 04:20:06"
+content_hash: ddda53249e29e849e8e442fbf159a40f95841b39a534cd5c118a61a1ade56a29
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

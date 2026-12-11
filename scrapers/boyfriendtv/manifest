@@ -13,8 +13,9 @@ metadata:
   - boyfriendtv.in/videos/
   - bftv.tv/videos/
   - boyfriendtv.net/videos/
-version: 5c7a18c0
+version: "20261211.055426"
 date: "2026-12-11 05:54:26"
+content_hash: 5c7a18c03c7783c41158aa1921f80c59f44218b7d4ed6f6ec8834846ae9bd652
 requires: []
 source_repository: ""
 files:

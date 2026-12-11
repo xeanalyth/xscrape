@@ -523,7 +523,7 @@ def test_new_site_performer_name(site, title, expected):
     assert kvs._performer_name(site, html_text) == expected
 
 
-def test_manifest_version_matches_files():
+def test_manifest_content_hash_matches_files():
     root = Path(__file__).parents[1]
     manifest = (root / "manifest").read_text(encoding="utf-8")
     files = [
@@ -539,7 +539,7 @@ def test_manifest_version_matches_files():
     for name in files:
         digest.update((root / name).read_bytes())
 
-    assert "version: " + digest.hexdigest()[:8] in manifest
+    assert "content_hash: " + digest.hexdigest() in manifest
     for name in files:
         assert "- " + name in manifest
 

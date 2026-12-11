@@ -4,7 +4,7 @@
 #
 # yt-dlp plugins are merged into one
 # <yt-dlp plugin dir>/xscrape/yt_dlp_plugins package by
-# tools/install_ytdlp_plugins.py, which also removes the per-site plugin
+# install_ytdlp_plugins.py, which also removes the per-site plugin
 # directories left by earlier installs.
 #
 # Each package installs its <site>.yml; any other installed YAML variant is
@@ -39,8 +39,8 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Local-only settings (proxy, plugin paths). Optional.
-# shellcheck source=tools/local_env.sh
-. "$ROOT/tools/local_env.sh"
+# shellcheck source=builder/local_env.sh
+. "$ROOT/builder/local_env.sh"
 load_local_env "$ROOT/.env.dev"
 
 PACKAGES="$ROOT/scrapers"
@@ -250,7 +250,7 @@ done
 # package's extractors into one xscrape/yt_dlp_plugins package instead of one
 # directory per site; the installer also prunes the per-site directories left
 # by earlier versions of this script.
-if ! python3 "$ROOT/tools/install_ytdlp_plugins.py" \
+if ! python3 "$ROOT/install_ytdlp_plugins.py" \
     --target "$YTDLP_PLUGIN_DIR" --no-user; then
   echo "yt-dlp: plugin install failed (see above)" >&2
 fi

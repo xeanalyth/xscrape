@@ -30,7 +30,7 @@ uses a local extractor for downloads.
 
 Targets are resolved in this order:
 
-1. An explicit override in `tools/live_targets.toml`.
+1. An explicit override in `builder/live_targets.toml`.
 2. A real URL from the Stash library whose URL matches the package's manifest
    patterns (`scene_urls`, `performer_urls`, `group_urls`). This is preferred
    because it reflects what is actually in the library.
@@ -47,7 +47,7 @@ schedule, so those actions are exercised alongside URL scraping.
 
 Some packages cannot be discovered reliably from the library (Cloudflare
 sites, redirect wrappers, sites not present in Stash). Those have curated
-fallbacks in `tools/live_targets.toml`.
+fallbacks in `builder/live_targets.toml`.
 
 ## Cadence and load
 
@@ -59,7 +59,7 @@ fallbacks in `tools/live_targets.toml`.
   otherwise the proxy in the local yt-dlp config. Stash scrapers inherit Stash's
   own proxy environment. The Stash GraphQL endpoint is always local and bypasses
   the proxy. Packages marked `ytdlp_direct = true` in
-  `tools/live_targets.toml` bypass the proxy because the shared egress is
+  `builder/live_targets.toml` bypass the proxy because the shared egress is
   blocked for that site (currently PornDoe and AlohaTube).
 - **Read-only:** the harness never writes to Stash. It only calls the scrape
   queries.
@@ -67,13 +67,13 @@ fallbacks in `tools/live_targets.toml`.
 The daily run is started by:
 
 ```sh
-tools/daily_plugin_tests.sh
+builder/daily_plugin_tests.sh
 ```
 
 Cron entry:
 
 ```cron
-17 4 * * * /home/jared/xscrape/tools/daily_plugin_tests.sh
+17 4 * * * <repo>/builder/daily_plugin_tests.sh
 ```
 
 The wrapper takes a `flock` so a manual run and the cron run cannot overlap.
@@ -102,7 +102,7 @@ logs/live-tests/latest -> <latest run>
   extractor, missing unit tests),
 - a per-package Stash/yt-dlp result table.
 
-`tools/live_targets.toml` can mark `known_issue_stash` or
+`builder/live_targets.toml` can mark `known_issue_stash` or
 `known_issue_ytdlp` for a package. The test still runs; a failure becomes a
 `known` result with the configured reason, so a permanent site limitation does
 not keep the daily job red. If a known issue starts passing, it is reported as
@@ -122,14 +122,14 @@ When a daily test fails, classify it before changing code:
 | yt-dlp `Unsupported URL` after a redirect | extractor delegates to a host with no matching extractor | add delegation/host support |
 | `403`, `Just a moment...`, age-verification | Cloudflare/geo/age gate | use impersonation/cookies or document the limitation |
 | `503` tunnel failure | proxy egress or host block | retry; consider a direct-site exception only if documented |
-| `no target` | manifest URL patterns do not match any library scene and no fallback exists | add a `tools/live_targets.toml` entry |
+| `no target` | manifest URL patterns do not match any library scene and no fallback exists | add a `builder/live_targets.toml` entry |
 | `known` | permanent site/egress limitation documented in the override | fix the limitation, or keep it as a known issue and review periodically |
 | `scraper not installed` | package manifest id is not an installed scraper id | fix the mapping or install the missing package |
 | duplicate community scraper | a community YAML shares the filename/name with the local package and shadows it | move the community copy outside the scrapers tree and reload |
 
 ## Maintenance
 
-- Add a `[packages.<id>]` block to `tools/live_targets.toml` when a package has
+- Add a `[packages.<id>]` block to `builder/live_targets.toml` when a package has
   no reliable library target.
 - When a target dies permanently, replace the override with a fresh real URL.
 - When a site changes URL shape, update the manifest patterns and the package
@@ -138,7 +138,7 @@ When a daily test fails, classify it before changing code:
 
   ```sh
   python -m pytest -q
-  python tools/build_release.py --all --dry-run --output /tmp/xscrape-dist
+  python builder/build_release.py --all --dry-run --output /tmp/xscrape-dist
   ```
 
 - Review `logs/live-tests/latest/summary.md` weekly and turn repeated failures

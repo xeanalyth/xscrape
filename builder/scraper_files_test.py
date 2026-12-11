@@ -6,7 +6,7 @@ Stash's file/fragment scraping.  It does not create or update scenes.
 
 Example:
 
-    python3 tools/scraper_files_test.py \
+    python3 builder/scraper_files_test.py \
       --collection --concurrency 6 --timeout 45 \
       "/data/media/Adult/2026/2026/Some File.mp4" ...
 """
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 LOG_DIR = Path(os.environ.get("SCRAPER_LOG_DIR", ROOT / "logs")) / "tests"
-EXCLUDE_DIRS = {"logs", "tools", ".community-backup"}
+EXCLUDE_DIRS = {"logs", "builder", ".local", ".community-backup"}
 
 GRAPHQL_QUERY = """
 query($id: ID!, $input: ScrapeSingleSceneInput!) {
