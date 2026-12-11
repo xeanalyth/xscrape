@@ -51,8 +51,8 @@ Performers: name, URL, image, aliases, gender, country and a details summary
   colour fields. These are intentionally left empty rather than guessed.
 - The scene "details" text is usually the same as the title because XVideos does
   not publish a separate description for most videos.
-- `xvideos.red` is listed as an accepted host for URL matching, but premium
-  content may require a subscription; only public metadata is scraped.
+- `xvideos.red` is a paid premium site. Its URL shape is accepted for matching,
+  but the content is member-gated and is not live-tested or downloadable.
 
 ## Standalone CLI
 
@@ -103,9 +103,8 @@ file-name handling, every Stash action and the existing yt-dlp plugin suite.
   back between JSON-LD, Open Graph and visible rows.
 - Numeric legacy ids are handled, but XVideos may redirect some old numeric
   ids to a verification page rather than the original scene.
-- `xvideos.red` premium pages are matched by the yt-dlp extractor. Without RED
-  member cookies the player returns HTTP 403, and that membership message is
-  passed back to the caller instead of a generic unsupported/no-formats error.
+- `xvideos.red` is a paid premium site and is not supported for download or
+  live testing. Use the free xvideos.com URL for the same scene when one exists.
 - Search relevance is controlled by XVideos; filename searches use exact, then
   prefix, then first-result matching.
 - XVideos is an adult site (18+). Respect its terms of service and avoid
