@@ -65,6 +65,32 @@ def test_clean_title():
     assert iafd.clean_title("Swingers Party 14 (2010).mp4") == "Swingers Party 14"
 
 
+def test_embed_image_returns_data_uri(monkeypatch):
+    monkeypatch.setattr(
+        iafd, "http_bytes",
+        lambda url, **kwargs: b"\xff\xd8\xff\xe0fake-jpeg")
+    value = iafd.embed_image("https://www.iafd.com/graphics/headshots/x.jpg")
+    assert value.startswith("data:image/jpeg;base64,")
+
+
+def test_embed_image_falls_back_to_url(monkeypatch):
+    def fail(url, **kwargs):
+        raise iafd.ScraperError("blocked")
+
+    monkeypatch.setattr(iafd, "http_bytes", fail)
+    url = "https://www.iafd.com/graphics/headshots/x.jpg"
+    assert iafd.embed_image(url) == url
+
+
+def test_fetch_performer_embeds_image(monkeypatch):
+    monkeypatch.setattr(
+        iafd, "http_text", lambda url, proxy=None: fixture("person.html"))
+    monkeypatch.setattr(
+        iafd, "embed_image", lambda url: "data:image/jpeg;base64," + url)
+    performer = iafd.fetch_performer(PERSON_URL)
+    assert performer["image"].startswith("data:image/jpeg;base64,")
+
+
 def test_parse_search_titles():
     html_text = (
         '<table><tr><td><a href="https://www.iafd.com/title.rme/id=abc">'

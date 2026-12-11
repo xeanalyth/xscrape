@@ -17,9 +17,11 @@ Proxy support: ``IAFD_PROXY`` (or ``--proxy``), then the standard
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as _dt
 import html as _html
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -197,6 +199,82 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         if proxy.lower().startswith("socks"):
             raise ScraperError("curl is required for SOCKS proxies")
     return _urllib_text(url, proxy)
+
+
+def _curl_bytes(url: str, proxy: str) -> bytes:
+    cmd = ["curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
+           "-A", USER_AGENT,
+           "-H", "Accept: image/*,*/*;q=0.8", url]
+    try:
+        proc = subprocess.run(cmd, capture_output=True)
+    except FileNotFoundError as exc:  # pragma: no cover
+        raise ScraperError("curl is required when a proxy is configured") from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.decode("utf-8", "replace").strip()
+        raise ScraperError(
+            f"Request failed for {url}: {detail or proc.returncode}")
+    return proc.stdout
+
+
+def _urllib_bytes(url: str, proxy: Optional[str]) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "image/*,*/*;q=0.8",
+    })
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+        open_request = opener.open
+    else:
+        open_request = urllib.request.urlopen
+    try:
+        with open_request(request, timeout=TIMEOUT) as response:
+            return response.read()
+    except urllib.error.HTTPError as exc:
+        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+    except urllib.error.URLError as exc:
+        raise ScraperError(
+            f"Request failed for {url}: {exc.reason}. Set IAFD_PROXY, "
+            "HTTPS_PROXY or HTTP_PROXY if the site is blocked.") from exc
+
+
+def http_bytes(url: str, proxy: Optional[str] = None) -> bytes:
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit:
+        host = urllib.parse.urlsplit(url).hostname
+        if host and urllib.request.proxy_bypass(host):
+            proxy = None
+    if proxy:
+        if shutil.which("curl"):
+            return _curl_bytes(url, proxy)
+        if proxy.lower().startswith("socks"):
+            raise ScraperError("curl is required for SOCKS proxies")
+    return _urllib_bytes(url, proxy)
+
+
+def _image_mime(body: bytes, url: str) -> str:
+    if body.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if body.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+        return "image/webp"
+    return mimetypes.guess_type(url)[0] or "image/jpeg"
+
+
+def embed_image(url: str) -> str:
+    """Return a data URI so Stash does not refetch the image with a blocked UA."""
+    if not url or url.startswith("data:"):
+        return url
+    try:
+        body = http_bytes(url)
+    except ScraperError:
+        return url
+    if not body:
+        return url
+    mime = _image_mime(body, url)
+    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
 
 
 def _clean_text(value: Any) -> str:
@@ -457,7 +535,10 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
         raise ScraperError("Performer URL is empty")
     if not PERSON_RE.search(text):
         raise ScraperError(f"Not an IAFD performer URL: {value!r}")
-    return parse_performer(http_text(text), text)
+    fragment = parse_performer(http_text(text), text)
+    if fragment.get("image"):
+        fragment["image"] = embed_image(fragment["image"])
+    return fragment
 
 
 def search_html(query: str) -> str:

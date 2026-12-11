@@ -426,7 +426,11 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action in {"groupByURL", "groupByFragment"}:
-        return group_fragment(fetch_movie(payload.get("url", "")))
+        fragment = group_fragment(fetch_movie(payload.get("url", "")))
+        for key in ("front_image", "back_image"):
+            if fragment.get(key):
+                fragment[key] = embed_image(fragment[key])
+        return fragment
     if action == "performerByURL":
         return fetch_performer(payload.get("url", ""))
     if action == "performerByFragment":

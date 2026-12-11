@@ -59,6 +59,16 @@ def test_embed_image_returns_data_uri(monkeypatch):
     assert value.startswith("data:image/jpeg;base64,")
 
 
+def test_group_action_embeds_cover_images(monkeypatch):
+    movie = json.loads(fixture("movie.json"))["data"]
+    monkeypatch.setattr(afi, "fetch_movie", lambda value: movie)
+    monkeypatch.setattr(
+        afi, "embed_image", lambda url: "data:image/jpeg;base64," + url)
+    group = afi.stash_action("groupByURL", {"url": MOVIE_URL})
+    assert group["front_image"].startswith("data:image/jpeg;base64,")
+    assert group["back_image"].startswith("data:image/jpeg;base64,")
+
+
 def test_embed_image_falls_back_to_url(monkeypatch):
     def fail(url, **kwargs):
         raise afi.ScraperError("blocked")
