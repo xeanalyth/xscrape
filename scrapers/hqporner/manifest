@@ -8,9 +8,9 @@ metadata:
   - hqporner.com/hdporn/
 # First 8 characters of SHA-256(hqporner.yml + hqporner_scraper.py), so script
 # changes also bump the package version.
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 0a50e59cf6492fb25dbe9d906517b4c9765ea50ac06876335dc0888dd71404f6
+version: "20261211.105214"
+date: "2026-12-11 10:52:14"
+content_hash: de8092ae3e19443820e2fb0488f081a774c65e3483ef9e9ad4e54b2c129c5c67
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 SCRAPER = Path(__file__).parents[1] / "yousex_scraper.py"
@@ -85,3 +86,55 @@ def test_http_text_uses_standard_proxy(monkeypatch):
     monkeypatch.setattr(yx, "_curl_text", fake_curl)
     assert yx.http_text(SCENE_URL) == "<html></html>"
     assert captured["proxy"] == "http://standard-proxy:3128"
+
+
+class _SolverResponse:
+    def __init__(self, body):
+        self._body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return self._body
+
+
+def _capture_solver_payload(monkeypatch, module, proxy):
+    captured = {}
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            captured.update(json.loads(request.data.decode("utf-8")))
+            return _SolverResponse(
+                b'{"status": "ok", "solution": {"response": "<html/>"}}')
+
+    monkeypatch.setattr(module, "FLARESOLVERR_URL", "http://solver:8191/v1")
+    monkeypatch.setattr(module, "_proxy", lambda: proxy)
+    monkeypatch.setattr(module, "_bypass_proxy", lambda url: False)
+    monkeypatch.setattr(
+        module.urllib.request, "build_opener", lambda *a, **k: _Opener())
+    return captured
+
+
+def test_flaresolverr_payload_forwards_proxy(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, yx, "http://user:p%40ss@proxy.example:3128")
+
+    assert yx._flaresolverr_text(SCENE_URL) == "<html/>"
+    assert captured["proxy"] == {
+        "url": "http://proxy.example:3128",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, yx, "http://proxy.example:3128")
+    monkeypatch.setattr(yx, "_bypass_proxy", lambda url: True)
+
+    assert yx._flaresolverr_text(SCENE_URL) == "<html/>"
+    assert "proxy" not in captured

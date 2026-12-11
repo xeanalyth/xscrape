@@ -76,7 +76,8 @@ Proxy order: `--proxy`, `YOUSEX_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY` (upper or lower case). `NO_PROXY` is honoured for environment
 proxies. `curl` handles HTTP(S) and SOCKS proxies.
 
-FlareSolverr is always contacted without the external proxy.
+FlareSolverr is always contacted without the external proxy, but the
+configured proxy is forwarded to its browser.
 
 ## Tests
 

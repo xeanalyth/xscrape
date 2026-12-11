@@ -53,6 +53,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.flaresolverr import solver_proxy_config as _solver_proxy_config
 
 BASE = "https://www.boyfriend.tv"
 USER_AGENT = (
@@ -250,22 +251,6 @@ def _direct_text(url: str, proxy: Optional[str],
         if text is None:
             text = _urllib_text(url, proxy, referer)
     return text
-
-
-def _solver_proxy_config(proxy: Optional[str]) -> Optional[Dict[str, str]]:
-    if not proxy:
-        return None
-    parts = urllib.parse.urlsplit(proxy)
-    if not parts.hostname:
-        return None
-    host = parts.hostname
-    if parts.port:
-        host = f"{host}:{parts.port}"
-    config: Dict[str, str] = {"url": f"{parts.scheme or 'http'}://{host}"}
-    if parts.username:
-        config["username"] = urllib.parse.unquote(parts.username)
-        config["password"] = urllib.parse.unquote(parts.password or "")
-    return config
 
 
 def _flaresolverr_payload(url: str, proxy: Optional[str]) -> Dict[str, Any]:

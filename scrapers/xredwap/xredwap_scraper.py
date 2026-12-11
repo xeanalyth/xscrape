@@ -41,6 +41,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import apply_solver_proxy
 
 BASE = "https://xredwap.com"
 USER_AGENT = (
@@ -157,15 +158,23 @@ def _looks_like_challenge(text: str) -> bool:
     )
 
 
-def _flaresolverr_text(url: str) -> Optional[str]:
-    """Fetch *url* through FlareSolverr, or return None when unavailable."""
+def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
+    """Fetch *url* through FlareSolverr, or return None when unavailable.
+
+    The solver's browser does not inherit the proxy environment, so the
+    resolved proxy is forwarded in the payload.  The solver API itself is
+    always called directly.
+    """
     if not FLARESOLVERR_URL:
         return None
-    payload = json.dumps({
+    proxy = proxy or _proxy()
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    payload = json.dumps(apply_solver_proxy({
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }).encode("utf-8")
+    }, proxy)).encode("utf-8")
     request = urllib.request.Request(
         FLARESOLVERR_URL, data=payload,
         headers={"Content-Type": "application/json"})

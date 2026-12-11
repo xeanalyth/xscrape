@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 SCRAPER = Path(__file__).parents[1] / "xredwap_scraper.py"
@@ -128,3 +129,52 @@ def test_http_text_tries_flaresolverr_on_connection_failure_when_explicit(
 
     assert xr.http_text("https://xredwap.com/xvid/video/id/slug") == (
         "<html>solved</html>")
+
+
+def _capture_solver_payload(monkeypatch, module, proxy):
+    captured = {}
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"status": "ok", "solution": {"response": "<html/>"}}'
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            captured.update(json.loads(request.data.decode("utf-8")))
+            return _Response()
+
+    monkeypatch.setattr(module, "FLARESOLVERR_URL", "http://solver:8191/v1")
+    monkeypatch.setattr(module, "_proxy", lambda: proxy)
+    monkeypatch.setattr(module, "_bypass_proxy", lambda url: False)
+    monkeypatch.setattr(
+        module.urllib.request, "build_opener", lambda *a, **k: _Opener())
+    return captured
+
+
+def test_flaresolverr_payload_forwards_proxy(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, xr, "socks5h://user:p%40ss@proxy.example:1080")
+
+    assert xr._flaresolverr_text("https://xredwap.com/xvid/video/id/slug") == (
+        "<html/>")
+    assert captured["proxy"] == {
+        "url": "socks5://proxy.example:1080",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, xr, "http://proxy.example:3128")
+    monkeypatch.setattr(xr, "_bypass_proxy", lambda url: True)
+
+    assert xr._flaresolverr_text("https://xredwap.com/xvid/video/id/slug") == (
+        "<html/>")
+    assert "proxy" not in captured

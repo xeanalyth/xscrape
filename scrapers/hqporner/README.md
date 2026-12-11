@@ -25,8 +25,9 @@ container. The local downloader runs on the host, so set `FLARESOLVERR_URL` to a
 host-reachable address (for example `http://10.10.8.9:8191/v1`) in its service
 environment.
 
-FlareSolverr is local and is always contacted without the external proxy. Its
-challenge solves are not always reliable: repeated HQPorner requests have
+FlareSolverr is local and is always contacted without the external proxy, but
+the configured proxy is forwarded to its browser so challenge solves use the
+same egress as direct requests. Its challenge solves are not always reliable: repeated HQPorner requests have
 timed out after 60-120 seconds until FlareSolverr is restarted. The Stash
 scraper caps its request at 45 seconds to stay inside Stash's 60-second
 scraper timeout; the yt-dlp plugin allows 120 seconds.

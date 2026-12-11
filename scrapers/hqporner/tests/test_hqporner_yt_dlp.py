@@ -138,3 +138,51 @@ def test_no_formats_raises(monkeypatch):
     with pytest.raises(
             plugin.ExtractorError, match="No downloadable video files"):
         ie._real_extract(VIDEO_URL)
+
+
+def test_flaresolverr_page_forwards_proxy(monkeypatch):
+    import json
+
+    captured = {}
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"status": "ok", "solution": {"response": "<html/>"}}'
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            captured.update(json.loads(request.data.decode("utf-8")))
+            return _Response()
+
+    monkeypatch.setattr(
+        plugin.urllib.request, "build_opener", lambda *a, **k: _Opener())
+
+    assert plugin._flaresolverr_page(
+        VIDEO_URL, "http://user:p%40ss@proxy.example:3128") == "<html/>"
+    assert captured["proxy"] == {
+        "url": "http://proxy.example:3128",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_solver_proxy_prefers_yt_dlp_option(monkeypatch):
+    ie = plugin.HQPornerIE(YoutubeDL({
+        "quiet": True, "no_warnings": True, "proxy": "http://option:3128"}))
+    monkeypatch.setenv("HQPORNER_PROXY", "http://env:3128")
+
+    assert ie._solver_proxy() == "http://option:3128"
+
+
+def test_solver_proxy_falls_back_to_env(monkeypatch):
+    ie = plugin.HQPornerIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    monkeypatch.delenv("HQPORNER_PROXY", raising=False)
+    monkeypatch.setenv("HTTPS_PROXY", "http://env:3128")
+
+    assert ie._solver_proxy() == "http://env:3128"

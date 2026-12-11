@@ -41,6 +41,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.flaresolverr import apply_solver_proxy
 
 try:
     from lxml import html as lxml_html
@@ -181,14 +182,17 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
     return body.decode("utf-8", "replace")
 
 
-def _flaresolverr_text(url: str) -> Optional[str]:
+def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     if not FLARESOLVERR_URL:
         return None
-    payload = json.dumps({
+    proxy = proxy or _proxy()
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    payload = json.dumps(apply_solver_proxy({
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }).encode()
+    }, proxy)).encode()
     request = urllib.request.Request(
         FLARESOLVERR_URL, data=payload,
         headers={"Content-Type": "application/json"})

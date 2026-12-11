@@ -19,7 +19,7 @@ when available to return real cards.
 Proxy support follows the environment Stash runs in: ``YOUSEX_PROXY`` (or
 ``--proxy``) overrides, then the standard ``HTTPS_PROXY``/``HTTP_PROXY``/
 ``ALL_PROXY`` variables (upper or lower case). FlareSolverr is always contacted
-without the proxy.
+without the proxy, but the configured proxy is forwarded to its browser.
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import apply_solver_proxy
 
 BASE = "https://yousex.me"
 USER_AGENT = (
@@ -179,15 +180,23 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     return _urllib_text(url, None)
 
 
-def _flaresolverr_text(url: str) -> Optional[str]:
-    """Fetch *url* through FlareSolverr, or return None when unavailable."""
+def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
+    """Fetch *url* through FlareSolverr, or return None when unavailable.
+
+    FlareSolverr's browser ignores the proxy environment, so the scraper's
+    proxy is forwarded in the payload.  The FlareSolverr API call itself never
+    goes through the proxy.
+    """
     if not FLARESOLVERR_URL:
         return None
-    payload = json.dumps({
+    proxy = proxy or _proxy()
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    payload = json.dumps(apply_solver_proxy({
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }).encode("utf-8")
+    }, proxy)).encode("utf-8")
     request = urllib.request.Request(
         FLARESOLVERR_URL, data=payload,
         headers={"Content-Type": "application/json"})

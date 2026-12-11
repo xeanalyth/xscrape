@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-11
 
+- **FlareSolverr uses the proxy.** Solver-backed scrapers and yt-dlp
+  extractors (BoyFriendTV, HQPorner, Rule34Video, YouSex, xRedWap) now forward
+  the configured proxy to FlareSolverr's browser, so challenge solves use the
+  same egress as direct requests instead of the Stash host's own IP. The
+  FlareSolverr API call itself still bypasses the proxy, and `NO_PROXY` hosts
+  are solved directly.
 - **Installer dependency repair.** `install.sh --install-deps` now installs
   every runtime module the container's Python is missing instead of only
   `curl_cffi`, so a base image without `PyYAML` no longer reports

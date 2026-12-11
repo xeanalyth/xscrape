@@ -105,17 +105,44 @@ def _format_height(label):
     return int_or_none(match.group(1)) if match else None
 
 
-def _flaresolverr_page(url):
-    """Return *url* through FlareSolverr, or None when it is unavailable."""
+def _solver_proxy_config(proxy):
+    """Translate a proxy URL into a FlareSolverr ``proxy`` payload block."""
+    text = str(proxy or "").strip()
+    if not text:
+        return None
+    parts = urllib.parse.urlsplit(text)
+    if not parts.hostname:
+        return None
+    scheme = (parts.scheme or "http").casefold()
+    scheme = {"socks5h": "socks5", "socks4a": "socks4"}.get(scheme, scheme)
+    host = parts.hostname
+    if parts.port:
+        host = "%s:%d" % (host, parts.port)
+    config = {"url": "%s://%s" % (scheme, host)}
+    if parts.username:
+        config["username"] = urllib.parse.unquote(parts.username)
+        config["password"] = urllib.parse.unquote(parts.password or "")
+    return config
+
+
+def _flaresolverr_page(url, proxy=None):
+    """Return *url* through FlareSolverr, or None when it is unavailable.
+
+    The solver's browser does not inherit yt-dlp's proxy, so it is forwarded in
+    the payload; the solver API itself is called directly.
+    """
     if not FLARESOLVERR_URL:
         return None
-    payload = json.dumps({
+    payload = {
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }).encode("utf-8")
+    }
+    solver_proxy = _solver_proxy_config(proxy)
+    if solver_proxy:
+        payload["proxy"] = solver_proxy
     request = urllib.request.Request(
-        FLARESOLVERR_URL, data=payload,
+        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"})
     # FlareSolverr is a local service; do not route it through yt-dlp's proxy.
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -265,6 +292,17 @@ class HQPornerIE(InfoExtractor):
                 names.append(name)
         return names
 
+    def _solver_proxy(self):
+        proxy = self.get_param("proxy")
+        if proxy:
+            return proxy
+        for name in ("HQPORNER_PROXY", "HTTPS_PROXY", "https_proxy",
+                     "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
+            value = os.environ.get(name)
+            if value and value.strip():
+                return value.strip()
+        return None
+
     def _real_extract(self, url):
         mobj = self._match_valid_url(url)
         video_id = mobj.group("id")
@@ -274,7 +312,7 @@ class HQPornerIE(InfoExtractor):
                 url, video_id, note="Downloading video page",
                 headers={"User-Agent": _USER_AGENT})
         except Exception:
-            webpage = _flaresolverr_page(url)
+            webpage = _flaresolverr_page(url, self._solver_proxy())
             if not webpage:
                 raise
 

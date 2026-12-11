@@ -173,3 +173,51 @@ def test_stash_scene_by_url(monkeypatch, capsys):
     assert rule34video.main(["--stash", "sceneByURL"]) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["title"] == "Test Scene"
+
+
+def _capture_solver_payload(monkeypatch, module, proxy):
+    captured = {}
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return (b'{"status": "ok", "solution": {"status": 200, '
+                    b'"response": "<html/>", "cookies": []}}')
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            captured.update(json.loads(request.data.decode("utf-8")))
+            return _Response()
+
+    monkeypatch.setattr(module, "FLARESOLVERR_URL", "http://solver:8191/v1")
+    monkeypatch.setattr(module, "_proxy", lambda: proxy)
+    monkeypatch.setattr(module, "_bypass_proxy", lambda url: False)
+    monkeypatch.setattr(
+        module.urllib.request, "build_opener", lambda *a, **k: _Opener())
+    return captured
+
+
+def test_flaresolverr_payload_forwards_proxy(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, rule34video, "http://user:p%40ss@proxy.example:3128")
+
+    assert rule34video._flaresolverr_text(SCENE_URL) == "<html/>"
+    assert captured["proxy"] == {
+        "url": "http://proxy.example:3128",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
+    captured = _capture_solver_payload(
+        monkeypatch, rule34video, "http://proxy.example:3128")
+    monkeypatch.setattr(rule34video, "_bypass_proxy", lambda url: True)
+
+    assert rule34video._flaresolverr_text(SCENE_URL) == "<html/>"
+    assert "proxy" not in captured
