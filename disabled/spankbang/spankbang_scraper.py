@@ -96,7 +96,7 @@ MIRROR_HOSTS = (
 CLOUDFLARE_ERROR = (
     "SpankBang is protected by Cloudflare and did not return the page. "
     "This scraper uses curl_cffi TLS impersonation and, when configured, a "
-    "FlareSolverr fallback (set SPANKBANG_FLARESOLVER_URL). Install curl_cffi "
+    "FlareSolverr fallback (set SPANKBANG_FLARESOLVERR_URL). Install curl_cffi "
     "in the Python that Stash uses (pip install curl_cffi). "
     "Set SPANKBANG_IMPERSONATE if you need a different curl_cffi target."
 )

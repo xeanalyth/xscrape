@@ -129,9 +129,7 @@ Generated from the packages and manifests in this repository.
 
 ## Network requirements
 
-- **FlareSolverr:** only the disabled SpankBang package uses it, as an
-  optional fallback when configured with `SPANKBANG_FLARESOLVERR_URL` /
-  `FLARESOLVERR_URL`.
+- **FlareSolverr:** optional fallback in BoyFriendTV, HQPorner, Rule34Video, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; the disabled SpankBang package also supports it.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.

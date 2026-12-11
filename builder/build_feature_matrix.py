@@ -121,6 +121,22 @@ def row(name: str, data: Dict[str, Any]) -> str:
     return "| " + " | ".join(fields) + " |"
 
 
+def flaresolverr_names() -> List[str]:
+    """Packages whose runtime code references FlareSolverr."""
+    names: List[str] = []
+    for directory in sorted(PACKAGES.iterdir()):
+        if not directory.is_dir() or directory.name.startswith((".", "_")):
+            continue
+        if directory.name in SKIP or not (directory / "manifest").exists():
+            continue
+        if any("FLARESOLVERR" in path.read_text(
+                encoding="utf-8", errors="ignore").upper()
+               for path in directory.rglob("*.py")):
+            manifest = parse_manifest(directory)
+            names.append(str(manifest.get("name") or directory.name))
+    return names
+
+
 def main(check: bool = False) -> int:
     rows: List[Tuple[str, Dict[str, Any]]] = []
     disabled_rows: List[Tuple[str, Dict[str, Any]]] = []
@@ -173,9 +189,11 @@ def main(check: bool = False) -> int:
         "",
         "## Network requirements",
         "",
-        "- **FlareSolverr:** only the disabled SpankBang package uses it, as an",
-        "  optional fallback when configured with `SPANKBANG_FLARESOLVERR_URL` /",
-        "  `FLARESOLVERR_URL`.",
+        "- **FlareSolverr:** optional fallback in " +
+        ", ".join(flaresolverr_names()) +
+        ". Configure it with the package-specific variable "
+        "(for example `HQPORNER_FLARESOLVERR_URL`) or the shared "
+        "`FLARESOLVERR_URL`; the disabled SpankBang package also supports it.",
         "- **TLS impersonation (`curl_cffi`):** noted per package above. Stash",
         "  scripts use it when available and fall back to stdlib/system `curl`;",
         "  yt-dlp plugins use the host yt-dlp impersonation support.",
