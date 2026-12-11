@@ -10,11 +10,11 @@ import ast
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+PACKAGES = Path(__file__).resolve().parents[2]
 
 
 def _packages():
-    for manifest in sorted(ROOT.glob("*/manifest")):
+    for manifest in sorted(PACKAGES.glob("*/manifest")):
         name = manifest.parent.name
         if name.endswith("-legacy"):
             continue
@@ -48,7 +48,7 @@ def _module_names(tree):
 
 
 def _resolve_family(name):
-    return ROOT / ("_" + name) / (name + ".py")
+    return PACKAGES / ("_" + name) / (name + ".py")
 
 
 def _script_files():

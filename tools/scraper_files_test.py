@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 LOG_DIR = Path(os.environ.get("SCRAPER_LOG_DIR", ROOT / "logs")) / "tests"
 EXCLUDE_DIRS = {"logs", "tools", ".community-backup"}
@@ -70,7 +71,7 @@ def list_scene_scrapers(url: str) -> List[Dict[str, str]]:
 
 def collection_ids(include_legacy: bool = False) -> set[str]:
     ids = set()
-    for path in ROOT.iterdir():
+    for path in PACKAGES.iterdir():
         if not path.is_dir() or path.name in EXCLUDE_DIRS:
             continue
         if path.name.startswith("."):

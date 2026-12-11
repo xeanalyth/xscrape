@@ -25,7 +25,8 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "_xscrape_shared"))
+PACKAGES = ROOT / "scrapers"
+sys.path.insert(0, str(PACKAGES / "_xscrape_shared"))
 
 from xscrape_common.cookies import CookieStore, store_dir  # noqa: E402
 

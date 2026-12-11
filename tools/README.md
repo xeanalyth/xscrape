@@ -80,6 +80,15 @@ extractor:
 python3 tools/build_feature_matrix.py
 ```
 
+Build the Pages source-index artifact locally:
+
+```sh
+./build_site.sh _site
+```
+
+This writes `_site/main/index.yml` with relative package paths and zips, plus a
+legacy `_site/index.yml` with absolute paths for the previous source URL.
+
 ## Daily live plugin tests
 
 `live_plugin_tests.py` exercises every package against real sites: the

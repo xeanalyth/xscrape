@@ -31,6 +31,7 @@ except ImportError:  # pragma: no cover - build environment
     yaml = None
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 CONFIG_PATH = ROOT / "tools" / "packages.toml"
 DIST = ROOT / "dist"
 LICENSE_PATH = ROOT / "LICENSE"
@@ -110,7 +111,7 @@ def excluded(directory: str, pid: str, config: Dict[str, Any]) -> bool:
 def discover_packages(config: Dict[str, Any]) -> Dict[str, Package]:
     packages: Dict[str, Package] = {}
     version_errors: List[str] = []
-    for directory in sorted(ROOT.iterdir()):
+    for directory in sorted(PACKAGES.iterdir()):
         if not directory.is_dir() or directory.name.startswith("."):
             continue
         if not (directory / "manifest").is_file():
@@ -233,17 +234,22 @@ def release_url(config: Dict[str, Any], pkg: Package,
 
 def catalog_entry(config: Dict[str, Any], pkg: Package,
                   zip_path: Path, local: bool = False,
-                  release_tag: str = "") -> Dict[str, Any]:
+                  release_tag: str = "",
+                  path_override: Optional[str] = None) -> Dict[str, Any]:
     manifest = pkg.manifest
     metadata = manifest.get("metadata") or {}
+    if path_override is not None:
+        package_path = path_override
+    else:
+        package_path = (
+            f"packages/{zip_path.name}" if local
+            else release_url(config, pkg, release_tag))
     entry: Dict[str, Any] = {
         "id": pkg.pid,
         "name": pkg.name,
         "version": pkg.version,
         "date": manifest.get("date") or "",
-        "path": (
-            f"packages/{zip_path.name}" if local
-            else release_url(config, pkg, release_tag)),
+        "path": package_path,
         "sha256": sha256_file(zip_path),
         "requires": pkg.requires,
         "metadata": metadata,
@@ -269,12 +275,19 @@ def changed_packages(from_rev: str, packages: Dict[str, Package]) -> set[str]:
         cwd=ROOT, capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise BuildError(f"git diff failed: {result.stderr.strip()}")
-    dirs = {line.split("/", 1)[0] for line in result.stdout.splitlines()
-            if line.strip()}
+    dirs = set()
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("/")
+        if parts[0] == PACKAGES.name and len(parts) > 1:
+            dirs.add(parts[1])
+        else:
+            dirs.add(parts[0])
     selected = {
         pid for pid, pkg in packages.items() if pkg.directory.name in dirs
     }
-    if dirs & {"xscrape_common", "tools", "LICENSE"} or any(
+    if dirs & {"tools", "LICENSE"} or any(
             name.startswith("_xscrape") for name in dirs):
         return set(packages)
     return selected
@@ -291,6 +304,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="Regenerate catalog/index without rebuilding zips")
     parser.add_argument("--local", action="store_true",
                         help="Use relative package paths in index/catalog")
+    parser.add_argument("--site", action="store_true",
+                        help="Build a GitHub Pages site: flat zips and a "
+                             "relative index.yml under <output>/main, plus a "
+                             "legacy <output>/index.yml with absolute paths")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check", action="store_true",
                         help="Validate manifests and versions without building")
@@ -322,7 +339,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         raise BuildError(f"unknown package id(s): {', '.join(sorted(unknown))}")
 
     output = Path(args.output)
-    package_dir = output / "packages"
+    package_dir = output / ("main" if args.site else "packages")
     catalog: Dict[str, Any] = {}
     existing_catalog_path = output / "catalog.json"
     if existing_catalog_path.is_file():
@@ -348,6 +365,45 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"built {shown}")
 
     if args.dry_run:
+        return 0
+
+    if args.site:
+        site_catalog: Dict[str, Any] = {}
+        for pid, pkg in sorted(packages.items()):
+            wanted = package_dir / pkg.zip_name
+            if wanted.is_file():
+                zip_path = wanted
+            elif pid in selected and not args.index_only:
+                zip_path = build_zip(pkg, config, package_dir)
+                shown = (zip_path.relative_to(ROOT)
+                         if zip_path.is_relative_to(ROOT) else zip_path)
+                print(f"built {shown}")
+            else:
+                raise BuildError(f"no zip built for {pid}")
+            site_catalog[pid] = catalog_entry(
+                config, pkg, zip_path, path_override=pkg.zip_name)
+
+        output.mkdir(parents=True, exist_ok=True)
+        package_dir.mkdir(parents=True, exist_ok=True)
+        (package_dir / "catalog.json").write_text(
+            json.dumps(site_catalog, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8")
+        write_index(site_catalog, package_dir / "index.yml")
+
+        pages_url = str(
+            release_config.get("pages_url") or "").rstrip("/")
+        if pages_url:
+            legacy: Dict[str, Any] = {}
+            for pid, entry in site_catalog.items():
+                copy = dict(entry)
+                copy["path"] = f"{pages_url}/main/{pid}.zip"
+                legacy[pid] = copy
+            write_index(legacy, output / "index.yml")
+            print(f"wrote {output / 'index.yml'} (legacy absolute paths)")
+
+        print(f"wrote {package_dir / 'catalog.json'}")
+        print(f"wrote {package_dir / 'index.yml'} "
+              f"({len(site_catalog)} packages)")
         return 0
 
     # Build the catalog from the current zips, retaining entries for packages

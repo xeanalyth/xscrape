@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 DEFAULT_GETDOWN = Path.home() / "getdown" / "plugins"
 DEFAULT_USER = Path.home() / ".config" / "yt-dlp" / "plugins"
 GETDOWN_RELOAD_URL = "http://127.0.0.1:7093/api/reload-plugins"
@@ -58,8 +59,8 @@ def install(sources: list[tuple[str, Path]], target: Path,
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", default=str(ROOT),
-                        help="Repository root (default: this repo)")
+    parser.add_argument("--source", default=str(PACKAGES),
+                        help="Package directory (default: scrapers/ in this repo)")
     parser.add_argument("--getdown", default=str(DEFAULT_GETDOWN),
                         help="getdown plugins directory")
     parser.add_argument("--user", default=str(DEFAULT_USER),

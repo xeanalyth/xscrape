@@ -59,16 +59,21 @@ record it in `CHANGELOG.md`; do not commit the raw backlog.
 The working copy is `/home/jared/xscrape` on the development host. Run all
 commands from the repository root.
 
-- `_xscrape_shared/xscrape_common/` — shared runtime, parsing and Stash
-  protocol helpers. It builds as the `xscrape-common` distribution
+- `scrapers/_xscrape_shared/xscrape_common/` — shared runtime, parsing and
+  Stash protocol helpers. It builds as the `xscrape-common` distribution
   (`pyproject.toml`, requires Python >= 3.9).
-- `_xscrape_shared/search_images_scraper.py` — `sceneByName` wrapper that
-  strips `image`/`images` from search results, documented in
-  `_xscrape_shared/SEARCH_HELPER.md`. Script YAMLs reference it as
-  `../_xscrape_shared/search_images_scraper.py`.
-- `<site>/` — one scraper package per site. A package normally contains a
-  `manifest`, one or more Stash YAML files, a `*_scraper.py`, a `README.md`,
-  `tests/`, and optionally `yt_dlp_plugins/`.
+- `scrapers/_xscrape_shared/search_images_scraper.py` — `sceneByName` wrapper
+  that strips `image`/`images` from search results, documented in
+  `scrapers/_xscrape_shared/SEARCH_HELPER.md`. Script YAMLs reference it as
+  `../_xscrape_shared/search_images_scraper.py`, which works because packages
+  install as siblings.
+- `scrapers/<site>/` — one scraper package per site. A package normally
+  contains a `manifest`, one or more Stash YAML files, a `*_scraper.py`, a
+  `README.md`, `tests/`, and optionally `yt_dlp_plugins/`. The layout follows
+  the community `scrapers-repo-template`.
+- `build_site.sh` — builds the GitHub Pages artifact (`_site/main/index.yml`
+  plus zips, and a legacy `_site/index.yml`) through
+  `tools/build_release.py --site`.
 - `plugins/` — Stash backend/UI plugins, installed by `install-plugins.sh`.
 - `tools/` — package build, release, yt-dlp install, log collection and
   benchmarking tools.
@@ -95,7 +100,7 @@ sceneByURL:
 
 Do not use py_common's kebab-case `scraper_args()` operations such as
 `scene-by-url` in package YAMLs. All scene script scrapers must support
-`--stash sceneByURL`; `_xscrape_shared/tests/test_stash_cli_conventions.py`
+`--stash sceneByURL`; `scrapers/_xscrape_shared/tests/test_stash_cli_conventions.py`
 enforces both rules across every installed package.
 
 Package manifests drive builds and installs. Publishing exclusions, family
@@ -227,20 +232,20 @@ A successful run ends with `Installed N package(s); skipped 0.` and
 
 ```sh
 # Files should match the working tree (directory names are lowercase)
-cmp pornhub/pornhub_scraper.py \
+cmp scrapers/pornhub/pornhub_scraper.py \
   /data/stash/config/scrapers/xscrape/pornhub/pornhub_scraper.py
 
 # Check for scraper/reload errors after the reload
 docker logs --since 10m stash 2>&1 | grep -iE 'scraper|reload|error|panic'
 ```
 
-`install-scrapers.sh` also deploys `_xscrape_shared/` and the `_xscrape_*`
-family packages. Shared top-level files go through the normal package loop,
-and `xscrape_common/` is synced separately without deleting unrelated files.
-Family packages such as `_xscrape_aylo/` have every top-level `.py` module
-copied because site packages import them directly. Site scripts reach both
-through `../_xscrape_shared/` and `../_xscrape_aylo/`, matching the published
-package layout.
+`install-scrapers.sh` also deploys `scrapers/_xscrape_shared/` and the
+`scrapers/_xscrape_*` family packages. Shared top-level files go through the
+normal package loop, and `xscrape_common/` is synced separately without deleting
+unrelated files. Family packages such as `scrapers/_xscrape_aylo/` have every
+top-level `.py` module copied because site packages import them directly. Site
+scripts reach both through `../_xscrape_shared/` and `../_xscrape_aylo/`,
+matching the published package layout.
 
 ### Stash plugins
 
@@ -353,12 +358,25 @@ Other useful tools:
 ## Releases
 
 Releases are **manual-only**. Pushing to `main` does not publish packages.
-Run `Actions -> Release packages -> Run workflow` when a release is intended.
-The workflow builds with `tools/build_release.py`, publishes via
-`tools/publish_releases.py`, prunes old releases with
-`tools/prune_releases.py` (keeping 5), and deploys GitHub Pages.
+Run `Actions -> Release scrapers index -> Run workflow` when a release is
+intended. The workflow checks manifest versions and the feature matrix, then
+builds and deploys the GitHub Pages artifact with `build_site.sh`.
 
-The stable package source is:
+The Pages artifact follows the community `scrapers-repo-template` layout:
+
+```text
+_site/main/index.yml   relative package paths (template URL)
+_site/main/<id>.zip    flat package zips
+_site/index.yml        legacy absolute-path index for the previous URL
+```
+
+The stable package source is the template URL:
+
+```text
+https://xeanalyth.github.io/xscrape/main/index.yml
+```
+
+The previous URL keeps working:
 
 ```text
 https://xeanalyth.github.io/xscrape/index.yml

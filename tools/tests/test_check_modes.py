@@ -25,7 +25,7 @@ def test_release_check_reports_every_stale_manifest(tmp_path, monkeypatch):
             f"id: {name}\nname: {name}\nversion: deadbeef\n"
             "files:\n- payload.txt\n",
             encoding="utf-8")
-    monkeypatch.setattr(build_release, "ROOT", tmp_path)
+    monkeypatch.setattr(build_release, "PACKAGES", tmp_path)
 
     with pytest.raises(build_release.BuildError) as excinfo:
         build_release.discover_packages({})

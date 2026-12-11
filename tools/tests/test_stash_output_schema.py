@@ -9,11 +9,12 @@ import importlib.util
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+PACKAGES = ROOT / "scrapers"
 SKIP_PACKAGES = {"disabled", "torrent", "_xscrape_shared"}
 
 
 def _scraper_files():
-    for path in sorted(ROOT.glob("*/[a-z]*_scraper.py")):
+    for path in sorted(PACKAGES.glob("*/[a-z]*_scraper.py")):
         if path.parent.name in SKIP_PACKAGES:
             continue
         yield path
@@ -40,7 +41,7 @@ def test_every_script_normalizes_stash_output():
 
 def test_normalizer_renames_url_recursively():
     spec = importlib.util.spec_from_file_location(
-        "xhamster_schema", ROOT / "xhamster" / "xhamster_scraper.py")
+        "xhamster_schema", PACKAGES / "xhamster" / "xhamster_scraper.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 

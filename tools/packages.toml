@@ -10,6 +10,9 @@ branch = "main"
 tag_prefix = "v"
 index_path = "index.yml"
 catalog_path = "catalog.json"
+# GitHub Pages base used for the legacy root index.yml entries. The template
+# index under /main/index.yml uses relative paths instead.
+pages_url = "https://xeanalyth.github.io/xscrape"
 
 [build]
 include_license = true

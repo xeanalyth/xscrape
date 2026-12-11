@@ -24,6 +24,7 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+PACKAGES = ROOT / "scrapers"
 # Local reference directories that are not deployed.
 SKIP_PACKAGES = {"disabled", "torrent"}
 
@@ -31,7 +32,7 @@ info_extractor = pytest.importorskip("yt_dlp.extractor.common").InfoExtractor
 
 
 def _plugin_files():
-    for path in sorted(ROOT.glob("*/yt_dlp_plugins/extractor/*.py")):
+    for path in sorted(PACKAGES.glob("*/yt_dlp_plugins/extractor/*.py")):
         if path.parent.parent.parent.name in SKIP_PACKAGES:
             continue
         yield path

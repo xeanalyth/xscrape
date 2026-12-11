@@ -6,6 +6,12 @@ daemon names or deep links to adult-site pages.
 
 ## Unreleased
 
+- Repository layout now follows the community `scrapers-repo-template`:
+  packages (including shared and family packages) live under `scrapers/`, and
+  `build_site.sh` builds a GitHub Pages artifact with a template-style
+  `main/index.yml` plus a legacy root `index.yml` for the previous source URL.
+  Publishing remains manual and manifest-driven; package zips are hosted on
+  GitHub Pages with relative paths instead of GitHub Releases.
 - Shared cookie store: script scrapers keep self-issued session cookies and
   imported environment overrides across process restarts in a domain-keyed
   jar, with a Netscape export for yt-dlp `--cookies`. Adopted by iXXX,

@@ -12,6 +12,9 @@
 # (for example _xscrape_aylo) have every top-level .py module copied so site
 # scripts can import them through ../<family>/.
 #
+# Package sources are discovered under scrapers/ (manifest-driven), matching
+# the community scrapers-repo-template layout. Installed paths do not change.
+#
 # getdown loads yt-dlp plugins once at daemon startup, so the running process
 # keeps using the previous plugin code after a sync. At the end the daemon is
 # asked to reload through its HTTP API (which re-execs in place and requeues
@@ -19,6 +22,8 @@
 # to skip both.
 #
 # Overridable paths:
+# Package sources live under scrapers/ (manifest-driven).
+#
 #   GETDOWN_PLUGINS           default /home/jared/getdown/plugins
 #   GETDOWN_SERVICE           default getdown
 #   GETDOWN_RELOAD_URL        default http://127.0.0.1:7093/api/reload-plugins
@@ -30,6 +35,7 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PACKAGES="$ROOT/scrapers"
 GETDOWN_PLUGINS="${GETDOWN_PLUGINS:-/home/jared/getdown/plugins}"
 GETDOWN_SERVICE="${GETDOWN_SERVICE:-getdown}"
 GETDOWN_RELOAD_URL="${GETDOWN_RELOAD_URL:-http://127.0.0.1:7093/api/reload-plugins}"
@@ -107,7 +113,7 @@ put_tree() {
     "$STASH_CONTAINER:$STASH_CONTAINER_SCRAPERS/$rel" >/dev/null 2>&1
 }
 
-for src in "$ROOT"/*/; do
+for src in "$PACKAGES"/*/; do
   src="${src%/}"
   site="$(basename "$src")"
   # *-legacy packages are kept in the repo for reference only. Installing them

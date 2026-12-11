@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+PACKAGES = Path(__file__).resolve().parents[2]
 
 OPERATIONS = {
     "performerByURL",
@@ -35,7 +35,7 @@ SKIP = {"torrent"}
 
 
 def _packages():
-    for manifest in sorted(ROOT.glob("*/manifest")):
+    for manifest in sorted(PACKAGES.glob("*/manifest")):
         name = manifest.parent.name
         if name in SKIP or name.endswith("-legacy"):
             continue
@@ -76,12 +76,12 @@ def test_script_scrapers_use_stash_camelcase_operations():
                 operation = _stash_operation(script)
                 if operation is None:
                     problems.append(
-                        f"{yml.relative_to(ROOT)}: {top_level} does not invoke "
+                        f"{yml.relative_to(PACKAGES)}: {top_level} does not invoke "
                         f"'--stash <operation>': {script}"
                     )
                 elif operation not in OPERATIONS:
                     problems.append(
-                        f"{yml.relative_to(ROOT)}: {top_level} invokes "
+                        f"{yml.relative_to(PACKAGES)}: {top_level} invokes "
                         f"'--stash {operation}', not a supported operation"
                     )
     assert not problems, "\n".join(problems)
@@ -97,7 +97,7 @@ def test_scene_by_url_scripts_support_stash_scene_by_url():
         for _, script in _script_actions(blocks, "sceneByURL"):
             if _stash_operation(script) != "sceneByURL":
                 problems.append(
-                    f"{yml.relative_to(ROOT)}: sceneByURL script does not "
+                    f"{yml.relative_to(PACKAGES)}: sceneByURL script does not "
                     f"invoke '--stash sceneByURL': {script}"
                 )
     assert not problems, "\n".join(problems)

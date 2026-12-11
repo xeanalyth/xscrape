@@ -10,6 +10,7 @@ logs/
 .env.*
 !.env.example
 dist/
+_site/
 build/
 *.egg-info/
 *.zip

@@ -37,6 +37,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 COLLECTION_EXCLUDE = {".community-backup", "logs", "tools"}
 
 
@@ -64,7 +65,7 @@ def list_scene_scrapers(url: str) -> List[Dict[str, str]]:
 
 def collection_ids() -> set[str]:
     ids = set()
-    for path in ROOT.iterdir():
+    for path in PACKAGES.iterdir():
         if not path.is_dir() or path.name in COLLECTION_EXCLUDE:
             continue
         manifest = path / "manifest"

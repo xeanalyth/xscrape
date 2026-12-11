@@ -42,6 +42,7 @@ except ImportError:  # pragma: no cover - host Python has PyYAML
     yaml = None
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 DEFAULT_GRAPHQL = os.environ.get(
     "STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
 DEFAULT_TARGETS = ROOT / "tools" / "live_targets.toml"
@@ -336,7 +337,7 @@ def has_ytdlp_plugin(directory: pathlib.Path) -> bool:
 
 def discover_packages() -> Dict[str, Dict[str, Any]]:
     packages: Dict[str, Dict[str, Any]] = {}
-    for directory in sorted(ROOT.iterdir()):
+    for directory in sorted(PACKAGES.iterdir()):
         if not directory.is_dir() or directory.name.startswith("."):
             continue
         if directory.name in EXCLUDE_DIRS or directory.name in EXCLUDE_PACKAGES:
@@ -864,7 +865,7 @@ def ytdlp_test(url: str, timeout: float,
             "error": f"yt-dlp not found at {YTDLP}",
         }
     command = [
-        str(YTDLP), "--ignore-config", "--plugin-dirs", str(ROOT),
+        str(YTDLP), "--ignore-config", "--plugin-dirs", str(PACKAGES),
         "--simulate", "--dump-single-json", "--no-warnings", "--no-playlist",
         "--socket-timeout", "30", "--retries", "1",
     ]

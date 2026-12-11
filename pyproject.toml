@@ -16,8 +16,8 @@ dependencies = []
 deps = ["requests", "lxml", "curl_cffi", "fastbencode"]
 
 [tool.setuptools]
-package-dir = {"" = "_xscrape_shared"}
+package-dir = {"" = "scrapers/_xscrape_shared"}
 
 [tool.setuptools.packages.find]
-where = ["_xscrape_shared"]
+where = ["scrapers/_xscrape_shared"]
 include = ["xscrape_common*"]

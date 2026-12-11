@@ -1,11 +1,13 @@
-name: Release packages
+name: Release scrapers index
 
-# Manual releases only. Run from Actions -> Release packages -> Run workflow.
+# Manual releases only. Run from Actions -> Release scrapers index -> Run workflow.
+# Builds the GitHub Pages artifact with scrapers/main/index.yml (template URL)
+# and a legacy scrapers/index.yml that keeps the previous source URL working.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -18,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}main/index.yml
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,35 +35,23 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install PyYAML
 
-      - name: Build packages and index
-        run: python tools/build_release.py --all --output dist
+      - name: Check manifest versions
+        run: python tools/bump_manifest_versions.py --check
 
-      - name: Publish new package releases
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python tools/publish_releases.py \
-            --catalog dist/catalog.json \
-            --packages-dir dist/packages
+      - name: Validate packages
+        run: python tools/build_release.py --check
 
-      - name: Prune old releases
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python tools/prune_releases.py \
-            --release-version-file dist/release-version.txt \
-            --keep 5
+      - name: Check feature matrix is current
+        run: python tools/build_feature_matrix.py --check
 
-      - name: Prepare Pages files
-        run: |
-          mkdir -p dist/pages
-          cp dist/index.yml dist/catalog.json dist/pages/
+      - name: Build pages site
+        run: ./build_site.sh _site
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/pages
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4

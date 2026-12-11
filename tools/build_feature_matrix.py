@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 OUTPUT = ROOT / "docs" / "SUPPORTED-FEATURES.md"
 ACTION_COLUMNS = [
     ("sceneByURL", "Scene URL"),
@@ -124,7 +125,7 @@ def row(name: str, data: Dict[str, Any]) -> str:
 def main(check: bool = False) -> int:
     rows: List[Tuple[str, Dict[str, Any]]] = []
     disabled_rows: List[Tuple[str, Dict[str, Any]]] = []
-    for directory in sorted(ROOT.iterdir()):
+    for directory in sorted(PACKAGES.iterdir()):
         if not directory.is_dir() or directory.name.startswith("."):
             continue
         if directory.name in SKIP:

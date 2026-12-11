@@ -28,6 +28,7 @@ except ImportError:  # pragma: no cover - PyYAML is a test dependency
     yaml = None
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "scrapers"
 SKIP_NAMES = {"disabled", "__pycache__"}
 VERSION_RE = re.compile(r"^version:\s*(\S+)\s*$", re.M)
 DATE_RE = re.compile(r"^date:.*$", re.M)
@@ -108,8 +109,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Recompute package manifest versions from file hashes.")
     parser.add_argument(
-        "--root", type=pathlib.Path, default=ROOT,
-        help="repository root to scan (default: the checkout containing this tool)")
+        "--root", type=pathlib.Path, default=PACKAGES,
+        help="package directory to scan (default: scrapers/ in this checkout)")
     parser.add_argument(
         "--check", action="store_true",
         help="report stale versions and exit 1 instead of writing them")
