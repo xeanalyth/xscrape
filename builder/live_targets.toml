@@ -47,8 +47,8 @@ search_query = "Booty For Days"
 scene_url = "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
 performer_url = "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
 search_query = "White Bull Destroys Black Boy Hole"
-known_issue_stash = "AU direct access hits the AgeVerif gate; the non-gated proxy needs a warm FlareSolverr session (run --warm after a solver restart), otherwise the first scrape exceeds Stash's 60s timeout"
-known_issue_ytdlp = "AU direct access hits the AgeVerif gate; the scraper retries through FlareSolverr and warms the session, so the first download can take 80s"
+known_issue_stash = "AU direct access hits the AgeVerif gate; needs a warm FlareSolverr session, and the concurrent Stash+yt-dlp run races the shared solver session (recheck with --concurrency 1)"
+known_issue_ytdlp = "AU direct access hits the AgeVerif gate; retries through FlareSolverr, and the concurrent Stash+yt-dlp run races the shared solver session (recheck with --concurrency 1)"
 
 [packages.beeg]
 scene_url = "https://beeg.com/1277207756"

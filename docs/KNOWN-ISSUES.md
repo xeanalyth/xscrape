@@ -58,13 +58,16 @@ timing out after 60 seconds, and the Stash path reported that timeout as
 "FlareSolverr is unavailable". Treat this as an anti-bot/egress block, not a
 parser change; retest after a solver restart before filing a regression.
 
-Retested 2026-12-11 21:54-22:10 after a solver restart. Both paths are
+Retested 2026-12-11 21:54-22:20 after a solver restart. Both paths are
 intermittent rather than permanently blocked: the Stash path passed in 8 s on
 one attempt, while yt-dlp's direct request got 403 and its FlareSolverr retry
 did not return a page in the same run. A direct solver request for the scene
 did clear the challenge in about 81 s, which is longer than Stash's 45 s cap
-but inside the yt-dlp 120 s budget. The result depends on whether the request
-is challenged and on solver timing, so both known-issue flags stay.
+but inside the yt-dlp 120 s budget. The solver's Chrome instance also crashes
+with `invalid session id` / `tab crashed` on repeated HQPorner attempts, so a
+run can fail in a few seconds even though the same request succeeds later.
+The result depends on whether the request is challenged and on solver
+stability, so both known-issue flags stay.
 
 Priority: medium (environment-dependent).
 
@@ -97,9 +100,12 @@ the clearance expires. A yt-dlp run through the same plugin warms the shared
 session as a side effect. The scraper recreates a dead session once and
 retries.
 
-Retested 2026-12-11 22:08 after a solver restart and `--warm`: both Stash
-(9.9 s) and yt-dlp (9.0 s) passed. The warm step is still required; an
-unwarmed first request can hit the 60-second Stash cap, so both known-issue
-flags stay.
+Retested 2026-12-11 22:08-22:18 after a solver restart and `--warm`: both
+paths pass when run one at a time (Stash in about 10 s, yt-dlp in about 9 s).
+The warm step is still required, and the harness runs the Stash and yt-dlp
+checks concurrently, so both clients create/destroy the same named solver
+session at once and the browser closes under the other request. Run this
+package with `--concurrency 1` (or separate `--kind` runs) when triaging. Both
+known-issue flags stay for the daily concurrent run.
 
 Priority: medium (anti-bot timing).
