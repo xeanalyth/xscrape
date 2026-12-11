@@ -3,7 +3,7 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
-## Unreleased
+## 2026-12-11
 
 - **One installer.** `install.sh` replaces the separate scraper, container
   setup and extractor installers. Extractor-only is the default; add
