@@ -16,8 +16,9 @@ Priority order:
 Only self-issued cookies are harvested from ordinary responses.  Challenge
 cookies that are bound to the client IP and User-Agent (``cf_clearance`` and
 friends) are accepted from an explicit environment override or a configured
-solver, but are not harvested from ordinary responses, so a stale challenge
-value cannot silently poison later runs.
+solver.  A solver solution stores its cookies with the solver's User-Agent and
+an egress key, so :meth:`CookieStore.bound_header` can replay them through the
+same proxy route without leaking a stale clearance into another request.
 
 The store directory defaults to ``_xscrape_shared/.state/cookies`` and can be
 overridden with ``XSCRAPE_COOKIE_DIR``.  Files are written with ``0600``
@@ -51,6 +52,7 @@ LOCK_FILENAME = ".cookies.lock"
 
 SOURCE_ENV = "env"
 SOURCE_RESPONSE = "response"
+SOURCE_SOLVER = "solver"
 
 # Cookies an anti-bot service binds to the egress IP and User-Agent.  They are
 # useful when an operator pastes a verified header, but reusing a harvested
@@ -197,6 +199,27 @@ def _bound(name: str) -> bool:
 def _request_parts(url: str) -> Tuple[str, str, str]:
     parts = urllib.parse.urlsplit(url or "")
     return (parts.hostname or "").lower(), parts.path or "/", parts.scheme or ""
+
+
+def egress_key(proxy: Optional[str]) -> str:
+    """Identity of the route a cookie was issued for.
+
+    Challenge cookies are bound to the IP that solved them, so a value solved
+    through one proxy must not be replayed through another.  The proxy
+    username is kept (different accounts can exit from different IPs) but the
+    password is never part of the key.
+    """
+    text = str(proxy or "").strip()
+    if not text:
+        return "direct"
+    parts = urllib.parse.urlsplit(text)
+    if not parts.hostname:
+        return text
+    user = parts.username or ""
+    auth = user + "@" if user else ""
+    port = ":{}".format(parts.port) if parts.port else ""
+    return "{}://{}{}{}".format(
+        (parts.scheme or "http").casefold(), auth, parts.hostname, port)
 
 
 def _parse_expires(value: Any) -> Optional[float]:
@@ -367,6 +390,10 @@ class CookieStore:
         now = _now()
         selected = []
         for entry in _read_entries(self.directory):
+            if entry.get("binding"):
+                # Solver-issued challenge cookies need their exact User-Agent
+                # and egress; use bound_header() for those.
+                continue
             if not _is_live(entry, now):
                 continue
             if entry.get("secure") and scheme != "https":
@@ -385,6 +412,51 @@ class CookieStore:
         return "; ".join(
             "{}={}".format(item["name"], item["value"]) for item in selected)
 
+    def bound_header(self, url: str, egress: Optional[str] = None,
+                     user_agent: Optional[str] = None
+                     ) -> Tuple[Optional[str], Optional[str]]:
+        """Return ``(cookie_header, user_agent)`` for solver clearance.
+
+        Only cookies stored by :meth:`solver_solution` for *egress* qualify.
+        Pass the returned User-Agent with the header so the site sees the same
+        client that solved the challenge.  Returns ``(None, None)`` when no
+        matching clearance exists.
+        """
+        host, path, scheme = _request_parts(url)
+        if not host or not egress:
+            return None, None
+        now = _now()
+        selected = []
+        bound_ua: Optional[str] = None
+        for entry in _read_entries(self.directory):
+            binding = entry.get("binding")
+            if not isinstance(binding, dict):
+                continue
+            if str(binding.get("egress") or "") != egress:
+                continue
+            entry_ua = str(binding.get("user_agent") or "")
+            if user_agent and entry_ua and entry_ua != user_agent:
+                continue
+            if not _is_live(entry, now):
+                continue
+            if entry.get("secure") and scheme != "https":
+                continue
+            if not _inside_path(path, str(entry.get("path") or "/")):
+                continue
+            if not _domain_matches(host, str(entry.get("domain") or ""),
+                                   bool(entry.get("host_only"))):
+                continue
+            selected.append(entry)
+            bound_ua = entry_ua or bound_ua
+        if not selected:
+            return None, None
+        selected.sort(key=lambda item: (
+            len(str(item.get("path") or "/")), str(item.get("name"))),
+            reverse=True)
+        header = "; ".join(
+            "{}={}".format(item["name"], item["value"]) for item in selected)
+        return header, bound_ua or user_agent
+
     def pairs(self, url: str) -> List[Tuple[str, str]]:
         """Return matching ``(name, value)`` pairs for *url*."""
         header = self.header(url)
@@ -401,6 +473,8 @@ class CookieStore:
             "",
         ]
         for entry in _read_entries(self.directory):
+            if entry.get("binding"):
+                continue
             if not _is_live(entry, now):
                 continue
             domain = str(entry.get("domain") or "").lstrip(".")
@@ -483,6 +557,84 @@ class CookieStore:
                     # (and refresh expiry) on every request.
                     continue
                 by_key[key] = entry
+            return list(by_key.values())
+
+        self._with_entries(mutate)
+        return len(incoming)
+
+    def solver_solution(self, url: str, solution: Any,
+                        proxy: Optional[str] = None) -> int:
+        """Persist cookies from a successful FlareSolverr ``solution``.
+
+        Challenge cookies are stored with the solver's User-Agent and the
+        egress identity so :meth:`bound_header` can replay them only through
+        the same route.  A later solve for the same host and egress replaces
+        the previous solver cookies instead of accumulating stale values.
+        """
+        if not isinstance(solution, dict):
+            return 0
+        cookies = solution.get("cookies")
+        if not isinstance(cookies, list) or not cookies:
+            return 0
+        host, request_path, scheme = _request_parts(url)
+        if not host:
+            return 0
+        user_agent = str(solution.get("userAgent") or "").strip()
+        if not user_agent:
+            # Without the browser's UA the clearance cannot be replayed
+            # faithfully, so do not poison the store with an unusable value.
+            return 0
+        now = _now()
+        ttl = self._ttl()
+        egress = egress_key(proxy)
+        binding = {"egress": egress, "user_agent": user_agent}
+        incoming: Dict[Key, Dict[str, Any]] = {}
+        for item in cookies:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("name") or "").strip()
+            if not name:
+                continue
+            domain_value = str(item.get("domain") or "").strip()
+            domain = (domain_value or host).lstrip(".")
+            expires = _parse_expires(
+                item.get("expires", item.get("expiry")))
+            if expires is None or expires <= 0:
+                expires = now + ttl * 86400
+            elif expires > 10_000_000_000:
+                # Some FlareSolverr builds report milliseconds.
+                expires = expires / 1000.0
+            entry = {
+                "domain": domain,
+                "host_only": not domain_value.startswith("."),
+                "path": str(item.get("path") or request_path or "/"),
+                "secure": bool(item.get("secure")) or scheme == "https",
+                "http_only": bool(
+                    item.get("httpOnly", item.get("http_only"))),
+                "expires": float(expires),
+                "stored_at": now,
+                "source": SOURCE_SOLVER,
+                "binding": dict(binding),
+                "name": name,
+                "value": str(item.get("value", "")),
+            }
+            incoming[_key(entry)] = entry
+        if not incoming:
+            return 0
+
+        def mutate(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+            kept = []
+            for entry in entries:
+                entry_binding = entry.get("binding")
+                is_old_solver = (
+                    isinstance(entry_binding, dict)
+                    and str(entry.get("domain", "")).lower().lstrip(".")
+                    == host
+                    and entry_binding.get("egress") == egress)
+                if not is_old_solver:
+                    kept.append(entry)
+            by_key = {_key(entry): entry for entry in kept}
+            by_key.update(incoming)
             return list(by_key.values())
 
         self._with_entries(mutate)
@@ -662,6 +814,20 @@ def seed(value: str, url: str, ttl_days: Optional[float] = None) -> int:
 def seed_from_env(names: Sequence[str], url: str) -> Optional[str]:
     """Convenience wrapper for :meth:`CookieStore.seed_from_env`."""
     return default_store().seed_from_env(names, url)
+
+
+def solver_solution(url: str, solution: Any,
+                    proxy: Optional[str] = None) -> int:
+    """Convenience wrapper for :meth:`CookieStore.solver_solution`."""
+    return default_store().solver_solution(url, solution, proxy)
+
+
+def bound_header(url: str, egress: Optional[str] = None,
+                 user_agent: Optional[str] = None
+                 ) -> Tuple[Optional[str], Optional[str]]:
+    """Convenience wrapper for :meth:`CookieStore.bound_header`."""
+    return default_store().bound_header(
+        url, egress=egress, user_agent=user_agent)
 
 
 def update_from_url(url: str, set_cookie_headers: Optional[Iterable[str]] = None,

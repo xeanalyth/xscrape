@@ -26,6 +26,18 @@ ACTRESS_URL = "https://hqporner.com/actress/anissa-kate"
 POSTER = "https://s33.bigcdn.cc/pubs/6b103ffd081f99.31352904/main.jpg"
 
 
+def test_headers_use_solver_clearance(monkeypatch):
+    monkeypatch.setattr(
+        hqporner, "_clearance_headers",
+        lambda url, proxy: {
+            "Cookie": "cf_clearance=abc", "User-Agent": "SolverUA/1.0"})
+
+    headers = hqporner._headers(VIDEO_URL)
+
+    assert headers["User-Agent"] == "SolverUA/1.0"
+    assert headers["Cookie"] == "cf_clearance=abc"
+
+
 def test_parse_scene():
     scene = hqporner.parse_scene(SCENE_HTML, VIDEO_URL, PLAYER_HTML)
 

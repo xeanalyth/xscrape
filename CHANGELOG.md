@@ -3,6 +3,15 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-12
+
+- **FlareSolverr clearance replay.** Solver-backed script scrapers now store
+  the cookies from a successful solve (including `cf_clearance`) with the
+  solver's exact User-Agent and the proxy that solved it. Later requests reuse
+  that header through the scraper's direct HTTP client only on the same egress,
+  so one solve keeps working without re-solving while a clearance is valid.
+  Ordinary scrapes and the Netscape export never see solver-bound entries.
+
 ## 2026-12-11
 
 - **FlareSolverr uses the proxy.** Solver-backed scrapers and yt-dlp

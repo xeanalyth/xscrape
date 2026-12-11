@@ -52,3 +52,37 @@ def apply_solver_proxy(payload: Dict[str, Any],
     if config:
         payload["proxy"] = dict(config)
     return payload
+
+
+def persist_solution(url: str, data: Any,
+                     proxy: Optional[str] = None) -> int:
+    """Store cookies from a successful solver response for later replay.
+
+    Returns the number of cookies written; a failed solve or a solution with
+    no User-Agent stores nothing.
+    """
+    if not isinstance(data, dict):
+        return 0
+    if str(data.get("status") or "").casefold() != "ok":
+        return 0
+    solution = data.get("solution")
+    if not isinstance(solution, dict):
+        return 0
+    from .cookies import default_store
+
+    return default_store().solver_solution(url, solution, proxy)
+
+
+def clearance_headers(url: str, proxy: Optional[str] = None
+                      ) -> Dict[str, str]:
+    """Return ``Cookie``/``User-Agent`` for a stored solver clearance."""
+    from .cookies import default_store, egress_key
+
+    header, user_agent = default_store().bound_header(
+        url, egress=egress_key(proxy))
+    headers: Dict[str, str] = {}
+    if header:
+        headers["Cookie"] = header
+    if user_agent:
+        headers["User-Agent"] = user_agent
+    return headers

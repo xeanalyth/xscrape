@@ -54,6 +54,25 @@ change only produces confusing failures. Paste those through the site's
 environment override, or let a configured solver (FlareSolverr) import the
 cookies it solved.
 
+## Solver clearance replay
+
+When a FlareSolverr request succeeds, the script scrapers store the solution's
+cookies with the solver's exact `User-Agent` and an egress key derived from the
+proxy that solved the challenge. The next request for the same host checks that
+record before contacting the site:
+
+- the stored `Cookie` header (including `cf_clearance`) is replayed only when
+  the current proxy matches the egress that solved it;
+- the request uses the solver's `User-Agent`, not the scraper's default;
+- an explicit `<SITE>_COOKIES` override still wins, and a failed or
+  User-Agent-less solve stores nothing.
+
+This keeps the lightweight direct path working after one solve without leaking
+a clearance into a different egress. Solver-bound entries are hidden from
+`header()` and omitted from the Netscape export, so yt-dlp does not replay
+them from a different route. Use the yt-dlp extractor's own solver fallback
+when it needs a clearance.
+
 ## yt-dlp handoff
 
 `CookieStore.cookiefile()` exports the live jar as a standard Netscape cookie

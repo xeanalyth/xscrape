@@ -45,6 +45,10 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.flaresolverr import apply_solver_proxy
+from xscrape_common.flaresolverr import (
+    clearance_headers as _clearance_headers,
+    persist_solution as _persist_solution,
+)
 
 BASE = "https://yousex.me"
 USER_AGENT = (
@@ -104,14 +108,29 @@ def _proxy() -> Optional[str]:
     return None
 
 
+def _headers(url: str, proxy: Optional[str]) -> Dict[str, str]:
+    clearance = _clearance_headers(url, proxy)
+    headers = {
+        "User-Agent": clearance.get("User-Agent") or USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    if clearance.get("Cookie"):
+        headers["Cookie"] = clearance["Cookie"]
+    return headers
+
+
 def _curl_text(url: str, proxy: str) -> str:
+    headers = _headers(url, proxy)
     cmd = [
         "curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
-        "-A", USER_AGENT,
-        "-H", "Accept: text/html,application/xhtml+xml",
-        "-H", "Accept-Language: en-US,en;q=0.9",
-        url,
+        "-A", headers["User-Agent"],
+        "-H", f"Accept: {headers['Accept']}",
+        "-H", f"Accept-Language: {headers['Accept-Language']}",
     ]
+    if headers.get("Cookie"):
+        cmd += ["-H", f"Cookie: {headers['Cookie']}"]
+    cmd.append(url)
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True)
     except FileNotFoundError as exc:  # pragma: no cover - environment specific
@@ -126,14 +145,7 @@ def _curl_text(url: str, proxy: str) -> str:
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
+    request = urllib.request.Request(url, headers=_headers(url, proxy))
     if proxy:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
@@ -211,6 +223,7 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
         return None
     if str(data.get("status") or "").casefold() != "ok":
         return None
+    _persist_solution(url, data, proxy)
     solution = data.get("solution") or {}
     html_text = solution.get("response")
     return str(html_text) if html_text else None

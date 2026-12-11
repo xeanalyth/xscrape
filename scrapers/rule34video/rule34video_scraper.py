@@ -42,6 +42,10 @@ from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.flaresolverr import apply_solver_proxy
+from xscrape_common.flaresolverr import (
+    clearance_headers as _clearance_headers,
+    persist_solution as _persist_solution,
+)
 
 try:
     from lxml import html as lxml_html
@@ -115,7 +119,14 @@ def _headers(accept: str = ACCEPT, url: Optional[str] = None) -> Dict[str, str]:
         "Accept": accept,
         "Accept-Language": "en-US,en;q=0.9",
     }
-    if cookie := _cookie_header(target):
+    clearance = _clearance_headers(target, _proxy())
+    if clearance.get("User-Agent"):
+        headers["User-Agent"] = clearance["User-Agent"]
+    cookie = _cookie_header(target)
+    if clearance.get("Cookie"):
+        cookie = "; ".join(
+            part for part in (cookie, clearance["Cookie"]) if part)
+    if cookie:
         headers["Cookie"] = cookie
     return headers
 
@@ -207,9 +218,7 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     solution = data.get("solution") if isinstance(data, dict) else None
     if (data.get("status") == "ok" and isinstance(solution, dict)
             and solution.get("status") == 200):
-        cookies = solution.get("cookies")
-        if isinstance(cookies, list) and cookies:
-            _cookie_store().seed(json.dumps(cookies), url)
+        _persist_solution(url, data, proxy)
         return solution.get("response")
     return None
 

@@ -84,6 +84,50 @@ def test_bound_cookies_are_not_harvested_but_can_be_seeded(store):
     assert _pairs(store.header(URL)) == {"cf_clearance": "abc"}
 
 
+def test_solver_solution_replays_only_on_the_same_egress(store):
+    solution = {
+        "userAgent": "SolverUA/1.0",
+        "cookies": [
+            {"name": "cf_clearance", "value": "abc", "domain": ".example.com",
+             "path": "/", "secure": True, "expires": time.time() + 3600},
+            {"name": "session", "value": "xyz", "domain": "www.example.com",
+             "path": "/", "secure": True, "expires": time.time() + 3600},
+        ],
+    }
+    proxy = "http://user:secret@192.0.2.10:3128"
+    assert store.solver_solution(URL, solution, proxy) == 2
+
+    header, ua = store.bound_header(URL, cookies.egress_key(proxy))
+    assert ua == "SolverUA/1.0"
+    assert _pairs(header) == {"cf_clearance": "abc", "session": "xyz"}
+    # Ordinary header() never leaks a bound value.
+    assert store.header(URL) is None
+    # A different proxy must not see the clearance.
+    assert store.bound_header(
+        URL, cookies.egress_key("http://other:3128")) == (None, None)
+    assert store.bound_header(URL, "direct") == (None, None)
+
+
+def test_solver_solution_without_user_agent_is_ignored(store):
+    solution = {"cookies": [
+        {"name": "cf_clearance", "value": "abc", "domain": ".example.com"},
+    ]}
+    assert store.solver_solution(URL, solution, None) == 0
+    assert store.bound_header(URL, "direct") == (None, None)
+
+
+def test_cookiefile_excludes_bound_cookies(store):
+    store.seed("plain=1", URL)
+    store.solver_solution(URL, {
+        "userAgent": "SolverUA/1.0",
+        "cookies": [{"name": "cf_clearance", "value": "abc",
+                     "domain": ".example.com", "path": "/"}],
+    }, None)
+    text = store.cookiefile().read_text()
+    assert "plain" in text
+    assert "cf_clearance" not in text
+
+
 def test_max_age_zero_deletes_existing_cookie(store):
     store.update_from_url(URL, ["gone=1; Path=/; Max-Age=3600"])
     assert store.header(URL) is not None

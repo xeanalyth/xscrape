@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - rule34video.com/videos/
   - rule34video.com/video/
-version: "20261211.105214"
-date: "2026-12-11 10:52:14"
-content_hash: cf15ee1b23a450f86535d5a1de082fe6d3798e71121437960b4b864f7b393904
+version: "20261211.140337"
+date: "2026-12-11 14:03:37"
+content_hash: b6d0bad24dbe7c155d168d2fd0f0cd8adc18a74db29ce6ffc9f4bdef5b9f5d19
 requires: []
 source_repository: ""
 files:

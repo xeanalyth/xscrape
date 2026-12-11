@@ -7,6 +7,8 @@ if str(SHARED) not in sys.path:
 
 from xscrape_common.flaresolverr import (  # noqa: E402
     apply_solver_proxy,
+    clearance_headers,
+    persist_solution,
     solver_proxy_config,
 )
 
@@ -47,3 +49,32 @@ def test_apply_solver_proxy_only_when_configured():
         **payload,
         "proxy": {"url": "http://proxy:3128"},
     }
+
+
+def test_persist_solution_and_clearance_headers(tmp_path, monkeypatch):
+    monkeypatch.setenv("XSCRAPE_COOKIE_DIR", str(tmp_path / "cookies"))
+    url = "https://www.example.com/watch/1"
+    data = {
+        "status": "ok",
+        "solution": {
+            "userAgent": "SolverUA/1.0",
+            "cookies": [{
+                "name": "cf_clearance", "value": "abc",
+                "domain": ".example.com", "path": "/", "secure": True,
+            }],
+        },
+    }
+    proxy = "http://user:pass@192.0.2.10:3128"
+    assert persist_solution(url, data, proxy) == 1
+    assert clearance_headers(url, proxy) == {
+        "Cookie": "cf_clearance=abc",
+        "User-Agent": "SolverUA/1.0",
+    }
+    assert clearance_headers(url, "http://other:3128") == {}
+
+
+def test_persist_solution_ignores_failed_solve(tmp_path, monkeypatch):
+    monkeypatch.setenv("XSCRAPE_COOKIE_DIR", str(tmp_path / "cookies"))
+    url = "https://www.example.com/watch/1"
+    assert persist_solution(url, {"status": "error"}) == 0
+    assert clearance_headers(url, None) == {}
