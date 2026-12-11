@@ -2,7 +2,7 @@
 
 Local Torrent helper.
 
-> **Not installed by default.** `install-scrapers.sh` skips the `torrent`
+> **Not installed by default.** `install.sh` skips the `torrent`
 > package because local torrent files are rarely used here. It remains in the
 > repo if it is needed later.
 

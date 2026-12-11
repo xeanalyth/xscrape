@@ -70,9 +70,8 @@ Run all commands from the repository root.
   contains a `manifest`, one or more Stash YAML files, a `*_scraper.py`, a
   `README.md`, `tests/`, and optionally `yt_dlp_plugins/`. The layout follows
   the community `scrapers-repo-template`.
-- `install-scrapers.sh`, `stash-container-setup.sh` and
-  `install_ytdlp_plugins.py` — the public installers, kept at the repository
-  root so a checkout has obvious entry points.
+- `install.sh` and `install_ytdlp_plugins.py` — the public installers, kept at
+  the repository root so a checkout has obvious entry points.
 - `builder/build_site.sh` — builds the GitHub Pages artifact
   (`_site/main/index.yml` plus zips, and a legacy `_site/index.yml`) through
   `builder/build_release.py --site`.
@@ -180,58 +179,63 @@ disk (including uncommitted and untracked files) is what Stash receives.
 
 ### Full deployment
 
-From the repository root:
+Choose the target explicitly:
 
 ```sh
-NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin" \
-no_proxy="$NO_PROXY" ./install-scrapers.sh
+# running Stash container
+./install.sh --stash-container stash
+
+# local Stash config directory (contains scrapers/ and plugins/)
+./install.sh --stash-local /data/stash/config
 ```
 
-`install-scrapers.sh` installs **all** packages (there is no per-site filter)
-and performs three steps:
+`install.sh` is the single public installer. A run:
 
-1. Merges every package's `yt_dlp_plugins/` into one plugin package
-   (`xscrape/yt_dlp_plugins`) in the target plugin directory and removes the
-   per-site plugin directories left by earlier installs (excluding
-   `__pycache__` and `*.swp`). The target is the standard user directory, or
-   `XSCRAPE_YTDLP_PLUGIN_DIR` from the gitignored local env file when set.
-2. Copies the Stash YAML, `*_scraper.py`, README (if already present), and the
-   `manifest` into `/data/stash/config/scrapers/xscrape/<site>/`. For
-   `_xscrape_shared`, the `xscrape_common/` subtree is synced as well.
-3. Calls `mutation { reloadScrapers }` on the Stash GraphQL endpoint.
+1. Checks the target environment for runtime dependencies (`curl`, `requests`,
+   `lxml`, `curl_cffi`). `--install-deps` installs the container-side
+   dependencies; `--skip-deps` skips the check.
+2. Installs scraper packages from `scrapers/` into
+   `<target>/scrapers/xscrape/<site>/`, using exactly the files listed in each
+   manifest plus `manifest` and `README.md`. `_xscrape_shared` and the family
+   package for each selected site are added automatically.
+3. Merges every package's `yt_dlp_plugins/` into one
+   `xscrape/yt_dlp_plugins` extractor package, unless `--no-ytdlp` is given.
+   The target defaults to `~/.config/yt-dlp/plugins` or
+   `XSCRAPE_YTDLP_PLUGIN_DIR`; `--ytdlp-dir` overrides it.
+4. Reloads the scraper index unless `--no-reload` is given.
 
-Reloading a long-running local daemon after a plugin sync is deliberately not
-part of this script. Hosts that need it use a local-only post-install step, so
-public checkouts have no daemon-specific behaviour.
+Selection and options:
 
-The script skips `.*`, `__pycache__`, `*-legacy` and `torrent`.
-`kvs` is special-cased to sync every YAML in that package. Other packages use
-`<site>.yml`, and any other installed YAML variant is removed so Stash does not
-load two scrapers for the same URLs.
+| Option | Effect |
+| --- | --- |
+| `--scrapers LIST` | comma-separated package names or manifest ids; default `all`; `none` skips scrapers |
+| `--scrapers-path PATH` | install directory override |
+| `--ytdlp` / `--no-ytdlp` | install or skip yt-dlp extractors (default: install) |
+| `--ytdlp-dir PATH` | extractor install directory (repeatable) |
+| `--install-deps` | install missing container runtime dependencies |
+| `--skip-deps` | skip the dependency check |
+| `--graphql-url URL` | Stash GraphQL endpoint |
+| `--no-reload` | do not reload Stash |
+| `--dry-run` | print the plan only |
+
+Running `./install.sh` with no options prints usage.
+
+The installer skips `.*`, `__pycache__`, `*-legacy` and `torrent`. For each
+package it keeps only the YAML files the manifest lists, so Stash does not load
+two scrapers for the same URLs, and removes case-variant directories left by
+older installs.
 
 The script-based scrapers inherit Stash's proxy environment. Do not launch them
 through `/usr/bin/env -u HTTPS_PROXY...`; they honour
 `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` (and lowercase forms) and use `curl` or
 `urllib` for proxied requests.
 
-The script installs each package under its repository directory name (currently
-all lowercase, for example `pornhub`) and removes any case-variant directory
-left by an older deploy, so Stash does not load the same scraper twice. If the
-host path is not writable, it falls back to `docker cp` into the running
-container.
-
 Overridable variables:
 
 | Variable | Default |
 | --- | --- |
 | `XSCRAPE_YTDLP_PLUGIN_DIR` | `~/.config/yt-dlp/plugins` |
-| `STASH_SCRAPERS` | `/data/stash/config/scrapers/xscrape` |
-| `STASH_GRAPHQL_URL` | `http://10.10.10.6:9999/graphql` |
-| `STASH_CONTAINER` | `stash` |
-| `STASH_CONTAINER_SCRAPERS` | `/root/.stash/scrapers/xscrape` |
-
-A successful run ends with `Installed N package(s); skipped 0.` and
-`Stash scraper index reloaded.`
+| `STASH_GRAPHQL_URL` | `http://127.0.0.1:9999/graphql` |
 
 ### Verifying a deployment
 
@@ -244,48 +248,21 @@ cmp scrapers/pornhub/pornhub_scraper.py \
 docker logs --since 10m stash 2>&1 | grep -iE 'scraper|reload|error|panic'
 ```
 
-`install-scrapers.sh` also deploys `scrapers/_xscrape_shared/` and the
-`scrapers/_xscrape_*` family packages. Shared top-level files go through the
-normal package loop, and `xscrape_common/` is synced separately without deleting
-unrelated files. Family packages such as `scrapers/_xscrape_aylo/` have every
-top-level `.py` module copied because site packages import them directly. Site
-scripts reach both through `../_xscrape_shared/` and `../_xscrape_aylo/`,
-matching the published package layout.
+### yt-dlp extractors
 
-### Stash plugins
-
-Backend/UI plugins are not shipped by this repository. Install any you use
-through Stash's own plugin UI.
-
-### yt-dlp plugins
-
-`install-scrapers.sh` syncs yt-dlp plugins into the standard user plugin
-directory, or into `XSCRAPE_YTDLP_PLUGIN_DIR` when the gitignored local env
-file sets one. To install them without touching Stash:
+`install.sh` installs the merged yt-dlp extractors by default; pass
+`--no-ytdlp` to skip them. To install them without touching Stash:
 
 ```sh
 python3 install_ytdlp_plugins.py
 ```
 
-The default target is one merged plugin package,
+The default target is one merged package,
 `~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`, built from every package's
 `yt_dlp_plugins/` tree. Pass `--target` to install somewhere else. The
 installer also removes the per-site `<package>/yt_dlp_plugins` directories that
 earlier versions created. Reloading a long-running daemon is a local-only step,
 not part of the public installer.
-
-### Container runtime dependencies
-
-After a Stash container/image update, rerun:
-
-```sh
-./stash-container-setup.sh [container-name]
-```
-
-This installs `curl` and `curl_cffi` inside the container and reloads
-scrapers. The script deliberately clears proxy environment variables for the
-`pip` install, because the container's global SOCKS proxy otherwise breaks
-`pip` itself. The package index is reachable directly.
 
 ## Testing and validation
 
@@ -391,7 +368,7 @@ For a stable Stash install, set the package source local path to `xscrape` so
 packages install under `<scrapers path>/xscrape/`. Remove or disable older
 xscrape/community scraper directories before switching, so Stash does not load
 duplicate scrapers. This published-index flow is for stable releases only;
-development deployments use `install-scrapers.sh` as described above.
+development deployments use `install.sh` as described above.
 
 Local release build output goes to `dist/` (gitignored). `builder/packages.toml`
 defines the release repository, branch, tag prefix, exclusions and package

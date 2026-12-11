@@ -1,8 +1,8 @@
 # Disabled scraper packages
 
-Packages here are deliberately not installed by `install-scrapers.sh`:
-the installer only looks one level below the repository root, so directories in
-`disabled/` are skipped.
+Packages here are deliberately not installed by `install.sh`: the installer
+only reads packages under `scrapers/`, so directories in `disabled/` are
+skipped.
 
 Currently disabled:
 
@@ -16,6 +16,6 @@ Currently disabled:
 ```sh
 mv disabled/porn300 .
 mv disabled/spankbang .
-./install-scrapers.sh
+./install.sh --stash-container stash
 ```
 

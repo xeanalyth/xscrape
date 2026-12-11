@@ -49,7 +49,7 @@ load_local_env()
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_GRAPHQL = os.environ.get(
-    "STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
+    "STASH_GRAPHQL_URL", "http://127.0.0.1:9999/graphql")
 DEFAULT_TARGETS = ROOT / "builder" / "live_targets.toml"
 DEFAULT_OUTPUT = ROOT / "logs" / "live-tests"
 

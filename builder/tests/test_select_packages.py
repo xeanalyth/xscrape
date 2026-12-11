@@ -1,0 +1,63 @@
+"""Tests for builder/select_packages.py."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "builder"))
+
+import select_packages  # noqa: E402
+
+
+def test_all_includes_shared_and_every_site():
+    names = select_packages.resolve(None)
+
+    assert names[0] == "_xscrape_shared"
+    assert "pornhub" in names
+    assert "kvs" in names
+    assert "torrent" not in names
+    assert not any(name.endswith("-legacy") for name in names)
+
+
+def test_subset_adds_shared_and_family():
+    names = select_packages.resolve(["pornhub"])
+
+    assert names[:2] == ["_xscrape_shared", "_xscrape_aylo"]
+    assert "pornhub" in names
+    assert "kvs" not in names
+
+
+def test_name_matching_is_case_insensitive_and_accepts_ids():
+    by_directory = select_packages.resolve(["PORNHUB"])
+    by_id = select_packages.resolve(["BangBros"])
+
+    assert "pornhub" in by_directory
+    assert "bangbros" in by_id
+    assert "_xscrape_aylo" in by_id
+
+
+def test_unknown_package_is_an_error():
+    with pytest.raises(select_packages.SelectionError):
+        select_packages.resolve(["not-a-site"])
+
+
+def test_manifest_files_lists_yaml_and_scripts():
+    files = select_packages.manifest_files(ROOT / "scrapers" / "kvs")
+
+    assert "kvs_scraper.py" in files
+    assert sum(path.endswith(".yml") for path in files) > 1
+
+
+def test_manifest_files_for_single_yaml_package():
+    files = select_packages.manifest_files(ROOT / "scrapers" / "pornhub")
+
+    assert files == ["pornhub.yml", "pornhub_scraper.py"]
+
+
+def test_family_map_reads_site_mappings():
+    mapping = select_packages.family_map()
+
+    assert mapping["pornhub"] == "aylo"
+    assert mapping["01tube"] == "spa"

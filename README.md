@@ -33,17 +33,18 @@ https://xeanalyth.github.io/xscrape/index.yml
 
 ### yt-dlp
 
-Extractor plugins are installed separately from the Stash packages:
+The unified installer merges every package's extractors into one yt-dlp
+extractor package by default. To install them without touching Stash:
 
 ```bash
 python3 install_ytdlp_plugins.py
 ```
 
-This merges every extractor into one yt-dlp plugin package,
+This writes one merged package,
 `~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--target` to install
 somewhere else. Re-running it also removes the per-site plugin directories left
-by older installs. Every plugin is optional: yt-dlp falls back to its bundled
-extractors when a plugin is absent.
+by older installs. Every extractor is optional: yt-dlp falls back to its bundled
+extractors when a local one is absent.
 
 ### What is supported where
 
@@ -93,8 +94,8 @@ builder/                   build, release, test and live-test tooling (developer
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
 builder/build_site.sh      build the GitHub Pages package-index artifact
-install-scrapers.sh        deploy packages to Stash
-install_ytdlp_plugins.py   install merged yt-dlp extractor plugins
+install.sh                 deploy scrapers (and optionally extractors) to Stash
+install_ytdlp_plugins.py   install merged yt-dlp extractors without Stash
 ```
 
 Each site package follows the community `scrapers-repo-template` layout, so
@@ -133,17 +134,26 @@ After changing a packaged file, refresh manifest versions with
 ### Deploying a development build
 
 Development builds go straight from the working tree to the local Stash
-instance — nothing is built or versioned first:
+instance — nothing is built or versioned first. Choose the target explicitly:
 
 ```bash
-NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin" \
-no_proxy="$NO_PROXY" ./install-scrapers.sh
+# running Stash container
+./install.sh --stash-container stash
+
+# local Stash config directory (contains scrapers/ and plugins/)
+./install.sh --stash-local /data/stash/config
 ```
 
-This merges every package's yt-dlp extractors into one plugin package, copies
-the scrapers into Stash's scraper directory, and reloads the scraper index.
-`./stash-container-setup.sh` reinstalls container runtime dependencies (`curl`,
-`curl_cffi`) after a Stash image update.
+The installer checks runtime dependencies, installs the selected scrapers (all
+by default) with the shared and family packages they need, installs the merged
+yt-dlp extractors, then reloads the scraper index. Useful options:
+
+- `--scrapers pornhub,kvs` (or `none`) instead of the whole collection
+- `--no-ytdlp` to skip extractors; `--ytdlp-dir PATH` to choose their target
+- `--install-deps` to install missing runtime dependencies in a container
+- `--dry-run`, `--no-reload` and `--help`
+
+Run `./install.sh` with no options for the full option list.
 
 Host-specific paths and any local daemon integration are documented in
 `docs/LOCAL-ENVIRONMENT.md`, which is gitignored.

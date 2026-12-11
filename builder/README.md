@@ -1,8 +1,8 @@
 # Builder tools
 
 Build, release, test and benchmark tooling for the xscrape collection. The
-public installers (`install-scrapers.sh`, `stash-container-setup.sh`,
-`install_ytdlp_plugins.py`) live in the repository root; everything that only
+public installers (`install.sh`, `install_ytdlp_plugins.py`) live in the
+repository root; everything that only
 developers run lives here. Log collection utilities are local-only and live in
 `.local/`.
 

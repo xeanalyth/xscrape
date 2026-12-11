@@ -35,7 +35,11 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
-DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://10.10.10.6:9999/graphql")
+from local_env import load_local_env
+
+load_local_env()
+
+DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://127.0.0.1:9999/graphql")
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 COLLECTION_EXCLUDE = {".community-backup", "logs", "builder", ".local"}
