@@ -21,7 +21,7 @@ ACTION_COLUMNS = [
     ("performerByName", "Performer name"),
     ("performerByFragment", "Performer fragment"),
 ]
-SKIP = {"docs", "logs", "builder", ".local", "plugins", "__pycache__", ".git",
+SKIP = {"docs", "logs", "builder", ".local", "__pycache__", ".git",
         ".community-backup", "disabled"}
 
 # Notes that cannot be inferred from the manifest.

@@ -89,14 +89,12 @@ built to keep working without constant manual attention:
 scrapers/_xscrape_shared/  shared runtime, cookie store, parsing and Stash protocol helpers
 scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catalogue, and the shared runtime)
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
-plugins/                   Stash backend/UI plugins
 builder/                   build, release, test and live-test tooling (developer-only)
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
 builder/build_site.sh      build the GitHub Pages package-index artifact
 install-scrapers.sh        deploy packages to Stash
 install_ytdlp_plugins.py   install merged yt-dlp extractor plugins
-install-plugins.sh         deploy Stash plugins
 ```
 
 Each site package follows the community `scrapers-repo-template` layout, so
@@ -145,8 +143,7 @@ no_proxy="$NO_PROXY" ./install-scrapers.sh
 This merges every package's yt-dlp extractors into one plugin package, copies
 the scrapers into Stash's scraper directory, and reloads the scraper index.
 `./stash-container-setup.sh` reinstalls container runtime dependencies (`curl`,
-`curl_cffi`) after a Stash image update, and `./install-plugins.sh` deploys the
-Stash UI/backend plugins.
+`curl_cffi`) after a Stash image update.
 
 Host-specific paths and any local daemon integration are documented in
 `docs/LOCAL-ENVIRONMENT.md`, which is gitignored.

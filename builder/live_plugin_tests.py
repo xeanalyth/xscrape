@@ -76,7 +76,7 @@ YTDLP_CONFIG_HOME = tempfile.mkdtemp(prefix="xscrape-ytdlp-config-")
 
 EXCLUDE_DIRS = {
     ".git", ".community-backup", "disabled", "dist", "docs", "logs", ".local",
-    "plugins", "builder", "__pycache__",
+    "builder", "__pycache__",
 }
 EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo", "torrent"}
 

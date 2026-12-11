@@ -24,10 +24,11 @@ daemon names or deep links to adult-site pages.
   the local env file. Caller-provided environment variables take precedence
   over `.env.dev` in both the Python and shell loaders.
 - Repository layout is split by audience: the public installers
-  (`install-scrapers.sh`, `install-plugins.sh`, `stash-container-setup.sh`,
+  (`install-scrapers.sh`, `stash-container-setup.sh`,
   `install_ytdlp_plugins.py`) stay at the repository root, build, release, test
   and live-test tooling moved to `builder/`, and log collection utilities moved
-  to the gitignored `.local/` tree.
+  to the gitignored `.local/` tree. The unused `install-plugins.sh` and its
+  empty, untracked `plugins/` directory were removed.
 
 - Repository layout now follows the community `scrapers-repo-template`:
   packages (including shared and family packages) live under `scrapers/`, and

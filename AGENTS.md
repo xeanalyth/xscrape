@@ -70,13 +70,12 @@ Run all commands from the repository root.
   contains a `manifest`, one or more Stash YAML files, a `*_scraper.py`, a
   `README.md`, `tests/`, and optionally `yt_dlp_plugins/`. The layout follows
   the community `scrapers-repo-template`.
-- `install-scrapers.sh`, `install-plugins.sh`, `stash-container-setup.sh` and
+- `install-scrapers.sh`, `stash-container-setup.sh` and
   `install_ytdlp_plugins.py` — the public installers, kept at the repository
   root so a checkout has obvious entry points.
 - `builder/build_site.sh` — builds the GitHub Pages artifact
   (`_site/main/index.yml` plus zips, and a legacy `_site/index.yml`) through
   `builder/build_release.py --site`.
-- `plugins/` — Stash backend/UI plugins, installed by `install-plugins.sh`.
 - `builder/` — build, release, test, benchmark and live-test tooling, plus
   `packages.toml`, `live_targets.toml` and its own tests. Developer-only.
 - `.local/` — gitignored, host-specific helpers such as the yt-dlp daemon
@@ -160,7 +159,6 @@ paywalled".
   which is `/root/.stash/scrapers/xscrape/` inside the container.
   The scrapers stay on the mounted config volume and survive container/image
   updates.
-- Stash plugins live under `/data/stash/plugins` on the host.
 - Host-specific paths, the local yt-dlp plugin daemon, the local downloader and
   any reference trees are documented in `docs/LOCAL-ENVIRONMENT.md`. That file
   is local-only and gitignored. Never add its host names, daemon names or paths
@@ -256,16 +254,8 @@ matching the published package layout.
 
 ### Stash plugins
 
-Install backend/UI plugins from `plugins/` into the `stash` container and
-reload them:
-
-```sh
-./install-plugins.sh
-```
-
-This copies each plugin directory to `/root/.stash/plugins/<name>` with
-`docker cp` and calls `mutation { reloadPlugins }` on the same GraphQL
-endpoint.
+Backend/UI plugins are not shipped by this repository. Install any you use
+through Stash's own plugin UI.
 
 ### yt-dlp plugins
 
