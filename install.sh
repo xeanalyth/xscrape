@@ -12,8 +12,8 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Local-only settings (proxy, yt-dlp paths). Optional; environment wins.
-# shellcheck source=builder/local_env.sh
-. "$ROOT/builder/local_env.sh"
+# shellcheck source=tools/local_env.sh
+. "$ROOT/tools/local_env.sh"
 load_local_env "$ROOT/.env.dev"
 
 PROG="$(basename "$0")"
@@ -315,10 +315,10 @@ SELECTED=()
 if [ "$SCRAPERS_REQUEST" != "none" ]; then
   selection=""
   if [ "$SCRAPERS_REQUEST" = "all" ]; then
-    selection="$(python3 "$ROOT/builder/select_packages.py" --all)" || exit 2
+    selection="$(python3 "$ROOT/tools/select_packages.py" --all)" || exit 2
   else
     IFS=',' read -r -a requested <<<"$SCRAPERS_REQUEST"
-    selection="$(python3 "$ROOT/builder/select_packages.py" "${requested[@]}")" \
+    selection="$(python3 "$ROOT/tools/select_packages.py" "${requested[@]}")" \
       || exit 2
   fi
   if [ -n "$selection" ]; then
@@ -335,7 +335,7 @@ install_package() { # directory name
   local -a files wanted_yml installed_yml
 
   files=()
-  file_list="$(python3 "$ROOT/builder/select_packages.py" --files "$site")" \
+  file_list="$(python3 "$ROOT/tools/select_packages.py" --files "$site")" \
     || die "$site: cannot read manifest files"
   if [ -n "$file_list" ]; then
     mapfile -t files <<<"$file_list"

@@ -90,6 +90,7 @@ built to keep working without constant manual attention:
 scrapers/_xscrape_shared/  shared runtime, cookie store, parsing and Stash protocol helpers
 scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catalogue, and the shared runtime)
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
+tools/                     installer runtime helpers (package selection, local env)
 builder/                   build, release, test and live-test tooling (developer-only)
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs

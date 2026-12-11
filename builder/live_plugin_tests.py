@@ -42,11 +42,12 @@ try:
 except ImportError:  # pragma: no cover - host Python has PyYAML
     yaml = None
 
-from local_env import load_local_env
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from local_env import load_local_env  # noqa: E402
 
 load_local_env()
-
-ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 DEFAULT_GRAPHQL = os.environ.get(
     "STASH_GRAPHQL_URL", "http://127.0.0.1:9999/graphql")
@@ -76,7 +77,7 @@ YTDLP_CONFIG_HOME = tempfile.mkdtemp(prefix="xscrape-ytdlp-config-")
 
 EXCLUDE_DIRS = {
     ".git", ".community-backup", "disabled", "dist", "docs", "logs", ".local",
-    "builder", "__pycache__",
+    "builder", "tools", "__pycache__",
 }
 EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo", "torrent"}
 

@@ -7,9 +7,9 @@ runtime and the family package a site depends on.
 
 Usage::
 
-    python3 builder/select_packages.py --all
-    python3 builder/select_packages.py pornhub kvs
-    python3 builder/select_packages.py --files pornhub
+    python3 tools/select_packages.py --all
+    python3 tools/select_packages.py pornhub kvs
+    python3 tools/select_packages.py --files pornhub
 
 Package names may be directory names or manifest ``id`` values; matching is
 case-insensitive. Output is one package directory name per line, shared and

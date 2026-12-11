@@ -1,6 +1,6 @@
 """Guard the shell-side .env.dev loader used by the deployment scripts.
 
-``builder/local_env.py`` documents that caller-provided environment variables win
+``tools/local_env.py`` documents that caller-provided environment variables win
 over the gitignored file. The shell loader must match, otherwise the documented
 ``NO_PROXY=... ./install.sh --container stash`` invocation gets clobbered by .env.dev.
 """
@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOADER = ROOT / "builder" / "local_env.sh"
+LOADER = ROOT / "tools" / "local_env.sh"
 
 
 def test_shell_loader_fills_unset_and_keeps_environment(tmp_path):

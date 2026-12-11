@@ -25,6 +25,7 @@ directories = [
   "docs",
   "logs",
   "builder",
+  "tools",
   ".local",
   "__pycache__",
   ".git",

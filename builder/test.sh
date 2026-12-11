@@ -15,8 +15,8 @@ cd "$ROOT"
 
 # Optional local-only settings, including XSCRAPE_TEST_PYTHON. Values already
 # set in the environment win over the file.
-# shellcheck source=builder/local_env.sh
-. "$ROOT/builder/local_env.sh"
+# shellcheck source=tools/local_env.sh
+. "$ROOT/tools/local_env.sh"
 load_local_env "$ROOT/.env.dev"
 
 has_pytest() {

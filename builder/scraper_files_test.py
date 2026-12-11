@@ -28,13 +28,15 @@ from typing import Any, Dict, Iterable, List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
-from local_env import load_local_env
+sys.path.insert(0, str(ROOT / "tools"))
+
+from local_env import load_local_env  # noqa: E402
 
 load_local_env()
 
 DEFAULT_URL = os.environ.get("STASH_GRAPHQL_URL", "http://127.0.0.1:9999/graphql")
 LOG_DIR = Path(os.environ.get("SCRAPER_LOG_DIR", ROOT / "logs")) / "tests"
-EXCLUDE_DIRS = {"logs", "builder", ".local", ".community-backup"}
+EXCLUDE_DIRS = {"logs", "builder", "tools", ".local", ".community-backup"}
 
 GRAPHQL_QUERY = """
 query($id: ID!, $input: ScrapeSingleSceneInput!) {

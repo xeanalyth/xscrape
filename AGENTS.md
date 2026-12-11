@@ -75,6 +75,8 @@ Run all commands from the repository root.
 - `builder/build_site.sh` — builds the GitHub Pages artifact
   (`_site/main/index.yml` plus zips, and a legacy `_site/index.yml`) through
   `builder/build_release.py --site`.
+- `tools/` — installer runtime helpers shared by `install.sh` and the builder
+  tools: package selection and `local_env` loading.
 - `builder/` — build, release, test, benchmark and live-test tooling, plus
   `packages.toml`, `live_targets.toml` and its own tests. Developer-only.
 - `.local/` — gitignored, host-specific helpers such as the yt-dlp daemon
