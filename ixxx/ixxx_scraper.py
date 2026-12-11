@@ -52,6 +52,7 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.cookies import CookieStore
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 BASE = "https://www.ixxx.com"
@@ -157,15 +158,20 @@ def _proxy() -> Optional[str]:
     return None
 
 
-def _cookie_header() -> Optional[str]:
-    for name in COOKIE_ENV_VARS:
-        value = os.environ.get(name)
-        if value and value.strip():
-            return value.strip()
-    return None
+def _cookie_store() -> CookieStore:
+    return CookieStore()
 
 
-def _headers() -> Dict[str, str]:
+def _cookie_header(url: Optional[str] = None) -> Optional[str]:
+    target = url or BASE
+    store = _cookie_store()
+    value = store.seed_from_env(COOKIE_ENV_VARS, target)
+    if value:
+        return value
+    return store.header(target)
+
+
+def _headers(url: Optional[str] = None) -> Dict[str, str]:
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": (
@@ -175,7 +181,7 @@ def _headers() -> Dict[str, str]:
         "Accept-Language": "en-US,en;q=0.9",
         "Referer": f"{BASE}/",
     }
-    cookie = _cookie_header()
+    cookie = _cookie_header(url)
     if cookie:
         headers["Cookie"] = cookie
     return headers
@@ -245,7 +251,7 @@ def _curl_cffi_text(url: str, proxy: Optional[str]) -> str:
     kwargs: Dict[str, Any] = {
         "impersonate": IMPERSONATE,
         "timeout": TIMEOUT,
-        "headers": _headers(),
+        "headers": _headers(url),
         "allow_redirects": True,
     }
     if proxy:
@@ -260,6 +266,8 @@ def _curl_cffi_text(url: str, proxy: Optional[str]) -> str:
     except Exception as exc:  # curl_cffi raises its own exception hierarchy
         raise ScraperError(f"Request failed for {url}: {exc}") from exc
 
+    _cookie_store().update_from_url(
+        url, cookies=getattr(response, "cookies", None))
     text = response.text
     if response.status_code >= 400:
         if response.status_code in (403, 429, 503):
@@ -290,7 +298,7 @@ def _curl_text(url: str, proxy: Optional[str]) -> str:
         "-H",
         f"Referer: {BASE}/",
     ]
-    cookie = _cookie_header()
+    cookie = _cookie_header(url)
     if cookie:
         cmd.extend(["-H", f"Cookie: {cookie}"])
     cmd.append(url)
@@ -312,7 +320,7 @@ def _curl_text(url: str, proxy: Optional[str]) -> str:
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
-    request = urllib.request.Request(url, headers=_headers())
+    request = urllib.request.Request(url, headers=_headers(url))
     if proxy:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy})
@@ -327,6 +335,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
             charset = response.headers.get_content_charset() or "utf-8"
             final_url = response.geturl()
             status = getattr(response, "status", 200)
+            set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
         if exc.code in (403, 429, 503):
             raise ScraperError(CLOUDFLARE_ERROR, status=exc.code) from exc
@@ -336,6 +345,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}") from exc
 
+    _cookie_store().update_from_url(final_url or url, set_cookies)
     text = body.decode(charset, "replace")
     return _raise_for_response(text, final_url, status)
 

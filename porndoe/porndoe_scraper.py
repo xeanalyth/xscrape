@@ -47,6 +47,7 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.cookies import CookieStore
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 try:  # pragma: no cover - exercised implicitly when the host has curl_cffi
@@ -211,6 +212,10 @@ def _headers(referer: Optional[str] = None, ajax: bool = False) -> Dict[str, str
     return headers
 
 
+def _cookie_store() -> CookieStore:
+    return CookieStore()
+
+
 def _session(proxy: Optional[str]):
     key = proxy or ""
     session = _sessions.get(key)
@@ -218,6 +223,11 @@ def _session(proxy: Optional[str]):
         session = _curl_requests.Session(impersonate="chrome", trust_env=False)
         if proxy:
             session.proxies = {"http": proxy, "https": proxy}
+        for name, value in _cookie_store().pairs(BASE):
+            try:
+                session.cookies.set(name, value)
+            except Exception:  # pragma: no cover - curl_cffi API variants
+                pass
         _sessions[key] = session
     return session
 
@@ -239,6 +249,8 @@ def _curl_text(
         cmd.extend(["--noproxy", "*"])
     for key, value in (headers or {}).items():
         cmd.extend(["-H", f"{key}: {value}"])
+    if cookie := _cookie_store().header(url):
+        cmd.extend(["-H", f"Cookie: {cookie}"])
     cmd.append(url)
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
@@ -248,18 +260,23 @@ def _curl_text(
 
 
 def _urllib_text(url: str, headers: Dict[str, str]) -> str:
-    request = urllib.request.Request(url, headers=headers)
+    request_headers = dict(headers)
+    if cookie := _cookie_store().header(url):
+        request_headers["Cookie"] = cookie
+    request = urllib.request.Request(url, headers=request_headers)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(request, timeout=TIMEOUT) as response:
             body = response.read()
             charset = response.headers.get_content_charset() or "utf-8"
+            set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
         raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. "
             "Set PORNDOE_PROXY or HTTPS_PROXY if the site is blocked.") from exc
+    _cookie_store().update_from_url(url, set_cookies)
     return body.decode(charset, "replace")
 
 
@@ -281,6 +298,8 @@ def http_text(
     if session is not None:
         try:
             response = session.get(url, headers=headers, timeout=TIMEOUT)
+            _cookie_store().update_from_url(
+                url, cookies=getattr(response, "cookies", None))
             if response.status_code < 400:
                 return response.text
             if not proxy:

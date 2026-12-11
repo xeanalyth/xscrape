@@ -38,6 +38,7 @@ _XSCRAPE_SHARED = os.path.join(
 )
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.cookies import CookieStore
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 
 try:
@@ -90,23 +91,29 @@ def _proxy() -> Optional[str]:
     return None
 
 
-def _cookie_header() -> Optional[str]:
-    value = (
-        os.environ.get("RULE34VIDEO_COOKIES")
-        or os.environ.get("RULE34VIDEO_COOKIE")
-        or ""
-    ).strip()
-    return value or None
+def _cookie_store() -> CookieStore:
+    return CookieStore()
 
 
-def _headers(accept: str = ACCEPT) -> Dict[str, str]:
+def _cookie_header(url: Optional[str] = None) -> Optional[str]:
+    target = url or BASE
+    store = _cookie_store()
+    value = store.seed_from_env(
+        ("RULE34VIDEO_COOKIES", "RULE34VIDEO_COOKIE"), target)
+    if value:
+        return value
+    return store.header(target)
+
+
+def _headers(accept: str = ACCEPT, url: Optional[str] = None) -> Dict[str, str]:
+    target = url or BASE
     headers = {
         "User-Agent": os.environ.get(
             "RULE34VIDEO_USER_AGENT", USER_AGENT),
         "Accept": accept,
         "Accept-Language": "en-US,en;q=0.9",
     }
-    if cookie := _cookie_header():
+    if cookie := _cookie_header(target):
         headers["Cookie"] = cookie
     return headers
 
@@ -122,7 +129,7 @@ def _bypass_proxy(url: str) -> bool:
 
 
 def _curl_text(url: str, proxy: str) -> str:
-    headers = _headers()
+    headers = _headers(url=url)
     cmd = [
         "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy,
@@ -148,7 +155,7 @@ def _curl_text(url: str, proxy: str) -> str:
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
-    request = urllib.request.Request(url, headers=_headers())
+    request = urllib.request.Request(url, headers=_headers(url=url))
     if proxy:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
@@ -158,6 +165,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
     try:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
+            set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
         if exc.code == 403:
             raise ScraperError(
@@ -168,6 +176,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}") from exc
+    _cookie_store().update_from_url(url, set_cookies)
     return body.decode("utf-8", "replace")
 
 
@@ -193,6 +202,9 @@ def _flaresolverr_text(url: str) -> Optional[str]:
     solution = data.get("solution") if isinstance(data, dict) else None
     if (data.get("status") == "ok" and isinstance(solution, dict)
             and solution.get("status") == 200):
+        cookies = solution.get("cookies")
+        if isinstance(cookies, list) and cookies:
+            _cookie_store().seed(json.dumps(cookies), url)
         return solution.get("response")
     return None
 
