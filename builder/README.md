@@ -1,10 +1,9 @@
 # Builder tools
 
 Build, release, test and benchmark tooling for the xscrape collection. The
-public installers (`install.sh`, `install_ytdlp_plugins.py`) live in the
-repository root; everything that only
-developers run lives here. Log collection utilities are local-only and live in
-`.local/`.
+public installer (`install.sh`) lives at the repository root, installer helpers
+live in `tools/`, and everything that only developers run lives here. Log
+collection utilities are local-only and live in `.local/`.
 
 ## Package and documentation checks
 

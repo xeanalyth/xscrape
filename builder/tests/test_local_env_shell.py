@@ -2,7 +2,7 @@
 
 ``tools/local_env.py`` documents that caller-provided environment variables win
 over the gitignored file. The shell loader must match, otherwise the documented
-``NO_PROXY=... ./install.sh --container stash`` invocation gets clobbered by .env.dev.
+``NO_PROXY=... ./install.sh --stash-container stash`` invocation gets clobbered by .env.dev.
 """
 
 import os
