@@ -620,12 +620,14 @@ def performer_by_url(url: str) -> ScrapedPerformer:
     return parse_performer_page(response.text, response.url or url)
 
 
-
+def _is_scene_page(status_code: int, final_url: str | None) -> bool:
     # Pornhub redirects blocked or removed videos to the homepage with a 200
     # status. Parsing that page yields no performers/tags (and often no title),
     # so treat it as a failed fetch rather than a valid scene.
     return status_code == 200 and bool(
         re.search(r"view_video\.php|/video/", final_url or ""))
+
+
 def _fetch_scene_page(url: str) -> tuple[str, str] | None:
     try:
         response = session.get(url, timeout=20)

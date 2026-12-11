@@ -13,6 +13,14 @@ def test_query_fragment_uses_title_search():
     assert 'queryURL: "{url}"' not in block
 
 
+def test_scene_page_helper_is_defined_at_module_level():
+    import ast
+
+    module = ast.parse((ROOT / "pornhub_scraper.py").read_text(encoding="utf-8"))
+    top_level = {node.name for node in module.body if isinstance(node, ast.FunctionDef)}
+    assert "_is_scene_page" in top_level
+
+
 def test_scene_name_cleanup_strips_ids_resolution_and_studio():
     import sys
 
