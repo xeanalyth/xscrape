@@ -10,10 +10,11 @@ change gets caught by the test run instead of by you.
 
 ## Quick start
 
-### Stash
+### Stash scrapers (recommended: Stash's package UI)
 
-Add xscrape as a package source in **Settings → Metadata Providers →
-Scrapers** (or the equivalent package manager UI):
+The recommended way to install and update the Stash scrapers is through Stash
+itself. Add xscrape as a package source in **Settings → Metadata Providers →
+Scrapers**:
 
 ```text
 https://xeanalyth.github.io/xscrape/main/index.yml
@@ -31,20 +32,40 @@ The previous index URL also keeps working:
 https://xeanalyth.github.io/xscrape/index.yml
 ```
 
-### yt-dlp
+### yt-dlp extractors
 
-The unified installer merges every package's extractors into one yt-dlp
-extractor package by default. To install them without touching Stash:
+yt-dlp extractors are not Stash packages and are installed from this
+repository. The installer targets extractors only unless you give it a Stash
+target:
 
 ```bash
-python3 tools/install_ytdlp_plugins.py
+./install.sh                             # extractors only (default)
+python3 tools/install_ytdlp_plugins.py   # extractor-only helper
 ```
 
-This writes one merged package,
-`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--target` to install
-somewhere else. Re-running it also removes the per-site plugin directories left
-by older installs. Every extractor is optional: yt-dlp falls back to its bundled
-extractors when a local one is absent.
+Both merge every package's extractors into one package,
+`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--ytdlp-dir` (or
+`--target` for the helper) to install somewhere else. Re-running also removes
+the per-site plugin directories left by older installs, and
+`./install.sh --list` shows every package with its extractor coverage. Every extractor is
+optional: yt-dlp falls back to its bundled extractors when a local one is
+absent.
+
+### Installing scrapers with the script
+
+The script installer is for development and for hosts that manage the scraper
+directory directly. Give it a Stash target:
+
+```bash
+./install.sh --stash-local /data/stash/config
+./install.sh --stash-container stash
+```
+
+It installs all scrapers by default (or `--scrapers pornhub,kvs`), adds the
+shared and family packages they need, checks runtime dependencies, installs
+the extractors, and reloads Stash. Run `./install.sh --help` for every option;
+`--no-stash` is implied when no target is given. See
+[Deploying a development build](#deploying-a-development-build) for details.
 
 ### What is supported where
 

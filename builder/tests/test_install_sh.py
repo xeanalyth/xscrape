@@ -127,6 +127,16 @@ def test_no_stash_installs_extractors_without_a_target(tmp_path):
     assert not (tmp_path / "scrapers").exists()
 
 
+def test_options_without_a_target_default_to_extractors_only(tmp_path):
+    extractors = tmp_path / "ytdlp"
+
+    result = run("--ytdlp-dir", str(extractors), "--skip-deps")
+
+    assert result.returncode == 0, result.stderr
+    assert (extractors / "xscrape" / "yt_dlp_plugins").is_dir()
+    assert not (tmp_path / "scrapers").exists()
+
+
 def test_no_stash_rejects_stash_target(tmp_path):
     result = run("--no-stash", "--stash-local", str(tmp_path))
 

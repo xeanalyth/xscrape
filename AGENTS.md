@@ -215,7 +215,7 @@ Selection and options:
 | `--scrapers-path PATH` | install directory override |
 | `--ytdlp` / `--no-ytdlp` | install or skip yt-dlp extractors (default: install) |
 | `--ytdlp-dir PATH` | extractor install directory (repeatable) |
-| `--no-stash` | install only yt-dlp extractors; no Stash target needed |
+| `--no-stash` | install only yt-dlp extractors (default when no target is given) |
 | `--list` | list packages and whether each ships extractors |
 | `--install-deps` | install missing container runtime dependencies |
 | `--skip-deps` | skip the dependency check |
@@ -223,7 +223,8 @@ Selection and options:
 | `--no-reload` | do not reload Stash |
 | `--dry-run` | print the plan only |
 
-Running `./install.sh` with no options prints usage.
+Running `./install.sh` with no options prints usage; passing any other option
+without a target installs extractors only.
 
 The installer skips `.*`, `__pycache__`, `*-legacy` and `torrent`. For each
 package it keeps only the YAML files the manifest lists, so Stash does not load

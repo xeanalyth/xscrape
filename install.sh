@@ -35,16 +35,17 @@ GRAPHQL_URL="${STASH_GRAPHQL_URL:-http://127.0.0.1:9999/graphql}"
 
 usage() {
   cat <<EOF
-Usage: $PROG (--stash-local PATH | --stash-container NAME) [options]
+Usage: $PROG [--stash-local PATH | --stash-container NAME] [options]
 
-Install xscrape scrapers into Stash and optionally yt-dlp extractors.
+Install yt-dlp extractors, and optionally xscrape scrapers into Stash.
+With no Stash target, only the extractors are installed.
 
-Target (choose one):
+Target (optional):
   --stash-local PATH      Stash config directory on this machine; the one that
                           contains scrapers/ (for example /data/stash/config)
   --stash-container NAME  Name of a running Stash Docker container
-  --no-stash              Install only yt-dlp extractors; no Stash target
-                          is needed
+  --no-stash              Install only yt-dlp extractors (the default when
+                          no Stash target is given)
 
 Scrapers:
   --scrapers LIST         Comma-separated package names, or "all" (default),
@@ -75,6 +76,7 @@ Runtime:
   -h, --help              Show this help
 
 Examples:
+  $PROG
   $PROG --stash-local /data/stash/config
   $PROG --stash-container stash --scrapers pornhub,kvs
   $PROG --stash-container stash --no-ytdlp --skip-deps
@@ -104,6 +106,8 @@ add_csv() {
     fi
   done
 }
+
+ARG_COUNT=$#
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -177,6 +181,16 @@ install_extractors() {
   fi
 }
 
+if [ "$NO_STASH" -eq 0 ] && [ -z "$MODE" ]; then
+  if [ "$ARG_COUNT" -eq 0 ]; then
+    echo "$PROG: choose an install target, or pass --no-stash for extractors only." >&2
+    echo >&2
+    usage >&2
+    exit 2
+  fi
+  NO_STASH=1
+fi
+
 if [ "$NO_STASH" -eq 1 ]; then
   [ "$YTDLP_ENABLED" -eq 1 ] \
     || die "--no-stash installs extractors only; do not combine with --no-ytdlp"
@@ -198,10 +212,7 @@ if [ "$NO_STASH" -eq 1 ]; then
 fi
 
 if [ -z "$MODE" ]; then
-  echo "$PROG: choose an install target." >&2
-  echo >&2
-  usage >&2
-  exit 2
+  die "choose --stash-local or --stash-container"
 fi
 
 is_container() { [ "$MODE" = container ]; }
