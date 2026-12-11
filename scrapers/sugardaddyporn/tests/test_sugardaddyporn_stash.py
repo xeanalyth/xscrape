@@ -20,8 +20,8 @@ def test_all_actions_are_scripts():
     text = (ROOT / "sugardaddyporn.yml").read_text(encoding="utf-8")
     assert "scrapeJson" not in text
     assert "jsonScrapers" not in text
-    assert "--site" in text
-    assert "sugardaddyporn" in text
+    assert "sugardaddyporn_scraper.py" in text
+    assert "hgf_network_scraper.py" not in text
     assert "action: script" in text
 
 

@@ -7,10 +7,11 @@ metadata:
   - sugardaddyporn.com/video/
   performer_urls:
   - sugardaddyporn.com/model/
-version: "20261211.092638"
-date: "2026-12-11 09:26:38"
-content_hash: 8fb4aa23350825d45a8cb3cc0238368da1238c8aa290d097b9ff3adbecec7f0a
+version: "20261211.100628"
+date: "2026-12-11 10:06:28"
+content_hash: ddb6b2c75ab03b6b78a35721151ed3895704104ff1bff5455f3f146c30b443ff
 requires: []
 source_repository: ""
 files:
 - sugardaddyporn.yml
+- sugardaddyporn_scraper.py

@@ -11,9 +11,7 @@ sceneByURL:
       - sugardaddyporn.com/video/
     script:
       - python3
-      - ../_xscrape_shared/hgf_network_scraper.py
-      - --site
-      - sugardaddyporn
+      - sugardaddyporn_scraper.py
       - --stash
       - sceneByURL
 
@@ -21,9 +19,7 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - sugardaddyporn
+    - sugardaddyporn_scraper.py
     - --stash
     - sceneByName
 
@@ -31,9 +27,7 @@ sceneByQueryFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - sugardaddyporn
+    - sugardaddyporn_scraper.py
     - --stash
     - sceneByQueryFragment
 
@@ -41,9 +35,7 @@ sceneByFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - sugardaddyporn
+    - sugardaddyporn_scraper.py
     - --stash
     - sceneByFragment
 
@@ -53,9 +45,7 @@ performerByURL:
       - sugardaddyporn.com/model/
     script:
       - python3
-      - ../_xscrape_shared/hgf_network_scraper.py
-      - --site
-      - sugardaddyporn
+      - sugardaddyporn_scraper.py
       - --stash
       - performerByURL
 
@@ -63,9 +53,7 @@ performerByName:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - sugardaddyporn
+    - sugardaddyporn_scraper.py
     - --stash
     - performerByName
 
@@ -73,8 +61,6 @@ performerByFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - sugardaddyporn
+    - sugardaddyporn_scraper.py
     - --stash
     - performerByFragment

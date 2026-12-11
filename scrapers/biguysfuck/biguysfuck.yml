@@ -1,9 +1,9 @@
 name: Bi Guys Fuck
 
-# Scenes and performers both come from api.hotguysfuck.com. The shared network
-# scraper selects Big Guys Fuck's catalogue with --site biguysfuck and the
-# network SITE header; scene search results intentionally omit the yearless
-# dateRelease field.
+# Scenes and performers both come from api.hotguysfuck.com. The local
+# biguysfuck_scraper.py selects Big Guys Fuck's catalogue through the shared
+# HotGuysFuck-network runtime; scene search results intentionally omit the
+# yearless dateRelease field.
 
 sceneByURL:
   - action: script
@@ -11,9 +11,7 @@ sceneByURL:
       - biguysfuck.com/video/
     script:
       - python3
-      - ../_xscrape_shared/hgf_network_scraper.py
-      - --site
-      - biguysfuck
+      - biguysfuck_scraper.py
       - --stash
       - sceneByURL
 
@@ -21,9 +19,7 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - biguysfuck
+    - biguysfuck_scraper.py
     - --stash
     - sceneByName
 
@@ -31,9 +27,7 @@ sceneByQueryFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - biguysfuck
+    - biguysfuck_scraper.py
     - --stash
     - sceneByQueryFragment
 
@@ -41,9 +35,7 @@ sceneByFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - biguysfuck
+    - biguysfuck_scraper.py
     - --stash
     - sceneByFragment
 
@@ -53,9 +45,7 @@ performerByURL:
       - biguysfuck.com/model/
     script:
       - python3
-      - ../_xscrape_shared/hgf_network_scraper.py
-      - --site
-      - biguysfuck
+      - biguysfuck_scraper.py
       - --stash
       - performerByURL
 
@@ -63,9 +53,7 @@ performerByName:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - biguysfuck
+    - biguysfuck_scraper.py
     - --stash
     - performerByName
 
@@ -73,8 +61,6 @@ performerByFragment:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/hgf_network_scraper.py
-    - --site
-    - biguysfuck
+    - biguysfuck_scraper.py
     - --stash
     - performerByFragment

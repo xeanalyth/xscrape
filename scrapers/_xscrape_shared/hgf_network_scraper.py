@@ -41,7 +41,7 @@ USER_AGENT = (
 )
 SITES = {
     "hotguysfuck": ("https://www.hotguysfuck.com", "2"),
-    "biguysfuck": ("https://www.biguysfuck.com", "1"),
+    "biguysfuck": ("https://www.biguysfuck.com", "5"),
     "sugardaddyporn": ("https://www.sugardaddyporn.com", "4"),
 }
 MODEL_PATH_RE = re.compile(r"/model/([^/?#]+)", re.I)

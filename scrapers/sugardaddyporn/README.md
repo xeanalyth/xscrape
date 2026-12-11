@@ -11,10 +11,15 @@ Local SugarDaddyPorn JSON scraper.
 
 ## Actions
 
-All scene and performer actions are handled by
-`../_xscrape_shared/hgf_network_scraper.py`, which reads the shared
-HotGuysFuck-network scene/model pages and search API. The YAML passes
-`--site sugardaddyporn`.
+All scene and performer actions are handled by the local
+`sugardaddyporn_scraper.py`, which delegates to the shared HotGuysFuck-network runtime
+(`../_xscrape_shared/hgf_network_scraper.py`) and fixes the catalogue to
+Sugar Daddy Porn. It also exposes the shared `--index` CLI:
+
+```sh
+python3 sugardaddyporn_scraper.py --index
+python3 sugardaddyporn_scraper.py --index 'https://www.sugardaddyporn.com/'
+```
 
 ## yt-dlp extractor
 

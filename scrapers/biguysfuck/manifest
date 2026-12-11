@@ -7,10 +7,11 @@ metadata:
   - biguysfuck.com/video/
   performer_urls:
   - biguysfuck.com/model/
-version: "20261211.092638"
-date: "2026-12-11 09:26:38"
-content_hash: e6e1e0326e4e32f4bde1f0f95796faeb9670911bc6e0b1abd6c6a7bd70726551
+version: "20261211.100628"
+date: "2026-12-11 10:06:28"
+content_hash: 9531e68fa94765714be1a5edd842238028a8bd2a960654e2a09b7cba20810dbb
 requires: []
 source_repository: ""
 files:
 - biguysfuck.yml
+- biguysfuck_scraper.py
