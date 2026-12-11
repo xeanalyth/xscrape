@@ -54,6 +54,10 @@ from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.flaresolverr import solver_proxy_config as _solver_proxy_config
+from xscrape_common.flaresolverr import (
+    clearance_headers as _clearance_headers,
+    persist_solution as _persist_solution,
+)
 
 BASE = "https://www.boyfriend.tv"
 USER_AGENT = (
@@ -134,12 +138,18 @@ def _cookies(url: Optional[str] = None) -> Optional[str]:
 
 def _headers(referer: Optional[str] = None,
              url: Optional[str] = None) -> Dict[str, str]:
+    target = url or BASE
+    clearance = {} if _cookies_override else _clearance_headers(
+        target, _proxy())
     headers = {
-        "User-Agent": USER_AGENT,
+        "User-Agent": clearance.get("User-Agent") or USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
     }
-    cookies = _cookies(url)
+    cookies = _cookies(target)
+    if clearance.get("Cookie"):
+        cookies = "; ".join(
+            part for part in (cookies, clearance["Cookie"]) if part)
     if cookies:
         headers["Cookie"] = cookies
     if referer:
@@ -181,13 +191,17 @@ def _cffi_text(url: str, proxy: Optional[str],
 
 
 def _curl_text(url: str, proxy: str, referer: Optional[str]) -> str:
+    clearance = {} if _cookies_override else _clearance_headers(url, proxy)
     cmd = [
         "curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
-        "-A", USER_AGENT,
+        "-A", clearance.get("User-Agent") or USER_AGENT,
         "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "-H", "Accept-Language: en-US,en;q=0.9",
     ]
     cookies = _cookies(url)
+    if clearance.get("Cookie"):
+        cookies = "; ".join(
+            part for part in (cookies, clearance["Cookie"]) if part)
     if cookies:
         cmd += ["-H", f"Cookie: {cookies}"]
     if referer:
@@ -349,6 +363,7 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None,
     data = _flaresolverr_fetch(url, proxy, session, max_timeout)
     if not data or str(data.get("status") or "").casefold() != "ok":
         return None
+    _persist_solution(url, data, proxy)
     solution = data.get("solution") or {}
     html_text = solution.get("response")
     return str(html_text) if html_text else None
@@ -367,6 +382,7 @@ def warm_session(url: str = BASE) -> Dict[str, Any]:
     if not data or str(data.get("status") or "").casefold() != "ok":
         message = str((data or {}).get("message") or "no response")
         raise ScraperError(f"FlareSolverr warm-up failed: {message}")
+    _persist_solution(url, data, proxy)
     solution = data.get("solution") or {}
     text = str(solution.get("response") or "")
     _check_blocked(text, url)
@@ -687,9 +703,10 @@ def parse_scene_list(text: str, base: str = BASE) -> List[Dict[str, Any]]:
     _check_blocked(text, "search results")
     scenes: List[Dict[str, Any]] = []
     seen = set()
-    for block in re.split(r'(?=<li[^>]*class="[^"]*media-item[^"]*")',
-                          text or ""):
-        if "media-item" not in block:
+    for block in re.split(
+            r'(?=<li[^>]*class="[^"]*(?:media-item|mtile-x7)[^"]*")',
+            text or ""):
+        if "media-item" not in block and "mtile-x7" not in block:
             continue
         href = _match(r'href="([^"]*/videos/\d+/[^"]*)"', block)
         if not href:
@@ -703,6 +720,12 @@ def parse_scene_list(text: str, base: str = BASE) -> List[Dict[str, Any]]:
                  or _clean(_match(
                      r'<a[^>]*class="[^"]*media-item__title[^"]*"[^>]*>(.*?)</a>',
                      block))
+                 or _attr(_match(
+                     r'(<a[^>]*class="[^"]*mtile-x7__title[^"]*"[^>]*>)',
+                     block) or "", "title")
+                 or _clean(_match(
+                     r'<a[^>]*class="[^"]*mtile-x7__title[^"]*"[^>]*>(.*?)</a>',
+                     block))
                  or _clean(_match(r'<p[^>]*class="titlevideospot"[^>]*>.*?'
                                   r'<a[^>]*>(.*?)</a>', block)))
         if not title:
@@ -710,8 +733,8 @@ def parse_scene_list(text: str, base: str = BASE) -> List[Dict[str, Any]]:
                                  block) or "", "title")
         image = _attr(_match(r'(<img\b[^>]*>)', block) or "", "src")
         duration = _parse_duration(_clean(_match(
-            r'<span[^>]*class="[^"]*media-item__info-item-length[^"]*"[^>]*>'
-            r'(.*?)</span>', block)))
+            r'<span[^>]*class="[^"]*(?:media-item|mtile-x7)__info-item-length'
+            r'[^"]*"[^>]*>(.*?)</span>', block)))
         scenes.append({key: value for key, value in {
             "title": title,
             "url": href,

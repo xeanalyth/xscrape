@@ -56,6 +56,28 @@ def test_parse_scene_list():
     assert scenes[0]["duration"] == 553
 
 
+def test_parse_scene_list_mtile_markup():
+    html = (
+        '<ul class="media-listing-grid"><li class="js-pop mtile-x7 ">'
+        '<div data-video-id="1128817" class="mtile-x7__inner-wrapper">'
+        '<a href="/videos/1128817/onlyflans/">'
+        '<img src="https://cdn.example/poster.jpg" alt="Onlyflans">'
+        '<span class="mtile-x7__info-item mtile-x7__info-item-length">'
+        "24:32</span></a>"
+        '<p class="titlevideospot"><a href="/videos/1128817/onlyflans/" '
+        'title="Onlyflans">Onlyflans</a></p>'
+        '<a href="/videos/1128817/onlyflans/" class="mtile-x7__title" '
+        'title="Onlyflans">Onlyflans</a></li></ul>'
+    )
+    scenes = bf.parse_scene_list(html, "https://www.bftv.tv")
+    assert scenes == [{
+        "title": "Onlyflans",
+        "url": "https://www.bftv.tv/videos/1128817/onlyflans/",
+        "image": "https://cdn.example/poster.jpg",
+        "duration": 1472,
+    }]
+
+
 def test_scene_search_uses_searchgate(monkeypatch):
     seen = []
 
@@ -111,6 +133,21 @@ def test_http_text_reports_block_when_solver_cannot_help(monkeypatch):
 
     with pytest.raises(bf.ScraperError, match="Age verification"):
         bf.http_text(SCENE_URL)
+
+
+def test_headers_use_solver_clearance(monkeypatch):
+    monkeypatch.setattr(
+        bf, "_clearance_headers",
+        lambda url, proxy: {
+            "Cookie": "cf_clearance=abc", "User-Agent": "SolverUA/1.0"})
+    monkeypatch.setattr(bf, "_cookies", lambda url=None: "sid=1")
+
+    headers = bf._headers(
+        None, "https://www.boyfriendtv.in/videos/814614/white-bull/")
+
+    assert headers["User-Agent"] == "SolverUA/1.0"
+    assert "sid=1" in headers["Cookie"]
+    assert "cf_clearance=abc" in headers["Cookie"]
 
 
 def test_flaresolverr_payload_forwards_proxy_credentials():
