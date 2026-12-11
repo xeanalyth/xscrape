@@ -13,13 +13,11 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-# Optional local-only settings, including XSCRAPE_TEST_PYTHON.
-if [[ -f "$ROOT/.env.dev" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$ROOT/.env.dev"
-  set +a
-fi
+# Optional local-only settings, including XSCRAPE_TEST_PYTHON. Values already
+# set in the environment win over the file.
+# shellcheck source=tools/local_env.sh
+. "$ROOT/tools/local_env.sh"
+load_local_env "$ROOT/.env.dev"
 
 has_pytest() {
   "$1" -c 'import pytest' >/dev/null 2>&1

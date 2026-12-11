@@ -23,11 +23,11 @@
 # yt-dlp plugins install into the standard user directory by default. A
 # custom target can be supplied through .env.dev (gitignored) as
 # XSCRAPE_YTDLP_PLUGIN_DIR; the file is optional, so public checkouts need no
-# host-specific settings. Reloading a long-running local daemon after a sync
-# is a separate local-only step.
+# host-specific settings. Values already set in the environment win over the
+# file. Reloading a long-running local daemon after a sync is a separate
+# local-only step.
 #
 # Overridable paths:
-# Package sources live under scrapers/ (manifest-driven).
 #
 #   XSCRAPE_YTDLP_PLUGIN_DIR  default ~/.config/yt-dlp/plugins
 #   STASH_SCRAPERS            default /data/stash/config/scrapers/xscrape
@@ -39,12 +39,9 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Local-only settings (proxy, plugin paths). Optional.
-if [ -f "$ROOT/.env.dev" ]; then
-  set -a
-  # shellcheck disable=SC1091
-  . "$ROOT/.env.dev"
-  set +a
-fi
+# shellcheck source=tools/local_env.sh
+. "$ROOT/tools/local_env.sh"
+load_local_env "$ROOT/.env.dev"
 
 PACKAGES="$ROOT/scrapers"
 YTDLP_PLUGIN_DIR="${XSCRAPE_YTDLP_PLUGIN_DIR:-$HOME/.config/yt-dlp/plugins}"

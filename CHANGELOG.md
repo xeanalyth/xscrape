@@ -13,7 +13,8 @@ daemon names or deep links to adult-site pages.
   directory by default (or an explicit `--target`/`XSCRAPE_YTDLP_PLUGIN_DIR`),
   and the daemon reload step has been removed from public code. The downloader
   log path and yt-dlp binary/config used by triage tools are likewise read from
-  the local env file.
+  the local env file. Caller-provided environment variables take precedence
+  over `.env.dev` in both the Python and shell loaders.
 
 - Repository layout now follows the community `scrapers-repo-template`:
   packages (including shared and family packages) live under `scrapers/`, and
