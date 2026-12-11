@@ -20,3 +20,6 @@ build/
 docs/BACKLOG.md
 docs/BACKLOG-ARCHIVE.md
 docs/LOCAL-ENVIRONMENT.md
+
+# Local agent skills (may reference local-only environment details)
+.opencode/
