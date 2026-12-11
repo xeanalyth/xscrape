@@ -34,8 +34,11 @@ no_proxy="$NO_PROXY"
 ## Committing changes
 
 Commit every code, YAML, manifest, test, tool and documentation update before
-finishing a task. Do not leave working-tree edits for a later session. Run the
-test suite and manifest/build checks first, then include the changes in a
+finishing a task. Do not leave working-tree edits for a later session. Test the
+code you changed first (the affected package's tests, or a targeted `pytest`
+selection) and run the manifest/build checks when packaged files or manifests
+changed. Full-suite and release-wide checks are for the end of the task or a
+dedicated validation pass, not after every edit. Then include the changes in a
 commit with a descriptive message. The working tree should be clean afterwards
 apart from ignored local artifacts such as `logs/`, `dist/` and caches.
 
@@ -271,7 +274,13 @@ not part of the public installer.
 
 ## Testing and validation
 
-Run the full test suite from the repository root:
+Test what you changed while you work. Run the tests for the affected package
+(`python -m pytest scrapers/<site>/tests -q`) or a targeted selection rather
+than the whole suite after every edit. Re-run only the impacted tests after a
+follow-up change.
+
+Run the full test suite from the repository root when a task is complete, or in
+a dedicated validation pass:
 
 ```sh
 ./builder/test.sh          # picks a Python with the test dependencies
