@@ -10,7 +10,7 @@ Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
 
-Last verified: 2026-12-12.
+Last verified: 2026-12-12 01:56 (targeted recheck of all flagged packages).
 
 ## 12milf — HTTP 429 under repeated runs
 
@@ -18,6 +18,10 @@ Last verified: 2026-12-12.
 yt-dlp paths. A single daily run usually passes; back-to-back full runs can hit
 the limit on the search action, and the local downloader can hit it for the
 same scene.
+
+Rechecked 2026-12-12 01:56: both the Stash performer path and the yt-dlp
+extractor passed (16.4 s and 4.5 s), so the limit did not trigger on that run.
+The rate limit remains possible on back-to-back runs.
 
 Priority: low (site rate limit).
 
@@ -39,6 +43,10 @@ exists.
 Retested 2026-12-11 21:58: both paths still fail with proxy `CONNECT 503`; the
 solver's browser also reports `ERR_TUNNEL_CONNECTION_FAILED` for the same
 route. Unchanged.
+
+Rechecked 2026-12-12 01:56: the Stash and yt-dlp paths still fail. The Stash
+script returned no scene result after 55.7 s, and yt-dlp reported proxy
+`CONNECT 503` after 33.3 s. No route change.
 
 Priority: medium (environment-dependent).
 
@@ -77,6 +85,10 @@ which exceeds Stash's 45-second solver cap, so an unprepped daily run keeps the
 Stash flag; the yt-dlp 120-second path can still solve but remains intermittent
 when the solver's browser crashes.
 
+Rechecked 2026-12-12 01:56 on a cold run: the Stash performer path passed in
+14.1 s, while yt-dlp still received HTTP 403 in 8.0 s. The split result is the
+same intermittent pattern; no flag change.
+
 Priority: medium (environment-dependent).
 
 ## StepRoleplay — HLS CDN returns 404
@@ -93,6 +105,9 @@ Failed to download m3u8 information: HTTP Error 404: Not Found
 
 Keep the skip until the CDN serves a manifest again, then remove it and confirm
 the extractor resolves formats.
+
+Rechecked 2026-12-12 01:56: the Stash metadata path still passes in 4.3 s and
+the yt-dlp skip remains correct.
 
 Priority: low (upstream CDN).
 
@@ -125,5 +140,9 @@ restart.
 The `sceneByName` target also works again: search results moved to `mtile-x7`
 markup and the parser now accepts it, and the live query is the shorter
 `white bull` phrase the site indexes.
+
+Rechecked 2026-12-12 01:56 on a cold run: both paths were challenged. The Stash
+search path failed at the 60 s cap (62.7 s total) and yt-dlp got HTTP 403 in
+54.2 s, so the warm-session caveat still applies.
 
 Priority: medium (anti-bot timing).
