@@ -13,6 +13,14 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 
+# The index CLI only needs the stdlib shared helper. Handle it before the
+# Stash-only AyloAPI/py_common dependencies are imported so the script also
+# runs from a plain shell.
+if __name__ == "__main__":
+    _index_result = run_index_cli(None, __file__)
+    if _index_result is not None:
+        raise SystemExit(_index_result)
+
 # Stash injects the community helper directory for community scrapers. Local
 # packages live under me/, so add the shared community helpers explicitly.
 _here = Path(__file__).resolve()

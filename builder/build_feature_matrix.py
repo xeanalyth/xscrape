@@ -31,7 +31,7 @@ EXTRA_NOTES: Dict[str, str] = {
     "faphouse": "Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "iceporn": "Stash: optional curl_cffi impersonation fallback.",
     "ixxx": "Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
-    "kink": "Stash: optional curl_cffi fallback; YAML uses useSurf impersonation.",
+    "kink": "Stash: script scraper with optional curl_cffi impersonation fallback.",
     "pimpbunny": "Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "porndoe": "Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "pornflip": "Stash: optional curl_cffi challenge fallback.",

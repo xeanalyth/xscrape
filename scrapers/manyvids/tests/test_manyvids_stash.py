@@ -1,37 +1,111 @@
 import hashlib
+import importlib.util
 import re
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "manyvids_scraper", ROOT / "manyvids_scraper.py")
+mv = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(mv)
+
+SCENE = {
+    "id": 1234567,
+    "title": "A Scene &amp; More",
+    "description": "<p>Line one</p><p>line two</p>",
+    "url": "/Video/1234567/a-scene-and-more",
+    "launchDate": "2024-05-06T00:00:00.000Z",
+    "screenshot": "https://cdn.example/scene.jpg",
+    "tagList": [{"label": "Tag One"}, {"label": "Tag One"}],
+    "model": {
+        "displayName": "Alex Doe",
+        "profileUrl": "/Profile/42/alex-doe",
+    },
+}
 
 
 def load_definition():
     return yaml.safe_load((ROOT / "manyvids.yml").read_text(encoding="utf-8"))
 
 
-def test_scene_search_does_not_return_images():
-    definition = load_definition()
-    assert "Image" not in definition["jsonScrapers"]["sceneSearch"]["scene"]
+def test_scene_search_does_not_return_images(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {
+        "vids": [{
+            "id": 1234567,
+            "title": "A Scene",
+            "slug": "a-scene",
+        }]
+    })
+    results = mv.search_scenes("A Scene")
+    assert results == [{
+        "title": "A Scene",
+        "url": "https://www.manyvids.com/Video/1234567/a-scene",
+        "code": "1234567",
+    }]
+    assert "image" not in results[0]
 
 
-def test_scene_scraper_still_returns_images():
-    definition = load_definition()
-    assert definition["jsonScrapers"]["sceneScraper"]["scene"]["Image"]
+def test_fetch_scene_returns_full_metadata(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {"data": SCENE})
+    scene = mv.fetch_scene("https://www.manyvids.com/Video/1234567/a-scene")
+    assert scene["title"] == "A Scene & More"
+    assert scene["details"] == "Line one line two"
+    assert scene["code"] == "1234567"
+    assert scene["date"] == "2024-05-06"
+    assert scene["image"] == "https://cdn.example/scene.jpg"
+    assert scene["url"] == (
+        "https://www.manyvids.com/Video/1234567/a-scene-and-more")
+    assert [tag["name"] for tag in scene["tags"]] == ["Tag One"]
+    assert scene["performers"] == [{
+        "name": "Alex Doe",
+        "urls": ["https://www.manyvids.com/Profile/42/alex-doe"],
+    }]
+    assert scene["studio"] == {
+        "name": "Alex Doe",
+        "url": "https://www.manyvids.com/Profile/42/alex-doe",
+    }
 
 
-def test_scene_actions_are_present():
+def test_fetch_performer_maps_social_urls(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {"data": {
+        "displayName": "Alex Doe",
+        "legacyUserId": 42,
+        "urlHandle": "alex-doe",
+        "socLinkInstagram": "@alex",
+        "socLinkTwitter": "https://twitter.com/alex",
+        "location": "Texas",
+        "hairColor": "Brown",
+        "createdAt": "2020-01-02T00:00:00.000Z",
+        "portrait": "https://cdn.example/alex.jpg",
+        "description": "<p>Bio</p>",
+    }})
+    performer = mv.fetch_performer("https://www.manyvids.com/Profile/42/alex-doe")
+    assert performer["name"] == "Alex Doe"
+    assert performer["urls"] == [
+        "https://www.manyvids.com/Profile/42/alex-doe/Store/Videos",
+        "https://instagram.com/alex",
+        "https://twitter.com/alex",
+    ]
+    assert performer["careerStart"] == "2020"
+
+
+def test_scene_actions_are_scripts():
     definition = load_definition()
     for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",
-                   "sceneByFragment"):
+                   "sceneByFragment", "performerByURL", "performerByName",
+                   "performerByFragment"):
         assert action in definition
+    text = (ROOT / "manyvids.yml").read_text(encoding="utf-8")
+    assert "scrapeJson" not in text
+    assert "jsonScrapers" not in text
 
 
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)
-    assert files == ["manyvids.yml"]
+    assert files == ["manyvids.yml", "manyvids_scraper.py"]
     digest = hashlib.sha256()
     for name in files:
         digest.update((ROOT / name).read_bytes())

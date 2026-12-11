@@ -705,8 +705,33 @@ def _stash_result(value):
     return value
 
 
+def _index_entries(_index_url, _timeout, limit, kind):
+    """Return the latest scenes from 01tube's JSON listing API."""
+    if kind not in {"scene", "auto", "all"}:
+        return []
+    count = max(1, min(int(limit or 20), 100))
+    url = (
+        f"{BASE}/api/json/videos2/86400/str/latest-updates/{count}/"
+        "..1.all....json"
+    )
+    data = http_json(url)
+    videos = data.get("videos") if isinstance(data, dict) else None
+    if not isinstance(videos, list):
+        return []
+    entries = []
+    for video in videos:
+        if not isinstance(video, dict):
+            continue
+        entries.append({
+            "url": _slug_url(video),
+            "title": clean_title(str(video.get("title") or "")),
+        })
+    return entries
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    _index_result = run_index_cli(
+        argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option

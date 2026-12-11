@@ -25,6 +25,15 @@ from xscrape_common.tags import (
     normalise_tag_name,
 )
 from xscrape_common.index import run_index_cli
+
+# The index CLI only needs the stdlib shared helper. Handle it before py_common
+# and the Stash-only dependencies are imported so the script also runs from a
+# plain shell without the community helper tree.
+if __name__ == "__main__":
+    _index_result = run_index_cli(None, __file__)
+    if _index_result is not None:
+        raise SystemExit(_index_result)
+
 from py_common import log
 from py_common.deps import ensure_requirements
 from py_common.types import ScrapedPerformer, ScrapedScene, ScrapedStudio
@@ -453,14 +462,170 @@ def parse_scene_page(html_content: str, url: str) -> ScrapedScene:
     return scene
 
 
-def _is_scene_page(status_code: int, final_url: str | None) -> bool:
+def _info_piece(tree, label: str) -> str | None:
+    for piece in tree.xpath(
+            "//div[contains(@class,'infoPiece')]"
+            "[.//span[contains(., $label)]]", label=label):
+        value = _first_content(piece, ".//span[contains(@class,'smallInfo')]")
+        if value:
+            return value
+        text = _text(piece)
+        if ":" in text:
+            value = text.split(":", 1)[1].strip()
+            if value:
+                return value
+    return None
+
+
+def _parse_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    text = value.strip()
+    match = re.match(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if match:
+        return match.group(0)
+    match = re.search(r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})", text)
+    if match:
+        months = {
+            "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+            "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+        }
+        month = months.get(match.group(1)[:3].lower())
+        if month:
+            return f"{int(match.group(3)):04d}-{month:02d}-{int(match.group(2)):02d}"
+    return None
+
+
+def _year(value: str | None) -> str | None:
+    if not value:
+        return None
+    match = re.search(r"\d{4}", value)
+    return match.group(0) if match else None
+
+
+def parse_performer_page(html_content: str, url: str) -> ScrapedPerformer:
+    """Parse a Pornhub model/pornstar page."""
+    if not html_content or not html_content.strip():
+        return {}
+
+    tree = lxml.html.fromstring(html_content)
+    name = _first_content(
+        tree, '//h1[@itemprop="name"] | //div[@class="infoContainer"]//h1')
+    if not name:
+        return {}
+
+    performer: ScrapedPerformer = {"name": name}
+
+    birthdate = _parse_date(
+        _first_content(tree, '//span[@itemprop="birthDate"]')
+        or _info_piece(tree, "Born:"))
+    if birthdate:
+        performer["birthdate"] = birthdate
+
+    country = _info_piece(tree, "Birthplace:") or _info_piece(
+        tree, "City and Country:") or _info_piece(tree, "Birth Place:")
+    if country:
+        country = re.sub(r".+,\s?([^,]+$)", r"\1", country).strip()
+        if country in ("US", "United States of America"):
+            country = "USA"
+        if country:
+            performer["country"] = country
+
+    gender = _info_piece(tree, "Gender:")
+    if gender:
+        gender_map = {
+            "Trans Man": "transgender_male",
+            "Trans Woman": "transgender_female",
+        }
+        if gender in gender_map:
+            performer["gender"] = gender_map[gender]
+
+    measurements = _info_piece(tree, "Measurements:")
+    if measurements:
+        performer["measurements"] = measurements
+
+    weight = _info_piece(tree, "Weight:")
+    if weight:
+        match = re.search(r"\((\d+)\s*kg\)", weight)
+        if match:
+            performer["weight"] = match.group(1)
+
+    height = _info_piece(tree, "Height:")
+    if height:
+        match = re.search(r"\((\d+)\s*cm\)", height)
+        if match:
+            performer["height"] = match.group(1)
+
+    details = _first_content(
+        tree,
+        '//div[@itemprop="description" or starts-with(@class,"text longBio")]')
+    if details:
+        performer["details"] = details
+
+    for field, label in (
+            ("ethnicity", "Ethnicity:"),
+            ("fake_tits", "Fake Boobs:"),
+            ("piercings", "Piercings:"),
+            ("tattoos", "Tattoos:"),
+            ("hair_color", "Hair Color:")):
+        value = _info_piece(tree, label)
+        if value:
+            performer[field] = value
+
+    career = _info_piece(tree, "Career Start and End:")
+    if career:
+        years = re.findall(r"\d{4}", career)
+        if years:
+            performer["career_start"] = years[0]
+            if len(years) > 1:
+                performer["career_end"] = years[-1]
+
+    urls: list[str] = []
+    canonical = _first_content(tree, '//link[@rel="canonical"][1]/@href')
+    if canonical:
+        urls.append(canonical)
+    for href in tree.xpath(
+            '//ul[contains(@class,"socialList")]'
+            '//a[contains(@href,"instagram.com/")]/@href'
+            '| //ul[contains(@class,"socialList")]'
+            '//a[contains(@href,"twitter.com/")]/@href'):
+        absolute = _absolute(href)
+        if absolute and absolute not in urls:
+            urls.append(absolute)
+    if urls:
+        performer["urls"] = urls
+
+    image = _first_content(
+        tree, '//div[@class="thumbImage"]/img/@src'
+        '| //img[@id="getAvatar"]/@src')
+    if image:
+        performer["image"] = _absolute(image)
+
+    return _stash_result(performer)
+
+
+def performer_by_url(url: str) -> ScrapedPerformer:
+    try:
+        response = session.get(url, timeout=20)
+    except requests.RequestException as e:
+        log.warning(f"Failed to fetch Pornhub performer {url}: {e}")
+        return {}
+    if response.status_code != 200:
+        log.warning(
+            f"Pornhub performer {url} returned status {response.status_code}; "
+            "retrying with browser impersonation")
+        response = _impersonated_get(url, timeout=20)
+    if response is None or response.status_code != 200:
+        return {}
+    return parse_performer_page(response.text, response.url or url)
+
+
+
     # Pornhub redirects blocked or removed videos to the homepage with a 200
     # status. Parsing that page yields no performers/tags (and often no title),
     # so treat it as a failed fetch rather than a valid scene.
     return status_code == 200 and bool(
         re.search(r"view_video\.php|/video/", final_url or ""))
-
-
 def _fetch_scene_page(url: str) -> tuple[str, str] | None:
     try:
         response = session.get(url, timeout=20)
@@ -561,6 +726,7 @@ STASH_ACTIONS = (
     "sceneByFragment",
     "sceneByQueryFragment",
     "sceneByName",
+    "performerByURL",
     "performerByName",
 )
 
@@ -571,6 +737,8 @@ def stash_action(action: str, payload: dict):
             return scene_by_url(url)
         case "sceneByFragment" | "sceneByQueryFragment", payload:
             return fragment_scene(payload)
+        case "performerByURL", {"url": url} if url:
+            return performer_by_url(url)
         case "performerByName", {"name": name} if name:
             return performer_by_name(name)
         case "sceneByName", {"name": name} if name:

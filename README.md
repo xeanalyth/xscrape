@@ -130,14 +130,18 @@ dependencies are `pytest`, `PyYAML`, `requests`, `lxml`, `curl_cffi`,
 
 ### Discovering fresh live targets
 
-Every site script has an `--index` option that returns the content links and
-titles found on an index or listing page. It is useful when a live-test target
-has gone stale: run it against the site's home page (or any listing page) and
-pick a current URL from the JSON result.
+Every package has an `--index` option that returns the content links and titles
+found on an index or listing page. It is useful when a live-test target has
+gone stale: run it against the site's home page (or any listing page) and pick a
+current URL from the JSON result. Every package exposes it from its own site
+script.
 
 ```bash
-# Infer the home page from the script BASE or manifest URL patterns
+# Infer the page from metadata.index_url, the script BASE or URL patterns
 python3 scrapers/<site>/<site>_scraper.py --index
+
+# Shared-runtime packages select the site the same way their YAML does
+python3 scrapers/_xscrape_shared/hgf_network_scraper.py --site <site-key> --index
 
 # Use a specific index page and limit the result
 python3 scrapers/<site>/<site>_scraper.py \
@@ -153,8 +157,11 @@ python3 scrapers/<site>/<site>_scraper.py --index --index-jsonl \
 
 The result is a JSON array of `{"url": ..., "title": ...}` entries. Patterns
 come from the package's Stash YAML URL lists, with the manifest `metadata`
-values as a fallback. The option honours the standard proxy environment
-variables and never reads Stash stdin.
+values as a fallback. A manifest can set `metadata.index_url` for a listing page
+that works better than the home page, and `metadata.index_urls` when the index
+needs narrower patterns than Stash URL routing. JavaScript-only sites such as
+01tube supply their own index provider. The option honours the standard proxy
+environment variables and never reads Stash stdin.
 
 ### Package and documentation checks
 

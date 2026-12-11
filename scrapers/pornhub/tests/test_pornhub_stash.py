@@ -252,6 +252,71 @@ def test_search_retries_blocked_request_with_impersonation(monkeypatch):
     assert FakeCurl.called
 
 
+def test_parse_performer_page(monkeypatch):
+    import sys
+
+    import pytest
+
+    sys.path.insert(0, str(ROOT))
+    pytest.importorskip("py_common")
+    import pornhub_scraper as ph
+
+    markup = """
+    <html><body>
+      <div class="infoContainer"><h1>Jane Doe</h1></div>
+      <div class="infoPiece"><span>Born:</span><span class="smallInfo">Jan 2, 1990</span></div>
+      <div class="infoPiece"><span>Birthplace:</span><span class="smallInfo">Los Angeles, CA, USA</span></div>
+      <div class="infoPiece"><span>Gender:</span><span class="smallInfo">Trans Woman</span></div>
+      <div class="infoPiece"><span>Measurements:</span><span class="smallInfo">34D-24-36</span></div>
+      <div class="infoPiece"><span>Weight:</span><span class="smallInfo">130 lbs (59 kg)</span></div>
+      <div class="infoPiece"><span>Height:</span><span class="smallInfo">5 ft 6 in (168 cm)</span></div>
+      <div class="infoPiece"><span>Ethnicity:</span><span class="smallInfo">Asian</span></div>
+      <div class="infoPiece"><span>Fake Boobs:</span><span class="smallInfo">Yes</span></div>
+      <div class="infoPiece"><span>Piercings:</span><span class="smallInfo">Navel</span></div>
+      <div class="infoPiece"><span>Tattoos:</span><span class="smallInfo">Arm</span></div>
+      <div class="infoPiece"><span>Hair Color:</span><span class="smallInfo">Black</span></div>
+      <div class="infoPiece"><span>Career Start and End:</span><span class="smallInfo">2010 to 2020</span></div>
+      <div itemprop="description">A biography.</div>
+      <link rel="canonical" href="https://www.pornhub.com/model/jane-doe">
+      <ul class="socialList">
+        <li><a href="https://instagram.com/janedoe">instagram</a></li>
+        <li><a href="https://twitter.com/janedoe">twitter</a></li>
+      </ul>
+      <div class="thumbImage"><img src="https://cdn.example/jane.jpg"></div>
+    </body></html>
+    """
+    performer = ph.parse_performer_page(markup, "https://www.pornhub.com/model/jane-doe")
+    assert performer["name"] == "Jane Doe"
+    assert performer["birthdate"] == "1990-01-02"
+    assert performer["country"] == "USA"
+    assert performer["gender"] == "transgender_female"
+    assert performer["measurements"] == "34D-24-36"
+    assert performer["weight"] == "59"
+    assert performer["height"] == "168"
+    assert performer["ethnicity"] == "Asian"
+    assert performer["fake_tits"] == "Yes"
+    assert performer["piercings"] == "Navel"
+    assert performer["tattoos"] == "Arm"
+    assert performer["hair_color"] == "Black"
+    assert performer["career_start"] == "2010"
+    assert performer["career_end"] == "2020"
+    assert performer["details"] == "A biography."
+    assert performer["urls"] == [
+        "https://www.pornhub.com/model/jane-doe",
+        "https://instagram.com/janedoe",
+        "https://twitter.com/janedoe",
+    ]
+    assert performer["image"] == "https://cdn.example/jane.jpg"
+
+
+def test_yaml_performer_url_is_a_script():
+    text = (ROOT / "pornhub.yml").read_text(encoding="utf-8")
+    assert "scrapeXPath" not in text
+    assert "xPathScrapers" not in text
+    assert "pornhub_scraper.py" in text
+    assert "action: script" in text
+
+
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

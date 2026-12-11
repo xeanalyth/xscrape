@@ -2,55 +2,38 @@ name: GayHDPorno
 
 # GayHDPorno is a server-rendered tube. Scene pages expose OpenGraph/Yandex
 # metadata and direct MP4 sources; the search page is /se/?query=<text>.
-# There are no performer/profile pages.
+# There are no performer/profile pages, so only scene actions are provided.
 
 sceneByURL:
-  - action: scrapeXPath
+  - action: script
     url:
       - gayhdporno.com/videos/
-    scraper: sceneScraper
+    script:
+      - python3
+      - gayhdporno_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-  action: scrapeXPath
-  queryURL: https://gayhdporno.com/se/?query={}
-  scraper: sceneSearch
+  action: script
+  script:
+    - python3
+    - gayhdporno_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByQueryFragment:
-  action: scrapeXPath
-  queryURL: "{url}"
-  scraper: sceneScraper
+  action: script
+  script:
+    - python3
+    - gayhdporno_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
-xPathScrapers:
-  sceneScraper:
-    scene:
-      Title:
-        selector: //div[contains(@class, 'fulfilled')]/div[contains(@class, 'footjob')]
-      Date:
-        selector: //meta[@property='ya:ovs:upload_date']/@content
-        postProcess:
-          - replace:
-              - regex: 'T.*$'
-                with: ''
-      Image: //meta[@property='og:image']/@content
-      Code: //meta[@property='ya:ovs:content_id']/@content
-      URL: //meta[@property='og:url']/@content
-      Tags:
-        Name:
-          selector: //meta[@property='video:tag']/@content
-          split: ','
-      Studio:
-        Name:
-          fixed: GayHDPorno
-
-  sceneSearch:
-    common:
-      $cards: (//ul[contains(@class, 'leggings')])[1]/li[contains(@class, 'giovanni')]
-    scene:
-      Title: $cards//div[contains(@class, 'destroy')]
-      URLs:
-        selector: $cards/a[1]/@href
-        postProcess:
-          - replace:
-              - regex: ^
-                with: https://gayhdporno.com
-      Image: $cards//img/@data-src
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gayhdporno_scraper.py
+    - --stash
+    - sceneByFragment

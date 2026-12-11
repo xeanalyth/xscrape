@@ -2,13 +2,14 @@ id: BiGuysFuck
 name: Bi Guys Fuck
 metadata:
   description: Scene and performer metadata for biguysfuck.com (HotGuysFuck network).
+  index_url: https://www.biguysfuck.com/
   scene_urls:
   - biguysfuck.com/video/
   performer_urls:
   - biguysfuck.com/model/
-version: "20261208.225939"
-date: "2026-12-08 22:59:39"
-content_hash: de42ada98b71269e4261a602829493cda3a9d0376965072cf1882585246f70f3
+version: "20261211.092638"
+date: "2026-12-11 09:26:38"
+content_hash: e6e1e0326e4e32f4bde1f0f95796faeb9670911bc6e0b1abd6c6a7bd70726551
 requires: []
 source_repository: ""
 files:

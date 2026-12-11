@@ -32,6 +32,22 @@ _IGNORED_PREFIXES = (
     "javascript:", "mailto:", "tel:", "data:", "blob:",
 )
 _SPACE_RE = re.compile(r"\s+")
+_BADGE_RE = re.compile(
+    r"(?i)^(?:"
+    r"\d{1,2}:\d{2}(?::\d{2})?"
+    r"|\d{3,4}p"
+    r"|\d{2,4}x\d{2,4}"
+    r"|[48]k|fhd|uhd|hd|full\s*hd|premium|cc"
+    r")$"
+)
+_LEADING_BADGE_RE = re.compile(
+    r"(?i)^\s*(?:"
+    r"\d{1,2}:\d{2}(?::\d{2})?"
+    r"|\d{3,4}p"
+    r"|\d{2,4}x\d{2,4}"
+    r"|[48]k|fhd|uhd|hd|full\s*hd"
+    r")\s*[-–—:|]?\s*"
+)
 _TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "utm_id", "fbclid", "gclid", "ref", "referrer",
@@ -43,6 +59,17 @@ _NAVIGATION_SEGMENTS = {
 }
 _NAVIGATION_QUERY_KEYS = {
     "page", "p", "sort", "order", "filter", "q", "search", "offset",
+    "action", "trace",
+}
+# Path segments used by listing/navigation pages.  These are filtered for
+# scene index pages so a broad package URL pattern such as "xhamster" does not
+# turn the site menu into fake scenes.  Performer/group lookups keep them.
+_LISTING_SEGMENTS = {
+    "best", "categories", "category", "c", "channels", "channel", "community",
+    "galleries", "gallery", "latest", "liked", "live", "models", "model", "my", "new",
+    "p", "photos", "pics", "popular", "pornstars", "pornstar", "random",
+    "red", "shorts", "sponsor", "tags", "tag", "top", "trending", "videos",
+    "videos-i-like", "watch-history", "watch-later", "weekly",
 }
 _KIND_KEYS = {
     "scene": ("sceneByURL", "scene_urls"),
@@ -110,6 +137,20 @@ def _pattern_parts(pattern: str) -> Tuple[str, str, str]:
     )
 
 
+def _boundary_ok(tail: str, pattern: str) -> bool:
+    """Require a token boundary after a pattern that ends in a word character.
+
+    This keeps ``xvideos.com/video`` from matching ``/videos-i-like`` while
+    still accepting ``/video.abc`` and ``/video/123``.
+    """
+    if not tail:
+        return False
+    last = str(pattern or "").rstrip()[-1:]
+    if last.isalnum() or last == "_":
+        return not (tail[:1].isalnum() or tail[:1] == "_")
+    return True
+
+
 def _looks_like_content_url(url: str, pattern: str) -> bool:
     """Reject a match that stops at the site root or a bare listing prefix."""
     lowered_url = url.lower()
@@ -120,6 +161,8 @@ def _looks_like_content_url(url: str, pattern: str) -> bool:
     tail: Optional[str] = None
     if lowered_pattern in lowered_url:
         tail = lowered_url.split(lowered_pattern, 1)[1]
+        if not _boundary_ok(tail, lowered_pattern):
+            return False
     else:
         # Fall back to host/path/query comparison for scheme and ``www.``
         # differences between the pattern and the absolute link.
@@ -136,6 +179,8 @@ def _looks_like_content_url(url: str, pattern: str) -> bool:
         if not prefix or prefix not in candidate:
             return False
         tail = candidate.split(prefix, 1)[1]
+        if not _boundary_ok(tail, prefix):
+            return False
 
     if tail is None:
         return False
@@ -144,9 +189,17 @@ def _looks_like_content_url(url: str, pattern: str) -> bool:
     return bool(tail.split("?", 1)[0].strip("/"))
 
 
+def matching_pattern(url: str, patterns: Iterable[str]) -> Optional[str]:
+    """Return the first package URL pattern that *url* satisfies."""
+    for pattern in patterns:
+        if _looks_like_content_url(url, pattern):
+            return str(pattern)
+    return None
+
+
 def matches_url_pattern(url: str, patterns: Iterable[str]) -> bool:
     """Return True when *url* is a content URL for one of *patterns*."""
-    return any(_looks_like_content_url(url, pattern) for pattern in patterns)
+    return matching_pattern(url, patterns) is not None
 
 
 def title_from_url(url: str) -> str:
@@ -163,12 +216,29 @@ def title_from_url(url: str) -> str:
     return words[:1].upper() + words[1:]
 
 
+def _strip_badges(value: str) -> str:
+    """Remove leading/trailing duration and resolution badges from a card."""
+    text = _clean_text(value)
+    previous = None
+    while text and text != previous:
+        previous = text
+        text = _LEADING_BADGE_RE.sub("", text)
+        parts = text.rsplit(None, 1)
+        if len(parts) == 2 and _BADGE_RE.match(parts[1]):
+            text = parts[0].rstrip(" -–—:|")
+    return text.strip()
+
+
+def _is_badge(value: str) -> bool:
+    return bool(_BADGE_RE.match(_clean_text(value)))
+
+
 class _AnchorParser(HTMLParser):
     """Collect anchors with their visible text and useful title attributes."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.anchors: List[Dict[str, str]] = []
+        self.anchors: List[Dict[str, Any]] = []
         self._stack: List[Dict[str, Any]] = []
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
@@ -178,37 +248,57 @@ class _AnchorParser(HTMLParser):
             anchor = {
                 "href": attributes.get("href", ""),
                 "text": [],
-                "title": attributes.get("title", ""),
-                "aria": attributes.get("aria-label", ""),
-                "alt": "",
+                "titles": [],
+                "alts": [],
             }
             self._stack.append(anchor)
-        elif tag == "img" and self._stack:
+            self._add_title_attributes(anchor, attributes)
+            return
+        if not self._stack:
+            return
+        anchor = self._stack[-1]
+        self._add_title_attributes(anchor, attributes)
+        if tag == "img":
             alt = _clean_text(attributes.get("alt"))
-            if alt and not self._stack[-1]["alt"]:
-                self._stack[-1]["alt"] = alt
+            if alt:
+                anchor["alts"].append(alt)
+
+    @staticmethod
+    def _add_title_attributes(anchor: Dict[str, Any],
+                              attributes: Dict[str, str]) -> None:
+        for key in ("title", "data-title", "data-original-title", "aria-label"):
+            value = _clean_text(attributes.get(key))
+            if value:
+                anchor["titles"].append(value)
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "a" and self._stack:
             anchor = self._stack.pop()
-            self.anchors.append({
-                "href": anchor["href"],
-                "text": _clean_text(" ".join(anchor["text"])),
-                "title": _clean_text(anchor["title"]),
-                "aria": _clean_text(anchor["aria"]),
-                "alt": anchor["alt"],
-            })
+            self.anchors.append(anchor)
 
     def handle_data(self, data: str) -> None:
         if self._stack and data.strip():
             self._stack[-1]["text"].append(data)
 
 
-def _anchor_title(anchor: Dict[str, str]) -> str:
-    for key in ("text", "title", "aria", "alt"):
-        value = _clean_text(anchor.get(key))
-        if value:
-            return value
+def _anchor_title(anchor: Dict[str, Any]) -> str:
+    """Pick a real title instead of a duration/resolution card badge."""
+    candidates: List[str] = []
+    for value in anchor.get("titles") or []:
+        candidates.append(_strip_badges(value))
+    for value in anchor.get("alts") or []:
+        candidates.append(_strip_badges(value))
+    text_parts = [_clean_text(part) for part in anchor.get("text") or []]
+    candidates.append(_strip_badges(" ".join(text_parts)))
+    candidates.extend(_strip_badges(part) for part in text_parts)
+
+    usable = [
+        candidate for candidate in candidates
+        if candidate and not _is_badge(candidate)
+        and re.search(r"[A-Za-z]", candidate)
+    ]
+    if usable:
+        return max(usable, key=len)
     return ""
 
 
@@ -218,6 +308,7 @@ def extract_index_entries(
     patterns: Sequence[str],
     *,
     limit: Optional[int] = None,
+    kind: str = "scene",
 ) -> List[Dict[str, str]]:
     """Return ``{"url", "title"}`` entries found in *markup*.
 
@@ -244,19 +335,31 @@ def extract_index_entries(
             continue
         if _path_is_asset(absolute):
             continue
-        path_segments = {
+        path_segments = [
             segment.lower() for segment in parts.path.split("/") if segment
-        }
-        if path_segments & _NAVIGATION_SEGMENTS:
+        ]
+        if not path_segments:
             continue
         query_keys = {
             key.lower()
             for key, _ in urllib.parse.parse_qsl(
                 parts.query, keep_blank_values=True)
         }
-        if not parts.path.strip("/") and query_keys & _NAVIGATION_QUERY_KEYS:
+        if query_keys & _NAVIGATION_QUERY_KEYS:
             continue
-        if not matches_url_pattern(absolute, patterns):
+        pattern = matching_pattern(absolute, patterns)
+        if pattern is None:
+            continue
+        blocked_segments = _NAVIGATION_SEGMENTS
+        if kind not in {"performer", "group", "gallery", "image"}:
+            blocked_segments = blocked_segments | _LISTING_SEGMENTS
+        pattern_path = _pattern_parts(pattern)[1]
+        pattern_segments = [
+            segment.lower() for segment in pattern_path.split("/") if segment
+        ]
+        if pattern_segments and path_segments[:len(pattern_segments)] == pattern_segments:
+            path_segments = path_segments[len(pattern_segments):]
+        if set(path_segments) & blocked_segments:
             continue
         key = absolute.lower()
         if key in seen:
@@ -299,8 +402,12 @@ def _yaml_module():
     return yaml
 
 
-def _manifest_patterns(package_dir: Path) -> Dict[str, List[str]]:
-    """Read ``metadata.*_urls`` values from a package manifest."""
+def _manifest_metadata(package_dir: Path) -> Dict[str, Any]:
+    """Read the manifest's ``metadata`` mapping.
+
+    The simple fallback covers ``*_urls`` lists and ``index_url`` when PyYAML
+    is not installed in the runtime.
+    """
     text = _read_text(package_dir / "manifest")
     if not text:
         return {}
@@ -312,30 +419,45 @@ def _manifest_patterns(package_dir: Path) -> Dict[str, List[str]]:
             data = {}
         metadata = data.get("metadata") if isinstance(data, dict) else {}
         if isinstance(metadata, dict):
-            return {
-                kind: _dedupe(metadata.get(key) or [])
-                for kind, (_, key) in _KIND_KEYS.items()
-                if isinstance(metadata.get(key), list)
-            }
+            return metadata
 
-    # Fallback for runtimes without PyYAML: read the simple metadata list.
-    result: Dict[str, List[str]] = {}
+    result: Dict[str, Any] = {}
     current: Optional[str] = None
     for line in text.splitlines():
-        match = re.match(r"^  ([A-Za-z0-9_]+):\s*$", line)
+        match = re.match(r"^  ([A-Za-z0-9_]+):\s*(.*)$", line)
         if match:
-            key = match.group(1)
-            current = next(
-                (kind for kind, (_, manifest_key) in _KIND_KEYS.items()
-                 if manifest_key == key), None)
-            if current:
-                result.setdefault(current, [])
+            key, value = match.group(1), match.group(2).strip()
+            current = key
+            if value:
+                result[key] = value.strip("\"'")
+            else:
+                result.setdefault(key, [])
             continue
         if current and re.match(r"^  - ", line):
+            if not isinstance(result.get(current), list):
+                result[current] = []
             result[current].append(line.split("-", 1)[1].strip())
         elif line.strip() and not line.startswith(" "):
             current = None
     return result
+
+
+def _manifest_patterns(package_dir: Path) -> Dict[str, List[str]]:
+    """Read ``metadata.*_urls`` values from a package manifest."""
+    metadata = _manifest_metadata(package_dir)
+    return {
+        kind: _dedupe(metadata.get(key) or [])
+        for kind, (_, key) in _KIND_KEYS.items()
+        if isinstance(metadata.get(key), list)
+    }
+
+
+def manifest_index_url(package_dir: Path) -> Optional[str]:
+    """Return an optional manifest ``metadata.index_url`` override."""
+    value = _manifest_metadata(package_dir).get("index_url")
+    if isinstance(value, str) and value.strip():
+        return value.strip().strip("\"'")
+    return None
 
 
 def _yaml_patterns(path: Path) -> Dict[str, List[str]]:
@@ -399,6 +521,14 @@ def package_patterns(
         for name, values in manifest.items():
             collected.setdefault(name, []).extend(values)
     collected = {name: _dedupe(values) for name, values in collected.items()}
+
+    # ``metadata.index_urls`` lets a package use narrower patterns for its
+    # index page than Stash needs for URL routing.  It applies to scene/auto
+    # lookups only; performer/group/gallery keep their action patterns.
+    index_urls = _manifest_metadata(package_dir).get("index_urls")
+    if (kind in {"scene", "auto"} and isinstance(index_urls, list)
+            and index_urls):
+        return {"scene": _dedupe(str(item) for item in index_urls)}
 
     if kind == "all":
         merged: List[str] = []
@@ -559,6 +689,7 @@ def run_index_cli(
     argv: Optional[Sequence[str]] = None,
     script_file: Optional[Path] = None,
     package_dir: Optional[Path] = None,
+    entries_provider: Optional[Any] = None,
 ) -> Optional[int]:
     """Handle ``--index`` when present; return None for normal CLI runs.
 
@@ -588,7 +719,8 @@ def run_index_cli(
     kind = next(iter(wanted))
     patterns = wanted[kind]
     requested_url = (known.index or "").strip()
-    index_url = requested_url or default_index_url(patterns, script_path)
+    index_url = (requested_url or manifest_index_url(directory)
+                 or default_index_url(patterns, script_path))
     if not index_url:
         print(
             "error: could not infer an index URL; pass one, for example "
@@ -597,15 +729,25 @@ def run_index_cli(
         return 2
     patterns = _usable_patterns(patterns, index_url)
 
-    try:
-        markup = fetch_index_html(index_url, known.index_timeout)
-    except IndexFetchError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-
     limit = None if known.index_limit <= 0 else known.index_limit
-    entries = extract_index_entries(
-        markup, index_url, patterns, limit=limit)
+    if entries_provider is not None:
+        try:
+            entries = entries_provider(
+                index_url, known.index_timeout, limit, kind)
+        except Exception as exc:  # noqa: BLE001 - report site errors plainly
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        entries = [entry for entry in entries or [] if entry.get("url")]
+        if limit:
+            entries = entries[:limit]
+    else:
+        try:
+            markup = fetch_index_html(index_url, known.index_timeout)
+        except IndexFetchError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        entries = extract_index_entries(
+            markup, index_url, patterns, limit=limit, kind=kind)
     if known.index_jsonl:
         for entry in entries:
             print(json.dumps(entry, ensure_ascii=False))

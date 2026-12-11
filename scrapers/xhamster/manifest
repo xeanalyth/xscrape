@@ -2,6 +2,10 @@ id: xhamster
 name: xHamster
 metadata:
   description: Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback).
+  index_url: https://xhamster.com/
+  index_urls:
+  - xhamster.com/videos/
+  - xhamster.com/movies/
   performer_urls:
   - xhamster
   - xhaccess.com

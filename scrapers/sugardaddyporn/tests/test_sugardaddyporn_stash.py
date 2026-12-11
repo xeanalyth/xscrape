@@ -2,29 +2,27 @@ import hashlib
 import re
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_search_has_no_yearless_date_parse():
+def load_definition():
+    return yaml.safe_load((ROOT / "sugardaddyporn.yml").read_text(encoding="utf-8"))
+
+
+def test_all_actions_are_scripts():
+    definition = load_definition()
+    for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",
+                   "sceneByFragment", "performerByURL", "performerByName",
+                   "performerByFragment"):
+        assert action in definition
     text = (ROOT / "sugardaddyporn.yml").read_text(encoding="utf-8")
-    search = text.split("sceneSearch:", 1)[1].split("sceneFirst:", 1)[0]
-    assert "parseDate: Jan 02 2006" not in search
-    assert "dateRelease" not in search
-
-
-def test_query_fragment_searches_by_title():
-    text = (ROOT / "sugardaddyporn.yml").read_text(encoding="utf-8")
-    block = text.split("sceneByQueryFragment:", 1)[1].split("jsonScrapers:", 1)[0]
-    assert "s={title}" in block
-    assert 'slug={url}' not in block
-
-
-def test_filename_search_is_present():
-    text = (ROOT / "sugardaddyporn.yml").read_text(encoding="utf-8")
-    block = text.split("sceneByFragment:", 1)[1].split("jsonScrapers:", 1)[0]
-    assert "search-all" in block
-    assert "s={filename}" in block
-    assert "sceneFirst" in block
+    assert "scrapeJson" not in text
+    assert "jsonScrapers" not in text
+    assert "--site" in text
+    assert "sugardaddyporn" in text
+    assert "action: script" in text
 
 
 def test_manifest_content_hash_matches_files():

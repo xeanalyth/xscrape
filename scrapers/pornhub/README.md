@@ -20,7 +20,8 @@ Local Stash scraper for Pornhub.
   to the search hit and logs that detailed metadata could not be fetched.
 - `sceneByURL` also accepts the legacy `/video/show?viewkey=` links that the
   official yt-dlp Pornhub extractor still recognises.
-- `sceneByURL` and `sceneByFragment` remain XPath-based.
+- `performerByURL` runs through the script parser, so performer pages no longer
+  depend on the YAML XPath engine.
 - The installer reuses the existing Stash directory name (`Pornhub`) instead of
   creating a second lowercase package directory.
 

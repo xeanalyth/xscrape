@@ -2,13 +2,14 @@ id: SugarDaddyPorn
 name: Sugar Daddy Porn
 metadata:
   description: Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network).
+  index_url: https://www.sugardaddyporn.com/
   scene_urls:
   - sugardaddyporn.com/video/
   performer_urls:
   - sugardaddyporn.com/model/
-version: "20261208.225939"
-date: "2026-12-08 22:59:39"
-content_hash: 146c3776f5630f1634ab158525f20e9d4e12a21b3820f1198fa9139175878e53
+version: "20261211.092638"
+date: "2026-12-11 09:26:38"
+content_hash: 8fb4aa23350825d45a8cb3cc0238368da1238c8aa290d097b9ff3adbecec7f0a
 requires: []
 source_repository: ""
 files:

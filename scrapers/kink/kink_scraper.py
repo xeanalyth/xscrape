@@ -663,9 +663,146 @@ def parse_search_results(markup: str) -> List[Dict[str, Any]]:
     return results
 
 
-# ---------------------------------------------------------------------------
-# URL / search helpers
-# ---------------------------------------------------------------------------
+def parse_performer(markup: str, url: Optional[str] = None) -> Dict[str, Any]:
+    from lxml import html as lxml_html
+
+    if not markup or not markup.strip():
+        raise ScraperError("Kink model page is empty or not HTML")
+    doc = lxml_html.fromstring(markup)
+
+    def text_of(node) -> str:
+        return " ".join("".join(node.itertext()).split()) if node is not None else ""
+
+    h1 = doc.xpath("//h1")
+    name = text_of(h1[0]) if h1 else ""
+    name = re.sub(r"\s+BDSM$", "", name, flags=re.I).strip()
+    if not name:
+        raise ScraperError("Kink model has no name")
+
+    tags: List[str] = []
+    label = doc.xpath("//span[contains(text(), 'Tags')]")
+    if label:
+        for node in label[0].xpath("following-sibling::a/span"):
+            value = text_of(node)
+            if value:
+                tags.append(value)
+    tags = _unique(tags)
+
+    lower_tags = {tag.casefold(): tag for tag in tags}
+
+    def tag_value(*names: str) -> Optional[str]:
+        for name in names:
+            if name.casefold() in lower_tags:
+                return lower_tags[name.casefold()]
+        return None
+
+    def replace_tag(source: Optional[str], mapping: Dict[str, str]) -> Optional[str]:
+        if not source:
+            return None
+        for pattern, value in mapping.items():
+            if re.search(pattern, source, re.I):
+                return value
+        return None
+
+    twitter = _first(doc, "//a[contains(@href, 'twitter.com')]/@href")
+    image = _first(
+        doc, "(//div[contains(@class, 'kink-slider-images')]//img/@data-src)[1]")
+    gender = None
+    scripts = doc.xpath("//script[contains(., 'KinkyTracking.all')]/text()")
+    if scripts:
+        match = re.search(
+            r'.+?"((?:modelGender)|(?:genderIds))":"'
+            r'((?:woman)|(?:man)|(?:nonbinary)|(?:tsman)|(?:tswoman)|(?:unknown))"',
+            scripts[0], re.I)
+        if match:
+            gender = {
+                "woman": "Female",
+                "man": "Male",
+                "tswoman": "Transgender Female",
+                "tsman": "Transgender Male",
+                "nonbinary": "Non-Binary",
+                "unknown": None,
+            }.get(match.group(2).casefold())
+
+    urls: List[str] = []
+    data_ids = doc.xpath("//button[@data-id]/@data-id")
+    multi = None
+    if scripts:
+        multi_match = re.search(r"multiSite:\s*'([^']+)'", scripts[0])
+        if multi_match:
+            multi = multi_match.group(1)
+    if data_ids and multi:
+        urls.append(f"https://{multi}/model/{data_ids[0]}")
+    if not urls and url:
+        urls.append(url)
+
+    details = "\n".join(doc.xpath("//span[@id='bioDescription']/text()")).strip()
+
+    performer: Dict[str, Any] = {
+        "name": name,
+        "urls": urls,
+        "twitter": twitter,
+        "image": image,
+        "details": details or None,
+        "gender": gender,
+        "tags": [{"name": tag} for tag in tags],
+        "tattoos": "Yes" if tag_value("Tattoo") else None,
+        "piercings": tag_value("Pierced"),
+        "fake_tits": replace_tag(tag_value("Fake Boobs", "Natural Boobs"),
+                                  {"Fake": "Yes", "Natural": "No"}),
+        "hair_color": (
+            re.sub(r"\sHair", "", tag_value(
+                "Black Hair", "Brunette", "Blonde", "Redhead"), flags=re.I)
+            if tag_value("Black Hair", "Brunette", "Blonde", "Redhead") else None
+        ),
+        "ethnicity": tag_value("White", "Black", "Latin", "Asian", "Mixed"),
+        "circumcised": replace_tag(
+            tag_value("Circumcised", "Uncircumcised"),
+            {"Uncircumcised": "Uncut", "Circumcised": "Cut"}),
+    }
+    return {key: value for key, value in performer.items()
+            if value not in (None, "", [], {})}
+
+
+def _first(doc, xpath: str) -> Optional[str]:
+    for value in doc.xpath(xpath):
+        text = (" ".join(value.itertext()).split()
+                if hasattr(value, "itertext") else str(value or "").split())
+        text = " ".join(text).strip()
+        if text:
+            return text
+    return None
+
+
+def parse_performer_search(markup: str) -> List[Dict[str, Any]]:
+    from lxml import html as lxml_html
+
+    doc = lxml_html.fromstring(markup or "")
+    results: List[Dict[str, Any]] = []
+    seen = set()
+    for anchor in doc.xpath(
+            "//a[contains(@href, '/model/') and "
+            "not(ancestor::div[contains(@class, 'swimlane')])]"):
+        href = anchor.get("href")
+        if not href:
+            continue
+        name = ""
+        images = anchor.xpath(".//img/@alt")
+        if images:
+            name = images[0]
+        if not name:
+            name = " ".join("".join(anchor.itertext()).split())
+        name = re.sub(r"\s+BDSM\b.*$", "", name, flags=re.I).strip()
+        if not name:
+            continue
+        url = urllib.parse.urljoin(BASE + "/", href)
+        key = (name.casefold(), url)
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({"name": name, "url": url})
+    return results
+
 
 
 def extract_shoot_id(value: Any) -> Optional[str]:
@@ -712,6 +849,24 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     if url.startswith("/"):
         url = urllib.parse.urljoin(BASE + "/", url)
     return parse_scene(http_text(url), url)
+
+
+def fetch_performer(value: Any) -> Dict[str, Any]:
+    url = str(value or "").strip()
+    if not url:
+        raise ScraperError("Could not find a Kink model URL")
+    if url.startswith("/"):
+        url = urllib.parse.urljoin(BASE + "/", url)
+    return parse_performer(http_text(url), url)
+
+
+def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    query = " ".join(str(name or "").split())
+    if not query:
+        return []
+    url = f"{BASE}/models?" + urllib.parse.urlencode({"q": query})
+    return parse_performer_search(http_text(url))[:limit]
+
 
 
 SEARCH_STOPWORDS = {
@@ -814,6 +969,20 @@ def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     return scene
 
 
+def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    urls = payload.get("urls")
+    url = payload.get("url") or (
+        urls[0] if isinstance(urls, list) and urls else None)
+    if url and "/model/" in str(url):
+        return fetch_performer(url)
+    name = str(payload.get("name") or "").strip()
+    if name:
+        results = search_performers(name, limit=1)
+        if results:
+            return fetch_performer(results[0]["url"])
+    return {}
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
@@ -822,6 +991,12 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByName":
         return search_scenes(
             str(payload.get("name") or payload.get("title") or ""), limit=20)
+    if action == "performerByURL":
+        return fetch_performer(payload.get("url", ""))
+    if action == "performerByName":
+        return search_performers(str(payload.get("name") or ""))
+    if action == "performerByFragment":
+        return _performer_from_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -850,7 +1025,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stash",
         choices=["sceneByURL", "sceneByName", "sceneByFragment",
-                 "sceneByQueryFragment"],
+                 "sceneByQueryFragment", "performerByURL", "performerByName",
+                 "performerByFragment"],
         help="Run as a Stash script scraper: read JSON on stdin, write on stdout")
     sub = parser.add_subparsers(dest="command")
 

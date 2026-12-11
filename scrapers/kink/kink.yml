@@ -1,37 +1,24 @@
 name: Kink
 
 # Kink (kink.com, kinkmen.com, kinktrans.com) is server-rendered but sits
-# behind a Cloudflare age/bot gate. The driver sends the age_gate_accepted
-# cookie and uses TLS impersonation (useSurf); Stash's HTTP client also uses
-# the proxy configured in its environment.
-#
-# The community scraper only defined sceneByFragment. Stash's fragment scrape
-# calls sceneByQueryFragment, which produced "scraper operation not supported".
-# This package defines both. The fragment actions use kink_scraper.py so they
-# can accept a URL, a shoot id, a title or a downloader filename, and fall back
-# to /shoots?q= when the filename has no id. sceneByName uses the same search
-# page through XPath.
-#
-# Install kink.yml and kink_scraper.py in the same Stash scrapers directory,
-# or make the script path absolute.
+# behind a Cloudflare age/bot gate. kink_scraper.py sends the
+# age_gate_accepted cookie, uses TLS impersonation when needed and honours the
+# proxy environment Stash exports. The community scraper only defined
+# sceneByFragment; this package supports every scene and performer action the
+# site exposes.
 
 sceneByURL:
-- action: scrapeXPath
-  url:
-  - kink.com
-  - kinkmen.com
-  - kinktrans.com
-  scraper: sceneScraper
-# Stash sends scene fragments either as a selected URL, a code, or a
-# title/filename. The script handles all four cases and falls back to the
-# /shoots?q= search when the filename has no shoot id.
-sceneByQueryFragment:
-  action: script
-  script:
-    - python3
-    - kink_scraper.py
-    - --stash
-    - sceneByQueryFragment
+  - action: script
+    url:
+      - kink.com
+      - kinkmen.com
+      - kinktrans.com
+    script:
+      - python3
+      - kink_scraper.py
+      - --stash
+      - sceneByURL
+
 sceneByName:
   action: script
   script:
@@ -39,6 +26,15 @@ sceneByName:
     - kink_scraper.py
     - --stash
     - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - kink_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
 sceneByFragment:
   action: script
   script:
@@ -46,450 +42,31 @@ sceneByFragment:
     - kink_scraper.py
     - --stash
     - sceneByFragment
-performerByName:
-  action: scrapeXPath
-  queryURL: https://www.kink.com/models?q={}
-  scraper: performerSearch
+
 performerByURL:
-- action: scrapeXPath
-  url:
-  - kink.com/model
-  - kinkmen.com/model
-  - kinktrans.com/model
-  scraper: performerScraper
-xPathScrapers:
-  sceneScraper:
-    scene:
-      Title: //div[@id='shootPage']//h1
-      Code: //div[@data-shootid]/@data-shootid
-      Date:
-        selector: //head/script[@type='application/ld+json' and contains(text(), '"@type":"VideoObject"')]
-        postProcess:
-        - javascript: 'const data = JSON.parse(value);
+  - action: script
+    url:
+      - kink.com/model
+      - kinkmen.com/model
+      - kinktrans.com/model
+    script:
+      - python3
+      - kink_scraper.py
+      - --stash
+      - performerByURL
 
-            return (data.uploadDate || '''').slice(0, 10);'
-      Details:
-        selector: //head/script[@type='application/ld+json' and contains(text(), '"@type":"VideoObject"')]
-        postProcess:
-        - javascript: 'const data = JSON.parse(value);
+performerByName:
+  action: script
+  script:
+    - python3
+    - kink_scraper.py
+    - --stash
+    - performerByName
 
-            return data.description || '''';'
-      Image:
-        selector: //head/script[@type='application/ld+json' and contains(text(), '"@type":"VideoObject"')]
-        postProcess:
-        - javascript: 'const data = JSON.parse(value);
-
-            return data.thumbnailUrl || '''';'
-      Director: //span[contains(@class, "director-name")]
-      Studio:
-        # The visible channel text is masked in safe-work mode, but the
-        # data-channelname attribute carries the real studio name.
-        Name:
-          selector: //div[@id='shootPage']/@data-channelname
-          postProcess:
-          - replace:
-            - regex: ^\s+|\s+$
-              with: ''
-        URL:
-          selector: //a[@data-testid='shoots-maindata-link-channel-name']/@href
-          postProcess:
-          - replace:
-            - regex: ^
-              with: https://www.kink.com
-      Performers:
-        Name:
-          selector: //a[starts-with(@data-testid, 'shoots-performers-link')]
-          postProcess:
-          - replace:
-            - regex: ',\s*$'
-              with: ''
-        URL:
-          selector: //a[starts-with(@data-testid, 'shoots-performers-link')]/@href
-          postProcess:
-          - replace:
-            - regex: ^
-              with: https://www.kink.com
-      Tags:
-        Name:
-          selector: //div[@id='shootPage']//a[contains(@href, '/tag/')]/@href
-          postProcess:
-          - replace:
-            - regex: ^.*?/tag/
-              with: ''
-            - regex: \?.*$
-              with: ''
-            - regex: -(bdsm|kinkmen|kinktrans|trans)$
-              with: ''
-          - map:
-              '69': 69 Position
-              acrylic-plug: Acrylic Plug
-              air-tight: Airtight
-              amateur: Amateur
-              anal: Anal
-              anal-fingering: Anal Fingering
-              anal-fisting: Anal Fisting
-              anal-gape: Anal Gape
-              anal-stretching: Anal Stretching
-              asian: Asian
-              ass-hook: Ass Hook
-              ass-to-mouth: Ass To Mouth
-              athletic: Athletic
-              ball-gag: Ball Gag
-              bareback: Bareback
-              bbc: BBC
-              bbw: BBW
-              bdsm: BDSM
-              belly-punching: Belly Punching
-              big-ass: Big Ass
-              big-dick: Big Dick
-              big-natural-tits: Big Natural Tits
-              big-tits: Big Tits
-              big-toy: Big Toys
-              bisexual: Bisexual
-              bizarre: Bizarre
-              black: Black
-              black-hair: Black Hair
-              blindfold: Blindfold
-              blond: Blond
-              blonde: Blonde
-              blowbang: Blowbang
-              blowjob: Blowjob
-              bondage: Bondage
-              boot: Boot
-              boot-worship: Boot Worship
-              breast-abuse: Breast Abuse
-              breast-bondage: Breast Bondage
-              breeder: Breeder
-              brunet: Brunet
-              brunette: Brunette
-              bush: Bush
-              cage: Cage
-              caning: Caning
-              cattle-prod: Cattle Prod
-              cbt: CBT
-              chains: Chains
-              champion: Champion
-              chastity-play: Chastity Play
-              choking: Choking
-              circumcised: Circumcised
-              clothespins: Clothespins
-              clover-clamps: Clover Clamps
-              cnc: CNC
-              cock-worship: Cock Worship
-              collar: Collar
-              compilation: Compilation
-              cop: Cop
-              corporal-punishment: Corporal Punishment
-              corset: Corset
-              cosplay: Cosplay
-              couple: Couple
-              creampie: Creampie
-              crop: Crop
-              crotch-rope: Crotch Rope
-              crying: Crying
-              cuckolding: Cuckolding
-              curvy: Curvy
-              deprivation: Deprivation
-              destruction: Destruction
-              dildo: Dildo
-              discipline: Discipline
-              docking: Docking
-              doctor: Doctor
-              domination: Domination
-              dominatrix: Dominatrix
-              double-anal: Double Anal
-              double-penetration: Double Penetration
-              double-vaginal: Double Vaginal
-              dragon-dildo: Dragon Dildo
-              dunking: Dunking
-              electrical-play: Electrical Play
-              electric-dildo: Electric Dildo
-              electrode-punishments: Electrode Punishments
-              electro-plug: Electro Plug
-              ems-pads: EMS Pads
-              enema: Enema
-              extreme: Extreme
-              extreme-torment: Extreme Torment
-              facefucking: Facefucking
-              face-sitting: Face Sitting
-              facial: Facial
-              family-roleplay: Family Roleplay
-              farts: Farts
-              fear-play: Fear Play
-              feet: Feet
-              female-slave: Female Slave
-              femdom: Femdom
-              fetish: Fetish
-              fingering: Fingering
-              first-anal: First Anal
-              first-boy-girl: First Boy/Girl
-              first-dp: First DP
-              first-fisting: First Fisting
-              first-gangbang: First Gangbang
-              first-porn-shoot: First Porn Shoot
-              fisting: Fisting
-              flogging: Flogging
-              foot-torment: Foot Torment
-              foot-worship: Foot Worship
-              forceps-clamps: Forceps Clamps
-              foreskin: Foreskin
-              gag: Gag
-              gangbang: Gangbang
-              gaping: Gaping
-              gay: Gay
-              group: Group
-              hair-pulling: Hair Pulling
-              hairy: Hairy
-              hand-gagging: Hand Gagging
-              hand-job: Hand Job
-              handler: Handler
-              head-shaving: Head Shaving
-              heels: High Heels
-              hitachi: Hitachi
-              hot-wax: Hot Wax
-              humiliation: Humiliation
-              interracial: Interracial
-              jockstrap: Jockstrap
-              kinky: Kinky
-              latex: Latex
-              latin: Latin
-              latina: Latina
-              latinx: Latinx
-              leather: Leather
-              leather-belt: Leather Belt
-              leather-cuffs: Leather Cuffs
-              leather-gloves: Leather Gloves
-              lesbian: Lesbian
-              lift-and-carry: Lift And Carry
-              lingerie: Lingerie
-              male-sub: Male Sub
-              mask: Mask
-              massage: Massage
-              medical-fetish: Medical Fetish
-              metal-bondage: Metal Bondage
-              metal-plug: Metal Plug
-              milf: MILF
-              mixed: Mixed
-              mouth-spreader: Mouth Spreader
-              muscle: Muscle
-              muscle-worship: Muscle Worship
-              muscular: Muscular
-              natural-boobs: Natural Boobs
-              nipple-clamps: Nipple Clamps
-              nipple-torment: Nipple Torment
-              noose: Noose
-              nurse: Nurse
-              nylons-stockings: Nylons & Stockings
-              older-and-younger: Older/Younger
-              oral-sex: Oral Sex
-              orgasm-denial: Orgasm Denial
-              orgy: Orgy
-              outdoors: Outdoors
-              paddle: Paddle
-              pain: Pain
-              pain-slut: Pain Slut
-              parody: Parody
-              pegging: Pegging
-              petite: Petite
-              pet-play: Pet Play
-              pierced-nipples: Pierced Nipples
-              pierced-pussy: Pierced Pussy
-              piss-play: Piss Play
-              pony-play: Pony Play
-              pov: POV
-              predicament-bondage: Predicament Bondage
-              prolapse: Prolapse
-              prostate-stimulation: Prostate Stimulation
-              public: Public
-              punching: Punching
-              puppy-play: Puppy Play
-              pussy-eating: Pussy Eating
-              redhead: Redhead
-              reverse-gangbang: Reverse Gangbang
-              rimming: Rimming
-              role-play: Role Play
-              rope-bondage: Rope Bondage
-              rough-sex: Rough Sex
-              sadism: Sadism
-              savage-cuckolding: Savage Cuckolding
-              scissoring: Scissoring
-              shackle: Shackle
-              shrimping: Shrimping
-              single-tail: Single Tail
-              sissification: Sissification
-              slapping: Slapping
-              slave: Slave
-              slim: Slim
-              small-tits: Small Tits
-              smothering: Smothering
-              sniffing: Sniffing
-              sounding: Sounding
-              spanking: Spanking
-              speculum: Speculum
-              spit-roast: Spit Roast
-              sploshing: Sploshing
-              squirting: Squirting
-              stocks: Stocks
-              straight-jacket: Straight Jacket
-              straight-stud: Straight Stud
-              strap-on: Strap On
-              stud: Stud
-              sub: Sub
-              submission: Submission
-              suspension: Suspension
-              swallow: Swallow
-              swingers: Swingers
-              sybian: Sybian
-              tag-team: Tag Team
-              taser: Taser
-              tattoo: Tattoo
-              teacher: Teacher
-              teen-18-plus: Teen (18+)
-              tens-unit: Tens Unit
-              threesome: Threesome
-              tickling: Tickling
-              titty-fucking: Titty Fucking
-              top: Top
-              ts: TS
-              twink: Twink
-              uncircumcised: Uncircumcised
-              uniform: Uniform
-              vaginal-fisting: Vaginal Fisting
-              vaginal-penetration: Vaginal Penetration
-              vibrator: Vibrator
-              violet-wand: Violet Wand
-              voyeur: Voyeur
-              water-boarding: Water Boarding
-              water-tank: Water Tank
-              weights: Weights
-              whipping: Whipping
-              wrestling: Wrestling
-              zapper: Zapper
-              zipper: Zipper
-      URL: //link[@rel='canonical']/@href
-  sceneSearch:
-    common:
-      $cards: //div[@data-testid='components-presentedthumbnailmacros-element-shoot-thumbnail']
-    scene:
-      Title: $cards//a[@data-testid='components-presentedthumbnailmacros-link-6']/@title
-      URL:
-        selector: $cards//a[@data-testid='components-presentedthumbnailmacros-link-5']/@href
-        postProcess:
-        - replace:
-          - regex: ^
-            with: https://www.kink.com
-  performerSearch:
-    common:
-      $result: //a[contains(@href, "/model/") and not(ancestor::div[contains(@class, "swimlane")])]
-    performer:
-      Name:
-        selector: $result/img/@alt
-        postProcess:
-        - replace:
-          - regex: \s+BDSM\b.*$
-            with: ''
-      URLs:
-        selector: $result/@href
-        postProcess:
-        - replace:
-          - regex: ^
-            with: https://www.kink.com
-  performerScraper:
-    common:
-      $tag: //span[contains(text(), "Tags")]/following-sibling::a/span
-    performer:
-      Name:
-        selector: //h1
-        postProcess:
-        - replace:
-          - regex: \s+BDSM$
-            with: ''
-      Twitter: //a[contains(@href, "twitter.com")]/@href
-      Image: (//div[contains(@class, "kink-slider-images")]//img/@data-src)[1]
-      Tags:
-        Name: $tag
-      Tattoos:
-        selector: $tag[normalize-space(text())="Tattoo"]
-        postProcess:
-        - replace:
-          - regex: .+
-            with: 'Yes'
-      Piercings:
-        selector: $tag[normalize-space(text())="Pierced"]
-        concat: '
-
-          '
-      FakeTits:
-        selector: $tag[normalize-space(text())="Fake Boobs" or normalize-space(text())="Natural Boobs"]
-        postProcess:
-        - replace:
-          - regex: .*?Fake.+
-            with: 'Yes'
-          - regex: .*?Natural.+
-            with: 'No'
-      HairColor:
-        selector: $tag[normalize-space(text())="Black Hair" or normalize-space(text())="Brunette" or normalize-space(text())="Blonde" or normalize-space(text())="Redhead"]
-        postProcess:
-        - replace:
-          - regex: \sHair
-            with: ''
-      Ethnicity:
-        selector: $tag[normalize-space(text())="White" or normalize-space(text())="Black" or normalize-space(text())="Latin" or normalize-space(text())="Asian" or normalize-space(text())="Mixed"]
-      Circumcised:
-        selector: $tag[normalize-space(text())="Circumcised" or normalize-space(text())="Uncircumcised"]
-        postProcess:
-        - replace:
-          - regex: Uncircumcised
-            with: Uncut
-          - regex: Circumcised
-            with: Cut
-      Details:
-        selector: //span[@id="bioDescription"]/text()
-        concat: '
-
-          '
-      Gender:
-        selector: //script[contains(.,'KinkyTracking.all')]
-        postProcess:
-        - replace:
-          - regex: .+?"((modelGender)|(genderIds))":"((woman)|(man)|(nonbinary)|(tsman)|(tswoman)|(unknown))".+
-            with: '%%%$4'
-          - regex: ^[^%].+
-            with: ''
-          - regex: ^%+
-            with: ''
-        - map:
-            woman: Female
-            man: Male
-            tswoman: Transgender Female
-            tsman: Transgender Male
-            nonbinary: Non-Binary
-            unknown: ''
-      URLs:
-        selector: //script[contains(.,'KinkyTracking.all')] | //button[@data-id]/@data-id
-        concat: __SEP__
-        postProcess:
-        - replace:
-          - regex: ^.+?multiSite:\s*'([^']+).+?__SEP__(.+)
-            with: https://$1/model/$2
-driver:
-  useSurf: true
-  cookies:
-  - CookieURL: https://www.kink.com
-    Cookies:
-    - Name: age_gate_accepted
-      Domain: www.kink.com
-      Value: '1'
-      Path: /
-  - CookieURL: https://www.kinkmen.com
-    Cookies:
-    - Name: age_gate_accepted
-      Domain: www.kinkmen.com
-      Value: '1'
-      Path: /
-  - CookieURL: https://www.kinktrans.com
-    Cookies:
-    - Name: age_gate_accepted
-      Domain: www.kinktrans.com
-      Value: '1'
-      Path: /
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - kink_scraper.py
+    - --stash
+    - performerByFragment

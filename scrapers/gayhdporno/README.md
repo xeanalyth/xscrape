@@ -6,21 +6,21 @@ Stash metadata scraper for **gayhdporno.com**.
 
 | File | Purpose |
 | --- | --- |
-| `gayhdporno.yml` | Stash YAML scraper. |
+| `gayhdporno.yml` | Stash script scraper definition. |
+| `gayhdporno_scraper.py` | Scene, search and fragment parsing. |
 | `manifest` | Stash package manifest. |
-| `tests/` | Offline XPath/fixture tests. |
+| `tests/` | Offline parser/fixture tests. |
 
 ## Stash actions
 
 - `sceneByURL` — `/videos/<slug>-<encoded-id>.html` pages.
 - `sceneByName` — `/se/?query=<text>` search results.
-- `sceneByQueryFragment` — selected search result URL.
+- `sceneByQueryFragment` — selected search result URL, or a title search.
+- `sceneByFragment` — downloader filename search.
 
 Scene fields come from the page's OpenGraph/Yandex metadata: title, date,
-image, code, URL, tags and a fixed `GayHDPorno` studio. Duration is present in
-the page metadata but Stash's XPath scene schema does not expose a Duration
-field, so it is not returned. The site has no performer/profile pages, so no
-performer actions are provided.
+image, code, URL, duration, tags and a fixed `GayHDPorno` studio. The site has
+no performer/profile pages, so no performer actions are provided.
 
 ## yt-dlp
 
@@ -29,8 +29,9 @@ resolves it without a custom plugin.
 
 ## Proxy
 
-No site-specific proxy setting. The scraper runs through Stash's normal proxy
-environment.
+The script honours `GAYHDPORNO_PROXY`, then the standard
+`HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower case).
+SOCKS proxies are routed through `curl`.
 
 ## Tests
 

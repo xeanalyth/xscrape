@@ -4,16 +4,16 @@ Local SugarDaddyPorn JSON scraper.
 
 ## Fixes
 
-- Removed the yearless `dateRelease` field from search results, which caused
-  repeated `parseDate: Jan 02 2006` warnings.
-- `sceneByQueryFragment` now searches by title instead of leaving a literal
-  `{url}` in the query when Stash calls it without a URL.
+- Search results omit the yearless `dateRelease` field, which caused repeated
+  `parseDate: Jan 02 2006` warnings.
+- `sceneByQueryFragment` searches by title instead of leaving a literal `{url}`
+  in the query when Stash calls it without a URL.
 
-## Performer actions
+## Actions
 
-`performerByURL`, `performerByName` and `performerByFragment` are handled by
+All scene and performer actions are handled by
 `../_xscrape_shared/hgf_network_scraper.py`, which reads the shared
-HotGuysFuck-network model pages and model search API. The YAML passes
+HotGuysFuck-network scene/model pages and search API. The YAML passes
 `--site sugardaddyporn`.
 
 ## yt-dlp extractor

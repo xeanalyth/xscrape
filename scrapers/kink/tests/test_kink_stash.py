@@ -4,102 +4,59 @@ import json
 import re
 from pathlib import Path
 
-import yaml
-from lxml import etree
-
 ROOT = Path(__file__).parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
-
 SPEC = importlib.util.spec_from_file_location(
     "kink_scraper", ROOT / "kink_scraper.py")
 kink = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(kink)
 
+PERFORMER = """
+<html><body>
+<h1>Jane Doe BDSM</h1>
+<a href="https://twitter.com/janedoe">twitter</a>
+<div class="kink-slider-images"><img data-src="https://cdn.example/jane.jpg"></div>
+<span>Tags</span>
+<a href="/tag/tattoo"><span>Tattoo</span></a>
+<a href="/tag/fake"><span>Fake Boobs</span></a>
+<a href="/tag/blonde"><span>Blonde</span></a>
+<a href="/tag/white"><span>White</span></a>
+<a href="/tag/pierced"><span>Pierced</span></a>
+<a href="/tag/uncut"><span>Uncircumcised</span></a>
+<span id="bioDescription">Bio line one. Bio line two.</span>
+<script>KinkyTracking.all = {"modelGender":"woman"}; multiSite: 'kink.com';</script>
+<button data-id="123"></button>
+</body></html>
+"""
 
-def load_definition():
-    return yaml.safe_load((ROOT / "kink.yml").read_text(encoding="utf-8"))
+PERFORMER_SEARCH = """
+<html><body>
+<div class="swimlane"><a href="/model/999/Ignored"><img alt="Ignored"></a></div>
+<a href="/model/123/Jane-Doe"><img alt="Jane Doe BDSM"></a>
+<a href="/model/456/Sam-Roe"><img alt="Sam Roe"></a>
+</body></html>
+"""
 
 
-def text_of(node):
-    if isinstance(node, str):
-        return node
-    return " ".join("".join(node.itertext()).split())
-
-
-def test_scene_query_fragment_is_supported():
-    definition = load_definition()
-    assert definition["sceneByQueryFragment"]["action"] == "script"
-    assert definition["sceneByFragment"]["action"] == "script"
-    assert definition["sceneByName"]["action"] == "script"
+def test_scene_and_performer_actions_are_scripts():
+    text = (ROOT / "kink.yml").read_text(encoding="utf-8")
+    assert "action: script" in text
+    assert "scrapeXPath" not in text
+    assert "xPathScrapers" not in text
+    for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",
+                   "sceneByFragment", "performerByURL", "performerByName",
+                   "performerByFragment"):
+        assert f"{action}:" in text
 
 
 def test_kinkmen_and_kinktrans_domains_are_covered():
-    definition = load_definition()
-    scene_urls = definition["sceneByURL"][0]["url"]
-    performer_urls = definition["performerByURL"][0]["url"]
+    text = (ROOT / "kink.yml").read_text(encoding="utf-8")
     for domain in ("kinkmen.com", "kinktrans.com"):
-        assert any(domain in value for value in scene_urls)
-        assert any(domain in value for value in performer_urls)
+        assert domain in text
     assert kink.extract_shoot_id(
         "https://www.kinkmen.com/shoot/108500") == "108500"
     assert kink.extract_shoot_id(
         "https://www.kinktrans.com/shoot/108643") == "108643"
-
-
-def test_scene_selectors():
-    definition = load_definition()
-    scene = definition["xPathScrapers"]["sceneScraper"]["scene"]
-    doc = etree.HTML((FIXTURES / "scene.html").read_text(encoding="utf-8"))
-
-    assert text_of(doc.xpath(scene["Title"])[0]) == "Test Scene"
-    assert doc.xpath(scene["Code"]) == ["12345"]
-    assert doc.xpath(scene["URL"]) == ["https://www.kink.com/shoot/12345"]
-
-    script = doc.xpath(scene["Date"]["selector"])[0].text
-    data = json.loads(script)
-    assert data["uploadDate"][:10] == "2011-05-20"
-
-    assert text_of(
-        doc.xpath(scene["Studio"]["Name"]["selector"])[0]
-    ) == "Ultimate Surrender"
-    assert doc.xpath(scene["Studio"]["URL"]["selector"]) == [
-        "/channel/ultimate-surrender"
-    ]
-
-    assert [
-        text_of(node) for node in doc.xpath(scene["Performers"]["Name"]["selector"])
-    ] == ["Chloe Camilla,", "Kiki Koi"]
-
-    assert doc.xpath(scene["Performers"]["URL"]["selector"]) == [
-        "/model/22493/Chloe-Camilla",
-        "/model/30457/Kiki-Koi",
-    ]
-
-    hrefs = doc.xpath(scene["Tags"]["Name"]["selector"])
-    tag_map = scene["Tags"]["Name"]["postProcess"][1]["map"]
-    tags = []
-    for href in hrefs:
-        slug = re.sub(r"^.*?/tag/", "", href)
-        slug = re.sub(r"\?.*$", "", slug)
-        slug = re.sub(r"-(bdsm|kinkmen|kinktrans|trans)$", "", slug)
-        tags.append(tag_map.get(slug, slug))
-    # Duplicate hrefs are expected; Stash deduplicates tag names.
-    assert tags == ["Anal", "Big Tits", "Anal"]
-
-
-def test_search_selectors():
-    definition = load_definition()
-    search = definition["xPathScrapers"]["sceneSearch"]
-    doc = etree.HTML((FIXTURES / "search.html").read_text(encoding="utf-8"))
-    cards = search["common"]["$cards"]
-    title_selector = search["scene"]["Title"].replace("$cards", cards)
-    url_selector = search["scene"]["URL"]["selector"].replace("$cards", cards)
-
-    assert doc.xpath(title_selector) == [
-        "Rebel Without a Cause",
-        "More Than Just a Hole",
-    ]
-    assert doc.xpath(url_selector) == ["/shoot/108615", "/shoot/108487"]
 
 
 def test_script_extracts_shoot_ids():
@@ -143,6 +100,31 @@ def test_script_parses_search_results():
             "title": "More Than Just a Hole",
             "url": "https://www.kink.com/shoot/108487",
         },
+    ]
+
+
+def test_script_parses_performer():
+    performer = kink.parse_performer(PERFORMER)
+    assert performer["name"] == "Jane Doe"
+    assert performer["twitter"] == "https://twitter.com/janedoe"
+    assert performer["image"] == "https://cdn.example/jane.jpg"
+    assert performer["gender"] == "Female"
+    assert performer["tattoos"] == "Yes"
+    assert performer["piercings"] == "Pierced"
+    assert performer["fake_tits"] == "Yes"
+    assert performer["hair_color"] == "Blonde"
+    assert performer["ethnicity"] == "White"
+    assert performer["circumcised"] == "Uncut"
+    assert performer["details"] == "Bio line one. Bio line two."
+    assert performer["urls"] == ["https://kink.com/model/123"]
+    assert "Tattoo" in [tag["name"] for tag in performer["tags"]]
+
+
+def test_script_parses_performer_search():
+    results = kink.parse_performer_search(PERFORMER_SEARCH)
+    assert results == [
+        {"name": "Jane Doe", "url": "https://www.kink.com/model/123/Jane-Doe"},
+        {"name": "Sam Roe", "url": "https://www.kink.com/model/456/Sam-Roe"},
     ]
 
 

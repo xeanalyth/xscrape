@@ -5,11 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-11
 
-- **Index scraper CLI.** Every site script now accepts `--index [URL]` and
-  prints the content URLs and titles found on that index or home page. Live-test
+- **Index scraper CLI.** Every package now accepts `--index [URL]` and prints
+  the content URLs and titles found on that index or home page. Live-test
   targets can be refreshed without editing the scraper; the option reuses the
-  package's Stash YAML/manifest URL patterns and honours the standard proxy
-  environment.
+  package's Stash YAML/manifest URL patterns, supports per-package
+  `metadata.index_url`/`index_urls` overrides and JavaScript-site providers,
+  and honours the standard proxy environment. Each package exposes it from its
+  own site script, so no separate wrapper file is needed.
+- **Script-only scrapers.** The remaining YAML `scrapeXPath`/`scrapeJson`
+  actions in Bi Guys Fuck, Sugar Daddy Porn, ManyVids, GayHDPorno, Kink and
+  Pornhub were rewritten as `--stash` script scrapers. Every packaged action
+  now runs through a script, and a test guards against YAML parsers returning.
 - **One installer.** `install.sh` replaces the separate scraper, container
   setup and extractor installers. Extractor-only is the default; add
   `--stash-local PATH` or `--stash-container NAME` to install Stash scrapers.

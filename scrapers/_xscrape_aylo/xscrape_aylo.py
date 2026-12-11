@@ -46,6 +46,16 @@ _bootstrap_paths()
 
 from xscrape_common.index import run_index_cli  # noqa: E402
 
+# The thin site wrappers import this module before their AyloAPI/py_common
+# imports. Handle --index here so the CLI works without the community helpers.
+if (Path(sys.argv[0]).name.endswith("_scraper.py")
+        and "--index" in sys.argv[1:]):
+    _index_package = Path(sys.argv[0]).resolve().parent
+    _index_result = run_index_cli(
+        None, Path(__file__).resolve(), package_dir=_index_package)
+    if _index_result is not None:
+        raise SystemExit(_index_result)
+
 from AyloAPI.scrape import (  # noqa: E402
     gallery_from_fragment,
     gallery_from_url,

@@ -6,10 +6,11 @@ Stash scrapers for `manyvids.com` scenes and performers.
 
 | Path | Purpose |
 | --- | --- |
-| `manyvids.yml` | Stash scraper definition. |
+| `manyvids.yml` | Stash script scraper definition. |
+| `manyvids_scraper.py` | Scene/performer API parsing and fragment search. |
 | `manifest` | Stash package manifest. |
 | `yt_dlp_plugins/extractor/manyvids.py` | Vendored `ManyVidsIE` (yt-dlp 2026.12.08 snapshot). |
-| `tests/` | Manifest and search-shape tests. |
+| `tests/` | Manifest, parser and search-shape tests. |
 
 ## Why this local scraper exists
 
@@ -35,9 +36,9 @@ upstream; purchase cookies are needed for the full file.
 
 ## Proxy
 
-`manyvids.yml` uses Stash's `scrapeJson` action, so requests go through
-Stash's HTTP client and therefore the proxy configured in the Stash container
-(`HTTPS_PROXY`/`HTTP_PROXY`). No proxy URL is hard-coded.
+`manyvids_scraper.py` honours `MANYVIDS_PROXY`, then the standard
+`HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower case). SOCKS
+proxies are routed through `curl`. No proxy URL is hard-coded.
 
 ## Tests
 

@@ -1,3 +1,4 @@
+import importlib.util
 from pathlib import Path
 
 import pytest
@@ -6,48 +7,44 @@ lxml_html = pytest.importorskip("lxml.html")
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
+SPEC = importlib.util.spec_from_file_location(
+    "gayhdporno_scraper", ROOT / "gayhdporno_scraper.py")
+scraper = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(scraper)
 
 
 def fixture(name):
-    return lxml_html.fromstring((FIXTURES / name).read_text(encoding="utf-8"))
+    return (FIXTURES / name).read_text(encoding="utf-8")
 
 
-def meta(doc, prop):
-    values = doc.xpath(f"//meta[@property='{prop}']/@content")
-    return values[0] if values else None
-
-
-def test_scene_metadata_xpaths():
-    doc = fixture("scene.html")
-    assert doc.xpath(
-        "//div[contains(@class, 'fulfilled')]/div[contains(@class, 'footjob')]"
-    )[0].text_content().strip() == "Bisex guys cum swapping HD+"
-    assert meta(doc, "ya:ovs:upload_date").startswith("2025-04-27")
-    assert meta(doc, "og:image").startswith(
-        "https://cdn.gayhdporno.com/thumbs_240/")
-    assert meta(doc, "video:duration") == "375"
-    assert meta(doc, "ya:ovs:content_id") == "157764848"
-    assert meta(doc, "og:url").endswith(
+def test_parse_scene_metadata():
+    scene = scraper.parse_scene(fixture("scene.html"))
+    assert scene["title"] == "Bisex guys cum swapping HD+"
+    assert scene["date"] == "2025-04-27"
+    assert scene["image"].startswith("https://cdn.gayhdporno.com/thumbs_240/")
+    assert scene["duration"] == 375
+    assert scene["code"] == "157764848"
+    assert scene["url"].endswith(
         "/videos/bisex-guys-cum-swapping-6438313537373634383438.html")
-    assert meta(doc, "video:tag") == "Gay,HD,Cum Swapping,Cum Swap"
+    assert scene["studio"] == {"name": "GayHDPorno"}
+    assert [tag["name"] for tag in scene["tags"]] == [
+        "Gay", "HD", "Cum Swapping", "Cum Swap"]
 
 
-def test_search_cards_xpath():
-    doc = fixture("search.html")
-    cards = doc.xpath(
-        "//ul[contains(@class, 'leggings')]/li[contains(@class, 'giovanni')]")
-    assert cards
-    first = cards[0]
-    assert first.xpath(".//div[contains(@class, 'destroy')]")[0].text_content()
-    assert first.xpath(".//a[contains(@href, '/videos/')][1]/@href")[0].startswith(
-        "/videos/")
-    assert first.xpath(".//img/@data-src")[0].startswith("https://")
+def test_parse_search_results():
+    results = scraper.parse_search_results(fixture("search.html"))
+    assert results
+    first = results[0]
+    assert first["title"]
+    assert first["url"].startswith("https://gayhdporno.com/videos/")
+    assert first["image"].startswith("https://")
 
 
-def test_yaml_declares_expected_actions():
+def test_yaml_declares_script_actions():
     text = (ROOT / "gayhdporno.yml").read_text(encoding="utf-8")
-    for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment"):
+    for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",
+                   "sceneByFragment"):
         assert f"{action}:" in text
-    assert "ya:ovs:upload_date" in text
-    assert "video:tag" in text
-    assert "sceneSearch" in text
+    assert "gayhdporno_scraper.py" in text
+    assert "action: script" in text
+    assert "scrapeXPath" not in text

@@ -33,7 +33,7 @@ def test_extract_index_entries_returns_urls_and_titles():
         {"url": "https://example.com/video/789/no-title/",
          "title": "Image Title"},
         {"url": "https://example.com/video/999/title-attribute/",
-         "title": "ignored"},
+         "title": "Attribute Title"},
     ]
 
 
@@ -51,6 +51,27 @@ def test_extract_index_entries_honours_limit_and_relative_base():
         "https://example.com/videos/123/scene/",
         "https://example.com/videos/456/other/",
     ]
+
+
+def test_card_badges_do_not_become_titles():
+    markup = """
+    <a href="/video/1/duration-card/"><span>29:06</span> Real Scene Title</a>
+    <a href="/video/2/resolution-card/">1080p</a>
+    <a href="/video/3/title-attribute/" title="Attribute Scene Title">1080p</a>
+    <a href="/video/4/alt-card/"><img alt="Alt Scene Title"></a>
+    <a href="/video/5/no-title-here/">06:12</a>
+    """
+    entries = index.extract_index_entries(
+        markup, "https://example.com/", ["example.com/video/"])
+    titles = {entry["url"].rsplit("/", 2)[-2]: entry["title"]
+              for entry in entries}
+    assert titles == {
+        "duration-card": "Real Scene Title",
+        "resolution-card": "Resolution card",
+        "title-attribute": "Attribute Scene Title",
+        "alt-card": "Alt Scene Title",
+        "no-title-here": "No title here",
+    }
 
 
 def test_package_patterns_reads_yaml_and_manifest(tmp_path):
@@ -129,6 +150,60 @@ metadata:
     assert index.default_index_url(
         patterns["scene"], package / "kvs_scraper.py") == (
             "https://second.example/")
+
+
+def test_manifest_index_url_and_index_urls_override_scene_patterns(tmp_path):
+    package = tmp_path / "site"
+    package.mkdir()
+    (package / "manifest").write_text("""
+id: site
+name: Site
+metadata:
+  index_url: https://example.com/new
+  index_urls:
+  - example.com/videos/
+  scene_urls:
+  - example.com
+""")
+    assert index.manifest_index_url(package) == "https://example.com/new"
+    assert index.package_patterns(package, "scene") == {
+        "scene": ["example.com/videos/"]}
+    assert index.package_patterns(package, "performer") == {}
+
+
+def test_run_index_cli_uses_entries_provider(tmp_path, monkeypatch, capsys):
+    package = tmp_path / "site"
+    package.mkdir()
+    script = package / "site_scraper.py"
+    script.write_text("")
+    (package / "manifest").write_text("""
+id: site
+name: Site
+metadata:
+  index_url: https://example.com/api/latest
+  scene_urls:
+  - example.com/videos/
+""")
+    called = {}
+
+    def provider(url, timeout, limit, kind):
+        called.update(url=url, timeout=timeout, limit=limit, kind=kind)
+        return [{"url": "https://example.com/videos/1/", "title": "One"}]
+
+    monkeypatch.setattr(
+        index, "fetch_index_html",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("fetch")))
+    assert index.run_index_cli(
+        ["--index", "--index-limit", "2"], script,
+        entries_provider=provider) == 0
+    assert called == {
+        "url": "https://example.com/api/latest",
+        "timeout": 20.0,
+        "limit": 2,
+        "kind": "scene",
+    }
+    assert json.loads(capsys.readouterr().out) == [
+        {"url": "https://example.com/videos/1/", "title": "One"}]
 
 
 def test_manifest_patterns_work_without_pyyaml(tmp_path, monkeypatch):

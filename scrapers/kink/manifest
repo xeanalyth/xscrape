@@ -10,9 +10,9 @@ metadata:
   - kink.com
   - kinkmen.com
   - kinktrans.com
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 070945f6a731b01da9bc25245f8710c0fb025c40a65f11f6a120059e8d2623c6
+version: "20261211.092158"
+date: "2026-12-11 09:21:58"
+content_hash: 4b098d17615577faea9bfc5e771d3b61afd8c16a7d600b07bb56864eb6dcdb50
 requires: []
 source_repository: ""
 files:
