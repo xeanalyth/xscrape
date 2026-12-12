@@ -3,6 +3,18 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-13
+
+- **YouPorn script output and name search.** Every Stash action now prints
+  valid JSON even when the page request or parse fails, so a blocked or
+  removed page reports zero results instead of `could not unmarshal json from
+  script output: EOF`. `sceneByName` and `performerByName` return the list
+  shapes Stash expects instead of a single object, fixing
+  `cannot unmarshal object into Go value of type []models.ScrapedScene` and
+  `[]models.ScrapedPerformer` errors. youporn.com blocks Australian traffic
+  (deep links redirect to the homepage), so scraping needs an egress outside
+  the blocked region; this is now noted in the package metadata and README.
+
 ## 2026-12-12
 
 - **Punishworld.** New scene and performer scraper for punishworld.com

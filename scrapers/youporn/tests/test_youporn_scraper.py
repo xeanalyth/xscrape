@@ -105,15 +105,69 @@ def test_not_found_pages_return_empty_fragment():
     assert yp.parse_performer(NOT_FOUND, PERFORMER_URL) == {}
 
 
-def test_stash_miss_prints_empty_object(monkeypatch):
-    monkeypatch.setattr(sys, "stdin", io.StringIO('{"title": "zzzz nothing"}'))
+def test_stash_scene_name_prints_list(monkeypatch):
+    monkeypatch.setattr(sys, "stdin", io.StringIO(
+        '{"name": "Almost Seen by Bus Passenger when She Helped a Stranger '
+        'To Ejaculate on Bus Floor"}'))
     monkeypatch.setattr(yp, "fetch_page", lambda url: fixture("search.html"))
     out = io.StringIO()
     monkeypatch.setattr(sys, "stdout", out)
 
     assert yp._stash("sceneByName") == 0
 
+    payload = json.loads(out.getvalue())
+    assert isinstance(payload, list)
+    assert payload[0]["urls"] == ["https://www.youporn.com/watch/220154031/"]
+
+
+def test_stash_fragment_error_prints_empty_object(monkeypatch):
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"title": "anything"}'))
+
+    def fail(url):
+        raise yp.ScraperError("region blocked")
+
+    monkeypatch.setattr(yp, "fetch_page", fail)
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+
+    assert yp._stash("sceneByQueryFragment") == 0
     assert out.getvalue().strip() == "{}"
+
+
+def test_stash_name_error_prints_empty_list(monkeypatch):
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"name": "Riley Reid"}'))
+
+    def fail(url):
+        raise yp.ScraperError("region blocked")
+
+    monkeypatch.setattr(yp, "fetch_page", fail)
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+
+    assert yp._stash("sceneByName") == 0
+    assert out.getvalue().strip() == "[]"
+    assert yp._stash("performerByName") == 0
+    assert out.getvalue().strip() == "[]\n[]"
+
+
+def test_stash_invalid_json_still_prints_json(monkeypatch):
+    monkeypatch.setattr(sys, "stdin", io.StringIO("not json"))
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+
+    assert yp._stash("sceneByFragment") == 0
+    assert out.getvalue().strip() == "{}"
+
+
+def test_performer_name_results_are_a_list(monkeypatch):
+    monkeypatch.setattr(yp, "_performer_search", lambda name: [
+        {"name": "Riley Reid", "url": PERFORMER_URL},
+        {"name": "Riley Reid", "url": PERFORMER_URL},
+    ])
+
+    results = yp.stash_action("performerByName", {"name": "Riley Reid"})
+
+    assert results == [{"name": "Riley Reid", "url": PERFORMER_URL}]
 
 
 def test_stash_result_renames_url_key():

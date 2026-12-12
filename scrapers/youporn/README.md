@@ -50,24 +50,36 @@ Fragments:
 - `sceneByFragment` / `sceneByQueryFragment` use a watch URL, a numeric id from
   the filename, or a title search (`/search/?query=`). The best title match must
   score at least 0.5.
-- `performerByFragment` / `performerByName` use a performer URL, otherwise the
-  name is slugified and the page is verified against the requested name.
+- `performerByFragment` uses a performer URL, otherwise the name is slugified
+  and the page is verified against the requested name. `performerByName`
+  returns the site's search hits as a list.
 
 A miss returns `{}` rather than `null`, so the Scrape Orchestrator can filter it
-out without tripping Stash's null-output panic.
+out without tripping Stash's null-output panic. `sceneByName` and
+`performerByName` return `[]` and every Stash action prints valid JSON even
+when the request fails, so Stash never reports an EOF from an empty script
+output.
 
 ## Proxy
 
 The scraper honours `YOUPORN_PROXY`, then the standard `HTTPS_PROXY`,
 `HTTP_PROXY` and `ALL_PROXY` variables (upper or lower case).
 
+YouPorn blocks Australian traffic: from an Australian egress every deep link
+redirects to the homepage and the page shows "Youporn is not currently
+accepting new account registrations in your region". Scenes cannot be scraped
+from there, so point `YOUPORN_PROXY` (or the standard proxy variables) at an
+egress in a permitted region.
+
 ## yt-dlp
 
 No local extractor is shipped: yt-dlp's bundled `YouPorn` extractor works for
-this site. Verified on 2026-12-11 with `YTDLP_NO_PLUGINS=1` against
-`https://www.youporn.com/watch/<id>/` (`YouPorn | 14691129 | 720 | 720p`).
-Re-check if YouPorn changes its player; if the bundled extractor regresses,
-adopt it as a local plugin.
+this site when the egress is permitted. Verified on 2026-12-11 with
+`YTDLP_NO_PLUGINS=1` against `https://www.youporn.com/watch/<id>/`
+(`YouPorn | 14691129 | 720 | 720p`). From a blocked region the bundled
+extractor fails with the same "not currently accepting new account
+registrations in your region" message. Re-check if YouPorn changes its player;
+if the bundled extractor regresses, adopt it as a local plugin.
 
 ## Tests
 

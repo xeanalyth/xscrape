@@ -98,7 +98,8 @@ def fetch_page(url: str) -> str:
     try:
         with opener.open(request, timeout=TIMEOUT) as response:
             charset = response.headers.get_content_charset() or "utf-8"
-            return response.read().decode(charset, errors="replace")
+            final_url = response.geturl()
+            body = response.read().decode(charset, errors="replace")
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             raise ScraperError(f"Not found: {url}") from exc
@@ -107,6 +108,16 @@ def fetch_page(url: str) -> str:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set YOUPORN_PROXY, "
             "HTTPS_PROXY or HTTP_PROXY if the site is blocked.") from exc
+    # YouPorn sends deep links to the homepage from regions where it is not
+    # accepting traffic. Treat that as an error instead of parsing the home
+    # page as an empty scene.
+    requested_path = urllib.parse.urlsplit(url).path or "/"
+    if (requested_path != "/"
+            and urllib.parse.urlsplit(final_url).path in ("", "/")):
+        raise ScraperError(
+            f"Redirected to {final_url}: the site is region-blocked or the "
+            f"page was removed ({url})")
+    return body
 
 
 def _clean(value: Any) -> str:
@@ -359,6 +370,17 @@ def search_scenes(title: str, limit: int = 8) -> List[Dict[str, Any]]:
     return results
 
 
+def search_scene_fragments(title: str, limit: int = 8) -> List[Dict[str, Any]]:
+    """Return search cards in the list shape Stash expects for sceneByName."""
+    results = search_scenes(title, limit=limit)
+    return [
+        {key: value for key, value in {
+            "title": result["title"], "url": result["url"],
+        }.items() if value}
+        for result in results
+    ]
+
+
 def _fetch_scene(url: str) -> Dict[str, Any]:
     return parse_scene(fetch_page(url), url)
 
@@ -420,12 +442,33 @@ def _performer_search(name: str) -> List[Dict[str, Any]]:
     return results
 
 
+def performer_name_results(name: str, limit: int = 8) -> List[Dict[str, Any]]:
+    """Return name search hits in the list shape Stash expects."""
+    cleaned = _clean(name)
+    if not cleaned:
+        return []
+    out: List[Dict[str, Any]] = []
+    seen = set()
+    for entry in _performer_search(cleaned):
+        key = entry["url"].casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(entry)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
-    if action in ("sceneByURL", "sceneByFragment", "sceneByQueryFragment",
-                  "sceneByName"):
+    if action == "sceneByName":
+        title = _clean(payload.get("name")) or _clean(payload.get("title"))
+        return search_scene_fragments(title)
+    if action in ("sceneByURL", "sceneByFragment", "sceneByQueryFragment"):
         return scene_fragment(payload)
-    if action in ("performerByURL", "performerByName",
-                  "performerByFragment"):
+    if action == "performerByName":
+        return performer_name_results(_clean(payload.get("name")))
+    if action in ("performerByURL", "performerByFragment"):
         return performer_fragment(payload)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -450,13 +493,21 @@ def _stash_result(value):
 
 
 def _stash(action: str) -> int:
+    search_action = action.endswith("ByName")
     try:
         payload = json.load(sys.stdin)
     except ValueError as exc:
-        raise ScraperError(f"Invalid JSON on stdin: {exc}") from exc
+        print(f"error: invalid JSON on stdin: {exc}", file=sys.stderr)
+        payload = {}
     if not isinstance(payload, dict):
         payload = {}
-    result = _stash_result(stash_action(action, payload))
+    try:
+        result = _stash_result(stash_action(action, payload))
+    except Exception as exc:  # always emit JSON so Stash does not see EOF
+        print(f"error: {exc}", file=sys.stderr)
+        result = [] if search_action else {}
+    if result is None:
+        result = [] if search_action else {}
     print(json.dumps(result, ensure_ascii=False))
     return 0
 
