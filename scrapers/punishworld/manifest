@@ -1,0 +1,20 @@
+id: Punishworld
+name: Punishworld
+metadata:
+  description: Scene and performer metadata for punishworld.com (JSON-LD).
+  performer_urls:
+  - punishworld.com/actor/
+  scene_urls:
+  - punishworld.com/
+  - punishworld.com/embed/
+version: "20261212.080851"
+date: "2026-12-12 08:08:51"
+content_hash: 75f926d6d0b7b3ac399be5295ffe008f2607a711a1ced3af592117f51294c334
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- punishworld.yml
+- punishworld_scraper.py

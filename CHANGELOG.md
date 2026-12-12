@@ -5,6 +5,10 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-12
 
+- **Punishworld.** New scene and performer scraper for punishworld.com
+  (`sceneByURL` including `/embed/<id>`, name, fragment and query-fragment,
+  plus `performerByURL`, name and fragment), a local yt-dlp extractor for the
+  free nosofiles MP4 streams, and live-test coverage.
 - **Consistent package IDs.** Every package manifest now uses the site's
   display name as its `id` (`youporn` → `YouPorn`, `01tube` → `01Tube`,
   `roccosiffredifilms` → `RoccoSiffrediFilms`, `xcavy` → `XCavy`), matching
