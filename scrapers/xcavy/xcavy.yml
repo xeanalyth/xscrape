@@ -1,4 +1,4 @@
-name: "XS: xcavy"
+name: "XS: XCavy"
 
 # xcavy.com uses a KVS backend with a newer template. The HTML contains the
 # player source, Open Graph metadata and a schema.org VideoObject JSON-LD block,
