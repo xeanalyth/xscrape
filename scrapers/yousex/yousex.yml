@@ -1,4 +1,4 @@
-name: YouSexMe
+name: "XS: YouSexMe"
 
 # YouSexMe is a catalogue/proxy site. Scene pages are /id-<id>/<slug>/ and
 # expose Article/WebPage JSON-LD plus a visible metadata block. The video is

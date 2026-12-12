@@ -1,4 +1,4 @@
-name: Faplane
+name: "XS: Faplane"
 
 # Faplane is a server-rendered Next.js tube backed by a small public JSON API.
 # Scene actions use /api/v1/videos/<slug>, with the page's schema.org

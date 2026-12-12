@@ -1,4 +1,4 @@
-name: Beeg
+name: "XS: Beeg"
 
 # Beeg is a Vue SPA backed by store.externulls.com. Scene IDs live in the URL
 # as /<id> or /-<id>; the fact API supplies title, duration, date, tags,

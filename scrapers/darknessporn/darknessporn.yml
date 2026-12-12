@@ -1,4 +1,4 @@
-name: Darknessporn
+name: "XS: Darknessporn"
 
 # darknessporn.com publishes scene metadata as schema.org VideoObject JSON-LD.
 # The Python script reads the JSON-LD graph for scenes and performers, and only

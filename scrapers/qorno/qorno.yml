@@ -1,4 +1,4 @@
-name: Qorno
+name: "XS: Qorno"
 
 # Qorno is an aggregator: scene cards link to /out/?l=<base64> redirects to
 # partner sites.  The script resolves those redirects for sceneByURL and reads

@@ -1,4 +1,4 @@
-name: YouJizz
+name: "XS: YouJizz"
 
 # Script scraper for YouJizz. Every operation accepts the explicit
 # --stash <camelCaseOperation> form. sceneByQueryFragment is required for

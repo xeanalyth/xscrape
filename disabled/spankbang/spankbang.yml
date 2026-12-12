@@ -1,4 +1,4 @@
-name: SpankBang
+name: "XS: SpankBang"
 
 # SpankBang is protected by Cloudflare.  This scraper runs the Python script
 # with curl_cffi TLS impersonation; install curl_cffi in the Python that Stash

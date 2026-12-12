@@ -15,6 +15,14 @@ changes are not listed here; see the commit history for those.
   (deep links redirect to the homepage), so scraping needs an egress outside
   the blocked region; this is now noted in the package metadata and README.
 
+## 2026-12-13
+
+- **Scraper names are prefixed with `XS: `.** Every scraper YAML now uses a
+  quoted display name such as `"XS: Xozilla"`, so Stash and the Scrape
+  Orchestrator show `xozilla (XS: Xozilla)`. Community scrapers keep their
+  unprefixed names, making the xscrape entries easy to tell apart. Package
+  names, manifest IDs, ZIP filenames and installed scraper IDs are unchanged.
+
 ## 2026-12-12
 
 - **Punishworld.** New scene and performer scraper for punishworld.com

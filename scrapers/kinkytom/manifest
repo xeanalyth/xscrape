@@ -6,9 +6,9 @@ metadata:
   - kinkytom.com/model/
   scene_urls:
   - kinkytom.com/20
-version: "20261211.095733"
-date: "2026-12-11 09:57:33"
-content_hash: 6966522347f96be744589352ca5733566710896fe4d436f8fa5e3d0fe70116aa
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 96d995ebb54489fa7a25fd8a8258a81c6072d9068d7574f16b5eec1035f91f96
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

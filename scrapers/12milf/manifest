@@ -8,9 +8,9 @@ metadata:
   - 12milf.com/
 # First 8 characters of SHA-256(12milf.yml + 12milf_scraper.py), so script
 # changes also bump the package version.
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 14ff0461d1912dc7a58c099deb95b8f12d9914bbfd966f68423c6ab851933ad4
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: aa04ebf63ff1a0d70e07c716fce817acada2d13533ea03d32d0b9cd9f864786b
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

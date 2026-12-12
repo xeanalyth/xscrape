@@ -1,4 +1,4 @@
-name: TPorn
+name: "XS: TPorn"
 
 # TPorn is an aggregator: video pages are server-rendered, but the player is
 # an embed from a partner site.  The script reads the page and the yt-dlp

@@ -1,4 +1,4 @@
-name: Pornicom
+name: "XS: Pornicom"
 
 # Pornicom runs KVS flashvars and includes the current cast, categories and
 # tags in the player config.  Keep kvs_scraper.py in the same directory.

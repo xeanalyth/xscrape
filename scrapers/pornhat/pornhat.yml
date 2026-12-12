@@ -1,4 +1,4 @@
-name: PornHat
+name: "XS: PornHat"
 
 # PornHat puts the clean scene metadata in a schema.org VideoObject JSON-LD
 # block, which is easier and safer to read in a script than in XPath.  The

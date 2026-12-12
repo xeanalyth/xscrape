@@ -13,9 +13,9 @@ metadata:
   scrapes:
   - MyPervyFamily
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261210.042006"
-date: "2026-12-10 04:20:06"
-content_hash: 4cfb74f9f46a726b6c7920abd168776a4e380bb51058bf84e869e747bf61d62b
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 9970038ca912280788d945ed18501ff23d1e8a3ae4e35af050ffae1f12877c68
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

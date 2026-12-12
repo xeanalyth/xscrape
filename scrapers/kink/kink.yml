@@ -1,4 +1,4 @@
-name: Kink
+name: "XS: Kink"
 
 # Kink (kink.com, kinkmen.com, kinktrans.com) is server-rendered but sits
 # behind a Cloudflare age/bot gate. kink_scraper.py sends the

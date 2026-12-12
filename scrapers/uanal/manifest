@@ -8,9 +8,9 @@ metadata:
   - uanal.com/videos/
   - uanal.com/video/
   - uanal.com/embed/
-version: "20261211.095733"
-date: "2026-12-11 09:57:33"
-content_hash: 14824cb5a492889dfd875bad68ad6c0454bcf30763e032b0960d139993df1ee7
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 228d81d86e8e76ed1d6b8d2a3b92527059bf3b91d981dfd148189beab1928524
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -11,9 +11,9 @@ metadata:
   - fapnado.xxx/embed/
   - fapnado.com/embed/
 # First 8 characters of SHA-256(fapnado.yml + fapnado_scraper.py).
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 313ca035edfa1d8c8038084b6e5da430da9a8a791d70a0294df04246ed456654
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 438ad8d2dd520ef7107db0ac8b988b3f05498370898561814d15861ed7ae0463
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

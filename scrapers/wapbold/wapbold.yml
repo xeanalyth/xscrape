@@ -1,4 +1,4 @@
-name: WapBold
+name: "XS: WapBold"
 
 # WapBold publishes scene metadata as schema.org VideoObject JSON-LD.
 # Videos are XVideos embeds, so this package only scrapes scenes.

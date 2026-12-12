@@ -1,4 +1,4 @@
-name: PrivateHomeClips
+name: "XS: PrivateHomeClips"
 
 # PrivateHomeClips uses a client-rendered KVS shell. The script calls the
 # public JSON API directly. Keep privatehomeclips_scraper.py next to this file

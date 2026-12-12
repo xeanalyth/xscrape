@@ -1,4 +1,4 @@
-name: Fuxxx
+name: "XS: Fuxxx"
 
 # Stash script scraper. The Python script does exact-title matching and can
 # batch scrape from the CLI. Keep fuxxx_scraper.py next to this file, or

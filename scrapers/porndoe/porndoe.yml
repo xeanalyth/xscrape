@@ -1,4 +1,4 @@
-name: PornDoe
+name: "XS: PornDoe"
 
 # PornDoe watch pages are server-rendered but the player manifest is loaded
 # from /service/index.json, and performer profiles expose JSON-LD plus a small

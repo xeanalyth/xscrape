@@ -1,4 +1,4 @@
-name: Teen21
+name: "XS: Teen21"
 
 # Stash script scraper. The Python script combines categories and tags,
 # extracts an embedded video id from file names, does exact-title matching

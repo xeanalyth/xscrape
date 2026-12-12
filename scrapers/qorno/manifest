@@ -9,9 +9,9 @@ metadata:
   - qorno.com/out/
 # First 8 characters of SHA-256(qorno.yml + qorno_scraper.py), so script
 # changes also bump the package version.
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 8453889caa6cc9c3dfebc77eaa0fe579f3eaed0d6bdc9be3dc09b5f1f338781f
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: d4f66a560c04d01e8f44761a749eb78d932523969bd17c667121266acd222756
 # Qorno needs curl_cffi in the Python environment Stash runs
 # (pip install curl_cffi). It is not a Stash package dependency.
 requires: []

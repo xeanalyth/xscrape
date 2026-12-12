@@ -1,4 +1,4 @@
-name: DefineBabe
+name: "XS: DefineBabe"
 
 # Stash script scraper. The script adds scene duration, a computed model
 # height/weight, and performerByFragment. Keep definebabe_scraper.py next

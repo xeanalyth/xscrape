@@ -1,4 +1,4 @@
-name: PornFlip
+name: "XS: PornFlip"
 
 # PornFlip is server-rendered, but a Python script is used for every action so
 # that scene searches, filename lookups and performer suggestions all use the

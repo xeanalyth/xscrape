@@ -7,9 +7,9 @@ metadata:
   scene_urls: []
   group_urls:
   - adultfilmindex.com/movie/
-version: "20261211.103119"
-date: "2026-12-11 10:31:19"
-content_hash: 1ed77cf0f8cc6dc59a54502790ee0c42131c135fe3b524fe8a7496dfbdcbd420
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 20ee979e118d660bac46aa83a785bdc56824744d9a2318463df571a9df3d34f2
 requires: []
 source_repository: ""
 files:

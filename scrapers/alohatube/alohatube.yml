@@ -1,4 +1,4 @@
-name: Aloha Tube
+name: "XS: Aloha Tube"
 
 # Alohatube is an index/aggregator, not a video host.  Every card links to
 # /ktm/view.cgi?gid=<id>&u=<destination>, which redirects to a partner site.

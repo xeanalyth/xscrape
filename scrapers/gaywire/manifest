@@ -26,9 +26,9 @@ metadata:
   - Haze Him
   - Thug Hunter
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261210.042006"
-date: "2026-12-10 04:20:06"
-content_hash: af7580be6e355d4a91b7db57ce6b74b06d49b8c1ecd0aae3c8f2f45de1740da9
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 1921ff3aaae1e79d62ceb3fc6f5d7f7ff6ef3748737f9c308218cf1b0250d229
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

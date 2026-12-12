@@ -1,4 +1,4 @@
-name: IAFD
+name: "XS: IAFD"
 
 # IAFD title pages map to Stash groups and can also populate a scene. Performer
 # pages provide biography metadata. The script scraper performs the requests in

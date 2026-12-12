@@ -1,4 +1,4 @@
-name: PimpBunny
+name: "XS: PimpBunny"
 
 # PimpBunny is a KVS site behind BunnyShield.  The script reads the renamed
 # flashvars object, the JSON-LD block, the model list, and the category/tag

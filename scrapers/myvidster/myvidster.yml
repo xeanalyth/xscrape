@@ -1,4 +1,4 @@
-name: MyVidster
+name: "XS: MyVidster"
 
 # MyVidster is a video bookmarking site, not a video host. Scene pages expose
 # a schema.org VideoObject plus the original source/embed URL. Search results

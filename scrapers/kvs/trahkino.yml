@@ -1,4 +1,4 @@
-name: TrahKino
+name: "XS: TrahKino"
 
 # TrahKino runs KVS flashvars on /video/<id>/ and uses /models/<slug>/ for
 # performers. Both trahkino.cc and trahkino.net are supported.

@@ -1,4 +1,4 @@
-name: PRNVIDS
+name: "XS: PRNVIDS"
 
 # PRNVIDS is a WordPress tube: scene pages are /<category>/<slug>/. They expose
 # schema.org VideoObject microdata and either a direct MP4 or an external embed.

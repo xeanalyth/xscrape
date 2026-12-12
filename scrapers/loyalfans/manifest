@@ -6,9 +6,9 @@ metadata:
   - loyalfans.com/
   performer_urls:
   - loyalfans.com/
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 6405193170af4ce9084ecf9c94d370e5f6c7505c17dcabd67b11e599b15fefed
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 7d5f44916c7804715631aed91ef62338464ec52cdaa7ab38ec83d71b6523aab1
 requires: []
 source_repository: ""
 files:

@@ -1,4 +1,4 @@
-name: Txxx
+name: "XS: Txxx"
 
 # Txxx uses a client-rendered KVS shell. The script calls the public JSON API
 # directly. Keep txxx_scraper.py next to this file (or make the script path

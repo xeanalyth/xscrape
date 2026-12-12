@@ -1,4 +1,4 @@
-name: XGroovy
+name: "XS: XGroovy"
 
 # XGroovy is a KVS tube with a JSON-LD VideoObject and direct <source> tags
 # instead of a flashvars block. Scene pages carry tags under /tags/, and model

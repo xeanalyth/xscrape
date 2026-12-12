@@ -1,4 +1,4 @@
-name: RAT.XXX
+name: "XS: RAT.XXX"
 
 # RAT.XXX runs KVS flashvars on /videos/<id>/<slug>/ and uses /models/<slug>/
 # for performers. Categories/tags come from the player config.

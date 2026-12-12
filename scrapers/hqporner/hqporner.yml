@@ -1,4 +1,4 @@
-name: HQPorner
+name: "XS: HQPorner"
 
 # HQPorner is server-rendered, but the scene thumbnail is a poster on the
 # partner player iframe (usually mydaddy.cc).  The script follows that iframe,

@@ -117,9 +117,12 @@ Do not add release-excluded packages to a release by hand.
 
 A manifest `id` is the site's display name in CamelCase (`YouPorn`, `01Tube`,
 `RoccoSiffrediFilms`) and should match the scraper YAML `name` apart from
-spaces. The package directory and YAML filename stay lowercase because they
-determine the installed scraper ID; `--scrapers` accepts either the directory
-name or the manifest id, case-insensitively.
+spaces and the `XS: ` prefix. Every scraper YAML `name` is quoted and prefixed
+with `XS: ` (for example `name: "XS: YouPorn"`) so xscrape scrapers stand out
+from community scrapers in Stash and the Scrape Orchestrator. The package
+directory and YAML filename stay lowercase because they determine the installed
+scraper ID; `--scrapers` accepts either the directory name or the manifest id,
+case-insensitively.
 
 ## Community scraper adoption
 

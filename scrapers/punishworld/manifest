@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - punishworld.com/
   - punishworld.com/embed/
-version: "20261212.080851"
-date: "2026-12-12 08:08:51"
-content_hash: 75f926d6d0b7b3ac399be5295ffe008f2607a711a1ced3af592117f51294c334
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: f40b31f9a382e43c4596133c04d5e24c0e78714cbc633ffc4dbfea8aec0571d1
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

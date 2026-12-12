@@ -1,4 +1,4 @@
-name: Nuvid
+name: "XS: Nuvid"
 
 # Nuvid uses a custom player configuration endpoint plus a server-rendered
 # watch page. Keep nuvid_scraper.py next to this file (or make the script path

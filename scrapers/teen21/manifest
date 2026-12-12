@@ -8,9 +8,9 @@ metadata:
   - teen21.com/videos/
   - teen21.com/video/
   - teen21.com/embed/
-version: "20261211.095733"
-date: "2026-12-11 09:57:33"
-content_hash: 35b031b4f1996a2f257b1ed8b1aacd7455fcd84b259d5d9ba27f14f0a82b539e
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 91375f17d74474783ef4db79c1d10fba139b7b3ce976fcab1ad1a87c45082c04
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

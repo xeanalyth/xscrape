@@ -1,4 +1,4 @@
-name: FapHouse
+name: "XS: FapHouse"
 
 # FapHouse and FHChannel are the same catalogue on twin domains.  Video pages
 # are server-rendered and embed a view-state-data JSON blob (video id, studio,

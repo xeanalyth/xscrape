@@ -1,4 +1,4 @@
-name: YouPorn
+name: "XS: YouPorn"
 
 # Script scraper for YouPorn. Every operation accepts the explicit
 # --stash <camelCaseOperation> form. sceneByQueryFragment is required for

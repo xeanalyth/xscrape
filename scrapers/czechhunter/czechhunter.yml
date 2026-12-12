@@ -1,4 +1,4 @@
-name: Czech Hunter
+name: "XS: Czech Hunter"
 
 # Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
 # All operations accept the explicit --stash <camelCaseOperation> form.

@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - pornone.com/
 # First 8 characters of SHA-256(pornone.yml + pornone_scraper.py).
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: f222cb90f20275f6190d02cd3c0600a7ca41b87d0f341912da2d1d9f69c695cc
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: f3b41522eac220c860c7498a267a30fee253d1c14dd8bab84e53b5aa74a5fdba
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

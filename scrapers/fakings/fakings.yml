@@ -1,4 +1,4 @@
-name: FAKings
+name: "XS: FAKings"
 
 # FAKings watch pages are Next.js pages that embed the full scene object in
 # their RSC flight payload (and schema.org VideoObject JSON-LD).  The public

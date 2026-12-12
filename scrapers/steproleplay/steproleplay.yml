@@ -1,4 +1,4 @@
-name: StepRoleplay
+name: "XS: StepRoleplay"
 
 # Scene pages publish schema.org VideoObject JSON-LD. Model pages are tag
 # pages under /models/89glwc/<slug>/, so performerByName can build a URL from

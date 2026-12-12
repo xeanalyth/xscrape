@@ -1,4 +1,4 @@
-name: XVideos
+name: "XS: XVideos"
 
 # XVideos is server-rendered HTML.  The script reads the VideoObject JSON-LD
 # block and the window.xv.conf JavaScript object (performers and tags), so no

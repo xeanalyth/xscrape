@@ -1,5 +1,5 @@
 # requires: py_common
-name: Pornhub
+name: "XS: Pornhub"
 
 performerByURL:
   - action: script

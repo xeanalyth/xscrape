@@ -1,4 +1,4 @@
-name: iXXX
+name: "XS: iXXX"
 
 # iXXX is an aggregator: scene cards link through /out/?l=... to the source
 # site, and legacy /video/, /v/, /watch/ and /embed/ pages carry JSON-LD and

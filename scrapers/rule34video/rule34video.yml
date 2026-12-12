@@ -1,4 +1,4 @@
-name: Rule34Video
+name: "XS: Rule34Video"
 
 # Script scraper for rule34video.com. Every operation accepts the explicit
 # --stash <camelCaseOperation> form. The site is behind DDoS-Guard; set

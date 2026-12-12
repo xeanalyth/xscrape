@@ -1,4 +1,4 @@
-name: Punishworld
+name: "XS: Punishworld"
 
 # punishworld.com publishes scene metadata as schema.org VideoObject JSON-LD.
 # The Python script reads the JSON-LD graph for scenes and performers, and only

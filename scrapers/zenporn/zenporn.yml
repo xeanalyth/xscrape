@@ -1,4 +1,4 @@
-name: ZenPorn
+name: "XS: ZenPorn"
 
 # ZenPorn aggregates KVS partner players. The script reads the page JSON-LD,
 # source link, performer links and tag links. Keep zenporn_scraper.py next to

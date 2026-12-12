@@ -1,4 +1,4 @@
-name: BabesTube
+name: "XS: BabesTube"
 
 # BabesTube runs the classic KVS player. The script lives in the shared kvs
 # package, so keep both packages installed together.

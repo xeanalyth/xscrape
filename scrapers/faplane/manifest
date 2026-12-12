@@ -6,9 +6,9 @@ metadata:
   - faplane.com/video/
   performer_urls:
   - faplane.com/model/
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: ffad4c43dc9d2ff7eafa5f2e21cf8e6fcb31535c66a5c7f9d49e3be40766b0e5
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 0f54984713d99b4a5b7859e43be2da65a86b9cf4fc0b24aec2c01569cdb445b8
 requires: []
 source_repository: ""
 files:

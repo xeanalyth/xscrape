@@ -10,9 +10,9 @@ metadata:
   scrapes:
   - PornoLab
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261211.090115"
-date: "2026-12-11 09:01:15"
-content_hash: 53347cfda26165b06d21607915c4cad7dba55a01b05b8d562238953fe8e46394
+version: "20261212.154122"
+date: "2026-12-12 15:41:22"
+content_hash: 54c3c599c053f44bca16e029e4c4568e715cb6a548e8a39ff2321a15d164707f
 requires: []
 source_repository: ""
 files:
