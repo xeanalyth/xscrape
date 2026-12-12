@@ -17,6 +17,8 @@ timeline data is read.
 
 - `sceneByURL` — `/<creator>/video/<post-slug>` and
   `/<creator>/post/<post-slug>`.
+- `sceneByFragment`, `sceneByQueryFragment` — reuse the URL Stash passes in the
+  fragment payload (the Scrape button and Scrape Orchestrator provide it).
 - `performerByURL` — `/<creator>` public profile.
 
 Scene fields: title, code (post slug), date, details (post text), poster,
@@ -37,9 +39,9 @@ is found (up to 8 pages).
 
 ## Limitations
 
-- No `sceneByName`, `sceneByFragment` or `performerByName`: there is no public
-  title/name search endpoint. `sceneByFragment` can still work when Stash passes
-  a URL in the fragment payload.
+- No `sceneByName` or `performerByName`: there is no public title/name search
+  endpoint. `sceneByFragment` and `sceneByQueryFragment` read the scene URL from
+  the fragment payload, so a title-only fragment returns `{}`.
 - Paid, subscriber-only or DRM media is not fetched; only public post metadata
   and posters are returned.
 - Poster URLs are signed and expiring, so Stash must download them at scrape

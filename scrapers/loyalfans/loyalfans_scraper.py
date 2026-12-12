@@ -318,9 +318,14 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action in ("sceneByName", "sceneByFragment", "sceneByQueryFragment"):
         # There is no public title-search endpoint. Stash may still pass a URL
         # in the fragment payload, so use it when present.
-        url = str(payload.get("url") or "").strip()
-        if url:
-            return fetch_scene(url)
+        candidates = [payload.get("url")]
+        urls = payload.get("urls")
+        if isinstance(urls, list):
+            candidates.extend(urls)
+        for candidate in candidates:
+            url = str(candidate or "").strip()
+            if url:
+                return fetch_scene(url)
         return [] if action == "sceneByName" else {}
     if action in ("performerByName", "performerByFragment"):
         return []

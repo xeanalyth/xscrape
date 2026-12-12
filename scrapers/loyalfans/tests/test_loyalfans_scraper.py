@@ -94,3 +94,30 @@ def test_stash_result_renames_url_keys():
     assert result["urls"] == ["https://www.loyalfans.com/a"]
     assert result["studio"]["urls"] == ["https://www.loyalfans.com/a"]
     assert result["tags"] == [{"name": "Media"}]
+
+
+def test_scene_fragment_uses_urls(monkeypatch):
+    seen = {}
+
+    def fake_fetch(url):
+        seen["url"] = url
+        return {"title": "Forget diamonds.."}
+
+    monkeypatch.setattr(lf, "fetch_scene", fake_fetch)
+
+    result = lf.stash_action(
+        "sceneByFragment",
+        {"urls": ["https://www.loyalfans.com/cosplaycougar/video/x"]})
+
+    assert result == {"title": "Forget diamonds.."}
+    assert seen["url"] == "https://www.loyalfans.com/cosplaycougar/video/x"
+
+
+def test_scene_query_fragment_without_url_is_empty(monkeypatch):
+    def fail(url):
+        raise AssertionError("no fetch expected")
+
+    monkeypatch.setattr(lf, "fetch_scene", fail)
+
+    assert lf.stash_action("sceneByQueryFragment", {"title": "x"}) == {}
+    assert lf.stash_action("sceneByFragment", {}) == {}

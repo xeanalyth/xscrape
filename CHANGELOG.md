@@ -14,9 +14,10 @@ changes are not listed here; see the commit history for those.
   `[]models.ScrapedPerformer` errors. youporn.com blocks Australian traffic
   (deep links redirect to the homepage), so scraping needs an egress outside
   the blocked region; this is now noted in the package metadata and README.
-
-## 2026-12-13
-
+- **LoyalFans scene fragments.** `sceneByFragment` and
+  `sceneByQueryFragment` are now declared, so Stash's Scrape button and the
+  Scrape Orchestrator reuse the scene URL they already hold. The site has no
+  public title search, so a title-only fragment still returns no match.
 - **Scraper names are prefixed with `XS: `.** Every scraper YAML now uses a
   quoted display name such as `"XS: Xozilla"`, so Stash and the Scrape
   Orchestrator show `xozilla (XS: Xozilla)`. Community scrapers keep their

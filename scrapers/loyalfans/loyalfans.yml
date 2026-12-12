@@ -16,6 +16,25 @@ sceneByURL:
       - --stash
       - sceneByURL
 
+# The site has no public title search, but Stash passes the scene's URL in
+# fragment payloads, so the Scrape button and Scrape Orchestrator can reuse the
+# URL path. A fragment without a URL returns {}.
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - loyalfans_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - loyalfans_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
 performerByURL:
   - action: script
     url:
