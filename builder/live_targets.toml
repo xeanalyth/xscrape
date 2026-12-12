@@ -18,142 +18,142 @@ concurrency = 4
 stash_timeout = 90
 ytdlp_timeout = 120
 
-[packages.12milf]
+[packages.12MILF]
 scene_url = "https://www.12milf.com/my-wife-gets-a-taste-of-black-cock-in-our-car-onyx-reign/"
 known_issue_stash = "12milf rate-limits repeated live test runs with HTTP 429"
 known_issue_ytdlp = "12milf rate-limits repeated live test runs with HTTP 429"
 
-[packages.alohatube]
+[packages.AlohaTube]
 # The redirect target (txxx.me) is blocked through the shared proxy but works
 # direct; the Stash scraper is unaffected.
 ytdlp_direct = true
 
-[packages.analvids]
+[packages.AnalVids]
 scene_url = "https://www.analvids.com/watch/5608727/salacious_shalina_devine_initiates_an_ffm_threesome_with_her_cute_cleaner_and_handyman_gp3561"
 performer_url = "https://www.analvids.com/model/319211/cherry_kiss_ls"
 performer_name = "Cherry Kiss"
 search_query = "Handyman GP3561"
 
-[packages.aznude]
+[packages.Aznude]
 scene_url = "https://www.aznude.com/azncdn/2fb55500d4ad413cad49f98ad2e7e244/2fb55500d4ad413cad49f98ad2e7e244-hd.html"
 performer_url = "https://www.aznude.com/view/celeb/c/camillesullivan.html"
 performer_name = "Camille Sullivan"
 
-[packages.bangbros]
+[packages.BangBros]
 scene_url = "https://bangbros.com/video/11372901/booty-for-days"
 search_query = "Booty For Days"
 
-[packages.boyfriendtv]
+[packages.BoyFriendTV]
 scene_url = "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
 performer_url = "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
 search_query = "white bull"
 stash_timeout = 120
 known_issue_ytdlp = "AU direct access hits the AgeVerif gate; a cold solve can exceed the timeout, while the shared solver session is reused after --warm"
 
-[packages.beeg]
+[packages.Beeg]
 scene_url = "https://beeg.com/1277207756"
 search_query = "Czech teens licking each other"
 
-[packages.brazzers]
+[packages.Brazzers]
 scene_url = "https://www.brazzers.com/video/11521063/gardener-takes-a-break"
 search_query = "Sneaky Backyard Seduction"
 
-[packages.czechhunter]
+[packages.CzechHunter]
 scene_url = "https://www.czechhunter.com/scene/11512177/czech-hunter-847"
 search_query = "Czech Hunter 847"
 
-[packages.gaywire]
+[packages.GayWire]
 scene_url = "https://gaywire.com/scene/9356131/carlos-learns-a-manly-lesson"
 search_query = "Carlos Learns A Manly Lesson"
 
-[packages.letsdoeit]
+[packages.LetsDoeIt]
 scene_url = "https://www.letsdoeit.com/scene/10061351/kinky-czech-lady-takes-control-of-a-dick"
 search_query = "Kinky Czech Lady Takes Control Of A Dick"
 
-[packages.mofos]
+[packages.Mofos]
 scene_url = "https://www.mofos.com/scene/11522519/fiances-fumble-is-lucky-guys-gain"
 search_query = "Fiance's Fumble Is Lucky Guy's Gain"
 
-[packages.mypervyfamily]
+[packages.MyPervyFamily]
 scene_url = "https://www.mypervyfamily.com/video/11282491/public-restroom-sex-with-step-sis"
 search_query = "Public Restroom Sex With Step Sis"
 
-[packages.nastyclub]
+[packages.NastyClub]
 scene_url = "https://nastyclub.com/video/busty-italian-star-marica-chanelle-real-pov-private-action-her-little-secrets"
 search_query = "Busty Italian Star Marica Chanelle"
 skip_ytdlp = true
 
-[packages.realitylovers]
+[packages.RealityLovers]
 scene_url = "https://realitylovers.com/vd/183643070/Perfect-Together/"
 performer_url = "https://realitylovers.com/girl/183633441/Erika-Heiss"
 performer_name = "Erika Heiss"
 search_query = "Perfect Together"
 skip_ytdlp = true
 
-[packages.pornolab]
+[packages.PornoLab]
 scene_url = "https://pornolab.net/forum/viewtopic.php?t=1467640"
 group_url = "https://pornolab.net/forum/viewtopic.php?t=3167154"
 skip_ytdlp = true
 
-[packages.youporn]
+[packages.YouPorn]
 scene_url = "https://www.youporn.com/watch/14691129/bait-bus-straight-guy-tony-douglas-gets-picked-up-on-the-streets-of-miami-and-tricked/"
 performer_url = "https://www.youporn.com/pornstar/riley-reid/"
 performer_name = "Riley Reid"
 search_query = "Almost Seen by Bus Passenger when She Helped a Stranger To Ejaculate on Bus Floor"
 
-[packages.youjizz]
+[packages.YouJizz]
 scene_url = "https://www.youjizz.com/videos/double-anal-double-penetration-group-fuck-4-black-men-fuck-2-white-girls-40091561.html"
 search_query = "Double Anal Double Penetration Group fuck 4 black men fuck 2 white girls"
 
-[packages.rule34video]
+[packages.Rule34Video]
 scene_url = "https://rule34video.com/video/3065157/shot-it-mmd-hmv/"
 performer_url = "https://rule34video.com/models/aphy3d/"
 performer_name = "Aphy3d"
 search_query = "Shot It"
 
-[packages.realitykings]
+[packages.RealityKings]
 scene_url = "https://www.realitykings.com/scene/2957411/working-it"
 search_query = "Working It"
 
-[packages.touchmywife]
+[packages.TouchMyWife]
 scene_url = "https://www.touchmywife.com/video/11309801/mature-wife-s-tight-pussy-clenches-the-deal"
 search_query = "Mature Wife's Tight Pussy Clenches The Deal"
 
-[packages.whynotbi]
+[packages.WhyNotBi]
 scene_url = "https://www.whynotbi.com/scene/4360917/let-s-talk-about-ass"
 search_query = "Let's Talk About Ass"
 
-[packages.bigvideo]
+[packages.BigVideo]
 scene_url = "https://bigvideo.net/video-452kNfLN6IE/pure-taboo-pervert-parents-fuck-shy-18yo-foster-daughter/"
 
-[packages.darknessporn]
+[packages.Darknessporn]
 scene_url = "https://darknessporn.com/123418-step-dad-punishes-in-dungeon/"
 
-[packages.eastboys]
+[packages.EastBoys]
 scene_url = "https://www.eastboys.com/tour/eastboys-trailer/3758/antonio-pe%C3%B1a-handjob-casting"
 
-[packages.faphouse]
+[packages.FapHouse]
 scene_url = "https://faphouse.com/videos/kira-avon-my-body-7hT3vd"
 
-[packages.faplane]
+[packages.Faplane]
 scene_url = "https://faplane.com/video/142648/skinny-teenager-fucks-like-a-champ-5b544da4/"
 
-[packages.fakings]
+[packages.FAKings]
 scene_url = "https://fakings.com/en/video/bukkake-at-school-even-the-audience-joins-in-and-theres-not-a-single-drop-of-cum-left"
 performer_url = "https://fakings.com/en/actrices-porno/ainara"
 performer_name = "Ainara"
 search_query = "Bukkake at school! Even the audience joins in and there's not a single drop of cum left."
 
-[packages.ixxx]
+[packages.iXXX]
 # Aggregator cards link through /out/?l=...; the payload decodes to the source
 # site (here fhgte.com → fhchannel.com).  The old direct /video/ id now 404s.
 scene_url = "https://www.ixxx.com/out/?l=3AASPc4dNYeEq0MwT2VIelpIVkhwAtlVaHR0cHM6Ly9maGd0ZS5jb20vdmlkZW9zL1hpQzExRz91dG1fY2FtcGFpZ249cGJ3JnV0bV9tZWRpdW09cmVmZXJyYWwmdXRtX3NvdXJjZT1wYndlYs0DD6J0YwHNB4mncG9wdWxhcgHZMHsiYWxsIjoiIiwib3JpZW50YXRpb24iOiJzdHJhaWdodCIsInByaWNpbmciOiIifc2Sp85rF/dhqGNhdGVnb3J5zgAU3QLA2T1beyIxIjoiYmhETktVVkRCM2IifSx7IjIiOiJYV0tBaDFCdTFKOCJ9LHsiMyI6IkFwbUdWWHpPWEt6In1d"
 
-[packages.kink]
+[packages.Kink]
 scene_url = "https://www.kink.com/shoot/108524"
 ytdlp_url = "https://www.kink.com/shoot/108524"
 
-[packages.kinkytom]
+[packages.KinkyTom]
 scene_url = "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-melia-avelin-dicked-down-by-enzo-east"
 
 [packages."kvs/sexvid"]
@@ -162,114 +162,114 @@ scene_url = "https://www.sexvid.xxx/zoey-uso-has-crazy-curves-and-enjoys-doggyst
 [packages."kvs/xozilla"]
 scene_url = "https://www.xozilla.com/videos/846072/vittoria-dolce-gets-her-italian-pussy-drilled-by-a-horny-public-agent-on-vacation/"
 
-[packages.pimpbunny]
+[packages.PimpBunny]
 scene_url = "https://pimpbunny.com/videos/aria-taylor-gags-while-trying-to-fit-a-bbc-dildo-in-her-mouth/"
 performer_url = "https://pimpbunny.com/onlyfans-creators/aria-taylor-leaked/"
 performer_name = "Aria Taylor"
 
-[packages.pornbaker]
+[packages.PornBaker]
 scene_url = "https://pornbaker.com/33976-fantasy-rough-horror-gangbang/"
 
-[packages.porndoe]
+[packages.PornDoe]
 scene_url = "https://porndoe.com/watch/pd0e9i5x1l3x"
 # The shared proxy egress is blocked with HTTP 403; the site works direct.
 ytdlp_direct = true
 
-[packages.pornmegaload]
+[packages.PornMegaload]
 performer_url = "https://www.pornmegaload.com/porn-models/Abby-North/7850/"
 performer_name = "Abby North"
 
-[packages.pornone]
+[packages.PornOne]
 performer_url = "https://pornone.com/abella-danger-porn-videos-5686/"
 
-[packages.pornslash]
+[packages.PornSlash]
 scene_url = "https://www.pornslash.com/watch/P1xNo765gwa"
 
-[packages.myvidster]
+[packages.MyVidster]
 # Bookmark whose own extractor resolves an HLS source. The previous target
 # (798488811) now returns no usable formats.
 scene_url = "https://www.myvidster.com/video/107757289/Well_oiled_hole_welle_fucked_hole_Redtube_Free_Anal_Porn_Videos_HD_Movies_Gay_Clips"
 search_query = "MateoTomas"
 ytdlp_url = "https://www.myvidster.com/video/801388633/Mathieu_de_Lyon_Max_la_Menace_-_Max_fucked_bareback_by_a_straight_guy_from_Lyon"
 
-[packages.privatehomeclips]
+[packages.PrivateHomeClips]
 scene_url = "https://privatehomeclips.com/videos/3630599/malena-morgan-cam-show/"
 
-[packages.prnvids]
+[packages.PRNVIDS]
 # Most PRNVIDS scenes embed an external player. Prefer a scene whose embed is
 # still live; the previous target's xHamster embed now returns 410/423.
 scene_url = "https://prnvids.com/arab-porn/arab-babe-mia-khalifa-gives-us-the-girlfriend-experience-in-pov/"
 
-[packages.qorno]
+[packages.Qorno]
 scene_url = "https://www.qorno.com/out/?l=3AASPM4iDZS9q0lnQ045MUgwb1JhAtlFaHR0cHM6Ly9hcm91bmQueHh4L3ZpZGVvcy8xMTU2NDgyL2JyYW5kaS1sb3ZlLWludGVycmFjaWFsLXBvcm4/YWZmPTEwzQb1onRjAc0Ljadwb3B1bGFyAdkweyJhbGwiOiIiLCJvcmllbnRhdGlvbiI6InN0cmFpZ2h0IiwicHJpY2luZyI6IiJ9zRBMzmsQWxiocG9ybnN0YXLNrRvA2T1beyIxIjoiVUVoWDd1cU9IclYifSx7IjIiOiJRc2lTanFRYndHVyJ9LHsiMyI6IjBMNnZHQXpXNXJ3In1d"
 search_query = "Brandi Love"
 performer_url = "https://www.qorno.com/pornstar/brandi-love"
 performer_name = "Brandi Love"
 
-[packages.redtube]
+[packages.RedTube]
 scene_url = "https://www.redtube.com/315495401"
 performer_url = "https://www.redtube.com/pornstar/riley+reid"
 search_query = "Riley Reid"
 
-[packages.roccosiffredifilms]
+[packages.RoccoSiffrediFilms]
 scene_url = "https://www.roccosiffredifilms.com/watch/292641"
 
-[packages.sugardaddyporn]
+[packages.SugarDaddyPorn]
 scene_url = "https://www.sugardaddyporn.com/video/citlali-hall-comes-back-for-sugar-daddy-seconds"
 performer_url = "https://www.sugardaddyporn.com/model/citlali-hall"
 performer_name = "Citlali Hall"
 
-[packages.teentuber]
+[packages.TeenTuber]
 scene_url = "https://www.teentuber.xxx/v-nook/601548/daddy-i-want-you-to-fuck-your"
 
-[packages.thefantazy]
+[packages.TheFantazy]
 scene_url = "https://thefantazy.com/video/5e836692fb59747046875e53"
 
-[packages.tporn]
+[packages.TPorn]
 scene_url = "https://tporn.xxx/en/video/48945821/the-stepdaughters-ass-was-destroyed/"
 
-[packages.tubebdsm]
+[packages.TubeBDSM]
 scene_url = "https://www.tubebdsm.com/out/?l=3AASJ84ZzI0rq1RtMk5xRXZEWkR4AtluaHR0cHM6Ly9maGd0ZS5jb20vdmlkZW9zL05TRFQ2Sj91dG1fY2FtcGFpZ249cGJ3X2ZyZWUmdXRtX21lZGl1bT1yZWZlcnJhbCZ1dG1fc291cmNlPXBid2VizQMPonRjAc0Hiadwb3B1bGFyAdkweyJhbGwiOiIiLCJvcmllbnRhdGlvbiI6InN0cmFpZ2h0IiwicHJpY2luZyI6IiJ9wM5rFXfpwM4ABBy%2BqHN0ZXAgZGFk2T1beyIxIjoibUdpMXp6YjNwbngifSx7IjIiOiJtN1NoaENPZUh1TiJ9LHsiMyI6IllRMkFNaG1YY2ZDIn1d&c=fcdf538e7ce1bd53&v=3"
 
-[packages.wapbold]
+[packages.WapBold]
 scene_url = "https://wapbold.net/download-sex-videos/olpfcdlf9cc/60221353/0/vem-de-um-relacionamento-safado-comecou-na-suruba-teve-o-video-do-sofa-e-quer-um-gang-bang-com-dez-homens-de-pau-duro-pra-comer-ela-e-gozar-muito-elo-cardone-watch-on-sheer-red"
 
-[packages.txxx]
+[packages.Txxx]
 ytdlp_url = "https://txxx.me/embed2/18779549/?promo=33991"
 
-[packages.vidzx]
+[packages.VidZX]
 scene_url = "https://vidzx.org/video/136987/submissive-girlfriend-punished-by-two-black-men-682aeddb/"
 
-[packages.vip4k]
+[packages.VIP4K]
 ytdlp_url = "https://vip4k.com/en/videos/1469"
 # Model cards link to the signup form, so only name lookup is available.
 performer_name = "Aaliyah Love"
 
-[packages.eporner]
+[packages.Eporner]
 performer_name = "Ella Nova"
 
-[packages.porntry]
+[packages.PornTry]
 scene_url = "https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/"
 ytdlp_url = "https://www.porntry.com/videos/22561128/c39d75043ea15f3083897cb06bcc474f/"
 performer_name = "Lucianna"
 search_query = "Lucianna & Tahnee - Rebel Girls pt1"
 
-[packages.thumbzilla]
+[packages.Thumbzilla]
 performer_name = "Abella Danger"
 
-[packages.xxxbunker]
+[packages.XXXBunker]
 # The /pornstars index is name-only; entries link to /search/<name>.
 performer_name = "Aaliyah Love"
 
-[packages.xredwap]
+[packages.xRedWap]
 scene_url = "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
 known_issue_stash = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
 known_issue_ytdlp = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
 
-[packages.yousex]
+[packages.YouSexMe]
 scene_url = "https://yousex.me/id-92804131/real-cheating-friends-fuck-my-wife-in-the-ass/"
 
-[packages.zenporn]
+[packages.ZenPorn]
 scene_url = "https://zenporn.com/video/31291175/riley-reid/"
 
 [packages."kvs/analdin"]
@@ -287,7 +287,7 @@ performer_url = "https://www.hdtube.porn/pornstars/madi-collins/"
 [packages."kvs/sleazyneasy"]
 scene_url = "https://www.sleazyneasy.com/videos/3300345/a-love-triangle-scene-2-playtime/"
 
-[packages.steproleplay]
+[packages.StepRoleplay]
 # Metadata is in VideoObject JSON-LD. The site's HLS manifest (and the ad-SDK
 # player behind it) returned 404 for every sampled scene, so the yt-dlp half is
 # skipped until the CDN serves a manifest again.
@@ -295,19 +295,19 @@ scene_url = "https://steproleplay.com/videos/89glwc/pornbox-greta-foss-100-hells
 performer_url = "https://steproleplay.com/models/89glwc/greta-foss/"
 skip_ytdlp = true
 
-[packages.gayhdporno]
+[packages.GayHDPorno]
 scene_url = "https://gayhdporno.com/videos/bisex-guys-cum-swapping-6438313537373634383438.html"
 
-[packages.hqporner]
+[packages.HQPorner]
 known_issue_stash = "Cloudflare challenge is intermittent; a cold solve can exceed the 45s cap, but a stored clearance replays on the direct path"
 known_issue_ytdlp = "Direct requests get Cloudflare 403; the 120s FlareSolverr retry clears the challenge intermittently"
 
-[packages.loyalfans]
+[packages.LoyalFans]
 scene_url = "https://www.loyalfans.com/cosplaycougar/video/forget-diamonds-1850281518583"
 performer_url = "https://www.loyalfans.com/cosplaycougar"
 
 # Local-only package: Stash script scraper and yt-dlp extractor, not in the
 # published release set.
-[packages.iporntv]
+[packages.iPornTV]
 scene_url = "https://iporntv.net/video/735215/slim-brunette-natalie-brooks-pegs-her-sissy-hubby-then-brings-two-bbc-guys-in-front-of-him/"
 ytdlp_url = "https://iporntv.net/video/486906/"

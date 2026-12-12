@@ -1,4 +1,4 @@
-id: uanal
+id: UAnal
 name: UAnal
 metadata:
   description: Scene and performer metadata for uanal.com (JSON API based).

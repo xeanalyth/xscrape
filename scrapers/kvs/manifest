@@ -1,4 +1,4 @@
-id: kvs
+id: KVS
 name: KVS
 metadata:
   description: Scene and performer metadata for KVS tube sites (KVS flashvars).

@@ -5,6 +5,13 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-12
 
+- **Consistent package IDs.** Every package manifest now uses the site's
+  display name as its `id` (`youporn` → `YouPorn`, `01tube` → `01Tube`,
+  `roccosiffredifilms` → `RoccoSiffrediFilms`, `xcavy` → `XCavy`), matching
+  the scraper `name`. Package directories, scraper YAML filenames and installed
+  scraper IDs are unchanged, so existing Stash scrapers keep their identity;
+  the package index, catalog, zip filenames and `--scrapers <id>` selection use
+  the new IDs.
 - **BoyFriendTV cold solves.** The Stash scraper's FlareSolverr window is now
   120 seconds instead of 45, so an unattended cold Cloudflare solve (about
   85-90 seconds) can finish. `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` overrides

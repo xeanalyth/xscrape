@@ -1,4 +1,4 @@
-id: bigvideo
+id: BigVideo
 name: BigVideo
 metadata:
   description: Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).

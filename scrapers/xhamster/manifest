@@ -1,4 +1,4 @@
-id: xhamster
+id: xHamster
 name: xHamster
 metadata:
   description: Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback).

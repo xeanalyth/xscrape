@@ -115,6 +115,12 @@ Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `builder/packages.toml`.
 Do not add release-excluded packages to a release by hand.
 
+A manifest `id` is the site's display name in CamelCase (`YouPorn`, `01Tube`,
+`RoccoSiffrediFilms`) and should match the scraper YAML `name` apart from
+spaces. The package directory and YAML filename stay lowercase because they
+determine the installed scraper ID; `--scrapers` accepts either the directory
+name or the manifest id, case-insensitively.
+
 ## Community scraper adoption
 
 This is a standing order: when triage finds an error that comes from a

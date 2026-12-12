@@ -34,11 +34,6 @@ directories = [
   "kink-legacy",
   "manyvids-legacy",
 ]
-ids = [
-  "HotGuysFuck",
-  "Kink",
-  "ManyVids",
-]
 
 [families]
 spa = "_xscrape_spa"
@@ -49,20 +44,20 @@ shared = "_xscrape_shared"
 # Site package id -> family key. Packages not listed here have no family
 # requirement yet.
 [site_family]
-"01tube" = "spa"
-"bdsmx" = "spa"
-"fuxxx" = "spa"
-"inporn" = "spa"
-"keporn" = "spa"
-"teen21" = "spa"
-"uanal" = "spa"
-"vxxx" = "spa"
+"01Tube" = "spa"
+"BDSMX" = "spa"
+"Fuxxx" = "spa"
+"InPorn" = "spa"
+"KePorn" = "spa"
+"Teen21" = "spa"
+"UAnal" = "spa"
+"Vxxx" = "spa"
 
-"pornhub" = "aylo"
-"thumbzilla" = "aylo"
+"Pornhub" = "aylo"
+"Thumbzilla" = "aylo"
 "SexyHub" = "aylo"
-"stiefmutter" = "aylo"
-"faphouse" = "aylo"
+"Stiefmutter" = "aylo"
+"FapHouse" = "aylo"
 
 "BangBros" = "aylo"
 "Brazzers" = "aylo"

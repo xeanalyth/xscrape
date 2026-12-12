@@ -1,4 +1,4 @@
-id: pimpbunny
+id: PimpBunny
 name: PimpBunny
 metadata:
   description: Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware).

@@ -1,4 +1,4 @@
-id: adultfilmindex
+id: AdultFilmIndex
 name: AdultFilmIndex
 metadata:
   description: Group and performer metadata for adultfilmindex.com (Stash JSON API).

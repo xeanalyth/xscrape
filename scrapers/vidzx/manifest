@@ -1,4 +1,4 @@
-id: vidzx
+id: VidZX
 name: VidZX
 metadata:
   description: Scene metadata for vidzx.org and performer profiles from the public model API (JSON, direct MP4). Scene-to-performer attachment is best effort only; VidZX titles and descriptions are anonymised, so it rarely resolves a model.

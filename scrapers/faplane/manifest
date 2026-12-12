@@ -1,4 +1,4 @@
-id: faplane
+id: Faplane
 name: Faplane
 metadata:
   description: Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4).
