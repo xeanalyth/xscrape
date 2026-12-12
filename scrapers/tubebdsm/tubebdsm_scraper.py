@@ -285,6 +285,231 @@ def decode_out_url(value: Any) -> Optional[str]:
     return target.rstrip("\\\"'<>")
 
 
+def _title_from_url(url: str) -> Optional[str]:
+    """Derive a readable title from a URL slug."""
+    path = urllib.parse.urlsplit(url).path
+    slug = path.rstrip("/").rsplit("/", 1)[-1]
+    slug = re.sub(r"(?i)\.(?:html?|php|aspx?)$", "", slug)
+    slug = re.sub(r"^\d+[-_]?", "", slug)
+    slug = slug.replace("-", " ").replace("_", " ")
+    return _clean_text(slug) or None
+
+
+def _meta_content(html_text: str, prop: str) -> Optional[str]:
+    """Return the ``content`` of an Open Graph or ``name`` meta tag."""
+    match = re.search(
+        rf'<meta\b[^>]*(?:property|name)=["\']{re.escape(prop)}["\'][^>]*'
+        r'content=["\']([^"\']*)["\']', html_text or "", re.I)
+    if not match:
+        match = re.search(
+            rf'<meta\b[^>]*content=["\']([^"\']*)["\'][^>]*'
+            rf'(?:property|name)=["\']{re.escape(prop)}["\']', html_text or "", re.I)
+    return _clean_text(match.group(1)) if match else None
+
+
+def _json_ld_objects(html_text: str) -> Iterable[Dict[str, Any]]:
+    """Yield every object in the page's JSON-LD blocks, including @graph."""
+    for raw in re.findall(
+            r"<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>"
+            r"(.*?)</script>", html_text or "", re.S | re.I):
+        try:
+            data = json.loads(_html.unescape(raw).strip())
+        except (ValueError, TypeError):
+            continue
+        stack = [data]
+        while stack:
+            item = stack.pop()
+            if isinstance(item, list):
+                stack.extend(item)
+            elif isinstance(item, dict):
+                yield item
+                graph = item.get("@graph")
+                if isinstance(graph, list):
+                    stack.extend(graph)
+
+
+_VIDEO_SCHEMA_TYPES = {
+    "videoobject", "movie", "clip", "tvepisode", "tvseries", "creativework",
+}
+
+
+def _schema_types(value: Any) -> List[str]:
+    if isinstance(value, list):
+        return [str(item).casefold() for item in value]
+    return [str(value).casefold()] if value else []
+
+
+def _name_list(value: Any) -> List[str]:
+    """Flatten schema.org actor/keyword values to a list of names."""
+    if value is None:
+        return []
+    values = value if isinstance(value, list) else [value]
+    names = []
+    for item in values:
+        if isinstance(item, dict):
+            name = item.get("name") or item.get("alternateName")
+        else:
+            name = item
+        if isinstance(name, str):
+            names.extend(part.strip() for part in name.split(","))
+    return [name for name in (_clean_text(v) for v in names) if name]
+
+
+def _parse_iso_duration(value: Any) -> Optional[int]:
+    if not isinstance(value, str):
+        return _parse_duration(value)
+    match = re.fullmatch(
+        r"P(?:(?P<days>\d+)D)?T?"
+        r"(?:(?P<hours>\d+)H)?(?:(?P<minutes>\d+)M)?(?:(?P<seconds>\d+)S)?",
+        value.strip(), re.I)
+    if not match or not any(match.groupdict().values()):
+        return _parse_duration(value)
+    parts = {key: int(number or 0) for key, number in match.groupdict().items()}
+    return (parts["days"] * 86400 + parts["hours"] * 3600
+            + parts["minutes"] * 60 + parts["seconds"]) or None
+
+
+def _clean_site_name(value: Optional[str]) -> Optional[str]:
+    name = _clean_text(value)
+    if not name:
+        return None
+    name = re.sub(r"(?i)\s+(?:videos?|porn|tube|com)\s*$", "", name).strip()
+    return name or None
+
+
+def _site_from_url(url: str) -> Optional[str]:
+    host = urllib.parse.urlsplit(url).hostname or ""
+    host = re.sub(r"(?i)^www\d*\.", "", host)
+    host = host.split(".")[0] if host else ""
+    return _clean_text(host).replace("-", " ").title() or None
+
+
+def _script_list(html_text: str, *names: str) -> List[str]:
+    """Read a comma-separated JS string variable such as ``video_tags``."""
+    for name in names:
+        match = re.search(
+            rf"""{re.escape(name)}\s*:\s*['"]([^'"]*)['"]""",
+            html_text or "", re.I)
+        if match:
+            return [part.strip() for part in match.group(1).split(",")
+                    if part.strip()]
+    return []
+
+
+def _category_tags(html_text: str) -> List[str]:
+    """Read labels from a KVS-style video page.
+
+    KVS themes (which most Tube BDSM destinations use) publish
+    ``video_tags``/``video_categories`` in an inline script, and print a
+    ``Categories:`` row under the player. Read the script first, then fall
+    back to the visible row.
+    """
+    tags = _script_list(html_text, "video_tags")
+    tags += _script_list(html_text, "video_categories")
+    if tags:
+        return tags
+    marker = re.search(
+        r"<span[^>]*>\s*Categories?\s*:\s*</span>", html_text or "", re.I)
+    if not marker:
+        return []
+    segment = html_text[marker.end():marker.end() + 2000].split("</div>", 1)[0]
+    return [
+        name for name in (
+            _clean_text(re.sub(r"<[^>]+>", " ", anchor))
+            for anchor in re.findall(r"<a\b[^>]*>(.*?)</a>", segment, re.S | re.I))
+        if name
+    ]
+
+
+def parse_destination_page(html_text: str, url: str) -> Dict[str, Any]:
+    """Parse the video page a Tube BDSM ``/out/`` link points at.
+
+    Tube BDSM only has listing cards, so the destination page is the only
+    source for description, date and tags. Most partner tubes publish a
+    schema.org ``VideoObject``; the meta tags and headings are used as
+    fallbacks when they do not.
+    """
+    video: Dict[str, Any] = {}
+    for obj in _json_ld_objects(html_text):
+        if _VIDEO_SCHEMA_TYPES & set(_schema_types(obj.get("@type"))):
+            video = obj
+            break
+
+    fragment: Dict[str, Any] = {}
+    title = (_clean_text(video.get("name"))
+             or _clean_text(_match(r"<h1\b[^>]*>(.*?)</h1>", html_text))
+             or _meta_content(html_text, "og:title")
+             or _meta_content(html_text, "twitter:title")
+             or _clean_text(_match(r"<title\b[^>]*>(.*?)</title>", html_text)))
+    if title:
+        fragment["title"] = title
+
+    details = (_clean_text(video.get("description"))
+               or _meta_content(html_text, "og:description")
+               or _meta_content(html_text, "description"))
+    if details:
+        fragment["details"] = details
+
+    date = video.get("uploadDate") or video.get("datePublished")
+    if isinstance(date, str):
+        match = re.match(r"(\d{4}-\d{2}-\d{2})", date.strip())
+        if match:
+            fragment["date"] = match.group(1)
+
+    duration = video.get("duration")
+    if duration not in (None, ""):
+        seconds = _parse_iso_duration(duration)
+        if seconds:
+            fragment["duration"] = seconds
+
+    image = video.get("thumbnailUrl") or video.get("image")
+    if isinstance(image, list):
+        image = image[0] if image else None
+    if isinstance(image, dict):
+        image = image.get("url")
+    image = image or _meta_content(html_text, "og:image")
+    if image:
+        fragment["image"] = urllib.parse.urljoin(url, str(image).strip())
+
+    performers = _name_list(video.get("actor"))
+    if not performers:
+        performers = [
+            name for name in (
+                _clean_text(_match(r"<a\b[^>]*itemprop=[\"']actor[\"'][^>]*>(.*?)</a>",
+                                   block))
+                for block in re.findall(
+                    r"<a\b[^>]*itemprop=[\"']actor[\"'][^>]*>.*?</a>",
+                    html_text or "", re.S | re.I))
+            if name
+        ]
+    if not performers:
+        performers = _script_list(html_text, "video_models", "video_actors")
+    performer_keys = {name.casefold() for name in performers}
+    if performers:
+        fragment["performers"] = [{"name": name} for name in _dedupe(performers)]
+
+    tags = _name_list(video.get("keywords")) or _category_tags(html_text)
+    tags = [
+        tag for tag in _dedupe(tags)
+        if tag.casefold() not in performer_keys
+        and not re.fullmatch(r"(?i)\d{3,4}p", tag)
+    ]
+    if tags:
+        fragment["tags"] = [{"name": tag} for tag in tags]
+
+    publisher = video.get("publisher")
+    if isinstance(publisher, dict):
+        publisher = publisher.get("name")
+    site = (_clean_site_name(publisher if isinstance(publisher, str) else None)
+            or _clean_site_name(_meta_content(html_text, "og:site_name"))
+            or _site_from_url(url))
+    if site:
+        fragment["studio"] = {"name": site}
+
+    return {key: value for key, value in fragment.items()
+            if value not in (None, "", [], {})}
+
+
 def _target_title(url: str) -> Optional[str]:
     """Derive a readable title from a destination URL or its page."""
     try:
@@ -292,26 +517,10 @@ def _target_title(url: str) -> Optional[str]:
     except ScraperError:
         page = ""
     if page:
-        for prop in ("og:title", "twitter:title"):
-            match = re.search(
-                rf'<meta\b[^>]*(?:property|name)=["\']{re.escape(prop)}["\'][^>]*'
-                r'content=["\']([^"\']+)["\']', page, re.I)
-            if match:
-                title = _clean_text(match.group(1))
-                if title:
-                    return title
-        match = re.search(r"<title\b[^>]*>(.*?)</title>", page, re.S | re.I)
-        if match:
-            title = _clean_text(match.group(1))
-            if title:
-                return title
-
-    path = urllib.parse.urlsplit(url).path
-    slug = path.rstrip("/").rsplit("/", 1)[-1]
-    slug = re.sub(r"(?i)\.(?:html?|php|aspx?)$", "", slug)
-    slug = re.sub(r"^\d+[-_]?", "", slug)
-    slug = slug.replace("-", " ").replace("_", " ")
-    return _clean_text(slug) or None
+        title = parse_destination_page(page, url).get("title")
+        if title:
+            return title
+    return _title_from_url(url)
 
 
 # ---------------------------------------------------------------------------
@@ -406,33 +615,84 @@ def pick_best(
     return candidates[0]
 
 
+def _merge_card(card: Dict[str, Any], extra: Dict[str, Any]) -> Dict[str, Any]:
+    """Keep card metadata and fill the gaps from the destination page."""
+    merged = dict(extra)
+    merged.update({key: value for key, value in card.items()
+                   if value not in (None, "", [], {})})
+    tags: List[Dict[str, str]] = []
+    seen = set()
+    performer_keys = {
+        str(person.get("name", "")).casefold()
+        for person in (merged.get("performers") or [])
+    }
+    for source in (card.get("tags") or [], extra.get("tags") or []):
+        for tag in source:
+            name = str(tag.get("name", ""))
+            key = name.casefold()
+            if key and key not in seen and key not in performer_keys:
+                seen.add(key)
+                tags.append(tag)
+    if tags:
+        merged["tags"] = tags
+    return merged
+
+
+def _exact_card(cards: Iterable[Dict[str, Any]], target: str) -> Optional[Dict[str, Any]]:
+    wanted = target.rstrip("/")
+    for card in cards:
+        decoded = (decode_out_url(card.get("url")) or "").rstrip("/")
+        if decoded and decoded == wanted:
+            return card
+    return None
+
+
 def fetch_scene(value: Any) -> Dict[str, Any]:
-    """Resolve an ``/out/`` URL and return the matching card metadata."""
+    """Resolve a Tube BDSM link and return scene metadata.
+
+    The token in ``/out/?l=`` names the destination exactly, so the destination
+    page is parsed first. A Tube BDSM search is only used for enrichment and
+    only when a card decodes back to the same destination; a loose title match
+    is never substituted, because aggregator search can return unrelated
+    videos with similar titles.
+    """
     text = str(value or "").strip()
     if not text:
         raise ScraperError("Scene URL is empty")
     out_url = urllib.parse.urljoin(BASE, text)
     target = decode_out_url(out_url)
     if not target:
-        raise ScraperError(f"Not a Tube BDSM outgoing video URL: {value!r}")
+        if re.match(r"(?i)https?://", text):
+            target = text
+            out_url = text
+        else:
+            raise ScraperError(f"Not a Tube BDSM outgoing video URL: {value!r}")
 
-    query = _target_title(target) or ""
-    if query:
-        cards = search_scenes(query, limit=30)
-        wanted_target = target.rstrip("/")
-        for card in cards:
-            if decode_out_url(card.get("url")) == wanted_target:
-                return card
-        best = pick_best(cards, query)
-        if best:
-            # Preserve the URL the user supplied, but keep the card metadata.
-            return best
-
-    # Last resort: build a minimal fragment from the destination URL.
-    title = _target_title(target)
-    if not title:
+    try:
+        destination_html = http_text(target)
+    except ScraperError:
+        destination_html = ""
+    destination = parse_destination_page(destination_html, target)
+    if not destination.get("title"):
+        destination["title"] = _title_from_url(target)
+    if not destination.get("title"):
         raise ScraperError(f"Could not resolve Tube BDSM link {value!r}")
-    return {"title": title, "url": out_url}
+
+    cards: List[Dict[str, Any]] = []
+    try:
+        cards = search_scenes(destination["title"], limit=20)
+    except ScraperError:
+        cards = []
+
+    card = _exact_card(cards, target)
+    if card:
+        fragment = _merge_card(card, destination)
+    else:
+        fragment = destination
+    fragment["url"] = out_url
+    return {key: value for key, value in fragment.items()
+            if value not in (None, "", [], {})}
+
 
 
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:

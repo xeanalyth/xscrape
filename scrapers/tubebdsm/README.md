@@ -6,8 +6,9 @@ CLI/script scraper for **tubebdsm.com**.
 Tube BDSM is an aggregator. It has no per-video pages: every card links to
 `/out/?l=<token>`, where the token is a base64-encoded CBOR/MessagePack blob
 containing the destination URL. The downloader gets the destination URL; the
-scraper gets the card metadata (title, thumbnail, duration, performers, source
-site) from Tube BDSM search results.
+scraper decodes it, reads the destination page (title, description, date,
+duration, image and tags), and enriches the result with the Tube BDSM card
+(performers and source site) when the search returns the same destination.
 
 ## Files
 
@@ -27,9 +28,12 @@ site) from Tube BDSM search results.
 3. Scrape a scene from `https://www.tubebdsm.com/out/?l=...`, or by
    title/filename. Performers work from `/pornstar/<slug>` and by name.
 
-The scraper uses Tube BDSM's public search page (`/search/a/<query>`). It
-cannot scrape a scene by a URL on the destination site, because that content is
-not part of Tube BDSM.
+The scraper decodes the token, parses the destination page and, when Tube BDSM
+search returns a card for the same destination, adds its performers and source
+site. A card that does not decode back to the same destination is ignored, so
+a similar title cannot attach unrelated metadata. The standalone CLI also
+accepts a destination video URL directly; Stash URL matching still uses the
+Tube BDSM `/out/` links.
 
 ## Install the yt-dlp plugin
 
@@ -77,8 +81,11 @@ The tests use recorded pages in `tests/fixtures/` and never touch the network.
 
 ## Limitations
 
-- No scene tags are available on Tube BDSM cards; only title, image, duration,
-  performers and source site are scraped.
+- The destination page is the source for description, date, duration and tags.
+  Some partner sites gate or challenge non-browser clients, in which case only
+  the fields embedded in the Tube BDSM card are available.
+- Performers and source site come from the Tube BDSM card and are only used
+  when the card decodes back to the same destination URL.
 - Destination URLs can point at sites that yt-dlp does not support.
 - Scraping by title trusts Tube BDSM relevance order; the script prefers an
   exact normalised title match when one exists.

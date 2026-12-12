@@ -430,9 +430,14 @@ def _performer_search(name: str) -> List[Dict[str, Any]]:
     except ScraperError:
         return []
     doc = _document(markup)
+    # Scope to the pornstar results container: the page also links popular
+    # performers in its header, sidebar and related rows.
+    containers = doc.xpath(
+        '//*[contains(@class,"tm_search_result_pornstars")]')
+    scope = containers[0] if containers else doc
     results = []
-    for anchor in doc.xpath('//a[contains(@href,"/pornstar/")]'):
-        label = _clean(anchor.text_content())
+    for anchor in scope.xpath('.//a[contains(@href,"/pornstar/")]'):
+        label = _clean(anchor.get("title") or anchor.text_content())
         href = anchor.get("href") or ""
         if label and href:
             results.append({

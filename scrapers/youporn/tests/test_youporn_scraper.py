@@ -170,6 +170,23 @@ def test_performer_name_results_are_a_list(monkeypatch):
     assert results == [{"name": "Riley Reid", "url": PERFORMER_URL}]
 
 
+def test_performer_search_ignores_popular_sidebars(monkeypatch):
+    markup = """
+    <html><body>
+      <div class="header"><a href="/pornstar/lana-rhoades/"
+        title="Lana Rhoades">Lana Rhoades</a></div>
+      <div class="tm_search_result_pornstars">
+        <a href="/pornstar/riley-reid/" title="Riley Reid">Riley Reid</a>
+      </div>
+    </body></html>
+    """
+    monkeypatch.setattr(yp, "fetch_page", lambda url: markup)
+
+    results = yp._performer_search("Riley Reid")
+
+    assert results == [{"name": "Riley Reid", "url": PERFORMER_URL}]
+
+
 def test_stash_result_renames_url_key():
     assert yp._stash_result({"url": "https://example.com/x"}) == {
         "urls": ["https://example.com/x"]}
