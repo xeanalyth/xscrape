@@ -94,6 +94,22 @@ def test_local_install_removes_legacy_lowercase_directory(tmp_path):
     assert (tmp_path / "scrapers" / "xscrape" / "Pornhub").is_dir()
 
 
+def test_local_install_removes_old_directory_when_id_differs(tmp_path):
+    # yousex installs under its manifest id YouSexMe.
+    legacy = tmp_path / "scrapers" / "xscrape" / "yousex"
+    legacy.mkdir(parents=True)
+    (legacy / "stale.yml").write_text("old: true\n", encoding="utf-8")
+
+    result = run(
+        "--stash-local", str(tmp_path), "--scrapers", "yousex",
+        "--no-ytdlp", "--no-reload", "--skip-deps",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert not legacy.exists()
+    assert (tmp_path / "scrapers" / "xscrape" / "YouSexMe" / "yousex.yml").is_file()
+
+
 def test_unknown_package_fails_before_writing(tmp_path):
     result = run(
         "--stash-local", str(tmp_path), "--scrapers", "not-a-site",

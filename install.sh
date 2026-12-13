@@ -266,6 +266,14 @@ remove_tree() {
   fi
 }
 
+path_exists() { # path
+  if is_container; then
+    docker exec "$CONTAINER" test -e "$1" >/dev/null 2>&1
+  else
+    [ -e "$1" ]
+  fi
+}
+
 list_child_dirs() { # parent
   if is_container; then
     docker exec "$CONTAINER" sh -c \
@@ -445,6 +453,14 @@ install_package() { # directory name
   if [ -f "$src/README.md" ]; then
     cp -p "$src/README.md" "$stage/README.md"
     chmod 0644 "$stage/README.md"
+  fi
+
+  # A package id can differ from its repository directory (for example
+  # yousex -> YouSexMe). Drop the old directory so Stash does not load the
+  # same YAML twice.
+  if [ "$site" != "$id" ] && path_exists "$SCRAPERS_DIR/$site"; then
+    remove_tree "$SCRAPERS_DIR/$site"
+    echo "  removed renamed directory: $site" >&2
   fi
 
   make_dir "$dst"
