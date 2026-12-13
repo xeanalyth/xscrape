@@ -81,7 +81,7 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 <table>
 <thead><tr>
   <th>Name</th><th>Sites</th><th>Scene</th><th>Gallery</th><th>Images</th>
-  <th>Groups</th><th>Performer</th><th>yt-dlp</th><th>Python</th><th>CDP</th>
+  <th>Groups</th><th>Performer</th><th>yt-dlp</th><th>Python</th>
   <th>Partial title</th><th>Last update</th><th>Notes</th>
 </tr></thead>
 <tbody id="scraper-list"></tbody>
@@ -192,10 +192,6 @@ function buildRow(item) {
   const python = tr.insertCell();
   python.className = 'num';
   boolCell(python, item.requires.python, '🐍', '—');
-
-  const cdp = tr.insertCell();
-  cdp.className = 'num';
-  boolCell(cdp, item.requires.cdp, '🌐', '—');
 
   const partial = tr.insertCell();
   partial.className = 'num';
