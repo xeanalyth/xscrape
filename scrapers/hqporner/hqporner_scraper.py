@@ -68,7 +68,10 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-FLARESOLVERR_TIMEOUT = 45000
+# A cold solve has to start Chrome and clear the challenge; keep the direct
+# request plus that attempt under the orchestrator's 45 s per-scraper budget.
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("HQPORNER_FLARESOLVERR_TIMEOUT_MS") or 20000)
 
 VIDEO_PATH_RE = re.compile(r"/hdporn/(\d+)(?:-[^/?#]+)?\.html", re.IGNORECASE)
 ACTRESS_PATH_RE = re.compile(r"/actress/([^/?#]+)")
@@ -106,6 +109,10 @@ class ScraperError(RuntimeError):
     def __init__(self, message: str, status: Optional[int] = None) -> None:
         super().__init__(message)
         self.status = status
+
+
+class BlockedError(ScraperError):
+    """The site is behind a challenge that this egress cannot clear."""
 
 
 _proxy_override: Optional[str] = None
@@ -259,7 +266,7 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(
-                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 5) as response:
             data = json.load(response)
     except (OSError, ValueError, urllib.error.URLError):
         return None
@@ -307,9 +314,9 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     solved = _flaresolverr_text(url)
     if solved is not None:
         return solved
-    if body is not None:
-        return body
-    raise ScraperError(
+    # A challenge page is not usable content; report a block so the Stash path
+    # can return an empty result instead of failing to parse it.
+    raise BlockedError(
         f"Request failed for {url}; Cloudflare did not clear and FlareSolverr "
         "is unavailable")
 
@@ -1015,6 +1022,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             search_action = args.stash.endswith("ByName")
             try:
                 result = stash_action(args.stash, payload)
+            except BlockedError:
+                # Empty results are a normal miss for the orchestrator; one
+                # ERROR line per lookup only inflates its error counts.
+                result = [] if search_action else {}
             except Exception as exc:  # keep Stash batches alive on scraper failures
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}

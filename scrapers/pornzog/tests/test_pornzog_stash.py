@@ -220,6 +220,65 @@ def test_stash_performer_by_name(monkeypatch):
     }
 
 
+def test_thumbnail_url_groups_video_id():
+    assert pornzog.thumbnail_url(27793390) == (
+        'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+
+
+def test_parse_scene_falls_back_to_derived_thumbnail():
+    markup = (
+        '<html><head>'
+        '<meta property="og:title" content="A Scene">'
+        '<meta property="og:url" content="'
+        'https://pornzog.com/video/27793390/a-scene/">'
+        '</head><body></body></html>')
+
+    scene = pornzog.parse_scene(markup, VIDEO_URL)
+
+    assert scene['image'] == (
+        'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+
+
+def test_parse_scene_list_falls_back_when_thumbnail_is_lazy_placeholder():
+    placeholder = (
+        'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"')
+    markup = SEARCH_HTML.replace(
+        'data-original="https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg"',
+        placeholder)
+
+    scenes = pornzog.parse_scene_list(markup)
+
+    assert scenes[0]['image'] == (
+        'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+
+
+def test_http_text_retries_direct_when_proxy_connection_fails(monkeypatch):
+    calls = []
+
+    def fake_fetch(url, proxy):
+        calls.append(proxy)
+        if proxy:
+            raise pornzog.TransportError('CONNECT tunnel failed, response 503')
+        return '<html>direct</html>'
+
+    monkeypatch.setattr(pornzog, '_fetch', fake_fetch)
+    monkeypatch.setattr(pornzog, '_proxy', lambda: 'http://proxy:3128')
+
+    assert pornzog.http_text(VIDEO_URL) == '<html>direct</html>'
+    assert calls == ['http://proxy:3128', None]
+
+
+def test_http_text_keeps_explicit_proxy_failure(monkeypatch):
+    def fake_fetch(url, proxy):
+        raise pornzog.TransportError('CONNECT tunnel failed')
+
+    monkeypatch.setattr(pornzog, '_fetch', fake_fetch)
+    monkeypatch.setattr(pornzog, '_proxy', lambda: None)
+
+    with pytest.raises(pornzog.TransportError):
+        pornzog.http_text(VIDEO_URL, proxy='http://proxy:3128')
+
+
 def test_video_id_and_url_helpers():
     assert pornzog.video_id_from(VIDEO_URL) == 27793390
     assert pornzog.video_id_from('27793390') == 27793390

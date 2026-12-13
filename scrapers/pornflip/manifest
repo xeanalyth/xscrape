@@ -8,9 +8,9 @@ metadata:
   - pornflip.com/
 # First 8 characters of SHA-256(pornflip.yml + pornflip_scraper.py), so script
 # changes also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: eb9793f015c9fc92604d09e4c8da8e2ce61ffb9302697cfd428c52033d744c77
+version: "20261213.071957"
+date: "2026-12-13 07:19:57"
+content_hash: c56c7b43c9757c7bda56b420b061e9deba9320cafa118698d7de0b629b96982c
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

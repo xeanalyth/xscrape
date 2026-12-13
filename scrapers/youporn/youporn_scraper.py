@@ -73,6 +73,10 @@ _proxy_override: Optional[str] = None
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
 
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
 
 def _proxy() -> Optional[str]:
     if _proxy_override:
@@ -102,8 +106,8 @@ def fetch_page(url: str) -> str:
             body = response.read().decode(charset, errors="replace")
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            raise ScraperError(f"Not found: {url}") from exc
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+            raise ScraperError(f"Not found: {url}", status=404) from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set YOUPORN_PROXY, "
@@ -360,7 +364,13 @@ def _performer_slug(name: str) -> str:
 
 def search_scenes(title: str, limit: int = 8) -> List[Dict[str, Any]]:
     query = urllib.parse.urlencode({"query": title})
-    markup = fetch_page(f"{BASE}/search/?{query}")
+    try:
+        markup = fetch_page(f"{BASE}/search/?{query}")
+    except ScraperError as exc:
+        # A query with no matches answers 404; that is a miss, not a failure.
+        if exc.status == 404:
+            return []
+        raise
     doc = _document(markup)
     results: List[Dict[str, Any]] = []
     for url, result_title in _scene_links(doc)[:limit]:
@@ -382,7 +392,14 @@ def search_scene_fragments(title: str, limit: int = 8) -> List[Dict[str, Any]]:
 
 
 def _fetch_scene(url: str) -> Dict[str, Any]:
-    return parse_scene(fetch_page(url), url)
+    try:
+        markup = fetch_page(url)
+    except ScraperError as exc:
+        # A watch id that has been removed answers 404; Stash wants a miss.
+        if exc.status == 404:
+            return {}
+        raise
+    return parse_scene(markup, url)
 
 
 def scene_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -407,11 +424,21 @@ def performer_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     for candidate in candidates:
         url = _performer_url(candidate)
         if url:
-            return parse_performer(fetch_page(url), url)
+            try:
+                return parse_performer(fetch_page(url), url)
+            except ScraperError as exc:
+                if exc.status == 404:
+                    return {}
+                raise
     name = _clean(payload.get("name"))
     if name:
         slug = _performer_slug(name)
-        result = parse_performer(fetch_page(slug), slug)
+        try:
+            result = parse_performer(fetch_page(slug), slug)
+        except ScraperError as exc:
+            if exc.status != 404:
+                raise
+            result = {}
         if not result:
             return {}
         if result["name"].casefold() == name.casefold():

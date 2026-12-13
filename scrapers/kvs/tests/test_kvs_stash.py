@@ -208,6 +208,15 @@ def test_search_scenes(monkeypatch, site):
     assert requested[0].endswith("/")
 
 
+def test_search_scenes_treats_404_as_no_results(monkeypatch):
+    def missing(url, *args, **kwargs):
+        raise kvs.ScraperError("HTTP 404", status=404)
+
+    monkeypatch.setattr(kvs, "http_text", missing)
+
+    assert kvs.search_scenes("xgroovy", "nothing matches this") == []
+
+
 def test_clean_title_and_pick_best():
     assert kvs._clean_title(
         "Threesome Scene - Porntrex.com - XXX Videos.mp4") == "Threesome Scene"

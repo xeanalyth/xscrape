@@ -1397,7 +1397,9 @@ def scene_by_fragment(fragment: Dict[str, Any]) -> Dict[str, Any]:
     scenes = search_scenes(name)
     match = pick_best_scene(scenes, name)
     if not match:
-        raise ScraperError(f"No iXXX scene matched {name!r}")
+        # A title that the site does not list is an ordinary miss, not an
+        # error; returning {} keeps the orchestrator's error count meaningful.
+        return {}
     try:
         return scene_by_url(match["url"])
     except ScraperError:

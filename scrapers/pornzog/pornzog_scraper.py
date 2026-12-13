@@ -170,6 +170,10 @@ class ScraperError(RuntimeError):
         self.status = status
 
 
+class TransportError(ScraperError):
+    """The request never reached the site (proxy or TLS/connection failure)."""
+
+
 _proxy_override: Optional[str] = None
 
 
@@ -212,7 +216,7 @@ def _curl_text(url: str, proxy: str) -> str:
         ) from exc
     if proc.returncode != 0:
         detail = proc.stderr.strip() or f"exit code {proc.returncode}"
-        raise ScraperError(f"Request failed for {url}: {detail}")
+        raise TransportError(f"Request failed for {url}: {detail}")
 
     body, _, status_text = proc.stdout.rpartition("\n__HTTP_STATUS__")
     status = int(status_text or 0)
@@ -235,9 +239,13 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy})
         )
-        open_request = opener.open
     else:
-        open_request = urllib.request.urlopen
+        # An empty ProxyHandler prevents urlopen from re-reading the proxy
+        # environment: this path is the explicit direct request.
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({})
+        )
+    open_request = opener.open
 
     try:
         with open_request(request, timeout=TIMEOUT) as response:
@@ -246,7 +254,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
     except urllib.error.HTTPError as exc:
         raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
-        raise ScraperError(
+        raise TransportError(
             f"Request failed for {url}: {exc.reason}. "
             "Set PORNZOG_PROXY, HTTPS_PROXY or HTTP_PROXY if the site is blocked "
             "in your region."
@@ -266,13 +274,7 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
-def http_text(url: str, proxy: Optional[str] = None) -> str:
-    """GET *url* and return the decoded body, using the configured proxy."""
-    # An explicit --proxy/proxy argument wins over NO_PROXY, like curl --proxy.
-    explicit = bool(proxy) or bool(_proxy_override)
-    proxy = proxy or _proxy()
-    if proxy and not explicit and _bypass_proxy(url):
-        proxy = None
+def _fetch(url: str, proxy: Optional[str]) -> str:
     if proxy:
         # curl handles HTTP(S) and SOCKS proxies, including credentials.
         if shutil.which("curl"):
@@ -283,8 +285,29 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
                 "proxy environment variables"
             )
         return _urllib_text(url, proxy)
-
     return _urllib_text(url, None)
+
+
+def http_text(url: str, proxy: Optional[str] = None) -> str:
+    """GET *url* and return the decoded body, using the configured proxy."""
+    # An explicit --proxy/proxy argument wins over NO_PROXY, like curl --proxy.
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit and _bypass_proxy(url):
+        proxy = None
+    if not proxy:
+        return _fetch(url, None)
+
+    try:
+        return _fetch(url, proxy)
+    except TransportError as exc:
+        # The shared proxy is the flaky leg for this site (CONNECT 503 and
+        # similar).  When the caller did not ask for a proxy explicitly, one
+        # direct attempt is better than an error per lookup.  An explicit
+        # proxy or a site HTTP response is never bypassed.
+        if explicit:
+            raise
+        return _fetch(url, None)
 
 
 # ---------------------------------------------------------------------------
@@ -403,6 +426,20 @@ def video_url_from(value: Any) -> str:
     raise ScraperError(f"Could not find a pornzog video id in {value!r}")
 
 
+def thumbnail_url(video_id: int) -> str:
+    """Return the tn1 thumbnail URL for a video id.
+
+    The thumbnail path is the id padded to nine digits and split into groups
+    of three (``27793390`` -> ``027/793/390``).  Pages occasionally omit
+    ``og:image``; the deterministic path keeps the scene image non-empty.
+    """
+    padded = f"{int(video_id):09d}"
+    return (
+        "https://tn1.pornzog.com/media/videos/tmb/"
+        f"{padded[0:3]}/{padded[3:6]}/{padded[6:9]}/1.jpg"
+    )
+
+
 def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
     """Convert a pornzog video page into a Stash scene fragment."""
     title = _og(html_text, "og:title") or _match(
@@ -420,6 +457,9 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
             "https://tn1.pornzog.com/media/videos/tmb/",
             image,
         )
+    else:
+        video_id = video_id_from(url)
+        image = thumbnail_url(video_id) if video_id else None
     canonical = _og(html_text, "og:url") or url
     release_date = _parse_date(_og(html_text, "og:video:release_date"))
     duration = _parse_duration(_og(html_text, "og:video:duration"))
@@ -492,8 +532,10 @@ def parse_scene_list(html_text: str) -> List[Dict[str, Any]]:
             item, r'<img class="thumb"[^>]*data-original="([^"]+)"', re.S)
         if not image:
             image = _match(item, r'<img class="thumb"[^>]+src="([^"]+)"', re.S)
-        if image and image.startswith("data:"):
-            image = None
+        if not image or image.startswith("data:"):
+            # Lazy-loaded cards may only carry a data: placeholder.
+            video_id = video_id_from(href)
+            image = thumbnail_url(video_id) if video_id else None
 
         date = _parse_date(_match(
             item, r'<p class="date-added">\s*<span>([^<]+)</span>', re.S))

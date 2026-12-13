@@ -15,9 +15,9 @@ metadata:
   - ixxx.com/watch/
   - ixxx.com/embed/
 # First 8 characters of SHA-256(ixxx.yml + ixxx_scraper.py).
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 970b4126da92ffe7855534534108028db5a3804e4ff172c6acdddf69553c20e7
+version: "20261213.071957"
+date: "2026-12-13 07:19:57"
+content_hash: 49e4ccdd5116c9637e3d7b57befeda476f24e40aac894b96df6bb7da3f64d962
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

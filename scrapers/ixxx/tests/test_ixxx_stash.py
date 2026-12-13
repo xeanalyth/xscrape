@@ -277,8 +277,7 @@ def test_scene_by_fragment(monkeypatch):
 def test_scene_by_fragment_no_match(monkeypatch):
     monkeypatch.setattr(ixxx, "_fetch", lambda url: CARDS_HTML)
 
-    with pytest.raises(ixxx.ScraperError, match="No iXXX scene matched"):
-        ixxx.scene_by_fragment({"title": "zzzzzzzz"})
+    assert ixxx.scene_by_fragment({"title": "zzzzzzzz"}) == {}
 
 
 def test_scene_by_query_fragment_url(monkeypatch):

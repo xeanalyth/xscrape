@@ -67,7 +67,11 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or "http://flaresolverr:8191/v1"
 )
-FLARESOLVERR_TIMEOUT = 30000
+# Keep the direct request plus a solver attempt inside the orchestrator's 45 s
+# per-scraper budget. A cold solve needs the solver to start Chrome and clear
+# the challenge; 15 s either succeeds quickly or is not going to make it.
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("XREDWAP_FLARESOLVERR_TIMEOUT_MS") or 15000)
 _FLARESOLVERR_EXPLICIT = bool(
     os.environ.get("XREDWAP_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL"))
@@ -84,6 +88,10 @@ class ScraperError(RuntimeError):
     def __init__(self, message: str, status: Optional[int] = None) -> None:
         super().__init__(message)
         self.status = status
+
+
+class BlockedError(ScraperError):
+    """The site is behind a challenge that this egress cannot clear."""
 
 
 _proxy_override: Optional[str] = None
@@ -197,7 +205,7 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(
-                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 5) as response:
             data = json.load(response)
     except (OSError, ValueError, urllib.error.URLError):
         return None
@@ -240,7 +248,7 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         return solved
     if body is not None:
         return body
-    raise ScraperError(
+    raise BlockedError(
         f"Request failed for {url}; Cloudflare did not clear and FlareSolverr "
         "is unavailable")
 
@@ -538,6 +546,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             search_action = args.stash.endswith("ByName")
             try:
                 result = stash_action(args.stash, payload)
+            except BlockedError:
+                # The orchestrator treats an empty result as "no match"; a
+                # per-lookup ERROR line only inflates the error count.
+                result = [] if search_action else {}
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}

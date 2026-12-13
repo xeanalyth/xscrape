@@ -1061,7 +1061,14 @@ def search_scenes(
     if not query:
         return []
     url = f"{BASE}/?k={urllib.parse.quote_plus(query)}"
-    scenes = parse_scene_list(http_text(url))
+    try:
+        markup = http_text(url)
+    except ScraperError as exc:
+        # A no-result search answers 404; return an empty result set.
+        if exc.status in (404, 410):
+            return []
+        raise
+    scenes = parse_scene_list(markup)
     return scenes[:limit] if limit else scenes
 
 

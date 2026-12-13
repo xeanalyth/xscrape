@@ -55,7 +55,9 @@ PROXY_ENV_VARS = (
     "ALL_PROXY",
     "all_proxy",
 )
-TIMEOUT = 30
+# Keep a stalled request inside the orchestrator's 45 s per-scraper budget:
+# a page normally answers in a few seconds, and a second request may follow.
+TIMEOUT = 20
 
 SCENE_RE = re.compile(
     r"^https?://(?:www\.)?steproleplay\.com/(?:videos/[^/?#]+|video/[^/?#]+)",

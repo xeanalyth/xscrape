@@ -848,7 +848,13 @@ def search_scenes(title: str, limit: Optional[int] = None) -> List[Dict[str, Any
     if not cleaned:
         return []
     url = f"{BASE}/videos?qry={urllib.parse.quote_plus(cleaned)}"
-    scenes = parse_scene_list(http_text(url))
+    try:
+        markup = http_text(url)
+    except ScraperError as exc:
+        if exc.status in (404, 410):
+            return []
+        raise
+    scenes = parse_scene_list(markup)
     return scenes[:limit] if limit else scenes
 
 

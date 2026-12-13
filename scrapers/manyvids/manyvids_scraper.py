@@ -326,8 +326,11 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     return results
 
 
-# Detail endpoints answer 404/410 for videos that search still lists.
-GONE_STATUSES = (404, 410)
+# Detail endpoints answer 404/410 for videos that search still lists, and a
+# 403 when the video has been made private. Treat all three as an unavailable
+# detail (a miss) so the next search result is tried; search and profile
+# endpoints keep surfacing their errors.
+GONE_STATUSES = (403, 404, 410)
 
 
 # ---------------------------------------------------------------------------

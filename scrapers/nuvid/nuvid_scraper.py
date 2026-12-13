@@ -118,12 +118,13 @@ def _headers() -> Dict[str, str]:
 
 def _curl_text(url: str, proxy: str) -> str:
     cmd = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy,
         "-A", USER_AGENT,
         "-H", "Accept: text/html,application/xhtml+xml,application/json",
         "-H", "Accept-Language: en-US,en;q=0.9",
         "-H", f"Referer: {BASE}/",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -137,7 +138,11 @@ def _curl_text(url: str, proxy: str) -> str:
         detail = proc.stderr.decode("utf-8", "replace").strip() or (
             f"exit code {proc.returncode}")
         raise ScraperError(f"Request failed for {url}: {detail}")
-    return proc.stdout.decode("utf-8", "replace")
+    body, _, status_text = proc.stdout.rpartition(b"\n__HTTP_STATUS__")
+    status = int(status_text or 0)
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body.decode("utf-8", "replace")
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:

@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 SCRAPER = Path(__file__).parents[1] / "xredwap_scraper.py"
 SPEC = importlib.util.spec_from_file_location("xredwap_scraper", SCRAPER)
 xr = importlib.util.module_from_spec(SPEC)
@@ -129,6 +131,41 @@ def test_http_text_tries_flaresolverr_on_connection_failure_when_explicit(
 
     assert xr.http_text("https://xredwap.com/xvid/video/id/slug") == (
         "<html>solved</html>")
+
+
+def test_http_text_raises_blocked_error_when_solver_is_unavailable(monkeypatch):
+    monkeypatch.setattr(xr, "_proxy", lambda: None)
+
+    def blocked(url, proxy):
+        raise xr.ScraperError(f"HTTP 503 for {url}", status=503)
+
+    monkeypatch.setattr(xr, "_urllib_text", blocked)
+    monkeypatch.setattr(xr, "_flaresolverr_text", lambda url: None)
+
+    with pytest.raises(xr.BlockedError):
+        xr.http_text(SCENE_URL)
+
+
+def test_stash_blocked_result_is_silent(monkeypatch, capsys):
+    import io
+
+    def blocked(action, payload):
+        raise xr.BlockedError("challenge did not clear")
+
+    monkeypatch.setattr(xr, "stash_action", blocked)
+    monkeypatch.setattr(xr, "run_index_cli", lambda argv, path: None)
+    monkeypatch.setattr("sys.stdin", io.StringIO('{"title": "anything"}'))
+
+    assert xr.main(["--stash", "sceneByQueryFragment"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "{}"
+    assert captured.err == ""
+
+    monkeypatch.setattr("sys.stdin", io.StringIO('{"name": "anything"}'))
+    assert xr.main(["--stash", "sceneByName"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "[]"
+    assert captured.err == ""
 
 
 def _capture_solver_payload(monkeypatch, module, proxy):

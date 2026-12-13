@@ -187,6 +187,35 @@ def test_performer_search_ignores_popular_sidebars(monkeypatch):
     assert results == [{"name": "Riley Reid", "url": PERFORMER_URL}]
 
 
+def test_search_with_no_results_is_a_miss(monkeypatch):
+    def missing(url):
+        raise yp.ScraperError("Not found", status=404)
+
+    monkeypatch.setattr(yp, "fetch_page", missing)
+
+    assert yp.search_scenes("Nothing matches this") == []
+
+
+def test_removed_watch_id_is_a_miss(monkeypatch):
+    def missing(url):
+        raise yp.ScraperError("Not found", status=404)
+
+    monkeypatch.setattr(yp, "fetch_page", missing)
+
+    assert yp.scene_fragment(
+        {"urls": ["https://www.youporn.com/watch/3541561/"]}) == {}
+
+
+def test_missing_performer_is_a_miss(monkeypatch):
+    def missing(url):
+        raise yp.ScraperError("Not found", status=404)
+
+    monkeypatch.setattr(yp, "fetch_page", missing)
+
+    assert yp.performer_fragment(
+        {"urls": ["https://www.youporn.com/pornstar/nobody-here/"]}) == {}
+
+
 def test_stash_result_renames_url_key():
     assert yp._stash_result({"url": "https://example.com/x"}) == {
         "urls": ["https://example.com/x"]}

@@ -96,6 +96,10 @@ GENDER_MAP = {
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
 
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
 
 _proxy_override: Optional[str] = None
 
@@ -138,6 +142,8 @@ def _curl_text(url: str, proxy: str) -> str:
         "Accept-Language: en-US,en;q=0.9",
         "-H",
         f"Referer: {BASE}/",
+        "-w",
+        "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -152,7 +158,11 @@ def _curl_text(url: str, proxy: str) -> str:
             f"exit code {proc.returncode}"
         )
         raise ScraperError(f"Request failed for {url}: {detail}")
-    return proc.stdout.decode("utf-8", "replace")
+    body, _, status_text = proc.stdout.rpartition(b"\n__HTTP_STATUS__")
+    status = int(status_text or 0)
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body.decode("utf-8", "replace")
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
@@ -170,7 +180,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
     except urllib.error.HTTPError as exc:
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. "
@@ -595,7 +605,14 @@ def search_videos(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     """Return scene search results for *title* (site relevance order)."""
     if not str(title or "").strip():
         return []
-    return parse_search(http_text(search_url(title)), limit=limit)
+    try:
+        markup = http_text(search_url(title))
+    except ScraperError as exc:
+        # XNXX answers 404 when a query has no results; that is a miss.
+        if exc.status in (404, 410):
+            return []
+        raise
+    return parse_search(markup, limit=limit)
 
 
 # ---------------------------------------------------------------------------

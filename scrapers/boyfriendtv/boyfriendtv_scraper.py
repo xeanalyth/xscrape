@@ -128,6 +128,10 @@ class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
 
 
+class BlockedError(ScraperError):
+    """The age gate or Cloudflare rejected this egress and no cookie solved it."""
+
+
 def _proxy() -> Optional[str]:
     if _proxy_override:
         return _proxy_override
@@ -202,8 +206,10 @@ def _cffi_text(url: str, proxy: Optional[str],
             hint = (" Cloudflare or the age gate rejected the request; set "
                     "BOYFRIENDTV_COOKIES from a verified browser session or use "
                     "a residential proxy.")
+            raise BlockedError(
+                f"HTTP {response.status_code} for {url}.{hint}")
         raise ScraperError(
-            f"HTTP {response.status_code} for {url}.{hint}")
+            f"HTTP {response.status_code} for {url}.")
     return response.text
 
 
@@ -232,11 +238,12 @@ def _curl_text(url: str, proxy: str, referer: Optional[str]) -> str:
             "BOYFRIENDTV_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY") from exc
     if proc.returncode != 0:
         stderr = proc.stderr.strip() or str(proc.returncode)
-        hint = ""
         if "403" in stderr:
-            hint = (" Cloudflare or the age gate rejected the request; set "
-                    "BOYFRIENDTV_COOKIES from a verified browser session.")
-        raise ScraperError(f"Request failed for {url}: {stderr}{hint}")
+            raise BlockedError(
+                f"HTTP 403 for {url}. Cloudflare or the age gate rejected the "
+                "request; set BOYFRIENDTV_COOKIES from a verified browser "
+                "session.")
+        raise ScraperError(f"Request failed for {url}: {stderr}")
     return proc.stdout
 
 
@@ -254,11 +261,12 @@ def _urllib_text(url: str, proxy: Optional[str],
             body = response.read()
             set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
-        hint = ""
         if exc.code == 403:
-            hint = (" Cloudflare or the age gate rejected the request; set "
-                    "BOYFRIENDTV_COOKIES from a verified browser session.")
-        raise ScraperError(f"HTTP {exc.code} for {url}.{hint}") from exc
+            raise BlockedError(
+                f"HTTP 403 for {url}. Cloudflare or the age gate rejected the "
+                "request; set BOYFRIENDTV_COOKIES from a verified browser "
+                "session.") from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}.") from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set BOYFRIENDTV_PROXY, "
@@ -431,14 +439,14 @@ def http_text(url: str, proxy: Optional[str] = None,
 
 def _check_blocked(text: str, url: str) -> None:
     if "Age Verification is required" in text:
-        raise ScraperError(
+        raise BlockedError(
             f"Age verification required for {url}. The site asks Australian "
             "and some other egresses to verify through AgeVerif; set "
             f"{COOKIES_ENV} to a Cookie header from a verified session or use "
             "a non-gated egress.")
     if ("Just a moment..." in text or "cf-chl-" in text
             or "Attention Required! | Cloudflare" in text):
-        raise ScraperError(
+        raise BlockedError(
             f"Cloudflare challenge for {url}. Set a cf_clearance cookie in "
             f"{COOKIES_ENV} or use a residential proxy.")
 
@@ -1048,6 +1056,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             search_action = args.stash.endswith("ByName")
             try:
                 result = stash_action(args.stash, payload)
+            except BlockedError:
+                # The age gate/Cloudflare is a site/egress limitation, not a
+                # parser failure; return a miss instead of one ERROR per lookup.
+                result = [] if search_action else {}
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 result = [] if search_action else {}

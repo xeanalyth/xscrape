@@ -212,6 +212,12 @@ def http_json(url: str, proxy: Optional[str] = None) -> Any:
 # ---------------------------------------------------------------------------
 
 
+def is_vxxx_url(value: Any) -> bool:
+    """Return True only for a vxxx.com page URL."""
+    host = (urllib.parse.urlsplit(str(value or "")).hostname or "").casefold()
+    return host == "vxxx.com" or host.endswith(".vxxx.com")
+
+
 def video_id_from(value: Any) -> int:
     """Accept a video id (int/str) or a vxxx.com video/videos/embed URL."""
     text = str(value).strip()
@@ -532,7 +538,10 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
-        return scene_fragment(fetch_video(payload.get("url", "")))
+        url = payload.get("url", "")
+        if not is_vxxx_url(url):
+            return {}
+        return scene_fragment(fetch_video(url))
 
     if action == "sceneByName":
         name = str(payload.get("name") or payload.get("title") or "")
@@ -541,7 +550,9 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         url = payload.get("url")
-        if url and VIDEO_PATH_RE.search(str(url)):
+        # The fragment carries the scene's URL for whatever site it came
+        # from; only take it as a vxxx id when the host is vxxx.com.
+        if url and is_vxxx_url(url) and VIDEO_PATH_RE.search(str(url)):
             return scene_fragment(fetch_video(url))
 
         title = payload.get("title") or ""

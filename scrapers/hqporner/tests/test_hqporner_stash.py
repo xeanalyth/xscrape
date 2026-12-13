@@ -293,6 +293,46 @@ def test_http_text_uses_flaresolverr_for_challenge_page(monkeypatch):
         "<html>solved</html>")
 
 
+def test_http_text_raises_blocked_error_when_solver_is_unavailable(monkeypatch):
+    monkeypatch.setattr(hqporner, "_proxy", lambda: None)
+
+    def blocked(url, proxy):
+        raise hqporner.ScraperError(f"HTTP 403 for {url}", status=403)
+
+    monkeypatch.setattr(hqporner, "_urllib_text", blocked)
+    monkeypatch.setattr(hqporner, "_flaresolverr_text", lambda url: None)
+
+    with pytest.raises(hqporner.BlockedError):
+        hqporner.http_text(VIDEO_URL)
+
+
+def test_http_text_raises_blocked_error_for_uncleared_challenge(monkeypatch):
+    monkeypatch.setattr(hqporner, "_proxy", lambda: None)
+    monkeypatch.setattr(
+        hqporner, "_urllib_text",
+        lambda url, proxy: "<title>Just a moment...</title>")
+    monkeypatch.setattr(hqporner, "_flaresolverr_text", lambda url: None)
+
+    with pytest.raises(hqporner.BlockedError):
+        hqporner.http_text(VIDEO_URL)
+
+
+def test_stash_blocked_result_is_silent(monkeypatch, capsys):
+    import io
+
+    def blocked(action, payload):
+        raise hqporner.BlockedError("challenge did not clear")
+
+    monkeypatch.setattr(hqporner, "stash_action", blocked)
+    monkeypatch.setattr(hqporner, "run_index_cli", lambda argv, path: None)
+    monkeypatch.setattr("sys.stdin", io.StringIO('{"title": "anything"}'))
+
+    assert hqporner.main(["--stash", "sceneByQueryFragment"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "{}"
+    assert captured.err == ""
+
+
 def _capture_solver_payload(monkeypatch, module, proxy):
     captured = {}
 

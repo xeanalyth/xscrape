@@ -77,6 +77,10 @@ EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:]+|[\s\-–—_|:]+$")
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
 
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
 
 _proxy_override: Optional[str] = None
 
@@ -93,10 +97,11 @@ def _proxy() -> Optional[str]:
 
 def _curl_text(url: str, proxy: str) -> str:
     cmd = [
-        "curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
+        "curl", "-sSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
         "-A", USER_AGENT,
         "-H", "Accept: text/html,application/xhtml+xml",
         "-H", "Accept-Language: en-US,en;q=0.9",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -109,7 +114,11 @@ def _curl_text(url: str, proxy: str) -> str:
         raise ScraperError(
             f"Request failed for {url}: "
             f"{proc.stderr.strip() or proc.returncode}")
-    return proc.stdout
+    body, _, status_text = proc.stdout.rpartition("\n__HTTP_STATUS__")
+    status = int(status_text or 0)
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
@@ -128,7 +137,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
     except urllib.error.HTTPError as exc:
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set XXXBUNKER_PROXY, "
@@ -346,7 +355,13 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     if not query:
         return []
     url = f"{BASE}/search/{urllib.parse.quote_plus(query)}"
-    return parse_scene_list(http_text(url), limit=limit)
+    try:
+        markup = http_text(url)
+    except ScraperError as exc:
+        if exc.status in (404, 410):
+            return []
+        raise
+    return parse_scene_list(markup, limit=limit)
 
 
 def parse_pornstar_index(html_text: str) -> List[Dict[str, str]]:

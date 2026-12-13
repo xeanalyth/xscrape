@@ -175,6 +175,22 @@ def test_stash_scene_by_url(monkeypatch):
     assert fragment["title"] == "A Positive Pregnancy Test"
 
 
+def test_fragment_ignores_foreign_url_with_videos_segment():
+    # A foreign scene URL such as /videos/17/... must not become vxxx id 17.
+    assert vx.stash_action(
+        "sceneByQueryFragment",
+        {"url": "https://www.example.com/videos/17/some-scene/",
+         "title": ""},
+    ) == {}
+
+
+def test_scene_by_url_rejects_foreign_host():
+    assert vx.stash_action(
+        "sceneByURL",
+        {"url": "https://www.example.com/videos/17/some-scene/"},
+    ) == {}
+
+
 def test_stash_scene_by_fragment_uses_filename_when_no_title(monkeypatch):
     video = {
         "title": "A Positive Pregnancy Test",

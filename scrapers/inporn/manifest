@@ -8,9 +8,9 @@ metadata:
   - inporn.com/video/
   - inporn.com/videos/
   - inporn.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 304c1cda2d03fc3416a7ebb12c9ea5ab7c764ad26486c0f9a9e00574afc16e0d
+version: "20261213.071957"
+date: "2026-12-13 07:19:57"
+content_hash: 1eff0c3a0e50eb941586b6b52c7263a4fe52e404d9aec6a7bbeb8568e45dde35
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -149,18 +149,22 @@ def _curl_text(url: str, proxy: str, headers: Optional[Dict[str, str]] = None) -
     if not shutil.which("curl"):
         return None
     cmd = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy, "-A", USER_AGENT,
     ]
     for key, value in (headers or {}).items():
         cmd.extend(["-H", f"{key}: {value}"])
-    cmd.append(url)
+    cmd.extend(["-w", "\n__HTTP_STATUS__%{http_code}", url])
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         raise ScraperError(
             f"Request failed for {url}: {result.stderr.strip()}"
         )
-    return result.stdout
+    body, _, status_text = result.stdout.rpartition("\n__HTTP_STATUS__")
+    status = int(status_text or 0)
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body
 
 
 def http_text(url: str, proxy: Optional[str] = None) -> str:
@@ -487,7 +491,13 @@ def search_scenes(title: str, limit: Optional[int] = None) -> List[Dict[str, Any
     if not title or not title.strip():
         return []
     url = f"{BASE}/search/?q={urllib.parse.quote_plus(title)}"
-    scenes = parse_scene_list(http_text(url))
+    try:
+        markup = http_text(url)
+    except ScraperError as exc:
+        if exc.status in (404, 410):
+            return []
+        raise
+    scenes = parse_scene_list(markup)
     return scenes[:limit] if limit else scenes
 
 

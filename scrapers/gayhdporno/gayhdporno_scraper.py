@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -71,6 +72,15 @@ VIDEO_PATH_RE = re.compile(r"/videos/[^/?#]+", re.I)
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
 
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+# Cloudflare answers 448 for its custom block page; 429/503 are rate limits.
+TRANSIENT_STATUSES = (429, 448, 503)
+RETRY_DELAYS = (1.0, 2.0)
+
 
 _proxy_override: Optional[str] = None
 
@@ -87,10 +97,11 @@ def _proxy() -> Optional[str]:
 
 def _curl_text(url: str, proxy: str) -> str:
     command = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy, "-A", USER_AGENT,
         "-H", f"Accept: {HTML_ACCEPT}",
         "-H", f"Referer: {BASE}/",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -101,7 +112,11 @@ def _curl_text(url: str, proxy: str) -> str:
     if process.returncode != 0:
         detail = process.stderr.strip() or f"exit code {process.returncode}"
         raise ScraperError(f"Request failed for {url}: {detail}")
-    return process.stdout
+    body, _, status_text = process.stdout.rpartition("\n__HTTP_STATUS__")
+    status = int(status_text or 0)
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
@@ -125,7 +140,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
             body = response.read()
             charset = response.headers.get_content_charset() or "utf-8"
     except urllib.error.HTTPError as exc:
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(f"Request failed for {url}: {exc.reason}") from exc
     return body.decode(charset, "replace")
@@ -141,11 +156,7 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
-def http_text(url: str, proxy: Optional[str] = None) -> str:
-    explicit = bool(proxy) or bool(_proxy_override)
-    proxy = proxy or _proxy()
-    if proxy and not explicit and _bypass_proxy(url):
-        proxy = None
+def _request(url: str, proxy: Optional[str]) -> str:
     if proxy:
         if shutil.which("curl"):
             return _curl_text(url, proxy)
@@ -153,6 +164,23 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
             raise ScraperError("curl is required for SOCKS proxies")
         return _urllib_text(url, proxy)
     return _urllib_text(url, None)
+
+
+def http_text(url: str, proxy: Optional[str] = None) -> str:
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit and _bypass_proxy(url):
+        proxy = None
+    # The WAF intermittently answers 448/429/503 under load; one or two short
+    # retries clear it without stalling a scan for the full request timeout.
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            return _request(url, proxy)
+        except ScraperError as exc:
+            if exc.status not in TRANSIENT_STATUSES or attempt >= len(RETRY_DELAYS):
+                raise
+            time.sleep(RETRY_DELAYS[attempt])
+    raise AssertionError("unreachable")
 
 
 # ---------------------------------------------------------------------------

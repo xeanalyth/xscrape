@@ -126,12 +126,14 @@ def test_scene_error_carries_status(monkeypatch):
 
 
 def test_scene_url_treats_gone_as_miss(monkeypatch):
-    monkeypatch.setattr(
-        mv, "fetch_scene",
-        lambda value: (_ for _ in ()).throw(mv.ScraperError("HTTP 410", status=410)))
-    assert mv.stash_action(
-        "sceneByURL",
-        {"url": "https://www.manyvids.com/Video/1234567/gone"}) == {}
+    for status in (403, 404, 410):
+        monkeypatch.setattr(
+            mv, "fetch_scene",
+            lambda value, status=status: (_ for _ in ()).throw(
+                mv.ScraperError(f"HTTP {status}", status=status)))
+        assert mv.stash_action(
+            "sceneByURL",
+            {"url": "https://www.manyvids.com/Video/1234567/gone"}) == {}
 
 
 def test_fragment_search_skips_deleted_video(monkeypatch):

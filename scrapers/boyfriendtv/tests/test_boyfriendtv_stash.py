@@ -103,6 +103,30 @@ def test_gate_raises_clear_error(monkeypatch):
         bf.fetch_scene(SCENE_URL)
 
 
+def test_gate_raises_blocked_error(monkeypatch):
+    gate = "<html><body><h1>Age Verification is required</h1></body></html>"
+    monkeypatch.setattr(bf, "http_text", lambda *a, **k: gate)
+
+    with pytest.raises(bf.BlockedError):
+        bf.fetch_scene(SCENE_URL)
+
+
+def test_stash_blocked_result_is_silent(monkeypatch, capsys):
+    import io
+
+    def blocked(action, payload):
+        raise bf.BlockedError("age gate")
+
+    monkeypatch.setattr(bf, "stash_action", blocked)
+    monkeypatch.setattr(bf, "run_index_cli", lambda argv, path: None)
+    monkeypatch.setattr("sys.stdin", io.StringIO('{"name": "anything"}'))
+
+    assert bf.main(["--stash", "sceneByName"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "[]"
+    assert captured.err == ""
+
+
 def test_http_text_falls_back_to_flaresolverr(monkeypatch):
     gate = "<html><body><h1>Age Verification is required</h1></body></html>"
     seen = {}

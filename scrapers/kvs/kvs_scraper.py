@@ -2464,7 +2464,14 @@ def search_scenes(site: str, title: str, limit: int = 20) -> List[Dict[str, Any]
         return []
     url = SITES[site]["search_url"].format(
         query=urllib.parse.quote(cleaned.strip(), safe=""))
-    return parse_scene_list(http_text(url), site, limit=limit)
+    try:
+        markup = http_text(url)
+    except ScraperError as exc:
+        # KVS sites answer 404 when a query has no results; that is a miss.
+        if exc.status in (404, 410):
+            return []
+        raise
+    return parse_scene_list(markup, site, limit=limit)
 
 
 def fetch_scene(value: Any, site: Optional[str] = None) -> Dict[str, Any]:

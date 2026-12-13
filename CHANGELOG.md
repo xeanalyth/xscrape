@@ -5,6 +5,41 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Blocked sites return empty results instead of errors.** xRedWap, HQPorner
+  and BoyFriendTV report an age gate or uncleared Cloudflare challenge as a
+  normal miss, so the Scrape Orchestrator no longer logs one ERROR line per
+  scene. The two solver-backed sites also cap the direct request plus solver
+  attempt inside the orchestrator's 45-second budget (tunable with
+  `XREDWAP_FLARESOLVERR_TIMEOUT_MS` / `HQPORNER_FLARESOLVERR_TIMEOUT_MS`).
+- **PornZog falls back to a direct request and derives a thumbnail.** The shared
+  proxy intermittently answers `CONNECT 503`; when no proxy was requested
+  explicitly the scraper retries the page directly. Pages without `og:image`
+  get the deterministic `tn1` thumbnail for their video id.
+- **No-result searches are misses, not failures.** RedTube, Nuvid, Thumbzilla,
+  XNXX, XXXBunker, XVideos, TNAFlix, WapBold, ManPorn, DefineBabe, PornFlip and
+  the KVS family now treat the site's 404 for an empty query as an empty result
+  set. The same packages capture the HTTP status from the curl path, which the
+  old `curl -f` wrapper discarded.
+- **YouPorn 404s are misses.** A removed `/watch/<id>/` or a `/search/` query
+  with no matches now returns an empty scene or result list. The script already
+  emitted valid JSON on failures.
+- **iPornTV always emits JSON.** A search 404 is treated as no results, and an
+  unexpected Stash-action error prints an empty fragment instead of exiting
+  with no stdout (which Stash reported as `EOF`).
+- **GayHDPorno retries transient WAF responses.** HTTP 448 (Cloudflare custom
+  block), 429 and 503 on the search route are retried with a short backoff
+  before the error is surfaced.
+- **ManyVids treats a private video as a miss.** A detail endpoint 403 plus the
+  existing 404/410 now count as an unavailable video, so the next search result
+  is tried without an error line.
+- **iXXX title misses are not errors.** A title the site does not list returns
+  an empty fragment instead of raising.
+- **Vxxx ignores foreign scene URLs.** A fragment's URL is only read as a Vxxx
+  id when the host is `vxxx.com`, so a `/videos/17/…` URL from another site no
+  longer fetches video id 17.
+- **InPorn and StepRoleplay request budget.** Their internal request timeout
+  dropped from 30 to 20 seconds so a stalled request cannot consume the
+  orchestrator's 45-second per-scraper deadline.
 - **New Hotntubes scraper.** Scenes from `hotntubes.com/to/<id>-<slug>.html`
   now scrape their title, artwork and tag links, with title search through the
   site's `/top/<query>` listing. A local yt-dlp extractor handles the direct

@@ -40,6 +40,55 @@ def test_parse_search_results():
     assert first["image"].startswith("https://")
 
 
+def test_http_text_retries_transient_waf_statuses(monkeypatch):
+    calls = []
+
+    def flaky(url, proxy):
+        calls.append(url)
+        if len(calls) == 1:
+            raise scraper.ScraperError("HTTP 448", status=448)
+        return "<html>ok</html>"
+
+    monkeypatch.setattr(scraper, "_proxy", lambda: None)
+    monkeypatch.setattr(scraper, "_request", flaky)
+    monkeypatch.setattr(scraper.time, "sleep", lambda seconds: None)
+
+    assert scraper.http_text("https://gayhdporno.com/se/?query=x") == (
+        "<html>ok</html>")
+    assert len(calls) == 2
+
+
+def test_http_text_stops_after_retry_budget(monkeypatch):
+    calls = []
+
+    def blocked(url, proxy):
+        calls.append(url)
+        raise scraper.ScraperError("HTTP 503", status=503)
+
+    monkeypatch.setattr(scraper, "_proxy", lambda: None)
+    monkeypatch.setattr(scraper, "_request", blocked)
+    monkeypatch.setattr(scraper.time, "sleep", lambda seconds: None)
+
+    with pytest.raises(scraper.ScraperError):
+        scraper.http_text("https://gayhdporno.com/se/?query=x")
+    assert len(calls) == len(scraper.RETRY_DELAYS) + 1
+
+
+def test_http_text_does_not_retry_404(monkeypatch):
+    calls = []
+
+    def missing(url, proxy):
+        calls.append(url)
+        raise scraper.ScraperError("HTTP 404", status=404)
+
+    monkeypatch.setattr(scraper, "_proxy", lambda: None)
+    monkeypatch.setattr(scraper, "_request", missing)
+
+    with pytest.raises(scraper.ScraperError):
+        scraper.http_text("https://gayhdporno.com/videos/x")
+    assert len(calls) == 1
+
+
 def test_yaml_declares_script_actions():
     text = (ROOT / "gayhdporno.yml").read_text(encoding="utf-8")
     for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",

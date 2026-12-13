@@ -65,6 +65,30 @@ def test_pick_best_matches_partial_and_reordered_titles():
     assert rt.pick_best(items, "bellatrix taboo encounter") is wanted
 
 
+def test_search_treats_404_as_no_results(monkeypatch):
+    def missing(url, *args, **kwargs):
+        raise rt.ScraperError("HTTP 404", status=404)
+
+    monkeypatch.setattr(rt, "http_text", missing)
+
+    assert rt.search_scenes("nothing matches this") == []
+
+
+def test_curl_text_reports_http_status(monkeypatch):
+    class Result:
+        returncode = 0
+        stdout = "<html></html>\n__HTTP_STATUS__404"
+        stderr = ""
+
+    monkeypatch.setattr(
+        rt.subprocess, "run", lambda *a, **k: Result())
+
+    import pytest
+    with pytest.raises(rt.ScraperError) as excinfo:
+        rt._curl_text("https://example.test/", "http://proxy:3128")
+    assert excinfo.value.status == 404
+
+
 def test_pick_best_rejects_unrelated_results():
     items = [
         {"title": "Cumming inside my wife's hot friend, every day"},

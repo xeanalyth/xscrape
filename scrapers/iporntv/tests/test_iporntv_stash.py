@@ -72,3 +72,36 @@ def test_duration_and_date_helpers():
     assert iporntv._duration("416") == 416
     assert iporntv._date("2026-12-03T11:16:07Z") == "2026-12-03"
 
+
+def test_search_scenes_treats_404_as_no_results(monkeypatch):
+    def missing(url, proxy=None):
+        raise iporntv.ScraperError("HTTP 404", status=404)
+
+    monkeypatch.setattr(iporntv, "http_text", missing)
+    assert iporntv.search_scenes("nothing matches this") == []
+
+
+def test_stash_emits_empty_json_when_action_raises(monkeypatch, capsys):
+    def boom(action, payload):
+        raise iporntv.ScraperError("HTTP 404")
+
+    monkeypatch.setattr(iporntv, "stash_action", boom)
+    monkeypatch.setattr(iporntv, "run_index_cli", lambda argv, path: None)
+    monkeypatch.setattr("sys.stdin", __import__("io").StringIO('{"title": "x"}'))
+    assert iporntv.main(["--stash", "sceneByQueryFragment"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "{}"
+    assert "HTTP 404" in captured.err
+
+
+def test_stash_emits_empty_list_when_name_search_raises(monkeypatch, capsys):
+    def boom(action, payload):
+        raise iporntv.ScraperError("HTTP 404")
+
+    monkeypatch.setattr(iporntv, "stash_action", boom)
+    monkeypatch.setattr(iporntv, "run_index_cli", lambda argv, path: None)
+    monkeypatch.setattr("sys.stdin", __import__("io").StringIO('{"name": "x"}'))
+    assert iporntv.main(["--stash", "sceneByName"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "[]"
+
