@@ -94,6 +94,23 @@ def test_local_install_removes_legacy_uppercase_directory(tmp_path):
     assert (tmp_path / "scrapers" / "xscrape" / "pornhub" / "pornhub.yml").is_file()
 
 
+def test_local_install_removes_renamed_id_directory(tmp_path):
+    # yousex was previously installed under the CamelCase id YouSexMe, which
+    # is not a case variant of the new lowercase id.
+    legacy = tmp_path / "scrapers" / "xscrape" / "YouSexMe"
+    legacy.mkdir(parents=True)
+    (legacy / "yousex.yml").write_text("name: old\n", encoding="utf-8")
+
+    result = run(
+        "--stash-local", str(tmp_path), "--scrapers", "yousex",
+        "--no-ytdlp", "--no-reload", "--skip-deps",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert not legacy.exists()
+    assert (tmp_path / "scrapers" / "xscrape" / "yousex" / "yousex.yml").is_file()
+
+
 def test_unknown_package_fails_before_writing(tmp_path):
     result = run(
         "--stash-local", str(tmp_path), "--scrapers", "not-a-site",

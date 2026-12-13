@@ -298,6 +298,24 @@ list_yaml() { # directory
   fi
 }
 
+list_yaml_paths() { # parent: "<package>/<file>.yml" for every installed YAML
+  if is_container; then
+    docker exec "$CONTAINER" sh -c '
+      for d in "$1"/*; do
+        [ -d "$d" ] || continue
+        for f in "$d"/*.yml; do
+          [ -e "$f" ] || continue
+          rel=${f#"$1"/}
+          printf "%s\n" "$rel"
+        done
+      done' sh "$1" 2>/dev/null || true
+  else
+    [ -d "$1" ] || return 0
+    find "$1" -mindepth 2 -maxdepth 2 -type f -name '*.yml' -printf '%P\n' 2>/dev/null |
+      sort
+  fi
+}
+
 # ---------------------------------------------------------------------------
 # Dependency checks
 # ---------------------------------------------------------------------------
@@ -413,8 +431,8 @@ fi
 install_package() { # directory name
   local site=$1
   local src="$ROOT/scrapers/$site"
-  local id dst stage file file_list name
-  local -a files wanted_yml installed_yml
+  local id dst stage file file_list name rel
+  local -a files wanted_yml installed_yml installed_ymls
 
   # Stash's package manager addresses an installed package by its manifest id
   # (Store.packageDir), so the install directory must match that id. Manifest
@@ -490,7 +508,7 @@ install_package() { # directory name
   done
 
   # Remove case-variant directories left by older installs (including the
-  # historical lowercase layout): Stash would load both copies and register
+  # historical CamelCase layout): Stash would load both copies and register
   # duplicate actions.
   while IFS= read -r name; do
     [ -n "$name" ] || continue
@@ -499,6 +517,23 @@ install_package() { # directory name
     remove_tree "$SCRAPERS_DIR/$name"
     echo "  removed case-variant directory: $name" >&2
   done < <(list_child_dirs "$SCRAPERS_DIR")
+
+  # Remove a directory left by an older id whose name is not a case variant
+  # (for example yousex was once installed as YouSexMe). The YAML filename is
+  # the Stash scraper id, so another directory owning one of this package's
+  # YAML files would register duplicate actions.
+  mapfile -t installed_ymls < <(list_yaml_paths "$SCRAPERS_DIR")
+  for rel in "${installed_ymls[@]}"; do
+    name="${rel%%/*}"
+    file="${rel#*/}"
+    [ "$name" = "$id" ] && continue
+    for wanted in "${wanted_yml[@]}"; do
+      [ "$file" = "$wanted" ] || continue
+      remove_tree "$SCRAPERS_DIR/$name"
+      echo "  removed stale directory: $name" >&2
+      break
+    done
+  done
 
   echo "stash:   $site"
 }
