@@ -15,6 +15,8 @@ changes are not listed here; see the commit history for those.
   move with the runtime. The family is selected automatically for a KVS site
   package, and the daily live tests exercise each site's Stash scraper plus the
   merged extractors (the four sites with no free stream stay Stash-only).
+  Remove the old `kvs` package after upgrading so Stash does not load duplicate
+  YAMLs; `install.sh` removes it automatically.
 
 - **Aylo-family runtime is self-contained.** The shared Aylo package now owns
   the catalogue client, instance-token cache, lodash-compatible URL slugger,
