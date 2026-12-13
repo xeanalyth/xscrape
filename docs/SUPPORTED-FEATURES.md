@@ -10,6 +10,7 @@ Generated from the packages and manifests in this repository.
 | AdultFilmIndex | — | ✓ | — | — | — | — | — | ✓ | — | ✓ | Group and performer metadata for adultfilmindex.com (Stash JSON API). |
 | Aloha Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback). |
 | AnalVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages. |
+| Aylo Network Shared Library | — | — | — | — | — | — | — | — | — | — | Shared Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions. |
 | Aznude | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search). |
 | BangBros | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API. |
 | BDSMX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |
@@ -102,7 +103,6 @@ Generated from the packages and manifests in this repository.
 | xHamster | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | — | ✓ | Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback). YT-DLP: impersonation via curl_cffi. |
 | XNXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based). |
 | xRedWap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | — | — | — | Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN). |
-| xscrape Aylo | — | — | — | — | — | — | — | — | — | — | Shared Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions. |
 | XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | — | ✓ | ✓ | Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index). |
 | YouJizz | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | — | — | — | Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs. |
