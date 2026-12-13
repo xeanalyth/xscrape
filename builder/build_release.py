@@ -15,6 +15,8 @@ With --site, output is a GitHub Pages tree instead:
     <output>/main/index.yml   relative paths (template source index)
     <output>/main/catalog.json
     <output>/index.yml        legacy absolute paths for the previous URL
+    <output>/index.html       searchable package feature matrix
+    <output>/scrapers.json    machine-readable feature matrix data
 """
 
 from __future__ import annotations
@@ -440,6 +442,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"wrote {package_dir / 'catalog.json'}")
         print(f"wrote {package_dir / 'index.yml'} "
               f"({len(site_catalog)} packages)")
+
+        # Publish the searchable feature matrix alongside the package index,
+        # in the same shape as the community scraper list.
+        import build_feature_matrix as feature_matrix
+
+        entries = feature_matrix.write_site(output)
+        print(f"wrote {output / 'index.html'} "
+              f"({len(entries)} packages, feature matrix)")
+        print(f"wrote {output / 'scrapers.json'}")
         return 0
 
     # Build the catalog from the current zips, retaining entries for packages

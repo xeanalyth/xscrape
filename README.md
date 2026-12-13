@@ -90,10 +90,13 @@ the extractors, and reloads Stash. Run `./install.sh --help` for every option;
 ### What is supported where
 
 `docs/SUPPORTED-FEATURES.md` is generated from the package manifests and lists,
-per site, which Stash actions (scene/performer by URL, name, fragment, query
-fragment) and which yt-dlp extractor are available. Check there before
-reporting a missing action — if a site does not expose the data, it is recorded
-as a limitation rather than a bug.
+per site, the scraped sites, which Stash actions (scene, gallery, images,
+groups and performers by URL, name, fragment or query fragment) and which
+yt-dlp extractor are available. The same data is published as a searchable
+page, in the style of the community scraper list, at
+<https://xeanalyth.github.io/xscrape/>. Check there before reporting a missing
+action — if a site does not expose the data, it is recorded as a limitation
+rather than a bug.
 
 ## What is in the tree
 
@@ -105,7 +108,7 @@ tools/                     installer helpers: package selection, local env, extr
 builder/                   build, release, test and live-test tooling (developer-only)
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
-builder/build_site.sh      build the GitHub Pages package-index artifact
+builder/build_site.sh      build the GitHub Pages package index and feature page
 install.sh                 deploy scrapers (and optionally extractors) to Stash
 tools/install_ytdlp_plugins.py  install merged yt-dlp extractors without Stash
 ```
@@ -169,7 +172,7 @@ These run in CI and fail on drift:
 
 ```bash
 python builder/build_release.py --check              # versions, dates and content hashes match
-python builder/build_feature_matrix.py --check       # SUPPORTED-FEATURES.md is current
+python builder/build_feature_matrix.py --check       # feature matrix and page are current
 python builder/build_release.py --all --dry-run \
   --output /tmp/xscrape-dist                        # every package zip builds
 ```
@@ -238,6 +241,7 @@ documentation hygiene and commit expectations.
 | Document | Contents |
 | --- | --- |
 | `docs/SUPPORTED-FEATURES.md` | Per-site Stash actions and yt-dlp coverage (generated) |
+| `docs/SUPPORTED-FEATURES.html` | Searchable version of the feature matrix (generated, also published) |
 | `docs/LIVE-TEST-PLAN.md` | Daily live-test target selection, triage and maintenance |
 | `docs/KNOWN-ISSUES.md` | Published site, egress and upstream failures; retest guidance |
 | `docs/TAGS.md` | Tag normalisation and mapping |

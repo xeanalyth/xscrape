@@ -13,25 +13,29 @@ Both checks run in the Test workflow and fail on drift:
 # Version, date and content_hash must match the listed files
 python3 builder/build_release.py --check
 
-# docs/SUPPORTED-FEATURES.md must match the packages in the tree
+# docs/SUPPORTED-FEATURES.md and the searchable HTML page must match the tree
 python3 builder/build_feature_matrix.py --check
 ```
 
-Regenerate the matrix after adding a package or a new Stash action or yt-dlp
-extractor:
+Regenerate the matrix and feature page after adding a package, a new Stash
+action or a yt-dlp extractor:
 
 ```sh
 python3 builder/build_feature_matrix.py
 ```
 
-Build the Pages source-index artifact locally:
+Build the Pages artifact locally:
 
 ```sh
 ./builder/build_site.sh _site
 ```
 
-This writes `_site/main/index.yml` with relative package paths and zips, plus a
-legacy `_site/index.yml` with absolute paths for the previous source URL.
+This writes `_site/main/index.yml` with relative package paths and zips, a
+legacy `_site/index.yml` with absolute paths for the previous source URL, and
+the searchable feature page at `_site/index.html` with its data in
+`_site/scrapers.json`. The page follows the community scraper list layout:
+one row per package with sites, scene/gallery/image/group/performer
+capabilities, yt-dlp and Python requirements, and last update.
 
 After changing a packaged file, update manifest versions and hashes with
 `builder/bump_manifest_versions.py` (or `--check` to verify without writing).

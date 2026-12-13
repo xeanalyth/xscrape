@@ -1,0 +1,110 @@
+"""Tests for the generated feature matrix and feature page."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "builder"))
+
+import build_feature_matrix  # noqa: E402
+
+
+def test_parse_manifest_reads_metadata_lists(tmp_path):
+    package = tmp_path / "example"
+    package.mkdir()
+    (package / "manifest").write_text(
+        "id: example\n"
+        'name: "XS: Example"\n'
+        "metadata:\n"
+        "  description: Example site.\n"
+        "  scene_urls:\n"
+        "  - example.com/video/\n"
+        "  performer_urls:\n"
+        "  - example.com/model/\n"
+        "  scrapes:\n"
+        "  - Example Network\n"
+        'version: "20260101.000000"\n'
+        'date: "2026-01-01 00:00:00"\n',
+        encoding="utf-8")
+    (package / "example.yml").write_text(
+        "name: \"XS: Example\"\n"
+        "sceneByURL:\n"
+        "  - action: script\n"
+        "    url:\n"
+        "      - example.com/video/\n"
+        "performerByName:\n"
+        "  action: script\n",
+        encoding="utf-8")
+
+    manifest = build_feature_matrix.parse_manifest(package)
+    assert manifest["metadata"]["scene_urls"] == ["example.com/video/"]
+    assert manifest["metadata"]["scrapes"] == ["Example Network"]
+
+    name, data = build_feature_matrix.package_rows(package)
+    assert name == "Example"
+    assert data["sites"] == ["example.com/video/", "example.com/model/"]
+    assert data["actions"]["sceneByURL"] is True
+    assert data["actions"]["performerByName"] is True
+    assert data["python"] is True
+    assert data["lastUpdate"] == "2026-01-01T00:00:00.000Z"
+
+
+def test_package_sites_fall_back_to_yaml_urls(tmp_path):
+    package = tmp_path / "example"
+    package.mkdir()
+    (package / "manifest").write_text(
+        "id: example\n"
+        'name: "XS: Example"\n'
+        "metadata:\n"
+        "  description: Example site.\n"
+        'date: "2026-01-01 00:00:00"\n',
+        encoding="utf-8")
+    (package / "example.yml").write_text(
+        "sceneByURL:\n"
+        "  - action: script\n"
+        "    url:\n"
+        "      - example.com/video/\n"
+        "      - example.net/watch/\n"
+        "    script:\n"
+        "      - python3\n",
+        encoding="utf-8")
+
+    _name, data = build_feature_matrix.package_rows(package)
+    assert data["sites"] == ["example.com/video/", "example.net/watch/"]
+
+
+def test_page_data_groups_actions_and_renders_search_page(tmp_path):
+    rows, disabled = build_feature_matrix.collect()
+    entries = build_feature_matrix.page_data(rows, disabled)
+    by_id = {entry["id"]: entry for entry in entries}
+    assert by_id["pornhub"]["searchTypes"]["scene"] == {
+        "url": True, "name": True, "fragment": True, "queryFragment": True,
+    }
+    assert by_id["adultfilmindex"]["searchTypes"]["group"]["url"] is True
+    assert by_id["adultfilmindex"]["searchTypes"]["scene"]["url"] is False
+    assert by_id["pornhub"]["partialTitle"] == "yes"
+    assert by_id["adultfilmindex"]["partialTitle"] == "none"
+
+    page = build_feature_matrix.render_page(entries)
+    match = re.search(
+        r'<script id="scraper-data" type="application/json">(.*?)</script>',
+        page, re.S)
+    assert match
+    assert json.loads(match.group(1)) == entries
+    assert "https://cdn.jsdelivr.net" not in page
+    assert 'id="search"' in page
+
+    build_feature_matrix.write_site(tmp_path, entries)
+    assert json.loads((tmp_path / "scrapers.json").read_text()) == entries
+    assert (tmp_path / "index.html").read_text() == page
+
+
+def test_markdown_lists_sites_and_capabilities():
+    rows, disabled = build_feature_matrix.collect()
+    markdown = build_feature_matrix.render_markdown(rows, disabled)
+    assert "| Platform | Sites | Scene | Gallery | Images | Groups |" in markdown
+    assert "adultfilmindex.com/movie/" in markdown
+    assert "🔗" in markdown
+    assert "Disabled packages" in markdown
