@@ -312,11 +312,26 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://xgroovy.com/search/?q={query}",
         "performer_index": "https://xgroovy.com/pornstars/",
     },
+    "gayxnow": {
+        "name": "GayXNow",
+        "base": "https://www.gayxnow.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?gayxnow\.com/video/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?gayxnow\.com/pornstars/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/pornstars/{slug}/",
+        "search_url": "https://www.gayxnow.com/search/?q={query}",
+        "performer_index": "https://www.gayxnow.com/pornstars/",
+    },
 }
 
 FLASHVARS_SITES = {
     "babestube", "pornicom", "3movs", "vikiporn", "avexxx",
-    "sleazyneasy", "porngem", "bdsmhole", "analdin",
+    "sleazyneasy", "porngem", "bdsmhole", "analdin", "gayxnow",
 }
 
 HOSTS = {
@@ -337,6 +352,7 @@ HOSTS = {
     "porngem.com": "porngem",
     "analdin.xxx": "analdin",
     "xgroovy.com": "xgroovy",
+    "gayxnow.com": "gayxnow",
 }
 
 GENERIC_DESCRIPTIONS = {
@@ -1408,6 +1424,49 @@ def _find_flashvars(webpage: str) -> Optional[Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+def _json_ld_objects(html_text: str, type_name: str) -> Iterable[Dict[str, Any]]:
+    """Yield JSON-LD objects of *type_name* from an HTML page."""
+    for match in re.finditer(
+        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>'
+        r"(.*?)</script>",
+        html_text,
+        re.S | re.I,
+    ):
+        try:
+            data = json.loads(match.group(1).strip())
+        except (TypeError, ValueError):
+            continue
+        candidates = data if isinstance(data, list) else [data]
+        for candidate in candidates:
+            if (isinstance(candidate, dict)
+                    and str(candidate.get("@type", "")).casefold()
+                    == type_name.casefold()):
+                yield candidate
+
+
+def _gayxnow_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    """Read the scene cast from the VideoObject JSON-LD actor list."""
+    for data in _json_ld_objects(html_text, "VideoObject"):
+        actors = data.get("actor") or []
+        if isinstance(actors, dict):
+            actors = [actors]
+        models = []
+        for actor in actors:
+            if not isinstance(actor, dict):
+                continue
+            name = _clean_text(actor.get("name"))
+            if not name:
+                continue
+            model = {"name": name}
+            url = _absolute_url(base, actor.get("url"))
+            if url:
+                model["url"] = url
+            models.append(model)
+        if models:
+            return models
+    return []
+
+
 def _scene_duration(site: str, html_text: str) -> Optional[int]:
     value = _meta(html_text, "video:duration")
     if value:
@@ -1718,6 +1777,10 @@ def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Opti
     if site == "trahkino" and description and re.match(
             r"(?i)^watch online porn video\s", description):
         description = None
+    if site == "gayxnow" and description and re.match(
+            r"(?i)^watch\s.+?\s+in free hd gay porn streaming on gayxnow",
+            description):
+        description = None
 
     if site == "porntrex" and not description:
         description = _clean_details(_match(
@@ -1803,6 +1866,12 @@ def parse_scene(
         models = []
         categories = []
         tags = _xgroovy_tags(html_text, canonical)
+    elif site == "gayxnow":
+        # Cast URLs live in the VideoObject JSON-LD; categories and tags come
+        # from flashvars below.
+        models = _gayxnow_models(html_text, canonical)
+        categories = []
+        tags = []
     elif site in FLASHVARS_SITES:
         # These templates carry the cast/categories/tags in flashvars.
         models = []
@@ -2356,6 +2425,42 @@ def _parse_kvs_card_list(
     return scenes
 
 
+def _parse_gayxnow_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    base = SITES["gayxnow"]["base"]
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(
+            r'(?=<div class="thumb[^"]*vxg-thumb-card)', html_text):
+        if "vxg-thumb-card" not in chunk:
+            continue
+        tag = _match(
+            chunk,
+            r'(<div class="thumb[^"]*vxg-thumb-card[^"]*"[^>]*>)',
+        )
+        if not tag:
+            continue
+        href = _attr(tag, "data-video-url")
+        if not href:
+            continue
+        title = _clean_text(_attr(tag, "data-video-title"))
+        if not title:
+            title = _clean_text(_match(tag, r'\btitle="([^"]*)"'))
+        if not title:
+            continue
+        image = _match(chunk, r'<img\b[^>]*\bsrc="(https?://[^"]+)"')
+        duration = _parse_duration(_attr(tag, "data-vxg-duration"))
+        date = _date(_match(chunk, r'<time\b[^>]*datetime="([^"]+)"'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": _absolute_url(base, href),
+            "image": _absolute_url(base, image) if image else None,
+            "duration": duration,
+            "date": date,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
 def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[str, Any]]:
     """Parse video result items from a search or model listing."""
     if site == "porntrex":
@@ -2388,6 +2493,8 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_analdin_list(html_text, limit)
     if site == "xgroovy":
         return _parse_xgroovy_list(html_text, limit)
+    if site == "gayxnow":
+        return _parse_gayxnow_list(html_text, limit)
     if site == "hdtube":
         return _parse_kvs_card_list(html_text, "hdtube", limit)
     raise ScraperError(f"Unsupported KVS site: {site!r}")
@@ -2412,6 +2519,7 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|bdsmhole\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|analdin\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|xgroovy\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|gayxnow\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|xxx\s+videos?\b)"
         r"\s*[\)\]\}]*\s*"
     )
@@ -2602,6 +2710,22 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             if label and value:
                 info[label.casefold()] = value
+    elif site == "gayxnow":
+        for match in re.finditer(
+            r'<div class="vxg-mh-det">\s*<dt>([^<:]+)</dt>\s*'
+            r'<dd>(.*?)</dd>',
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1)).casefold()
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if not label or not value:
+                continue
+            if label in {"origin", "country", "birthplace"}:
+                label = "place of birth"
+            elif label == "hair":
+                label = "hair color"
+            info[label] = value
     return info
 
 
@@ -2676,6 +2800,11 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
             html_text, r'<h1 class="heading__title">(.*?)</h1>')
         if name:
             return _clean_text(name)
+    if site == "gayxnow":
+        name = _match(
+            html_text, r'<h1 class="vxg-mh-h1"[^>]*>(.*?)</h1>')
+        if name:
+            return _clean_text(name)
 
     name = _strip_site_suffix(_document_title(html_text), site)
     if not name:
@@ -2748,6 +2877,12 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
             r'<div class="model__avatar">(.*?)</div>',
         )
         return _absolute_url(base, _img_src(block or ""))
+    if site == "gayxnow":
+        block = _match(
+            html_text,
+            r'<div class="vxg-mh-hero">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
     return None
 
 
@@ -2776,6 +2911,11 @@ def _performer_details(site: str, html_text: str) -> Optional[str]:
         return _clean_details(_match(
             html_text,
             r'<div class="model-desc">(.*?)</div>',
+        ))
+    if site == "gayxnow":
+        return _clean_details(_match(
+            html_text,
+            r'<p class="vxg-mh-bio[^"]*"[^>]*>(.*?)</p>',
         ))
     return None
 
@@ -2869,7 +3009,7 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
             url = _absolute_url(base, href)
             if name and url:
                 entries.append({"name": name, "url": url})
-    elif site in {"analdin", "xgroovy", "hdtube"}:
+    elif site in {"analdin", "xgroovy", "hdtube", "gayxnow"}:
         marker = "/models/" if site == "analdin" else "/pornstars/"
         for match in re.finditer(
                 r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):

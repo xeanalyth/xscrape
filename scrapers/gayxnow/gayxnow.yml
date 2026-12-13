@@ -1,0 +1,82 @@
+name: "XS: GayXNow"
+
+# GayXNow is a KVS tube with the "vxg" theme. Scene pages expose the player
+# configuration in flashvars and the metadata in OpenGraph/JSON-LD. Scene URLs
+# are /video/<id>/<slug>/, model pages use /pornstars/<slug>/, and the search
+# endpoint is /search/?q=<text>. It is an aggregator rather than a studio, so
+# no studio is set on scenes.
+
+sceneByURL:
+  - action: script
+    url:
+      - gayxnow.com/video/
+    script:
+      - python3
+      - gayxnow_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - gayxnow
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - gayxnow_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - gayxnow
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gayxnow_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - gayxnow
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gayxnow_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - gayxnow
+
+performerByURL:
+  - action: script
+    url:
+      - gayxnow.com/pornstars/
+    script:
+      - python3
+      - gayxnow_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - gayxnow
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - gayxnow_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - gayxnow
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - gayxnow_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - gayxnow

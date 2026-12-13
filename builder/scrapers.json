@@ -1558,6 +1558,49 @@
     "disabled": false
   },
   {
+    "name": "GayXNow",
+    "id": "gayxnow",
+    "filename": "gayxnow/gayxnow.yml",
+    "sites": [
+      "gayxnow.com/video/",
+      "gayxnow.com/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-13T11:49:20.000Z",
+    "notes": "Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme).",
+    "disabled": false
+  },
+  {
     "name": "HDTube",
     "id": "hdtube",
     "filename": "hdtube/hdtube.yml",

@@ -5,6 +5,14 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **NEW SCRAPER: GayXNow.** Adds a Stash package for gayxnow.com, a KVS tube
+  running the "vxg" theme. Scene actions cover URL, name, fragment and query
+  fragment; performer actions cover URL, name and fragment. Scene metadata
+  comes from flashvars and the VideoObject JSON-LD (title, date, image,
+  duration, categories, tags and cast with performer URLs); performer pages
+  supply name, image, bio, origin, height, hair colour and measurements. The
+  shared KVS yt-dlp extractor resolves the page's multi-resolution MP4
+  sources.
 - **The scrapers list keeps its heading fixed.** The title, description, search
   box and result count stay in place while the matrix scrolls in its own pane,
   with the column header sticky and the back-to-top button scrolling that pane.

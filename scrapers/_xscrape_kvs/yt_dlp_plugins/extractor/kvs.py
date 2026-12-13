@@ -51,7 +51,7 @@ from yt_dlp.utils import (
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "BDSMholeIE",
-    "AnaldinIE", "XGroovyIE", "HdtubeIE",
+    "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
 ]
 
 
@@ -1305,6 +1305,32 @@ class AnaldinIE(_KvsTubeIE):
                     "massage table"
                 ),
                 "ext": "mp4",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+
+class GayXNowIE(_KvsTubeIE):
+    _SITE = "gayxnow.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?gayxnow\.com/video/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.gayxnow.com/video/200950/"
+                "brunette-bareback-tristan-adler-nicholas-romero/"
+            ),
+            "info_dict": {
+                "id": "200950",
+                "title": (
+                    "Brunette Bareback - Tristan Adler, Nicholas Romero"
+                ),
+                "ext": "mp4",
+                "duration": 1141,
+                "upload_date": "20250424",
                 "age_limit": 18,
             },
             "params": {"skip_download": True},

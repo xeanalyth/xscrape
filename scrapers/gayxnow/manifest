@@ -1,0 +1,21 @@
+id: gayxnow
+name: "XS: GayXNow"
+metadata:
+  description: Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme).
+  performer_urls:
+  - gayxnow.com/pornstars/
+  scene_urls:
+  - gayxnow.com/video/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.114920"
+date: "2026-12-13 11:49:20"
+content_hash: 8d91f041316eba6d0d71adc1b8b6f5504a0f38fbf7136d264aed5dd0eecb086e
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- gayxnow.yml
+- gayxnow_scraper.py
