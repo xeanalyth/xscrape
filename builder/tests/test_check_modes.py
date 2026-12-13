@@ -47,3 +47,10 @@ def test_feature_matrix_check_detects_stale_file(tmp_path, monkeypatch):
     output.write_text("stale\n", encoding="utf-8")
     monkeypatch.setattr(build_feature_matrix, "OUTPUT", output)
     assert build_feature_matrix.main(check=True) == 1
+
+
+def test_feature_matrix_check_detects_stale_data(tmp_path, monkeypatch):
+    output = tmp_path / "scrapers.json"
+    output.write_text("[]\n", encoding="utf-8")
+    monkeypatch.setattr(build_feature_matrix, "DATA_OUTPUT", output)
+    assert build_feature_matrix.main(check=True) == 1

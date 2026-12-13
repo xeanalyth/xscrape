@@ -25,7 +25,8 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 OUTPUT = ROOT / "docs" / "SUPPORTED-FEATURES.md"
-HTML_OUTPUT = ROOT / "docs" / "SUPPORTED-FEATURES.html"
+HTML_PAGE = ROOT / "docs" / "SUPPORTED-FEATURES.html"
+DATA_OUTPUT = ROOT / "docs" / "scrapers.json"
 CONFIG_PATH = ROOT / "builder" / "packages.toml"
 SKIP = {"docs", "logs", "builder", "tools", ".local", "__pycache__", ".git",
         ".community-backup", "disabled"}
@@ -541,282 +542,6 @@ def page_data(rows: List[Tuple[str, Dict[str, Any]]],
     return [page_entry(name, data) for name, data in rows + disabled_rows]
 
 
-PAGE_CSS = """
-:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--line:#d1d9e0;--strip:#f6f8fa;
---accent:#0969da;--tip-bg:#1f2328;--tip-fg:#fff}
-@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;
---bg:#0d1117;--line:#30363d;--strip:#151b23;--accent:#4493f8;
---tip-bg:#e6edf3;--tip-fg:#0d1117}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
-font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.navbar{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
-padding:.9rem 1rem;border-bottom:1px solid var(--line)}
-.navbar a{font-weight:600}
-.wrap{max-width:1500px;margin:0 auto;padding:1.25rem}
-header h1{margin:0 0 .35rem;font-size:1.6rem}
-header p{margin:0 0 1rem;color:var(--muted)}
-#search{width:100%;padding:.65rem .8rem;font-size:1rem;border:1px solid
-var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-#count{margin:.5rem 0 0;color:var(--muted);font-size:.9rem}
-.table-scroll{overflow-x:auto;margin-top:1rem;border:1px solid var(--line);
-border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:.93rem}
-thead{position:sticky;top:0;background:var(--bg);z-index:2}
-th,td{padding:.5rem .65rem;border-bottom:1px solid var(--line);
-text-align:left;vertical-align:top}
-th{white-space:nowrap;font-size:.82rem;text-transform:uppercase;
-letter-spacing:.03em;color:var(--muted);background:var(--bg)}
-tbody tr:nth-child(even){background:var(--strip)}
-tbody tr.disabled{opacity:.65}
-tbody tr.hidden{display:none}
-td.name{min-width:12rem;font-weight:600}
-td.sites{min-width:14rem;max-width:22rem;word-break:break-word}
-td.cap{text-align:center;white-space:nowrap}
-td.num{text-align:center;white-space:nowrap}
-.tooltip{position:relative;cursor:help}
-.tooltip .tip{display:none;position:absolute;left:50%;bottom:125%;
-transform:translateX(-50%);background:var(--tip-bg);color:var(--tip-fg);
-padding:.35rem .5rem;border-radius:5px;font-size:.8rem;white-space:nowrap;
-z-index:10;font-weight:400}
-.tooltip:hover .tip{display:block}
-details{display:inline-block}summary{cursor:pointer;color:var(--muted);
-font-weight:400;font-size:.82rem}
-details p{white-space:pre-line;margin:.35rem 0 0;color:var(--muted);
-font-size:.82rem;font-weight:400}
-.notes{max-width:30rem;color:var(--muted);font-size:.85rem}
-#top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:2.6rem;
-height:2.6rem;border:0;border-radius:50%;font-size:1.2rem;cursor:pointer;
-background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-footer{margin:1.5rem 0;color:var(--muted);font-size:.85rem}
-@media(max-width:760px){.wrap{padding:.75rem}td.sites{max-width:12rem}}
-"""
-
-PAGE_JS = r"""
-const DATA = JSON.parse(document.getElementById('scraper-data').textContent);
-const searchInput = document.getElementById('search');
-const table = document.getElementById('scraper-list');
-const count = document.getElementById('count');
-const TYPES = {
-  url: ['URL', '🔗'],
-  name: ['Name', '🔍'],
-  fragment: ['Smart', '🧠'],
-  queryFragment: ['Query', '🔎'],
-};
-const GROUP_LABELS = {
-  scene: 'Scene', gallery: 'Gallery', image: 'Images', group: 'Groups',
-  performer: 'Performer',
-};
-const anyTrue = (obj) => Object.values(obj || {}).some(Boolean);
-
-function details(summaryText, values) {
-  if (!values || !values.length) {
-    const span = document.createElement('span');
-    span.textContent = summaryText;
-    return span;
-  }
-  const box = document.createElement('details');
-  const summary = document.createElement('summary');
-  summary.textContent = summaryText;
-  const p = document.createElement('p');
-  p.textContent = values.join('\n');
-  box.append(summary, p);
-  return box;
-}
-
-function capability(td, obj) {
-  if (!anyTrue(obj)) {
-    td.textContent = '—';
-    return;
-  }
-  const wrap = document.createElement('span');
-  wrap.className = 'tooltip';
-  const tip = document.createElement('span');
-  tip.className = 'tip';
-  const lines = [];
-  let chars = '';
-  for (const [key, [label, emoji]] of Object.entries(TYPES)) {
-    if (!(key in (obj || {}))) continue;
-    lines.push(`${label}: ${obj[key] ? '✅' : '❌'}`);
-    if (obj[key]) chars += emoji;
-  }
-  wrap.textContent = chars;
-  tip.textContent = lines.join(' | ');
-  wrap.appendChild(tip);
-  td.appendChild(wrap);
-}
-
-function boolCell(td, value, yes, no) {
-  td.textContent = value ? yes : no;
-}
-
-function buildRow(item) {
-  const tr = document.createElement('tr');
-  if (item.disabled) tr.className = 'disabled';
-
-  const name = tr.insertCell();
-  name.className = 'name';
-  const label = document.createElement('span');
-  label.textContent = item.name;
-  name.appendChild(label);
-  if (item.scrapes && item.scrapes.length) {
-    name.appendChild(document.createElement('br'));
-    name.appendChild(details(`${item.scrapes.length} site${item.scrapes.length === 1 ? '' : 's'}`, item.scrapes));
-  }
-  if (item.disabled) {
-    name.appendChild(document.createElement('br'));
-    const tag = document.createElement('em');
-    tag.textContent = 'disabled';
-    tag.style.fontWeight = '400';
-    name.appendChild(tag);
-  }
-
-  const sites = tr.insertCell();
-  sites.className = 'sites';
-  sites.appendChild(details(item.sites[0] || '—', item.sites.slice(1)));
-
-  for (const key of Object.keys(GROUP_LABELS)) {
-    const td = tr.insertCell();
-    td.className = 'cap';
-    capability(td, item.searchTypes[key]);
-  }
-
-  const ytdlp = tr.insertCell();
-  ytdlp.className = 'num';
-  boolCell(ytdlp, item.ytdlp, '✅', '—');
-
-  const python = tr.insertCell();
-  python.className = 'num';
-  boolCell(python, item.requires.python, '🐍', '—');
-
-  const cdp = tr.insertCell();
-  cdp.className = 'num';
-  boolCell(cdp, item.requires.cdp, '🌐', '—');
-
-  const partial = tr.insertCell();
-  partial.className = 'num';
-  if (item.partialTitle === 'yes') {
-    partial.textContent = '✅';
-    partial.title = 'Partial titles resolved reliably in the 2026-12-13 audit';
-  } else if (item.partialTitle === 'no') {
-    partial.textContent = '❌';
-    partial.title = 'At least one partial title did not resolve reliably';
-  } else if (item.partialTitle === 'none') {
-    partial.textContent = '—';
-    partial.title = 'No scene title action';
-  } else {
-    partial.textContent = '?';
-    partial.title = 'Not assessed: title too short, no target, or added later';
-  }
-
-  const updated = tr.insertCell();
-  updated.className = 'num';
-  updated.textContent = item.lastUpdate ? item.lastUpdate.slice(0, 10) : '—';
-  if (item.lastUpdate) updated.title = item.lastUpdate;
-
-  const notes = tr.insertCell();
-  notes.className = 'notes';
-  notes.textContent = item.notes || '';
-
-  tr.dataset.search = [
-    item.name, item.id, item.filename, item.notes,
-    ...(item.sites || []), ...(item.scrapes || []),
-  ].join(' ').toLowerCase();
-  return tr;
-}
-
-const rows = DATA.map(buildRow);
-table.append(...rows);
-
-function applyFilter() {
-  const query = searchInput.value.trim().toLowerCase();
-  let shown = 0;
-  for (const tr of rows) {
-    const match = !query || tr.dataset.search.includes(query);
-    tr.classList.toggle('hidden', !match);
-    if (match) shown += 1;
-  }
-  count.textContent = `${shown} of ${rows.length} packages`;
-  if (query) history.replaceState(null, '', `#${encodeURIComponent(query)}`);
-  else history.replaceState(null, '', location.pathname + location.search);
-}
-
-const initial = decodeURIComponent(location.hash.slice(1));
-if (initial) searchInput.value = initial;
-applyFilter();
-
-let timer = null;
-searchInput.addEventListener('input', () => {
-  clearTimeout(timer);
-  timer = setTimeout(applyFilter, 150);
-});
-"""
-
-
-def render_page(entries: List[Dict[str, Any]], site_url: str = "") -> str:
-    repo = "https://github.com/xeanalyth/xscrape"
-    try:
-        config = tomllib.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-        repo = str(config.get("release", {}).get("repository") or repo)
-        repo = f"https://github.com/{repo}"
-    except (OSError, tomllib.TOMLDecodeError, AttributeError):
-        pass
-    payload = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
-    payload = payload.replace("</", "<\\/")
-    site_url = (site_url or pages_url()).rstrip("/")
-    index_link = (f"{site_url}/main/index.yml" if site_url
-                  else "main/index.yml")
-    title = "xscrape Scrapers List"
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<style>{PAGE_CSS}</style>
-</head>
-<body>
-<nav class="navbar" aria-label="Project links">
-  <a href="{html.escape(repo)}">GitHub</a>
-  <a href="{html.escape(index_link)}">Scraper index</a>
-  <a href="https://docs.stashapp.cc/beginner-guides/guide-to-scraping/">Guide to Scraping</a>
-  <a href="https://docs.stashapp.cc/in-app-manual/scraping/">Scraping Help</a>
-</nav>
-<main class="wrap">
-<header>
-  <h1>{html.escape(title)}</h1>
-  <p>Searchable feature matrix for the xscrape Stash scrapers and yt-dlp
-  extractors. Use the filter to find a package by name, site or note.</p>
-  <input type="text" id="search" placeholder="Search by name, site or note…"
-    autocomplete="off" spellcheck="false" aria-label="Search packages">
-  <p id="count"></p>
-</header>
-<div class="table-scroll">
-<table>
-<thead><tr>
-  <th>Name</th><th>Sites</th><th>Scene</th><th>Gallery</th><th>Images</th>
-  <th>Groups</th><th>Performer</th><th>yt-dlp</th><th>Python</th><th>CDP</th>
-  <th>Partial title</th><th>Last update</th><th>Notes</th>
-</tr></thead>
-<tbody id="scraper-list"></tbody>
-</table>
-</div>
-<footer>
-  <p>✅ supported · — not provided. Hover a capability cell for its search
-  types (🔗 URL, 🔍 name, 🧠 fragment, 🔎 query fragment). Partial title
-  reflects the 2026-12-13 head/middle/tail audit; ? means not assessed.</p>
-</footer>
-</main>
-<button id="top-btn" title="Back to top"
-  onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})">↑</button>
-<script id="scraper-data" type="application/json">{payload}</script>
-<script>{PAGE_JS}</script>
-</body>
-</html>
-"""
-
-
 def flaresolverr_names() -> List[str]:
     """Packages whose runtime code references FlareSolverr."""
     names: List[str] = []
@@ -833,29 +558,32 @@ def flaresolverr_names() -> List[str]:
     return names
 
 
+def render_data(entries: List[Dict[str, Any]]) -> str:
+    return json.dumps(entries, indent=2, ensure_ascii=False) + "\n"
+
+
 def write_site(output: Path,
                entries: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
-    """Write the published page and data file into a GitHub Pages tree."""
+    """Publish the static feature page and its generated data file."""
     if entries is None:
         rows, disabled_rows = collect()
         entries = page_data(rows, disabled_rows)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(render_page(entries), encoding="utf-8")
+    (output / "index.html").write_text(
+        HTML_PAGE.read_text(encoding="utf-8"), encoding="utf-8")
     (output / "scrapers.json").write_text(
-        json.dumps(entries, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8")
+        render_data(entries), encoding="utf-8")
     return entries
 
 
 def main(check: bool = False) -> int:
     rows, disabled_rows = collect()
     rendered = render_markdown(rows, disabled_rows)
-    entries = page_data(rows, disabled_rows)
-    page = render_page(entries)
+    data = render_data(page_data(rows, disabled_rows))
 
     if check:
         stale = False
-        for path, expected in ((OUTPUT, rendered), (HTML_OUTPUT, page)):
+        for path, expected in ((OUTPUT, rendered), (DATA_OUTPUT, data)):
             try:
                 current = path.read_text(encoding="utf-8")
             except OSError:
@@ -866,12 +594,12 @@ def main(check: bool = False) -> int:
                 stale = True
         if stale:
             return 1
-        print(f"{OUTPUT} and {HTML_OUTPUT} are up to date")
+        print(f"{OUTPUT} and {DATA_OUTPUT} are up to date")
         return 0
 
     OUTPUT.write_text(rendered, encoding="utf-8")
-    HTML_OUTPUT.write_text(page, encoding="utf-8")
-    print(f"wrote {OUTPUT} and {HTML_OUTPUT} "
+    DATA_OUTPUT.write_text(data, encoding="utf-8")
+    print(f"wrote {OUTPUT} and {DATA_OUTPUT} "
           f"({len(rows)} enabled, {len(disabled_rows)} disabled)")
     print(f"yt-dlp: {sum(1 for _, d in rows if d['ytdlp'])}")
     print(f"stash: {sum(1 for _, d in rows if d['stash'])}")

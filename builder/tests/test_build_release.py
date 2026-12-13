@@ -17,7 +17,8 @@ def test_site_build_writes_feature_page(tmp_path, monkeypatch):
         "--all", "--site", "--output", str(tmp_path),
     ]) == 0
     page = (tmp_path / "index.html").read_text()
-    assert 'id="scraper-data"' in page
+    assert 'id="search"' in page
+    assert "fetch('scrapers.json'" in page
     entries = json.loads((tmp_path / "scrapers.json").read_text())
     assert any(entry["id"] == "pornhub" for entry in entries)
     assert (tmp_path / "main" / "index.yml").is_file()

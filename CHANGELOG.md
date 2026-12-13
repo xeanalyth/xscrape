@@ -9,9 +9,9 @@ changes are not listed here; see the commit history for those.
   matrix now groups capabilities the way the community scraper list does:
   sites, scene, gallery, images, groups and performer actions (URL, name,
   fragment and query fragment), plus yt-dlp, Python, CDP, partial-title and
-  last-update columns. The same data is published as a searchable page at
-  <https://xeanalyth.github.io/xscrape/> and as `scrapers.json`, updated with
-  every release.
+  last-update columns. A static searchable page at
+  <https://xeanalyth.github.io/xscrape/> loads the generated `scrapers.json`,
+  so a release only regenerates the data, not the page.
 - **UPDATED SCRAPER: PimpBunny.** `performerByName` reads the site's current
   Astro scoped model cards, so searches such as "Aria Taylor" return the model
   again instead of an empty list. The legacy card markup is still supported.

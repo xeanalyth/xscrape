@@ -5,9 +5,10 @@
 # package zips live under <output>/main/, so Stash can consume
 #   https://<pages-host>/<repo>/main/index.yml
 # A legacy <output>/index.yml with absolute paths is written alongside it so
-# the previous source URL keeps working. The searchable feature page is written
-# to <output>/index.html with its data in <output>/scrapers.json, matching the
-# community scraper list layout.
+# the previous source URL keeps working. The static searchable feature page is
+# copied to <output>/index.html, and only its data file
+# <output>/scrapers.json is regenerated, matching the community scraper list
+# layout.
 #
 # Usage:
 #   ./builder/build_site.sh [pages-root]

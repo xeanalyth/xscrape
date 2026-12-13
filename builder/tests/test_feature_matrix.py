@@ -1,7 +1,6 @@
 """Tests for the generated feature matrix and feature page."""
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -75,7 +74,7 @@ def test_package_sites_fall_back_to_yaml_urls(tmp_path):
     assert data["sites"] == ["example.com/video/", "example.net/watch/"]
 
 
-def test_page_data_groups_actions_and_renders_search_page(tmp_path):
+def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     rows, disabled = build_feature_matrix.collect()
     entries = build_feature_matrix.page_data(rows, disabled)
     by_id = {entry["id"]: entry for entry in entries}
@@ -87,14 +86,11 @@ def test_page_data_groups_actions_and_renders_search_page(tmp_path):
     assert by_id["pornhub"]["partialTitle"] == "yes"
     assert by_id["adultfilmindex"]["partialTitle"] == "none"
 
-    page = build_feature_matrix.render_page(entries)
-    match = re.search(
-        r'<script id="scraper-data" type="application/json">(.*?)</script>',
-        page, re.S)
-    assert match
-    assert json.loads(match.group(1)) == entries
-    assert "https://cdn.jsdelivr.net" not in page
+    page = build_feature_matrix.HTML_PAGE.read_text()
     assert 'id="search"' in page
+    assert "fetch('scrapers.json'" in page
+    assert "scraper-data" not in page
+    assert "https://cdn.jsdelivr.net" not in page
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries

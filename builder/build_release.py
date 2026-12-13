@@ -15,8 +15,8 @@ With --site, output is a GitHub Pages tree instead:
     <output>/main/index.yml   relative paths (template source index)
     <output>/main/catalog.json
     <output>/index.yml        legacy absolute paths for the previous URL
-    <output>/index.html       searchable package feature matrix
-    <output>/scrapers.json    machine-readable feature matrix data
+    <output>/index.html       static searchable feature page
+    <output>/scrapers.json    generated feature matrix data
 """
 
 from __future__ import annotations
