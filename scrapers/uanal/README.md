@@ -113,11 +113,10 @@ JSON on stdout.
 ## Downloading with yt-dlp
 
 A yt-dlp extractor plugin lives in [`yt_dlp_plugins`](yt_dlp_plugins). Install
-it once from this folder:
+the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/uanal
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/uanal/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then download directly:

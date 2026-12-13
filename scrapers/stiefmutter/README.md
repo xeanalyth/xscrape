@@ -77,19 +77,17 @@ direct request is challenged.
 
 ## yt-dlp
 
-The plugin lives at `yt_dlp_plugins/extractor/stiefmutter.py`. Copy it into a
-yt-dlp plugin root:
+The plugin lives at `yt_dlp_plugins/extractor/stiefmutter.py`. Install the
+extractor with the repository installer:
 
 ```sh
-mkdir -p ~/.config/yt-dlp/plugins/stiefmutter
-cp -r yt_dlp_plugins ~/.config/yt-dlp/plugins/stiefmutter/
+./install.sh --no-stash
 ```
 
-Then point yt-dlp at the root that contains the site folder:
+Then run:
 
 ```sh
-yt-dlp --plugin-dirs ~/.config/yt-dlp/plugins --skip-download \
-  'https://en.stiefmutter.com/watch/<id>/'
+yt-dlp --skip-download 'https://en.stiefmutter.com/watch/<id>/'
 ```
 
 Confirm it was loaded:

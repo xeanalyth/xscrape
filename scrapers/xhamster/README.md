@@ -66,11 +66,10 @@ yt-dlp releases that predate that helper. It was audited against 2026.12.09.
 
 ## Install
 
-Copy (or symlink) the plugin package into a yt-dlp plugin directory:
+Install the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/xhamster
-cp -r yt_dlp_plugins ~/.config/yt-dlp/plugins/xhamster/
+./install.sh --no-stash
 ```
 
 Confirm it was loaded:

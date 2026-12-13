@@ -19,11 +19,10 @@ player sources are added by an inline script as direct MP4 URLs.
 For Stash, copy `fapnado.yml` and `fapnado_scraper.py` into the same scrapers
 directory, then reload scrapers.
 
-For yt-dlp, install the plugin directory with:
+Install the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/fapnado
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/fapnado/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 ## CLI

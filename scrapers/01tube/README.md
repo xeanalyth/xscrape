@@ -133,11 +133,11 @@ optional site-specific override.
 ## Downloading with yt-dlp
 
 A yt-dlp extractor plugin for 01tube.com lives in
-[`yt_dlp_plugins`](yt_dlp_plugins). Install it once from this folder:
+[`yt_dlp_plugins`](yt_dlp_plugins). Install the extractor with the repository
+installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/01tube
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/01tube/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then download directly:

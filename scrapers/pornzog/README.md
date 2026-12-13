@@ -30,24 +30,10 @@ asks the partner's `videofile.php` endpoint for the downloadable files.
 
 ## Install
 
-yt-dlp loads plugins from a `yt_dlp_plugins` package inside a directory under
-its plugin path (standard yt-dlp releases since 2022.10 support this). Copy
-(or symlink) this repository's `yt_dlp_plugins` folder into a plugin package
-directory:
-
-```text
-# Linux / macOS
-~/.config/yt-dlp/plugins/pornzog/yt_dlp_plugins/extractor/pornzog.py
-
-# Windows
-%APPDATA%\yt-dlp\plugins\pornzog\yt_dlp_plugins\extractor\pornzog.py
-```
-
-For example, from this `pornzog/` directory:
+Install the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/pornzog
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornzog/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Confirm the plugin was loaded:

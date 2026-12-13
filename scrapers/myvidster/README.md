@@ -39,10 +39,10 @@ package provides scene actions only and has no `performerByURL` action.
 
 ## Install the yt-dlp plugin
 
+Install the extractor with the repository installer:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/myvidster
-ln -sfn "$PWD/yt_dlp_plugins" \
-  ~/.config/yt-dlp/plugins/myvidster/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then:

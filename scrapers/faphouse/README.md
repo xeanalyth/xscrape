@@ -24,11 +24,10 @@ directory, or make the script path absolute in the YAML.  The manifest covers
 those two Stash files; the yt-dlp plugin is distributed in the same folder but
 is installed separately.
 
-For yt-dlp, make the plugin package visible to yt-dlp:
+Install the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/faphouse
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/faphouse/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 ## URL forms

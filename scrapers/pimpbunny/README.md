@@ -38,12 +38,10 @@ unavailable, a `curl` CLI fallback handles SOCKS proxies.
 
 ## yt-dlp
 
-Install the plugin folder as usual:
+Install the extractor with the repository installer:
 
 ```sh
-mkdir -p ~/.config/yt-dlp/plugins/pimpbunny
-ln -s "$PWD/yt_dlp_plugins" \
-  ~/.config/yt-dlp/plugins/pimpbunny/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 The extractor reads the KVS flashvars object and JSON-LD. It exposes every
@@ -51,12 +49,11 @@ progressive MP4 rendition (360p through 1440p when present) and sets title,
 description when available, upload date, duration, thumbnail, model/uploader,
 categories, tags, and age limit.
 
-For a run directly from this checkout:
+For a run with a site-specific proxy:
 
 ```sh
 PIMPBUNNY_PROXY='socks5h://user:pass@host:1080' \
-  python3 -m yt_dlp --plugin-dirs /path/to/scraper \
-  --skip-download --print '%(title)s' \
+  yt-dlp --skip-download --print '%(title)s' \
   'https://pimpbunny.com/videos/<slug>/'
 ```
 

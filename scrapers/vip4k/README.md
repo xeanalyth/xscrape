@@ -29,9 +29,10 @@ performers.
 
 ## yt-dlp
 
+Install the extractor with the repository installer:
+
 ```sh
-mkdir -p ~/.config/yt-dlp/plugins/vip4k
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/vip4k/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 The extractor returns the free trailer formats.  Pages that are members-only

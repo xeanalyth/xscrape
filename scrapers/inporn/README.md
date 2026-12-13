@@ -139,11 +139,11 @@ JSON on stdout.
 ## Downloading with yt-dlp
 
 A yt-dlp extractor plugin for inporn.com lives in
-[`yt_dlp_plugins`](yt_dlp_plugins). Install it once from this folder:
+[`yt_dlp_plugins`](yt_dlp_plugins). Install the extractor with the repository
+installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/inporn
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/inporn/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then download directly:

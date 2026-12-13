@@ -30,9 +30,10 @@ that as an error instead of returning a false miss.
 
 ## yt-dlp
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/xxxbunker
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xxxbunker/yt_dlp_plugins
+./install.sh --no-stash
 yt-dlp "https://xxxbunker.com/<id>"
 ```
 

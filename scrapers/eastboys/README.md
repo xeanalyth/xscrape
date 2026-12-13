@@ -24,9 +24,10 @@ name.
 
 ## yt-dlp
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/eastboys
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/eastboys/yt_dlp_plugins
+./install.sh --no-stash
 yt-dlp "https://www.eastboys.com/tour/<series>/<id>/example"
 ```
 

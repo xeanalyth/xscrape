@@ -21,11 +21,10 @@ player manifest endpoint.
 Install `porndoe.yml` and `porndoe_scraper.py` in the same Stash scrapers
 directory, or make the script path absolute in the YAML.
 
-For yt-dlp, link the plugin package into a plugin directory:
+Install the extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/porndoe
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/porndoe/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 ## URL forms

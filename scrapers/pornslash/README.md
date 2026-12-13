@@ -23,9 +23,10 @@ Performers work from `/pornstar/<slug>` and by name.
 
 ## yt-dlp
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/pornslash
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornslash/yt_dlp_plugins
+./install.sh --no-stash
 yt-dlp "https://www.pornslash.com/watch/<id>"
 ```
 

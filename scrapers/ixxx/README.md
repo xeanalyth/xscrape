@@ -15,8 +15,8 @@ ixxx/
 
 Do not copy the tests or `__pycache__` into the Stash scraper directory.  Copy
 `ixxx.yml`, `ixxx_scraper.py` and `manifest` together, or point the script path
-in the YAML at an absolute path.  For yt-dlp, link the whole
-`yt_dlp_plugins` directory into `~/.config/yt-dlp/plugins/ixxx/`.
+in the YAML at an absolute path.  For yt-dlp, install the extractor with
+`./install.sh --no-stash` from the repository root.
 
 ## Stash actions
 
@@ -132,10 +132,10 @@ is missing from that interpreter.
   Angel Young and Angel Wicky with `/pornstar/<slug>` URLs.
 * On 2026-12-02, `performer`, `search` and legacy `scene` requests returned the
   age gate error above, as expected.
-* The yt-dlp plugin was loaded through a real
-  `~/.config/yt-dlp/plugins/ixxx/yt_dlp_plugins` symlink.  On 2026-12-08 an
-  outbound link resolved through the plugin to an FapHouse/FHChannel source
-  (`fhgte.com` redirect) and produced title, duration and formats.  On
+* The yt-dlp plugin was loaded from the standard yt-dlp plugin directory.  On
+  2026-12-08, an outbound link resolved through the plugin to an
+  FapHouse/FHChannel source (`fhgte.com` redirect) and produced title, duration
+  and formats.  On
   2026-12-02 the same outbound decode proved the plugin was what performed the
   work: with `YTDLP_NO_PLUGINS=1` the URL still failed at
   `https://myapi.agego.com/noJS`.

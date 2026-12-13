@@ -41,11 +41,11 @@ python3 someporn_scraper.py batch urls.txt --out scenes.jsonl
 
 ## yt-dlp
 
-The plugin lives in `yt_dlp_plugins/extractor/someporn.py`. Install it with:
+The plugin lives in `yt_dlp_plugins/extractor/someporn.py`. Install the
+extractor with the repository installer:
 
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/someporn
-ln -s "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/someporn/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 The video source is an HLS playlist

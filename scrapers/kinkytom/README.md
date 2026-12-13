@@ -27,10 +27,10 @@ Model pages expose a profile image, biography and aliases.
 
 ## Install the yt-dlp plugin
 
+Install the extractor with the repository installer:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/kinkytom
-ln -sfn "$PWD/yt_dlp_plugins" \
-  ~/.config/yt-dlp/plugins/kinkytom/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then:

@@ -26,9 +26,10 @@ actions are not provided.
 
 ## yt-dlp
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/wapbold
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/wapbold/yt_dlp_plugins
+./install.sh --no-stash
 yt-dlp "https://wapbold.net/download-sex-videos/..."
 ```
 

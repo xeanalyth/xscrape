@@ -28,9 +28,10 @@ description, duration, upload date, actors, tags and the direct CDN
 
 ## Install the yt-dlp plugin
 
+Install the extractor with the repository installer:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/pornbaker
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/pornbaker/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then:

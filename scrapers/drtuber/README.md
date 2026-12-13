@@ -68,10 +68,12 @@ python3 drtuber_scraper.py performers 'Abella Danger'
 python3 drtuber_scraper.py batch urls.txt --out scenes.jsonl
 ```
 
-The yt-dlp plugin can be exercised from the repository root with:
+The yt-dlp plugin can be exercised after installing it with the repository
+installer:
 
 ```bash
-yt-dlp --plugin-dirs . -F '<scene url>'
+./install.sh --no-stash
+yt-dlp -F '<scene url>'
 ```
 
 ## Tests

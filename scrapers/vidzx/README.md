@@ -52,9 +52,11 @@ thumbnails as a playlist and returns no formats. The bundled extractor uses the
 `VideoObject.contentUrl` direct MP4 instead. Embed URLs
 (`/embed/<slug>`) are resolved through the page's canonical watch URL.
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-yt-dlp --plugin-dirs ~/xscrape \
-  'https://vidzx.org/video/<id>/<slug>/'
+./install.sh --no-stash
+yt-dlp 'https://vidzx.org/video/<id>/<slug>/'
 ```
 
 Proxy support follows the environment: `VIDZX_PROXY` overrides the standard

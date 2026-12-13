@@ -23,10 +23,10 @@ scraper directory.  Actions:
 
 ## yt-dlp
 
+Install the extractor with the repository installer:
+
 ```sh
-mkdir -p ~/.config/yt-dlp/plugins/pornmegaload
-ln -s "$PWD/yt_dlp_plugins" \
-  ~/.config/yt-dlp/plugins/pornmegaload/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 The extractor returns the free trailers published on the tour page.

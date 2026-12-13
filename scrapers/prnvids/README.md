@@ -31,10 +31,10 @@ PRNVIDS exposes an actor taxonomy at `/actor/<slug>/`. The package supports
 
 ## Install the yt-dlp plugin
 
+Install the extractor with the repository installer:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/prnvids
-ln -sfn "$PWD/yt_dlp_plugins" \
-  ~/.config/yt-dlp/plugins/prnvids/yt_dlp_plugins
+./install.sh --no-stash
 ```
 
 Then:

@@ -23,9 +23,10 @@ has no performer catalogue, so performer actions are not provided.
 
 ## yt-dlp
 
+Install the extractor with the repository installer, then download:
+
 ```bash
-mkdir -p ~/.config/yt-dlp/plugins/xredwap
-ln -sfn "$PWD/yt_dlp_plugins" ~/.config/yt-dlp/plugins/xredwap/yt_dlp_plugins
+./install.sh --no-stash
 yt-dlp "https://xredwap.com/xvid/video/<id>/<slug>"
 ```
 

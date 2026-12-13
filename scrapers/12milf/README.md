@@ -52,12 +52,11 @@ URL and, when the actors taxonomy provides one, details/image.
 
 ## yt-dlp
 
-Put `12milf/` on `PYTHONPATH` (or copy `yt_dlp_plugins/` next to your yt-dlp
-plugins) and run:
+Install the extractor with the repository installer, then run:
 
 ```sh
-PYTHONPATH=/path/to/12milf yt-dlp --simulate --dump-json \
-  'https://www.12milf.com/<slug>/'
+./install.sh --no-stash
+yt-dlp --simulate --dump-json 'https://www.12milf.com/<slug>/'
 ```
 
 The extractor supports www/non-www and language-prefixed scene URLs. It sets
