@@ -59,6 +59,7 @@ EMPTY_DESCRIPTION_RE = re.compile(
     r"(?i)^\s*(?:no\s+description(?:\s+(?:provided|available))?|n/?a|none|"
     r"-)\s*\.?\s*$")
 DESCRIPTION_LABEL_RE = re.compile(r"(?i)^\s*(?:description|beschreibung)\s*:?\s*")
+PLACEHOLDER_AVATAR_RE = re.compile(r"(?i)/assets/img/avatar_[a-z]+\.png(?:$|\?)")
 
 
 class ScraperError(RuntimeError):
@@ -447,6 +448,8 @@ def parse_performer(html_text: str, url: str) -> Dict[str, Any]:
         image = _attr(_match(r"(<img\b[^>]*>)", block or "") or "", "src")
     if image:
         image = urllib.parse.urljoin(canonical, image)
+        if PLACEHOLDER_AVATAR_RE.search(image):
+            image = None
 
     fragment = {"name": name, "url": canonical, "image": image}
     return {key: value for key, value in fragment.items()

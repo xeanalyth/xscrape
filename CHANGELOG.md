@@ -11,7 +11,9 @@ changes are not listed here; see the commit history for those.
   read from schema.org JSON-LD and falls back to the page's
   `video-detail-description` paragraph when the JSON-LD omits it, so scenes
   whose markup only carries the paragraph no longer scrape with empty details.
-  The `No description provided` placeholder is treated as no description.
+  The `No description provided` placeholder is treated as no description, and
+  profile pages that serve the site's generic `avatar_male.png` placeholder no
+  longer return it as the performer image.
 - **Tube BDSM destination metadata.** The `/out/` token is now decoded and the
   destination page is parsed for title, description, date, duration, image,
   performers, tags and studio, instead of trusting the first Tube BDSM search

@@ -77,6 +77,16 @@ def test_parse_performer():
     assert performer["image"].endswith("/pornstars/3214985.jpg")
 
 
+def test_parse_performer_drops_placeholder_avatar():
+    html = (
+        '<div class="ph-title"><h1>Annabelle Lee</h1></div>'
+        '<img class="ph-avatar" src="/assets/img/avatar_male.png">')
+    performer = tf.parse_performer(
+        html, "https://www.tnaflix.com/profile/annabelle-lee-1639")
+    assert performer["name"] == "Annabelle Lee"
+    assert "image" not in performer
+
+
 def test_clean_title():
     assert tf.clean_title(
         "Petite anal babe - Tnaflix.com - XXX Videos [1080p].mp4"
