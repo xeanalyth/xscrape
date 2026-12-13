@@ -121,6 +121,8 @@ search_query = "Mature Wife's Tight Pussy Clenches The Deal"
 
 [packages.whynotbi]
 scene_url = "https://www.whynotbi.com/scene/4360917/let-s-talk-about-ass"
+performer_url = "https://www.whynotbi.com/model/56435/wolf-hudson"
+performer_name = "Summer Hart"
 search_query = "Let's Talk About Ass"
 
 [packages.bigvideo]
@@ -166,6 +168,26 @@ scene_url = "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-mel
 scene_url = "https://www.bdsmhole.com/video/sisters-in-sexual-slavehood/"
 performer_url = "https://www.bdsmhole.com/pornstar/lorelei-lee/"
 
+[packages.babestube]
+scene_url = "https://www.babestube.com/videos/290068/asian-cutie-met-on-sex-dater/"
+performer_url = "https://www.babestube.com/models/alexa-tomas/"
+
+[packages.porngem]
+scene_url = "https://www.porngem.com/videos/busty-teen-sucking-cock-345190/"
+performer_url = "https://www.porngem.com/pornstars/ava-devine/"
+
+[packages.porntrex]
+scene_url = "https://www.porntrex.com/video/3287331/valeria-luxury-married-hot-milf-cheating-husband-she-got-cum-all"
+performer_url = "https://www.porntrex.com/models/bianca-mendoza/"
+
+[packages.ratxxx]
+scene_url = "https://www.rat.xxx/videos/52557/this-recording-of-indian-couple-fucking-spreads-online/"
+performer_url = "https://www.rat.xxx/models/angela-white/"
+
+[packages.trahkino]
+scene_url = "https://trahkino.cc/video/340598/"
+performer_url = "https://trahkino.cc/models/bruno-dickemz/"
+
 # These KVS sites expose no free stream for the family extractor; Stash-only.
 [packages.3movs]
 skip_ytdlp = true
@@ -207,6 +229,11 @@ performer_url = "https://pornone.com/abella-danger-porn-videos-5686/"
 
 [packages.pornslash]
 scene_url = "https://www.pornslash.com/watch/P1xNo765gwa"
+
+[packages.manyvids]
+# The previous target (500357) was deleted and returns HTTP 410.
+scene_url = "https://www.manyvids.com/Video/7878240/see-throug-set/"
+search_query = "see throug set"
 
 [packages.myvidster]
 # Bookmark whose own extractor resolves an HLS source. The previous target
@@ -289,7 +316,7 @@ scene_url = "https://xredwap.com/xvid/video/.akedvm702f/lesbian_2"
 known_issue_stash = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
 known_issue_ytdlp = "xRedWap proxy CONNECT 503 and direct timeout; egress unavailable"
 
-[packages.yousexme]
+[packages.yousex]
 scene_url = "https://yousex.me/id-92804131/real-cheating-friends-fuck-my-wife-in-the-ass/"
 
 [packages.zenporn]

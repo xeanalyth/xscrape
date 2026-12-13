@@ -195,6 +195,31 @@ def test_token_cache_persists_and_refreshes(tmp_path, monkeypatch):
     assert aylo_api.all_domains() == ["brazzers", "mofos"]
 
 
+def test_scene_search_orders_by_word_coverage(monkeypatch):
+    monkeypatch.setattr(aylo_api, "all_domains", lambda: ["brazzers"])
+    monkeypatch.setattr(
+        aylo_api, "_create_headers_for", lambda *args, **kwargs: {"Instance": "x"})
+    monkeypatch.setattr(aylo_api, "full_size", lambda url, **kwargs: url)
+    short = scene_api()
+    short.update({"id": 1, "title": "A Scene Title"})
+    long = scene_api()
+    long.update({
+        "id": 2,
+        "title": "A Scene Title With Extra Words",
+        "code": "12346",
+    })
+    monkeypatch.setattr(
+        aylo_api, "_api_request", lambda *args, **kwargs: [long, short])
+
+    results = aylo_api.scene_search(
+        "scene title", search_domains=["brazzers"], site_key="brazzers")
+
+    assert [result["title"] for result in results] == [
+        "A Scene Title",
+        "A Scene Title With Extra Words",
+    ]
+
+
 def test_fragment_urls_ignore_unrelated_hosts(monkeypatch):
     monkeypatch.setattr(aylo_api, "all_domains", lambda: ["brazzers"])
     fragment = {

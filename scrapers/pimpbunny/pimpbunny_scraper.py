@@ -1117,9 +1117,46 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
     return parse_performer(http_text(url), url)
 
 
+def _astro_performer_list(
+        markup: str, limit: Optional[int]) -> List[Dict[str, str]]:
+    """Parse the scoped Astro model cards in a search page's Models section."""
+    start = markup.find("Models search:")
+    if start == -1:
+        return []
+    end = markup.find("</section>", start)
+    section = markup[start:end if end != -1 else len(markup)]
+    performers: List[Dict[str, str]] = []
+    for link in re.finditer(
+            r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', section, re.S | re.I):
+        href = html.unescape(link.group(1)).strip()
+        if "onlyfans-creators/" not in href and "/models/" not in href:
+            continue
+        inner = link.group(2)
+        title = None
+        title_match = re.search(r'\btitle="([^"]+)"', inner, re.I)
+        if title_match:
+            title = _clean_text(title_match.group(1))
+        if not title:
+            image_tag = re.search(r"<img\b[^>]*>", inner, re.I)
+            if image_tag:
+                title = _clean_text(_attr(image_tag.group(0), "alt"))
+        if not title:
+            continue
+        performers.append({
+            "name": title,
+            "url": _absolute_url(href, BASE + "/") or "",
+        })
+        if limit and len(performers) >= limit:
+            break
+    return _dedupe_dicts(performers, "url")
+
+
 def parse_performer_list(
         markup: str, limit: Optional[int] = None) -> List[Dict[str, str]]:
     """Parse model cards from a search result page."""
+    astro = _astro_performer_list(markup, limit)
+    if astro:
+        return astro
     performers: List[Dict[str, str]] = []
     for card in _cards(markup, "b6m-model"):
         link = re.search(

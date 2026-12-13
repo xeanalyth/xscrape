@@ -11,9 +11,9 @@ metadata:
   - pimpbunny.com/videos/
 # First 8 characters of SHA-256(pimpbunny.yml + pimpbunny_scraper.py), so
 # changes to the shared script also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: ff1e54721c48e09f6261b54909dd98d75dab7eadb925c857892f02311aeceea0
+version: "20261213.100529"
+date: "2026-12-13 10:05:29"
+content_hash: 40ab63eed4b3c8069e48787acd66f0606d2c7470fffdb9dadfac4fbac45b08be
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

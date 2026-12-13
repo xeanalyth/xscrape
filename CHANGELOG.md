@@ -5,6 +5,15 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **UPDATED SCRAPER: PimpBunny.** `performerByName` reads the site's current
+  Astro scoped model cards, so searches such as "Aria Taylor" return the model
+  again instead of an empty list. The legacy card markup is still supported.
+- **UPDATED SCRAPER: Aylo network (BangBros, Brazzers, Czech Hunter, Gay Wire,
+  LetsDoeIt, Mofos, MyPervyFamily, Reality Kings, SexyHub, Stiefmutter,
+  TouchMyWife, Why Not Bi and the other Aylo titles).** Performer name search
+  no longer fails when the API returns a null `aliases` field, and scene name
+  search orders candidates by word coverage (the shared title scorer) rather
+  than raw similarity, matching the RedTube-family behaviour.
 - **UPDATED SCRAPER: KVS.** The single sixteen-site `kvs` package is now a
   shared `_xscrape_kvs` runtime plus one package per site: 3Movs, Analdin,
   AveXXX, BabesTube, BDSMhole, HDTube, PornGem, Pornicom, PornTrex, RAT.XXX,

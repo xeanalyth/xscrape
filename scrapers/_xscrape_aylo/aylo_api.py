@@ -24,6 +24,12 @@ from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional
 from urllib.parse import urlparse
 
 import aylo_http as _http
+try:
+    from xscrape_common.titles import title_match_score
+except ImportError:  # direct aylo_api imports in package tests
+    def title_match_score(candidate: Any, wanted: Any) -> float:
+        return _matcher(str(wanted or ""), str(candidate or ""))
+
 from aylo_util import (
     clean_details,
     dig,
@@ -353,7 +359,7 @@ def to_scraped_performer(
     }
 
     aliases = ", ".join(
-        alias for alias in performer_from_api.get("aliases", [])
+        alias for alias in performer_from_api.get("aliases") or []
         if alias.lower() != performer["name"].lower()
     )
     if aliases:
@@ -857,7 +863,10 @@ def scene_search(
     _http.info("search finished, found {} candidates".format(len(results)))
     return sorted(
         results,
-        key=lambda candidate: _matcher(query, candidate.get("title", "")),
+        key=lambda candidate: (
+            title_match_score(candidate.get("title", ""), query),
+            _matcher(query, candidate.get("title", "")),
+        ),
         reverse=True,
     )
 

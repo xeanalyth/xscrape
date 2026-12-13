@@ -14,6 +14,8 @@ SEARCH_HTML = (FIXTURES / "search.html").read_text(encoding="utf-8")
 PERFORMER_HTML = (FIXTURES / "performer.html").read_text(encoding="utf-8")
 PERFORMER_SEARCH_HTML = (
     FIXTURES / "performer_search.html").read_text(encoding="utf-8")
+ASTRO_SEARCH_HTML = (
+    FIXTURES / "astro_search.html").read_text(encoding="utf-8")
 EMBED_HTML = (FIXTURES / "embed.html").read_text(encoding="utf-8")
 CHALLENGE_HTML = (FIXTURES / "challenge.html").read_text(encoding="utf-8")
 
@@ -148,6 +150,18 @@ def test_parse_performer_list():
         "name": "Aria Taylor",
         "url": PERFORMER_URL,
     }]
+
+
+def test_parse_performer_list_reads_scoped_astro_models_section():
+    entries = pimpbunny.parse_performer_list(ASTRO_SEARCH_HTML)
+
+    assert entries == [
+        {"name": "Aria Taylor", "url": PERFORMER_URL},
+        {
+            "name": "Ava Addams",
+            "url": "https://pimpbunny.com/onlyfans-creators/ava-addams-leaked/",
+        },
+    ]
 
 
 def test_scene_url_helpers():
