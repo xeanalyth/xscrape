@@ -1,0 +1,42 @@
+name: "XS: HotNtubes"
+
+# Hotntubes serves scene pages at /to/<id>-<slug>.html; its own cards link to
+# /too/<id>-<slug>, which redirects to the canonical /to/ URL. Search is the
+# /top/<query> listing that the site's /search.php form redirects to. There are
+# no performer, studio or group pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - hotntubes.com/to/
+      - hotntubes.com/too/
+    script:
+      - python3
+      - hotntubes_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - hotntubes_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hotntubes_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hotntubes_scraper.py
+    - --stash
+    - sceneByFragment

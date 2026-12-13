@@ -312,6 +312,9 @@ known_issue_ytdlp = "Direct requests get Cloudflare 403; the 120s FlareSolverr r
 scene_url = "https://www.loyalfans.com/cosplaycougar/video/forget-diamonds-1850281518583"
 performer_url = "https://www.loyalfans.com/cosplaycougar"
 
+[packages.HotNtubes]
+scene_url = "https://hotntubes.com/to/2918272-so_slutty_so_perfect_so_helpless.html"
+
 # Local-only package: Stash script scraper and yt-dlp extractor, not in the
 # published release set.
 [packages.iPornTV]

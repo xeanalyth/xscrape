@@ -1,0 +1,18 @@
+id: HotNtubes
+name: HotNtubes
+metadata:
+  description: Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4).
+  scene_urls:
+  - hotntubes.com/to/
+  - hotntubes.com/too/
+version: "20261213.071136"
+date: "2026-12-13 07:11:36"
+content_hash: c8a391bf95cab89eec877986cb1ecd8e5c4fd66506b3dbeaf24e3803661ee2b7
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: ""
+files:
+- hotntubes.yml
+- hotntubes_scraper.py

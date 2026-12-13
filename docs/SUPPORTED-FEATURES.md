@@ -35,6 +35,7 @@ Generated from the packages and manifests in this repository.
 | Gay Wire | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API. |
 | GayHDPorno | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata). |
 | Hot Guys Fuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search). |
+| HotNtubes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4). |
 | HQPorner | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for hqporner.com (HTML pages and partner players). |
 | IAFD | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Group, scene and performer metadata for iafd.com. |
 | IcePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |

@@ -5,6 +5,11 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **New Hotntubes scraper.** Scenes from `hotntubes.com/to/<id>-<slug>.html`
+  now scrape their title, artwork and tag links, with title search through the
+  site's `/top/<query>` listing. A local yt-dlp extractor handles the direct
+  MP4 (the advertised HLS manifest answered HTTP 403). The site exposes no
+  performers, studio, description, date or duration.
 - **Sleazyneasy name search.** The site's `/search/` path sits behind a
   Cloudflare challenge, so every title lookup returned HTTP 403. Search now
   uses the site's unblocked listing endpoint (`latest-updates/?q=…`) and reads
