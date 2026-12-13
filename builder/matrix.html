@@ -11,22 +11,27 @@
 --bg:#0d1117;--line:#30363d;--strip:#151b23;--accent:#4493f8;
 --tip-bg:#e6edf3;--tip-fg:#0d1117}}
 *{box-sizing:border-box}
+html{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);
+height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
 font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.navbar{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
-padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.navbar{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;
+gap:1.5rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
 .navbar a{font-weight:600}
-.wrap{max-width:1500px;margin:0 auto;padding:1.25rem}
+.wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+width:100%;max-width:1500px;margin:0 auto;padding:1.25rem}
+header{flex:0 0 auto}
 header h1{margin:0 0 .35rem;font-size:1.6rem}
 header p{margin:0 0 1rem;color:var(--muted)}
 #search{width:100%;padding:.65rem .8rem;font-size:1rem;border:1px solid
 var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
 #count{margin:.5rem 0 0;color:var(--muted);font-size:.9rem}
-.table-scroll{overflow-x:auto;margin-top:1rem;border:1px solid var(--line);
-border-radius:8px}
+.table-scroll{flex:1 1 auto;min-height:0;overflow:auto;margin-top:1rem;
+border:1px solid var(--line);border-radius:8px;scrollbar-gutter:stable}
 table{width:100%;border-collapse:collapse;font-size:.93rem}
-thead{position:sticky;top:0;background:var(--bg);z-index:2}
+thead{position:sticky;top:0;background:var(--bg);z-index:2;
+box-shadow:0 1px 0 var(--line)}
 th,td{padding:.5rem .65rem;border-bottom:1px solid var(--line);
 text-align:left;vertical-align:top}
 th{white-space:nowrap;font-size:.82rem;text-transform:uppercase;
@@ -52,7 +57,7 @@ font-size:.82rem;font-weight:400}
 #top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:2.6rem;
 height:2.6rem;border:0;border-radius:50%;font-size:1.2rem;cursor:pointer;
 background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-footer{margin:1.5rem 0;color:var(--muted);font-size:.85rem}
+footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 @media(max-width:760px){.wrap{padding:.75rem}td.sites{max-width:12rem}}
 </style>
 </head>
@@ -88,9 +93,12 @@ footer{margin:1.5rem 0;color:var(--muted);font-size:.85rem}
   reflects the 2026-12-13 head/middle/tail audit; ? means not assessed.</p>
 </footer>
 </main>
-<button id="top-btn" title="Back to top"
-  onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+<button id="top-btn" title="Back to top">↑</button>
 <script>const searchInput = document.getElementById('search');
+const tableScroll = document.querySelector('.table-scroll');
+document.getElementById('top-btn').addEventListener('click', () => {
+  tableScroll.scrollTo({top: 0, behavior: 'smooth'});
+});
 const table = document.getElementById('scraper-list');
 const count = document.getElementById('count');
 const TYPES = {

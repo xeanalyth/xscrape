@@ -5,6 +5,9 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **The scrapers list keeps its heading fixed.** The title, description, search
+  box and result count stay in place while the matrix scrolls in its own pane,
+  with the column header sticky and the back-to-top button scrolling that pane.
 - **Published searchable feature matrix.** The generated supported-features
   matrix now groups capabilities the way the community scraper list does:
   sites, scene, gallery, images, groups and performer actions (URL, name,
