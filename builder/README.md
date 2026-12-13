@@ -13,7 +13,7 @@ Both checks run in the Test workflow and fail on drift:
 # Version, date and content_hash must match the listed files
 python3 builder/build_release.py --check
 
-# docs/SUPPORTED-FEATURES.md and docs/scrapers.json must match the tree
+# docs/SUPPORTED-FEATURES.md and builder/scrapers.json must match the tree
 python3 builder/build_feature_matrix.py --check
 ```
 
@@ -24,9 +24,9 @@ action or a yt-dlp extractor:
 python3 builder/build_feature_matrix.py
 ```
 
-`builder/matrix.html` is a static page that loads `scrapers.json`; it only
-changes when the page itself changes. The data file is what a release
-regenerates.
+`builder/matrix.html` is a static page that loads the generated
+`builder/scrapers.json`; the page only changes when the page itself changes,
+while a release regenerates the data file.
 
 Build the Pages artifact locally:
 
