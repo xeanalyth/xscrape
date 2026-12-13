@@ -58,6 +58,11 @@ record it in `CHANGELOG.md`; do not commit the raw backlog.
 
 ### Changelog conventions
 
+Always add a `CHANGELOG.md` entry for completed work that has user-facing
+consequences: a new or changed scraper, a change to installed files, an
+installer or release behaviour change, or anything that alters what users get
+from a package. Purely internal refactors, tests and comments need no entry.
+
 Label each `CHANGELOG.md` entry by what it does to a scraper so new work is
 easy to spot in a release:
 
