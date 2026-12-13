@@ -52,3 +52,22 @@ def test_clean_title():
 def test_pick_best():
     items = [{"title": "Won a blowjob 2"}, {"title": "Won a blowjob"}]
     assert rt.pick_best(items, "Won a blowjob") is items[1]
+
+
+def test_pick_best_matches_partial_and_reordered_titles():
+    items = [
+        {"title": "I surprise my little stepsister with my shirt on"},
+        {"title": "Stepbrother's Shower Surprise: Bellatrix Taboo Encounter"},
+    ]
+    wanted = items[1]
+    assert rt.pick_best(items, "stepbrother shower surprise") is wanted
+    assert rt.pick_best(items, "shower surprise bellatrix") is wanted
+    assert rt.pick_best(items, "bellatrix taboo encounter") is wanted
+
+
+def test_pick_best_rejects_unrelated_results():
+    items = [
+        {"title": "Cumming inside my wife's hot friend, every day"},
+        {"title": "Son's Best Friend Cums Inside Busty Mom"},
+    ]
+    assert rt.pick_best(items, "bellatrix taboo encounter") is None

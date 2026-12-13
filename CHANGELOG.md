@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **RedTube partial-title matching.** Title lookups used to fall back to the
+  first search result whenever no title matched exactly or as a prefix, so a
+  middle-of-title or reordered query (for example `bellatrix taboo encounter`)
+  could return a completely unrelated scene. Results are now scored by the
+  share of the wanted words they contain, and a lookup returns no scene
+  instead of a wrong one when nothing matches confidently.
 - **Faplane yt-dlp metadata.** A local extractor now handles
   `faplane.com/video/<id>/<slug>` and reads the public video API for the real
   title, duration, upload date and poster; yt-dlp previously fell through to the
