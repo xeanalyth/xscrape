@@ -77,6 +77,7 @@ Generated from the packages and manifests in this repository.
 | XS: Rocco Siffredi Films | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for roccosiffredifilms.com (Next.js RSC and JSON-LD). |
 | XS: Rule34Video | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr. |
 | XS: Sexy Hub | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Local Stash scraper for Sexy Hub network sites using the AyloAPI helper. There |
+| XS: Shared Library | — | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | XS: Some.Porn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for some.porn (JSON-LD, HTML and site search). |
 | XS: StepRoleplay | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for steproleplay.com (VideoObject JSON-LD). |
 | XS: Stiefmutter | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for stiefmutter.com (Aylo/YouPorn watch pages, player mediaDefinitions and site search). Stash: optional curl_cffi impersonation fallback. |
@@ -102,7 +103,6 @@ Generated from the packages and manifests in this repository.
 | XS: XNXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based). |
 | XS: xRedWap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | — | — | — | Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN). |
 | XS: xscrape Aylo | — | — | — | — | — | — | — | — | — | — | Shared Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions. |
-| XS: xscrape shared | — | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | XS: XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XS: XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | — | ✓ | ✓ | Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index). |
 | XS: YouJizz | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | — | — | — | Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs. |
