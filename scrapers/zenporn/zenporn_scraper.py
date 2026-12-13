@@ -336,6 +336,65 @@ def _anchor_links(markup: str, prefix: str) -> List[str]:
     return _dedupe(values)
 
 
+_ACTOR_SPLIT_RE = re.compile(r"\s*(?:,|&|\band\b|\+)\s*", re.I)
+_TITLE_PERFORMER_RE = re.compile(
+    r"(?i)\b(?:with|starring|featuring|ft\.?)\s+(.+)")
+_NAME_WORD_RE = re.compile(r"^[A-Z][\w'\u2019.-]*$")
+
+
+def _actor_names(value: Any) -> List[str]:
+    """Normalise the JSON-LD ``actors`` field.
+
+    ZenPorn serialises it as a JSON *string* (often the literal ``"[]"``), so
+    iterating it directly yields ``"["`` and ``"]"``. Decode the string first
+    and drop empty entries.
+    """
+    if value is None:
+        return []
+    if isinstance(value, str):
+        text = value.strip()
+        if not text or text in ("[]", "{}"):
+            return []
+        if text[0] in "[{":
+            try:
+                value = json.loads(text)
+            except (ValueError, TypeError):
+                return []
+        else:
+            value = _ACTOR_SPLIT_RE.split(text)
+    if isinstance(value, dict):
+        value = [value]
+    if not isinstance(value, list):
+        value = [value]
+    names = []
+    for item in value:
+        if isinstance(item, dict):
+            item = item.get("name")
+        if isinstance(item, str):
+            name = _clean_text(item).strip("[]{}` ")
+            if name:
+                names.append(name)
+    return _dedupe(names)
+
+
+def performers_from_title(title: str) -> List[str]:
+    """Recover names from ``... with <Name>`` when the page lists none."""
+    match = _TITLE_PERFORMER_RE.search(title or "")
+    if not match:
+        return []
+    tail = re.split(
+        r"\s+[-\u2013\u2014|/]\s+|\s*[\(\[\{]", match.group(1), maxsplit=1)[0]
+    tail = re.sub(r"(?i)\b(?:porn\s*stars?|xxx|uhd|hd|4k)\b", " ", tail)
+    names = []
+    for candidate in _ACTOR_SPLIT_RE.split(tail):
+        candidate = _clean_text(candidate).strip(" .-")
+        words = candidate.split()
+        if (1 <= len(words) <= 4
+                and all(_NAME_WORD_RE.match(word) for word in words)):
+            names.append(candidate)
+    return _dedupe(names)
+
+
 def clean_title(value: str) -> str:
     text = EXTENSION_RE.sub("", (value or "").strip())
     text = re.sub(
@@ -391,22 +450,12 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
         raise ScraperError("Video has no title")
 
     block = _info_block(markup)
-    performers = [
-        {"name": name}
-        for name in _anchor_links(block, "/pornstar/")
-    ]
-    if not performers:
-        for actor in video.get("actors") or []:
-            if isinstance(actor, dict):
-                name = _clean_text(actor.get("name")).strip("` ")
-            else:
-                name = _clean_text(actor).strip("` ")
-            if name:
-                performers.append({"name": name})
-        performers = [
-            {"name": name} for name in _dedupe(
-                item["name"] for item in performers)
-        ]
+    performer_names = _anchor_links(block, "/pornstar/")
+    if not performer_names:
+        performer_names = _actor_names(video.get("actors"))
+    if not performer_names:
+        performer_names = performers_from_title(title)
+    performers = [{"name": name} for name in _dedupe(performer_names)]
 
     tags = [{"name": name} for name in _anchor_links(block, "/search/")]
     studio_name = _clean_text(

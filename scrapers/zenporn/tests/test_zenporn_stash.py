@@ -117,6 +117,59 @@ def test_clean_title_strips_site_and_resolution():
         "Riley Reid Scene")
 
 
+NO_ACTOR_HTML = """
+<html><head>
+<link rel="canonical" href="https://zenporn.com/video/1834381/tickle/">
+<script type="application/ld+json">
+{"@context":"http://schema.org","@type":"VideoObject",
+ "name":"Tickle torture and feet tickle abused with Cathy Crown - Belgium porn star",
+ "description":"Watch free porn Tickle torture",
+ "thumbnailUrl":"https://tn.zenporn.com/t.webp",
+ "uploadDate":"2021-08-01T06:35:39+00:00",
+ "duration":"PT00H08M48S",
+ "actors":"[]",
+ "embedUrl":"https://videohclips.com/embed/5181304/?promo=33921"}
+</script></head><body>
+<h1 class="video__title">Tickle torture and feet tickle abused with Cathy Crown - Belgium porn star</h1>
+<div class="video__info">
+  <div class="video__row">Added from
+    <a id="source" href="/videos/rated/hclips/"> HClips </a></div>
+  <div class="video__row video__row--tag">
+    <a href="/search/amateur/" class="tag-inline">amateur</a>
+  </div>
+</div>
+<div class="video__side"></div>
+</body></html>
+"""
+
+
+def test_parse_scene_handles_empty_string_actors():
+    scene = zp.parse_scene(
+        NO_ACTOR_HTML, "https://zenporn.com/video/1834381/tickle/")
+    assert scene["performers"] == [{"name": "Cathy Crown"}]
+    assert scene["studio"] == {"name": "HClips"}
+
+
+def test_actor_names_decodes_json_string():
+    assert zp._actor_names('["Cathy Crown","Jane Doe"]') == [
+        "Cathy Crown", "Jane Doe"]
+
+
+def test_actor_names_ignores_empty_json_string():
+    assert zp._actor_names("[]") == []
+
+
+def test_performers_from_title_is_conservative():
+    assert zp.performers_from_title(
+        "Tickle torture with Cathy Crown - Belgium porn star") == [
+        "Cathy Crown"]
+    assert zp.performers_from_title(
+        "Brooke wants Sean to teach her a lesson with his huge cock") == []
+    assert zp.performers_from_title(
+        "Scene starring Ada Lovelace and Grace Hopper") == [
+        "Ada Lovelace", "Grace Hopper"]
+
+
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

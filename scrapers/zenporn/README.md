@@ -22,7 +22,11 @@ aggregator.
 - `performerByURL`, `performerByName`, `performerByFragment` — `/pornstar/<slug>/` pages.
 
 Scene fields include title, date, duration, image, details, source studio,
-performers and tags.
+performers and tags. Performers come from the page's `/pornstar/` links, then
+from JSON-LD `actors` (including the JSON-encoded string form), and finally
+from a conservative `with <Name>` / `starring <Name>` clause in the title.
+A bare `"actors":"[]"` is treated as no performers rather than two bracket
+characters.
 
 ## yt-dlp
 
