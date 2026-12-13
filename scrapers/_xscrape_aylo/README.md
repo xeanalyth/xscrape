@@ -2,7 +2,8 @@
 
 Shared runtime for the xscrape Stash packages that scrape Aylo-network sites
 through the Aylo catalogue API. Site packages carry only their YAML and a thin
-entry point; URL rewriting, studio-name fixes and dispatch live here.
+entry point; API access, token handling, URL rewriting, studio-name fixes and
+dispatch live here.
 
 Supported sites:
 
@@ -22,7 +23,10 @@ Supported sites:
 ```text
 _xscrape_aylo/
   xscrape_aylo.py    shared dispatch and Stash protocol handling
+  aylo_api.py        catalogue client, token cache, API parsing and search
+  aylo_http.py       proxy-aware requests, logging and Stash GraphQL calls
   aylo_sites.py      per-site domains, URL preparation and post-processing
+  aylo_util.py       dependency-free helpers (dig, slugify, query cleanup)
 ```
 
 A site package imports the family from its sibling directory:
@@ -38,15 +42,37 @@ Every entry point accepts the standard explicit Stash form
 
 ## Dependencies
 
-The family uses the community `AyloAPI` helper for instance-token discovery
-and API parsing, and `py_common` for logging and Stash types. Local packages
-are not given the community helper directory on `sys.path`, so the runtime
-adds it explicitly (looking for `community/AyloAPI` next to the installed
-`xscrape` directory).
+The family is self-contained. It does not import the community `AyloAPI`
+helper, does not need the community scrapers directory on `sys.path`, and does
+not use `py_common`. The only third-party runtime dependency is `requests`,
+which the xscrape installer already provides. When `curl_cffi` is available it
+is used to retry a blocked homepage or API request with browser
+impersonation.
 
-`AyloAPI` caches per-domain instance tokens in
-`community/AyloAPI/aylo_tokens.json`. A stale or rejected token is refreshed
-from the site homepage when possible.
+Per-domain instance tokens are cached in `.state/aylo_tokens.json` beside these
+modules and refreshed from the site homepage when they are stale. The cache is
+merged under a file lock, written atomically with `0600` permissions, and its
+location can be changed with `XSCRAPE_AYLO_TOKEN_FILE`.
+
+## Settings
+
+All settings are environment variables; no `config.ini` is needed.
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `AYLO_USER_AGENT` | a current desktop Chrome UA | User agent for API and page requests |
+| `AYLO_TIMEOUT` | `15` | Per-request timeout in seconds |
+| `AYLO_MINIMUM_SIMILARITY` | `0.75` | Minimum search match ratio for URL-less fragments |
+| `AYLO_LIMIT_IMAGE_SIZE` | `true` | Keep the resized image when the original exceeds 10 MiB |
+| `AYLO_SCRAPE_MARKERS` | `false` | Add scene markers when a fragment has a Stash scene id |
+| `AYLO_DEBUG` | `false` | Save the latest API response to `api_response.json` |
+| `XSCRAPE_AYLO_TOKEN_FILE` | `.state/aylo_tokens.json` | Token cache path |
+| `AYLO_PROXY` | — | Proxy for all Aylo requests |
+| `<SITE>_PROXY` | — | Proxy for one site, for example `BRAZZERS_PROXY` |
+
+The standard `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY` variables (upper or
+lower case) are honoured next, and `NO_PROXY` bypasses the proxy. `requests`
+handles the proxy itself, so no scraper needs to shell out to `curl`.
 
 ## URL handling
 
@@ -65,3 +91,6 @@ brands use different public routes. The site rules translate those links:
 | Reality Kings | `realitykings.com`, except Look At Her Now |
 | TouchMyWife | legacy `/en/video/` links redirect to the current id |
 | Why Not Bi | flattens the API's "WhyNotBy" parent and filters Men results |
+
+Only URLs on the site's own Aylo domains are read from a fragment, so numeric
+IDs on unrelated metadata sites are not fetched as Aylo scenes.

@@ -1,13 +1,13 @@
 id: _xscrape_aylo
 name: "XS: Aylo Network Shared Library"
 metadata:
-  description: Shared Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions.
+  description: Self-contained Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions and no community helper dependency.
   scene_urls: []
   performer_urls: []
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261211.090913"
-date: "2026-12-11 09:09:13"
-content_hash: f37e9368bb59bc82ddc221033f2da815e4f86395b517add3885fb56400a57c09
+version: "20261213.090848"
+date: "2026-12-13 09:08:48"
+content_hash: f0260f15d3df40850bf78bc398a18864f945c5621115ea714dc83d9e7fc446f4
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
@@ -15,4 +15,7 @@ requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - xscrape_aylo.py
+- aylo_api.py
+- aylo_http.py
 - aylo_sites.py
+- aylo_util.py

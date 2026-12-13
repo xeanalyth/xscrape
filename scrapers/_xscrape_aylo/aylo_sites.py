@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Site-specific rules for the xscrape Aylo family.
 
-The module intentionally avoids importing Stash, ``py_common`` or the
-community ``AyloAPI`` helper at import time.  That keeps the post-processing
-rules testable in isolation; the shared runtime in ``xscrape_aylo`` loads the
-AyloAPI helper and passes its results through these functions.
+The module intentionally avoids Stash and network imports at load time.  That
+keeps the post-processing rules testable in isolation; the shared runtime in
+``xscrape_aylo`` passes API results through these functions.
 """
 
 from __future__ import annotations
@@ -12,90 +11,21 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Optional, Tuple
+from urllib.parse import urlparse
 
-
-def dig(obj: Any, *keys: Any, default: Any = None) -> Any:
-    """Read a nested value, returning ``default`` when a key is missing."""
-    current = obj
-    for key in keys:
-        if isinstance(current, dict):
-            if key not in current:
-                return default
-            current = current[key]
-        elif isinstance(current, (list, tuple)) and isinstance(key, int):
-            if key < 0 or key >= len(current):
-                return default
-            current = current[key]
-        else:
-            return default
-    return current
-
-
-def replace_all(obj: Any, key: str, replacement: Callable[[Any], Any]) -> Any:
-    """Recursively replace every value stored under ``key``."""
-    if not isinstance(obj, dict):
-        return obj
-    result = {}
-    for item_key, value in obj.items():
-        if item_key == key:
-            if isinstance(value, list):
-                result[item_key] = [replacement(item) for item in value]
-            else:
-                result[item_key] = replacement(value)
-        elif isinstance(value, dict):
-            result[item_key] = replace_all(value, key, replacement)
-        elif isinstance(value, list):
-            result[item_key] = [replace_all(item, key, replacement)
-                                for item in value]
-        else:
-            result[item_key] = value
-    return result
-
-
-def replace_at(obj: Any, *path: str,
-               replacement: Callable[[Any], Any]) -> Any:
-    """Replace a value at a nested path, leaving the object unchanged if the
-    path does not exist."""
-    def inner(current: Any, *keys: str) -> Any:
-        if not keys or not isinstance(current, dict) or keys[0] not in current:
-            return current
-        key = keys[0]
-        if len(keys) == 1:
-            value = current[key]
-            if isinstance(value, list):
-                return {**current, key: [replacement(item) for item in value]}
-            return {**current, key: replacement(value)}
-        return {**current, key: inner(current[key], *keys[1:])}
-    return inner(obj, *path)
+import aylo_http as _http
+from aylo_util import dig, replace_all, replace_at, slugify as _slugify
 
 
 def _identity(value: Any, *_: Any) -> Any:
     return value
 
 
-def _slugify(value: str) -> str:
-    """Lodash-style slug, with a dependency-free fallback.
-
-    AyloAPI ships the exact slugger used for canonical Aylo URLs.  At runtime
-    it is available, but tests and tooling can import this module without it.
-    """
-    try:
-        from AyloAPI.slugger import slugify as aylo_slugify
-    except Exception:
-        text = re.sub(r"['\u2019]", "", str(value or ""))
-        return "-".join(re.findall(r"[a-z0-9]+", text.lower()))
-    return aylo_slugify(value)
-
-
 def _head(url: str, allow_redirects: bool = False):
-    try:
-        import requests
-    except Exception:  # pragma: no cover - requests ships with Stash
-        return None
-    try:
-        return requests.head(url, timeout=15, allow_redirects=allow_redirects)
-    except Exception:
-        return None
+    host = urlparse(str(url or "")).netloc.lower().split(".")
+    site_key = host[-2] if len(host) > 1 else None
+    return _http.head(
+        url, allow_redirects=allow_redirects, site_key=site_key)
 
 
 ## BangBros
@@ -393,6 +323,10 @@ class SiteConfig:
     key: str
     name: str
     domains: Tuple[str, ...]
+    # Domains accepted when reading a fragment URL.  Defaults to ``domains``
+    # when empty, and lets a site accept URLs on a brand domain it does not
+    # need to search with its API token.
+    url_domains: Tuple[str, ...] = ()
     postprocess: Callable[[Any, Any], Any] = _identity
     prepare_url: Callable[[str], str] = _identity
     prepare_fragment: Callable[[Dict[str, Any]], Dict[str, Any]] = _identity
@@ -418,6 +352,7 @@ SITES: Dict[str, SiteConfig] = {
         key="brazzers",
         name="Brazzers",
         domains=("brazzersnetwork", "brazzersvr"),
+        url_domains=("brazzers", "brazzersnetwork", "brazzersvr"),
         postprocess=brazzers_postprocess,
         group=True,
     ),
@@ -425,6 +360,7 @@ SITES: Dict[str, SiteConfig] = {
         key="czechhunter",
         name="Czech Hunter",
         domains=("czechhunter", "debtdandy", "dirtyscout"),
+        url_domains=("czechhunter", "bigstr", "debtdandy", "dirtyscout"),
         postprocess=czechhunter_postprocess,
         group=True,
     ),
@@ -445,6 +381,7 @@ SITES: Dict[str, SiteConfig] = {
         key="letsdoeit",
         name="LetsDoeIt",
         domains=("letsdoeit",),
+        url_domains=("letsdoeit", "doegirls"),
         postprocess=letsdoeit_postprocess,
         prepare_url=letsdoeit_prepare_url,
         prepare_fragment=lambda fragment: {
@@ -458,6 +395,7 @@ SITES: Dict[str, SiteConfig] = {
         key="mofos",
         name="Mofos",
         domains=("mofos",),
+        url_domains=("mofos", "iknowthatgirl"),
         postprocess=mofos_postprocess,
         group=True,
     ),
@@ -465,6 +403,7 @@ SITES: Dict[str, SiteConfig] = {
         key="mypervyfamily",
         name="MyPervyFamily",
         domains=("mypervyfamily",),
+        url_domains=("mypervyfamily", "leviproductions"),
         postprocess=_mypervyfamily_postprocess,
         prepare_url=_prepare_legacy_scene_url,
         prepare_fragment=_prepare_legacy_scene_fragment,
@@ -479,6 +418,7 @@ SITES: Dict[str, SiteConfig] = {
         key="touchmywife",
         name="TouchMyWife",
         domains=("touchmywife",),
+        url_domains=("touchmywife", "leviproductions"),
         postprocess=_touchmywife_postprocess,
         prepare_url=_prepare_legacy_scene_url,
         prepare_fragment=_prepare_legacy_scene_fragment,

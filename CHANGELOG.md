@@ -5,6 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Aylo-family runtime is self-contained.** The shared Aylo package now owns
+  the catalogue client, instance-token cache, lodash-compatible URL slugger,
+  search and fragment handling instead of importing the community `AyloAPI`
+  helper or `py_common`. Aylo scrapers no longer fail with `ModuleNotFoundError:
+  No module named 'AyloAPI'` when the community helper directory is absent.
+  Requests honour `AYLO_PROXY` and per-site overrides such as
+  `BRAZZERS_PROXY`, fall back to the standard proxy variables and `NO_PROXY`,
+  retry a blocked page with browser impersonation when `curl_cffi` is
+  available, and cache tokens atomically under `.state/aylo_tokens.json`.
+  Behaviour is tunable through `AYLO_*` environment variables instead of a
+  community `config.ini`.
 - **UPDATED SCRAPER: AZNude, Bang Bros, BiGuysFuck, Darkness Porn, EPORNER,
   Family Strokes, Gay HD Porno, Porn Mega Load, SexyHub, SugarDaddyPorn, VXXX
   and KVS.** Package display names now follow how each site writes its own
