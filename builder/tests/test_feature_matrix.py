@@ -91,10 +91,20 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert "fetch('scrapers.json'" in page
     assert "scraper-data" not in page
     assert "https://cdn.jsdelivr.net" not in page
+    assert "<details" not in page
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries
     assert (tmp_path / "index.html").read_text() == page
+
+
+def test_shared_libraries_are_not_listed():
+    rows, disabled = build_feature_matrix.collect()
+    entries = build_feature_matrix.page_data(rows, disabled)
+    for entry in entries:
+        assert not entry["id"].startswith("_"), entry["id"]
+    markdown = build_feature_matrix.render_markdown(rows, disabled)
+    assert "Shared Library" not in markdown
 
 
 def test_markdown_uses_the_flat_supported_features_layout():

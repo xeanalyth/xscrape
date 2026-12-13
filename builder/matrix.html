@@ -49,10 +49,8 @@ transform:translateX(-50%);background:var(--tip-bg);color:var(--tip-fg);
 padding:.35rem .5rem;border-radius:5px;font-size:.8rem;white-space:nowrap;
 z-index:10;font-weight:400}
 .tooltip:hover .tip{display:block}
-details{display:inline-block}summary{cursor:pointer;color:var(--muted);
-font-weight:400;font-size:.82rem}
-details p{white-space:pre-line;margin:.35rem 0 0;color:var(--muted);
-font-size:.82rem;font-weight:400}
+.subsites{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.sites-list{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 .notes{max-width:30rem;color:var(--muted);font-size:.85rem}
 #top-btn{position:fixed;right:1.25rem;bottom:1.25rem;width:2.6rem;
 height:2.6rem;border:0;border-radius:50%;font-size:1.2rem;cursor:pointer;
@@ -113,19 +111,10 @@ const GROUP_LABELS = {
 };
 const anyTrue = (obj) => Object.values(obj || {}).some(Boolean);
 
-function details(summaryText, values) {
-  if (!values || !values.length) {
-    const span = document.createElement('span');
-    span.textContent = summaryText;
-    return span;
-  }
-  const box = document.createElement('details');
-  const summary = document.createElement('summary');
-  summary.textContent = summaryText;
-  const p = document.createElement('p');
-  p.textContent = values.join('\n');
-  box.append(summary, p);
-  return box;
+function valueList(values) {
+  const span = document.createElement('span');
+  span.textContent = values && values.length ? values.join(', ') : '—';
+  return span;
 }
 
 function capability(td, obj) {
@@ -163,9 +152,11 @@ function buildRow(item) {
   const label = document.createElement('span');
   label.textContent = item.name;
   name.appendChild(label);
-  if (item.scrapes && item.scrapes.length) {
-    name.appendChild(document.createElement('br'));
-    name.appendChild(details(`${item.scrapes.length} site${item.scrapes.length === 1 ? '' : 's'}`, item.scrapes));
+  if (item.scrapes && item.scrapes.length > 1) {
+    const subsites = document.createElement('span');
+    subsites.className = 'subsites';
+    subsites.textContent = item.scrapes.join(', ');
+    name.appendChild(subsites);
   }
   if (item.disabled) {
     name.appendChild(document.createElement('br'));
@@ -177,7 +168,9 @@ function buildRow(item) {
 
   const sites = tr.insertCell();
   sites.className = 'sites';
-  sites.appendChild(details(item.sites[0] || '—', item.sites.slice(1)));
+  const siteList = valueList(item.sites);
+  siteList.className = 'sites-list';
+  sites.appendChild(siteList);
 
   for (const key of Object.keys(GROUP_LABELS)) {
     const td = tr.insertCell();

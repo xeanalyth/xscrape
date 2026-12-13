@@ -367,7 +367,8 @@ def collect() -> Tuple[List[Tuple[str, Dict[str, Any]]],
     rows: List[Tuple[str, Dict[str, Any]]] = []
     disabled_rows: List[Tuple[str, Dict[str, Any]]] = []
     for directory in sorted(PACKAGES.iterdir()):
-        if not directory.is_dir() or directory.name.startswith("."):
+        # Underscore directories hold shared libraries, not site packages.
+        if not directory.is_dir() or directory.name.startswith((".", "_")):
             continue
         if directory.name in SKIP:
             continue
@@ -377,7 +378,9 @@ def collect() -> Tuple[List[Tuple[str, Dict[str, Any]]],
     disabled_dir = ROOT / "disabled"
     if disabled_dir.is_dir():
         for directory in sorted(disabled_dir.iterdir()):
-            if directory.is_dir() and (directory / "manifest").exists():
+            if (directory.is_dir()
+                    and not directory.name.startswith("_")
+                    and (directory / "manifest").exists()):
                 disabled_rows.append(package_rows(directory, disabled=True))
     rows.sort(key=lambda item: item[0].lower())
     disabled_rows.sort(key=lambda item: item[0].lower())

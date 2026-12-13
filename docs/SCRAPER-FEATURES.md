@@ -14,7 +14,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Analdin | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for analdin.xxx (KVS flashvars). |
 | AnalVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages. |
 | AveXXX | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for avexxx.com (KVS flashvars). |
-| Aylo Network Shared Library | — | — | — | — | — | — | — | — | — | — | Self-contained Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions and no community helper dependency. |
 | AZNude | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search). |
 | BabesTube | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for babestube.com (KVS flashvars). |
 | Bang Bros | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API. |
@@ -26,7 +25,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | BoyFriendTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for boyfriend.tv / boyfriendtv.in and mirrors (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy). |
 | Brazzers | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API. |
 | Burning Angel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs). |
-| Common Shared Library | — | — | — | — | — | — | — | — | — | — | Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions. |
 | Czech Hunter | — | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API. |
 | Darkness Porn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for darknessporn.com (JSON-LD). |
 | DefineBabe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for definebabe.com (script based). |
@@ -54,7 +52,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | KePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for keporn.com (JSON API based). |
 | Kink | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: script scraper with optional curl_cffi impersonation fallback. |
 | Kinky Tom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Scene and performer metadata for kinkytom.com (JSON-LD and page metadata). |
-| KVS Shared Library | ✓ | — | — | — | — | — | — | — | — | — | Self-contained KVS runtime for the xscrape KVS site packages; no scraper actions and no community helper dependency. |
 | LetsDoeIt | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API. |
 | LoyalFans | — | ✓ | ✓ | — | ✓ | ✓ | ? | ✓ | — | — | Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only). |
 | ManPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | Scene and performer metadata for manporn.xxx (JSON-LD, KVS player). |

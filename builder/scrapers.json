@@ -351,46 +351,6 @@
     "disabled": false
   },
   {
-    "name": "Aylo Network Shared Library",
-    "id": "_xscrape_aylo",
-    "filename": "",
-    "sites": [],
-    "scrapes": [],
-    "searchTypes": {
-      "scene": {
-        "url": false,
-        "name": false,
-        "fragment": false,
-        "queryFragment": false
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": false,
-        "name": false,
-        "fragment": false
-      }
-    },
-    "requires": {
-      "python": false,
-      "cdp": false
-    },
-    "ytdlp": false,
-    "partialTitle": "none",
-    "lastUpdate": "2026-12-13T10:05:29.000Z",
-    "notes": "Self-contained Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions and no community helper dependency.",
-    "disabled": false
-  },
-  {
     "name": "AZNude",
     "id": "aznude",
     "filename": "aznude/aznude.yml",
@@ -907,46 +867,6 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-13T09:03:24.000Z",
     "notes": "Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs).",
-    "disabled": false
-  },
-  {
-    "name": "Common Shared Library",
-    "id": "_xscrape_shared",
-    "filename": "",
-    "sites": [],
-    "scrapes": [],
-    "searchTypes": {
-      "scene": {
-        "url": false,
-        "name": false,
-        "fragment": false,
-        "queryFragment": false
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": false,
-        "name": false,
-        "fragment": false
-      }
-    },
-    "requires": {
-      "python": false,
-      "cdp": false
-    },
-    "ytdlp": false,
-    "partialTitle": "none",
-    "lastUpdate": "2026-12-13T09:32:13.000Z",
-    "notes": "Shared runtime, dependency discovery and Stash protocol helpers for xscrape. Shared runtime and dependency discovery package; no scraper actions.",
     "disabled": false
   },
   {
@@ -2176,46 +2096,6 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-12T15:41:22.000Z",
     "notes": "Scene and performer metadata for kinkytom.com (JSON-LD and page metadata).",
-    "disabled": false
-  },
-  {
-    "name": "KVS Shared Library",
-    "id": "_xscrape_kvs",
-    "filename": "",
-    "sites": [],
-    "scrapes": [],
-    "searchTypes": {
-      "scene": {
-        "url": false,
-        "name": false,
-        "fragment": false,
-        "queryFragment": false
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": false,
-        "name": false,
-        "fragment": false
-      }
-    },
-    "requires": {
-      "python": false,
-      "cdp": false
-    },
-    "ytdlp": true,
-    "partialTitle": "none",
-    "lastUpdate": "2026-12-13T09:03:24.000Z",
-    "notes": "Self-contained KVS runtime for the xscrape KVS site packages; no scraper actions and no community helper dependency.",
     "disabled": false
   },
   {
