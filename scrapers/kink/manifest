@@ -10,9 +10,9 @@ metadata:
   - kink.com
   - kinkmen.com
   - kinktrans.com
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 06e1bc6159a60fb812d29fef6a9c1c5a8d60a47c8bd0cba5bb934dbbeb073a97
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: d08a7d05d67bfdf9bf3eaa0b4853cb76aa6322036237da396bcc6e9f939a4c8b
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

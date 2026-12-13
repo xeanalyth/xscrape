@@ -8,9 +8,9 @@ metadata:
   - definebabe.com/video/
 # First 8 characters of SHA-256(definebabe.yml + definebabe_scraper.py).
 # The script is included for the Stash script scraper.
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: 6e5b58916815a6ac3afe21488fff0e045addde50c5ef31cb459c21bbab99becd
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 3997af5f0304a60f6df6c1fe8a98a4128a4b283a94ec5c40c3577dbd15045b78
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

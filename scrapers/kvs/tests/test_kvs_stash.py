@@ -233,6 +233,16 @@ def test_clean_title_and_pick_best():
     assert kvs.pick_best([], "anything") is None
 
 
+def test_pick_best_matches_a_middle_fragment_and_rejects_noise():
+    scenes = [
+        {"title": "Big Black Cock For Sexy Ebony September Reign"},
+        {"title": "Big Black Cock For Kleio"},
+    ]
+    assert kvs.pick_best(scenes, "Cock For Kleio") is scenes[1]
+    assert kvs.pick_best(
+        [{"title": "Hot babe vibed and machine fucked"}], "Fuck Em Till") is None
+
+
 def test_parse_porntrex_performer():
     performer = kvs.parse_performer(
         fixture("porntrex_model.html"), PORNTREX_MODEL_URL)

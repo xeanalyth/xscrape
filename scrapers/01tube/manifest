@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - 01tube.com/videos/
   - 01tube.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: ae2131f86992fd6d0654be27e1271e4ac3049389c0d8133c37456adb9b0bef43
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 7530556ec0d7e91f8df068fa62bc89d04222289f3cf174f11c931b278be2009e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -39,6 +39,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import kvs_index_entries, run_index_cli
+from xscrape_common.titles import pick_best as _pick_best_title
 
 BASE = "https://fuxxx.com"
 USER_AGENT = (
@@ -539,13 +540,20 @@ def pick_best(videos: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str
     return candidates[0]
 
 
+def pick_best_scene(
+        videos: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
+    """Pick the closest scene title, or ``None`` below the confidence floor."""
+    return _pick_best_title(videos, title, normalise=normalize_title,
+                            keys=("title",))
+
+
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
     """Search by title (with shorter fallbacks) and return the best scene."""
     results = search_matching(title, limit=limit)
     if not results:
         return None
     cleaned = clean_title(EXTENSION_RE.sub("", (title or "").strip()))
-    best = pick_best(results, cleaned)
+    best = pick_best_scene(results, cleaned)
     return scene_fragment(best) if best else None
 
 

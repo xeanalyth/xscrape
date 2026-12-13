@@ -33,7 +33,6 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from difflib import SequenceMatcher
 from typing import Any, Dict, List, Optional, Tuple
 
 # Local packages sit beside the shared helper tree; import it explicitly.
@@ -43,6 +42,8 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.titles import pick_best as _pick_best_title
+from xscrape_common.titles import title_match_score
 
 try:
     from lxml import html as lxml_html
@@ -262,8 +263,7 @@ def search_scenes(title: str, limit: int = 10) -> List[Dict[str, Any]]:
     markup = fetch_page(f"{BASE}/search/{query}-1.html")
     results = _search_results(markup)
     for result in results:
-        result["score"] = SequenceMatcher(
-            None, title.casefold(), result["title"].casefold()).ratio()
+        result["score"] = title_match_score(title, result["title"])
     results.sort(key=lambda item: item["score"], reverse=True)
     return results[:limit]
 
@@ -304,8 +304,9 @@ def scene_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
         if identifier and not _scene_url(query):
             return _scene_from_embed(identifier.group(1))
         results = search_scenes(query)
-        if results and results[0]["score"] >= 0.5:
-            return _fetch_scene(results[0]["url"])
+        best = _pick_best_title(results, query, keys=("title",))
+        if best:
+            return _fetch_scene(best["url"])
     return {}
 
 
@@ -315,10 +316,11 @@ def scene_search(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
     if not query:
         return []
     results = search_scenes(query, limit=5)
-    if results and results[0]["score"] >= 0.5:
-        scene = _fetch_scene(results[0]["url"])
-        return [scene] if scene else []
-    return []
+    best = _pick_best_title(results, query, keys=("title",))
+    if not best:
+        return []
+    scene = _fetch_scene(best["url"])
+    return [scene] if scene else []
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:

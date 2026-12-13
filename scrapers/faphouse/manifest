@@ -12,9 +12,9 @@ metadata:
   - fhchannel.com/videos/
 # First 8 characters of SHA-256(faphouse.yml + faphouse_scraper.py), so
 # script changes also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: b35fdbda469f29c331d3b049e7bf72b669196931a77bd9205eac4d19beb16f65
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 5a51b4b69f8fdf6a481badd119a140f92fdbe2531b4e620d25576bfbf0c2b376
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

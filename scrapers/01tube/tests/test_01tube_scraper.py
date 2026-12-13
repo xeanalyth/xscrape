@@ -188,6 +188,20 @@ def test_pick_best_prefers_exact_title():
     )
 
 
+def test_pick_best_scene_matches_a_middle_fragment():
+    videos = [
+        {"title": "Will And Donnies Face Fucking Clip With Donnie Rock"},
+        {"title": "18-25 Clip - Will Tile"},
+    ]
+    assert (
+        fx.pick_best_scene(videos, "Clip - Will")["title"]
+        == "18-25 Clip - Will Tile"
+    )
+    # The old fallback returned the first hit; an unrelated list is now a miss.
+    assert fx.pick_best_scene(
+        [{"title": "18-25 Clip - Cherry Hilson"}], "Clip - Will") is None
+
+
 def test_title_search_returns_exact_fragment(monkeypatch):
     videos = [
         {"title": "Mila Pie", "video_id": "1", "dir": "mila-pie"},

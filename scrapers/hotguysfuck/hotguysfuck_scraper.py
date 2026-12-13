@@ -49,6 +49,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.titles import pick_best as _pick_best_title
 
 BASE = "https://www.hotguysfuck.com"
 API = "https://api.hotguysfuck.com"
@@ -429,20 +430,9 @@ def normalize_title(value: str) -> str:
 def pick_best_scene(
         scenes: Iterable[Dict[str, Any]],
         title: str) -> Optional[Dict[str, Any]]:
-    candidates = [scene for scene in scenes if isinstance(scene, dict)]
-    if not candidates:
-        return None
-    wanted = normalize_title(title)
-    if not wanted:
-        return candidates[0]
-    for scene in candidates:
-        if normalize_title(str(scene.get("title") or "")) == wanted:
-            return scene
-    for scene in candidates:
-        candidate = normalize_title(str(scene.get("title") or ""))
-        if candidate.startswith(wanted) or wanted.startswith(candidate):
-            return scene
-    return candidates[0]
+    """Pick the closest title match, or ``None`` below the confidence floor."""
+    return _pick_best_title(
+        scenes, title, normalise=normalize_title, keys=("title",))
 
 
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:

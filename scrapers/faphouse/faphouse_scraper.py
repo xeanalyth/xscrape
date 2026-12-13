@@ -47,6 +47,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.titles import pick_best as _pick_best_title
 
 try:  # pragma: no cover - exercised implicitly when the host has curl_cffi
     from curl_cffi import requests as _curl_requests
@@ -909,11 +910,9 @@ def _scene_rank(scene: Dict[str, Any], wanted: str) -> int:
 
 def pick_best_scene(
         scenes: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
-    candidates = [scene for scene in scenes if isinstance(scene, dict)]
-    if not candidates:
-        return None
-    wanted = _normalize(title)
-    return min(candidates, key=lambda scene: _scene_rank(scene, wanted))
+    """Pick the closest title match, or ``None`` below the confidence floor."""
+    return _pick_best_title(
+        scenes, title, normalise=_normalize, keys=("title",))
 
 
 def search_scenes(

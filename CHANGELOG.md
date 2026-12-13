@@ -16,6 +16,15 @@ changes are not listed here; see the commit history for those.
   available, and cache tokens atomically under `.state/aylo_tokens.json`.
   Behaviour is tunable through `AYLO_*` environment variables instead of a
   community `config.ini`.
+- **UPDATED SCRAPER: 01Tube, AZNude, Burning Angel, DefineBabe, EastBoys,
+  EPORNER, FapHouse, Fuxxx, Hot Guys Fuck, Kink, PornHat, PornZog, TeenTuber,
+  WapBold, XVideos, YouJizz, RedTube and KVS.** Title lookups now score every
+  search result by how many of the requested words it contains instead of
+  falling back to the first hit. Middle-of-title and reordered queries (for
+  example `Cock For Kleio` selecting `Big Black Cock For Kleio`) now find the
+  right scene, and a search that returns only loosely related titles produces
+  an empty result instead of the wrong scene. The matcher is shared as
+  `xscrape_common.titles`.
 - **UPDATED SCRAPER: AZNude, Bang Bros, BiGuysFuck, Darkness Porn, EPORNER,
   Family Strokes, Gay HD Porno, Porn Mega Load, SexyHub, SugarDaddyPorn, VXXX
   and KVS.** Package display names now follow how each site writes its own

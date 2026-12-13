@@ -34,6 +34,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.titles import pick_best as _pick_best_title
 
 BASE = "https://www.redtube.com"
 USER_AGENT = (
@@ -389,58 +390,11 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     return parse_scene_list(markup, limit=limit)
 
 
-def _title_tokens(value: str) -> List[str]:
-    return _normalise_title(value).split()
-
-
-def _title_match_score(candidate: str, wanted: str,
-                       wanted_tokens: List[str]) -> float:
-    """Score how well a search result title matches the wanted title.
-
-    Exact and prefix matches rank highest. Otherwise the share of the wanted
-    words present in the candidate decides: a partial or reordered title such
-    as ``shower surprise bellatrix`` still selects
-    ``Stepbrother's Shower Surprise: Bellatrix Taboo Encounter``. A small
-    precision term prefers the shortest candidate when coverage ties.
-    """
-    candidate_tokens = _title_tokens(candidate)
-    if not candidate_tokens or not wanted_tokens:
-        return 0.0
-    if candidate_tokens == wanted_tokens:
-        return 1.0
-    if candidate_tokens[:len(wanted_tokens)] == wanted_tokens or \
-            wanted_tokens[:len(candidate_tokens)] == candidate_tokens:
-        return 0.95
-    overlap = set(wanted_tokens) & set(candidate_tokens)
-    if not overlap:
-        return 0.0
-    coverage = len(overlap) / len(set(wanted_tokens))
-    precision = len(overlap) / len(set(candidate_tokens))
-    return coverage * 0.9 + precision * 0.1
-
-
-TITLE_MATCH_THRESHOLD = 0.7
-
-
 def pick_best(
         items: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
-    candidates = [item for item in items if isinstance(item, dict)]
-    if not candidates:
-        return None
-    wanted = _normalise_title(title)
-    if not wanted:
-        return candidates[0]
-    wanted_tokens = wanted.split()
-    best: Optional[Dict[str, Any]] = None
-    best_score = 0.0
-    for item in candidates:
-        score = _title_match_score(
-            str(item.get("title") or ""), wanted, wanted_tokens)
-        if score > best_score:
-            best, best_score = item, score
-    if best_score < TITLE_MATCH_THRESHOLD:
-        return None
-    return best
+    """Pick the closest title match, or ``None`` below the confidence floor."""
+    return _pick_best_title(items, title, normalise=_normalise_title,
+                            keys=("title",))
 
 
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:

@@ -9,9 +9,9 @@ metadata:
   - pornzog.com/embed.php
 # First 8 characters of SHA-256(pornzog.yml + pornzog_scraper.py), so script
 # changes also bump the package version.
-version: "20261213.072725"
-date: "2026-12-13 07:27:25"
-content_hash: f4b91a6f91981925a2533a8f72fee3ffcfb801c990ef33b7b2c51b534b11a1cf
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 0c8e844af110ce74738355feb5957a3d16cad1a5d8cf9153b2251ed9d6518fff
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -6,9 +6,9 @@ metadata:
   - teentuber.xxx/v-nook/
   - teentuber.xxx/v/
   - teentuber.xxx/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: f967ef2b2b93de75dad70233f25d639821f5a80a3094c482fca21d9aac762169
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 6739358af92b0010f82afb5dc8436c4c853b2b61ec99e7eca49c7148f679dc29
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
