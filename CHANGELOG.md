@@ -5,6 +5,18 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Tube BDSM destination metadata.** The `/out/` token is now decoded and the
+  destination page is parsed for title, description, date, duration, image,
+  performers, tags and studio, instead of trusting the first Tube BDSM search
+  result. A card is used only when its token decodes back to the same
+  destination, so a similarly titled but unrelated video can no longer supply
+  the metadata. Direct destination URLs are also accepted by the CLI.
+- **ZenPorn performer parsing.** ZenPorn publishes JSON-LD `actors` as a JSON
+  string, often the literal `"[]"`; it is now decoded instead of being
+  iterated as characters, which previously produced performers named `[` and
+  `]`. Pages that name nobody now fall back to a conservative
+  `with`/`starring` clause in the title, accepting only capitalised 1–4 word
+  names.
 - **YouPorn script output and name search.** Every Stash action now prints
   valid JSON even when the page request or parse fails, so a blocked or
   removed page reports zero results instead of `could not unmarshal json from
