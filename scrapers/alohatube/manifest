@@ -1,4 +1,4 @@
-id: AlohaTube
+id: alohatube
 name: "XS: Aloha Tube"
 metadata:
   description: Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).

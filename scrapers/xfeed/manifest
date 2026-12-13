@@ -1,4 +1,4 @@
-id: Xfeed
+id: xfeed
 name: "XS: Xfeed"
 metadata:
   description: Scene metadata for xfeed.com (VIDEO_INFO globals and site search).

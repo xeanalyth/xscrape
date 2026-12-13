@@ -1,4 +1,4 @@
-id: PornoLab
+id: pornolab
 name: "XS: PornoLab"
 metadata:
   description: Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).

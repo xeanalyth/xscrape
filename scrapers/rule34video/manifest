@@ -1,4 +1,4 @@
-id: Rule34Video
+id: rule34video
 name: "XS: Rule34Video"
 metadata:
   description: Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.

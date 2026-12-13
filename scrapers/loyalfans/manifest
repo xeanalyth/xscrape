@@ -1,4 +1,4 @@
-id: LoyalFans
+id: loyalfans
 name: "XS: LoyalFans"
 metadata:
   description: Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only).

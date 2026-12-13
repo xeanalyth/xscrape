@@ -1,4 +1,4 @@
-id: TNAFlix
+id: tnaflix
 name: "XS: TNAFlix"
 metadata:
   description: Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges).

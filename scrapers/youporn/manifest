@@ -1,4 +1,4 @@
-id: YouPorn
+id: youporn
 name: "XS: YouPorn"
 metadata:
   description: Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region.

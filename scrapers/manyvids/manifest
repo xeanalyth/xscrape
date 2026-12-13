@@ -1,4 +1,4 @@
-id: ManyVids
+id: manyvids
 name: "XS: ManyVids"
 metadata:
   description: Scene and performer metadata for manyvids.com (BFF search API and store API).

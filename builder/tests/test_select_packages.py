@@ -64,7 +64,7 @@ def test_manifest_id_cli_resolves_directory_or_id():
             [sys.executable, str(tool), "--id", name],
             capture_output=True, text=True, check=False)
         assert result.returncode == 0, result.stderr
-        assert result.stdout.strip() == "Pornhub"
+        assert result.stdout.strip() == "pornhub"
 
 
 def test_family_map_reads_site_mappings():
@@ -78,3 +78,12 @@ def test_has_extractors_matches_package_layout():
     assert select_packages.has_extractors(ROOT / "scrapers" / "pornhub")
     assert not select_packages.has_extractors(
         ROOT / "scrapers" / "adultfilmindex")
+
+
+def test_manifest_ids_are_lowercase_package_directories():
+    """A manifest id is the lowercase repository and install directory."""
+    for directory in select_packages.package_directories(ROOT / "scrapers"):
+        pid = select_packages.manifest_id(directory)
+        assert pid == directory.name, (
+            f"{directory}: manifest id {pid!r} must equal the directory name")
+        assert pid == pid.lower(), f"{directory}: manifest id must be lowercase"

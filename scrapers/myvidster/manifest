@@ -1,4 +1,4 @@
-id: MyVidster
+id: myvidster
 name: "XS: MyVidster"
 metadata:
   description: Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions.

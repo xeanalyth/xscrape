@@ -127,16 +127,20 @@ Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `builder/packages.toml`.
 Do not add release-excluded packages to a release by hand.
 
-A manifest `id` is the site's display name in CamelCase (`YouPorn`, `01Tube`,
-`RoccoSiffrediFilms`) and should match the scraper YAML `name` apart from
-spaces and the `XS: ` prefix. Every scraper YAML `name` is quoted and prefixed
-with `XS: ` (for example `name: "XS: YouPorn"`) so xscrape scrapers stand out
-from community scrapers in Stash and the Scrape Orchestrator. The repository
-package directory and the YAML filename stay lowercase; the YAML filename
-determines the installed Stash scraper ID. The installer places each package
-under its manifest `id` (for example `xscrape/YouPorn/`) because Stash's
-package manager addresses installed packages by that id. `--scrapers` accepts
-either the directory name or the manifest id, case-insensitively.
+A manifest `id` is the lowercase package directory name (`pornhub`, `01tube`,
+`roccosiffredifilms`). It must equal the repository directory, which is also
+the directory the installer creates under `<scrapers path>/xscrape/`, because
+Stash's package manager addresses installed packages by that id. Keep the id
+lowercase even when the site brands itself otherwise; new scrapers follow this
+convention.
+
+The scraper YAML `name` carries the display name. Use the name as the site
+writes it, including its spacing and capitalisation (`XS: Darkness Porn`,
+`XS: Bang Bros`, `XS: EPORNER`), rather than the domain string. Every scraper
+YAML `name` is quoted and prefixed with `XS: ` so xscrape scrapers stand out
+from community scrapers in Stash and the Scrape Orchestrator. The YAML filename
+stays lowercase and determines the installed Stash scraper ID. `--scrapers`
+accepts either the directory name or the manifest id, case-insensitively.
 
 ## Community scraper adoption
 

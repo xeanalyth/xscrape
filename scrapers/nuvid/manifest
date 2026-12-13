@@ -1,4 +1,4 @@
-id: Nuvid
+id: nuvid
 name: "XS: Nuvid"
 metadata:
   description: Scene and performer metadata for nuvid.com (player config JSON and site search).

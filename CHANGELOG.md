@@ -11,13 +11,14 @@ changes are not listed here; see the commit history for those.
   name, for example `Darkness Porn` instead of `Darknessporn`, `Bang Bros`
   instead of `BangBros`, `Gay HD Porno` instead of `GayHDPorno` and `Porn Mega
   Load` instead of `PornMegaload`. The KVS entries for AveXXX, PornTrex,
-  Sleazy N Easy and VikiPorn are aligned the same way. The AZNude, Darkness
-  Porn, EPORNER and VXXX manifest ids also take the site's capitalisation, so
-  their installed package directories change; the Stash scraper IDs (YAML
+  Sleazy N Easy and VikiPorn are aligned the same way. Manifest ids stay
+  lowercase and match the package directories; the Stash scraper IDs (YAML
   filenames) are unchanged.
-- **Installed package directories use the manifest id.** `install.sh` now
-  installs each package under `<scrapers path>/xscrape/<manifest id>/` (for
-  example `YouPorn/`, `12MILF/`) and removes the older lowercase directories.
+- **Installed package directories use the manifest id.** `install.sh` installs
+  each package under `<scrapers path>/xscrape/<manifest id>/`. Manifest ids are
+  lowercase and equal the repository directory (for example `pornhub/`,
+  `12milf/`), so the installed directory name matches the package source and is
+  predictable. `install.sh` also removes directories from the older layout.
   Stash's package manager addresses an installed package by its manifest id,
   so uninstalling or updating an xscrape package from the Stash UI previously
   failed with `reading manifest file ".../12MILF/manifest": no such file or

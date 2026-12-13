@@ -1,4 +1,4 @@
-id: UAnal
+id: uanal
 name: "XS: UAnal"
 metadata:
   description: Scene and performer metadata for uanal.com (JSON API based).

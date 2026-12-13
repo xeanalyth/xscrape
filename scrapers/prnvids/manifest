@@ -1,4 +1,4 @@
-id: PRNVIDS
+id: prnvids
 name: "XS: PRNVIDS"
 metadata:
   description: Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).

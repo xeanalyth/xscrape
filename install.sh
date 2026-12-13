@@ -417,8 +417,9 @@ install_package() { # directory name
   local -a files wanted_yml installed_yml
 
   # Stash's package manager addresses an installed package by its manifest id
-  # (Store.packageDir), so the install directory must match that id, including
-  # case.  The YAML filename still determines the Stash scraper id.
+  # (Store.packageDir), so the install directory must match that id. Manifest
+  # ids are lowercase and equal the repository directory. The YAML filename
+  # still determines the Stash scraper id.
   id="$(python3 "$ROOT/tools/select_packages.py" --id "$site")" \
     || die "$site: cannot read manifest id"
   [ -n "$id" ] || die "$site: manifest has no id"
@@ -455,9 +456,9 @@ install_package() { # directory name
     chmod 0644 "$stage/README.md"
   fi
 
-  # A package id can differ from its repository directory (for example
-  # yousex -> YouSexMe). Drop the old directory so Stash does not load the
-  # same YAML twice.
+  # A package id should equal its repository directory, but drop a diverging
+  # directory left by an older install so Stash does not load the same YAML
+  # twice.
   if [ "$site" != "$id" ] && path_exists "$SCRAPERS_DIR/$site"; then
     remove_tree "$SCRAPERS_DIR/$site"
     echo "  removed renamed directory: $site" >&2

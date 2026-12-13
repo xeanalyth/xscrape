@@ -1,4 +1,4 @@
-id: InPorn
+id: inporn
 name: "XS: InPorn"
 metadata:
   description: Scene and performer metadata for inporn.com (JSON API based).

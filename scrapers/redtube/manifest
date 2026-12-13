@@ -1,4 +1,4 @@
-id: RedTube
+id: redtube
 name: "XS: RedTube"
 metadata:
   description: Scene and performer metadata for redtube.com (JSON-LD).
