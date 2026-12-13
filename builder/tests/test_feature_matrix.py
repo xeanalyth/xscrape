@@ -91,7 +91,7 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert "fetch('scrapers.json'" in page
     assert "scraper-data" not in page
     assert "https://cdn.jsdelivr.net" not in page
-    assert "<details" not in page
+    assert "createElement('details')" in page
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries

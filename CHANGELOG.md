@@ -12,10 +12,10 @@ changes are not listed here; see the commit history for those.
   matrix now groups capabilities the way the community scraper list does:
   sites, scene, gallery, images, groups and performer actions (URL, name,
   fragment and query fragment), plus yt-dlp, Python, partial-title and
-  last-update columns. Site URLs and network subsites are listed inline
-  rather than behind a drop-down, and a package with a single subsite hides
-  it. Shared libraries are not listed as packages. The Markdown matrix remains
-  available at
+  last-update columns. Site URLs sit behind an expand toggle and network
+  subsites are always listed under the package name, with a single subsite
+  hidden. Shared libraries are not listed as packages. The Markdown matrix
+  remains available at
   `docs/SCRAPER-FEATURES.md`, and a static searchable page at
   <https://xeanalyth.github.io/xscrape/> loads the generated `scrapers.json`,
   so a release only regenerates the data, not the page.
