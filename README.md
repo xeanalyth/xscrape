@@ -54,22 +54,19 @@ https://xeanalyth.github.io/xscrape/index.yml
 
 ### yt-dlp extractors
 
-yt-dlp extractors are not Stash packages and are installed from this
-repository. The installer targets extractors only unless you give it a Stash
-target:
+yt-dlp extractors are not Stash packages and are installed with the
+repository installer. With no Stash target it installs extractors only:
 
 ```bash
-./install.sh                             # extractors only (default)
-python3 tools/install_ytdlp_plugins.py   # extractor-only helper
+./install.sh                 # extractors only (default)
+./install.sh --list          # show every package and its extractor coverage
 ```
 
-Both merge every package's extractors into one package,
-`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--ytdlp-dir` (or
-`--target` for the helper) to install somewhere else. Re-running also removes
-the per-site plugin directories left by older installs, and
-`./install.sh --list` shows every package with its extractor coverage. Every extractor is
-optional: yt-dlp falls back to its bundled extractors when a local one is
-absent.
+The installer merges every package's extractors into one package,
+`~/.config/yt-dlp/plugins/xscrape/yt_dlp_plugins`; pass `--ytdlp-dir PATH` to
+install somewhere else. Re-running also removes the per-site plugin directories
+left by older installs. Every extractor is optional: yt-dlp falls back to its
+bundled extractors when a local one is absent.
 
 ### Installing scrapers with the script
 
@@ -103,13 +100,12 @@ data, it is recorded as a limitation rather than a bug.
 scrapers/_xscrape_shared/  shared runtime, cookie store, parsing and Stash protocol helpers
 scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catalogue, and the shared runtime)
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
-tools/                     installer helpers: package selection, local env, extractor installer
+tools/                     installer helpers: package selection and local env
 builder/                   build, release, test and live-test tooling (developer-only)
 .local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
 builder/build_site.sh      build the GitHub Pages package index and feature page
-install.sh                 deploy scrapers (and optionally extractors) to Stash
-tools/install_ytdlp_plugins.py  install merged yt-dlp extractors without Stash
+install.sh                 deploy scrapers and yt-dlp extractors
 ```
 
 Each site package follows the community `scrapers-repo-template` layout, so
