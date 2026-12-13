@@ -304,6 +304,56 @@ _mypervyfamily_performer = _levi_performer_postprocess(_MYPERVYFAMILY_SITE)
 _touchmywife_performer = _levi_performer_postprocess(_TOUCHMYWIFE_SITE)
 
 
+## SexyHub
+
+def _sexyhub_alias(url: str) -> str:
+    """Map a challenge-gated sexyhub.com URL to the shared Dane Jones token."""
+    return re.sub(r"^(https?://)(?:www\.)?sexyhub\.com", r"\1www.danejones.com",
+                  str(url or ""))
+
+
+def sexyhub_prepare_url(url: str) -> str:
+    return _sexyhub_alias(url)
+
+
+def sexyhub_prepare_fragment(fragment: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(fragment, dict):
+        return fragment
+    urls = fragment.get("urls")
+    if not urls:
+        return fragment
+    return {**fragment, "urls": [_sexyhub_alias(str(url)) for url in urls]}
+
+
+def sexyhub_postprocess(obj: Any, _api: Any) -> Any:
+    studio = dig(obj, "studio", "name")
+    if studio == "Dane Jones":
+        replacement = "danejones.com"
+    elif studio == "Lesbea":
+        replacement = "lesbea.com"
+    else:
+        replacement = "sexyhub.com"
+
+    # SexyHub performer URLs use /modelprofile/ instead of the standard
+    # /model/, and some studios on the network have their own domain. Rewrite
+    # every network host so a Dane Jones or Lesbea token result lands on the
+    # domain of the studio it actually belongs to.
+    def fix_url(value: str) -> str:
+        fixed = value.replace("/model/", "/modelprofile/")
+        for host in ("sexyhub.com", "danejones.com", "lesbea.com"):
+            fixed = fixed.replace(host, replacement)
+        return fixed
+
+    fixed = replace_all(obj, "urls", fix_url)
+    return replace_at(
+        fixed,
+        "studio",
+        "parent",
+        "name",
+        replacement=lambda name: "Sexy Hub" if name == "SexyHub" else name,
+    )
+
+
 ## Why Not Bi
 
 def whynotbi_postprocess(obj: Any, _api: Any) -> Any:
@@ -422,6 +472,16 @@ SITES: Dict[str, SiteConfig] = {
         postprocess=_touchmywife_postprocess,
         prepare_url=_prepare_legacy_scene_url,
         prepare_fragment=_prepare_legacy_scene_fragment,
+    ),
+    "sexyhub": SiteConfig(
+        key="sexyhub",
+        name="SexyHub",
+        # sexyhub.com is challenge-gated, so search with the studio tokens.
+        domains=("danejones", "lesbea"),
+        url_domains=("sexyhub", "danejones", "lesbea"),
+        postprocess=sexyhub_postprocess,
+        prepare_url=sexyhub_prepare_url,
+        prepare_fragment=sexyhub_prepare_fragment,
     ),
     "whynotbi": SiteConfig(
         key="whynotbi",

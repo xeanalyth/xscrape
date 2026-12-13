@@ -16,6 +16,11 @@ changes are not listed here; see the commit history for those.
   available, and cache tokens atomically under `.state/aylo_tokens.json`.
   Behaviour is tunable through `AYLO_*` environment variables instead of a
   community `config.ini`.
+- **UPDATED SCRAPER: SexyHub.** The package now runs through the shared
+  `_xscrape_aylo` dispatcher instead of importing the community `AyloAPI` and
+  `py_common` helpers. Scene and performer lookups keep working around the
+  `sexyhub.com` challenge by reusing the Dane Jones token, and results still
+  write back to each studio's own domain with `/modelprofile/` performer URLs.
 - **UPDATED SCRAPER: 01Tube, AZNude, Burning Angel, DefineBabe, EastBoys,
   EPORNER, FapHouse, Fuxxx, Hot Guys Fuck, Kink, PornHat, PornZog, TeenTuber,
   WapBold, XVideos, YouJizz, RedTube and KVS.** Title lookups now score every

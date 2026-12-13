@@ -15,6 +15,7 @@ Supported sites:
 - Mofos
 - MyPervyFamily
 - Reality Kings
+- SexyHub
 - TouchMyWife
 - Why Not Bi
 
@@ -89,6 +90,7 @@ brands use different public routes. The site rules translate those links:
 | Mofos | `mofos.com`, except I Know That Girl |
 | MyPervyFamily | legacy `/en/video/` links redirect to the current id |
 | Reality Kings | `realitykings.com`, except Look At Her Now |
+| SexyHub | `sexyhub.com` lookups reuse the Dane Jones token; performers use `/modelprofile/` |
 | TouchMyWife | legacy `/en/video/` links redirect to the current id |
 | Why Not Bi | flattens the API's "WhyNotBy" parent and filters Men results |
 

@@ -1,5 +1,5 @@
 name: "XS: SexyHub"
-# requires: py_common, AyloAPI
+# Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
 # scrapes: Dane Jones, Fitness Rooms, Girlfriends, Lesbea, Massage Rooms, Mom XXX
 galleryByURL:
   - action: script

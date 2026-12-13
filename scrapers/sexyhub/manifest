@@ -1,6 +1,7 @@
 id: sexyhub
 name: "XS: SexyHub"
 metadata:
+  description: Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only.
   index_url: https://sexyhub.com/
   gallery_urls:
   - danejones.com/scene/
@@ -21,9 +22,9 @@ metadata:
   - Lesbea
   - Massage Rooms
   - Mom XXX
-version: "20261213.083636"
-date: "2026-12-13 08:36:36"
-content_hash: a24e437b391b135dfc7d91a373f42d57b1c023465edd03e444b78faf6e552158
+version: "20261213.091137"
+date: "2026-12-13 09:11:37"
+content_hash: 9c68d11b7cc15ef68c1fe7950cf09baf3ebe19ab4181961f6d8a3ce089f6de7d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

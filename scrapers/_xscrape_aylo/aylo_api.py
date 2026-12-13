@@ -150,11 +150,12 @@ def site_name(url: str) -> str:
 ## HTTP
 
 
-def _fetch_instance_token(url: str) -> Optional[str]:
+def _fetch_instance_token(url: str,
+                          site_key: Optional[str] = None) -> Optional[str]:
     try:
         response = _http.request(
             "GET", url,
-            site_key=site_name(url),
+            site_key=site_key or site_name(url),
             impersonate_on_block=True,
         )
     except Exception as exc:
@@ -179,7 +180,10 @@ def _fetch_instance_token(url: str) -> Optional[str]:
 
 def _create_headers_for(domain: str,
                         site_key: Optional[str] = None) -> Dict[str, str]:
-    token = get_token_for(domain, fallback=_fetch_instance_token)
+    token = get_token_for(
+        domain,
+        fallback=lambda url: _fetch_instance_token(url, site_key=site_key),
+    )
     if token is None:
         _http.error("unable to get an API token for '{}'".format(domain))
         return {}

@@ -32,7 +32,8 @@ def scene(**overrides):
 def test_all_requested_sites_are_configured():
     expected = {
         "bangbros", "brazzers", "czechhunter", "gaywire", "letsdoeit",
-        "mofos", "mypervyfamily", "realitykings", "touchmywife", "whynotbi",
+        "mofos", "mypervyfamily", "realitykings", "sexyhub", "touchmywife",
+        "whynotbi",
     }
     assert set(aylo_sites.SITES) == expected
 
@@ -155,6 +156,42 @@ def test_levi_scene_uses_manipulative_media_and_site_url():
     assert result["studio"]["parent"]["name"] == "Manipulative Media"
     assert result["urls"] == [
         "https://www.mypervyfamily.com/video/99/public-restroom-sex"]
+
+
+def test_sexyhub_rewrites_lookup_urls_to_the_dane_jones_token():
+    url = "https://www.sexyhub.com/scene/123/a-scene"
+    assert aylo_sites.sexyhub_prepare_url(url) == (
+        "https://www.danejones.com/scene/123/a-scene")
+    assert aylo_sites.sexyhub_prepare_fragment(
+        {"urls": [url, "https://www.lesbea.com/scene/2/x"]})["urls"] == [
+        "https://www.danejones.com/scene/123/a-scene",
+        "https://www.lesbea.com/scene/2/x",
+    ]
+
+
+def test_sexyhub_postprocess_uses_studio_domain_and_modelprofile():
+    result = aylo_sites.sexyhub_postprocess(
+        scene(
+            urls=["https://www.sexyhub.com/model/1/jane",
+                  "https://www.danejones.com/scene/2/x"],
+            studio={"name": "Lesbea", "parent": {"name": "SexyHub"}},
+        ),
+        {},
+    )
+    assert result["urls"] == [
+        "https://www.lesbea.com/modelprofile/1/jane",
+        "https://www.lesbea.com/scene/2/x",
+    ]
+    assert result["studio"]["parent"]["name"] == "Sexy Hub"
+
+
+def test_sexyhub_postprocess_defaults_to_sexyhub_domain():
+    result = aylo_sites.sexyhub_postprocess(
+        scene(urls=["https://www.sexyhub.com/scene/1/x"],
+              studio={"name": "Massage Rooms"}),
+        {},
+    )
+    assert result["urls"] == ["https://www.sexyhub.com/scene/1/x"]
 
 
 def test_why_not_bi_flattens_studio_and_filters_other_sites():
