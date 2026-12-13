@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Package manifests record their published source.** Every scraper manifest
+  now sets `source_repository` to the xscrape index. Stash's package status
+  check lists the source repository of each installed package, and an empty
+  value produced a recurring `Get "": unsupported protocol scheme ""` warning.
+  Packages installed from the published index now also resolve their upgrade
+  state correctly.
 - **Blocked sites return empty results instead of errors.** xRedWap, HQPorner
   and BoyFriendTV report an age gate or uncleared Cloudflare challenge as a
   normal miss, so the Scrape Orchestrator no longer logs one ERROR line per

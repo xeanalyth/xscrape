@@ -1,5 +1,5 @@
 id: LoyalFans
-name: LoyalFans
+name: "XS: LoyalFans"
 metadata:
   description: Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only).
   scene_urls:
@@ -10,7 +10,7 @@ version: "20261212.154849"
 date: "2026-12-12 15:48:49"
 content_hash: d247579f64994dff7e0871a5f391fddf36edec9d2911fd25a825b0f44377ed9c
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - loyalfans.yml
 - loyalfans_scraper.py

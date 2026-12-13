@@ -1,5 +1,5 @@
 id: RealityKings
-name: Reality Kings
+name: "XS: Reality Kings"
 metadata:
   description: Scene, gallery and performer metadata for the Reality Kings network via the Aylo catalogue API.
   index_url: https://www.realitykings.com/scenes
@@ -104,7 +104,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - realitykings.yml
 - realitykings_scraper.py

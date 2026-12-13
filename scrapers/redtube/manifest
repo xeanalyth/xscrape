@@ -1,5 +1,5 @@
 id: RedTube
-name: RedTube
+name: "XS: RedTube"
 metadata:
   description: Scene and performer metadata for redtube.com (JSON-LD).
   performer_urls:
@@ -10,7 +10,7 @@ version: "20261213.071957"
 date: "2026-12-13 07:19:57"
 content_hash: cf4b894acf0c582c74efb2a0fa1251c440573b044a5968af37b298e2910b0f22
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - redtube.yml
 - redtube_scraper.py

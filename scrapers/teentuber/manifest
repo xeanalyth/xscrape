@@ -1,5 +1,5 @@
 id: TeenTuber
-name: TeenTuber
+name: "XS: TeenTuber"
 metadata:
   description: Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards).
   scene_urls:
@@ -10,7 +10,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: f967ef2b2b93de75dad70233f25d639821f5a80a3094c482fca21d9aac762169
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - teentuber.yml
 - teentuber_scraper.py

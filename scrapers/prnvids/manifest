@@ -1,5 +1,5 @@
 id: PRNVIDS
-name: PRNVIDS
+name: "XS: PRNVIDS"
 metadata:
   description: Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).
   scene_urls:
@@ -13,7 +13,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - prnvids.yml
 - prnvids_scraper.py

@@ -1,5 +1,5 @@
 id: YouPorn
-name: YouPorn
+name: "XS: YouPorn"
 metadata:
   description: Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region.
   scene_urls:
@@ -13,7 +13,7 @@ version: "20261213.070531"
 date: "2026-12-13 07:05:31"
 content_hash: 3daee7fe37e165af7248a972a4305aad5d903cd2032c45215640e0b88022efe5
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - youporn.yml
 - youporn_scraper.py

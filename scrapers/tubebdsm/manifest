@@ -1,5 +1,5 @@
 id: TubeBDSM
-name: Tube BDSM
+name: "XS: Tube BDSM"
 metadata:
   description: Scene and performer metadata for the tubebdsm.com aggregator.
   index_url: https://tubebdsm.com/new
@@ -14,7 +14,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - tubebdsm.yml
 - tubebdsm_scraper.py

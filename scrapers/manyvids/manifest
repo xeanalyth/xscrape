@@ -1,5 +1,5 @@
 id: ManyVids
-name: ManyVids
+name: "XS: ManyVids"
 metadata:
   description: Scene and performer metadata for manyvids.com (BFF search API and store API).
   performer_urls:
@@ -10,7 +10,7 @@ version: "20261213.070531"
 date: "2026-12-13 07:05:31"
 content_hash: c20c7bc1b73f768fde5455e10c31ffaba4acf82703c49827e8f97780a1824857
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - manyvids.yml
 - manyvids_scraper.py

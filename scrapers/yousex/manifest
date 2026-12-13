@@ -1,5 +1,5 @@
 id: YouSexMe
-name: YouSexMe
+name: "XS: YouSexMe"
 metadata:
   description: Scene metadata for yousex.me (Article JSON-LD and page metadata).
   index_url: https://yousex.me/best
@@ -12,7 +12,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - yousex.yml
 - yousex_scraper.py

@@ -1,5 +1,5 @@
 id: BiGuysFuck
-name: Bi Guys Fuck
+name: "XS: Bi Guys Fuck"
 metadata:
   description: Scene and performer metadata for biguysfuck.com (HotGuysFuck network).
   index_url: https://www.biguysfuck.com/
@@ -11,7 +11,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 13f3aadf10501c2c899f1657a33da01b62783328d0b872a1b49d88c2bab17648
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - biguysfuck.yml
 - biguysfuck_scraper.py

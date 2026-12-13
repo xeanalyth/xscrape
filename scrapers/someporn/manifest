@@ -1,5 +1,5 @@
 id: SomePorn
-name: Some.Porn
+name: "XS: Some.Porn"
 metadata:
   description: Scene and performer metadata for some.porn (JSON-LD, HTML and site search).
   performer_urls:
@@ -18,7 +18,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - someporn.yml
 - someporn_scraper.py

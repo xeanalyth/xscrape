@@ -1,5 +1,5 @@
 id: PornoLab
-name: PornoLab
+name: "XS: PornoLab"
 metadata:
   description: Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).
   index_url: https://pornolab.net/forum/
@@ -14,7 +14,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 54c3c599c053f44bca16e029e4c4568e715cb6a548e8a39ff2321a15d164707f
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - pornolab.yml
 - pornolab_scraper.py

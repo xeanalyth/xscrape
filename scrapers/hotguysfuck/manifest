@@ -1,5 +1,5 @@
 id: HotGuysFuck
-name: Hot Guys Fuck
+name: "XS: Hot Guys Fuck"
 metadata:
   description: Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search).
   scene_urls:
@@ -10,7 +10,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 20376f1973894b868e4c50968a75f57ad89205928b60ffc1f1d9be0b70691cbe
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - hotguysfuck.yml
 - hotguysfuck_scraper.py

@@ -1,5 +1,5 @@
 id: StepRoleplay
-name: StepRoleplay
+name: "XS: StepRoleplay"
 metadata:
   description: Scene and performer metadata for steproleplay.com (VideoObject JSON-LD).
   performer_urls:
@@ -10,7 +10,7 @@ version: "20261213.071957"
 date: "2026-12-13 07:19:57"
 content_hash: 3b4633d9ebc876393579994dc53eeb09c9ec9edd409ac02f179ee3c538a9888c
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - steproleplay.yml
 - steproleplay_scraper.py

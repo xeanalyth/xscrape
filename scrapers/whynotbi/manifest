@@ -1,5 +1,5 @@
 id: WhyNotBi
-name: Why Not Bi
+name: "XS: Why Not Bi"
 metadata:
   description: Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API.
   gallery_urls:
@@ -18,7 +18,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - whynotbi.yml
 - whynotbi_scraper.py

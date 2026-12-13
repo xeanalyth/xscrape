@@ -1,5 +1,5 @@
 id: IAFD
-name: IAFD
+name: "XS: IAFD"
 metadata:
   description: Group, scene and performer metadata for iafd.com.
   performer_urls:
@@ -12,7 +12,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 1069a9526d92716c3f3757a8b18cc9c791c285c3defdf450842087741413f8d3
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - iafd.yml
 - iafd_scraper.py

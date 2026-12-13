@@ -1,5 +1,5 @@
 id: Pornhub
-name: Pornhub
+name: "XS: Pornhub"
 metadata:
   performer_urls:
   - pornhub.com/model/
@@ -17,7 +17,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: fac2f097b68ec5f2b2be9732c296b3a5d75f0da0e8865ffd2dbf35039a147bd6
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - pornhub.yml
 - pornhub_scraper.py

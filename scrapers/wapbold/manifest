@@ -1,5 +1,5 @@
 id: WapBold
-name: WapBold
+name: "XS: WapBold"
 metadata:
   description: Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds.
   performer_urls: []
@@ -10,7 +10,7 @@ version: "20261213.071957"
 date: "2026-12-13 07:19:57"
 content_hash: aca61636b9c51000ea9e93ebdc6d16c7f92c1111600a84b17e7530db2b8e4765
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - wapbold.yml
 - wapbold_scraper.py

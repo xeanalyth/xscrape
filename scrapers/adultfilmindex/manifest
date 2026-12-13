@@ -1,5 +1,5 @@
 id: AdultFilmIndex
-name: AdultFilmIndex
+name: "XS: AdultFilmIndex"
 metadata:
   description: Group and performer metadata for adultfilmindex.com (Stash JSON API).
   performer_urls:
@@ -11,7 +11,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 20ee979e118d660bac46aa83a785bdc56824744d9a2318463df571a9df3d34f2
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - adultfilmindex.yml
 - adultfilmindex_scraper.py

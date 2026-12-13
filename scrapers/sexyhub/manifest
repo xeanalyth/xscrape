@@ -1,5 +1,5 @@
 id: SexyHub
-name: Sexy Hub
+name: "XS: Sexy Hub"
 metadata:
   index_url: https://sexyhub.com/
   gallery_urls:
@@ -25,7 +25,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 0de8062fc29e327362807ab0f5c3e972cf0e8c2e432d1dc2e553dc28ae680d36
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - sexyhub.yml
 - sexyhub_scraper.py

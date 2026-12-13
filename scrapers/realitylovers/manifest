@@ -1,5 +1,5 @@
 id: RealityLovers
-name: RealityLovers
+name: "XS: RealityLovers"
 metadata:
   description: Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API.
   performer_urls:
@@ -22,7 +22,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: b6448ee273bc1e2b63eeeefea6f9dba991c2585bd0da97a6e014dbf10d3b7cce
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - realitylovers.yml
 - realitylovers_scraper.py

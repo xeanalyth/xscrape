@@ -1,5 +1,5 @@
 id: PornDoe
-name: PornDoe
+name: "XS: PornDoe"
 metadata:
   description: Scene and performer metadata for porndoe.com (JSON-LD, player API and site search).
   performer_urls:
@@ -16,7 +16,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - porndoe.yml
 - porndoe_scraper.py

@@ -1,5 +1,5 @@
 id: VIP4K
-name: VIP4K
+name: "XS: VIP4K"
 metadata:
   description: Scene and performer metadata and free trailer extraction for the VIP4K network (A-Z model index).
   performer_urls: []
@@ -38,7 +38,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - vip4k.yml
 - vip4k_scraper.py

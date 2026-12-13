@@ -1,5 +1,5 @@
 id: ZenPorn
-name: ZenPorn
+name: "XS: ZenPorn"
 metadata:
   description: Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search).
   index_url: https://zenporn.com/videos

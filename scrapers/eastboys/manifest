@@ -1,5 +1,5 @@
 id: EastBoys
-name: EastBoys
+name: "XS: EastBoys"
 metadata:
   description: Scene and performer metadata for eastboys.com (JSON-LD).
   performer_urls:
@@ -11,7 +11,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: c423838070164371359d397e15d94eec94ae8494eda87ed9b84df72730204cc5
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - eastboys.yml
 - eastboys_scraper.py

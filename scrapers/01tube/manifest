@@ -1,5 +1,5 @@
 id: 01Tube
-name: 01Tube
+name: "XS: 01Tube"
 metadata:
   description: Scene and performer metadata for 01tube.com (JSON API based).
   performer_urls:
@@ -14,7 +14,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - 01tube.yml
 - 01tube_scraper.py

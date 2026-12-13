@@ -1,5 +1,5 @@
 id: TNAFlix
-name: TNAFlix
+name: "XS: TNAFlix"
 metadata:
   description: Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges).
   performer_urls:
@@ -10,7 +10,7 @@ version: "20261213.071957"
 date: "2026-12-13 07:19:57"
 content_hash: 48fcb47bd5a12722ff3eddcf0e328577b23b31f39be9e72e949d6e852c047bf4
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - tnaflix.yml
 - tnaflix_scraper.py

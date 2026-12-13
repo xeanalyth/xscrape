@@ -1,5 +1,5 @@
 id: Rule34Video
-name: Rule34Video
+name: "XS: Rule34Video"
 metadata:
   description: Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.
   performer_urls:
@@ -11,7 +11,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 33a040356c71752ac42f15de514823f9c53659b0902f1d3555efcba9670d209e
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - rule34video.yml
 - rule34video_scraper.py

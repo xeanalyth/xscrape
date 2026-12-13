@@ -1,5 +1,5 @@
 id: PrivateHomeClips
-name: PrivateHomeClips
+name: "XS: PrivateHomeClips"
 metadata:
   description: Scene and performer metadata for privatehomeclips.com (KVS JSON API and search).
   scene_urls:
@@ -11,7 +11,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 8d96b32863f70892ee4746b72a5a2406c573875a7e8a8be40d22e33d8972f7fc
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - privatehomeclips.yml
 - privatehomeclips_scraper.py

@@ -1,5 +1,5 @@
 id: 12MILF
-name: 12MILF
+name: "XS: 12MILF"
 metadata:
   description: Scene and performer metadata for 12milf.com (schema.org VideoObject, Clean Tube Player base64 sources and WordPress actors taxonomy).
   performer_urls:
@@ -15,7 +15,7 @@ requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - 12milf.yml
 - 12milf_scraper.py

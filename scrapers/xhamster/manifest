@@ -1,5 +1,5 @@
 id: xHamster
-name: xHamster
+name: "XS: xHamster"
 metadata:
   description: Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback).
   index_url: https://xhamster.com/
@@ -22,7 +22,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 972b04ad955298ec5c0ffbe9c34781eed9665c4f24d168a027eb70075f17d24b
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - xhamster.yml
 - xhamster_scraper.py

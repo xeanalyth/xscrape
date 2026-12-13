@@ -1,5 +1,5 @@
 id: AlohaTube
-name: Aloha Tube
+name: "XS: Aloha Tube"
 metadata:
   description: Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).
   index_url: https://alohatube.com/latest-updates
@@ -10,7 +10,7 @@ version: "20261212.154122"
 date: "2026-12-12 15:41:22"
 content_hash: 469c34b189b48e69da0bb19f6d694ad6bc961d6a7c6418e30491add228cb6414
 requires: []
-source_repository: ""
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
 - alohatube.yml
 - alohatube_scraper.py
