@@ -1,5 +1,5 @@
 id: _xscrape_shared
-name: "XS: Shared Library"
+name: "XS: Common Shared Library"
 metadata:
   description: Shared runtime, dependency discovery and Stash protocol helpers for xscrape.
   scene_urls: []
