@@ -25,6 +25,50 @@ SKIP = {"docs", "logs", "builder", "tools", ".local", "__pycache__", ".git",
         ".community-backup", "disabled"}
 
 # Notes that cannot be inferred from the manifest.
+# Partial-title search results from the 2026-12-13 audit of all 115 installed
+# scene scrapers. True means every tested head/middle/tail fragment resolved to
+# the expected scene; False means at least one fragment returned another scene
+# or no result; None means the title was too short to split, no target was
+# available, or the package was added after the audit. Refresh the raw data with
+# the partial-title audit described in docs/BACKLOG.md.
+PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
+    # Supported: every tested partial resolved to the expected scene.
+    "alohatube": True, "analvids": True, "bigvideo": True,
+    "darknessporn": True, "drtuber": True, "fakings": True,
+    "familystrokes": True, "faplane": True, "fapnado": True,
+    "gaywire": True, "iafd": True, "iceporn": True, "inporn": True,
+    "iporntv": True, "ixxx": True, "keporn": True, "letsdoeit": True,
+    "mofos": True, "nastyclub": True, "pornbaker": True, "porndoe": True,
+    "pornflip": True, "pornhub": True, "pornone": True, "pornslash": True,
+    "porntry": True, "privatehomeclips": True, "prnvids": True,
+    "punishworld": True, "redtube": True, "sexyhub": True, "someporn": True,
+    "stiefmutter": True, "sugardaddyporn": True, "teen21": True,
+    "thumbzilla": True, "tnaflix": True, "touchmywife": True, "tporn": True,
+    "tubebdsm": True, "uanal": True, "vidzx": True, "vip4k": True,
+    "vxxx": True, "whynotbi": True, "xnxx": True,
+    # Not reliable: the expected scene was in the results but another scene was
+    # selected, or the site's own search did not return it for partial phrases.
+    "01tube": False, "12milf": False, "aznude": False, "beeg": False,
+    "biguysfuck": False, "burningangel": False, "definebabe": False,
+    "eastboys": False, "eporner": False, "faphouse": False,
+    "fetishshrine": False, "fuxxx": False, "gayhdporno": False,
+    "hotguysfuck": False, "kink": False, "kinkytom": False, "kvs": False,
+    "manyvids": False, "mypervyfamily": False, "myvidster": False,
+    "nuvid": False, "pimpbunny": False, "pornhat": False,
+    "pornmegaload": False, "pornzog": False, "roccosiffredifilms": False,
+    "steproleplay": False, "teentuber": False, "thefantazy": False,
+    "wapbold": False, "xfeed": False, "xhamster": False, "xvideos": False,
+    "xxxbunker": False, "youjizz": False, "youporn": False, "yousex": False,
+    "zenporn": False,
+    # Not assessed: title too short to split, no target, or added later.
+    "bangbros": None, "bdsmx": None, "boyfriendtv": None, "brazzers": None,
+    "czechhunter": None, "hqporner": None, "loyalfans": None,
+    "manporn": None, "pornolab": None, "qorno": None, "realitykings": None,
+    "realitylovers": None, "rule34video": None, "txxx": None,
+    "xcavy": None, "xredwap": None,
+}
+TITLE_ACTIONS = ("sceneByName", "sceneByFragment", "sceneByQueryFragment")
+
 EXTRA_NOTES: Dict[str, str] = {
     "12milf": "Stash: optional curl_cffi impersonation fallback.",
     "drtuber": "Stash: optional curl_cffi impersonation fallback.",
@@ -114,9 +158,20 @@ def tick(value: bool) -> str:
     return "✓" if value else "—"
 
 
+def partial_title_tick(data: Dict[str, Any]) -> str:
+    """Indicate whether partial titles resolve reliably for this package."""
+    if not any(data["actions"][key] for key in TITLE_ACTIONS):
+        return "—"
+    status = PARTIAL_TITLE_AUDIT.get(data["directory"])
+    if status is None:
+        return "?"
+    return "✓" if status else "✗"
+
+
 def row(name: str, data: Dict[str, Any]) -> str:
     fields = [name, tick(data["ytdlp"]), tick(data["stash"])]
     fields.extend(tick(data["actions"][key]) for key, _ in ACTION_COLUMNS)
+    fields.insert(7, partial_title_tick(data))
     fields.append(data["notes"])
     return "| " + " | ".join(fields) + " |"
 
@@ -158,11 +213,11 @@ def main(check: bool = False) -> int:
 
     header = (
         "| Platform | YT-DLP | Stash | Scene URL | Scene name | "
-        "Scene fragment | Scene query fragment | Performer URL | "
-        "Performer name | Performer fragment | Notes |")
+        "Scene fragment | Scene query fragment | Partial title | "
+        "Performer URL | Performer name | Performer fragment | Notes |")
     separator = (
         "| --- | :---: | :---: | :---: | :---: | :---: | :---: | "
-        ":---: | :---: | :---: | --- |")
+        ":---: | :---: | :---: | :---: | --- |")
     lines = [
         "# Supported platform features",
         "",
@@ -186,6 +241,11 @@ def main(check: bool = False) -> int:
     lines.extend([
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
+        "- **Partial title** — `✓` head/middle/tail fragments of a known scene"
+        " title resolved to that scene in the 2026-12-13 audit; `✗` at least one"
+        " tested fragment returned another scene or no result; `?` not assessed"
+        " (title too short to split, no target, or package added later); `—` no"
+        " scene title action.",
         "",
         "## Network requirements",
         "",

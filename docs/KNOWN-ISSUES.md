@@ -180,3 +180,37 @@ direct request still gets 403 on cold runs. Warm the session when a preview
 must return quickly.
 
 Priority: medium (anti-bot timing).
+
+## Partial-title scene searches — site search limits
+
+Audited 2026-12-13 against all 115 installed scene scrapers with a title
+action. For each package a real scene URL was scraped through that scraper to
+get its canonical title, then head, middle, tail and short-head fragments were
+submitted through Stash's scene-name scrape and compared with the expected
+scene. The `Partial title` column in
+[SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md) marks each package, and the raw
+data is under `logs/partial-titles/20261213-175036/`.
+
+The packages below return the full-title match but did not resolve at least one
+partial fragment to the expected scene. This is a search limitation, not a
+parser regression; a full title or filename still scrapes correctly.
+
+**Site search does not return the scene for partial phrases (24):** 12MILF,
+Beeg (tag search only), BiGuysFuck, FetishShrine, KVS/avexxx, KVS/bdsmhole,
+KVS/pornicom, KVS/sleazyneasy, KVS/trahkino, KinkyTom, ManyVids, MyVidster,
+Nuvid, PimpBunny, PornMegaload, RoccoSiffrediFilms, StepRoleplay, TheFantazy,
+XXXBunker, Xfeed, YouPorn, YouSexMe, ZenPorn, xHamster.
+
+**Result selection needs the same word-coverage matcher used by RedTube (23):**
+01Tube, Aznude, BurningAngel, DefineBabe, EastBoys, Eporner, FapHouse, Fuxxx,
+GayHDPorno, HotGuysFuck, KVS/3movs, KVS/analdin, KVS/babestube, KVS/porngem,
+KVS/xozilla, Kink, MyPervyFamily, PornHat, PornZog, TeenTuber, WapBold, XVideos,
+YouJizz. In these cases the expected scene is in the site's search results but
+the scraper's exact/prefix matcher falls back to a different hit. Applying the
+RedTube word-coverage score selects the right scene for 42 of the 50 affected
+fragments; the rest are ambiguous two- or three-word fragments that also match
+shorter titles.
+
+Priority: medium for the matcher group (wrong scene can be attached to a file),
+low for the rest (the lookup returns a miss or another result rather than a
+parse failure).
