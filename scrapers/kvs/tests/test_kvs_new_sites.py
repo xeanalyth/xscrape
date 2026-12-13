@@ -157,6 +157,16 @@ def test_parse_analdin_performer():
     assert performer["image"].endswith("/191/s2_b.jpg")
 
 
+def test_parse_analdin_performer_without_bm_right_wrapper():
+    page = ANALDIN_MODEL_HTML.replace(
+        '<div class="bm-right">\n  <div class="headline">',
+        '<div class="content">\n  <div class="headline">').replace(
+        "</div>\n</div></div>", "</div></div>")
+    assert 'class="bm-right"' not in page
+    performer = kvs.parse_performer(page, ANALDIN_MODEL, "analdin")
+    assert performer["name"] == "Remy Lacroix"
+
+
 def test_parse_xgroovy_performer():
     performer = kvs.parse_performer(
         XGROOVY_MODEL_HTML, XGROOVY_MODEL, "xgroovy")

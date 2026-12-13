@@ -5,6 +5,31 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Faplane yt-dlp metadata.** A local extractor now handles
+  `faplane.com/video/<id>/<slug>` and reads the public video API for the real
+  title, duration, upload date and poster; yt-dlp previously fell through to the
+  generic HTML5 extractor, which reported a filename-derived title. The scene
+  page's schema.org `VideoObject`, OpenGraph tags and `<video>` element are the
+  fallback when the API is unavailable.
+- **KVS scene images on `mjedge.net`.** KVS scenes whose preview is served from
+  the `mjedge.net` screenshot CDN now embed the image as a `data:` URI at scrape
+  time. Stash refetches scene images without the page's Referer, and that CDN
+  intermittently answered the refetch with HTTP 403; embedding removes the
+  second request. Other image hosts are left as ordinary URLs.
+- **KVS performer pages and name lookups.** Model pages that dropped the
+  `bm-right` wrapper around the headline now parse their name instead of
+  falling back to the page title (`Alisa Ford's - 4 Movies`), and a trailing
+  possessive `'s` no longer prevents an exact-name match when a model page
+  titles the performer that way.
+- **YouJizz script output.** A failed or removed scene page now prints valid
+  JSON (`{}` or `[]`) and exits 0 instead of exiting with empty stdout, so
+  Stash reports a normal miss rather than
+  `could not unmarshal json from script output: EOF`.
+- **ManyVids deleted videos.** A 404/410 from the video detail endpoint is now
+  treated as a miss: `sceneByURL` returns an empty fragment, and a
+  fragment/title lookup skips the deleted search result and tries the next one
+  instead of failing the whole scrape.
+
 - **TNAFlix scene performers and descriptions.** Scene pages tag performers in
   the detail badge row (`badge-kiss` profile links), so `sceneByURL`,
   `sceneByName` and the fragment actions now return them. The description is

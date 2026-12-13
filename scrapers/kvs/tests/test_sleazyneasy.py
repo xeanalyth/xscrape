@@ -33,6 +33,52 @@ def test_parse_scene():
     assert "3D Anal" in tags
 
 
+def test_embed_image_targets_mjedge_hosts(monkeypatch):
+    calls = []
+
+    def fake_bytes(url, proxy=None):
+        calls.append(url)
+        return b"\xff\xd8\xffjpeg-data"
+
+    monkeypatch.setattr(kvs, "http_bytes", fake_bytes)
+
+    assert kvs.embed_image(
+        "https://i.analdin.com/contents/videos_screenshots/1/2/preview.jpg"
+    ) == "https://i.analdin.com/contents/videos_screenshots/1/2/preview.jpg"
+    assert calls == []
+
+    data = kvs.embed_image(
+        "https://c8611bde84.mjedge.net/contents/videos_screenshots/1/2/preview.jpg")
+    assert data.startswith("data:image/jpeg;base64,")
+    assert calls == [
+        "https://c8611bde84.mjedge.net/contents/videos_screenshots/1/2/preview.jpg"]
+
+
+def test_fetch_scene_embeds_mjedge_image(monkeypatch):
+    monkeypatch.setattr(
+        kvs, "http_text", lambda url, proxy=None: fixture("sleazyneasy_scene.html"))
+    monkeypatch.setattr(
+        kvs, "http_bytes", lambda url, proxy=None: b"\xff\xd8\xffjpeg-data")
+
+    scene = kvs.fetch_scene(SCENE_URL)
+
+    assert scene["image"].startswith("data:image/jpeg;base64,")
+
+
+def test_fetch_scene_keeps_image_url_when_embed_fails(monkeypatch):
+    monkeypatch.setattr(
+        kvs, "http_text", lambda url, proxy=None: fixture("sleazyneasy_scene.html"))
+
+    def blocked(url, proxy=None):
+        raise kvs.ScraperError(f"HTTP 403 for {url}", status=403)
+
+    monkeypatch.setattr(kvs, "http_bytes", blocked)
+
+    scene = kvs.fetch_scene(SCENE_URL)
+
+    assert scene["image"].endswith("/3287196/preview.jpg")
+
+
 def test_parse_performer():
     performer = kvs.parse_performer(
         fixture("sleazyneasy_model.html"), MODEL_URL)

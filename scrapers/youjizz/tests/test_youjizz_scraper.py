@@ -127,6 +127,20 @@ def test_stash_search_miss_prints_empty_list(monkeypatch):
     assert out.getvalue().strip() == "[]"
 
 
+def test_stash_scene_error_prints_empty_object(monkeypatch):
+    monkeypatch.setattr(
+        sys, "stdin", io.StringIO('{"url": "https://www.youjizz.com/videos/gone-1.html"}'))
+    monkeypatch.setattr(
+        yj, "stash_action",
+        lambda action, payload: (_ for _ in ()).throw(yj.ScraperError("Not found")))
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+
+    assert yj._stash("sceneByURL") == 0
+
+    assert out.getvalue().strip() == "{}"
+
+
 def test_stash_result_renames_url_key():
     assert yj._stash_result({"url": "https://example.com/x"}) == {
         "urls": ["https://example.com/x"]}

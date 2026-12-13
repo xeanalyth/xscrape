@@ -8,8 +8,9 @@ Stash metadata scraper for **faplane.com**.
 | --- | --- |
 | `faplane.yml` | Stash YAML scraper. |
 | `faplane_scraper.py` | Scene and performer JSON-API scraper used by the YAML script actions. |
+| `yt_dlp_plugins/extractor/faplane.py` | Local yt-dlp extractor for scene links. |
 | `manifest` | Stash package manifest. |
-| `tests/` | Offline scene and performer tests. |
+| `tests/` | Offline scene, performer and yt-dlp tests. |
 
 ## Stash actions
 
@@ -41,6 +42,24 @@ scraper therefore resolves model names mentioned in the scene title or
 description and attaches them only when the model API returns an exact name
 match. Faplane descriptions usually name the talent, so most studio scenes pick
 up their performers this way; scenes with an anonymised description do not.
+
+## yt-dlp extractor
+
+`yt_dlp_plugins/extractor/faplane.py` handles `faplane.com/video/<id>/<slug>`.
+Faplane scenes are free and served from its own CDN, so yt-dlp's generic HTML5
+extractor could already download the `source.mp4`; this extractor adds the real
+title (instead of a filename-derived one), the duration, the upload date and
+the poster thumbnail from the public `/api/v1/videos/<slug>` JSON. When the API
+is unavailable it falls back to the scene page's schema.org `VideoObject`,
+OpenGraph tags and `<video>` element. Paid or removed scenes raise a normal
+"no video source" error instead of falling through to the generic extractor.
+
+```bash
+yt-dlp --simulate 'https://faplane.com/video/<id>/<slug>/'
+```
+
+There is no bundled official faplane extractor, so this plugin is the only IE
+for the site.
 
 ## Tests
 

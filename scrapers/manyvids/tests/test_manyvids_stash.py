@@ -115,6 +115,51 @@ def test_fetch_performer_rejects_empty_payload(monkeypatch):
         mv.fetch_performer("https://www.manyvids.com/Profile/42/alex-doe")
 
 
+def test_scene_error_carries_status(monkeypatch):
+    def gone(url, proxy=None):
+        raise mv.ScraperError(f"HTTP 410 for {url}", status=410)
+
+    monkeypatch.setattr(mv, "http_json", gone)
+    with pytest.raises(mv.ScraperError) as excinfo:
+        mv.fetch_scene("https://www.manyvids.com/Video/1234567/gone")
+    assert excinfo.value.status == 410
+
+
+def test_scene_url_treats_gone_as_miss(monkeypatch):
+    monkeypatch.setattr(
+        mv, "fetch_scene",
+        lambda value: (_ for _ in ()).throw(mv.ScraperError("HTTP 410", status=410)))
+    assert mv.stash_action(
+        "sceneByURL",
+        {"url": "https://www.manyvids.com/Video/1234567/gone"}) == {}
+
+
+def test_fragment_search_skips_deleted_video(monkeypatch):
+    monkeypatch.setattr(mv, "search_scenes", lambda title, limit=20: [
+        {"title": "A Scene", "url": "https://www.manyvids.com/Video/1/gone"},
+        {"title": "A Scene", "url": "https://www.manyvids.com/Video/2/live"},
+    ])
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: (
+        (_ for _ in ()).throw(mv.ScraperError("HTTP 410", status=410))
+        if "/video/1" in url else {"data": {**SCENE, "id": 2}}))
+
+    scene = mv.scene_from_fragment({"title": "A Scene"})
+
+    assert scene["code"] == "2"
+
+
+def test_fragment_search_keeps_real_errors(monkeypatch):
+    monkeypatch.setattr(mv, "search_scenes", lambda title, limit=20: [
+        {"title": "A Scene", "url": "https://www.manyvids.com/Video/1/a-scene"},
+    ])
+    monkeypatch.setattr(
+        mv, "fetch_scene",
+        lambda value: (_ for _ in ()).throw(mv.ScraperError("HTTP 503", status=503)))
+
+    with pytest.raises(mv.ScraperError, match="503"):
+        mv.scene_from_fragment({"title": "A Scene"})
+
+
 def test_scene_actions_are_scripts():
     definition = load_definition()
     for action in ("sceneByURL", "sceneByName", "sceneByQueryFragment",

@@ -295,6 +295,28 @@ def test_search_performers(monkeypatch, site, name, expected):
     assert results[0]["url"].startswith("https://")
 
 
+def test_name_matches_possessive_suffix():
+    assert kvs._name_matches("Alisa Ford's", "Alisa Ford")
+    assert kvs._name_matches("Alisa Ford", "Alisa Ford")
+    assert not kvs._name_matches("Alisa Ford", "Alisa Lane")
+    assert not kvs._name_matches("", "Alisa Ford")
+
+
+def test_search_performers_falls_back_to_possessive_page(monkeypatch):
+    monkeypatch.setattr(kvs, "http_text", lambda *a, **k: "<html></html>")
+    monkeypatch.setattr(kvs, "fetch_performer", lambda value, site=None: {
+        "name": "Alisa Ford's",
+        "url": "https://www.analdin.xxx/models/alisa-ford/",
+    })
+
+    results = kvs.search_performers("analdin", "Alisa Ford")
+
+    assert results == [{
+        "name": "Alisa Ford's",
+        "url": "https://www.analdin.xxx/models/alisa-ford/",
+    }]
+
+
 @pytest.mark.parametrize("site", ["porntrex", "xozilla", "sexvid"])
 def test_stash_scene_by_url(monkeypatch, site):
     scene_html, url = SCENE_FIXTURES[site]

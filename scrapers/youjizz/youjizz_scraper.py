@@ -349,13 +349,21 @@ def _stash_result(value):
 
 
 def _stash(action: str) -> int:
+    search_action = action.endswith("ByName")
     try:
         payload = json.load(sys.stdin)
     except ValueError as exc:
-        raise ScraperError(f"Invalid JSON on stdin: {exc}") from exc
+        print(f"error: invalid JSON on stdin: {exc}", file=sys.stderr)
+        payload = {}
     if not isinstance(payload, dict):
         payload = {}
-    result = _stash_result(stash_action(action, payload))
+    try:
+        result = _stash_result(stash_action(action, payload))
+    except Exception as exc:  # always emit JSON so Stash does not see EOF
+        print(f"error: {exc}", file=sys.stderr)
+        result = [] if search_action else {}
+    if result is None:
+        result = [] if search_action else {}
     print(json.dumps(result, ensure_ascii=False))
     return 0
 

@@ -61,6 +61,10 @@ EXTENSION_RE = re.compile(
 class ScraperError(RuntimeError):
     """Raised when the API cannot be read or returns unexpected data."""
 
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
+
 
 _proxy_override: Optional[str] = None
 
@@ -77,10 +81,11 @@ def _proxy() -> Optional[str]:
 
 def _curl_json(url: str, proxy: str) -> Any:
     command = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy, "-A", USER_AGENT,
         "-H", "Accept: application/json",
         "-H", f"Referer: {BASE}/",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -91,8 +96,15 @@ def _curl_json(url: str, proxy: str) -> Any:
     if process.returncode != 0:
         detail = process.stderr.strip() or f"exit code {process.returncode}"
         raise ScraperError(f"Request failed for {url}: {detail}")
+    body, _, status_text = process.stdout.rpartition("\n__HTTP_STATUS__")
     try:
-        return json.loads(process.stdout)
+        status = int(status_text or 0)
+    except ValueError:
+        status = 0
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    try:
+        return json.loads(body)
     except json.JSONDecodeError as exc:
         raise ScraperError(f"Invalid JSON from {url}") from exc
 
@@ -116,7 +128,7 @@ def _urllib_json(url: str, proxy: Optional[str]) -> Any:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
     except urllib.error.HTTPError as exc:
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(f"Request failed for {url}: {exc.reason}") from exc
     try:
@@ -271,6 +283,16 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     return _scene_from_data(data)
 
 
+def _fetch_scene_optional(value: Any) -> Dict[str, Any]:
+    """Fetch a scene, treating a deleted or removed video as a normal miss."""
+    try:
+        return fetch_scene(value)
+    except ScraperError as exc:
+        if getattr(exc, "status", None) in GONE_STATUSES:
+            return {}
+        raise
+
+
 def _search_result(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     title = _clean(item.get("title"))
     video_id = item.get("id")
@@ -304,9 +326,8 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     return results
 
 
-def _first_result(title: str) -> Optional[Dict[str, Any]]:
-    results = search_scenes(title, limit=1)
-    return results[0] if results else None
+# Detail endpoints answer 404/410 for videos that search still lists.
+GONE_STATUSES = (404, 410)
 
 
 # ---------------------------------------------------------------------------
@@ -443,18 +464,21 @@ def _fragment_title(payload: Dict[str, Any]) -> str:
 def scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = _fragment_url(payload)
     if url and _video_id(url):
-        return fetch_scene(url)
+        return _fetch_scene_optional(url)
     code = str(payload.get("code") or "").strip()
     if code.isdigit():
-        return fetch_scene(code)
+        return _fetch_scene_optional(code)
     title = EXTENSION_RE.sub("", _fragment_title(payload))
     match = NUMBER_RE.search(title)
     if match:
-        return fetch_scene(match.group(0))
-    result = _first_result(title)
-    if not result:
-        return {}
-    return fetch_scene(result["url"])
+        return _fetch_scene_optional(match.group(0))
+    # Search can list ids whose detail page is already gone, so skip those
+    # results instead of failing the whole fragment lookup.
+    for result in search_scenes(title, limit=5):
+        scene = _fetch_scene_optional(result["url"])
+        if scene:
+            return scene
+    return {}
 
 
 def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -471,7 +495,7 @@ def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
-        return fetch_scene(_fragment_url(payload) or "")
+        return _fetch_scene_optional(_fragment_url(payload) or "")
     if action == "sceneByName":
         return search_scenes(str(payload.get("name") or payload.get("title") or ""))
     if action in ("sceneByFragment", "sceneByQueryFragment"):

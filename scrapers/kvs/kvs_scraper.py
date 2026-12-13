@@ -21,9 +21,11 @@ case).  SOCKS proxies are supported through ``curl``.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as _dt
 import html
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -552,6 +554,113 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
             raise ScraperError(SOCKS_HINT)
         return _urllib_text(url, proxy)
     return _urllib_text(url, None)
+
+
+def _curl_bytes(url: str, proxy: str) -> bytes:
+    cmd = [
+        "curl",
+        "-sSL",
+        "--max-time",
+        str(TIMEOUT),
+        "--proxy",
+        proxy,
+        "-A",
+        USER_AGENT,
+        "-w",
+        "\n__HTTP_STATUS__%{http_code}",
+        url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True)
+    except FileNotFoundError as exc:  # pragma: no cover - environment specific
+        raise ScraperError(
+            "curl is required when a proxy is configured; install curl or unset "
+            "KVS_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+        ) from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.decode("utf-8", "replace").strip() or (
+            f"exit code {proc.returncode}")
+        raise ScraperError(f"Request failed for {url}: {detail}")
+
+    body, _, status_text = proc.stdout.rpartition(b"\n__HTTP_STATUS__")
+    try:
+        status = int(status_text or 0)
+    except ValueError:
+        status = 0
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body
+
+
+def _urllib_bytes(url: str, proxy: Optional[str]) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
+    })
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+        open_request = opener.open
+    else:
+        open_request = urllib.request.urlopen
+    try:
+        with open_request(request, timeout=TIMEOUT) as response:
+            return response.read()
+    except urllib.error.HTTPError as exc:
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise ScraperError(f"Request failed for {url}: {exc.reason}") from exc
+
+
+def http_bytes(url: str, proxy: Optional[str] = None) -> bytes:
+    """GET *url* and return the raw body, using the configured proxy."""
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit and _bypass_proxy(url):
+        proxy = None
+    if proxy:
+        if shutil.which("curl"):
+            return _curl_bytes(url, proxy)
+        if proxy.lower().startswith("socks"):
+            raise ScraperError(SOCKS_HINT)
+        return _urllib_bytes(url, proxy)
+    return _urllib_bytes(url, None)
+
+
+# Stash refetches scene images without the page's Referer, and the KVS
+# ``mjedge.net`` screenshot CDN intermittently answers that with HTTP 403.
+# Embed those images as data URIs at scrape time so Stash never refetches them.
+EMBED_IMAGE_HOSTS = ("mjedge.net",)
+
+
+def _image_mime(body: bytes, url: str) -> str:
+    if body.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if body.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+        return "image/webp"
+    return mimetypes.guess_type(url)[0] or "image/jpeg"
+
+
+def _embed_host(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    return any(host == suffix or host.endswith("." + suffix)
+               for suffix in EMBED_IMAGE_HOSTS)
+
+
+def embed_image(url: Optional[str]) -> Optional[str]:
+    """Return a data URI for a flaky image host, or the URL unchanged."""
+    if not url or url.startswith("data:") or not _embed_host(url):
+        return url
+    try:
+        body = http_bytes(url)
+    except ScraperError:
+        return url
+    if not body:
+        return url
+    mime = _image_mime(body, url)
+    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
 
 
 # ---------------------------------------------------------------------------
@@ -2308,6 +2417,20 @@ def normalize_title(value: str) -> str:
     return " ".join(TITLE_NOISE_RE.sub(" ", cleaned).split())
 
 
+def _name_matches(found: str, wanted: str) -> bool:
+    """Compare performer names, tolerating a possessive ``'s`` suffix.
+
+    Some KVS model pages title the performer as ``Name's`` (for example
+    ``Alisa Ford's``), which normalises to ``name s`` when the apostrophe is
+    removed. Treat that as the same person as ``Name``.
+    """
+    left = normalize_title(found)
+    right = normalize_title(wanted)
+    if not left or not right:
+        return False
+    return left == right or left == f"{right} s"
+
+
 def pick_best(
         items: Iterable[Dict[str, Any]], title: str) -> Optional[Dict[str, Any]]:
     candidates = [item for item in items if isinstance(item, dict)]
@@ -2345,7 +2468,10 @@ def fetch_scene(value: Any, site: Optional[str] = None) -> Dict[str, Any]:
     site = _site_or_raise(site, url)
     if not is_scene_url(site, url):
         raise ScraperError(f"Not a {SITES[site]['name']} scene URL: {value!r}")
-    return parse_scene(http_text(url), url, site)
+    scene = parse_scene(http_text(url), url, site)
+    if scene.get("image"):
+        scene["image"] = embed_image(scene["image"])
+    return scene
 
 
 def scene_for_title(
@@ -2528,6 +2654,12 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
             r'<div class="bm-right">\s*<div class="headline">\s*'
             r"<h2>(.*?)</h2>",
         )
+        if not name:
+            # The current model template drops the ``bm-right`` wrapper.
+            name = _match(
+                html_text,
+                r'<div class="headline">\s*<h2>(.*?)</h2>',
+            )
         if name:
             return _clean_text(name)
     if site == "xgroovy":
@@ -2812,7 +2944,7 @@ def search_performers(site: str, name: str, limit: int = 20) -> List[Dict[str, s
             if exc.status == 404:
                 return []
             raise
-        if normalize_title(performer.get("name", "")) == wanted:
+        if _name_matches(performer.get("name", ""), name):
             return [{"name": performer["name"], "url": performer["url"]}]
     return results
 
@@ -2838,7 +2970,7 @@ def performer_for_name(
             if exc.status == 404:
                 continue
             raise
-        if normalize_title(performer.get("name", "")) == normalize_title(cleaned):
+        if _name_matches(performer.get("name", ""), cleaned):
             return performer
 
     if entries:
@@ -2854,7 +2986,7 @@ def performer_for_name(
         if exc.status == 404:
             return None
         raise
-    if normalize_title(performer.get("name", "")) == normalize_title(cleaned):
+    if _name_matches(performer.get("name", ""), cleaned):
         return performer
     return performer
 
