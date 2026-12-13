@@ -19,86 +19,85 @@ changes are not listed here; see the commit history for those.
   value produced a recurring `Get "": unsupported protocol scheme ""` warning.
   Packages installed from the published index now also resolve their upgrade
   state correctly.
-- **Blocked sites return empty results instead of errors.** xRedWap, HQPorner
-  and BoyFriendTV report an age gate or uncleared Cloudflare challenge as a
-  normal miss, so the Scrape Orchestrator no longer logs one ERROR line per
-  scene. The two solver-backed sites also cap the direct request plus solver
-  attempt inside the orchestrator's 45-second budget (tunable with
+- **UPDATED SCRAPER: xRedWap, HQPorner, BoyFriendTV.** These sites report an
+  age gate or uncleared Cloudflare challenge as a normal miss, so the Scrape
+  Orchestrator no longer logs one ERROR line per scene. The two solver-backed
+  sites also cap the direct request plus solver attempt inside the
+  orchestrator's 45-second budget (tunable with
   `XREDWAP_FLARESOLVERR_TIMEOUT_MS` / `HQPORNER_FLARESOLVERR_TIMEOUT_MS`).
-- **PornZog falls back to a direct request and derives a thumbnail.** The shared
-  proxy intermittently answers `CONNECT 503`; when no proxy was requested
-  explicitly the scraper retries the page directly. Pages without `og:image`
-  get the deterministic `tn1` thumbnail for their video id.
-- **No-result searches are misses, not failures.** RedTube, Nuvid, Thumbzilla,
-  XNXX, XXXBunker, XVideos, TNAFlix, WapBold, ManPorn, DefineBabe, PornFlip and
-  the KVS family now treat the site's 404 for an empty query as an empty result
-  set. The same packages capture the HTTP status from the curl path, which the
-  old `curl -f` wrapper discarded.
-- **YouPorn 404s are misses.** A removed `/watch/<id>/` or a `/search/` query
+- **UPDATED SCRAPER: PornZog.** The shared proxy intermittently answers
+  `CONNECT 503`; when no proxy was requested explicitly the scraper retries the
+  page directly. Pages without `og:image` get the deterministic `tn1`
+  thumbnail for their video id.
+- **UPDATED SCRAPER: RedTube, Nuvid, Thumbzilla, XNXX, XXXBunker, XVideos,
+  TNAFlix, WapBold, ManPorn, DefineBabe, PornFlip and KVS.** Sites now treat a
+  404 for an empty query as an empty result set. The same packages capture the
+  HTTP status from the curl path, which the old `curl -f` wrapper discarded.
+- **UPDATED SCRAPER: YouPorn.** A removed `/watch/<id>/` or a `/search/` query
   with no matches now returns an empty scene or result list. The script already
   emitted valid JSON on failures.
-- **iPornTV always emits JSON.** A search 404 is treated as no results, and an
+- **UPDATED SCRAPER: iPornTV.** A search 404 is treated as no results, and an
   unexpected Stash-action error prints an empty fragment instead of exiting
   with no stdout (which Stash reported as `EOF`).
-- **GayHDPorno retries transient WAF responses.** HTTP 448 (Cloudflare custom
-  block), 429 and 503 on the search route are retried with a short backoff
-  before the error is surfaced.
-- **ManyVids treats a private video as a miss.** A detail endpoint 403 plus the
-  existing 404/410 now count as an unavailable video, so the next search result
-  is tried without an error line.
-- **Expected title misses are quiet.** iXXX returns an empty fragment instead
-  of raising, and NastyClub/RealityLovers no longer print a no-match message to
-  stderr (which Stash logs at ERROR) when the site simply has no matching
-  scene.
-- **Vxxx ignores foreign scene URLs.** A fragment's URL is only read as a Vxxx
-  id when the host is `vxxx.com`, so a `/videos/17/…` URL from another site no
-  longer fetches video id 17.
-- **InPorn and StepRoleplay request budget.** Their internal request timeout
+- **UPDATED SCRAPER: GayHDPorno.** HTTP 448 (Cloudflare custom block), 429 and
+  503 on the search route are retried with a short backoff before the error is
+  surfaced.
+- **UPDATED SCRAPER: ManyVids.** A detail endpoint 403 plus the existing
+  404/410 now count as an unavailable video, so the next search result is tried
+  without an error line.
+- **UPDATED SCRAPER: iXXX, NastyClub, RealityLovers.** iXXX returns an empty
+  fragment instead of raising, and NastyClub/RealityLovers no longer print a
+  no-match message to stderr (which Stash logs at ERROR) when the site simply
+  has no matching scene.
+- **UPDATED SCRAPER: Vxxx.** A fragment's URL is only read as a Vxxx id when
+  the host is `vxxx.com`, so a `/videos/17/…` URL from another site no longer
+  fetches video id 17.
+- **UPDATED SCRAPER: InPorn, StepRoleplay.** Their internal request timeout
   dropped from 30 to 20 seconds so a stalled request cannot consume the
   orchestrator's 45-second per-scraper deadline.
-- **New Hotntubes scraper.** Scenes from `hotntubes.com/to/<id>-<slug>.html`
+- **NEW SCRAPER: Hotntubes.** Scenes from `hotntubes.com/to/<id>-<slug>.html`
   now scrape their title, artwork and tag links, with title search through the
   site's `/top/<query>` listing. A local yt-dlp extractor handles the direct
   MP4 (the advertised HLS manifest answered HTTP 403). The site exposes no
   performers, studio, description, date or duration.
-- **Sleazyneasy name search.** The site's `/search/` path sits behind a
+- **UPDATED SCRAPER: Sleazyneasy.** The site's `/search/` path sits behind a
   Cloudflare challenge, so every title lookup returned HTTP 403. Search now
   uses the site's unblocked listing endpoint (`latest-updates/?q=…`) and reads
   its `div.thumb` result cards, which differ from the old `div.item` markup.
   Scene-name lookups return results again.
-- **RedTube partial-title matching.** Title lookups used to fall back to the
+- **UPDATED SCRAPER: RedTube.** Title lookups used to fall back to the
   first search result whenever no title matched exactly or as a prefix, so a
   middle-of-title or reordered query (for example `bellatrix taboo encounter`)
   could return a completely unrelated scene. Results are now scored by the
   share of the wanted words they contain, and a lookup returns no scene
   instead of a wrong one when nothing matches confidently.
-- **Faplane yt-dlp metadata.** A local extractor now handles
+- **UPDATED SCRAPER: Faplane.** A local extractor now handles
   `faplane.com/video/<id>/<slug>` and reads the public video API for the real
   title, duration, upload date and poster; yt-dlp previously fell through to the
   generic HTML5 extractor, which reported a filename-derived title. The scene
   page's schema.org `VideoObject`, OpenGraph tags and `<video>` element are the
   fallback when the API is unavailable.
-- **KVS scene images on `mjedge.net`.** KVS scenes whose preview is served from
-  the `mjedge.net` screenshot CDN now embed the image as a `data:` URI at scrape
+- **UPDATED SCRAPER: KVS.** Scenes whose preview is served from the
+  `mjedge.net` screenshot CDN now embed the image as a `data:` URI at scrape
   time. Stash refetches scene images without the page's Referer, and that CDN
   intermittently answered the refetch with HTTP 403; embedding removes the
   second request. Other image hosts are left as ordinary URLs.
-- **KVS performer pages and name lookups.** Model pages that dropped the
-  `bm-right` wrapper around the headline now parse their name instead of
+- **UPDATED SCRAPER: KVS.** Model pages that dropped the `bm-right` wrapper
+  around the headline now parse their name instead of
   falling back to the page title (`Alisa Ford's - 4 Movies`), and a trailing
   possessive `'s` no longer prevents an exact-name match when a model page
   titles the performer that way.
-- **YouJizz script output.** A failed or removed scene page now prints valid
+- **UPDATED SCRAPER: YouJizz.** A failed or removed scene page now prints valid
   JSON (`{}` or `[]`) and exits 0 instead of exiting with empty stdout, so
   Stash reports a normal miss rather than
   `could not unmarshal json from script output: EOF`.
-- **ManyVids deleted videos.** A 404/410 from the video detail endpoint is now
-  treated as a miss: `sceneByURL` returns an empty fragment, and a
+- **UPDATED SCRAPER: ManyVids.** A 404/410 from the video detail endpoint is
+  now treated as a miss: `sceneByURL` returns an empty fragment, and a
   fragment/title lookup skips the deleted search result and tries the next one
   instead of failing the whole scrape.
 
-- **TNAFlix scene performers and descriptions.** Scene pages tag performers in
-  the detail badge row (`badge-kiss` profile links), so `sceneByURL`,
+- **UPDATED SCRAPER: TNAFlix.** Scene pages tag performers in the detail
+  badge row (`badge-kiss` profile links), so `sceneByURL`,
   `sceneByName` and the fragment actions now return them. The description is
   read from schema.org JSON-LD and falls back to the page's
   `video-detail-description` paragraph when the JSON-LD omits it, so scenes
@@ -106,19 +105,19 @@ changes are not listed here; see the commit history for those.
   The `No description provided` placeholder is treated as no description, and
   profile pages that serve the site's generic `avatar_male.png` placeholder no
   longer return it as the performer image.
-- **Tube BDSM destination metadata.** The `/out/` token is now decoded and the
+- **UPDATED SCRAPER: Tube BDSM.** Destination metadata: The `/out/` token is now decoded and the
   destination page is parsed for title, description, date, duration, image,
   performers, tags and studio, instead of trusting the first Tube BDSM search
   result. A card is used only when its token decodes back to the same
   destination, so a similarly titled but unrelated video can no longer supply
   the metadata. Direct destination URLs are also accepted by the CLI.
-- **ZenPorn performer parsing.** ZenPorn publishes JSON-LD `actors` as a JSON
+- **UPDATED SCRAPER: ZenPorn.** Performer parsing: ZenPorn publishes JSON-LD `actors` as a JSON
   string, often the literal `"[]"`; it is now decoded instead of being
   iterated as characters, which previously produced performers named `[` and
   `]`. Pages that name nobody now fall back to a conservative
   `with`/`starring` clause in the title, accepting only capitalised 1–4 word
   names.
-- **YouPorn script output and name search.** Every Stash action now prints
+- **UPDATED SCRAPER: YouPorn.** Script output and name search: Every Stash action now prints
   valid JSON even when the page request or parse fails, so a blocked or
   removed page reports zero results instead of `could not unmarshal json from
   script output: EOF`. `sceneByName` and `performerByName` return the list
@@ -127,7 +126,7 @@ changes are not listed here; see the commit history for those.
   `[]models.ScrapedPerformer` errors. youporn.com blocks Australian traffic
   (deep links redirect to the homepage), so scraping needs an egress outside
   the blocked region; this is now noted in the package metadata and README.
-- **LoyalFans scene fragments.** `sceneByFragment` and
+- **UPDATED SCRAPER: LoyalFans.** Scene fragments: `sceneByFragment` and
   `sceneByQueryFragment` are now declared, so Stash's Scrape button and the
   Scrape Orchestrator reuse the scene URL they already hold. The site has no
   public title search, so a title-only fragment still returns no match.
