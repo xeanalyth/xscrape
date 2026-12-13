@@ -12,7 +12,10 @@ changes are not listed here; see the commit history for those.
   matrix now groups capabilities the way the community scraper list does:
   sites, scene, gallery, images, groups and performer actions (URL, name,
   fragment and query fragment), plus yt-dlp, Python, partial-title and
-  last-update columns. Site URLs sit behind an expand toggle and network
+  last-update columns. Columns run name, sites, Python, scene, performer,
+  images, gallery, groups, partial title, yt-dlp, last update and notes, and
+  the Markdown matrix follows the same scene, performer, images, gallery,
+  groups order. Site URLs sit behind an expand toggle and network
   subsites are always listed under the package name, with a single subsite
   hidden. Shared libraries are not listed as packages. The Markdown matrix
   remains available at

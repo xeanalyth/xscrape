@@ -110,9 +110,15 @@ def test_shared_libraries_are_not_listed():
 def test_markdown_uses_the_flat_supported_features_layout():
     rows, disabled = build_feature_matrix.collect()
     markdown = build_feature_matrix.render_markdown(rows, disabled)
-    assert ("| Platform | YT-DLP | Stash | Scene URL | Scene name | "
-            "Scene fragment | Scene query fragment | Partial title | "
-            "Performer URL | Performer name | Performer fragment | Notes |"
-            in markdown)
-    assert "| 01Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |" in markdown
+    assert ("| Platform | Python | Stash | Scene URL | Scene name | "
+            "Scene fragment | Scene query fragment | Performer URL | "
+            "Performer name | Performer fragment | Images URL | "
+            "Images fragment | Gallery URL | Gallery fragment | Groups URL | "
+            "Partial title | YT-DLP | Notes |" in markdown)
+    header = next(line for line in markdown.splitlines()
+                  if line.startswith("| Platform"))
+    width = header.count("|")
+    for line in markdown.splitlines():
+        if line.startswith("| ") and not line.startswith("| Platform"):
+            assert line.count("|") == width, line
     assert "Disabled packages" in markdown

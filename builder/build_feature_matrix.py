@@ -64,7 +64,8 @@ ACTION_COLUMNS = [
     for action, _kind in actions
 ]
 # Columns used by the Markdown matrix. The HTML page groups these by content
-# type, while the Markdown document keeps the original flat layout.
+# type, while the Markdown document keeps the original flat layout. Groups run
+# scene, performer, images, gallery then groups, matching the HTML columns.
 MARKDOWN_COLUMNS = [
     ("sceneByURL", "Scene URL"),
     ("sceneByName", "Scene name"),
@@ -73,6 +74,11 @@ MARKDOWN_COLUMNS = [
     ("performerByURL", "Performer URL"),
     ("performerByName", "Performer name"),
     ("performerByFragment", "Performer fragment"),
+    ("imageByURL", "Images URL"),
+    ("imageByFragment", "Images fragment"),
+    ("galleryByURL", "Gallery URL"),
+    ("galleryByFragment", "Gallery fragment"),
+    ("groupByURL", "Groups URL"),
 ]
 
 # Notes that cannot be inferred from the manifest.
@@ -402,22 +408,21 @@ def partial_title_tick(data: Dict[str, Any]) -> str:
 
 
 def row(name: str, data: Dict[str, Any]) -> str:
-    fields = [name, tick(data["ytdlp"]), tick(data["stash"])]
+    fields = [name, tick(data["python"]), tick(data["stash"])]
     fields.extend(tick(data["actions"][key]) for key, _ in MARKDOWN_COLUMNS)
-    fields.insert(7, partial_title_tick(data))
+    fields.append(partial_title_tick(data))
+    fields.append(tick(data["ytdlp"]))
     fields.append(data["notes"])
     return "| " + " | ".join(fields) + " |"
 
 
 def table_header() -> List[str]:
-    columns = ["Platform", "YT-DLP", "Stash"]
+    columns = ["Platform", "Python", "Stash"]
     columns.extend(label for _, label in MARKDOWN_COLUMNS)
-    columns.insert(7, "Partial title")
-    columns.append("Notes")
+    columns.extend(["Partial title", "YT-DLP", "Notes"])
     aligns = ["---", ":---:", ":---:"]
     aligns.extend(":---:" for _ in MARKDOWN_COLUMNS)
-    aligns.insert(7, ":---:")
-    aligns.append("---")
+    aligns.extend([":---:", ":---:", "---"])
     return [
         "| " + " | ".join(columns) + " |",
         "| " + " | ".join(aligns) + " |",

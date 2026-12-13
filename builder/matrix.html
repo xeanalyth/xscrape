@@ -81,9 +81,9 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 <div class="table-scroll">
 <table>
 <thead><tr>
-  <th>Name</th><th>Sites</th><th>Scene</th><th>Gallery</th><th>Images</th>
-  <th>Groups</th><th>Performer</th><th>yt-dlp</th><th>Python</th>
-  <th>Partial title</th><th>Last update</th><th>Notes</th>
+  <th>Name</th><th>Sites</th><th>Python</th><th>Scene</th><th>Performer</th>
+  <th>Images</th><th>Gallery</th><th>Groups</th><th>Partial title</th>
+  <th>yt-dlp</th><th>Last update</th><th>Notes</th>
 </tr></thead>
 <tbody id="scraper-list"></tbody>
 </table>
@@ -109,8 +109,8 @@ const TYPES = {
   queryFragment: ['Query', '🔎'],
 };
 const GROUP_LABELS = {
-  scene: 'Scene', gallery: 'Gallery', image: 'Images', group: 'Groups',
-  performer: 'Performer',
+  scene: 'Scene', performer: 'Performer', image: 'Images', gallery: 'Gallery',
+  group: 'Groups',
 };
 const anyTrue = (obj) => Object.values(obj || {}).some(Boolean);
 
@@ -182,19 +182,15 @@ function buildRow(item) {
   sites.className = 'sites';
   sites.appendChild(details(item.sites[0] || '—', item.sites.slice(1)));
 
+  const python = tr.insertCell();
+  python.className = 'num';
+  boolCell(python, item.requires.python, '🐍', '—');
+
   for (const key of Object.keys(GROUP_LABELS)) {
     const td = tr.insertCell();
     td.className = 'cap';
     capability(td, item.searchTypes[key]);
   }
-
-  const ytdlp = tr.insertCell();
-  ytdlp.className = 'num';
-  boolCell(ytdlp, item.ytdlp, '✅', '—');
-
-  const python = tr.insertCell();
-  python.className = 'num';
-  boolCell(python, item.requires.python, '🐍', '—');
 
   const partial = tr.insertCell();
   partial.className = 'num';
@@ -211,6 +207,10 @@ function buildRow(item) {
     partial.textContent = '?';
     partial.title = 'Not assessed: title too short, no target, or added later';
   }
+
+  const ytdlp = tr.insertCell();
+  ytdlp.className = 'num';
+  boolCell(ytdlp, item.ytdlp, '✅', '—');
 
   const updated = tr.insertCell();
   updated.className = 'num';
