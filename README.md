@@ -241,7 +241,6 @@ documentation hygiene and commit expectations.
 | Document | Contents |
 | --- | --- |
 | `docs/SUPPORTED-FEATURES.md` | Per-site Stash actions and yt-dlp coverage (generated) |
-| `docs/SUPPORTED-FEATURES.html` | Static searchable feature page (also published) |
 | `docs/scrapers.json` | Feature matrix data loaded by the page (generated, also published) |
 | `docs/LIVE-TEST-PLAN.md` | Daily live-test target selection, triage and maintenance |
 | `docs/KNOWN-ISSUES.md` | Published site, egress and upstream failures; retest guidance |

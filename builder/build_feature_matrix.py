@@ -3,7 +3,10 @@
 
 Outputs:
     docs/SUPPORTED-FEATURES.md    Markdown matrix (checked in CI)
-    docs/SUPPORTED-FEATURES.html  Self-contained searchable page
+    docs/scrapers.json            Feature data for the published page
+
+The static searchable page lives at ``builder/matrix.html`` and is copied into
+the GitHub Pages artifact unchanged.
 
 The published page is also written to the GitHub Pages artifact by
 ``builder/build_release.py --site`` (as ``index.html`` plus
@@ -25,7 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
 OUTPUT = ROOT / "docs" / "SUPPORTED-FEATURES.md"
-HTML_PAGE = ROOT / "docs" / "SUPPORTED-FEATURES.html"
+HTML_PAGE = ROOT / "builder" / "matrix.html"
 DATA_OUTPUT = ROOT / "docs" / "scrapers.json"
 CONFIG_PATH = ROOT / "builder" / "packages.toml"
 SKIP = {"docs", "logs", "builder", "tools", ".local", "__pycache__", ".git",

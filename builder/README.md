@@ -24,9 +24,9 @@ action or a yt-dlp extractor:
 python3 builder/build_feature_matrix.py
 ```
 
-`docs/SUPPORTED-FEATURES.html` is a static page that loads
-`docs/scrapers.json`; it only changes when the page itself changes. The data
-file is what a release regenerates.
+`builder/matrix.html` is a static page that loads `scrapers.json`; it only
+changes when the page itself changes. The data file is what a release
+regenerates.
 
 Build the Pages artifact locally:
 
@@ -37,8 +37,8 @@ Build the Pages artifact locally:
 This writes `_site/main/index.yml` with relative package paths and zips, a
 legacy `_site/index.yml` with absolute paths for the previous source URL, and
 the searchable feature page at `_site/index.html` with its data in
-`_site/scrapers.json`. The page is copied unchanged from
-`docs/SUPPORTED-FEATURES.html`; only the data file is regenerated. It follows
+`_site/scrapers.json`. The page is copied unchanged from `builder/matrix.html`;
+only the data file is regenerated. It follows
 the community scraper list layout: one row per package with sites,
 scene/gallery/image/group/performer capabilities, yt-dlp and Python
 requirements, and last update.
