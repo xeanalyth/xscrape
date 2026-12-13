@@ -5,12 +5,16 @@ route or an upstream service rather than by an xscrape parser change. They are
 tracked as `known_issue_stash` / `known_issue_ytdlp` entries in
 `builder/live_targets.toml`, so the daily job reports them separately from
 unexpected regressions. Retest an item before treating it as a new regression.
+A failure scoped to one action is documented here without a package-wide flag
+when flagging the whole package would hide regressions in its other actions;
+the entry says so explicitly.
 
 Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
 
-Last verified: 2026-12-12 02:14 (targeted recheck of all flagged packages).
+Last verified: 2026-12-13 15:29 (targeted recheck of all flagged packages;
+results in `logs/live-tests/known-issues-recheck-2026-12-13/2026-12-13T15-29-01`).
 
 ## 12milf — HTTP 429 under repeated runs
 
@@ -22,6 +26,11 @@ same scene.
 Rechecked 2026-12-12 01:56: both the Stash performer path and the yt-dlp
 extractor passed (16.4 s and 4.5 s), so the limit did not trigger on that run.
 The rate limit remains possible on back-to-back runs.
+
+Rechecked 2026-12-13 15:29 after a day of repeated targeted runs: the Stash
+scene search returned no result and the yt-dlp extractor got HTTP 429 on the
+same scene, so both flags are still accurate. A single daily run usually
+recovers the next day.
 
 Priority: low (site rate limit).
 
@@ -47,6 +56,9 @@ route. Unchanged.
 Rechecked 2026-12-12 01:56: the Stash and yt-dlp paths still fail. The Stash
 script returned no scene result after 55.7 s, and yt-dlp reported proxy
 `CONNECT 503` after 33.3 s. No route change.
+
+Rechecked 2026-12-13 15:29: unchanged. The Stash path returned no scene result
+and yt-dlp reported `Tunnel connection failed: 503 Service Unavailable`.
 
 Priority: medium (environment-dependent).
 
@@ -89,6 +101,10 @@ Rechecked 2026-12-12 01:56 on a cold run: the Stash performer path passed in
 14.1 s, while yt-dlp still received HTTP 403 in 8.0 s. The split result is the
 same intermittent pattern; no flag change.
 
+Rechecked 2026-12-13 15:29 on a cold run: the Stash scene search returned no
+result (cold solve still exceeds the cap) and yt-dlp received HTTP 403. Both
+flags stay. The stored-clearance replay still works once a solve succeeds.
+
 Priority: medium (environment-dependent).
 
 ## StepRoleplay — HLS CDN returns 404
@@ -108,6 +124,9 @@ the extractor resolves formats.
 
 Rechecked 2026-12-12 01:56: the Stash metadata path still passes in 4.3 s and
 the yt-dlp skip remains correct.
+
+Rechecked 2026-12-13 15:29: the Stash metadata path still passes and the yt-dlp
+skip remains correct.
 
 Priority: low (upstream CDN).
 
@@ -140,6 +159,16 @@ restart.
 The `sceneByName` target also works again: search results moved to `mtile-x7`
 markup and the parser now accepts it, and the live query is the shorter
 `white bull` phrase the site indexes.
+
+The performer-name search is a separate path: it posts to
+`https://www.boyfriend.tv/searchgate/?q=<name>&contenttype=3`, which the age
+gate/Cloudflare answers with HTTP 403 whenever no warm clearance is stored. The
+scraper reports that as no result, and the daily harness rotates its single
+Stash test between the scene and performer actions, so a run that picks
+`performerByName` shows a `fail` for this package. It is not a parser
+regression; warm the solver and retest before filing one. Do not flag the whole
+Stash path as a known issue, because the scene actions still pass and a
+package-wide flag would hide a real scene regression.
 
 Rechecked 2026-12-12 01:56 on a cold run with the old 45-second window: the
 Stash search path gave up after 62.7 s and yt-dlp got HTTP 403 in 54.2 s. After
