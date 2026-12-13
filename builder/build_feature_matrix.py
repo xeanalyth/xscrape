@@ -103,6 +103,14 @@ def parse_manifest(directory: Path) -> Dict[str, Any]:
     return data
 
 
+def display_name(manifest: Dict[str, Any], directory: Path) -> str:
+    """Manifest name without the xscrape "XS: " prefix Stash uses for grouping."""
+    name = str(manifest.get("name") or directory.name).strip()
+    if name.startswith("XS: "):
+        name = name[len("XS: "):].strip()
+    return name
+
+
 def parse_actions(directory: Path) -> Dict[str, bool]:
     actions = {key: False for key, _ in ACTION_COLUMNS}
     for path in directory.glob("*.yml"):
@@ -127,7 +135,7 @@ def has_ytdlp(directory: Path) -> bool:
 
 def package_rows(directory: Path, disabled: bool = False) -> Tuple[str, Dict[str, Any]]:
     manifest = parse_manifest(directory)
-    name = str(manifest.get("name") or directory.name)
+    name = display_name(manifest, directory)
     pid = str(manifest.get("id") or directory.name)
     actions = parse_actions(directory)
     notes = str(manifest.get("description") or "").strip()
@@ -188,7 +196,7 @@ def flaresolverr_names() -> List[str]:
                 encoding="utf-8", errors="ignore").upper()
                for path in directory.rglob("*.py")):
             manifest = parse_manifest(directory)
-            names.append(str(manifest.get("name") or directory.name))
+            names.append(display_name(manifest, directory))
     return names
 
 
