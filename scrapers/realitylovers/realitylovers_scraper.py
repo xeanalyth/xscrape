@@ -473,7 +473,8 @@ def scene_for_title(title: str) -> Optional[Dict[str, Any]]:
         return None
     matches = scene_search(cleaned)
     if not matches:
-        print(f"No scene results for '{cleaned}'", file=sys.stderr)
+        # A title the site does not list is an ordinary miss; Stash logs every
+        # stderr line from a script scraper at ERROR.
         return None
     wanted = cleaned.casefold()
     best = next(

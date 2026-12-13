@@ -18,9 +18,9 @@ metadata:
   - Nasty Club
   - Pickup Club
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 5b30e667ff69eeb2feed73021b569cbd3de9f1570749dbe4af459e16bcb3696f
+version: "20261213.080359"
+date: "2026-12-13 08:03:59"
+content_hash: ec5166fd22067a3e4e9c1f32f44be7e0adc48bf9a255162ca24e744891a2f461
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -466,11 +466,11 @@ def scene_from_fragment(fragment: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     matches = scene_search(title, limit=10)
     if not matches:
-        print(f"No scene in the feed matches '{title}'", file=sys.stderr)
+        # A title the feed does not list is an ordinary miss; Stash logs every
+        # stderr line from a script scraper at ERROR.
         return None
     best = matches[0]
     if match_score(title, str(best.get("title") or "")) < 1.0:
-        print(f"No scene in the feed matches '{title}'", file=sys.stderr)
         return None
     return best
 

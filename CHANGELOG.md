@@ -38,8 +38,10 @@ changes are not listed here; see the commit history for those.
 - **ManyVids treats a private video as a miss.** A detail endpoint 403 plus the
   existing 404/410 now count as an unavailable video, so the next search result
   is tried without an error line.
-- **iXXX title misses are not errors.** A title the site does not list returns
-  an empty fragment instead of raising.
+- **Expected title misses are quiet.** iXXX returns an empty fragment instead
+  of raising, and NastyClub/RealityLovers no longer print a no-match message to
+  stderr (which Stash logs at ERROR) when the site simply has no matching
+  scene.
 - **Vxxx ignores foreign scene URLs.** A fragment's URL is only read as a Vxxx
   id when the host is `vxxx.com`, so a `/videos/17/…` URL from another site no
   longer fetches video id 17.
