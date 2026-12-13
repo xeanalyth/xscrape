@@ -79,7 +79,7 @@ class ScraperError(RuntimeError):
 
 # Cloudflare answers 448 for its custom block page; 429/503 are rate limits.
 TRANSIENT_STATUSES = (429, 448, 503)
-RETRY_DELAYS = (1.0, 2.0)
+RETRY_DELAYS = (2.0, 4.0)
 
 
 _proxy_override: Optional[str] = None
