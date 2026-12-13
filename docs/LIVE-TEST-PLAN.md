@@ -21,7 +21,8 @@ Each package is covered in up to two ways:
    `XDG_CONFIG_HOME`, so installed `~/.config/yt-dlp/plugins` copies cannot
    shadow the working-tree extractor under test.
 
-`kvs` ships sixteen site YAMLs; each one is tested as its own Stash scraper.
+The KVS family ships sixteen site packages; each one is tested as its own
+Stash scraper and inherits the family's yt-dlp extractors.
 `iporntv` has both a Stash script scraper and a yt-dlp extractor and is
 published like every other package. `redtube` is Stash-only in this suite and
 uses a local extractor for downloads.

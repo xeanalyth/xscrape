@@ -1,0 +1,22 @@
+id: avexxx
+name: "XS: AveXXX"
+metadata:
+  description: Scene and performer metadata for avexxx.com (KVS flashvars).
+  performer_urls:
+  - avexxx.com/models/
+  scene_urls:
+  - avexxx.com/video/
+  - avexxx.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 94023d7cc6c526543c24948935f879767ff4dc9afeed70305be7a7fce7479511
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- avexxx.yml
+- avexxx_scraper.py

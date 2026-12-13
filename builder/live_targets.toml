@@ -162,10 +162,23 @@ ytdlp_url = "https://www.kink.com/shoot/108524"
 [packages.kinkytom]
 scene_url = "https://www.kinkytom.com/20261201/early-christmas-gift-exchange-melia-avelin-dicked-down-by-enzo-east"
 
-[packages."kvs/sexvid"]
+# These KVS sites expose no free stream for the family extractor; Stash-only.
+[packages.3movs]
+skip_ytdlp = true
+
+[packages.avexxx]
+skip_ytdlp = true
+
+[packages.pornicom]
+skip_ytdlp = true
+
+[packages.vikiporn]
+skip_ytdlp = true
+
+[packages.sexvid]
 scene_url = "https://www.sexvid.xxx/zoey-uso-has-crazy-curves-and-enjoys-doggystyle-on-a-couch.html"
 
-[packages."kvs/xozilla"]
+[packages.xozilla]
 scene_url = "https://www.xozilla.com/videos/846072/vittoria-dolce-gets-her-italian-pussy-drilled-by-a-horny-public-agent-on-vacation/"
 
 [packages.pimpbunny]
@@ -278,19 +291,19 @@ scene_url = "https://yousex.me/id-92804131/real-cheating-friends-fuck-my-wife-in
 [packages.zenporn]
 scene_url = "https://zenporn.com/video/31291175/riley-reid/"
 
-[packages."kvs/analdin"]
+[packages.analdin]
 scene_url = "https://www.analdin.xxx/videos/121106/super-skinny-and-tiny-18yo-brunette-fucked-on-massage-table/"
 performer_url = "https://www.analdin.xxx/models/remy-lacroix/"
 
-[packages."kvs/xgroovy"]
+[packages.xgroovy]
 scene_url = "https://xgroovy.com/videos/775767/curly-ginger-got-pounded-rough-before-him-cumming-into-her-mouth/"
 performer_url = "https://xgroovy.com/pornstars/dolly-sky/"
 
-[packages."kvs/hdtube"]
+[packages.hdtube]
 scene_url = "https://www.hdtube.porn/videos/too-many-black-cocks-to-count-fuck-this-petite-redhead/"
 performer_url = "https://www.hdtube.porn/pornstars/madi-collins/"
 
-[packages."kvs/sleazyneasy"]
+[packages.sleazyneasy]
 scene_url = "https://www.sleazyneasy.com/videos/3300345/a-love-triangle-scene-2-playtime/"
 
 [packages.steproleplay]

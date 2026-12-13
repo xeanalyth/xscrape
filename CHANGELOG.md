@@ -5,6 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **UPDATED SCRAPER: KVS.** The single sixteen-site `kvs` package is now a
+  shared `_xscrape_kvs` runtime plus one package per site: 3Movs, Analdin,
+  AveXXX, BabesTube, BDSMhole, HDTube, PornGem, Pornicom, PornTrex, RAT.XXX,
+  SexVid, Sleazy N Easy, TrahKino, VikiPorn, XGroovy and Xozilla. The site
+  YAMLs, Stash scraper IDs, actions and URL patterns are unchanged. Each site
+  can now be installed, updated and disabled on its own, carries its own
+  manifest metadata and feature-matrix row, and the shared yt-dlp extractors
+  move with the runtime. The family is selected automatically for a KVS site
+  package, and the daily live tests exercise each site's Stash scraper plus the
+  merged extractors (the four sites with no free stream stay Stash-only).
+
 - **Aylo-family runtime is self-contained.** The shared Aylo package now owns
   the catalogue client, instance-token cache, lodash-compatible URL slugger,
   search and fragment handling instead of importing the community `AyloAPI`

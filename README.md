@@ -147,8 +147,8 @@ python3 scrapers/_xscrape_shared/hgf_network_scraper.py --site <site-key> --inde
 python3 scrapers/<site>/<site>_scraper.py \
   --index 'https://<site>/<listing-path>' --index-limit 10
 
-# Multi-site packages can select the site YAML to read patterns from
-python3 scrapers/kvs/kvs_scraper.py --index --site <site-key>
+# KVS site packages default to their own site
+python3 scrapers/porntrex/porntrex_scraper.py --index
 
 # One JSON object per line, or another URL kind
 python3 scrapers/<site>/<site>_scraper.py --index --index-jsonl \

@@ -1,0 +1,21 @@
+id: xgroovy
+name: "XS: XGroovy"
+metadata:
+  description: Scene and performer metadata for xgroovy.com (KVS flashvars).
+  performer_urls:
+  - xgroovy.com/pornstars/
+  scene_urls:
+  - xgroovy.com/videos/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 524940c43eecce96fe2128a7df695ed868c13904abea71494b4b93dbdc19d4f6
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- xgroovy.yml
+- xgroovy_scraper.py

@@ -79,7 +79,7 @@ EXCLUDE_DIRS = {
     ".git", ".community-backup", "disabled", "dist", "docs", "logs", ".local",
     "builder", "tools", "__pycache__",
 }
-EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo"}
+EXCLUDE_PACKAGES = {"_xscrape_shared", "_xscrape_aylo", "_xscrape_kvs"}
 
 SCENE_ACTIONS = (
     "sceneByURL", "sceneByName", "sceneByFragment", "sceneByQueryFragment")
@@ -364,7 +364,12 @@ def discover_packages() -> Dict[str, Dict[str, Any]]:
         if directory.name in EXCLUDE_DIRS or directory.name in EXCLUDE_PACKAGES:
             continue
         manifest = read_manifest(directory)
-        ytdlp = has_ytdlp_plugin(directory)
+        requires = [str(value) for value in manifest.get("requires") or []]
+        # A site package can rely on a family package for its yt-dlp
+        # extractors; the merged plugin tree loads the family module.
+        ytdlp = has_ytdlp_plugin(directory) or any(
+            has_ytdlp_plugin(PACKAGES / requirement)
+            for requirement in requires)
         if not manifest and not ytdlp:
             continue
         pid = str(manifest.get("id") or directory.name)
@@ -382,6 +387,7 @@ def discover_packages() -> Dict[str, Dict[str, Any]]:
             "actions": parse_actions(directory),
             "has_ytdlp": ytdlp,
             "has_tests": (directory / "tests").is_dir(),
+            "requires": requires,
         }
         packages[pid] = package
 
@@ -544,8 +550,7 @@ def resolve_targets(package: Dict[str, Any], overrides: Dict[str, Any],
 
     actions = set(package["actions"])
     scene_needed = "sceneByURL" in actions
-    # yt-dlp-only packages (for example the KVS parent) still need a scene URL
-    # to hand to the extractor.
+    # yt-dlp-only packages still need a scene URL to hand to the extractor.
     if package.get("has_ytdlp") and not actions:
         scene_needed = True
     if scene_needed and package["scene_patterns"]:
@@ -1010,6 +1015,17 @@ def choose_stash_test(package: Dict[str, Any], targets: Dict[str, Any],
     return None
 
 
+def _requirement_supports(package: Dict[str, Any], key: str) -> bool:
+    """True when a required sibling package provides the runtime feature."""
+    for requirement in package.get("requires") or []:
+        directory = PACKAGES / requirement
+        if key == "ytdlp" and has_ytdlp_plugin(directory):
+            return True
+        if key == "tests" and (directory / "tests").is_dir():
+            return True
+    return False
+
+
 def coverage_gaps(packages: Dict[str, Dict[str, Any]]) -> Dict[str, List[str]]:
     gaps: Dict[str, List[str]] = {
         "missing performerByURL": [],
@@ -1023,12 +1039,13 @@ def coverage_gaps(packages: Dict[str, Dict[str, Any]]) -> Dict[str, List[str]]:
             gaps["missing performerByURL"].append(pid)
         if "sceneByURL" in actions and "sceneByName" not in actions:
             gaps["missing sceneByName"].append(pid)
-        # Child units (for example kvs/porntrex) share the parent package's
-        # yt-dlp extractor and tests.
+        # Child units (for example a multi-site package's per-YAML units) share
+        # the parent package's extractor and tests. Site packages that require
+        # a shared family inherit the family's extractor and test suite.
         if not package.get("parent"):
-            if not package["has_ytdlp"]:
+            if not package["has_ytdlp"] and not _requirement_supports(package, "ytdlp"):
                 gaps["missing yt-dlp plugin"].append(pid)
-            if not package["has_tests"]:
+            if not package["has_tests"] and not _requirement_supports(package, "tests"):
                 gaps["missing unit tests"].append(pid)
     return {key: sorted(value) for key, value in gaps.items()}
 

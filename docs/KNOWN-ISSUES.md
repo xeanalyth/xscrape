@@ -196,15 +196,15 @@ partial fragment to the expected scene. This is a search limitation, not a
 parser regression; a full title or filename still scrapes correctly.
 
 **Site search does not return the scene for partial phrases (24):** 12MILF,
-Beeg (tag search only), BiGuysFuck, FetishShrine, KVS/avexxx, KVS/bdsmhole,
-KVS/pornicom, KVS/sleazyneasy, KVS/trahkino, KinkyTom, ManyVids, MyVidster,
+Beeg (tag search only), BiGuysFuck, FetishShrine, avexxx, bdsmhole,
+pornicom, sleazyneasy, trahkino, KinkyTom, ManyVids, MyVidster,
 Nuvid, PimpBunny, PornMegaload, RoccoSiffrediFilms, StepRoleplay, TheFantazy,
 XXXBunker, Xfeed, YouPorn, YouSexMe, ZenPorn, xHamster.
 
 **Result selection needs the same word-coverage matcher used by RedTube (23):**
 01Tube, Aznude, BurningAngel, DefineBabe, EastBoys, Eporner, FapHouse, Fuxxx,
-GayHDPorno, HotGuysFuck, KVS/3movs, KVS/analdin, KVS/babestube, KVS/porngem,
-KVS/xozilla, Kink, MyPervyFamily, PornHat, PornZog, TeenTuber, WapBold, XVideos,
+GayHDPorno, HotGuysFuck, 3movs, analdin, babestube, porngem,
+xozilla, Kink, MyPervyFamily, PornHat, PornZog, TeenTuber, WapBold, XVideos,
 YouJizz. In these cases the expected scene is in the site's search results but
 the scraper's exact/prefix matcher falls back to a different hit. Applying the
 RedTube word-coverage score selects the right scene for 42 of the 50 affected

@@ -76,6 +76,21 @@ def test_coverage_gaps_ignores_child_units_for_ytdlp_and_tests():
     assert "kvs/porntrex" not in gaps["missing unit tests"]
 
 
+def test_coverage_gaps_allows_a_family_to_supply_ytdlp_and_tests():
+    packages = {
+        "porntrex": {
+            "id": "porntrex", "parent": None,
+            "actions": ["sceneByURL", "performerByURL", "sceneByName"],
+            "has_ytdlp": False, "has_tests": False,
+            "requires": ["_xscrape_kvs"],
+        },
+    }
+
+    gaps = live.coverage_gaps(packages)
+    assert "porntrex" not in gaps["missing yt-dlp plugin"]
+    assert "porntrex" not in gaps["missing unit tests"]
+
+
 def test_graphql_bypasses_the_environment_proxy(monkeypatch):
     import json
     import threading

@@ -1,0 +1,22 @@
+id: pornicom
+name: "XS: Pornicom"
+metadata:
+  description: Scene and performer metadata for pornicom.com (KVS flashvars).
+  performer_urls:
+  - pornicom.com/pornstars/
+  scene_urls:
+  - pornicom.com/videos/
+  - pornicom.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: a343b279dc79eabd3a0f36b9f54da6d98b970c7e87cdedfcdad90a160d4008e1
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornicom.yml
+- pornicom_scraper.py

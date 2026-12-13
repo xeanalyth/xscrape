@@ -538,8 +538,8 @@ def package_patterns(
         for name, values in _yaml_patterns(path).items():
             collected.setdefault(name, []).extend(values)
     # A --site hint narrows the package to one YAML.  Do not merge the
-    # manifest's other-site patterns back in, or kvs would default to the
-    # first site in the manifest instead of the requested one.
+    # manifest's other-site patterns back in, or a multi-site package would
+    # default to the first site in the manifest instead of the requested one.
     if not (site_hint and collected):
         manifest = _manifest_patterns(package_dir)
         for name, values in manifest.items():
@@ -605,7 +605,7 @@ def default_index_url(patterns: Iterable[str],
     if hosts:
         # Packages that serve the same catalogue on several domains (for
         # example pornhub.com and pornhub.org) should default to the first
-        # one.  Multi-site packages such as kvs can pass --site or --index.
+        # one.  Multi-site packages can pass --site or --index.
         return f"https://{hosts[0]}/"
     return None
 

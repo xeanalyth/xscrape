@@ -186,13 +186,13 @@ New sites:
 | `hqporner/` | `HQPornerIE` | follows the partner player iframe |
 | `definebabe/` | `DefineBabeIE` | Playerjs `get_video.php` formats |
 | `pornone/` | `PornOneIE` | formats from the public embed page |
-| `kvs/` | `PorntrexIE`, `XozillaIE`, `SexVidIE` | shared flashvars parser; SexVid's JS-interpolated block works |
+| `_xscrape_kvs/` | `PorntrexIE`, `XozillaIE`, `SexVidIE` | shared flashvars parser; SexVid's JS-interpolated block works |
 | `someporn/` | `SomePornIE` | JSON-LD metadata and the watch page's HLS `<source>` |
 | `zenporn/` | `ZenPornIE` | partner-player API, homoglyph base64 file URLs, scene/performer metadata |
 | `privatehomeclips/` | `PrivateHomeClipsIE` | KVS JSON API for scenes and search (client-rendered shell) |
 | `bigvideo/` | `BigVideoIE` | resolves the original tube URL and delegates to its extractor |
 | `burningangel/` | `BurningAngelIE` | Gamma/Adult Time Algolia metadata; free public trailers |
-| `kvs/` | `PornGemIE` | classic KVS flashvars; canonical `/videos/<slug>-<id>/` URLs |
+| `_xscrape_kvs/` | `PornGemIE` | classic KVS flashvars; canonical `/videos/<slug>-<id>/` URLs |
 | `pornone/` | `PornOneIE` | canonical `/category/slug/id/` URLs; 480p + 1080p player sources |
 | `txxx/` | `TxxxIE` | KVS JSON API for txxx.com and txxx.tube scenes/search |
 | `familystrokes/` | `FamilyStrokesIE` | TeamSkeet/Gamma JSON-LD; public HLS trailer via the stream endpoint |

@@ -16,7 +16,8 @@ def test_all_includes_shared_and_every_site():
 
     assert names[0] == "_xscrape_shared"
     assert "pornhub" in names
-    assert "kvs" in names
+    assert "porntrex" in names
+    assert "_xscrape_kvs" in names
     assert not any(name.endswith("-legacy") for name in names)
 
 
@@ -25,7 +26,13 @@ def test_subset_adds_shared_and_family():
 
     assert names[:2] == ["_xscrape_shared", "_xscrape_aylo"]
     assert "pornhub" in names
-    assert "kvs" not in names
+    assert "porntrex" not in names
+
+
+def test_kvs_site_adds_the_kvs_family():
+    names = select_packages.resolve(["porntrex"])
+
+    assert names == ["_xscrape_shared", "_xscrape_kvs", "porntrex"]
 
 
 def test_name_matching_is_case_insensitive_and_accepts_ids():
@@ -43,10 +50,11 @@ def test_unknown_package_is_an_error():
 
 
 def test_manifest_files_lists_yaml_and_scripts():
-    files = select_packages.manifest_files(ROOT / "scrapers" / "kvs")
+    family = select_packages.manifest_files(ROOT / "scrapers" / "_xscrape_kvs")
+    site = select_packages.manifest_files(ROOT / "scrapers" / "porntrex")
 
-    assert "kvs_scraper.py" in files
-    assert sum(path.endswith(".yml") for path in files) > 1
+    assert family == ["kvs_scraper.py"]
+    assert site == ["porntrex.yml", "porntrex_scraper.py"]
 
 
 def test_manifest_files_for_single_yaml_package():
@@ -72,6 +80,7 @@ def test_family_map_reads_site_mappings():
 
     assert mapping["pornhub"] == "aylo"
     assert mapping["01tube"] == "spa"
+    assert mapping["porntrex"] == "kvs"
 
 
 def test_has_extractors_matches_package_layout():

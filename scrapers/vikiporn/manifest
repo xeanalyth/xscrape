@@ -1,0 +1,22 @@
+id: vikiporn
+name: "XS: VikiPorn"
+metadata:
+  description: Scene and performer metadata for vikiporn.com (KVS flashvars).
+  performer_urls:
+  - vikiporn.com/pornstars/
+  scene_urls:
+  - vikiporn.com/videos/
+  - vikiporn.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 7ce1242008a0f74f86677182b8707cc858117401c7970d81704aebc1c7e4d828
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- vikiporn.yml
+- vikiporn_scraper.py

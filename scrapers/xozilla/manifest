@@ -1,0 +1,22 @@
+id: xozilla
+name: "XS: Xozilla"
+metadata:
+  description: Scene and performer metadata for xozilla.com (KVS flashvars).
+  performer_urls:
+  - xozilla.com/models/
+  scene_urls:
+  - xozilla.com/videos/
+  - xozilla.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 9758d0723a3764110d1f587ac4935c7f91c5e17eba3856b8f5f932c722c72611
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- xozilla.yml
+- xozilla_scraper.py

@@ -1,0 +1,22 @@
+id: porngem
+name: "XS: PornGem"
+metadata:
+  description: Scene and performer metadata for porngem.com (KVS flashvars).
+  performer_urls:
+  - porngem.com/pornstars/
+  scene_urls:
+  - porngem.com/videos/
+  - porngem.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 14a0b9587f7bd9d701707c8e0a8ab2098ff3b9c3edd7abe6bd17c65723064851
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- porngem.yml
+- porngem_scraper.py

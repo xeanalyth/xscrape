@@ -52,7 +52,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "biguysfuck": False, "burningangel": False, "definebabe": False,
     "eastboys": False, "eporner": False, "faphouse": False,
     "fetishshrine": False, "fuxxx": False, "gayhdporno": False,
-    "hotguysfuck": False, "kink": False, "kinkytom": False, "kvs": False,
+    "hotguysfuck": False, "kink": False, "kinkytom": False,
     "manyvids": False, "mypervyfamily": False, "myvidster": False,
     "nuvid": False, "pimpbunny": False, "pornhat": False,
     "pornmegaload": False, "pornzog": False, "roccosiffredifilms": False,
@@ -93,13 +93,28 @@ def parse_manifest(directory: Path) -> Dict[str, Any]:
     data: Dict[str, Any] = {}
     if not path.is_file():
         return data
+    requires: List[str] = []
+    in_requires = False
     for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
         if line.startswith(("id:", "name:")):
             key, value = line.split(":", 1)
             data[key] = value.strip().strip("\"'")
+            continue
         elif re.match(r"^\s+description:", line):
             text = line.split(":", 1)[1].strip().strip("\"'")
             data["description"] = text
+            continue
+        if in_requires:
+            stripped = line.strip()
+            if stripped.startswith("- "):
+                requires.append(stripped[2:].strip().strip("\"'"))
+                continue
+            if stripped and not stripped.startswith("#"):
+                in_requires = False
+        if re.match(r"^requires:\s*$", line):
+            in_requires = True
+    if requires:
+        data["requires"] = requires
     return data
 
 
@@ -152,10 +167,16 @@ def package_rows(directory: Path, disabled: bool = False) -> Tuple[str, Dict[str
         notes = (notes + " " + extra).strip()
     if disabled:
         notes = (notes + " Disabled package.").strip()
+    ytdlp = has_ytdlp(directory)
+    if not ytdlp:
+        for required in manifest.get("requires") or []:
+            if has_ytdlp(PACKAGES / str(required)):
+                ytdlp = True
+                break
     return name, {
         "directory": directory.name,
         "id": pid,
-        "ytdlp": has_ytdlp(directory),
+        "ytdlp": ytdlp,
         "stash": any(actions.values()),
         "actions": actions,
         "notes": notes,

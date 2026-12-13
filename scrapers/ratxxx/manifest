@@ -1,0 +1,21 @@
+id: ratxxx
+name: "XS: RAT.XXX"
+metadata:
+  description: Scene and performer metadata for rat.xxx (KVS flashvars).
+  performer_urls:
+  - rat.xxx/models/
+  scene_urls:
+  - rat.xxx/videos/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 2f625caa9f04aed66eaeff874bf79c82758e4679cda5f71d83dfe1b059bdd007
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- ratxxx.yml
+- ratxxx_scraper.py

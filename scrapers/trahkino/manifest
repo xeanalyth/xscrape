@@ -1,0 +1,23 @@
+id: trahkino
+name: "XS: TrahKino"
+metadata:
+  description: Scene and performer metadata for trahkino.cc and trahkino.net (KVS flashvars).
+  performer_urls:
+  - trahkino.cc/models/
+  - trahkino.net/models/
+  scene_urls:
+  - trahkino.cc/video/
+  - trahkino.net/video/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: a32ef8adbad662344285fb846df74c1eb5b2aa7e2845f027a4544f758f752615
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- trahkino.yml
+- trahkino_scraper.py

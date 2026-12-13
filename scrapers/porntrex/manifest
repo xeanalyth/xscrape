@@ -1,0 +1,22 @@
+id: porntrex
+name: "XS: PornTrex"
+metadata:
+  description: Scene and performer metadata for porntrex.com (KVS flashvars).
+  performer_urls:
+  - porntrex.com/models/
+  scene_urls:
+  - porntrex.com/video/
+  - porntrex.com/embed/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: eef00a0e0d9bef5f103130c964b33ecfc27ac8ec5a1d000482cc03ce79a7a2ce
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- porntrex.yml
+- porntrex_scraper.py

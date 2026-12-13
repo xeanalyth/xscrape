@@ -1,0 +1,21 @@
+id: sexvid
+name: "XS: SexVid"
+metadata:
+  description: Scene and performer metadata for sexvid.xxx (KVS flashvars).
+  performer_urls:
+  - sexvid.xxx/pornstars/
+  scene_urls:
+  - sexvid.xxx/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: dca2621700697fd636d3ebda90d3deea09972af2134c695c627ef771cd79911e
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- sexvid.yml
+- sexvid_scraper.py

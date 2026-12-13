@@ -27,6 +27,7 @@ def test_every_script_normalizes_stash_output():
         # Family packages keep the normaliser in the shared runtime; their
         # site entry points are thin delegators to main_for()/main().
         if ("from xscrape_aylo import main_for" in text
+                or "from kvs_scraper import main_for" in text
                 or "from hgf_network_scraper import main" in text):
             continue
         if "def _stash_result(" not in text:

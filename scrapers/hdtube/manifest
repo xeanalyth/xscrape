@@ -1,0 +1,21 @@
+id: hdtube
+name: "XS: HDTube"
+metadata:
+  description: Scene and performer metadata for hdtube.porn (KVS flashvars).
+  performer_urls:
+  - hdtube.porn/pornstars/
+  scene_urls:
+  - hdtube.porn/videos/
+# First 8 characters of SHA-256() over every file listed below.
+version: "20261213.090324"
+date: "2026-12-13 09:03:24"
+content_hash: 53e013c1e493e38bf342114aa714a811d02ab21951f324122cac5e4625bf8fb9
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hdtube.yml
+- hdtube_scraper.py
