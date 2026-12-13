@@ -97,10 +97,12 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert (tmp_path / "index.html").read_text() == page
 
 
-def test_markdown_lists_sites_and_capabilities():
+def test_markdown_uses_the_flat_supported_features_layout():
     rows, disabled = build_feature_matrix.collect()
     markdown = build_feature_matrix.render_markdown(rows, disabled)
-    assert "| Platform | Sites | Scene | Gallery | Images | Groups |" in markdown
-    assert "adultfilmindex.com/movie/" in markdown
-    assert "🔗" in markdown
+    assert ("| Platform | YT-DLP | Stash | Scene URL | Scene name | "
+            "Scene fragment | Scene query fragment | Partial title | "
+            "Performer URL | Performer name | Performer fragment | Notes |"
+            in markdown)
+    assert "| 01Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |" in markdown
     assert "Disabled packages" in markdown

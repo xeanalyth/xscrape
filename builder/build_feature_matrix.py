@@ -2,7 +2,7 @@
 """Generate the xscrape feature matrix and searchable feature page.
 
 Outputs:
-    docs/SUPPORTED-FEATURES.md    Markdown matrix (checked in CI)
+    docs/SCRAPER-FEATURES.md      Markdown matrix (checked in CI)
     builder/scrapers.json         Feature data for the published page
 
 The static searchable page lives at ``builder/matrix.html``; both files are
@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import html
 import json
 import re
 import sys
@@ -27,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "scrapers"
-OUTPUT = ROOT / "docs" / "SUPPORTED-FEATURES.md"
+OUTPUT = ROOT / "docs" / "SCRAPER-FEATURES.md"
 HTML_PAGE = ROOT / "builder" / "matrix.html"
 DATA_OUTPUT = ROOT / "builder" / "scrapers.json"
 CONFIG_PATH = ROOT / "builder" / "packages.toml"
@@ -64,12 +63,17 @@ ACTION_COLUMNS = [
     for _key, label, actions in ACTION_GROUPS
     for action, _kind in actions
 ]
-MARKERS = {
-    "url": "🔗",
-    "name": "🔍",
-    "fragment": "🧠",
-    "queryFragment": "🔎",
-}
+# Columns used by the Markdown matrix. The HTML page groups these by content
+# type, while the Markdown document keeps the original flat layout.
+MARKDOWN_COLUMNS = [
+    ("sceneByURL", "Scene URL"),
+    ("sceneByName", "Scene name"),
+    ("sceneByFragment", "Scene fragment"),
+    ("sceneByQueryFragment", "Scene query fragment"),
+    ("performerByURL", "Performer URL"),
+    ("performerByName", "Performer name"),
+    ("performerByFragment", "Performer fragment"),
+]
 
 # Notes that cannot be inferred from the manifest.
 # Partial-title search results from the 2026-12-13 audit of all 115 installed
@@ -394,44 +398,23 @@ def partial_title_tick(data: Dict[str, Any]) -> str:
     return "✓" if status else "✗"
 
 
-def action_cell(data: Dict[str, Any],
-                actions: List[Tuple[str, str]]) -> str:
-    markers = [MARKERS[kind] for action, kind in actions
-               if data["actions"].get(action)]
-    return " ".join(markers) if markers else "—"
-
-
-def sites_cell(data: Dict[str, Any]) -> str:
-    sites = data["sites"]
-    if not sites:
-        return "—"
-    return "<br>".join(html.escape(site) for site in sites)
-
-
 def row(name: str, data: Dict[str, Any]) -> str:
-    fields = [html.escape(name), sites_cell(data)]
-    for _, _, actions in ACTION_GROUPS:
-        fields.append(action_cell(data, actions))
-    fields.extend([
-        tick(data["ytdlp"]),
-        tick(data["python"]),
-        tick(data["cdp"]),
-        partial_title_tick(data),
-        data["lastUpdate"][:10] or "—",
-        data["notes"],
-    ])
+    fields = [name, tick(data["ytdlp"]), tick(data["stash"])]
+    fields.extend(tick(data["actions"][key]) for key, _ in MARKDOWN_COLUMNS)
+    fields.insert(7, partial_title_tick(data))
+    fields.append(data["notes"])
     return "| " + " | ".join(fields) + " |"
 
 
 def table_header() -> List[str]:
-    columns = ["Platform", "Sites"]
-    columns.extend(label for _, label, _ in ACTION_GROUPS)
-    columns.extend([
-        "yt-dlp", "Python", "CDP", "Partial title", "Last update", "Notes",
-    ])
-    aligns = ["---", "---"]
-    aligns.extend(":---:" for _ in ACTION_GROUPS)
-    aligns.extend([":---:", ":---:", ":---:", ":---:", ":---:", "---"])
+    columns = ["Platform", "YT-DLP", "Stash"]
+    columns.extend(label for _, label in MARKDOWN_COLUMNS)
+    columns.insert(7, "Partial title")
+    columns.append("Notes")
+    aligns = ["---", ":---:", ":---:"]
+    aligns.extend(":---:" for _ in MARKDOWN_COLUMNS)
+    aligns.insert(7, ":---:")
+    aligns.append("---")
     return [
         "| " + " | ".join(columns) + " |",
         "| " + " | ".join(aligns) + " |",
@@ -468,23 +451,12 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
         "",
         "## Legend",
         "",
-        "Each capability column lists the search types it supports: "
-        + ", ".join(f"`{marker}` {label.lower()}"
-                    for label, marker in (
-                        ("URL", MARKERS["url"]),
-                        ("Name", MARKERS["name"]),
-                        ("Fragment", MARKERS["fragment"]),
-                        ("Query fragment", MARKERS["queryFragment"]))),
-        "",
     ])
-    for _, label, actions in ACTION_GROUPS:
-        details = ", ".join(f"`{MARKERS[kind]}` `{action}`"
-                            for action, kind in actions)
-        lines.append(f"- **{label}** — {details}")
+    for key, label in MARKDOWN_COLUMNS:
+        lines.append(f"- **{label}** — `{key}`")
     lines.extend([
-        "- **yt-dlp** — a local extractor plugin exists in `yt_dlp_plugins/`.",
-        "- **Python** — the Stash scraper runs a Python script.",
-        "- **CDP** — the scraper drives Chrome DevTools Protocol.",
+        "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
+        "- **Stash** — at least one Stash YAML scraper action exists.",
         "- **Partial title** — `✓` head/middle/tail fragments of a known scene"
         " title resolved to that scene in the 2026-12-13 audit; `✗` at least one"
         " tested fragment returned another scene or no result; `?` not assessed"

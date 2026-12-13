@@ -11,7 +11,7 @@ the entry says so explicitly.
 
 Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
-[SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md), not here.
+[SCRAPER-FEATURES.md](SCRAPER-FEATURES.md), not here.
 
 Last verified: 2026-12-13 15:29 (targeted recheck of all flagged packages;
 results in `logs/live-tests/known-issues-recheck-2026-12-13/2026-12-13T15-29-01`).
@@ -188,7 +188,7 @@ action. For each package a real scene URL was scraped through that scraper to
 get its canonical title, then head, middle, tail and short-head fragments were
 submitted through Stash's scene-name scrape and compared with the expected
 scene. The `Partial title` column in
-[SUPPORTED-FEATURES.md](SUPPORTED-FEATURES.md) marks each package, and the raw
+[SCRAPER-FEATURES.md](SCRAPER-FEATURES.md) marks each package, and the raw
 data is under `logs/partial-titles/20261213-175036/`.
 
 The packages below return the full-title match but did not resolve at least one

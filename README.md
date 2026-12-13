@@ -89,14 +89,13 @@ the extractors, and reloads Stash. Run `./install.sh --help` for every option;
 
 ### What is supported where
 
-`docs/SUPPORTED-FEATURES.md` is generated from the package manifests and lists,
-per site, the scraped sites, which Stash actions (scene, gallery, images,
-groups and performers by URL, name, fragment or query fragment) and which
-yt-dlp extractor are available. The same data is published as a searchable
-page, in the style of the community scraper list, at
-<https://xeanalyth.github.io/xscrape/>. Check there before reporting a missing
-action — if a site does not expose the data, it is recorded as a limitation
-rather than a bug.
+`docs/SCRAPER-FEATURES.md` is generated from the package manifests and lists,
+per site, which Stash scene and performer actions and which yt-dlp extractor
+are available. The same data is published as a searchable page, in the style
+of the community scraper list, at <https://xeanalyth.github.io/xscrape/>;
+that page also shows gallery, image and group coverage and the scraped sites.
+Check there before reporting a missing action — if a site does not expose the
+data, it is recorded as a limitation rather than a bug.
 
 ## What is in the tree
 
@@ -240,7 +239,7 @@ documentation hygiene and commit expectations.
 
 | Document | Contents |
 | --- | --- |
-| `docs/SUPPORTED-FEATURES.md` | Per-site Stash actions and yt-dlp coverage (generated) |
+| `docs/SCRAPER-FEATURES.md` | Per-site Stash actions and yt-dlp coverage (generated) |
 | `docs/LIVE-TEST-PLAN.md` | Daily live-test target selection, triage and maintenance |
 | `docs/KNOWN-ISSUES.md` | Published site, egress and upstream failures; retest guidance |
 | `docs/TAGS.md` | Tag normalisation and mapping |

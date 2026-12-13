@@ -13,7 +13,7 @@ Both checks run in the Test workflow and fail on drift:
 # Version, date and content_hash must match the listed files
 python3 builder/build_release.py --check
 
-# docs/SUPPORTED-FEATURES.md and builder/scrapers.json must match the tree
+# docs/SCRAPER-FEATURES.md and builder/scrapers.json must match the tree
 python3 builder/build_feature_matrix.py --check
 ```
 

@@ -43,7 +43,7 @@ def test_feature_matrix_check_passes_on_repository():
 
 
 def test_feature_matrix_check_detects_stale_file(tmp_path, monkeypatch):
-    output = tmp_path / "SUPPORTED-FEATURES.md"
+    output = tmp_path / "SCRAPER-FEATURES.md"
     output.write_text("stale\n", encoding="utf-8")
     monkeypatch.setattr(build_feature_matrix, "OUTPUT", output)
     assert build_feature_matrix.main(check=True) == 1
