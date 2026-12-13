@@ -1,14 +1,14 @@
 id: TNAFlix
 name: TNAFlix
 metadata:
-  description: Scene and performer metadata for tnaflix.com (JSON-LD).
+  description: Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges).
   performer_urls:
   - tnaflix.com/profile/
   scene_urls:
   - tnaflix.com/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 41a88b2bb8a570615d9c8453e7cb7a8752c9b0784d027d51ebc44b2e316649c9
+version: "20261213.041030"
+date: "2026-12-13 04:10:30"
+content_hash: bdd269031906c2da6c6db2d6a2562e709b2f25ccf3ecd3d474691def7c12349b
 requires: []
 source_repository: ""
 files:

@@ -24,7 +24,8 @@ Copy `tnaflix.yml` and `tnaflix_scraper.py` into your Stash scrapers directory,
 then reload scrapers in **Settings → Metadata Providers**.
 
 Scenes work from `/<category>/<slug>/video<id>` URLs or by title/filename.
-Performers work from `/profile/<slug>` and by name.
+Scene metadata includes the description, duration, date, image, categories,
+tags and tagged performers. Performers work from `/profile/<slug>` and by name.
 
 ## CLI
 
@@ -64,7 +65,7 @@ Fixtures are recorded pages and tests never touch the network.
 
 ## Limitations
 
-- Scene pages usually do not list performers, so scene performer metadata is
-  empty; profile pages work by URL/name.
+- Scene performers come from the page's tagged performer badges; untagged
+  scenes return no performers while profile pages work by URL/name.
 - Profile pages expose name and image but little biography.
 - TNAFlix is an adult site (18+). Respect its terms of service.

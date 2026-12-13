@@ -84,7 +84,7 @@ Generated from the packages and manifests in this repository.
 | TeenTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards). |
 | TheFantazy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | Scene metadata for thefantazy.com (Next.js JSON-LD + media API). |
 | Thumbzilla | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML). |
-| TNAFlix | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tnaflix.com (JSON-LD). |
+| TNAFlix | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges). |
 | TouchMyWife | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene, gallery and performer metadata for touchmywife.com via the Aylo catalogue API. |
 | TPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for tporn.xxx (video pages, search cards, model pages). |
 | Tube BDSM | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Scene and performer metadata for the tubebdsm.com aggregator. |

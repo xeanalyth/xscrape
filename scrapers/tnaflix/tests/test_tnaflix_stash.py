@@ -24,12 +24,42 @@ def test_parse_scene():
     assert scene["date"] == "2022-07-21"
     assert scene["duration"] == 376
     assert scene["image"].endswith("/7555021/thumbs/12.jpg")
+    assert scene["details"] == (
+        "Blonde petite anal babe rimmed then ass banged in romantic anal "
+        "sex session")
+    assert "performers" not in scene
     names = [t["name"] for t in scene["tags"]]
     assert names[:5] == [
         "Anal & Ass Fucking", "Babes Fucking", "Cumshots", "HD Porn",
         "Petite Girls Fucking"]
     assert "rimjob" in names
     assert "21Erotica" not in names
+
+
+def test_parse_scene_performers_and_description_fallback():
+    url = "https://www.tnaflix.com/amateur-porn/Example-Scene/video2144115"
+    scene = tf.parse_scene(fixture("scene_performers.html"), url)
+    # The JSON-LD in this fixture has no description; the page paragraph is
+    # used instead, without the "Description:" label.
+    assert scene["details"] == (
+        "Depraved lesbian babes, hairy Annabelle Lee and shaved teenie "
+        "Jessie, play using fingers before orgasmic cunnilingus and rimjob")
+    assert scene["performers"] == [
+        {"name": "Anna Pierceson",
+         "url": "https://www.tnaflix.com/profile/anna-pierceson"},
+        {"name": "Annabelle Lee",
+         "url": "https://www.tnaflix.com/profile/annabelle-lee-1639"},
+    ]
+
+
+def test_parse_scene_skips_placeholder_description():
+    html = (
+        '<script type="application/ld+json">'
+        '{"@type":"VideoObject","name":"Example"'
+        ',"description":"No description provided"}</script>'
+        '<p class="video-detail-description"><b>Description</b>: </p>')
+    scene = tf.parse_scene(html, SCENE_URL)
+    assert "details" not in scene
 
 
 def test_parse_scene_list():

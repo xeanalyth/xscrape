@@ -5,6 +5,13 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **TNAFlix scene performers and descriptions.** Scene pages tag performers in
+  the detail badge row (`badge-kiss` profile links), so `sceneByURL`,
+  `sceneByName` and the fragment actions now return them. The description is
+  read from schema.org JSON-LD and falls back to the page's
+  `video-detail-description` paragraph when the JSON-LD omits it, so scenes
+  whose markup only carries the paragraph no longer scrape with empty details.
+  The `No description provided` placeholder is treated as no description.
 - **Tube BDSM destination metadata.** The `/out/` token is now decoded and the
   destination page is parsed for title, description, date, duration, image,
   performers, tags and studio, instead of trusting the first Tube BDSM search

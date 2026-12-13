@@ -55,6 +55,10 @@ SITE_NOISE_RE = re.compile(
     r"|xxx\s+videos?\b)"
     r"\s*[\)\]\}]*\s*", re.IGNORECASE)
 EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:]+|[\s\-–—_|:]+$")
+EMPTY_DESCRIPTION_RE = re.compile(
+    r"(?i)^\s*(?:no\s+description(?:\s+(?:provided|available))?|n/?a|none|"
+    r"-)\s*\.?\s*$")
+DESCRIPTION_LABEL_RE = re.compile(r"(?i)^\s*(?:description|beschreibung)\s*:?\s*")
 
 
 class ScraperError(RuntimeError):
@@ -240,6 +244,50 @@ def _ld_video(html_text: str) -> Dict[str, Any]:
     return {}
 
 
+def _scene_description(html_text: str, video: Dict[str, Any]) -> Optional[str]:
+    """Return the scene description, rejecting placeholder text.
+
+    Schema.org JSON-LD carries the description on most pages, but a few omit
+    it entirely while the page still renders its ``video-detail-description``
+    paragraph.
+    """
+    candidates = [_clean_text(video.get("description"))]
+    candidates.extend(
+        _clean_text(re.sub(r"<[^>]+>", " ", block))
+        for block in re.findall(
+            r'<p\b[^>]*class="[^"]*video-detail-description[^"]*"[^>]*>'
+            r"(.*?)</p>", html_text or "", re.S | re.I))
+    for candidate in candidates:
+        text = DESCRIPTION_LABEL_RE.sub("", candidate or "").strip()
+        if text and not EMPTY_DESCRIPTION_RE.match(text):
+            return text
+    return None
+
+
+def _scene_performers(html_text: str, canonical: str) -> List[Dict[str, str]]:
+    """Collect tagged performers from the scene's detail badges.
+
+    TNAFlix marks performers with ``badge-kiss`` profile links; the uploader
+    badge (``badge-verified``/``badge-unverified``) is a channel or user
+    account and is deliberately skipped.
+    """
+    performers: List[Dict[str, str]] = []
+    seen = set()
+    for match in re.finditer(
+            r'<a\b([^>]*class="[^"]*badge-kiss[^"]*"[^>]*)>(.*?)</a>',
+            html_text or "", re.S | re.I):
+        href = _attr(match.group(0), "href") or ""
+        if "/profile/" not in href:
+            continue
+        name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+        if not name or name.casefold() in seen:
+            continue
+        seen.add(name.casefold())
+        url = urllib.parse.urljoin(canonical, _html.unescape(href))
+        performers.append({"name": name, "url": url})
+    return performers
+
+
 def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
     video = _ld_video(html_text)
     canonical = _canonical(html_text, url)
@@ -284,7 +332,8 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
         "date": _date(video.get("uploadDate")),
         "image": image,
         "duration": _parse_duration(video.get("duration")),
-        "details": _clean_text(video.get("description")) or None,
+        "details": _scene_description(html_text, video),
+        "performers": _scene_performers(html_text, canonical),
         "tags": [{"name": name} for name in _dedupe(categories + tags)],
     }
     return {key: value for key, value in fragment.items()
