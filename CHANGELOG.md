@@ -5,6 +5,11 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Sleazyneasy name search.** The site's `/search/` path sits behind a
+  Cloudflare challenge, so every title lookup returned HTTP 403. Search now
+  uses the site's unblocked listing endpoint (`latest-updates/?q=…`) and reads
+  its `div.thumb` result cards, which differ from the old `div.item` markup.
+  Scene-name lookups return results again.
 - **RedTube partial-title matching.** Title lookups used to fall back to the
   first search result whenever no title matched exactly or as a prefix, so a
   middle-of-title or reordered query (for example `bellatrix taboo encounter`)

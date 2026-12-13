@@ -197,7 +197,10 @@ SITES: Dict[str, Dict[str, Any]] = {
             re.I,
         ),
         "model_path": "/pornstars/{slug}/",
-        "search_url": "https://www.sleazyneasy.com/search/?q={query}",
+        # /search/ is behind a Cloudflare challenge while the listing pages
+        # are not.  The latest-updates listing accepts ?q= and returns the
+        # same relevance-ranked result cards, so search goes through it.
+        "search_url": "https://www.sleazyneasy.com/latest-updates/?q={query}",
         "performer_index": "https://www.sleazyneasy.com/pornstars/",
     },
     "ratxxx": {
@@ -2126,29 +2129,33 @@ def _parse_babestube_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
 
 def _parse_sleazyneasy_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     scenes: List[Dict[str, Any]] = []
-    chunks = re.split(r'(?=<div class="item\s*")', html_text)
+    chunks = re.split(r'(?=<div class="thumb")', html_text)
     for chunk in chunks:
-        if 'class="item' not in chunk:
+        if 'class="thumb"' not in chunk:
             continue
         href = _match(
             chunk,
-            r'href="(https?://(?:www\.)?sleazyneasy\.com/videos/\d+/[^"]*)"',
+            r'<a\b[^>]*href="(https?://(?:www\.)?sleazyneasy\.com/videos/\d+/[^"]*)"',
         )
         if not href:
             continue
         title = _clean_text(_match(
-            chunk, r'<span class="title">(.*?)</span>'))
+            chunk, r'<span class="title">\s*<a\b[^>]*>(.*?)</a>'))
         if not title:
-            title = _clean_text(_attr(
-                _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?sleazyneasy\.com/videos/\d+/[^"]*"[^>]*>)') or "",
-                "title"))
+            title = _clean_text(_match(
+                chunk, r'<span class="title">(.*?)</span>'))
+        if not title:
+            title = _clean_text(_match(chunk, r'<img\b[^>]*\balt="([^"]*)"'))
         if not title:
             continue
         image = _match(chunk, r'data-original="([^"]+)"')
         if not image:
+            image = _match(chunk, r'data-poster="([^"]+)"')
+        if not image:
             image = _match(chunk, r'<img\b[^>]*\bsrc="([^"]+)"')
         duration = _parse_duration(_match(
-            chunk, r'<span class="duration">\s*([^<]+?)\s*</span>'))
+            chunk,
+            r'<span class="length">\s*(?:<i>)?\s*([^<]+?)\s*(?:</i>)?\s*</span>'))
         scenes.append(_without_empty({
             "title": title,
             "url": _absolute_url(SITES["sleazyneasy"]["base"], href),

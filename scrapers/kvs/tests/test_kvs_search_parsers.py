@@ -63,6 +63,41 @@ BABESTUBE = """
 """
 
 
+SLEAZYNEASY = """
+<div class="thumbs-list">
+  <div class="thumb" itemscope itemtype="https://schema.org/VideoObject">
+    <div class="thumb-inner">
+      <a href="https://www.sleazyneasy.com/videos/3289412/love-triangle/" itemprop="url">
+        <span class="img">
+          <img class="lazy" src="https://cdn.example/placeholder.gif" data-original="https://cdn.example/sleazy.jpg" alt="Love triangle">
+          <span class="length"><i>39:48</i></span>
+        </span>
+      </a>
+      <div class="thumb-info">
+        <div class="info-inner">
+          <span class="title"><a href="https://www.sleazyneasy.com/videos/3289412/love-triangle/">Love triangle</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="thumb" itemscope itemtype="https://schema.org/VideoObject">
+    <div class="thumb-inner">
+      <a href="https://www.sleazyneasy.com/videos/3289413/playtime/" itemprop="url">
+        <span class="img" data-poster="https://cdn.example/poster.jpg">
+          <span class="length"><i>1:47</i></span>
+        </span>
+      </a>
+      <div class="thumb-info">
+        <div class="info-inner">
+          <span class="title"><a href="https://www.sleazyneasy.com/videos/3289413/playtime/">Playtime</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+"""
+
+
 PORNGEM = """
 <div class="grid grid-with-sb" id="list_videos_videos_list_search_result_items">
   <div class="grid-item item ">
@@ -77,6 +112,40 @@ PORNGEM = """
 </div>
 <div class="pagination"></div>
 """
+
+
+def test_parse_sleazyneasy_search_results():
+    scenes = kvs.parse_scene_list(SLEAZYNEASY, "sleazyneasy")
+    assert scenes == [
+        {
+            "title": "Love triangle",
+            "url": "https://www.sleazyneasy.com/videos/3289412/love-triangle/",
+            "image": "https://cdn.example/sleazy.jpg",
+            "duration": 2388,
+        },
+        {
+            "title": "Playtime",
+            "url": "https://www.sleazyneasy.com/videos/3289413/playtime/",
+            "image": "https://cdn.example/poster.jpg",
+            "duration": 107,
+        },
+    ]
+
+
+def test_sleazyneasy_search_uses_unblocked_listing(monkeypatch):
+    requested = []
+
+    def fake_http_text(url, proxy=None):
+        requested.append(url)
+        return SLEAZYNEASY
+
+    monkeypatch.setattr(kvs, "http_text", fake_http_text)
+
+    scenes = kvs.search_scenes("sleazyneasy", "Love triangle")
+
+    assert requested == [
+        "https://www.sleazyneasy.com/latest-updates/?q=Love%20triangle"]
+    assert scenes[0]["url"].endswith("/3289412/love-triangle/")
 
 
 def test_parse_porngem_search_results():
