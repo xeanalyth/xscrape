@@ -10,6 +10,7 @@ Usage::
     python3 tools/select_packages.py --all
     python3 tools/select_packages.py pornhub kvs
     python3 tools/select_packages.py --files pornhub
+    python3 tools/select_packages.py --id pornhub
     python3 tools/select_packages.py --list
 
 Package names may be directory names or manifest ``id`` values; matching is
@@ -168,6 +169,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="select every installable package")
     parser.add_argument("--files", metavar="PACKAGE",
                         help="print the manifest file list for one package")
+    parser.add_argument("--id", metavar="PACKAGE",
+                        help="print the manifest id for one package")
     parser.add_argument("--list", action="store_true",
                         help="list every package and whether it has "
                              "yt-dlp extractors")
@@ -179,16 +182,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"{entry.name}\t{flag}")
         return 0
 
-    if args.files:
-        entry = (PACKAGES / args.files)
+    if args.files or args.id:
+        requested = args.files or args.id
+        entry = (PACKAGES / requested)
         if not entry.is_dir():
             matches = [p for p in package_directories()
-                       if p.name.lower() == args.files.lower()
-                       or manifest_id(p).lower() == args.files.lower()]
+                       if p.name.lower() == requested.lower()
+                       or manifest_id(p).lower() == requested.lower()]
             if not matches:
-                print(f"unknown scraper package: {args.files}", file=sys.stderr)
+                print(f"unknown scraper package: {requested}", file=sys.stderr)
                 return 2
             entry = matches[0]
+        if args.id:
+            print(manifest_id(entry))
+            return 0
         for path in manifest_files(entry):
             print(path)
         return 0

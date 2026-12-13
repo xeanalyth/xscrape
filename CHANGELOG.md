@@ -5,6 +5,14 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **Installed package directories use the manifest id.** `install.sh` now
+  installs each package under `<scrapers path>/xscrape/<manifest id>/` (for
+  example `YouPorn/`, `12MILF/`) and removes the older lowercase directories.
+  Stash's package manager addresses an installed package by its manifest id,
+  so uninstalling or updating an xscrape package from the Stash UI previously
+  failed with `reading manifest file ".../12MILF/manifest": no such file or
+  directory`. Scraper IDs are unchanged — those still come from the YAML
+  filename.
 - **Package manifests record their published source.** Every scraper manifest
   now sets `source_repository` to the xscrape index. Stash's package status
   check lists the source repository of each installed package, and an empty

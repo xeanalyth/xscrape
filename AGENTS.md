@@ -119,10 +119,12 @@ A manifest `id` is the site's display name in CamelCase (`YouPorn`, `01Tube`,
 `RoccoSiffrediFilms`) and should match the scraper YAML `name` apart from
 spaces and the `XS: ` prefix. Every scraper YAML `name` is quoted and prefixed
 with `XS: ` (for example `name: "XS: YouPorn"`) so xscrape scrapers stand out
-from community scrapers in Stash and the Scrape Orchestrator. The package
-directory and YAML filename stay lowercase because they determine the installed
-scraper ID; `--scrapers` accepts either the directory name or the manifest id,
-case-insensitively.
+from community scrapers in Stash and the Scrape Orchestrator. The repository
+package directory and the YAML filename stay lowercase; the YAML filename
+determines the installed Stash scraper ID. The installer places each package
+under its manifest `id` (for example `xscrape/YouPorn/`) because Stash's
+package manager addresses installed packages by that id. `--scrapers` accepts
+either the directory name or the manifest id, case-insensitively.
 
 ## Community scraper adoption
 
@@ -209,9 +211,10 @@ Choose the target explicitly:
    `lxml`, `yaml`, `curl_cffi`). `--install-deps` installs whichever of these
    the container's Python is missing; `--skip-deps` skips the check.
 2. Installs scraper packages from `scrapers/` into
-   `<target>/scrapers/xscrape/<site>/`, using exactly the files listed in each
-   manifest plus `manifest` and `README.md`. `_xscrape_shared` and the family
-   package for each selected site are added automatically.
+   `<target>/scrapers/xscrape/<manifest id>/`, using exactly the files listed
+   in each manifest plus `manifest` and `README.md`. `_xscrape_shared` and the
+   family package for each selected site are added automatically. Directories
+   left by the older lowercase layout are removed as case variants.
 3. Merges every package's `yt_dlp_plugins/` into one
    `xscrape/yt_dlp_plugins` extractor package, unless `--no-ytdlp` is given.
    The target defaults to `~/.config/yt-dlp/plugins` or

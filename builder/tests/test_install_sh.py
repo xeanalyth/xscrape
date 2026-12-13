@@ -51,19 +51,21 @@ def test_local_install_copies_selected_package_and_families(tmp_path):
 
     assert result.returncode == 0, result.stderr
     installed = tmp_path / "scrapers" / "xscrape"
-    assert (installed / "pornhub" / "pornhub.yml").is_file()
-    assert (installed / "pornhub" / "pornhub_scraper.py").is_file()
-    assert (installed / "pornhub" / "manifest").is_file()
+    # Directories use the manifest id so Stash's package manager can address
+    # them; the YAML filename still determines the scraper id.
+    assert (installed / "Pornhub" / "pornhub.yml").is_file()
+    assert (installed / "Pornhub" / "pornhub_scraper.py").is_file()
+    assert (installed / "Pornhub" / "manifest").is_file()
     assert (installed / "_xscrape_shared" / "xscrape_common").is_dir()
     assert (installed / "_xscrape_aylo" / "xscrape_aylo.py").is_file()
     # Nothing outside the selection is installed.
-    assert not (installed / "kvs").exists()
-    assert (installed / "pornhub" / "README.md").is_file()
+    assert not (installed / "KVS").exists()
+    assert (installed / "Pornhub" / "README.md").is_file()
     assert not (tmp_path / "plugins").exists()
 
 
 def test_local_install_replaces_stale_yaml_variant(tmp_path):
-    package = tmp_path / "scrapers" / "xscrape" / "pornhub"
+    package = tmp_path / "scrapers" / "xscrape" / "Pornhub"
     package.mkdir(parents=True)
     (package / "pornhub-script.yml").write_text("old: true\n", encoding="utf-8")
 
@@ -77,10 +79,10 @@ def test_local_install_replaces_stale_yaml_variant(tmp_path):
     assert (package / "pornhub.yml").is_file()
 
 
-def test_local_install_removes_case_variant_directory(tmp_path):
-    duplicate = tmp_path / "scrapers" / "xscrape" / "Pornhub"
-    duplicate.mkdir(parents=True)
-    (duplicate / "stale.yml").write_text("old: true\n", encoding="utf-8")
+def test_local_install_removes_legacy_lowercase_directory(tmp_path):
+    legacy = tmp_path / "scrapers" / "xscrape" / "pornhub"
+    legacy.mkdir(parents=True)
+    (legacy / "stale.yml").write_text("old: true\n", encoding="utf-8")
 
     result = run(
         "--stash-local", str(tmp_path), "--scrapers", "pornhub",
@@ -88,8 +90,8 @@ def test_local_install_removes_case_variant_directory(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert not duplicate.exists()
-    assert (tmp_path / "scrapers" / "xscrape" / "pornhub").is_dir()
+    assert not legacy.exists()
+    assert (tmp_path / "scrapers" / "xscrape" / "Pornhub").is_dir()
 
 
 def test_unknown_package_fails_before_writing(tmp_path):

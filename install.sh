@@ -405,9 +405,16 @@ fi
 install_package() { # directory name
   local site=$1
   local src="$ROOT/scrapers/$site"
-  local dst="$SCRAPERS_DIR/$site"
-  local stage file file_list name
+  local id dst stage file file_list name
   local -a files wanted_yml installed_yml
+
+  # Stash's package manager addresses an installed package by its manifest id
+  # (Store.packageDir), so the install directory must match that id, including
+  # case.  The YAML filename still determines the Stash scraper id.
+  id="$(python3 "$ROOT/tools/select_packages.py" --id "$site")" \
+    || die "$site: cannot read manifest id"
+  [ -n "$id" ] || die "$site: manifest has no id"
+  dst="$SCRAPERS_DIR/$id"
 
   files=()
   file_list="$(python3 "$ROOT/tools/select_packages.py" --files "$site")" \
@@ -465,14 +472,15 @@ install_package() { # directory name
     remove_tree "$dst/$name"
   done
 
-  # Remove case-variant directories left by older installs: Stash would load
-  # both copies and register duplicate actions.
+  # Remove case-variant directories left by older installs (including the
+  # historical lowercase layout): Stash would load both copies and register
+  # duplicate actions.
   while IFS= read -r name; do
     [ -n "$name" ] || continue
-    [ "${name,,}" = "${site,,}" ] || continue
-    [ "$name" = "$site" ] && continue
+    [ "${name,,}" = "${id,,}" ] || continue
+    [ "$name" = "$id" ] && continue
     remove_tree "$SCRAPERS_DIR/$name"
-    echo "  removed duplicate directory: $name" >&2
+    echo "  removed case-variant directory: $name" >&2
   done < <(list_child_dirs "$SCRAPERS_DIR")
 
   echo "stash:   $site"

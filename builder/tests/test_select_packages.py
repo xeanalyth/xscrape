@@ -55,6 +55,18 @@ def test_manifest_files_for_single_yaml_package():
     assert files == ["pornhub.yml", "pornhub_scraper.py"]
 
 
+def test_manifest_id_cli_resolves_directory_or_id():
+    import subprocess
+
+    tool = ROOT / "tools" / "select_packages.py"
+    for name in ("pornhub", "Pornhub"):
+        result = subprocess.run(
+            [sys.executable, str(tool), "--id", name],
+            capture_output=True, text=True, check=False)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == "Pornhub"
+
+
 def test_family_map_reads_site_mappings():
     mapping = select_packages.family_map()
 
