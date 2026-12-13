@@ -148,6 +148,19 @@ When a daily test fails, classify it before changing code:
 
 - Review `logs/live-tests/latest/summary.md` weekly and turn repeated failures
   into scraper fixes or explicit limitations.
+- **Triage the installed copy.** The harness drives the scrapers installed
+  under the Stash scrapers path, not the working tree. Deploy before calling a
+  failure a regression; a fix that is only on disk still fails the run.
+- **Do not start a run while plugins are mid-write or a yt-dlp upgrade is in
+  progress.** A partially saved extractor changes registration for the whole
+  collection, and replacing the interpreter mid-run produces `yt-dlp not found`
+  and import errors that look like extractor failures. Finish the edit, run the
+  offline suite, reload the plugins, then start the run.
+- **A deferred plugin reload is expected** while downloads are active. Treat it
+  as a retry, not a failed deployment.
+- **Retry before changing code.** A single `403`/`503`/timeout, a per-file CDN
+  error or a proxy tunnel failure is usually transient; file a scraper change
+  only when the failure repeats or the same package fails on both paths.
 
 ## Coverage gaps
 
