@@ -1,5 +1,5 @@
 id: PornMegaload
-name: "XS: PornMegaload"
+name: "XS: Porn Mega Load"
 metadata:
   description: Scene and performer metadata for Porn Mega Load and the Score Group network.
   performer_urls:
@@ -34,9 +34,9 @@ metadata:
   - xlgirls.com
 # First 8 characters of SHA-256(pornmegaload.yml + pornmegaload_scraper.py),
 # so script changes also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 832012091b867bd0d7ff6a301a8786feb9c2e575de59f534efc68b4c130067a5
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: c5e164c8ee7899b2d77a94a5bf640558ec6220c990c479749822a6cfdcc699ec
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

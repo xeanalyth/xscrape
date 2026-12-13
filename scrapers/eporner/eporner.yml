@@ -1,4 +1,4 @@
-name: "XS: Eporner"
+name: "XS: EPORNER"
 
 # Eporner's HTML pages are behind an age-verification gate for plain HTTP
 # clients, so the script uses the public Eporner API v2. The API is also what

@@ -1,5 +1,5 @@
-id: Darknessporn
-name: "XS: Darknessporn"
+id: DarknessPorn
+name: "XS: Darkness Porn"
 metadata:
   description: Scene and performer metadata for darknessporn.com (JSON-LD).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - darknessporn.com/
   - darknessporn.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 20f5fe19df8d932ba1d143b51b5d23a9eee136e01e69a66c5a40fea0f4b17368
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: 0a4b37d3d56f70a76eaed82a740b1a543faf0eae6b0d23636fc4916a6bef6779
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

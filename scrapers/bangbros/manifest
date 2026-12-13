@@ -1,5 +1,5 @@
 id: BangBros
-name: "XS: BangBros"
+name: "XS: Bang Bros"
 metadata:
   description: Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API.
   gallery_urls:
@@ -30,9 +30,9 @@ metadata:
   - Public Bang
   - Tugjobs
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: e9d22de76a4bbd061621d6cff391ec370ae176da2e4a388257c5c22be342ded7
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: 379ac0a0d2f574a5382a3b32bc752a6a742b6058954014321f5d2a89b02e1c1c
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

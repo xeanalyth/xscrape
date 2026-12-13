@@ -1,5 +1,5 @@
 id: SexyHub
-name: "XS: Sexy Hub"
+name: "XS: SexyHub"
 metadata:
   index_url: https://sexyhub.com/
   gallery_urls:
@@ -21,9 +21,9 @@ metadata:
   - Lesbea
   - Massage Rooms
   - Mom XXX
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 0de8062fc29e327362807ab0f5c3e972cf0e8c2e432d1dc2e553dc28ae680d36
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: a24e437b391b135dfc7d91a373f42d57b1c023465edd03e444b78faf6e552158
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

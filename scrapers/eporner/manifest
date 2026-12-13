@@ -1,5 +1,5 @@
-id: Eporner
-name: "XS: Eporner"
+id: EPORNER
+name: "XS: EPORNER"
 metadata:
   description: Scene and performer metadata for eporner.com via the public Eporner API v2.
   scene_urls:
@@ -8,9 +8,9 @@ metadata:
   - eporner.com/porno-video/
   performer_urls:
   - eporner.com/pornstar/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 04a65aa9432c3740d330ea41a12e61cc6bb37cd5d5569d621c6329a9174410ac
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: e5f9acf297a8ad3276c1d2a0f0eb3252ef117e681e0fc02ac5a8d13b47bf68f7
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

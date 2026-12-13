@@ -5,6 +5,16 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **UPDATED SCRAPER: AZNude, Bang Bros, BiGuysFuck, Darkness Porn, EPORNER,
+  Family Strokes, Gay HD Porno, Porn Mega Load, SexyHub, SugarDaddyPorn, VXXX
+  and KVS.** Package display names now follow how each site writes its own
+  name, for example `Darkness Porn` instead of `Darknessporn`, `Bang Bros`
+  instead of `BangBros`, `Gay HD Porno` instead of `GayHDPorno` and `Porn Mega
+  Load` instead of `PornMegaload`. The KVS entries for AveXXX, PornTrex,
+  Sleazy N Easy and VikiPorn are aligned the same way. The AZNude, Darkness
+  Porn, EPORNER and VXXX manifest ids also take the site's capitalisation, so
+  their installed package directories change; the Stash scraper IDs (YAML
+  filenames) are unchanged.
 - **Installed package directories use the manifest id.** `install.sh` now
   installs each package under `<scrapers path>/xscrape/<manifest id>/` (for
   example `YouPorn/`, `12MILF/`) and removes the older lowercase directories.

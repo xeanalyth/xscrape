@@ -1,4 +1,4 @@
-name: "XS: BangBros"
+name: "XS: Bang Bros"
 
 # Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
 # All operations accept the explicit --stash <camelCaseOperation> form.

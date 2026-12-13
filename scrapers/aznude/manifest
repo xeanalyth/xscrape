@@ -1,5 +1,5 @@
-id: Aznude
-name: "XS: Aznude"
+id: AZNude
+name: "XS: AZNude"
 metadata:
   description: Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search).
   scene_urls:
@@ -8,9 +8,9 @@ metadata:
   performer_urls:
   - aznude.com/view/celeb/
 # First 8 characters of SHA-256(aznude.yml + aznude_scraper.py).
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: d93397302de7c738d0a9fba81f67b354a76edd30341ee3ffa4469ac75adc983f
+version: "20261213.083636"
+date: "2026-12-13 08:36:36"
+content_hash: 4327c5a4189f89de481d2db26b670b69bc5bddb7d9b226cb3b9babcf1798c2c5
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
