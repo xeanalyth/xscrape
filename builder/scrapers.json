@@ -4039,6 +4039,49 @@
     "disabled": false
   },
   {
+    "name": "Subby Hubby",
+    "id": "subbyhubby",
+    "filename": "subbyhubby/subbyhubby.yml",
+    "sites": [
+      "subbyhubby.com/tour/trailers/",
+      "subbyhubby.com/tour/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-13T12:03:38.000Z",
+    "notes": "Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream).",
+    "disabled": false
+  },
+  {
     "name": "SugarDaddyPorn",
     "id": "sugardaddyporn",
     "filename": "sugardaddyporn/sugardaddyporn.yml",

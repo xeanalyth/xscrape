@@ -1,0 +1,19 @@
+id: subbyhubby
+name: "XS: Subby Hubby"
+metadata:
+  description: Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream).
+  performer_urls:
+  - subbyhubby.com/tour/models/
+  scene_urls:
+  - subbyhubby.com/tour/trailers/
+version: "20261213.120338"
+date: "2026-12-13 12:03:38"
+content_hash: fa09447199fd8cb4eac2acda5cb4ad5bcd939f5dede8b630fc5e2bab96720eca
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- subbyhubby.yml
+- subbyhubby_scraper.py

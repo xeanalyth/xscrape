@@ -1,0 +1,76 @@
+name: "XS: Subby Hubby"
+
+# Subby Hubby is a paid membership site. The public tour exposes trailer pages
+# at /tour/trailers/<slug>.html with title, date, runtime, thumbnail, categories
+# and featured models. The tour search endpoint is /tour/search.php?query= and
+# model pages live at /tour/models/<Name>.html. The free tour has no
+# downloadable stream, so this is a Stash metadata scraper only.
+
+sceneByURL:
+  - action: script
+    url:
+      - subbyhubby.com/tour/trailers/
+      - subbyhubby.com/tour/updates/
+    script:
+      - python3
+      - subbyhubby_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - subbyhubby_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - subbyhubby_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - subbyhubby_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - subbyhubby.com/tour/models/
+    script:
+      - python3
+      - subbyhubby_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - subbyhubby_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - subbyhubby_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.subbyhubby.com/'

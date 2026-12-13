@@ -5,6 +5,16 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-13
 
+- **NEW SCRAPER: Subby Hubby.** Adds a Stash package for subbyhubby.com, a
+  paid membership site whose public tour exposes trailer metadata. Scene
+  actions cover URL, name, fragment and query fragment; performer actions cover
+  URL, name and fragment. Scene pages supply title, release date, thumbnail,
+  runtime, categories and featured models, with a fixed Subby Hubby studio.
+  Tour search links are mapped from `/tour/updates/` to `/tour/trailers/`, and
+  photo-only updates are skipped. Performer name search uses the direct model
+  slug and falls back to the paginated model index. The free tour has no
+  downloadable stream, so the package is Stash-only and ships no yt-dlp
+  extractor.
 - **NEW SCRAPER: GayXNow.** Adds a Stash package for gayxnow.com, a KVS tube
   running the "vxg" theme. Scene actions cover URL, name, fragment and query
   fragment; performer actions cover URL, name and fragment. Scene metadata
