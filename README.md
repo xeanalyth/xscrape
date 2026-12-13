@@ -102,7 +102,6 @@ scrapers/_xscrape_*        family packages shared by groups of sites (Aylo catal
 scrapers/<site>/           one package per site: manifest, YAML, scraper, README, tests
 tools/                     installer helpers: package selection and local env
 builder/                   build, release, test and live-test tooling (developer-only)
-.local/                    gitignored host-specific helpers (daemon reload, log collector)
 docs/                      feature matrix, scraper classes, tagging and live-test docs
 builder/build_site.sh      build the GitHub Pages package index and feature page
 install.sh                 deploy scrapers and yt-dlp extractors
