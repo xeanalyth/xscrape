@@ -56,6 +56,18 @@ Committed documentation is public. Keep it free of:
 gitignored. When an item is complete, sanitise the public-facing summary and
 record it in `CHANGELOG.md`; do not commit the raw backlog.
 
+### Changelog conventions
+
+Label each `CHANGELOG.md` entry by what it does to a scraper so new work is
+easy to spot in a release:
+
+- a brand-new scraper package starts its entry with `NEW SCRAPER:` (for
+  example `- **NEW SCRAPER: Hotntubes.** ...`);
+- a fix or enhancement to an existing scraper package starts its entry with
+  `UPDATED SCRAPER:` (for example `- **UPDATED SCRAPER: YouPorn.** ...`);
+- shared tooling, installer and release changes that are not tied to one
+  package keep their existing descriptive bold lead-in.
+
 ## Repository layout
 
 Run all commands from the repository root.
