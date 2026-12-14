@@ -23,7 +23,7 @@ ACRONYM_TAGS = {
 # ``bbcs`` -> ``BBCs`` or ``bbcslut`` -> ``BBCslut``. Kept deliberately small:
 # matching short acronyms inside words would corrupt ordinary words (``pov``
 # would turn ``poverty`` into ``POVerty``).
-EMBEDDED_ACRONYM_TAGS = ("bbc",)
+EMBEDDED_ACRONYM_TAGS = ("bbc", "mmf", "ffm")
 
 
 def _cap_tag_word(word: str) -> str:

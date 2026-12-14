@@ -37,6 +37,17 @@ def test_bbc_stays_uppercase_when_adjacent_to_another_word():
     assert tags.normalise_tag_name("poverty") == "Poverty"
 
 
+def test_mmf_and_ffm_stay_uppercase_when_embedded():
+    assert tags.normalise_tag_name("mmf") == "MMF"
+    assert tags.normalise_tag_name("ffm") == "FFM"
+    assert tags.normalise_tag_name("mmf threesome") == "MMF Threesome"
+    assert tags.normalise_tag_name("ffm threesome") == "FFM Threesome"
+    assert tags.normalise_tag_name("mmfthreesome") == "MMFthreesome"
+    assert tags.normalise_tag_name("ffmfun") == "FFMfun"
+    assert tags.normalise_tag_name("mmf/ffm") == "MMF/FFM"
+    assert tags.normalise_tag_name("mmf-addict") == "MMF Addict"
+
+
 def test_dedupe_names_is_case_insensitive_after_normalisation():
     assert tags.dedupe_names(["Anal", "anal", "", " Big  Ass "]) == [
         "Anal",

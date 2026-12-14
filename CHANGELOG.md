@@ -3,6 +3,15 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-14
+
+- **Tag normalisation keeps MMF and FFM uppercase inside compound tags.**
+  Shared tag normalisation now preserves `MMF` and `FFM` when they appear
+  inside another string, for example `mmfthreesome` -> `MMFthreesome`,
+  `ffmfun` -> `FFMfun` and `mmf/ffm` -> `MMF/FFM`, matching the existing
+  embedded `BBC` handling. Standalone and space-separated forms were already
+  uppercased.
+
 ## 2026-12-13
 
 - **NEW SCRAPER: Subby Hubby.** Adds a Stash package for subbyhubby.com, a
