@@ -5,11 +5,25 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-14
 
+- **NEW SCRAPER: PeekVids.** Scene and performer metadata for peekvids.com.
+  Scenes return the title, artwork, description, upload date, duration,
+  pornstar(s), the related channel as the studio, and tags; pornstar profiles
+  return the name and avatar. Scene search uses the site's own listing and
+  performer search uses its autocomplete. The package also ships a yt-dlp
+  extractor that replaces the stale bundled one, reading the direct MP4 sources
+  from the site's `/v-alt/<id>` endpoint.
 - **UPDATED SCRAPER: TNAFlix.** Title lookups now hydrate the best search
   result with the scene page, so tags, description, date, performers and image
   come back when scraping by name or filename instead of URL. Scene fragments
   also read Stash's `urls` list, and tags fall back to the page's hidden
   `video-data` JSON when badge markup is missing.
+- **UPDATED SCRAPER: YouJizz.** Scene tags now split camel-case compound
+  names before deduplication, so `GroupSex` becomes `Group Sex` and
+  `HighDefinition` becomes `High Definition`. This stops the Scrape
+  Orchestrator from showing the same Stash tag twice when a page carries both
+  the compound and spaced/aliased form. The splitter lives in
+  `xscrape_common.tags.split_compound_tag_name` and is opt-in, so sites with
+  deliberate mixed-case tag names keep them.
 - **Tag normalisation keeps MMF and FFM uppercase inside compound tags.**
   Shared tag normalisation now preserves `MMF` and `FFM` when they appear
   inside another string, for example `mmfthreesome` -> `MMFthreesome`,

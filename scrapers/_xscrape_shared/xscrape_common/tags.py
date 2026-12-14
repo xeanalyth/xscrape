@@ -47,6 +47,17 @@ def _cap_tag_word(word: str) -> str:
     return word
 
 
+# Camel-case compounds such as ``GroupSex`` or ``HighDefinition`` read better
+# as separate words. Splitting is opt-in per site: other sites use deliberate
+# mixed-case tag names (``CumSwap``, ``OnlyFans``) that must stay intact.
+_COMPOUND_BOUNDARY_RE = re.compile(r"(?<=[A-Za-z])(?=[A-Z][a-z])")
+
+
+def split_compound_tag_name(value: str) -> str:
+    """Split camel-case compounds into words (``GroupSex`` -> ``Group Sex``)."""
+    return _COMPOUND_BOUNDARY_RE.sub(" ", str(value or ""))
+
+
 def normalise_tag_name(value: str) -> str:
     """Normalise a tag name and title-case it for Stash.
 

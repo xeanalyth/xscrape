@@ -47,6 +47,29 @@ def test_scene_tags_dedupe_case_insensitively():
     assert names.count("blowjob") == 1
 
 
+def test_scene_tags_split_camel_case_compounds():
+    scene = yj.parse_scene(fixture("scene.html"), SCENE_URL)
+
+    names = [tag["name"] for tag in scene["tags"]]
+    assert "High Definition" in names
+    assert "HighDefinition" not in names
+
+
+def test_tags_split_compound_names_before_deduplicating():
+    markup = (
+        '<html><body><div class="tag-list"><ul>'
+        '<li><a href="/tags/group-1.html">group</a></li>'
+        '<li><a href="/tags/hardcore-1.html">hardcore</a></li>'
+        '<li><a href="/tags/GroupSex-1.html">GroupSex</a></li>'
+        '<li><a href="/tags/HighDefinition-1.html">HighDefinition</a></li>'
+        '<li><a href="/tags/GroupSex-1.html">GroupSex</a></li>'
+        '</ul></div></body></html>')
+
+    names = [tag["name"] for tag in yj._tags(yj._document(markup))]
+
+    assert names == ["Group", "Hardcore", "Group Sex", "High Definition"]
+
+
 def test_search_results_keep_titles_not_quality_labels():
     results = yj._search_results(fixture("search.html"))
 

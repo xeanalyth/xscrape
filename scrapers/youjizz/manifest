@@ -7,9 +7,9 @@ metadata:
   scrapes:
   - YouJizz
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 15af97fe009fe92d1eb4b5c64af1c2456f5e05f52b5e38680616ea969c17a31b
+version: "20261214.024927"
+date: "2026-12-14 02:49:27"
+content_hash: 02f3854a1e685a453ffc522ea963490d49353b8a4c3fdc52b281636eb2c2845d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

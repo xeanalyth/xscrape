@@ -41,6 +41,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.tags import split_compound_tag_name as _split_compound_tag_name
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
 from xscrape_common.titles import title_match_score
@@ -168,7 +169,7 @@ def _tags(doc) -> List[Dict[str, str]]:
     if not wrappers:
         return []
     names = [
-        _clean(anchor.text_content())
+        _split_compound_tag_name(_clean(anchor.text_content()))
         for anchor in wrappers[0].xpath('.//a[contains(@href,"/tags/")]')
         if _clean(anchor.text_content())
     ]

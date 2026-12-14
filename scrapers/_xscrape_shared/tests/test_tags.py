@@ -48,6 +48,15 @@ def test_mmf_and_ffm_stay_uppercase_when_embedded():
     assert tags.normalise_tag_name("mmf-addict") == "MMF Addict"
 
 
+def test_split_compound_tag_name_breaks_camel_case():
+    assert tags.split_compound_tag_name("GroupSex") == "Group Sex"
+    assert tags.split_compound_tag_name("HighDefinition") == "High Definition"
+    assert tags.split_compound_tag_name("groupsex") == "groupsex"
+    assert tags.split_compound_tag_name("POV") == "POV"
+    # Opt-in only: sites with deliberate mixed-case names do not call this.
+    assert tags.split_compound_tag_name("OnlyFans") == "Only Fans"
+
+
 def test_dedupe_names_is_case_insensitive_after_normalisation():
     assert tags.dedupe_names(["Anal", "anal", "", " Big  Ass "]) == [
         "Anal",

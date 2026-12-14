@@ -23,7 +23,7 @@ Scene pages (`/videos/<slug>-<id>.html`):
 | `VideoObject` `duration` (`PT…S`) | `duration` |
 | `VideoObject` `thumbnailUrl` / `og:image` | `image` |
 | `VideoObject` `url` | `urls` |
-| `div.tag-list` `/tags/` links | `tags` (normalised and deduplicated) |
+| `div.tag-list` `/tags/` links | `tags` (normalised, camel-case compounds split, deduplicated) |
 
 Fragments:
 
