@@ -978,6 +978,31 @@ def scene_for_title(title: str) -> Optional[Dict[str, Any]]:
         )
 
 
+def _enrich_scene(scene: Dict[str, Any]) -> Dict[str, Any]:
+    """Replace a search card with the fully parsed video page.
+
+    Search results only carry a title, URL, thumbnail, date and duration.
+    Stash consumes those cards directly for ``sceneByName``, so without a
+    detail fetch the description, tags, performers and studio never reach it.
+    """
+    for candidate in scene.get("urls") or []:
+        if VIDEO_PATH_RE.search(str(candidate)):
+            try:
+                return fetch_video(candidate)
+            except ScraperError:
+                continue
+    return scene
+
+
+def _enrich_best(
+    scenes: List[Dict[str, Any]], title: str
+) -> List[Dict[str, Any]]:
+    best = pick_best(scenes, title)
+    if best is None:
+        return scenes
+    return [_enrich_scene(scene) if scene is best else scene for scene in scenes]
+
+
 def scene_for_filename(value: str) -> Optional[Dict[str, Any]]:
     """Try an embedded video id first, then fall back to a title search."""
     video_id = filename_video_id(value)
@@ -1000,7 +1025,7 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action == "sceneByName":
         name = str(payload.get("name") or payload.get("title") or "")
-        return search_videos(name, limit=20)
+        return _enrich_best(search_videos(name, limit=20), name)
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         url = payload.get("url")

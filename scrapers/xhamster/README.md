@@ -135,7 +135,9 @@ uses that instead.
 ## Matching
 
 - **Scene URL** — exact scene metadata.
-- **Scrape by name** — searches xHamster by title and returns matching scenes.
+- **Scrape by name** — searches xHamster by title and returns matching scenes;
+  the best match is reloaded from its video page so description, tags,
+  performers and studio are included.
 - **Scrape / auto-tag on a file** — extracts an id from `Title [id].mp4` or
   JDownloader names, then falls back to a title search.
 - **Performer URL** — name, image, gender, country, ethnicity, hair/eye colour,

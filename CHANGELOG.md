@@ -3,6 +3,13 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-15
+
+- **UPDATED SCRAPER: xHamster.** `sceneByName` (scrape by title/search) now
+  reloads the best match from its video page, so the description, tags,
+  performers, studio and date are included instead of only the search result
+  card's title, URL, date and duration.
+
 ## 2026-12-14
 
 - **NEW SCRAPER: Love4Porn.** Adds a Stash package for love4porn.com, a KVS

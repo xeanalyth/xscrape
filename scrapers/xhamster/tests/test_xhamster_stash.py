@@ -190,6 +190,30 @@ def test_stash_scene_by_url(monkeypatch):
     assert scene["date"] == "2012-10-14"
 
 
+def test_stash_scene_by_name_enriches_best_match(monkeypatch):
+    def fake_http(url, *args, **kwargs):
+        if "/search/" in url:
+            return SEARCH_HTML
+        if "xhBcJis" in url:
+            return VIDEO_MOBILE
+        return VIDEO_DESKTOP
+
+    monkeypatch.setattr(xhamster, "http_text", fake_http)
+
+    results = xhamster.stash_action("sceneByName", {
+        "name": "Sexy teen Demi Hawks seduces and fucks stepdad's monster "
+                "cock in rough fuck",
+    })
+
+    assert len(results) == 5
+    best = results[0]
+    assert best["urls"][0] == "https://xhamster.com/videos/xhBcJis"
+    assert best["details"].startswith("Romantic evening")
+    assert {"name": "Teen"} in best["tags"]
+    assert best["performers"]
+    assert "details" not in results[1]
+
+
 def test_stash_scene_by_fragment_id(monkeypatch):
     calls = []
 

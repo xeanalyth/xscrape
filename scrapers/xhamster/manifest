@@ -18,9 +18,9 @@ metadata:
   - xhms.pro
   - xhday.com
   - xhvid.com
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 972b04ad955298ec5c0ffbe9c34781eed9665c4f24d168a027eb70075f17d24b
+version: "20261214.221605"
+date: "2026-12-14 22:16:05"
+content_hash: 91bb74ac73ea462268a25138c02a9ea0ed72a0f3f56a100664296a3059be6996
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
