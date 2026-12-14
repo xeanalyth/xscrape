@@ -12,8 +12,10 @@ Supported sites:
 - AveXXX
 - BabesTube
 - BDSMhole
+- CrazyPorn
 - GayXNow
 - HDTube
+- Love4Porn
 - PornGem
 - Pornicom
 - PornBimbo
@@ -52,11 +54,17 @@ Every entry point accepts the standard explicit Stash form
 ## yt-dlp extractors
 
 The family ships one extractor module covering the sites that expose free
-media: BabesTube, BDSMhole, Analdin, GayXNow, HDTube, PornBimbo, PornGem,
-PornTrex, RAT.XXX, SexVid, Sleazy N Easy, TrahKino, XGroovy and Xozilla. 3Movs, Pornicom,
-VikiPorn and AveXXX expose no free stream the extractor can resolve, so those
-packages are Stash-only. The installer merges this tree with the other package
-extractors into one `xscrape` yt-dlp plugin package.
+media: BabesTube, BDSMhole, Analdin, CrazyPorn, GayXNow, HDTube, Love4Porn,
+PornBimbo, PornGem, PornTrex, RAT.XXX, SexVid, Sleazy N Easy, TrahKino, XGroovy
+and Xozilla. 3Movs, Pornicom, VikiPorn and AveXXX expose no free stream the
+extractor can resolve, so those packages are Stash-only. The installer merges
+this tree with the other package extractors into one `xscrape` yt-dlp plugin
+package.
+
+Love4Porn and CrazyPorn answer every request with a Cloudflare challenge, so
+both the scraper and the extractor fetch pages through FlareSolverr. Configure
+`KVS_FLARESOLVERR_URL` (or `FLARESOLVERR_URL`) and, optionally,
+`KVS_FLARESOLVERR_TIMEOUT_MS` (default 45000).
 
 ## Settings
 
