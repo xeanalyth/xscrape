@@ -220,6 +220,43 @@ def _dedupe(values: Iterable[str]) -> List[str]:
     return out
 
 
+def _video_data_tags(html_text: str) -> List[str]:
+    """Return tags from the ``#video-data`` JSON block.
+
+    The badge markup is the primary source, but some scenes render only the
+    hidden ``video-data`` block. It holds a comma-separated ``tags`` value that
+    mixes categories and search tags.
+    """
+    match = re.search(
+        r'<div\b[^>]*\bid="video-data"[^>]*>(.*?)</div>',
+        html_text or "", re.S | re.I)
+    if not match:
+        return []
+    try:
+        data = json.loads(_html.unescape(match.group(1)).strip())
+    except (ValueError, TypeError):
+        return []
+    raw = data.get("tags") if isinstance(data, dict) else None
+    if isinstance(raw, list):
+        return [_clean_text(value) for value in raw if _clean_text(value)]
+    if isinstance(raw, str):
+        return [_clean_text(value) for value in raw.split(",")
+                if _clean_text(value)]
+    return []
+
+
+def _scene_badges(html_text: str) -> str:
+    """Return the ``video-detail-badges`` block, tolerating layout changes."""
+    start = html_text.find("video-detail-badges")
+    if start < 0:
+        return ""
+    end = html_text.find("video-detail-description", start)
+    if end < 0:
+        close = re.search(r"</div>", html_text[start:], re.I)
+        end = start + close.end() if close else start + 8000
+    return html_text[start:end]
+
+
 def _normalise_title(value: str) -> str:
     return " ".join(
         TITLE_NOISE_RE.sub(" ", _clean_text(value).casefold()).split())
@@ -319,9 +356,7 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
 
     categories = []
     tags = []
-    start = html_text.find("video-detail-badges")
-    end = html_text.find("video-detail-description", start)
-    badge_block = html_text[start:end] if start >= 0 and end > start else ""
+    badge_block = _scene_badges(html_text)
     for match in re.finditer(
             r'<a\b([^>]*class="[^"]*badge-video[^"]*"[^>]*)>(.*?)</a>',
             badge_block, re.S | re.I):
@@ -344,7 +379,8 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
         "duration": _parse_duration(video.get("duration")),
         "details": _scene_description(html_text, video),
         "performers": _scene_performers(html_text, canonical),
-        "tags": [{"name": name} for name in _dedupe(categories + tags)],
+        "tags": [{"name": name} for name in _dedupe(
+            categories + tags + _video_data_tags(html_text))],
     }
     return {key: value for key, value in fragment.items()
             if value not in (None, "", [], {})}
@@ -442,6 +478,36 @@ def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
         except ScraperError:
             pass
     return best
+
+
+def _hydrate_search_results(
+        results: List[Dict[str, Any]], title: str,
+        limit: int = 2) -> List[Dict[str, Any]]:
+    """Attach scene-page metadata to the search results Stash will show.
+
+    Search result rows only carry title, URL, thumbnail and duration, so a
+    title lookup would otherwise lose the description, tags and performers.
+    The first row and the best title match are fetched; the rest stay light so
+    a search stays inside Stash's scraper timeout.
+    """
+    if not results:
+        return results
+    wanted: List[Dict[str, Any]] = []
+    best = pick_best(results, title)
+    if best is not None and isinstance(best, dict):
+        wanted.append(best)
+    if results[0] not in wanted:
+        wanted.append(results[0])
+    for item in wanted[:limit]:
+        url = str(item.get("url") or "")
+        if not url:
+            continue
+        try:
+            detail = fetch_scene(url)
+        except ScraperError:
+            continue
+        item.update(detail)
+    return results
 
 
 def parse_performer(html_text: str, url: str) -> Dict[str, Any]:
@@ -543,11 +609,27 @@ def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def _scene_url(payload: Dict[str, Any]) -> str:
+    """Return the first usable scene URL from a Stash fragment payload."""
+    candidate = str(payload.get("url") or "").strip()
+    if candidate:
+        return candidate
+    urls = payload.get("urls")
+    if isinstance(urls, str):
+        urls = [urls]
+    if isinstance(urls, list):
+        for value in urls:
+            value = str(value or "").strip()
+            if value:
+                return value
+    return ""
+
+
 def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
-    url = str(payload.get("url") or "").strip()
+    url = _scene_url(payload)
     if url and SCENE_PATH_RE.search(urllib.parse.urlsplit(url).path or ""):
         return fetch_scene(url)
-    title = str(payload.get("title") or "")
+    title = str(payload.get("title") or payload.get("name") or "")
     if not title:
         files = payload.get("files")
         if isinstance(files, list) and files and isinstance(files[0], dict):
@@ -569,7 +651,9 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
     if action == "sceneByName":
-        return search_scenes(str(payload.get("name") or ""), limit=20)
+        title = str(payload.get("name") or payload.get("title") or "")
+        return _hydrate_search_results(
+            search_scenes(title, limit=20), clean_title(title) or title)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
     if action == "performerByURL":

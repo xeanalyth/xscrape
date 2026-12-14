@@ -25,7 +25,9 @@ then reload scrapers in **Settings → Metadata Providers**.
 
 Scenes work from `/<category>/<slug>/video<id>` URLs or by title/filename.
 Scene metadata includes the description, duration, date, image, categories,
-tags and tagged performers. Performers work from `/profile/<slug>` and by name.
+tags and tagged performers. Title lookups fetch the best matching scene page so
+tags, description and performers are populated, not just the search row.
+Performers work from `/profile/<slug>` and by name.
 
 ## CLI
 

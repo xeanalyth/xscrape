@@ -5,6 +5,11 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-14
 
+- **UPDATED SCRAPER: TNAFlix.** Title lookups now hydrate the best search
+  result with the scene page, so tags, description, date, performers and image
+  come back when scraping by name or filename instead of URL. Scene fragments
+  also read Stash's `urls` list, and tags fall back to the page's hidden
+  `video-data` JSON when badge markup is missing.
 - **Tag normalisation keeps MMF and FFM uppercase inside compound tags.**
   Shared tag normalisation now preserves `MMF` and `FFM` when they appear
   inside another string, for example `mmfthreesome` -> `MMFthreesome`,

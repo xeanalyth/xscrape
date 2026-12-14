@@ -62,6 +62,46 @@ def test_parse_scene_skips_placeholder_description():
     assert "details" not in scene
 
 
+def test_parse_scene_uses_video_data_tags_without_badges():
+    html = (
+        '<script type="application/ld+json">'
+        '{"@type":"VideoObject","name":"Example"}</script>'
+        '<div id="video-data">{"tags":"Amateur Porn, Babe, Hardcore"}</div>')
+    scene = tf.parse_scene(html, SCENE_URL)
+    names = [t["name"] for t in scene["tags"]]
+    assert names == ["Amateur Porn", "Babe", "Hardcore"]
+
+
+def test_scene_from_fragment_reads_urls_list(monkeypatch):
+    seen = {}
+
+    def fake_fetch(url):
+        seen["url"] = url
+        return {"title": "Example", "tags": [{"name": "Amateur Porn"}]}
+
+    monkeypatch.setattr(tf, "fetch_scene", fake_fetch)
+    scene = tf.stash_action("sceneByFragment", {"urls": [SCENE_URL]})
+    assert seen["url"] == SCENE_URL
+    assert scene["title"] == "Example"
+
+
+def test_scene_by_name_hydrates_search_results(monkeypatch):
+    result = {"title": "Luxury hardcore group loving", "url": SCENE_URL}
+    monkeypatch.setattr(
+        tf, "search_scenes", lambda title, limit=20: [dict(result)])
+    monkeypatch.setattr(tf, "fetch_scene", lambda url: {
+        "title": "Luxury hardcore group loving",
+        "url": url,
+        "details": "Scene description",
+        "tags": [{"name": "Amateur Porn"}],
+    })
+    scenes = tf.stash_action(
+        "sceneByName", {"name": "Luxury hardcore group loving"})
+    assert scenes[0]["details"] == "Scene description"
+    assert scenes[0]["tags"] == [{"name": "Amateur Porn"}]
+
+
+
 def test_parse_scene_list():
     scenes = tf.parse_scene_list(fixture("search.html"))
     assert scenes[0]["title"] == "TF - ES - FOR MORE LINK IN DM"
