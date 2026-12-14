@@ -1,0 +1,21 @@
+id: pornbimbo
+name: "XS: PornBimbo"
+metadata:
+  description: Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages).
+  performer_urls:
+  - pornbimbo.com/models/
+  scene_urls:
+  - pornbimbo.com/video/
+  - pornbimbo.com/embed/
+version: "20261214.032413"
+date: "2026-12-14 03:24:13"
+content_hash: b60c3c5057704f47f004eb864517b6a3d9af18c254cefcd356b0f2123a487cf5
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornbimbo.yml
+- pornbimbo_scraper.py

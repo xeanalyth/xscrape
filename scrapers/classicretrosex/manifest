@@ -1,0 +1,15 @@
+id: classicretrosex
+name: "XS: Classic Retro Sex"
+metadata:
+  description: Scene metadata for classicretrosex.com (free tube aggregator with query scene URLs; HLS stream, Cloudflare-safe browser impersonation). No performer pages.
+  performer_urls: []
+  scene_urls:
+  - classicretrosex.com/?v=
+version: "20261214.032724"
+date: "2026-12-14 03:27:24"
+content_hash: 748f6f3814ef8e8c4a6b2b8899027b65612a5ca315759883a2e3473efa77fa69
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- classicretrosex.yml
+- classicretrosex_scraper.py

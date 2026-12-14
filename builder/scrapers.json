@@ -870,6 +870,92 @@
     "disabled": false
   },
   {
+    "name": "Classic Retro Sex",
+    "id": "classicretrosex",
+    "filename": "classicretrosex/classicretrosex.yml",
+    "sites": [
+      "classicretrosex.com/?v="
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-14T03:27:24.000Z",
+    "notes": "Scene metadata for classicretrosex.com (free tube aggregator with query scene URLs; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
+    "disabled": false
+  },
+  {
+    "name": "CrazyPorn",
+    "id": "crazyporn",
+    "filename": "crazyporn/crazyporn.yml",
+    "sites": [
+      "crazyporn.xxx/videos/",
+      "crazyporn.xxx/embed/",
+      "crazyporn.xxx/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-14T03:27:24.000Z",
+    "notes": "Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).",
+    "disabled": false
+  },
+  {
     "name": "Czech Hunter",
     "id": "czechhunter",
     "filename": "czechhunter/czechhunter.yml",
@@ -2193,6 +2279,49 @@
     "disabled": false
   },
   {
+    "name": "Love4Porn",
+    "id": "love4porn",
+    "filename": "love4porn/love4porn.yml",
+    "sites": [
+      "love4porn.com/videos/",
+      "love4porn.com/embed/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-14T03:27:24.000Z",
+    "notes": "Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived \"performers\" ignored).",
+    "disabled": false
+  },
+  {
     "name": "LoyalFans",
     "id": "loyalfans",
     "filename": "loyalfans/loyalfans.yml",
@@ -2762,6 +2891,50 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-12T15:41:22.000Z",
     "notes": "Scene and performer metadata for pornbaker.com (JSON-LD).",
+    "disabled": false
+  },
+  {
+    "name": "PornBimbo",
+    "id": "pornbimbo",
+    "filename": "pornbimbo/pornbimbo.yml",
+    "sites": [
+      "pornbimbo.com/video/",
+      "pornbimbo.com/embed/",
+      "pornbimbo.com/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-14T03:24:13.000Z",
+    "notes": "Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages).",
     "disabled": false
   },
   {

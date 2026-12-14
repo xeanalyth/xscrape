@@ -37,8 +37,11 @@ Install from this folder:
 from __future__ import annotations
 
 import json
+import os
 import re
+import urllib.error
 import urllib.parse
+import urllib.request
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import (
@@ -51,8 +54,25 @@ from yt_dlp.utils import (
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "BDSMholeIE",
-    "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
+    "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE", "PornBimboIE",
+    "Love4PornIE", "CrazyPornIE",
 ]
+
+# FlareSolverr is the only transport that clears the challenge on the two
+# Cloudflare-gated sites.  The solver's browser ignores the proxy environment,
+# so the resolved proxy is forwarded in the payload; the API call itself is
+# always direct.
+FLARESOLVERR_URL = (
+    os.environ.get("KVS_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 25000)
+PROXY_ENV_VARS = (
+    "KVS_PROXY", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy",
+    "ALL_PROXY", "all_proxy",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -521,19 +541,96 @@ def _extract_balanced(text, start):
 def _find_flashvars(webpage):
     best = None
     best_score = -1
-    for match in re.finditer(
-            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
-            webpage):
-        block = _extract_balanced(webpage, match.end() - 1)
+
+    def consider(block):
+        nonlocal best, best_score
         if not block:
-            continue
+            return
         parsed = _parse_flashvars(block)
+        if not parsed.get("video_url") and not parsed.get("video_id"):
+            return
         score = sum(
             1 for key in parsed
             if re.fullmatch(r"video_(?:url|alt_url\d*)", str(key)))
         if score > best_score:
             best, best_score = parsed, score
+
+    for match in re.finditer(
+            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
+            webpage):
+        consider(_extract_balanced(webpage, match.end() - 1))
+
+    if best is None:
+        # Embed pages name the player config after a random token, for
+        # example ``var t1f47d1c5e7 = { video_id: ... }``.
+        for match in re.finditer(
+                r"(?s)\bvar\s+[A-Za-z_$][\w$]*\s*=\s*\{", webpage):
+            consider(_extract_balanced(webpage, match.end() - 1))
+            if best is not None:
+                break
     return best
+
+
+def _looks_blocked(webpage):
+    head = (webpage or "")[:40000]
+    return bool(
+        "data-pow=" in head
+        or "shield-challenge.js" in head
+        or re.search(
+            r"(?is)<title>\s*(?:just a moment|attention denied|access denied)",
+            head,
+        )
+        or "<title>Just a moment...</title>" in head
+    )
+
+
+def _solver_proxy(ie):
+    proxy = ie.get_param("proxy")
+    if proxy:
+        return proxy
+    for name in PROXY_ENV_VARS:
+        value = os.environ.get(name)
+        if value and value.strip():
+            return value.strip()
+    return None
+
+
+def _solver_page(url, proxy=None):
+    """Return the solved page HTML, or ``None`` when the solver is unavailable."""
+    if not FLARESOLVERR_URL:
+        return None
+    payload = {
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }
+    if proxy:
+        parts = urllib.parse.urlsplit(proxy)
+        host = parts.hostname or ""
+        if parts.port:
+            host = f"{host}:{parts.port}"
+        scheme = (parts.scheme or "http").casefold()
+        scheme = {"socks5h": "socks5", "socks4a": "socks4"}.get(scheme, scheme)
+        block = {"url": f"{scheme}://{host}"}
+        if parts.username:
+            block["username"] = urllib.parse.unquote(parts.username)
+            block["password"] = urllib.parse.unquote(parts.password or "")
+        payload["proxy"] = block
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 10) as response:
+            data = json.load(response)
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
 
 
 def _canonical_url(webpage, fallback):
@@ -570,6 +667,33 @@ class _KvsTubeIE(InfoExtractor):
     # OpenGraph descriptions that are just site boilerplate.
     _GENERIC_DESCRIPTIONS = frozenset()
 
+    # Set to True for sites that answer every request with a Cloudflare
+    # challenge.  The page is then fetched through FlareSolverr instead of
+    # yt-dlp's own HTTP stack.
+    _SOLVER = False
+
+    def _fetch_page(self, url, video_id):
+        if self._SOLVER:
+            webpage = _solver_page(url, _solver_proxy(self))
+            if webpage is not None and not _looks_blocked(webpage):
+                return webpage
+            raise ExtractorError(
+                "Cloudflare did not clear and FlareSolverr is unavailable; "
+                "set KVS_FLARESOLVERR_URL or FLARESOLVERR_URL",
+                expected=True,
+            )
+        webpage = self._download_webpage(url, video_id)
+        if _looks_blocked(webpage):
+            solved = _solver_page(url, _solver_proxy(self))
+            if solved is not None and not _looks_blocked(solved):
+                return solved
+            raise ExtractorError(
+                "Cloudflare challenge. Use --cookies with cf_clearance, a "
+                "residential proxy or a configured FlareSolverr.",
+                expected=True,
+            )
+        return webpage
+
     # -- classic flashvars mode ------------------------------------------------
 
     def _real_extract(self, url):
@@ -577,7 +701,7 @@ class _KvsTubeIE(InfoExtractor):
             return self._extract_json_api(url)
 
         url_id = self._match_id(url)
-        webpage = self._download_webpage(url, url_id)
+        webpage = self._fetch_page(url, url_id)
         flashvars = _find_flashvars(webpage)
         if flashvars is None:
             if self._JSON_API_FALLBACK:
@@ -637,6 +761,11 @@ class _KvsTubeIE(InfoExtractor):
                     default=None,
                 )
             )
+        if not duration:
+            itemprop = re.search(
+                r'itemprop="duration"\s+content="([^"]+)"', webpage, re.I)
+            if itemprop:
+                duration = _parse_duration(itemprop.group(1))
         if not duration and self._DURATION_RE:
             match = re.search(self._DURATION_RE, webpage, re.S | re.I)
             if match:
@@ -665,6 +794,12 @@ class _KvsTubeIE(InfoExtractor):
             )
             if published:
                 upload_date = _upload_date(published.group(1))
+        if not upload_date:
+            itemprop = re.search(
+                r'itemprop="(?:uploadDate|datePublished|dateCreated)"'
+                r'\s+content="([^"]+)"', webpage, re.I)
+            if itemprop:
+                upload_date = _upload_date(itemprop.group(1))
 
         description = _clean_text(
             _first_value(flashvars, ("video_description", "description"))
@@ -697,6 +832,11 @@ class _KvsTubeIE(InfoExtractor):
                 "video:actor", webpage, default=None
             )
             cast = _split_list(actor)
+        if self._SITE == "love4porn.com":
+            # "Models" here is keyword spam; a real cast name never repeats a
+            # category or tag verbatim.
+            known = {name.casefold() for name in categories + tags}
+            cast = [name for name in cast if name.casefold() not in known]
 
         uploader = None
         if self._UPLOADER_RE:
@@ -1338,6 +1478,31 @@ class GayXNowIE(_KvsTubeIE):
     ]
 
 
+class PornBimboIE(_KvsTubeIE):
+    _SITE = "pornbimbo.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?pornbimbo\.com/(?:video|embed)/(?P<id>\d+)"
+    )
+    # Duration is only in the tab's "Duration: <em>37:20</em>" row.
+    _DURATION_RE = r"Duration:\s*<em[^>]*>(?P<duration>[^<]+)</em>"
+    _TESTS = [
+        {
+            "url": (
+                "https://pornbimbo.com/video/6112/"
+                "cumeatingcuckolds-edyn-blair-hardcore"
+            ),
+            "info_dict": {
+                "id": "6112",
+                "title": "CumEatingCuckolds - Edyn Blair Hardcore",
+                "ext": "mp4",
+                "duration": 2240,
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+
 class XGroovyIE(_KvsTubeIE):
     _SITE = "xgroovy.com"
     _VALID_URL = (
@@ -1473,5 +1638,164 @@ class XGroovyIE(_KvsTubeIE):
             tags = [tag for tag in tags if tag]
             if tags:
                 info["tags"] = tags
+
+        return info
+
+
+# ---------------------------------------------------------------------------
+# Cloudflare-gated members
+# ---------------------------------------------------------------------------
+
+
+def _labelled_block(webpage, label):
+    start = webpage.find(label + ":")
+    if start < 0:
+        return ""
+    segment = webpage[start + len(label) + 1:start + 30000]
+    return segment.split("</div>")[0]
+
+
+def _labelled_links(webpage, label, href_part, base):
+    names = []
+    for match in re.finditer(
+            r"<a\b[^>]*href=\"([^\"]*%s[^\"]*)\"[^>]*>(.*?)</a>"
+            % re.escape(href_part), _labelled_block(webpage, label),
+            re.S | re.I):
+        name = _clean_text(match.group(2))
+        if name:
+            names.append(name)
+    return names
+
+
+class Love4PornIE(_KvsTubeIE):
+    _SITE = "love4porn.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?love4porn\.com/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _SOLVER = True
+    _TESTS = [
+        {
+            "url": "https://love4porn.com/videos/1056100/x/",
+            "info_dict": {
+                "id": "1056100",
+                "ext": "mp4",
+                "duration": 430,
+                "upload_date": "20250526",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+            "skip": "Cloudflare challenge requires a configured FlareSolverr",
+        },
+    ]
+
+
+class CrazyPornIE(_KvsTubeIE):
+    _SITE = "crazyporn.xxx"
+    _VALID_URL = (
+        r"https?://(?:www\.)?crazyporn\.xxx/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _SOLVER = True
+    _TESTS = [
+        {
+            "url": "https://crazyporn.xxx/videos/59108/x/",
+            "info_dict": {
+                "id": "59108",
+                "ext": "mp4",
+                "duration": 786,
+                "upload_date": "20210102",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+            "skip": "Cloudflare challenge requires a configured FlareSolverr",
+        },
+    ]
+
+    def _real_extract(self, url):
+        video_id = self._match_id(url)
+        webpage = self._fetch_page(url, video_id)
+
+        flashvars = _find_flashvars(webpage)
+        if flashvars is None:
+            # The scene plays through an embedded Love4Porn (KVS) player.
+            embed = self._og_search_property("video", webpage, default=None)
+            if not embed:
+                match = re.search(
+                    r'<iframe\b[^>]*\bsrc="([^"]*love4porn\.com/embed/[^"]*)"',
+                    webpage, re.I)
+                embed = match.group(1) if match else None
+            if not embed:
+                raise ExtractorError(
+                    "Could not find the embedded player for the scene",
+                    expected=True,
+                )
+            embed = _absolute_url(url, embed)
+            embed_page = _solver_page(embed, _solver_proxy(self))
+            if not embed_page:
+                raise ExtractorError(
+                    "Could not fetch the embedded player page",
+                    expected=True,
+                )
+            flashvars = _find_flashvars(embed_page)
+            if flashvars is None:
+                raise ExtractorError(
+                    "Could not find the player configuration",
+                    expected=True,
+                )
+            formats = self._flashvars_formats(flashvars, url)
+        else:
+            formats = self._flashvars_formats(flashvars, url)
+        if not formats:
+            raise ExtractorError(
+                "No downloadable video files found on the page",
+                expected=True,
+            )
+
+        title = (
+            self._og_search_title(webpage, default=None)
+            or self._html_search_regex(
+                r"<h1[^>]*>(.*?)</h1>", webpage, "title", default=None)
+        )
+        title = _clean_text(title) or f"Video {video_id}"
+
+        info = {
+            "id": video_id,
+            "title": title,
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": _canonical_url(webpage, url),
+        }
+
+        thumbnail = self._og_search_thumbnail(webpage, default=None)
+        if thumbnail:
+            info["thumbnail"] = _absolute_url(url, thumbnail)
+
+        duration = re.search(
+            r'itemprop="duration"\s+content="([^"]+)"', webpage, re.I)
+        if duration and _parse_duration(duration.group(1)):
+            info["duration"] = _parse_duration(duration.group(1))
+
+        upload_date = re.search(
+            r'itemprop="(?:uploadDate|datePublished|dateCreated)"'
+            r'\s+content="([^"]+)"', webpage, re.I)
+        if upload_date and _upload_date(upload_date.group(1)):
+            info["upload_date"] = _upload_date(upload_date.group(1))
+
+        categories = _labelled_links(
+            webpage, "Categories", "/categories/", url)
+        tags = _labelled_links(webpage, "Tags", "/tags/", url)
+        if categories:
+            info["categories"] = categories
+        if tags:
+            info["tags"] = tags
+
+        cast = []
+        for match in re.finditer(
+                r"<a\b[^>]*href=\"[^\"]*/models/[^\"]*\"[^>]*>(.*?)</a>",
+                _labelled_block(webpage, "Models"), re.S | re.I):
+            name = _clean_text(match.group(1))
+            if name:
+                cast.append(name)
+        if cast:
+            info["cast"] = cast
 
         return info

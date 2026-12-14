@@ -16,6 +16,7 @@ Supported sites:
 - HDTube
 - PornGem
 - Pornicom
+- PornBimbo
 - PornTrex
 - RAT.XXX
 - SexVid
@@ -51,8 +52,8 @@ Every entry point accepts the standard explicit Stash form
 ## yt-dlp extractors
 
 The family ships one extractor module covering the sites that expose free
-media: BabesTube, BDSMhole, Analdin, GayXNow, HDTube, PornGem, PornTrex,
-RAT.XXX, SexVid, Sleazy N Easy, TrahKino, XGroovy and Xozilla. 3Movs, Pornicom,
+media: BabesTube, BDSMhole, Analdin, GayXNow, HDTube, PornBimbo, PornGem,
+PornTrex, RAT.XXX, SexVid, Sleazy N Easy, TrahKino, XGroovy and Xozilla. 3Movs, Pornicom,
 VikiPorn and AveXXX expose no free stream the extractor can resolve, so those
 packages are Stash-only. The installer merges this tree with the other package
 extractors into one `xscrape` yt-dlp plugin package.

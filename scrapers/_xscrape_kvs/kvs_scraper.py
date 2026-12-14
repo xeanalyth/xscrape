@@ -46,6 +46,11 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
+from xscrape_common.flaresolverr import apply_solver_proxy
+from xscrape_common.flaresolverr import (
+    clearance_headers as _clearance_headers,
+    persist_solution as _persist_solution,
+)
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -61,6 +66,21 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+
+# Some KVS sites answer every request with a Cloudflare challenge, including
+# the media files.  For those sites a solved challenge is the only way in;
+# direct requests never succeed, so the solver is the primary transport and a
+# cached clearance is replayed when it is still warm.
+FLARESOLVERR_URL = (
+    os.environ.get("KVS_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or "http://flaresolverr:8191/v1"
+)
+# Keep a cold solve inside the orchestrator's per-scraper budget.  The solver
+# API call itself must stay well below the Stash scraper timeout.
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 25000)
+CHALLENGE_STATUSES = (403, 429, 503)
 
 EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -327,6 +347,57 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://www.gayxnow.com/search/?q={query}",
         "performer_index": "https://www.gayxnow.com/pornstars/",
     },
+    "love4porn": {
+        "name": "Love4Porn",
+        "base": "https://love4porn.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?love4porn\.com/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?love4porn\.com/performers/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/performers/{slug}/",
+        "search_url": "https://love4porn.com/search/{query}/",
+        "performer_index": "https://love4porn.com/performers/",
+        # Every page answers a Cloudflare challenge on this egress.
+        "solver": True,
+    },
+    "crazyporn": {
+        "name": "CrazyPorn",
+        "base": "https://crazyporn.xxx",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?crazyporn\.xxx/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?crazyporn\.xxx/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://crazyporn.xxx/search/{query}/",
+        "performer_index": "https://crazyporn.xxx/models/",
+        # Every page answers a Cloudflare challenge on this egress.
+        "solver": True,
+    },
+    "pornbimbo": {
+        "name": "PornBimbo",
+        "base": "https://pornbimbo.com",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?pornbimbo\.com/(?:video|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?pornbimbo\.com/models/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        # The /search/<query>/ path answers 403 to direct requests; the form's
+        # query-string variant is the one that works.
+        "search_url": "https://pornbimbo.com/search/?q={query}",
+        "performer_index": "https://pornbimbo.com/models/",
+    },
 }
 
 FLASHVARS_SITES = {
@@ -353,6 +424,9 @@ HOSTS = {
     "analdin.xxx": "analdin",
     "xgroovy.com": "xgroovy",
     "gayxnow.com": "gayxnow",
+    "love4porn.com": "love4porn",
+    "crazyporn.xxx": "crazyporn",
+    "pornbimbo.com": "pornbimbo",
 }
 
 GENERIC_DESCRIPTIONS = {
@@ -459,6 +533,10 @@ class ScraperError(RuntimeError):
         self.status = status
 
 
+class BlockedError(ScraperError):
+    """The site is behind a challenge that this egress cannot clear."""
+
+
 _proxy_override: Optional[str] = None
 
 
@@ -563,12 +641,115 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
-def http_text(url: str, proxy: Optional[str] = None) -> str:
-    """GET *url* and return the decoded HTML, using the configured proxy."""
-    explicit = bool(proxy) or bool(_proxy_override)
-    proxy = proxy or _proxy()
-    if proxy and not explicit and _bypass_proxy(url):
+def _challenge_text(text: str) -> bool:
+    """True when *text* is an anti-bot interstitial rather than content."""
+    head = (text or "")[:40000]
+    return bool(
+        "data-pow=" in head
+        or "Establishing a secure connection" in head
+        or "shield-challenge.js" in head
+        or re.search(
+            r"(?is)<title>\s*(?:just a moment|attention required|access denied)",
+            head,
+        )
+    )
+
+
+def _site_wants_solver(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").casefold()
+    if host.startswith("www."):
+        host = host[4:]
+    site = HOSTS.get(host)
+    return bool(site and SITES[site].get("solver"))
+
+
+def _solver_active(url: str) -> bool:
+    return _site_wants_solver(url) and bool(FLARESOLVERR_URL)
+
+
+def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
+    """Fetch *url* through FlareSolverr, or return ``None`` when unavailable.
+
+    FlareSolverr's browser ignores the proxy environment, so the resolved
+    proxy is forwarded in the payload.  The solver API itself is always
+    called directly: it is a local service and must never be routed through
+    the external proxy.
+    """
+    if not FLARESOLVERR_URL:
+        return None
+    proxy = proxy if proxy is not None else _proxy()
+    if proxy and _bypass_proxy(url):
         proxy = None
+    payload = json.dumps(apply_solver_proxy({
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }, proxy)).encode("utf-8")
+    request = urllib.request.Request(
+        FLARESOLVERR_URL, data=payload,
+        headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(
+                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 10) as response:
+            data = json.load(response)
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    _persist_solution(url, data, proxy)
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
+
+
+def http_text(url: str, proxy: Optional[str] = None) -> str:
+    """GET *url* and return the decoded HTML, using the configured proxy.
+
+    Cloudflare-gated sites (``"solver": True``) go through FlareSolverr
+    directly; the direct request cannot clear the challenge.  Other sites
+    keep the plain request and fall back to the solver only when the response
+    is a challenge page.
+    """
+    explicit = bool(proxy) or bool(_proxy_override)
+    route = proxy or _proxy()
+    if route and not explicit and _bypass_proxy(url):
+        route = None
+
+    if _solver_active(url):
+        solved = solver_text(url, route)
+        if solved is not None and not _challenge_text(solved):
+            return solved
+        # A warm clearance may let a plain request through even when a fresh
+        # solve failed; try it before reporting a block.
+        try:
+            body = _plain_text(url, route)
+        except ScraperError:
+            body = None
+        if body is not None and not _challenge_text(body):
+            return body
+        raise BlockedError(
+            f"Request failed for {url}; Cloudflare did not clear and "
+            "FlareSolverr is unavailable")
+
+    body = None
+    try:
+        body = _plain_text(url, route)
+    except ScraperError as exc:
+        if exc.status not in CHALLENGE_STATUSES:
+            raise
+    if body is not None and not _challenge_text(body):
+        return body
+
+    solved = solver_text(url, route)
+    if solved is not None and not _challenge_text(solved):
+        return solved
+    raise BlockedError(
+        f"Request failed for {url}; Cloudflare did not clear and FlareSolverr "
+        "is unavailable")
+
+
+def _plain_text(url: str, proxy: Optional[str]) -> str:
     if proxy:
         if shutil.which("curl"):
             return _curl_text(url, proxy)
@@ -905,6 +1086,9 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "analdin": r"\s*/\s*Analdin\.com\s*$",
         "xgroovy": r"\s*-\s*XGroovy.*$",
         "hdtube": r"\s+-\s+HD Porn Tube\s*$",
+        "pornbimbo": r"\s*\|\s*PornBimbo.*$",
+        "love4porn": r"\s*[-|]\s*Love\s*4\s*Porn.*$",
+        "crazyporn": r"\s*[-|/]\s*CrazyPorn.*$",
     }
     pattern = patterns.get(site)
     if pattern:
@@ -1404,18 +1588,34 @@ def _extract_balanced(text: str, start: int) -> Optional[str]:
 def _find_flashvars(webpage: str) -> Optional[Dict[str, Any]]:
     best = None
     best_score = -1
-    for match in re.finditer(
-            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
-            webpage):
-        block = _extract_balanced(webpage, match.end() - 1)
+
+    def consider(block: Optional[str]) -> None:
+        nonlocal best, best_score
         if not block:
-            continue
+            return
         parsed = _parse_flashvars(block)
+        if not parsed.get("video_url") and not parsed.get("video_id"):
+            return
         score = sum(
             1 for key in parsed
             if re.fullmatch(r"video_(?:url|alt_url\d*)", str(key)))
         if score > best_score:
             best, best_score = parsed, score
+
+    for match in re.finditer(
+            r"(?s)\bvar\s+flashvars\s*=\s*\{|\bflashvars\s*=\s*\{",
+            webpage):
+        consider(_extract_balanced(webpage, match.end() - 1))
+
+    if best is None:
+        # Embed pages name the player config after a random token, for
+        # example ``var t1f47d1c5e7 = { video_id: ... }``.  Accept the first
+        # object that actually carries player fields.
+        for match in re.finditer(
+                r"(?s)\bvar\s+[A-Za-z_$][\w$]*\s*=\s*\{", webpage):
+            consider(_extract_balanced(webpage, match.end() - 1))
+            if best is not None:
+                break
     return best
 
 
@@ -1467,8 +1667,20 @@ def _gayxnow_models(html_text: str, base: str) -> List[Dict[str, str]]:
     return []
 
 
+def _pornbimbo_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    """Read the scene cast from the tab's ``Pornstars:`` row."""
+    block = _match(html_text, r"Pornstars:\s*(.*?)</div>")
+    return _anchors(block or "", "/models/", base)
+
+
 def _scene_duration(site: str, html_text: str) -> Optional[int]:
     value = _meta(html_text, "video:duration")
+    if value:
+        parsed = _parse_duration(value)
+        if parsed:
+            return parsed
+    value = _match(
+        html_text, r'itemprop="duration"\s+content="([^"]+)"')
     if value:
         parsed = _parse_duration(value)
         if parsed:
@@ -1504,6 +1716,10 @@ def _scene_duration(site: str, html_text: str) -> Optional[int]:
         value = _match(html_text, r'"duration"\s*:\s*"(PT[^"]+)"')
         if value:
             return _parse_duration(value)
+    if site == "pornbimbo":
+        value = _match(html_text, r"Duration:\s*<em[^>]*>(.*?)</em>")
+        if value:
+            return _parse_duration(value)
     value = _match(
         html_text,
         r"fa-clock-o[^>]*>(?:\s*</i>)?\s*(?:<[^>]+>\s*)*([^<]+)",
@@ -1532,6 +1748,8 @@ def _scene_date(site: str, html_text: str, flashvars: Dict[str, Any]) -> Optiona
         r'"datePublished"\s*:\s*"([^"]+)"',
         r'"uploadDate"\s*:\s*"([^"]+)"',
         r'itemprop="datePublished"\s+content="([^"]+)"',
+        r'itemprop="uploadDate"\s+content="([^"]+)"',
+        r'itemprop="dateCreated"\s+content="([^"]+)"',
     ):
         value = _match(html_text, pattern)
         if value:
@@ -1548,6 +1766,11 @@ def _scene_date(site: str, html_text: str, flashvars: Dict[str, Any]) -> Optiona
         value = _match(
             html_text,
             r"(?:Submitted|Added):\s*<em[^>]*>(.*?)</em>",
+        )
+    elif site == "pornbimbo":
+        value = _match(
+            html_text,
+            r"Submitted:\s*<em[^>]*>(.*?)</em>",
         )
     else:
         value = _match(
@@ -1615,6 +1838,28 @@ def _xozilla_categories(html_text: str, base: str) -> List[str]:
 
 def _xozilla_tags(html_text: str, base: str) -> List[str]:
     return _xozilla_list(html_text, "Tags", base)
+
+
+def _labelled_anchor_block(html_text: str, label: str) -> str:
+    """Return the markup after a ``Label:`` heading, up to its container end."""
+    start = html_text.find(label + ":")
+    if start < 0:
+        return ""
+    segment = html_text[start + len(label) + 1:start + 30000]
+    return segment.split("</div>")[0]
+
+
+def _labelled_links(
+        html_text: str, label: str, href_part: str, base: str) -> List[str]:
+    return _names(_anchors(
+        _labelled_anchor_block(html_text, label), href_part, base))
+
+
+def _labelled_models(
+        html_text: str, label: str, href_part: str, base: str
+        ) -> List[Dict[str, str]]:
+    return _anchors(
+        _labelled_anchor_block(html_text, label), href_part, base)
 
 
 def _sexvid_categories(html_text: str, base: str) -> List[str]:
@@ -1781,6 +2026,9 @@ def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Opti
             r"(?i)^watch\s.+?\s+in free hd gay porn streaming on gayxnow",
             description):
         description = None
+    if site == "crazyporn" and description and re.match(
+            r"(?i)^crazyporn present\b", description):
+        description = None
 
     if site == "porntrex" and not description:
         description = _clean_details(_match(
@@ -1872,6 +2120,32 @@ def parse_scene(
         models = _gayxnow_models(html_text, canonical)
         categories = []
         tags = []
+    elif site == "pornbimbo":
+        # The tab carries a ``Pornstars:`` row only when an upload names cast;
+        # categories and tags come from flashvars below.
+        models = _pornbimbo_models(html_text, canonical)
+        categories = []
+        tags = []
+    elif site == "love4porn":
+        categories = _split_list(flashvars.get("video_categories"))
+        tags = _split_list(flashvars.get("video_tags"))
+        known = {name.casefold() for name in categories + tags}
+        # Uploaders fill the model field with keyword spam; a real cast name
+        # never repeats a category or tag verbatim.
+        names = _names(
+            _labelled_models(html_text, "Models", "/performers/", canonical))
+        if not names:
+            # Embed pages carry the cast only in flashvars.
+            names = _split_list(flashvars.get("video_models"))
+        models = [
+            {"name": name} for name in names
+            if name.casefold() not in known
+        ]
+    elif site == "crazyporn":
+        models = _labelled_models(html_text, "Models", "/models/", canonical)
+        categories = _labelled_links(
+            html_text, "Categories", "/categories/", canonical)
+        tags = _labelled_links(html_text, "Tags", "/tags/", canonical)
     elif site in FLASHVARS_SITES:
         # These templates carry the cast/categories/tags in flashvars.
         models = []
@@ -1882,7 +2156,7 @@ def parse_scene(
         categories = _sexvid_categories(html_text, canonical)
         tags = _sexvid_tags(html_text, canonical)
 
-    if not models:
+    if not models and site not in {"love4porn", "crazyporn"}:
         models = [
             {"name": name}
             for name in _split_list(flashvars.get("video_models"))
@@ -2388,6 +2662,50 @@ def _parse_xgroovy_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     return _parse_kvs_card_list(html_text, "xgroovy", limit)
 
 
+def _parse_pornbimbo_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    base = SITES["pornbimbo"]["base"]
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(r'(?=<div class="item\b)', html_text):
+        if 'class="item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:www\.)?pornbimbo\.com/video/\d+/[^"]*)"',
+        )
+        if not href:
+            continue
+        title = _clean_text(
+            _match(chunk, r'<strong class="title">(.*?)</strong>'))
+        if not title:
+            title = _clean_text(_attr(
+                _match(
+                    chunk,
+                    r'(<a\b[^>]*href="https?://(?:www\.)?pornbimbo\.com/'
+                    r'video/\d+/[^"]*"[^>]*>)',
+                ) or "",
+                "title",
+            ))
+        if not title:
+            title = _clean_text(_attr(chunk, "alt"))
+        if not title:
+            continue
+        image = (
+            _match(chunk, r'data-original="([^"]+)"')
+            or _img_src(chunk)
+        )
+        duration = _parse_duration(
+            _match(chunk, r'<div class="duration">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": href,
+            "image": _absolute_url(base, image),
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
 def _parse_kvs_card_list(
         html_text: str, site: str, limit: int) -> List[Dict[str, Any]]:
     base = SITES[site]["base"]
@@ -2495,8 +2813,12 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_xgroovy_list(html_text, limit)
     if site == "gayxnow":
         return _parse_gayxnow_list(html_text, limit)
+    if site == "pornbimbo":
+        return _parse_pornbimbo_list(html_text, limit)
     if site == "hdtube":
         return _parse_kvs_card_list(html_text, "hdtube", limit)
+    if site in {"love4porn", "crazyporn"}:
+        return _parse_kvs_card_list(html_text, site, limit)
     raise ScraperError(f"Unsupported KVS site: {site!r}")
 
 
@@ -2520,6 +2842,8 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|analdin\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|xgroovy\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|gayxnow\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|love\s*4\s*porn\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|crazyporn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
         r"|xxx\s+videos?\b)"
         r"\s*[\)\]\}]*\s*"
     )
@@ -2688,6 +3012,19 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             html_text, r"<strong>Alias:</strong>\s*<span>(.*?)</span>")
         if alias:
             info["aliases"] = _clean_text(alias)
+    elif site in {"crazyporn", "pornbimbo"}:
+        for match in re.finditer(
+            r"<li>\s*([^<:]+):\s*<span>(.*?)</span>\s*</li>",
+            html_text,
+            re.S | re.I,
+        ):
+            label = _clean_text(match.group(1))
+            value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
+            if not label or not value:
+                continue
+            if value.casefold() in {"n/a", "none", "-", "0"}:
+                continue
+            info[label.casefold()] = value
     elif site == "porngem":
         for match in re.finditer(
             r'<p class="sb-par">\s*<small>([^<:]+):</small>\s*'
@@ -2790,6 +3127,19 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
             )
         if name:
             return _clean_text(name)
+    if site == "pornbimbo":
+        name = _match(
+            html_text,
+            r'<div class="main-container">\s*<div class="headline">\s*'
+            r"<h2>(.*?)</h2>",
+        )
+        if name:
+            return _clean_text(name)
+    if site == "crazyporn":
+        name = _match(
+            html_text, r'<div class="headline">\s*<h2>(.*?)</h2>')
+        if name:
+            return _clean_text(name)
     if site == "xgroovy":
         name = _match(
             html_text, r'<h2 class="object-title">(.*?)</h2>')
@@ -2819,6 +3169,8 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
             r"^Most Recent\s+(.+?)\s+Porn Videos$", r"\1", name, flags=re.I)
     if site == "3movs":
         name = re.sub(r"'s\s+(?:new\s+)?Porn Videos.*$", "", name, flags=re.I)
+    if site == "crazyporn":
+        name = re.sub(r"'s\s+(?:New\s+)?Videos\s*$", "", name, flags=re.I)
     return _clean_text(name)
 
 
@@ -2865,6 +3217,10 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
             r'<div class="model-image-holder">(.*?)</div>\s*<div class="wrap',
         )
         return _absolute_url(base, _img_src(block or ""))
+    if site == "crazyporn":
+        block = _match(
+            html_text, r'<div class="block-model">(.*?)</div>')
+        return _absolute_url(base, _img_src(block or ""))
     if site == "xgroovy":
         block = _match(
             html_text,
@@ -2881,6 +3237,12 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
         block = _match(
             html_text,
             r'<div class="vxg-mh-hero">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
+    if site == "pornbimbo":
+        block = _match(
+            html_text,
+            r'<div class="main-container">.*?<div class="img">(.*?)</div>',
         )
         return _absolute_url(base, _img_src(block or ""))
     return None
@@ -2907,6 +3269,14 @@ def _performer_details(site: str, html_text: str) -> Optional[str]:
             html_text,
             r'<div class="desc"[^>]*>(.*?)</div>',
         ))
+    if site == "crazyporn":
+        details = _clean_details(_match(
+            html_text,
+            r'<div class="desc"[^>]*>(.*?)</div>',
+        ))
+        if details and details.casefold() in {"no description", "n/a"}:
+            return None
+        return details
     if site == "xgroovy":
         return _clean_details(_match(
             html_text,
@@ -2916,6 +3286,11 @@ def _performer_details(site: str, html_text: str) -> Optional[str]:
         return _clean_details(_match(
             html_text,
             r'<p class="vxg-mh-bio[^"]*"[^>]*>(.*?)</p>',
+        ))
+    if site == "pornbimbo":
+        return _clean_details(_match(
+            html_text,
+            r'<div class="desc"[^>]*>(.*?)</div>',
         ))
     return None
 
@@ -2969,7 +3344,7 @@ def parse_performer(
 def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
     base = SITES[site]["base"]
     entries: List[Dict[str, str]] = []
-    if site in {"porntrex", "xozilla"}:
+    if site in {"porntrex", "xozilla", "pornbimbo"}:
         for match in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
             attrs, inner = match.groups()
             if not re.search(r'class="[^"]*\bitem\b', attrs, re.I):
@@ -3027,6 +3402,21 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
             if not name:
                 name = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             if name and not name.startswith("..."):
+                entries.append({"name": name, "url": url})
+    elif site == "crazyporn":
+        for match in re.finditer(
+                r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+            href = _attr(match.group(0), "href")
+            if not href or "/models/" not in href:
+                continue
+            url = _absolute_url(base, href)
+            if not url or not is_model_url(site, url):
+                continue
+            name = _clean_text(_attr(match.group(0), "title"))
+            if not name:
+                name = _clean_text(_match(
+                    match.group(2), r'<strong class="title">(.*?)</strong>'))
+            if name:
                 entries.append({"name": name, "url": url})
     else:
         for match in re.finditer(

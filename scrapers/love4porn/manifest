@@ -1,0 +1,19 @@
+id: love4porn
+name: "XS: Love4Porn"
+metadata:
+  description: Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived "performers" ignored).
+  scene_urls:
+  - love4porn.com/videos/
+  - love4porn.com/embed/
+version: "20261214.032724"
+date: "2026-12-14 03:27:24"
+content_hash: 6831e868847908dc074b82cb19c679d79351f2290fc5649c622d92f45a676e6c
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- love4porn.yml
+- love4porn_scraper.py

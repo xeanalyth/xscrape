@@ -198,6 +198,11 @@ skip_ytdlp = true
 [packages.pornicom]
 skip_ytdlp = true
 
+[packages.pornbimbo]
+scene_url = "https://pornbimbo.com/video/6112/cumeatingcuckolds-edyn-blair-hardcore"
+performer_url = "https://pornbimbo.com/models/hecilior/"
+performer_name = "Hecilior"
+
 [packages.vikiporn]
 skip_ytdlp = true
 
@@ -206,6 +211,20 @@ scene_url = "https://www.sexvid.xxx/zoey-uso-has-crazy-curves-and-enjoys-doggyst
 
 [packages.xozilla]
 scene_url = "https://www.xozilla.com/videos/846072/vittoria-dolce-gets-her-italian-pussy-drilled-by-a-horny-public-agent-on-vacation/"
+
+[packages.love4porn]
+scene_url = "https://love4porn.com/videos/1056100/charming-teens-pink-drippy-pussy-gets/"
+search_query = "Charming teens pink drippy pussy gets trimmed and penetrated"
+known_issue_stash = "Cloudflare: page needs FlareSolverr"
+known_issue_ytdlp = "Cloudflare: media host needs a browser clearance; solver only fetches pages"
+
+[packages.crazyporn]
+scene_url = "https://crazyporn.xxx/videos/59108/skinny-18-yo-year-older-meets-up-with-bro-from-the-internet/"
+performer_url = "https://crazyporn.xxx/models/lilly-ford/"
+performer_name = "Lilly Ford"
+search_query = "Skinny 18 yo Year Older Meets Up With Bro From The Internet"
+known_issue_stash = "Cloudflare: page needs FlareSolverr"
+known_issue_ytdlp = "Cloudflare: embedded media host needs a browser clearance; solver only fetches pages"
 
 [packages.pimpbunny]
 scene_url = "https://pimpbunny.com/videos/aria-taylor-gags-while-trying-to-fit-a-bbc-dildo-in-her-mouth/"
@@ -345,6 +364,10 @@ performer_url = "https://www.subbyhubby.com/tour/models/NadiaWhite.html"
 [packages.worldphq]
 scene_url = "https://www.worldphq.com/?video=jozwkgN4bvz&category=hardcore"
 search_query = "Skyla Novea In Hot Doggy-style"
+
+[packages.classicretrosex]
+scene_url = "https://www.classicretrosex.com/?v=CYSGQxpWVEG&cat=babes"
+search_query = "Xxxteenworld - Free Teen Pornography Movie 27"
 
 [packages.sleazyneasy]
 scene_url = "https://www.sleazyneasy.com/videos/3300345/a-love-triangle-scene-2-playtime/"

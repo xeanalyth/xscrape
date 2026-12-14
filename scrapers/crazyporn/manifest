@@ -1,0 +1,21 @@
+id: crazyporn
+name: "XS: CrazyPorn"
+metadata:
+  description: Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).
+  performer_urls:
+  - crazyporn.xxx/models/
+  scene_urls:
+  - crazyporn.xxx/videos/
+  - crazyporn.xxx/embed/
+version: "20261214.032724"
+date: "2026-12-14 03:27:24"
+content_hash: 23a71d4531e64798ae9b6773e5842e97939091bd1fbd3bca2bd8b842ac26c82b
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- crazyporn.yml
+- crazyporn_scraper.py

@@ -5,6 +5,25 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-14
 
+- **NEW SCRAPER: Classic Retro Sex.** Adds a Stash package for
+  classicretrosex.com, a free tube aggregator running the custom "phono"
+  theme. Scene actions cover URL, name, fragment and query fragment; there are
+  no performer pages, so no performer actions are offered. Scene pages supply
+  the title, thumbnail, duration and tag list, and `/c/?...` related links
+  redirect to the canonical `/?v=...` URL. Search cards carry no titles, so
+  name and fragment lookups hydrate the leading results and retry with shorter
+  leading-word queries. The site sits behind a Cloudflare managed challenge
+  that rejects the configured proxy's browser fingerprint; the scraper uses
+  `curl_cffi` browser impersonation and repeats a challenged proxied request
+  directly, with FlareSolverr as a last resort. The package ships a yt-dlp
+  extractor for the free HLS stream.
+- **NEW SCRAPER: PornBimbo.** Scene and performer metadata for pornbimbo.com,
+  a KVS tube. Scene actions cover URL, name, fragment and query fragment, and
+  performer actions cover URL, name and fragment. Scene pages supply the title,
+  artwork, description, duration, approximate upload date, the `Pornstars:` row
+  and categories/tags; model pages supply the name, avatar, bio and profile
+  list. Search uses the `?q=` form because the pretty search path answers 403.
+  The package also ships a yt-dlp extractor for the free 480p/720p MP4 sources.
 - **NEW SCRAPER: WorldPHQ.** Adds a Stash package for worldphq.com, a free
   tube aggregator running a custom "phono" theme. Scene actions cover URL,
   name, fragment and query fragment; the model hook is always empty and there

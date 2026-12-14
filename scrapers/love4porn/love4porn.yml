@@ -1,0 +1,54 @@
+name: "XS: Love4Porn"
+
+# Love4Porn runs KVS.  Scene pages carry the metadata in the server-rendered
+# info block and the player's flashvars object.  Every page answers a Cloudflare
+# challenge, so the family runtime fetches it through FlareSolverr.
+#
+# The site's "performers" section is generated from scene keywords rather than
+# real cast, and its model links mostly redirect to the home page, so there are
+# no performer actions.  Keyword-derived "models" that duplicate a category or
+# tag are dropped from the scene cast.
+
+sceneByURL:
+  - action: script
+    url:
+      - love4porn.com/videos/
+      - love4porn.com/embed/
+    script:
+      - python3
+      - love4porn_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - love4porn
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - love4porn_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - love4porn
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - love4porn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - love4porn
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - love4porn_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - love4porn

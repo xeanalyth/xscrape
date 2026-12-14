@@ -1,0 +1,82 @@
+name: "XS: CrazyPorn"
+
+# CrazyPorn runs KVS.  Scene pages carry the metadata in the server-rendered
+# info block; the player is an embedded Love4Porn (KVS) player.  Every page
+# answers a Cloudflare challenge, so the family runtime fetches it through
+# FlareSolverr.  Model pages are real and are scraped from /models/<slug>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - crazyporn.xxx/videos/
+      - crazyporn.xxx/embed/
+    script:
+      - python3
+      - crazyporn_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - crazyporn
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - crazyporn_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - crazyporn
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - crazyporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - crazyporn
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - crazyporn_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - crazyporn
+
+performerByURL:
+  - action: script
+    url:
+      - crazyporn.xxx/models/
+    script:
+      - python3
+      - crazyporn_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - crazyporn
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - crazyporn_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - crazyporn
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - crazyporn_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - crazyporn

@@ -1,0 +1,42 @@
+name: "XS: Classic Retro Sex"
+
+# Classic Retro Sex is a free tube aggregator running the custom "phono"
+# theme. Scene URLs are query URLs, /?v=<token>&cat=<name>; related-video
+# links use /c/?... and redirect to the canonical scene URL. There are no
+# performer pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - classicretrosex.com/?v=
+      - classicretrosex.com/c/?
+    script:
+      - python3
+      - classicretrosex_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - classicretrosex_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - classicretrosex_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - classicretrosex_scraper.py
+    - --stash
+    - sceneByFragment

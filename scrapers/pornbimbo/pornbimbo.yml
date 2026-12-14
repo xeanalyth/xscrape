@@ -1,0 +1,82 @@
+name: "XS: PornBimbo"
+
+# PornBimbo runs KVS flashvars with a server-rendered metadata panel: the
+# "Pornstars:" row carries model links, categories and tags come from the
+# player config, and the tab shows duration and a relative submit date.
+# Keep pornbimbo_scraper.py in the same directory.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornbimbo.com/video/
+      - pornbimbo.com/embed/
+    script:
+      - python3
+      - pornbimbo_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - pornbimbo
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - pornbimbo_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - pornbimbo
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornbimbo_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - pornbimbo
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornbimbo_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - pornbimbo
+
+performerByURL:
+  - action: script
+    url:
+      - pornbimbo.com/models/
+    script:
+      - python3
+      - pornbimbo_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - pornbimbo
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornbimbo_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - pornbimbo
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornbimbo_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - pornbimbo
