@@ -79,7 +79,7 @@ FLARESOLVERR_URL = (
 # Keep a cold solve inside the orchestrator's per-scraper budget.  The solver
 # API call itself must stay well below the Stash scraper timeout.
 FLARESOLVERR_TIMEOUT = int(
-    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 25000)
+    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 45000)
 CHALLENGE_STATUSES = (403, 429, 503)
 
 EXTENSION_RE = re.compile(

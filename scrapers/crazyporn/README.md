@@ -22,7 +22,7 @@ FlareSolverr and reuses the stored clearance while it is warm.
 - `KVS_FLARESOLVERR_URL` / `FLARESOLVERR_URL` — solver API (default
   `http://flaresolverr:8191/v1`).
 - `KVS_FLARESOLVERR_TIMEOUT_MS` — per-solve budget in milliseconds (default
-  `25000`).
+  `45000`).
 - `KVS_PROXY`, then `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` (upper or lower
   case); `NO_PROXY` is honoured. Pass `--proxy` to override for one run.
 

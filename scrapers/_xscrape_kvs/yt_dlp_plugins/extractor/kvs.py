@@ -68,7 +68,7 @@ FLARESOLVERR_URL = (
     or "http://flaresolverr:8191/v1"
 )
 FLARESOLVERR_TIMEOUT = int(
-    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 25000)
+    os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 45000)
 PROXY_ENV_VARS = (
     "KVS_PROXY", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy",
     "ALL_PROXY", "all_proxy",

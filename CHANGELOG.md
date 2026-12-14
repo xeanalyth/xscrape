@@ -5,6 +5,21 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-14
 
+- **NEW SCRAPER: Love4Porn.** Adds a Stash package for love4porn.com, a KVS
+  tube. Scene actions cover URL, name, fragment and query fragment. Scene pages
+  supply the title, artwork, description, duration, upload date, categories and
+  tags; the site's keyword-derived "models" are filtered out instead of being
+  reported as performers because they only repeat scene tags. Every page
+  answers a Cloudflare challenge on most egress routes, so the shared KVS
+  runtime now requests solver sites through FlareSolverr. The package ships a
+  yt-dlp extractor for the 480p/720p MP4 sources.
+- **NEW SCRAPER: CrazyPorn.** Scene and performer metadata for crazyporn.xxx,
+  a KVS tube whose player embeds the Love4Porn player. Scene actions cover URL,
+  name, fragment and query fragment, and performer actions cover URL, name and
+  fragment. Scene pages supply the title, artwork, duration, upload date,
+  categories, tags and cast; model pages supply the name. Cloudflare is handled
+  through FlareSolverr like Love4Porn. The package ships a yt-dlp extractor
+  that follows the embedded player.
 - **NEW SCRAPER: Classic Retro Sex.** Adds a Stash package for
   classicretrosex.com, a free tube aggregator running the custom "phono"
   theme. Scene actions cover URL, name, fragment and query fragment; there are
