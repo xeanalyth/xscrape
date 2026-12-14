@@ -16,6 +16,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | AveXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for avexxx.com (KVS flashvars). |
 | AZNude | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search). |
 | BabesTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for babestube.com (KVS flashvars). |
+| Bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only). |
 | Bang Bros | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API. |
 | BDSMhole | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for bdsmhole.com (KVS flashvars). |
 | BDSMX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |

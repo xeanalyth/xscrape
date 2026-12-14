@@ -1,0 +1,31 @@
+id: bang
+name: "XS: Bang"
+metadata:
+  description: Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only).
+  gallery_urls:
+  - bang.com/photos
+  - bangpremium.com/photos
+  - yngr.com/photos
+  group_urls:
+  - bang.com/dvd
+  - bangpremium.com/dvd
+  - yngr.com/dvd
+  performer_urls:
+  - bang.com/pornstar
+  - bangpremium.com/pornstar
+  - yngr.com/pornstar
+  scene_urls:
+  - bang.com/video
+  - bangpremium.com/video
+  - yngr.com/video
+version: "20261215.000001"
+date: "2026-12-15 00:00:01"
+content_hash: 0acf0977456508e65e86946d513e014e0666d9ff64e669669c3f85f137fd7659
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- bang.yml
+- bang_scraper.py

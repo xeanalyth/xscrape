@@ -5,6 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-15
 
+- **NEW SCRAPER: Bang.** Adds a Stash package for bang.com, bangpremium.com
+  and yngr.com (the shared Bang catalogue), replacing the community scraper.
+  Scene, performer, group and gallery actions cover URL, name and fragment
+  lookups where the site supports them. Scene and gallery pages supply the
+  OpenGraph/JSON-LD title, description, date, duration, tags, performers,
+  studio and movie link; performer profiles supply the avatar and facts, and
+  DVD pages supply the synopsis, covers, tags and studio. Title search now uses
+  `/search?term=` (the old `/videos?term=` path is Cloudflare-blocked) and
+  hydrates scene result pages so scraping by title returns tags and
+  descriptions instead of only search-card fields. Videos are members-only
+  with preview clips, so the package is metadata-only with no yt-dlp extractor.
 - **UPDATED SCRAPER: xHamster.** `sceneByName` (scrape by title/search) now
   reloads the best match from its video page, so the description, tags,
   performers, studio and date are included instead of only the search result

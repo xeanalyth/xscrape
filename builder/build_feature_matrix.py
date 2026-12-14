@@ -118,6 +118,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "xxxbunker": False, "youjizz": False, "youporn": False, "yousex": False,
     "zenporn": False,
     # Not assessed: title too short to split, no target, or added later.
+    "bang": None,
     "bangbros": None, "bdsmx": None, "boyfriendtv": None, "brazzers": None,
     "classicretrosex": None, "czechhunter": None, "gayxnow": None,
     "hqporner": None, "loyalfans": None,

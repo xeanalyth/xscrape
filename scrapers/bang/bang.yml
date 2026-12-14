@@ -1,0 +1,106 @@
+name: "XS: Bang"
+
+# bang.com, bangpremium.com and yngr.com share one server-rendered catalogue.
+# All operations accept the explicit --stash <camelCaseOperation> form.
+
+sceneByURL:
+  - action: script
+    url:
+      - bang.com/video/
+      - bangpremium.com/video/
+      - yngr.com/video/
+    script:
+      - python3
+      - bang_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - bang_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - bang_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - bang_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - bang.com/pornstar/
+      - bangpremium.com/pornstar/
+      - yngr.com/pornstar/
+    script:
+      - python3
+      - bang_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - bang_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - bang_scraper.py
+    - --stash
+    - performerByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - bang.com/dvd/
+      - bangpremium.com/dvd/
+      - yngr.com/dvd/
+    script:
+      - python3
+      - bang_scraper.py
+      - --stash
+      - groupByURL
+
+galleryByURL:
+  - action: script
+    url:
+      - bang.com/photos/
+      - bangpremium.com/photos/
+      - yngr.com/photos/
+    script:
+      - python3
+      - bang_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - bang_scraper.py
+    - --stash
+    - galleryByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'

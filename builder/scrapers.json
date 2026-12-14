@@ -439,6 +439,59 @@
     "disabled": false
   },
   {
+    "name": "Bang",
+    "id": "bang",
+    "filename": "bang/bang.yml",
+    "sites": [
+      "bang.com/video",
+      "bangpremium.com/video",
+      "yngr.com/video",
+      "bang.com/pornstar",
+      "bangpremium.com/pornstar",
+      "yngr.com/pornstar",
+      "bang.com/photos",
+      "bangpremium.com/photos",
+      "yngr.com/photos",
+      "bang.com/dvd",
+      "bangpremium.com/dvd",
+      "yngr.com/dvd"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-15T00:00:01.000Z",
+    "notes": "Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only).",
+    "disabled": false
+  },
+  {
     "name": "Bang Bros",
     "id": "bangbros",
     "filename": "bangbros/bangbros.yml",
@@ -5346,7 +5399,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-12T15:41:22.000Z",
+    "lastUpdate": "2026-12-14T22:16:05.000Z",
     "notes": "Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback). YT-DLP: impersonation via curl_cffi.",
     "disabled": false
   },
