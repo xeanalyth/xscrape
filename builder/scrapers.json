@@ -2576,6 +2576,50 @@
     "disabled": false
   },
   {
+    "name": "PeekVids",
+    "id": "peekvids",
+    "filename": "peekvids/peekvids.yml",
+    "sites": [
+      "peekvids.com/v/",
+      "peekvids.com/embed",
+      "peekvids.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-14T02:54:42.000Z",
+    "notes": "Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).",
+    "disabled": false
+  },
+  {
     "name": "PimpBunny",
     "id": "pimpbunny",
     "filename": "pimpbunny/pimpbunny.yml",

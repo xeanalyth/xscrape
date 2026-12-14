@@ -1,0 +1,20 @@
+id: peekvids
+name: "XS: PeekVids"
+metadata:
+  description: Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).
+  performer_urls:
+  - peekvids.com/pornstar/
+  scene_urls:
+  - peekvids.com/v/
+  - peekvids.com/embed
+version: "20261214.025442"
+date: "2026-12-14 02:54:42"
+content_hash: f596b38aab615254eafb0f437232984252edb7e6342b73dd3802b018debcdea0
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- peekvids.yml
+- peekvids_scraper.py

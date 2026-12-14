@@ -1,0 +1,71 @@
+name: "XS: PeekVids"
+
+# PeekVids is a server-rendered tube at /v/<slug>/<short-id>. Scene pages carry
+# a schema.org VideoObject block plus a detail block with the pornstar(s),
+# categories, related channel and tags, so a script scraper is used.
+#
+# Pornstar profiles live at /pornstar/<slug>. The site has no dedicated
+# pornstar search endpoint; name lookups use the header autocomplete
+# (/search/suggests-all), whose "stars" map returns the profile URLs.
+
+sceneByURL:
+  - action: script
+    url:
+      - peekvids.com/v/
+      - peekvids.com/embed
+    script:
+      - python3
+      - peekvids_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - peekvids_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - peekvids_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - peekvids_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - peekvids.com/pornstar/
+    script:
+      - python3
+      - peekvids_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - peekvids_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - peekvids_scraper.py
+    - --stash
+    - performerByFragment
