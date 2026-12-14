@@ -113,6 +113,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | VXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for vxxx.com (JSON API based). |
 | WapBold | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds. |
 | Why Not Bi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✓ | — | Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API. |
+| WorldPHQ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages. |
 | XCavy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for xcavy.com (KVS HTML). |
 | Xfeed | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for xfeed.com (VIDEO_INFO globals and site search). |
 | XGroovy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for xgroovy.com (KVS flashvars). |
@@ -154,7 +155,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 
 ## Network requirements
 
-- **FlareSolverr:** optional fallback in BoyFriendTV, HQPorner, Rule34Video, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; the disabled SpankBang package also supports it.
+- **FlareSolverr:** optional fallback in BoyFriendTV, HQPorner, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; the disabled SpankBang package also supports it.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.

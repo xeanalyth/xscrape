@@ -4958,6 +4958,48 @@
     "disabled": false
   },
   {
+    "name": "WorldPHQ",
+    "id": "worldphq",
+    "filename": "worldphq/worldphq.yml",
+    "sites": [
+      "worldphq.com/?video="
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "yes",
+    "lastUpdate": "2026-12-14T03:13:21.000Z",
+    "notes": "Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
+    "disabled": false
+  },
+  {
     "name": "XCavy",
     "id": "xcavy",
     "filename": "xcavy/xcavy.yml",

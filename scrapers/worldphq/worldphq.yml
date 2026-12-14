@@ -1,0 +1,40 @@
+name: "XS: WorldPHQ"
+
+# WorldPHQ is a free tube aggregator running a custom "phono" theme. Scene
+# URLs are query URLs, /?video=<id>&category=<name>, and search is /?k=<text>.
+# There are no performer pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - worldphq.com/?video=
+    script:
+      - python3
+      - worldphq_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - worldphq_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - worldphq_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - worldphq_scraper.py
+    - --stash
+    - sceneByFragment

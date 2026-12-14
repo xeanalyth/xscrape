@@ -102,7 +102,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "stiefmutter": True, "sugardaddyporn": True, "teen21": True,
     "thumbzilla": True, "tnaflix": True, "touchmywife": True, "tporn": True,
     "tubebdsm": True, "uanal": True, "vidzx": True, "vip4k": True,
-    "vxxx": True, "whynotbi": True, "xnxx": True,
+    "vxxx": True, "whynotbi": True, "worldphq": True, "xnxx": True,
     # Not reliable: the expected scene was in the results but another scene was
     # selected, or the site's own search did not return it for partial phrases.
     "01tube": False, "12milf": False, "aznude": False, "beeg": False,

@@ -5,6 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-14
 
+- **NEW SCRAPER: WorldPHQ.** Adds a Stash package for worldphq.com, a free
+  tube aggregator running a custom "phono" theme. Scene actions cover URL,
+  name, fragment and query fragment; the model hook is always empty and there
+  are no performer pages, so no performer actions are offered. Scene pages
+  supply the title, thumbnail and tag list. Search returns noisy catch-all
+  listings for long titles, so name and fragment lookups retry with shorter
+  leading-word queries. The site sits behind a Cloudflare managed challenge
+  that rejects the configured proxy's browser fingerprint; the scraper uses
+  `curl_cffi` browser impersonation and repeats a challenged proxied request
+  directly, with FlareSolverr as a last resort. The package ships a yt-dlp
+  extractor for the free HLS stream.
 - **NEW SCRAPER: PeekVids.** Scene and performer metadata for peekvids.com.
   Scenes return the title, artwork, description, upload date, duration,
   pornstar(s), the related channel as the studio, and tags; pornstar profiles
