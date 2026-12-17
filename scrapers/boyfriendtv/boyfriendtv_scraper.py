@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Scrape scene and performer metadata from BoyFriendTV.
 
-BoyFriendTV is a gay tube site served on boyfriend.tv, boyfriendtv.in and
-several mirror domains.  Video pages publish a schema.org ``VideoObject`` block
+BoyFriendTV is a gay tube site served on boyfriend.tv, boyfriendtv.in,
+boyfriendtv.com and their mirror domains (boyfriendtv3.com, bftv.tv, bftv.gay,
+boyfriendtv.net, boyfriendtv.org, boyfriendtv.fun, boyfriendtv.im,
+boyfriendtv.xyz, boyfriendtv.xxx, boyfriendtv.info, boyfriendtv.me,
+boyfriendtv.ws, boyfriendfans.com, boyfriendstar.com and boyfriendfan.com).
+Video pages publish a schema.org ``VideoObject`` block
 with the title, tags, thumbnail, duration and performers; performer pages
 publish a ``ProfilePage`` whose ``mainEntity`` is a ``Person``.
 
@@ -60,6 +64,12 @@ from xscrape_common.flaresolverr import (
 )
 
 BASE = "https://www.boyfriend.tv"
+IMAGE_HOST = "cc.boyfriendtv.com"
+IMAGE_MIRROR_HOST_RE = re.compile(
+    r"^cc\.(?:boyfriend\.tv|bftv\.(?:tv|gay)"
+    r"|boyfriendtv\.(?:in|com|net|org|fun|im|xyz|xxx|info|me|ws)"
+    r"|boyfriendfans\.com|boyfriendstar\.com|boyfriendfan\.com)$",
+    re.I)
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -335,9 +345,9 @@ def _flaresolverr_session(proxy: Optional[str],
         _flaresolverr_post(
             {"cmd": "sessions.destroy", "session": session}, timeout=15)
     else:
-        # A session created by the other client (Stash or yt-dlp) is already
-        # warm. Reuse it instead of calling sessions.create, which closes the
-        # browser tab the other request is using.
+        # Reuse the live session when present and create only when it is
+        # missing. Stash and yt-dlp use separate session names so a concurrent
+        # scrape cannot drive the same browser tab.
         status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
         if (status and str(status.get("status") or "").casefold() == "ok"
                 and session in (status.get("sessions") or [])):
@@ -348,14 +358,31 @@ def _flaresolverr_session(proxy: Optional[str],
         create["proxy"] = solver_proxy
     data = _flaresolverr_post(create, timeout=15)
     if not data or str(data.get("status") or "").casefold() != "ok":
+        # Two processes can create the same named session concurrently; one
+        # gets an "already exists" error. Re-check before giving up so both
+        # clients reuse the session that was just created.
+        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
+        if (status and str(status.get("status") or "").casefold() == "ok"
+                and session in (status.get("sessions") or [])):
+            return session
         return None
     return session
 
 
 def _session_failed(data: Optional[Dict[str, Any]]) -> bool:
-    message = str((data or {}).get("message") or "").casefold()
-    return "session" in message and any(
-        token in message for token in ("invalid", "deleted", "not found"))
+    """Return True when FlareSolverr reports a broken browser/session."""
+    if not isinstance(data, dict):
+        return False
+    if str(data.get("status") or "").casefold() == "ok":
+        return False
+    message = str(data.get("message") or "").casefold()
+    return any(token in message for token in (
+        "invalid session id", "session deleted", "session not found",
+        "session invalid", "browser has closed", "tab crashed",
+        "cannot connect to chrome", "chrome not reachable",
+        "unable to receive message from renderer", "disconnected",
+        "connection refused", "no such session",
+    ))
 
 
 def _flaresolverr_fetch(url: str, proxy: Optional[str],
@@ -570,6 +597,25 @@ def _image_from(value: Any) -> Optional[str]:
     return None
 
 
+def normalise_image_url(url: Optional[str]) -> Optional[str]:
+    """Point Cloudflare-challenged ``cc.*`` image hosts at the working CDN.
+
+    Performer pages and search cards sometimes return image URLs on
+    ``cc.bftv.tv`` or ``cc.boyfriendtv.in``, which answer Stash's image fetch
+    with HTTP 403. The same paths on ``cc.boyfriendtv.com`` are served
+    publicly.
+    """
+    if not url:
+        return url
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname or ""
+    if IMAGE_MIRROR_HOST_RE.match(host):
+        return urllib.parse.urlunsplit((
+            parts.scheme or "https", IMAGE_HOST, parts.path, parts.query,
+            parts.fragment))
+    return url
+
+
 def _tags(text: str, video: Dict[str, Any]) -> List[str]:
     names: List[str] = []
     keywords = video.get("keywords")
@@ -629,7 +675,7 @@ def parse_scene(text: str, url: str) -> Dict[str, Any]:
 
     image = _image_from(video.get("thumbnailUrl")) or _meta(text, "og:image")
     if image:
-        image = _absolute(base, image)
+        image = normalise_image_url(_absolute(base, image))
 
     canonical = (video.get("mainEntityOfPage")
                  or _meta(text, "og:url") or url)
@@ -671,7 +717,7 @@ def parse_performer(text: str, url: str) -> Dict[str, Any]:
 
     image = _image_from(person.get("image")) or _meta(text, "og:image")
     if image:
-        image = _absolute(base, image)
+        image = normalise_image_url(_absolute(base, image))
 
     height = None
     height_value = person.get("height")
@@ -763,7 +809,8 @@ def parse_scene_list(text: str, base: str = BASE) -> List[Dict[str, Any]]:
         scenes.append({key: value for key, value in {
             "title": title,
             "url": href,
-            "image": _absolute(base, image) if image else None,
+            "image": (normalise_image_url(_absolute(base, image))
+                      if image else None),
             "duration": duration,
         }.items() if value not in (None, "", [], {})})
     return scenes
@@ -787,7 +834,8 @@ def parse_performer_list(text: str, base: str = BASE) -> List[Dict[str, Any]]:
         performers.append({key: value for key, value in {
             "name": name,
             "url": url,
-            "image": _absolute(base, image) if image else None,
+            "image": (normalise_image_url(_absolute(base, image))
+                      if image else None),
         }.items() if value not in (None, "", [], {})})
     return performers
 

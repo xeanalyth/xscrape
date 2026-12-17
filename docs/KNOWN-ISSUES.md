@@ -138,23 +138,29 @@ window is 120 seconds by default, so a cold Stash scrape can complete;
 `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` overrides it. Subsequent requests reuse
 the named `boyfriendtv` session and return in seconds.
 
+Stash and yt-dlp use separate named sessions (`boyfriendtv` and
+`boyfriendtv-ytdlp`) so the concurrent daily harness does not drive two
+navigations on one browser tab. Running both on the same named session used to
+crash the FlareSolverr browser with `invalid session id: session deleted as
+the browser has closed the connection`; the scraper now also recreates a
+session once after any browser/tab/connection failure error.
+
 Run the scraper's `--warm <scene url>` mode after a FlareSolverr restart or when
-the clearance expires. A yt-dlp run through the same plugin warms the shared
-session as a side effect. The scraper recreates a dead session once and
-retries.
+the Stash clearance expires; each client keeps its own session warm after its
+first solve. The scraper recreates a dead session once and retries.
 
 Retested 2026-12-11 22:08-22:18 after a solver restart and `--warm`: both
 paths pass when run one at a time (Stash in about 10 s, yt-dlp in about 9 s).
-The scraper and extractor now check `sessions.list` and reuse the established
-`solver` session instead of recreating it, so the concurrent harness no longer
-closes the browser under the other request.
+The scraper and extractor check `sessions.list` and reuse an established
+session instead of recreating it; they now also tolerate a peer creating the
+same session concurrently and reuse it.
 
 Rechecked 2026-12-12 with solver-clearance replay: after one successful solve,
 the Stash direct path gets the scene in about a second using the stored
 `cf_clearance` and the solver's User-Agent; the same egress is required. A cold
 solve after the clearance expires still takes about 85 seconds. Use
-`--warm <scene url>` (or any yt-dlp run through the plugin) after a solver
-restart.
+`--warm <scene url>` to warm the Stash session after a solver restart; a yt-dlp
+run warms its own `boyfriendtv-ytdlp` session.
 
 The `sceneByName` target also works again: search results moved to `mtile-x7`
 markup and the parser now accepts it, and the live query is the shorter
@@ -178,6 +184,30 @@ session to succeed. The Stash known-issue flag is removed and the per-package
 live-test timeout is raised to 120 seconds; the yt-dlp flag stays because its
 direct request still gets 403 on cold runs. Warm the session when a preview
 must return quickly.
+
+Deep-dive 2026-12-17: the recurring Stash search failures on cold runs were a
+concurrent-session race, not a parser issue. Running the Stash search and the
+yt-dlp scene scrape at the same time on the single `boyfriendtv` session
+navigated one browser tab twice and crashed it (`invalid session id: session
+deleted as the browser has closed the connection`), after which both sides
+returned a miss or 403. Stash and yt-dlp now use separate named sessions
+(`boyfriendtv` and `boyfriendtv-ytdlp`), tolerate a concurrent session create,
+and recreate a session once after browser/tab/connection failures. The live
+harness runs the two BoyFriendTV halves sequentially (`sequential = true`, Stash
+timeout 180 s) so two cold solves do not contend. FlareSolverr also needs room
+under `/tmp` (each named Chrome session keeps roughly 100-130 MiB of profile
+there): the local solver container had a 256 MiB `/tmp` tmpfs that filled up
+and crashed both tabs; it was recreated with `size=1g`, and `docs/FLARESOLVERR.md`
+now documents the requirement. Cold sequential retest on 2026-12-17 14:11
+(`logs/live-tests/bf-sequential-2026-12-17/2026-12-17T14-11-04`) passed both
+halves: Stash `performerByName` `Adrian Hart` in 121.8 s and yt-dlp scene in
+96.2 s. Performer/search image URLs on `cc.bftv.tv` and `cc.boyfriendtv.*` are
+also rewritten to the public `cc.boyfriendtv.com` host, so Stash no longer logs
+HTTP 403 warnings when setting performer images. The package now routes all 18
+BoyFriendTV domains (the original 9 plus `boyfriendtv.com`, `boyfriendtv3.com`,
+`bftv.gay`, `boyfriendtv.im`, `boyfriendtv.xyz`, `boyfriendtv.xxx`,
+`boyfriendtv.info`, `boyfriendtv.me` and `boyfriendtv.ws`) for scene, embed,
+performer and creator URLs.
 
 Priority: medium (anti-bot timing).
 

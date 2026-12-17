@@ -1,7 +1,8 @@
 """yt-dlp extractor plugin for BoyFriendTV.
 
-BoyFriendTV (boyfriend.tv, boyfriendtv.in and mirrors) serves free MP4/HLS
-media from a signed ``<source>``/``sources`` player. Scene pages also carry a
+BoyFriendTV (boyfriend.tv, boyfriendtv.in, boyfriendtv.com and the mirror
+domains) serves free MP4/HLS media from a signed ``<source>``/``sources``
+player. Scene pages also carry a
 schema.org ``VideoObject`` block with the title, tags, thumbnail, duration and
 upload date.
 
@@ -50,7 +51,7 @@ def _timeout_ms(name, default):
 FLARESOLVERR_TIMEOUT = _timeout_ms(
     "BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS", 120000)
 FLARESOLVERR_SESSION = (
-    os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv")
+    os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION") or "boyfriendtv-ytdlp")
 
 
 def _solver_proxy_config(proxy):
@@ -110,8 +111,9 @@ def _flaresolverr_session(proxy=None, recreate=False):
         _flaresolverr_post(
             {"cmd": "sessions.destroy", "session": session}, timeout=15)
     else:
-        # Stash and the downloader share this named session. Reuse the live
-        # one rather than recreating it under the other client's request.
+        # Stash and the downloader use separate named sessions so a concurrent
+        # scrape cannot navigate the same browser tab under the other request.
+        # Reuse the live one when present and create only when it is missing.
         status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
         if (status and str(status.get("status") or "").casefold() == "ok"
                 and session in (status.get("sessions") or [])):
@@ -122,14 +124,29 @@ def _flaresolverr_session(proxy=None, recreate=False):
         create["proxy"] = solver_proxy
     data = _flaresolverr_post(create, timeout=15)
     if not data or str(data.get("status") or "").casefold() != "ok":
+        # A concurrent request may have created the named session first.
+        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
+        if (status and str(status.get("status") or "").casefold() == "ok"
+                and session in (status.get("sessions") or [])):
+            return session
         return None
     return session
 
 
 def _session_failed(data):
-    message = str((data or {}).get("message") or "").casefold()
-    return "session" in message and any(
-        token in message for token in ("invalid", "deleted", "not found"))
+    """Return True when FlareSolverr reports a broken browser/session."""
+    if not isinstance(data, dict):
+        return False
+    if str(data.get("status") or "").casefold() == "ok":
+        return False
+    message = str(data.get("message") or "").casefold()
+    return any(token in message for token in (
+        "invalid session id", "session deleted", "session not found",
+        "session invalid", "browser has closed", "tab crashed",
+        "cannot connect to chrome", "chrome not reachable",
+        "unable to receive message from renderer", "disconnected",
+        "connection refused", "no such session",
+    ))
 
 
 def _flaresolverr_page(url, proxy=None):
@@ -269,8 +286,10 @@ def _sources(webpage):
 
 class BoyFriendTVIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?(?:boyfriend\.tv|boyfriendtv\.(?:in|net|org|fun)"
-        r"|bftv\.tv|boyfriendfans\.com|boyfriendstar\.com|boyfriendfan\.com)"
+        r"https?://(?:www\.)?(?:boyfriend\.tv"
+        r"|boyfriendtv\.(?:in|com|net|org|fun|im|xyz|xxx|info|me|ws)"
+        r"|boyfriendtv3\.com|bftv\.(?:tv|gay)"
+        r"|boyfriendfans\.com|boyfriendstar\.com|boyfriendfan\.com)"
         r"/(?:videos|embed)/(?P<id>\d+)"
     )
     _TESTS = [

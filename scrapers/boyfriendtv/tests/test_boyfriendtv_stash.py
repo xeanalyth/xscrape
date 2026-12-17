@@ -14,10 +14,58 @@ SCENE_URL = (
     "stripped-and-fucked-raw-by-a-muscle-cop/"
 )
 PERFORMER_URL = "https://www.bftv.tv/pornstars/sean-duran-2045/"
+MIRROR_DOMAINS = (
+    "boyfriend.tv",
+    "boyfriendtv.in",
+    "boyfriendtv.com",
+    "boyfriendtv3.com",
+    "bftv.tv",
+    "bftv.gay",
+    "boyfriendtv.net",
+    "boyfriendtv.org",
+    "boyfriendtv.fun",
+    "boyfriendtv.im",
+    "boyfriendtv.xyz",
+    "boyfriendtv.xxx",
+    "boyfriendtv.info",
+    "boyfriendtv.me",
+    "boyfriendtv.ws",
+    "boyfriendfans.com",
+    "boyfriendstar.com",
+    "boyfriendfan.com",
+)
 
 
 def fixture(name):
     return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_mirror_domains_are_routed():
+    package = SCRAPER.parent
+    yml = (package / "boyfriendtv.yml").read_text(encoding="utf-8")
+    manifest = (package / "manifest").read_text(encoding="utf-8")
+    for domain in MIRROR_DOMAINS:
+        for path in ("videos/", "embed/"):
+            assert f"{domain}/{path}" in yml, (domain, path)
+            assert f"{domain}/{path}" in manifest, (domain, path)
+        for path in ("pornstars/", "creators/"):
+            assert f"{domain}/{path}" in yml, (domain, path)
+            assert f"{domain}/{path}" in manifest, (domain, path)
+
+
+def test_image_hosts_are_normalised():
+    assert bf.normalise_image_url(
+        "https://cc.boyfriendtv.in/bftv/models/1/photo.jpg"
+    ) == "https://cc.boyfriendtv.com/bftv/models/1/photo.jpg"
+    assert bf.normalise_image_url(
+        "https://cc.bftv.tv/bftv/models/1/photo.jpg?x=1"
+    ) == "https://cc.boyfriendtv.com/bftv/models/1/photo.jpg?x=1"
+    assert bf.normalise_image_url(
+        "https://cc.boyfriendtv.com/bftv/models/1/photo.jpg"
+    ) == "https://cc.boyfriendtv.com/bftv/models/1/photo.jpg"
+    assert bf.normalise_image_url(
+        "https://cdn77-t.boyfriendtv.com/a.jpg"
+    ) == "https://cdn77-t.boyfriendtv.com/a.jpg"
 
 
 def test_parse_scene():
@@ -254,6 +302,48 @@ def test_flaresolverr_text_recreates_dead_session(monkeypatch):
     assert bf._flaresolverr_text(SCENE_URL) == "recovered"
     assert calls == ["sessions.list", "sessions.create", "request.get",
                      "sessions.destroy", "sessions.create", "request.get"]
+
+
+def test_flaresolverr_text_recreates_session_after_disconnect(monkeypatch):
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": [bf.FLARESOLVERR_SESSION]},
+        {"status": "error",
+         "message": "HTTPConnectionPool: Connection refused"},
+        {"status": "ok"},
+        {"status": "ok"},
+        {"status": "ok", "solution": {"response": "recovered"}},
+    ]
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(bf, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert bf._flaresolverr_text(SCENE_URL) == "recovered"
+    assert calls == ["sessions.list", "request.get", "sessions.destroy",
+                     "sessions.create", "request.get"]
+
+
+def test_flaresolverr_session_reuses_concurrently_created_session(monkeypatch):
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": []},
+        {"status": "error", "message": "session already exists"},
+        {"status": "ok", "sessions": [bf.FLARESOLVERR_SESSION]},
+    ]
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(bf, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(bf, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert bf._flaresolverr_session(None) == bf.FLARESOLVERR_SESSION
+    assert calls == ["sessions.list", "sessions.create", "sessions.list"]
 
 
 def test_tags_ignore_see_more_links():

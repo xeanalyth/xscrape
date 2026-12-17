@@ -56,8 +56,12 @@ search_query = "Booty For Days"
 scene_url = "https://www.boyfriendtv.in/videos/814614/white-bull-destroys-black-boy-hole/"
 performer_url = "https://www.boyfriend.tv/pornstars/sean-duran-2045/"
 search_query = "white bull"
-stash_timeout = 120
-known_issue_ytdlp = "AU direct access hits the AgeVerif gate; a cold solve can exceed the timeout, while the shared solver session is reused after --warm"
+stash_timeout = 180
+# Run the Stash and yt-dlp halves one after the other: a cold FlareSolverr
+# challenge for this site takes ~90-110 s and two simultaneous solves can
+# exceed the per-test timeout.
+sequential = true
+known_issue_ytdlp = "AU direct access hits the AgeVerif gate; a cold FlareSolverr solve takes about 90-120s"
 
 [packages.beeg]
 scene_url = "https://beeg.com/1277207756"

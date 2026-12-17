@@ -14,6 +14,20 @@ changes are not listed here; see the commit history for those.
   solver cookies for the same site even when the cookie domain changes between
   the bare domain and a `www` subdomain, so stale `cf_clearance` values are not
   replayed alongside the fresh one.
+- **UPDATED SCRAPER: BoyFriendTV.** The Stash scraper and yt-dlp extractor now
+  use separate named FlareSolverr sessions (`boyfriendtv` and
+  `boyfriendtv-ytdlp`), avoiding the concurrent-tab crash that made the daily
+  Stash and yt-dlp halves return empty/403 on cold runs. Both recreate a dead
+  session once on browser/tab/connection failures and reuse a session created
+  concurrently by a peer. The scraper also rewrites `cc.bftv.tv` and
+  `cc.boyfriendtv.*` performer/search image URLs to the public
+  `cc.boyfriendtv.com` host so Stash no longer gets HTTP 403 setting images.
+  Added the additional BoyFriendTV mirror and redirect domains
+  (`boyfriendtv.com`, `boyfriendtv3.com`, `bftv.gay`, `boyfriendtv.im`,
+  `boyfriendtv.xyz`, `boyfriendtv.xxx`, `boyfriendtv.info`, `boyfriendtv.me`,
+  `boyfriendtv.ws`) to the Stash YAML routing, manifest metadata and yt-dlp
+  extractor alongside the existing mirrors, with `videos`, `embed`,
+  `pornstars` and `creators` routes.
 
 ## 2026-12-15
 

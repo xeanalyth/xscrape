@@ -1,21 +1,84 @@
 id: boyfriendtv
 name: "XS: BoyFriendTV"
 metadata:
-  description: Scene and performer metadata for boyfriend.tv / boyfriendtv.in and mirrors (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).
+  description: Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).
   performer_urls:
   - boyfriend.tv/pornstars/
   - boyfriend.tv/creators/
   - boyfriendtv.in/pornstars/
+  - boyfriendtv.in/creators/
+  - boyfriendtv.com/pornstars/
+  - boyfriendtv.com/creators/
+  - boyfriendtv3.com/pornstars/
+  - boyfriendtv3.com/creators/
   - bftv.tv/pornstars/
+  - bftv.tv/creators/
+  - bftv.gay/pornstars/
+  - bftv.gay/creators/
+  - boyfriendtv.net/pornstars/
+  - boyfriendtv.net/creators/
+  - boyfriendtv.org/pornstars/
+  - boyfriendtv.org/creators/
+  - boyfriendtv.fun/pornstars/
+  - boyfriendtv.fun/creators/
+  - boyfriendtv.im/pornstars/
+  - boyfriendtv.im/creators/
+  - boyfriendtv.xyz/pornstars/
+  - boyfriendtv.xyz/creators/
+  - boyfriendtv.xxx/pornstars/
+  - boyfriendtv.xxx/creators/
+  - boyfriendtv.info/pornstars/
+  - boyfriendtv.info/creators/
+  - boyfriendtv.me/pornstars/
+  - boyfriendtv.me/creators/
+  - boyfriendtv.ws/pornstars/
+  - boyfriendtv.ws/creators/
+  - boyfriendfans.com/pornstars/
+  - boyfriendfans.com/creators/
+  - boyfriendstar.com/pornstars/
+  - boyfriendstar.com/creators/
+  - boyfriendfan.com/pornstars/
+  - boyfriendfan.com/creators/
   scene_urls:
   - boyfriend.tv/videos/
   - boyfriend.tv/embed/
   - boyfriendtv.in/videos/
+  - boyfriendtv.in/embed/
+  - boyfriendtv.com/videos/
+  - boyfriendtv.com/embed/
+  - boyfriendtv3.com/videos/
+  - boyfriendtv3.com/embed/
   - bftv.tv/videos/
+  - bftv.tv/embed/
+  - bftv.gay/videos/
+  - bftv.gay/embed/
   - boyfriendtv.net/videos/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: d682e5ed9afa53582f7c8eb378f15d3130195c50efcc47d47cf1994f605aa984
+  - boyfriendtv.net/embed/
+  - boyfriendtv.org/videos/
+  - boyfriendtv.org/embed/
+  - boyfriendtv.fun/videos/
+  - boyfriendtv.fun/embed/
+  - boyfriendtv.im/videos/
+  - boyfriendtv.im/embed/
+  - boyfriendtv.xyz/videos/
+  - boyfriendtv.xyz/embed/
+  - boyfriendtv.xxx/videos/
+  - boyfriendtv.xxx/embed/
+  - boyfriendtv.info/videos/
+  - boyfriendtv.info/embed/
+  - boyfriendtv.me/videos/
+  - boyfriendtv.me/embed/
+  - boyfriendtv.ws/videos/
+  - boyfriendtv.ws/embed/
+  - boyfriendfans.com/videos/
+  - boyfriendfans.com/embed/
+  - boyfriendstar.com/videos/
+  - boyfriendstar.com/embed/
+  - boyfriendfan.com/videos/
+  - boyfriendfan.com/embed/
+version: "20261217.024614"
+date: "2026-12-17 02:46:14"
+content_hash: 3148ee2717c960615c3c7b80fcd6ed12d1183929036c00c2fc0025f82981ed5c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

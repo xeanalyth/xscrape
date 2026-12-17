@@ -82,6 +82,11 @@ services:
     # Chrome needs more than Docker's default 64 MiB /dev/shm. A small share
     # causes "tab crashed", renderer disconnects and "invalid session id".
     shm_size: 2gb
+    # Each named Chrome session keeps its profile under /tmp (~100-130 MiB).
+    # A small /tmp tmpfs fills up when two sessions run concurrently and Chrome
+    # then reports "tab crashed"; give it room or mount a larger temp volume.
+    tmpfs:
+      - /tmp:size=1g
     # Only publish on loopback for host-side downloaders. Do not expose this
     # service to the internet: the API has no authentication.
     ports:
@@ -166,7 +171,7 @@ can take much longer than a warm one.
 | --- | --- | --- |
 | `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` | `120000` | BoyFriendTV Stash and yt-dlp solves. |
 | `BOYFRIENDTV_FLARESOLVERR_WARM_TIMEOUT_MS` | `150000` | BoyFriendTV session warm-up. |
-| `BOYFRIENDTV_FLARESOLVERR_SESSION` | `boyfriendtv` | Named solver session. |
+| `BOYFRIENDTV_FLARESOLVERR_SESSION` | `boyfriendtv` (Stash), `boyfriendtv-ytdlp` (yt-dlp) | Named solver session; set it to override both clients. |
 | `CLASSICRETROSEX_FLARESOLVERR_TIMEOUT_MS` | `25000` | Classic Retro Sex Stash scraper. |
 | `HQPORNER_FLARESOLVERR_TIMEOUT_MS` | `20000` | HQPorner Stash scraper (the yt-dlp plugin allows 120 s). |
 | `KVS_FLARESOLVERR_TIMEOUT_MS` | `45000` | KVS Stash and yt-dlp solves. |
@@ -219,9 +224,13 @@ User-Agent are not stored. The store lives under `XSCRAPE_COOKIE_DIR` (default
 ## Troubleshooting
 
 - **`tab crashed`, `invalid session id`, `session deleted because of page
-  crash`, `cannot connect to chrome`** — Chrome ran out of shared memory or was
-  killed. Set `shm_size: 2gb` (or `docker run --shm-size=2g`), give the
-  container enough RAM, and avoid sending many concurrent solves. Setting
+  crash`, `cannot connect to chrome`** — Chrome ran out of shared memory, disk
+  space or was killed. Set `shm_size: 2gb` (or `docker run --shm-size=2g`), give
+  the container enough RAM, and avoid sending many concurrent solves. Each
+  named session keeps a Chrome profile under `/tmp` of roughly 100–130 MiB;
+  if `/tmp` is a small tmpfs (for example `size=256M`), two concurrent sessions
+  fill it and both tabs crash. Mount a larger `/tmp` (for example
+  `--tmpfs /tmp:size=1g`) or point `TMPDIR` at a persistent volume. Setting
   `DISABLE_MEDIA=true` also reduces memory and bandwidth.
 - **Solves time out after 15–25 seconds** — cold solves can take 30–120 seconds
   on some sites. Raise the package timeout where the Stash 60-second limit

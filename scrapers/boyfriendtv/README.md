@@ -1,9 +1,11 @@
 # BoyFriendTV scraper
 
-Stash scene and performer metadata for **boyfriend.tv**, **boyfriendtv.in** and
-the BoyFriendTV mirror domains (`bftv.tv`, `boyfriendtv.net`,
-`boyfriendtv.org`, `boyfriendtv.fun`, `boyfriendfans.com`,
-`boyfriendstar.com`, `boyfriendfan.com`).
+Stash scene and performer metadata for **boyfriend.tv**, **boyfriendtv.in**,
+**boyfriendtv.com** and the BoyFriendTV mirror domains (`boyfriendtv3.com`,
+`bftv.tv`, `bftv.gay`, `boyfriendtv.net`, `boyfriendtv.org`,
+`boyfriendtv.fun`, `boyfriendtv.im`, `boyfriendtv.xyz`, `boyfriendtv.xxx`,
+`boyfriendtv.info`, `boyfriendtv.me`, `boyfriendtv.ws`,
+`boyfriendfans.com`, `boyfriendstar.com`, `boyfriendfan.com`).
 
 The site publishes schema.org `VideoObject` JSON-LD on scene pages and a
 `ProfilePage`/`Person` graph on pornstar pages. Scenes expose title, tags,
@@ -62,10 +64,12 @@ scraper retries through FlareSolverr at
 `BOYFRIENDTV_FLARESOLVERR_URL` / `FLARESOLVERR_URL` (default
 `http://flaresolverr:8191/v1`), forwarding the configured proxy to the solver.
 
-The scraper reuses a named FlareSolverr session
-(`BOYFRIENDTV_FLARESOLVERR_SESSION`, default `boyfriendtv`) so the solved
-Cloudflare clearance stays warm: later scrapes return in seconds. Solving the
-challenge the first time takes roughly 80 seconds. The script scraper's solver
+The Stash scraper and yt-dlp plugin use separate named FlareSolverr sessions
+(`BOYFRIENDTV_FLARESOLVERR_SESSION`, default `boyfriendtv` for Stash and
+`boyfriendtv-ytdlp` for yt-dlp) so a concurrent Stash scrape and downloader run
+cannot drive the same browser tab and crash it. Each session stays warm on its
+own: solving the challenge the first time takes roughly 80 seconds, then later
+requests for that client return in seconds. The script scraper's solver
 window defaults to 120 seconds, so an unattended cold scrape can complete;
 override it in milliseconds with `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS`. Warming
 the session is still the fastest option after a FlareSolverr restart or when
@@ -74,6 +78,10 @@ the clearance expires:
 ```sh
 python3 boyfriendtv_scraper.py --warm '<site>/videos/<id>/<slug>/'
 ```
+
+The scraper and extractor check `sessions.list` and reuse a live session,
+tolerate a concurrent create of the same name, and recreate a session once
+when FlareSolverr reports a crashed tab, closed browser or lost connection.
 
 The Scrape Orchestrator plugin's preview has a separate 45-second deadline
 (`timeout_seconds` in its `priority.toml`), so raise that as well if you expect
@@ -123,9 +131,10 @@ If the age gate is active, pass the same cookie jar you use in the browser:
 yt-dlp --cookies cookies.txt "<site>/videos/<id>/..."
 ```
 
-The extractor retries blocked requests through FlareSolverr using the same
-named session as the Stash scraper, so a normal download warms the session for
-later Stash scrapes.
+The extractor retries blocked requests through FlareSolverr using its own
+named session, so it can warm that session without colliding with a concurrent
+Stash scrape. A session stays warm for that client only; the other client
+reuses its own session or solves cold once.
 
 ## Tests
 

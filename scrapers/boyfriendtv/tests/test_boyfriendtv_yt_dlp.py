@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import re
 from pathlib import Path
 
@@ -21,10 +22,39 @@ SCENE_URL = (
     "https://www.bftv.tv/videos/1001247/"
     "stripped-and-fucked-raw-by-a-muscle-cop/"
 )
+MIRROR_DOMAINS = (
+    "boyfriend.tv",
+    "boyfriendtv.in",
+    "boyfriendtv.com",
+    "boyfriendtv3.com",
+    "bftv.tv",
+    "bftv.gay",
+    "boyfriendtv.net",
+    "boyfriendtv.org",
+    "boyfriendtv.fun",
+    "boyfriendtv.im",
+    "boyfriendtv.xyz",
+    "boyfriendtv.xxx",
+    "boyfriendtv.info",
+    "boyfriendtv.me",
+    "boyfriendtv.ws",
+    "boyfriendfans.com",
+    "boyfriendstar.com",
+    "boyfriendfan.com",
+)
 
 
 def test_valid_url():
     assert re.match(plugin.BoyFriendTVIE._VALID_URL, SCENE_URL)
+
+
+@pytest.mark.parametrize("domain", MIRROR_DOMAINS)
+def test_valid_url_mirror(domain):
+    for url in (
+        f"https://www.{domain}/videos/814614/white-bull/",
+        f"https://{domain}/embed/814614",
+    ):
+        assert plugin.BoyFriendTVIE.suitable(url), url
 
 
 def test_flaresolverr_timeout_env_override(monkeypatch):
@@ -124,6 +154,54 @@ def test_flaresolverr_session_creates_when_missing(monkeypatch):
 
     assert plugin._flaresolverr_session() == plugin.FLARESOLVERR_SESSION
     assert calls == ["sessions.list", "sessions.create"]
+
+
+def test_flaresolverr_session_reuses_peer_created_session(monkeypatch):
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": []},
+        {"status": "error", "message": "session already exists"},
+        {"status": "ok", "sessions": [plugin.FLARESOLVERR_SESSION]},
+    ]
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(plugin, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert plugin._flaresolverr_session() == plugin.FLARESOLVERR_SESSION
+    assert calls == ["sessions.list", "sessions.create", "sessions.list"]
+
+
+def test_default_ytdlp_session_is_separate_from_stash(monkeypatch):
+    if os.environ.get("BOYFRIENDTV_FLARESOLVERR_SESSION"):
+        pytest.skip("session name overridden in environment")
+    assert plugin.FLARESOLVERR_SESSION == "boyfriendtv-ytdlp"
+
+
+def test_flaresolverr_page_recreates_after_disconnect(monkeypatch):
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": [plugin.FLARESOLVERR_SESSION]},
+        {"status": "error",
+         "message": "HTTPConnectionPool: Connection refused"},
+        {"status": "ok"},
+        {"status": "ok"},
+        {"status": "ok", "solution": {"response": "recovered"}},
+    ]
+
+    def fake_post(payload, timeout):
+        calls.append(payload["cmd"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(plugin, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://solver/v1")
+
+    assert plugin._flaresolverr_page(SCENE_URL) == "recovered"
+    assert calls == ["sessions.list", "request.get", "sessions.destroy",
+                     "sessions.create", "request.get"]
 
 
 def test_flaresolverr_fallback(monkeypatch):

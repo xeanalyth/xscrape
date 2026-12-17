@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import tomllib
 import urllib.error
@@ -1224,11 +1225,15 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     tasks: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = []
+    serial_locks: Dict[str, threading.Lock] = {}
     for pid, package in sorted(packages.items()):
         overrides = overrides_all.get(pid) or overrides_all.get(
             package["directory"].name) or {}
         if overrides.get("enabled") is False:
             continue
+        package_lock = None
+        if overrides.get("sequential"):
+            package_lock = serial_locks.setdefault(pid, threading.Lock())
         targets = resolve_targets(
             package, overrides, args.graphql, stash_timeout, day_offset)
         if args.dry_run:
@@ -1261,6 +1266,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                         "scraper_id": scraper_id,
                         "known_issue": overrides.get("known_issue_stash"),
                         "stash_timeout": overrides.get("stash_timeout"),
+                        "_lock": package_lock,
                     })
                     tasks.append(test)
                     # Group scraping is always tested when the package declares
@@ -1276,6 +1282,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                             "scraper_id": scraper_id,
                             "known_issue": overrides.get("known_issue_stash"),
                         "stash_timeout": overrides.get("stash_timeout"),
+                            "_lock": package_lock,
                         })
                     if (test["kind"] != "gallery"
                             and "galleryByURL" in package["actions"]
@@ -1287,6 +1294,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                             "scraper_id": scraper_id,
                             "known_issue": overrides.get("known_issue_stash"),
                         "stash_timeout": overrides.get("stash_timeout"),
+                            "_lock": package_lock,
                         })
 
         if args.kind in {"all", "ytdlp"} and package["has_ytdlp"]:
@@ -1308,6 +1316,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "package": pid, "type": "ytdlp", "url": url,
                     "use_proxy": not overrides.get("ytdlp_direct"),
                     "known_issue": overrides.get("known_issue_ytdlp"),
+                    "_lock": package_lock,
                 })
 
     if args.dry_run:
@@ -1329,35 +1338,50 @@ def main(argv: Optional[List[str]] = None) -> int:
         if task["type"] == "stash":
             stash_seconds = float(
                 task.get("stash_timeout") or stash_timeout)
-            if task["kind"] == "scene":
-                result = stash_scene_url_test(
-                    args.graphql, task["url"], stash_seconds)
-            elif task["kind"] == "scene_search":
-                result = stash_scene_search_test(
-                    args.graphql, task["scraper_id"], task["title"],
-                    stash_seconds)
-            elif task["kind"] == "performer":
-                result = stash_performer_url_test(
-                    args.graphql, task["url"], stash_seconds)
-            elif task["kind"] == "performer_search":
-                result = stash_performer_search_test(
-                    args.graphql, task["scraper_id"], task["name"],
-                    stash_seconds)
-            elif task["kind"] == "group":
-                result = stash_group_url_test(
-                    args.graphql, task["url"], stash_seconds)
-            elif task["kind"] == "gallery":
-                result = stash_gallery_url_test(
-                    args.graphql, task["url"], stash_seconds)
-            else:
-                result = {
-                    "status": "skip", "seconds": 0.0,
-                    "target": None,
-                    "error": f"unsupported test kind {task['kind']}",
-                }
+            lock = task.get("_lock")
+            if lock is not None:
+                lock.acquire()
+            try:
+                if task["kind"] == "scene":
+                    result = stash_scene_url_test(
+                        args.graphql, task["url"], stash_seconds)
+                elif task["kind"] == "scene_search":
+                    result = stash_scene_search_test(
+                        args.graphql, task["scraper_id"], task["title"],
+                        stash_seconds)
+                elif task["kind"] == "performer":
+                    result = stash_performer_url_test(
+                        args.graphql, task["url"], stash_seconds)
+                elif task["kind"] == "performer_search":
+                    result = stash_performer_search_test(
+                        args.graphql, task["scraper_id"], task["name"],
+                        stash_seconds)
+                elif task["kind"] == "group":
+                    result = stash_group_url_test(
+                        args.graphql, task["url"], stash_seconds)
+                elif task["kind"] == "gallery":
+                    result = stash_gallery_url_test(
+                        args.graphql, task["url"], stash_seconds)
+                else:
+                    result = {
+                        "status": "skip", "seconds": 0.0,
+                        "target": None,
+                        "error": f"unsupported test kind {task['kind']}",
+                    }
+            finally:
+                if lock is not None:
+                    lock.release()
         else:
-            result = ytdlp_test(
-                task["url"], ytdlp_timeout, task.get("use_proxy", True))
+            lock = task.get("_lock")
+            if lock is not None:
+                lock.acquire()
+            try:
+                result = ytdlp_test(
+                    task["url"], ytdlp_timeout,
+                    task.get("use_proxy", True))
+            finally:
+                if lock is not None:
+                    lock.release()
         record.update(result)
         record.setdefault("target", task.get("url") or task.get("title"))
         if record["status"] == "fail" and task.get("known_issue"):
