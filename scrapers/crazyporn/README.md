@@ -18,7 +18,7 @@ YAML, manifest and entry point.
 Every page answers a Cloudflare challenge on most egress routes; the direct
 request cannot clear it. The runtime therefore requests the page through
 FlareSolverr and reuses the stored clearance while it is warm. See
-[the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+[the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 - `KVS_FLARESOLVERR_URL` / `FLARESOLVERR_URL` — solver API (default

@@ -44,7 +44,7 @@ export BOYFRIENDTV_PROXY='http://user:pass@host:port'
 ```
 
 The exported header is stored in the shared persistent cookie jar (see
-`docs/COOKIES.md`), so later scrapes reuse it without re-exporting.
+[docs/COOKIES.md](https://github.com/xeanalyth/xscrape/blob/main/docs/COOKIES.md)), so later scrapes reuse it without re-exporting.
 
 The standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower
 case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
@@ -53,7 +53,7 @@ case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
 
 ### FlareSolverr
 
-See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+See [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 A proxy in a non-gated country avoids the age gate but Cloudflare usually

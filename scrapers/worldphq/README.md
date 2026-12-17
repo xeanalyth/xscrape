@@ -46,7 +46,7 @@ The script honours `WORLDPHQ_PROXY`, then the standard
 site's Cloudflare challenge. The configured proxy is tried first; if Cloudflare
 challenges that egress, the request is repeated directly with the same
 fingerprint. FlareSolverr is the last resort (see
-[the FlareSolverr guide](../../docs/FLARESOLVERR.md)).
+[the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md)).
 
 ## Tests
 

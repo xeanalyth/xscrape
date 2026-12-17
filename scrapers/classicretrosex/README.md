@@ -47,7 +47,7 @@ The script honours `CLASSICRETROSEX_PROXY`, then the standard
 site sits behind a Cloudflare managed challenge that rejects the configured
 proxy's browser fingerprint, so the scraper uses `curl_cffi` browser
 impersonation and repeats a challenged proxied request directly. FlareSolverr
-is the last resort (see [the FlareSolverr guide](../../docs/FLARESOLVERR.md)).
+is the last resort (see [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md)).
 Media downloads keep the downloader's normal proxy settings.
 
 ## Tests

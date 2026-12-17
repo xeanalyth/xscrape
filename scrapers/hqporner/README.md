@@ -14,7 +14,7 @@ Stash script scraper and yt-dlp extractor for `hqporner.com`.
 
 ## Cloudflare / FlareSolverr
 
-See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+See [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 HQPorner currently answers this egress with a Cloudflare `Just a moment...`

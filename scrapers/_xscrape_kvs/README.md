@@ -65,7 +65,7 @@ Love4Porn and CrazyPorn answer every request with a Cloudflare challenge, so
 both the scraper and the extractor fetch pages through FlareSolverr. Configure
 `KVS_FLARESOLVERR_URL` (or `FLARESOLVERR_URL`) and, optionally,
 `KVS_FLARESOLVERR_TIMEOUT_MS` (default 45000). See
-[the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+[the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 ## Settings

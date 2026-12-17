@@ -40,7 +40,7 @@ YouSexMe does not provide reliable performer or studio credits. The page's
 
 ## Search and FlareSolverr
 
-See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+See [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 Scene pages are directly fetchable. The `/find/?s=` search results are loaded
