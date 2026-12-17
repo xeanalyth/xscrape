@@ -186,6 +186,11 @@ A site-specific override can be set with `<SITE>_PROXY` (for example
 site. Proxy credentials and addresses must not be hard-coded in source files;
 supply them through the environment instead.
 
+Cloudflare-gated packages can retry through FlareSolverr. See
+[`docs/FLARESOLVERR.md`](docs/FLARESOLVERR.md) for a Stash + FlareSolverr Docker
+Compose example, environment variables, proxy forwarding, clearance replay and
+troubleshooting.
+
 ### Deploying a development build
 
 Development builds go straight from the working tree to the local Stash

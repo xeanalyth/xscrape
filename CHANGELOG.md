@@ -3,6 +3,14 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-17
+
+- **FlareSolverr guide.** Added `docs/FLARESOLVERR.md` with a Stash and
+  FlareSolverr Docker Compose example, the endpoint and timeout environment
+  variables used by each package, proxy forwarding, clearance replay, and
+  troubleshooting for crashed Chrome tabs, log-level credential leakage and
+  egress failures. The README proxy section links to it.
+
 ## 2026-12-15
 
 - **NEW SCRAPER: Bang.** Adds a Stash package for bang.com, bangpremium.com
