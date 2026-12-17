@@ -39,7 +39,9 @@ Set a browser cookie header:
 export RULE34VIDEO_COOKIES='__ddgid_=...; __ddgmark_=...; PHPSESSID=...'
 ```
 
-or point the scraper at a FlareSolverr instance:
+or point the scraper at a FlareSolverr instance (see
+[the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+shared behaviour):
 
 ```sh
 export RULE34VIDEO_FLARESOLVERR_URL=http://flaresolverr:8191/v1

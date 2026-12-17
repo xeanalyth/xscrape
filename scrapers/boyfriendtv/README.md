@@ -53,6 +53,9 @@ case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
 
 ### FlareSolverr
 
+See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+shared behaviour.
+
 A proxy in a non-gated country avoids the age gate but Cloudflare usually
 answers it with a JavaScript challenge. On a blocked or gated response the
 scraper retries through FlareSolverr at

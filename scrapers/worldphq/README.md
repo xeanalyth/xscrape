@@ -45,7 +45,8 @@ The script honours `WORLDPHQ_PROXY`, then the standard
 `curl_cffi` browser impersonation, which is the reliable way through this
 site's Cloudflare challenge. The configured proxy is tried first; if Cloudflare
 challenges that egress, the request is repeated directly with the same
-fingerprint. FlareSolverr is the last resort.
+fingerprint. FlareSolverr is the last resort (see
+[the FlareSolverr guide](../../docs/FLARESOLVERR.md)).
 
 ## Tests
 

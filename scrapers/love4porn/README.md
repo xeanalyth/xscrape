@@ -22,7 +22,8 @@ performers.
 Every page, including the media files, answers a Cloudflare challenge on most
 egress routes; the direct request cannot clear it. The runtime therefore
 requests the page through FlareSolverr and reuses the stored clearance while it
-is warm.
+is warm. See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver
+setup and shared behaviour.
 
 - `KVS_FLARESOLVERR_URL` / `FLARESOLVERR_URL` — solver API (default
   `http://flaresolverr:8191/v1`).

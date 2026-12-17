@@ -14,6 +14,9 @@ Stash script scraper and yt-dlp extractor for `hqporner.com`.
 
 ## Cloudflare / FlareSolverr
 
+See [the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+shared behaviour.
+
 HQPorner currently answers this egress with a Cloudflare `Just a moment...`
 challenge (HTTP 403). Both the Stash script and the yt-dlp plugin retry the
 page through FlareSolverr when the direct request is blocked or returns a

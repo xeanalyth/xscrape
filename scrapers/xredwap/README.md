@@ -46,7 +46,9 @@ Proxy order: `--proxy`, `XREDWAP_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY`. `NO_PROXY` is honoured for environment proxies. `curl` handles
 HTTP(S) and SOCKS proxies.
 
-FlareSolverr is used as a fallback for Cloudflare/403/429/503 responses. Set
+FlareSolverr is used as a fallback for Cloudflare/403/429/503 responses. See
+[the FlareSolverr guide](../../docs/FLARESOLVERR.md) for solver setup and
+shared behaviour. Set
 `XREDWAP_FLARESOLVERR_URL` or `FLARESOLVERR_URL` (default
 `http://flaresolverr:8191/v1`). When either variable is set explicitly, any
 request failure also falls back to FlareSolverr. The configured proxy is
