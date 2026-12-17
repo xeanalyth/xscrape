@@ -108,6 +108,39 @@ def test_solver_solution_replays_only_on_the_same_egress(store):
     assert store.bound_header(URL, "direct") == (None, None)
 
 
+def test_solver_solution_replaces_prior_cookies_across_subdomains(store):
+    proxy = "http://user:secret@192.0.2.10:3128"
+    egress = cookies.egress_key(proxy)
+    store.solver_solution(URL, {
+        "userAgent": "SolverUA/1.0",
+        "cookies": [{"name": "cf_clearance", "value": "old",
+                     "domain": ".example.com", "path": "/"}],
+    }, proxy)
+    store.solver_solution(URL, {
+        "userAgent": "SolverUA/2.0",
+        "cookies": [{"name": "cf_clearance", "value": "new",
+                     "domain": "www.example.com", "path": "/"}],
+    }, proxy)
+    entries = [
+        entry for entry in store.entries()
+        if entry.get("name") == "cf_clearance"
+    ]
+    assert len(entries) == 1
+    assert entries[0]["value"] == "new"
+    header, ua = store.bound_header(URL, egress)
+    assert _pairs(header) == {"cf_clearance": "new"}
+    assert ua == "SolverUA/2.0"
+    # Solver cookies for a different site are left alone.
+    store.solver_solution("https://other.test/watch/1", {
+        "userAgent": "SolverUA/1.0",
+        "cookies": [{"name": "cf_clearance", "value": "other",
+                     "domain": ".other.test", "path": "/"}],
+    }, proxy)
+    assert _pairs(store.bound_header(URL, egress)[0]) == {"cf_clearance": "new"}
+    assert _pairs(store.bound_header(
+        "https://other.test/watch/1", egress)[0]) == {"cf_clearance": "other"}
+
+
 def test_solver_solution_without_user_agent_is_ignored(store):
     solution = {"cookies": [
         {"name": "cf_clearance", "value": "abc", "domain": ".example.com"},

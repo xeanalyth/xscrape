@@ -10,6 +10,10 @@ changes are not listed here; see the commit history for those.
   variables used by each package, proxy forwarding, clearance replay, and
   troubleshooting for crashed Chrome tabs, log-level credential leakage and
   egress failures. The README proxy section links to it.
+- **Shared cookie store.** A new FlareSolverr solution now replaces earlier
+  solver cookies for the same site even when the cookie domain changes between
+  the bare domain and a `www` subdomain, so stale `cf_clearance` values are not
+  replayed alongside the fresh one.
 
 ## 2026-12-15
 

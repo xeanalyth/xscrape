@@ -58,8 +58,10 @@ cookies it solved.
 
 When a FlareSolverr request succeeds, the script scrapers store the solution's
 cookies with the solver's exact `User-Agent` and an egress key derived from the
-proxy that solved the challenge. The next request for the same host checks that
-record before contacting the site:
+proxy that solved the challenge. A later solve for the same site and egress
+replaces the previous solver cookies, including across parent/subdomain cookie
+domains. The next request for the same host checks that record before
+contacting the site:
 
 - the stored `Cookie` header (including `cf_clearance`) is replayed only when
   the current proxy matches the egress that solved it;

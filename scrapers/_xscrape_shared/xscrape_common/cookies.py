@@ -626,10 +626,13 @@ class CookieStore:
             kept = []
             for entry in entries:
                 entry_binding = entry.get("binding")
+                entry_domain = str(entry.get("domain", "")).lower().strip(".")
+                same_site = bool(entry_domain) and (
+                    _domain_matches(host, entry_domain, False)
+                    or _domain_matches(entry_domain, host, False))
                 is_old_solver = (
                     isinstance(entry_binding, dict)
-                    and str(entry.get("domain", "")).lower().lstrip(".")
-                    == host
+                    and same_site
                     and entry_binding.get("egress") == egress)
                 if not is_old_solver:
                     kept.append(entry)
