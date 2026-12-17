@@ -58,7 +58,9 @@ python3 builder/bump_manifest_versions.py
 - **Scene URL** (`https://www.xnxx.com/video-<id>/<slug>`) — exact metadata.
   `https://www.xnxx.com/embedframe/<id>` is accepted too.
 - **Scrape by name** in the scene query dialog — searches xnxx.com by title and
-  returns matching scenes; selecting one loads the full metadata.
+  returns matching scenes; the best match is reloaded from its video page so
+  the result includes the description, performers, tags, studio and date.
+  Selecting a result loads its full metadata.
 - **Scrape / auto-tag on a file** — Stash sends the file's base name. The
   scraper strips the extension, embedded yt-dlp/JDownloader ids, site branding
   (`XNXX.COM`) and downloader noise (`XXX Videos`), then searches by the

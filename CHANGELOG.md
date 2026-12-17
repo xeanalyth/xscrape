@@ -5,6 +5,10 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-17
 
+- **UPDATED SCRAPER: XNXX.** `sceneByName` (scrape by title/search) now
+  reloads the best match from its video page, so the description, tags,
+  performers, studio and date are included instead of only the search result
+  card's title, URL and thumbnail.
 - **FlareSolverr guide.** Added `docs/FLARESOLVERR.md` with a Stash and
   FlareSolverr Docker Compose example, the endpoint and timeout environment
   variables used by each package, proxy forwarding, clearance replay, and

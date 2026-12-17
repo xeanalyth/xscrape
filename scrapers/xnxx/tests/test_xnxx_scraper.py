@@ -342,6 +342,57 @@ def test_stash_scene_by_url(monkeypatch):
     assert fragment == {"title": "Scene"}
 
 
+def test_stash_scene_by_name_enriches_best_match(monkeypatch):
+    results = [
+        {"title": "Another Video", "url": "https://www.xnxx.com/video-aaaaaaaa/x"},
+        {
+            "title": "Wanted Video",
+            "url": "https://www.xnxx.com/video-bbbbbbbb/wanted_video",
+            "image": "thumb",
+        },
+    ]
+    seen = {}
+
+    def fake_fetch(value):
+        seen["value"] = value
+        return {
+            "title": "Wanted Video",
+            "url": value,
+            "details": "Full description.",
+            "performers": [{"name": "Alex Adams"}],
+            "tags": [{"name": "POV"}],
+        }
+
+    monkeypatch.setattr(fx, "search_videos", lambda name, limit=20: results)
+    monkeypatch.setattr(fx, "fetch_video", fake_fetch)
+
+    output = fx.stash_action("sceneByName", {"name": "Wanted Video"})
+
+    assert len(output) == 2
+    assert output[0] == results[0]
+    assert output[1]["details"] == "Full description."
+    assert output[1]["performers"] == [{"name": "Alex Adams"}]
+    assert seen["value"] == "https://www.xnxx.com/video-bbbbbbbb/wanted_video"
+
+
+def test_stash_scene_by_name_keeps_card_when_detail_fetch_fails(monkeypatch):
+    results = [
+        {
+            "title": "Wanted Video",
+            "url": "https://www.xnxx.com/video-bbbbbbbb/x",
+            "image": "thumb",
+        }
+    ]
+
+    def fail_fetch(value):
+        raise fx.ScraperError("blocked")
+
+    monkeypatch.setattr(fx, "search_videos", lambda name, limit=20: results)
+    monkeypatch.setattr(fx, "fetch_video", fail_fetch)
+
+    assert fx.stash_action("sceneByName", {"name": "Wanted Video"}) == results
+
+
 def test_stash_scene_by_fragment_uses_file_path(monkeypatch):
     seen = {}
 
