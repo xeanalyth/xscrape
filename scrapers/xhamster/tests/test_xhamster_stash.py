@@ -132,6 +132,10 @@ def test_stash_output_uses_urls():
     ("Scene [xhBcJis].mp4", "Scene"),
     ("Scene - XHamster.com.mp4", "Scene"),
     ("Scene.Name.XXX.1080p.mp4", "Scene Name XXX 1080p"),
+    ("5200970 Painful anal sex for gothic ass slut",
+     "Painful anal sex for gothic ass slut"),
+    ("5200970_Painful anal sex for gothic ass slut_720p.mp4",
+     "Painful anal sex for gothic ass slut 720p"),
 ])
 def test_clean_title(value, expected):
     assert xhamster.clean_title(value) == expected
@@ -212,6 +216,56 @@ def test_stash_scene_by_name_enriches_best_match(monkeypatch):
     assert {"name": "Teen"} in best["tags"]
     assert best["performers"]
     assert "details" not in results[1]
+
+
+def test_stash_scene_by_name_strips_leading_video_id(monkeypatch):
+    seen = []
+
+    def fake_http(url, *args, **kwargs):
+        if "/search/" in url:
+            seen.append(url)
+            return SEARCH_HTML
+        if "xhBcJis" in url:
+            return VIDEO_MOBILE
+        return VIDEO_DESKTOP
+
+    monkeypatch.setattr(xhamster, "http_text", fake_http)
+
+    results = xhamster.stash_action("sceneByName", {
+        "name": "1509445 Sexy teen Demi Hawks seduces and fucks stepdad's "
+                "monster cock in rough fuck",
+    })
+
+    assert seen and "1509445" not in seen[0]
+    assert results[0]["urls"][0] == "https://xhamster.com/videos/xhBcJis"
+    assert results[0]["details"].startswith("Romantic evening")
+
+
+def test_fetch_video_loads_missing_details_from_mobile(monkeypatch):
+    desktop = {
+        "title": "FemaleAgent Shy beauty takes the bait",
+        "urls": [VIDEO_URL],
+        "image": "https://ic-vt-nss.xhcdn.com/a/abc/s(w:1280,h:720),webp/1.jpg",
+        "duration": 893,
+    }
+
+    def fake_http(url, *args, **kwargs):
+        return "mobile" if kwargs.get("mobile") else "desktop"
+
+    original_parse = xhamster.parse_scene
+
+    def fake_parse(markup, url=None):
+        if markup == "desktop":
+            return dict(desktop)
+        return original_parse(VIDEO_MOBILE, url)
+
+    monkeypatch.setattr(xhamster, "http_text", fake_http)
+    monkeypatch.setattr(xhamster, "parse_scene", fake_parse)
+
+    scene = xhamster.fetch_video(VIDEO_URL)
+
+    assert scene["details"].startswith("Romantic evening")
+    assert "s(w:1280,h:720)" in scene["image"]
 
 
 def test_stash_scene_by_fragment_id(monkeypatch):

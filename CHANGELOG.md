@@ -18,6 +18,13 @@ changes are not listed here; see the commit history for those.
   solver cookies for the same site even when the cookie domain changes between
   the bare domain and a `www` subdomain, so stale `cf_clearance` values are not
   replayed alongside the fresh one.
+- **UPDATED SCRAPER: xHamster.** Title search now strips a leading numeric
+  video id (for example `5200970 Painful anal sex ...` or a JDownloader
+  `5200970_Title_720p.mp4` name) before querying and matching the best result,
+  so filename-derived title searches find the scene instead of unrelated
+  results. `fetch_video` no longer returns a desktop parse early while the
+  description is missing: it falls back to the mobile page to fill `details`
+  and retries the desktop page once when both lack it.
 - **UPDATED SCRAPER: BoyFriendTV.** The Stash scraper and yt-dlp extractor now
   use separate named FlareSolverr sessions (`boyfriendtv` and
   `boyfriendtv-ytdlp`), avoiding the concurrent-tab crash that made the daily

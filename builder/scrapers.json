@@ -5462,7 +5462,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-14T22:16:05.000Z",
+    "lastUpdate": "2026-12-17T11:25:36.000Z",
     "notes": "Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback). YT-DLP: impersonation via curl_cffi.",
     "disabled": false
   },
@@ -5511,7 +5511,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-13T07:19:57.000Z",
+    "lastUpdate": "2026-12-17T11:18:19.000Z",
     "notes": "Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based).",
     "disabled": false
   },

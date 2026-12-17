@@ -91,6 +91,9 @@ SITE_NOISE_RE = re.compile(
 )
 EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:]+|[\s\-–—_|:]+$")
 BRACKETED_ID_RE = re.compile(r"(?i)\s*[\[\(\{]\s*[a-z0-9]{3,12}\s*[\]\)\}]\s*")
+# JDownloader and the Scrape Orchestrator put the numeric video id before the
+# title ("5200970 Painful anal sex ..." or "5200970_Title_720p.mp4").
+LEADING_ID_RE = re.compile(r"^\s*\d{5,12}(?:[_\-. ]+|$)")
 PROMO_SPONSOR_RE = re.compile(r"(?i)\bjoin\b|free[\s-]*promo|https?://|\.com/")
 
 GENDER_MAP = {
@@ -807,8 +810,11 @@ def fetch_video(value: Any) -> Dict[str, Any]:
         last_error = exc
 
     # The desktop page is age-gated on many datacenter IPs and serves a tiny
-    # 16:9 thumbnail. The mobile page still carries a 640x360 player image.
-    if desktop and _image_width(desktop.get("image")) >= 640:
+    # 16:9 thumbnail. The mobile page still carries a 640x360 player image and
+    # sometimes the only description. Do not stop early while details are
+    # missing.
+    if (desktop and desktop.get("details")
+            and _image_width(desktop.get("image")) >= 640):
         return desktop
 
     try:
@@ -824,6 +830,17 @@ def fetch_video(value: Any) -> Dict[str, Any]:
 
     if fragment is None:
         raise ScraperError(f"Could not scrape {url}: {last_error}")
+
+    # A desktop response can occasionally carry the JSON-LD/performer graph
+    # without the description field. Retry once so a title search still gets
+    # the copy the site publishes.
+    if not fragment.get("details"):
+        try:
+            retry = parse_scene(http_text(url), url)
+            if retry.get("details"):
+                fragment = _merge_scenes(retry, fragment)
+        except ScraperError:
+            pass
 
     # Some pages only expose the signed 16:9 crop everywhere. Search results
     # often use a 1280x720 image for the same video.
@@ -889,8 +906,10 @@ def clean_title(value: str) -> str:
     text = re.split(r"[\\/]", str(value or "").strip())[-1]
     text = EXTENSION_RE.sub("", text)
     text = BRACKETED_ID_RE.sub(" ", text)
+    text = LEADING_ID_RE.sub("", text)
     text = SITE_NOISE_RE.sub(" ", text)
     text = re.sub(r"(?i)^\s*(?:xh[a-z0-9]{4,})\s*[-_ ]*", "", text)
+    text = text.replace("_", " ")
     # Dots inside titles are usually separators, not sentence punctuation.
     text = re.sub(r"(?<=[A-Za-z0-9])\.(?=[A-Za-z0-9])", " ", text)
     text = " ".join(text.split())
@@ -1025,7 +1044,8 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action == "sceneByName":
         name = str(payload.get("name") or payload.get("title") or "")
-        return _enrich_best(search_videos(name, limit=20), name)
+        cleaned = clean_title(name) or name.strip()
+        return _enrich_best(search_videos(cleaned, limit=20), cleaned)
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         url = payload.get("url")
