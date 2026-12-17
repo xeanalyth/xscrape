@@ -44,7 +44,7 @@ export BOYFRIENDTV_PROXY='http://user:pass@host:port'
 ```
 
 The exported header is stored in the shared persistent cookie jar (see
-`_xscrape_shared/COOKIES.md`), so later scrapes reuse it without re-exporting.
+`docs/COOKIES.md`), so later scrapes reuse it without re-exporting.
 
 The standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower
 case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.

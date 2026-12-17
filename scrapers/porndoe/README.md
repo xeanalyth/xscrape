@@ -86,7 +86,7 @@ formats, the extractor falls back to `/service/embed.json` (normally a single
 
 The player and `/service/*.json` endpoints work best with the cookies set by
 the watch page (for example `instance_token`). They are kept in the shared
-persistent jar documented in `_xscrape_shared/COOKIES.md`, so a token obtained
+persistent jar documented in `docs/COOKIES.md`, so a token obtained
 during one scrape is available to the next process.
 
 ## Proxy handling

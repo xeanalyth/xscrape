@@ -9,7 +9,7 @@ challenge. xscrape handles those as follows:
   drives Chrome to clear the challenge and returns the solved HTML and cookies;
 - the shared cookie store can replay the solved clearance with the solver's
   User-Agent for the same proxy route (see
-  [`COOKIES.md`](../scrapers/_xscrape_shared/COOKIES.md)).
+  [`COOKIES.md`](COOKIES.md)).
 
 FlareSolverr is optional. Without it, packages that need a solver return an
 empty result or a documented block instead of failing the whole Stash job.
@@ -214,7 +214,7 @@ when the proxy matches and use the solver's User-Agent. An explicit
 `<SITE>_COOKIES` override still wins. Failed solves and responses without a
 User-Agent are not stored. The store lives under `XSCRAPE_COOKIE_DIR` (default
 `_xscrape_shared/.state/cookies/` on the Stash config volume); see
-[`COOKIES.md`](../scrapers/_xscrape_shared/COOKIES.md).
+[`COOKIES.md`](COOKIES.md).
 
 ## Troubleshooting
 

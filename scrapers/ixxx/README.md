@@ -113,7 +113,7 @@ python3 ixxx_scraper.py performer \
 ```
 
 The exported header is imported into the shared persistent cookie jar (see
-`_xscrape_shared/COOKIES.md`), so it survives the per-scrape process exit and
+`docs/COOKIES.md`), so it survives the per-scrape process exit and
 is reused until `XSCRAPE_COOKIE_TTL_DAYS` elapses or a new value is exported.
 
 `IXXX_PROXY` (or `--proxy`) is normalised to `socks5h://` / `socks4a://` so
