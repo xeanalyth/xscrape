@@ -505,6 +505,33 @@ def _scene_people(
     return performers, channel, uploader
 
 
+def _scene_website(html_text: str) -> Optional[Dict[str, str]]:
+    """Return the scene's external Website link as a studio, if it has one."""
+    match = re.search(
+        r'Website\s*:\s*<a\b([^>]*)>(.*?)</a>',
+        _scene_bottom(html_text), re.S | re.I)
+    if not match:
+        return None
+    name = _clean_text(match.group(2))
+    href = _attr(match.group(1), "href")
+    url = _absolute_url(href)
+    if not name or not url:
+        return None
+    candidate = urllib.parse.urlsplit(url)
+    target = urllib.parse.parse_qs(candidate.query).get("link") or []
+    if target and target[0].strip():
+        url = html.unescape(target[0]).strip()
+        candidate = urllib.parse.urlsplit(url)
+    host = (candidate.hostname or "").casefold()
+    if candidate.scheme not in ("http", "https") or not host:
+        return None
+    if host == "iceporn.com" or host.endswith(".iceporn.com"):
+        return None
+    if host.startswith(("iceporn.", "www.iceporn.")):
+        return None
+    return {"name": name, "url": url}
+
+
 def _scene_categories(html_text: str) -> List[str]:
     bottom = _scene_bottom(html_text)
     block = _match(
@@ -591,7 +618,8 @@ def parse_scene(
             html_text,
             r'Duration\s*:.*?<span[^>]*class="Value"[^>]*>(.*?)</span>'))
 
-    performers, channel, uploader = _scene_people(html_text)
+    performers, channel, _uploader = _scene_people(html_text)
+    website = _scene_website(html_text)
     tags = _scene_categories(html_text)
     date = _scene_date(html_text, today)
 
@@ -608,7 +636,7 @@ def parse_scene(
         "date": date,
         "image": image,
         "duration": duration,
-        "studio": channel or uploader,
+        "studio": website or channel or {"name": "IcePorn", "url": BASE + "/"},
         "performers": _dedupe_people(performers),
         "tags": [{"name": name} for name in tags],
     }

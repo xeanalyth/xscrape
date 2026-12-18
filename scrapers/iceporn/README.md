@@ -32,10 +32,12 @@ directory, or make the `script:` path absolute in the YAML.
 
 ## Scene fields
 
-Title, date, image, URL, duration, studio (channel), performers and
-categories/tags. IcePorn shows the publish date as a relative value such as
-`7 days ago`; the scraper converts it to an ISO date using the current UTC day
-and the same relative value is exposed by the yt-dlp extractor as
+Title, date, image, URL, duration, studio, performers and categories/tags.
+The studio comes from the scene's external `Website:` link when present, then
+the channel, and otherwise defaults to IcePorn itself; the submitter (`/user/`)
+is never used as the studio. IcePorn shows the publish date as a relative value
+such as `7 days ago`; the scraper converts it to an ISO date using the current
+UTC day and the same relative value is exposed by the yt-dlp extractor as
 `upload_date`.
 
 ## Why a script?

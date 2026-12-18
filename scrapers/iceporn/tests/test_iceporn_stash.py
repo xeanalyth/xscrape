@@ -62,6 +62,39 @@ def test_parse_scene():
     assert "Abella Danger" not in tag_names
 
 
+def test_parse_scene_uses_website_over_submitter():
+    html = SCENE_HTML.replace(
+        '<span><em>Submitted: <a href="/channel/2339/mr-pov">Mr Pov</a> </em></span>',
+        '<span><em>Submitted: <a href="/user/lesleyk25">lesleyk25</a> </em></span>')
+    html = html.replace(
+        'href="/partner/vid/7736566"',
+        'href="/user_site_out.php?link=http%3A%2F%2Fwww.BlacksScrewBlondes.com"')
+    html = html.replace(
+        '>Mr Pov</a> </em></span>\n      </div>',
+        '> Blacks Screw Blondes</a> </em></span>\n      </div>')
+    scene = iceporn.parse_scene(html, PLAYER, SCENE_URL, today=TODAY)
+
+    assert scene["studio"] == {
+        "name": "Blacks Screw Blondes",
+        "url": "http://www.BlacksScrewBlondes.com",
+    }
+
+
+def test_parse_scene_falls_back_to_site_studio_without_website_or_channel():
+    html = SCENE_HTML.replace(
+        '<span><em>Submitted: <a href="/channel/2339/mr-pov">Mr Pov</a> </em></span>',
+        '<span><em>Submitted: <a href="/user/lesleyk25">lesleyk25</a> </em></span>')
+    html = html.replace(
+        '<span><em>Website: <a target="_blank" rel="nofollow" '
+        'href="/partner/vid/7736566">Mr Pov</a> </em></span>', '')
+    scene = iceporn.parse_scene(html, PLAYER, SCENE_URL, today=TODAY)
+
+    assert scene["studio"] == {
+        "name": "IcePorn",
+        "url": "https://www.iceporn.com/",
+    }
+
+
 def test_parse_scene_falls_back_to_html_metadata():
     scene = iceporn.parse_scene(SCENE_HTML, {}, SCENE_URL)
 
