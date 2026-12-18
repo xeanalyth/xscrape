@@ -1,0 +1,61 @@
+name: "XS: APornVideo"
+
+# APornVideo is a Next.js tube. Scene pages live at /video/<id>/<slug>/ and
+# /embed/<id>/. Its search/category pages at /porn/<slug>/ are plain HTML with
+# result cards in the flight payload. There are no dedicated performer pages;
+# /porn/<slug>/ search pages are accepted as performer URLs because they are
+# what users often have for a model or username.
+
+sceneByURL:
+  - action: script
+    url:
+      - apornvideo.com/video/
+      - apornvideo.com/embed/
+    script:
+      - python3
+      - apornvideo_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - apornvideo_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - apornvideo_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - apornvideo_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - apornvideo.com/porn/
+    script:
+      - python3
+      - apornvideo_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - apornvideo_scraper.py
+    - --stash
+    - performerByFragment

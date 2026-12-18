@@ -5,6 +5,15 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-18
 
+- **NEW SCRAPER: APornVideo.** Adds a Stash package for apornvideo.com
+  covering `sceneByURL` (`/video/` and `/embed/`), `sceneByName`,
+  `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` and
+  `performerByFragment`. Scene pages supply the title, description, poster,
+  upload date, duration, model and tags; `/porn/<slug>/` search pages supply
+  scene-name result cards and a performer heading/URL. A matching `APornVideoIE`
+  yt-dlp plugin extracts the HLS master playlist and metadata from the Next.js
+  flight payload.
+
 - **NEW SCRAPER: XXXi.PORN.** Adds a Stash package for xxxi.porn (KVS
   flashvars) covering `sceneByURL`, `sceneByName`, `sceneByFragment`,
   `sceneByQueryFragment`, `performerByURL`, `performerByName` and

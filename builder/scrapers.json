@@ -307,6 +307,50 @@
     "disabled": false
   },
   {
+    "name": "APornVideo",
+    "id": "apornvideo",
+    "filename": "apornvideo/apornvideo.yml",
+    "sites": [
+      "apornvideo.com/video/",
+      "apornvideo.com/embed/",
+      "apornvideo.com/porn/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-01-01T00:00:00.000Z",
+    "notes": "Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.",
+    "disabled": false
+  },
+  {
     "name": "AveXXX",
     "id": "avexxx",
     "filename": "avexxx/avexxx.yml",

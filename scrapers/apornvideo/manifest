@@ -1,0 +1,17 @@
+id: apornvideo
+name: "XS: APornVideo"
+metadata:
+  description: Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.
+  scene_urls:
+  - apornvideo.com/video/
+  - apornvideo.com/embed/
+  performer_urls:
+  - apornvideo.com/porn/
+version: "20261218.064609"
+date: "2026-12-18 06:46:09"
+content_hash: 9850b52ae7f176c27ff29beff833b61b1a4f9aa3d651103dcde9f915953250cc
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- apornvideo.yml
+- apornvideo_scraper.py
