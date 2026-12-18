@@ -216,6 +216,14 @@ disk (including uncommitted and untracked files) is what Stash receives.
 
 ### Full deployment
 
+Before starting an installer, check that no installer is already running in
+another session. Concurrent runs can fight over the same target tree; abort
+duplicates instead of starting a second one.
+
+```sh
+ps -eo pid,ppid,pgid,etime,cmd | grep -E 'install\.sh|install_ytdlp_plugins' | grep -v grep
+```
+
 Choose the target explicitly:
 
 ```sh
