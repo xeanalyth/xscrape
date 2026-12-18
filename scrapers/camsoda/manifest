@@ -1,0 +1,19 @@
+id: camsoda
+name: "XS: CamSoda"
+metadata:
+  description: Scene and performer metadata for camsoda.com (recorded model clips, free exclusive videos and live model profiles; embedded JSON state, free HLS/MP4 media).
+  performer_urls:
+  - camsoda.com/
+  scene_urls:
+  - camsoda.com/
+version: "20261218.064700"
+date: "2026-12-18 06:47:00"
+content_hash: 85f2bb19077dd4038db25379f3bce4b7a7da15fb51c08ca1e2cae63d336beb0f
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- camsoda.yml
+- camsoda_scraper.py

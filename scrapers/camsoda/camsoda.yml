@@ -1,0 +1,71 @@
+name: "XS: CamSoda"
+
+# CamSoda pages embed a __PRELOADED_STATE__ JSON document plus JSON-LD.
+# Scene URLs are /<model>/media/<slug>/<id> for recorded model clips and
+# /porn/video/<slug> for free exclusive videos. Model profiles live at
+# /<model> (live room) and /porn/pornstar/<slug>. Search uses
+# /search/video/<term> for scenes and /search/<term> for models.
+#
+# Both scene and performer URLs start with the model segment, so each URL
+# action accepts the site root and the script validates the path.
+
+sceneByURL:
+  - action: script
+    url:
+      - camsoda.com/
+    script:
+      - python3
+      - camsoda_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - camsoda_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - camsoda_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - camsoda_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - camsoda.com/
+    script:
+      - python3
+      - camsoda_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - camsoda_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - camsoda_scraper.py
+    - --stash
+    - performerByFragment

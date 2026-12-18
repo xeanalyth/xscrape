@@ -5,6 +5,18 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-18
 
+- **NEW SCRAPER: CamSoda.** Adds a Stash package for camsoda.com covering
+  scene and performer URL, name and fragment actions. Scene pages supply
+  recorded model clips (`/<model>/media/<slug>/<id>`) and free exclusive
+  videos (`/porn/video/<slug>`) with title, artwork, date, duration,
+  description when present, performers and tags. Performer pages supply live
+  model profiles (`/<model>`) and free-video pornstar profiles
+  (`/porn/pornstar/<slug>`) with name, image, bio, country, eye/hair colour,
+  aliases and tags. Title search combines `/search/video/<term>` clips and
+  `/porn/search/<term>` free videos. The package ships yt-dlp extractors for
+  free exclusive videos and free recorded clips; token-priced clips are
+  metadata-only. Live cam rooms remain covered by yt-dlp's bundled
+  `CamsodaIE` extractor.
 - **NEW SCRAPER: APornVideo.** Adds a Stash package for apornvideo.com
   covering `sceneByURL` (`/video/` and `/embed/`), `sceneByName`,
   `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` and

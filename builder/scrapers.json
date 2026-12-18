@@ -346,7 +346,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-01-01T00:00:00.000Z",
+    "lastUpdate": "2026-12-18T06:46:09.000Z",
     "notes": "Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.",
     "disabled": false
   },
@@ -1027,6 +1027,48 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-13T09:03:24.000Z",
     "notes": "Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs).",
+    "disabled": false
+  },
+  {
+    "name": "CamSoda",
+    "id": "camsoda",
+    "filename": "camsoda/camsoda.yml",
+    "sites": [
+      "camsoda.com/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T06:47:00.000Z",
+    "notes": "Scene and performer metadata for camsoda.com (recorded model clips, free exclusive videos and live model profiles; embedded JSON state, free HLS/MP4 media).",
     "disabled": false
   },
   {
