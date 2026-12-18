@@ -33,6 +33,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, Iterable, List, Optional
 
 # Local packages sit beside the shared helper tree; import it explicitly.
@@ -60,6 +61,8 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+MAX_SEARCH_HYDRATE = 8
+MAX_SEARCH_WORKERS = 4
 
 VIDEO_PATH_RE = re.compile(r"/(?:video|embed\.php\?.*?\bid=)/?(\d+)")
 VIDEO_ID_RE = re.compile(r"^\d+$")
@@ -465,6 +468,9 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
     release_date = _parse_date(_og(html_text, "og:video:release_date"))
     duration = _parse_duration(_og(html_text, "og:video:duration"))
 
+    details = _clean_text(_match(
+        html_text,
+        r'<p[^>]*class="[^"]*\bdescription\b[^"]*"[^>]*>(.*?)</p>'))
     source_match = re.search(
         r'<p class="date-added">.*?from\s*<a[^>]+href="'
         r'(?:https?://(?:www\.)?pornzog\.com)?/search/\?site=([^"]+)"'
@@ -492,6 +498,7 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
         "image": image,
         "duration": duration,
         "studio": studio,
+        "details": details,
         "performers": performers,
         "tags": tags,
     }
@@ -653,6 +660,38 @@ def pick_best_scene(
     """Pick the closest title match, or ``None`` below the confidence floor."""
     return _pick_best_title(
         scenes, title, normalise=normalize_title, keys=("title",))
+
+
+def hydrate_scenes(
+        scenes: Iterable[Dict[str, Any]],
+        max_hydrate: int = MAX_SEARCH_HYDRATE) -> List[Dict[str, Any]]:
+    """Fetch the leading search results so listings carry page metadata."""
+    cards = list(scenes)
+    if not cards:
+        return []
+
+    def hydrate(card: Dict[str, Any]) -> Dict[str, Any]:
+        url = str(card.get("url") or "")
+        if not url:
+            return card
+        try:
+            scene = fetch_scene(url)
+        except ScraperError:
+            return card
+        for key in ("title", "url", "date", "image", "duration"):
+            if not scene.get(key) and card.get(key):
+                scene[key] = card[key]
+        return scene
+
+    count = min(len(cards), max(1, max_hydrate))
+    head = cards[:count]
+    if count > 1 and MAX_SEARCH_WORKERS > 1:
+        with ThreadPoolExecutor(
+                max_workers=min(MAX_SEARCH_WORKERS, count)) as pool:
+            hydrated = list(pool.map(hydrate, head))
+    else:
+        hydrated = [hydrate(card) for card in head]
+    return hydrated + cards[count:]
 
 
 def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
@@ -936,7 +975,7 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 
     if action == "sceneByName":
         name = str(payload.get("name") or payload.get("title") or "")
-        return search_matching(name, limit=20)
+        return hydrate_scenes(search_matching(name, limit=20))
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)

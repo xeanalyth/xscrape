@@ -86,7 +86,7 @@ which yt-dlp follows normally.
 | Stash action | Behaviour |
 | --- | --- |
 | `sceneByURL` | Scrapes a video page directly. |
-| `sceneByName` | Searches `pornzog.com/search/?s=` and returns selectable results. |
+| `sceneByName` | Searches `pornzog.com/search/?s=`, then fetches the leading result pages so selectable results include descriptions, performers and full metadata. |
 | `sceneByQueryFragment` | Scrapes the selected search result URL. |
 | `sceneByFragment` | Searches by filename/title, picks the best match, then scrapes its page. |
 | `performerByURL` | Scrapes a `/pornstar/<slug>/` page. |
@@ -123,7 +123,8 @@ The `manifest` is the installable package description; it lists both files.
 ## How it works
 
 - **Video pages** (`/video/<id>/<slug>/`) provide OpenGraph title, image,
-  duration and release date, plus the model list, tag list and source site.
+  duration and release date, plus the optional description, model list, tag
+  list and source site.
 - **Search/tag/model listings** use the same `ul.thumbs-videos-list` markup,
   which gives title, URL, thumbnail, duration, date, tags and source.
 - **Pornstar pages** (`/pornstar/<slug>/`) provide the name, photo, aliases,

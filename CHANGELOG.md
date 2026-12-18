@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-19
 
+- **UPDATED SCRAPER: PornZog.** Scene pages now extract the description into `details` when the page has one, and `sceneByName` fetches the leading result pages so name-search results include the description, performers and other page metadata instead of only the search card fields.
 - **NEW SCRAPER: HDZog.** Adds a Stash package for hdzog.com and hdzog.tube covering `sceneByURL` (`/videos/<id>/<slug>/` and `/embed/<id>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/models/<slug>/`), `performerByName` and `performerByFragment`. Pages are populated from the KVS JSON API, which supplies the title, description, date, duration, thumbnail, channel studio, performers, categories/tags and model details. yt-dlp's bundled `TxxxIE` extractor covers the media hosts, so no site-specific plugin is shipped.
 - **UPDATED SCRAPER: Txxx.** The yt-dlp `TxxxIE` plugin now also matches `hdzog.com` and `hdzog.tube`, so installing the xscrape plugin tree no longer shadows yt-dlp's bundled extractor coverage for HDZog.
 - **UPDATED SCRAPER: IcePorn.** Scene studio now comes from the page's external `Website:` link when present, then the channel, and otherwise defaults to IcePorn itself instead of using the uploader/submitter as the studio.

@@ -28,6 +28,7 @@ def test_parse_scene():
     assert scene['image'] == (
         'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
     assert scene['duration'] == 120
+    assert scene['details'] == 'A scene description & more.'
     assert scene['studio'] == {
         'name': 'PornL',
         'url': 'https://pornzog.com/search/?site=pornl',
@@ -162,6 +163,27 @@ def test_stash_scene_by_url(monkeypatch):
     assert scene['performers'][0]['name'] == 'Laura Erotic'
 
 
+def test_stash_scene_by_name_hydrates_description(monkeypatch):
+    calls = []
+
+    def fake_http(url, *args, **kwargs):
+        calls.append(url)
+        return SEARCH_HTML if '/search/' in url else VIDEO_HTML
+
+    monkeypatch.setattr(pornzog, 'http_text', fake_http)
+
+    scenes = pornzog.stash_action('sceneByName', {
+        'name': 'Threesome Sensual Tickle Challenge',
+    })
+
+    assert len(scenes) == 2
+    assert scenes[0]['details'] == 'A scene description & more.'
+    assert scenes[0]['performers'] == [
+        {'name': 'Laura Erotic'}, {'name': 'Bamby Doll'}]
+    assert any('/search/' in url for url in calls)
+    assert sum('/video/' in url for url in calls) == 2
+
+
 def test_stash_scene_by_fragment(monkeypatch):
     def fake_http(url, *args, **kwargs):
         return SEARCH_HTML if '/search/' in url else VIDEO_HTML
@@ -237,6 +259,7 @@ def test_parse_scene_falls_back_to_derived_thumbnail():
 
     assert scene['image'] == (
         'https://tn1.pornzog.com/media/videos/tmb/027/793/390/1.jpg')
+    assert 'details' not in scene
 
 
 def test_parse_scene_list_falls_back_when_thumbnail_is_lazy_placeholder():
