@@ -45,7 +45,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
-from xscrape_common.flaresolverr import apply_solver_proxy
+from xscrape_common.flaresolverr import apply_solver_proxy, flaresolverr_post
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -243,20 +243,14 @@ def _flaresolverr_text(url: str, proxy: Optional[str],
     if proxy and _bypass_proxy(url):
         proxy = None
     max_timeout = timeout_ms or FLARESOLVERR_TIMEOUT
-    payload = json.dumps(apply_solver_proxy({
+    payload_ = apply_solver_proxy({
         "cmd": "request.get",
         "url": url,
         "maxTimeout": max_timeout,
-    }, proxy)).encode("utf-8")
-    request = urllib.request.Request(
-        FLARESOLVERR_URL, data=payload,
-        headers={"Content-Type": "application/json"})
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(
-                request, timeout=max_timeout / 1000 + 5) as response:
-            data = json.load(response)
-    except (OSError, ValueError, urllib.error.URLError):
+    }, proxy)
+    data = flaresolverr_post(
+        FLARESOLVERR_URL, payload_, max_timeout / 1000 + 5)
+    if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":
         return None

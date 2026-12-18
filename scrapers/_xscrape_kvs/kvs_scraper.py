@@ -46,7 +46,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
-from xscrape_common.flaresolverr import apply_solver_proxy
+from xscrape_common.flaresolverr import apply_solver_proxy, flaresolverr_post
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -713,20 +713,14 @@ def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     proxy = proxy if proxy is not None else _proxy()
     if proxy and _bypass_proxy(url):
         proxy = None
-    payload = json.dumps(apply_solver_proxy({
+    payload = apply_solver_proxy({
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }, proxy)).encode("utf-8")
-    request = urllib.request.Request(
-        FLARESOLVERR_URL, data=payload,
-        headers={"Content-Type": "application/json"})
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(
-                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 10) as response:
-            data = json.load(response)
-    except (OSError, ValueError, urllib.error.URLError):
+    }, proxy)
+    data = flaresolverr_post(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10)
+    if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":
         return None

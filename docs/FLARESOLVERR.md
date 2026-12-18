@@ -181,6 +181,37 @@ can take much longer than a warm one.
 Rule34Video (45 s) and YouSexMe (60 s) have fixed solver budgets. See each
 package's `README.md` for its full list of variables.
 
+### Concurrency queue and idle sessions
+
+FlareSolverr starts a Chrome driver for every solve when no session name is
+used. Several Stash scrapers, yt-dlp plugins or orchestrator search hints can
+otherwise start overlapping solvers at once, which exhausts RAM or `/tmp` and
+causes `tab crashed` / `invalid session id`. xscrape serialises solver API
+calls through file-lock slots shared by every process that uses the same lock
+directory:
+
+- script scrapers import the queue from `xscrape_common.flaresolverr`;
+- yt-dlp plugins use the same lock protocol from their extractor plugins;
+- the Scrape Orchestrator uses the same slots for its search-hint solves when
+  it runs in the same container/user lock directory.
+
+Each solve waits for a free slot, runs while holding it, and releases it on
+exit or process termination. A named session also gets a per-session lock so
+two requests cannot navigate the same session tab concurrently.
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `FLARESOLVERR_MAX_CONCURRENCY` | `1` | Maximum simultaneous solver requests across processes sharing the lock directory. |
+| `FLARESOLVERR_QUEUE_TIMEOUT_MS` | `120000` | Maximum wait for a slot before treating the solver as unavailable. |
+| `XSCRAPE_FLARESOLVERR_LOCK_DIR` | `<temp>/xscrape-flaresolverr-<uid>` | Shared lock/state directory. Set the same path for Stash and a host-side downloader only if that directory is visible at the same path in both environments. |
+| `FLARESOLVERR_SESSION_IDLE_SECONDS` | `300` | Named sessions idle longer than this are destroyed on a later solver call (closing their browser tab). Set `0` to disable idle cleanup. |
+
+Requests without a session already close their temporary Chrome driver after
+each solve. Named sessions (BoyFriendTV's Stash and yt-dlp sessions) stay warm
+while active; once idle past `FLARESOLVERR_SESSION_IDLE_SECONDS`, the next
+solver request from any package destroys them through `sessions.destroy`, which
+also releases the browser tab and profile.
+
 ### Proxy behavior
 
 FlareSolverr's Chrome instance does not inherit `HTTP_PROXY`/`HTTPS_PROXY`.

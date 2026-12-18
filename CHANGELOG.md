@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-18
 
+- **FlareSolverr request queue and idle-session cleanup.** Serialises
+  FlareSolverr API requests across xscrape script scrapers, yt-dlp extractor
+  plugins and orchestration search hints through shared lock slots, with a
+  configurable maximum concurrency (default 1) and queue timeout. Named solver
+  sessions also share a per-session lock, and tracked sessions are destroyed
+  when idle so their Chrome tabs/browser profiles are released.
 - **NEW SCRAPER: Gosexpod.** Adds a Stash package for gosexpod.com covering
   `sceneByURL` (`/videos/<slug>--<id>.html`), `sceneByName`,
   `sceneByFragment`, `sceneByQueryFragment`, `performerByURL`

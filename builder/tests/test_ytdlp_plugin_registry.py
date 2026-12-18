@@ -86,6 +86,10 @@ def test_every_registered_class_has_a_usable_valid_url():
 def test_every_plugin_module_registers_an_extractor():
     problems = []
     for path in _plugin_files():
+        # yt-dlp skips private modules (leading underscore); they are shared
+        # helpers imported by extractor plugins, not extractors themselves.
+        if path.stem.startswith("_"):
+            continue
         module = _load(path)
         regular = list(_registered_classes(module))
         overrides = [

@@ -57,6 +57,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.flaresolverr import flaresolverr_post
 from xscrape_common.flaresolverr import solver_proxy_config as _solver_proxy_config
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
@@ -318,22 +319,7 @@ def _flaresolverr_payload(url: str, proxy: Optional[str]) -> Dict[str, Any]:
 
 def _flaresolverr_post(payload: Dict[str, Any],
                        timeout: float) -> Optional[Dict[str, Any]]:
-    request = urllib.request.Request(
-        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"})
-    # FlareSolverr is a local service; never send it through the external proxy.
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(request, timeout=timeout) as response:
-            data = json.load(response)
-    except urllib.error.HTTPError as exc:
-        try:
-            data = json.load(exc)
-        except (OSError, ValueError):
-            return None
-    except (OSError, ValueError, urllib.error.URLError):
-        return None
-    return data if isinstance(data, dict) else None
+    return flaresolverr_post(FLARESOLVERR_URL, payload, timeout)
 
 
 def _flaresolverr_session(proxy: Optional[str],

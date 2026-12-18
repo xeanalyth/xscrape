@@ -10,8 +10,21 @@ local FlareSolverr API call through the proxy.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import os
+import tempfile
+import time
+import urllib.error
 import urllib.parse
-from typing import Any, Dict, Mapping, Optional
+import urllib.request
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional
+
+try:  # pragma: no cover - Linux is the target platform
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None  # type: ignore[assignment]
 
 # FlareSolverr accepts http, https, socks4 and socks5.  Map curl's
 # remote-DNS variants onto the closest scheme.
@@ -86,3 +99,304 @@ def clearance_headers(url: str, proxy: Optional[str] = None
     if user_agent:
         headers["User-Agent"] = user_agent
     return headers
+
+
+# ---------------------------------------------------------------------------
+# Request queue, slot locking and idle named-session cleanup
+# ---------------------------------------------------------------------------
+
+MAX_CONCURRENCY_ENV = "FLARESOLVERR_MAX_CONCURRENCY"
+QUEUE_TIMEOUT_ENV = "FLARESOLVERR_QUEUE_TIMEOUT_MS"
+LOCK_DIR_ENV = "XSCRAPE_FLARESOLVERR_LOCK_DIR"
+SESSION_IDLE_ENV = "FLARESOLVERR_SESSION_IDLE_SECONDS"
+
+DEFAULT_MAX_CONCURRENCY = 1
+DEFAULT_QUEUE_TIMEOUT_MS = 120000
+DEFAULT_SESSION_IDLE_SECONDS = 300.0
+
+
+def _env_int(name: str, default: int, minimum: int = 0,
+             maximum: Optional[int] = None) -> int:
+    raw = os.environ.get(name)
+    if raw is None or not str(raw).strip():
+        return default
+    try:
+        value = int(float(str(raw).strip()))
+    except (TypeError, ValueError):
+        return default
+    value = max(minimum, value)
+    if maximum is not None:
+        value = min(maximum, value)
+    return value
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.environ.get(name)
+    if raw is None or not str(raw).strip():
+        return default
+    try:
+        return float(str(raw).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def _lock_root() -> Path:
+    configured = os.environ.get(LOCK_DIR_ENV)
+    if configured and configured.strip():
+        root = Path(configured.strip()).expanduser()
+        root.mkdir(parents=True, exist_ok=True, mode=0o777)
+        return root
+    uid = getattr(os, "getuid", lambda: 0)()
+    root = Path(tempfile.gettempdir()) / f"xscrape-flaresolverr-{uid}"
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    return root
+
+
+def _open_lock(path: Path) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    handle = os.open(str(path), os.O_CREAT | os.O_RDWR, 0o666)
+    try:
+        os.chmod(path, 0o666)
+    except OSError:
+        pass
+    return handle
+
+
+def _try_flock(handle: int) -> bool:
+    if fcntl is None:  # pragma: no cover - non-Unix fallback
+        return True
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except (BlockingIOError, OSError):
+        return False
+
+
+def _release_lock(handle: Optional[int]) -> None:
+    if handle is None:
+        return
+    try:
+        if fcntl is not None:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+    finally:
+        os.close(handle)
+
+
+def _acquire_lock(path: Path, deadline: float) -> Optional[int]:
+    while True:
+        handle = _open_lock(path)
+        if _try_flock(handle):
+            return handle
+        os.close(handle)
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(0.05)
+
+
+def _try_acquire_lock(path: Path) -> Optional[int]:
+    handle = _open_lock(path)
+    if _try_flock(handle):
+        return handle
+    os.close(handle)
+    return None
+
+
+def _acquire_slot(deadline: float) -> Optional[int]:
+    root = _lock_root()
+    limit = _env_int(MAX_CONCURRENCY_ENV, DEFAULT_MAX_CONCURRENCY, 1, 64)
+    while True:
+        for index in range(limit):
+            handle = _try_acquire_lock(root / f"slot-{index}.lock")
+            if handle is not None:
+                return handle
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(0.05)
+
+
+def _endpoint_key(endpoint: str) -> str:
+    return hashlib.sha1(endpoint.strip().encode("utf-8")).hexdigest()[:16]
+
+
+def _session_key(endpoint: str, session: str) -> str:
+    return hashlib.sha1(session.encode("utf-8")).hexdigest()[:16]
+
+
+def _session_paths(endpoint: str, session: str):
+    directory = _lock_root() / "sessions"
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    stem = f"{_endpoint_key(endpoint)}-{_session_key(endpoint, session)}"
+    return directory / f"{stem}.lock", directory / f"{stem}.json"
+
+
+def _read_state(path: Path) -> Optional[Dict[str, Any]]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _write_state(path: Path, data: Dict[str, Any]) -> None:
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(json.dumps(data, sort_keys=True), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+
+
+def _touch_session(endpoint: str, session: str, state_path: Path) -> None:
+    _write_state(state_path, {
+        "endpoint": endpoint,
+        "session": session,
+        "last_used": time.time(),
+    })
+
+
+def _raw_post(endpoint: str, payload: Dict[str, Any],
+              timeout: float) -> Optional[Dict[str, Any]]:
+    """POST one API call directly (no queue/lock management)."""
+    request = urllib.request.Request(
+        endpoint, data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as exc:
+        try:
+            data = json.loads(exc.read().decode("utf-8", "replace"))
+        except (OSError, ValueError, TypeError):
+            return None
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def cleanup_idle_sessions(endpoint: str,
+                          exclude_session: Optional[str] = None) -> List[str]:
+    """Destroy tracked named sessions idle longer than the TTL.
+
+    The caller is expected to hold a solver slot.  State files are written
+    only for named sessions used through :func:`flaresolverr_post`; unrelated
+    FlareSolverr sessions are never touched.  Returns the destroyed names.
+    """
+    idle = _env_float(SESSION_IDLE_ENV, DEFAULT_SESSION_IDLE_SECONDS)
+    if not endpoint or idle <= 0:
+        return []
+    directory = _lock_root() / "sessions"
+    if not directory.is_dir():
+        return []
+    prefix = _endpoint_key(endpoint)
+    now = time.time()
+    destroyed: List[str] = []
+    for state_path in sorted(directory.glob(f"{prefix}-*.json")):
+        state = _read_state(state_path)
+        if not state:
+            continue
+        session = str(state.get("session") or "").strip()
+        if not session or session == exclude_session:
+            continue
+        if state.get("endpoint") != endpoint:
+            continue
+        try:
+            last_used = float(state.get("last_used") or 0)
+        except (TypeError, ValueError):
+            last_used = 0.0
+        if now - last_used < idle:
+            continue
+        lock_path = state_path.with_suffix(".lock")
+        handle = _try_acquire_lock(lock_path)
+        if handle is None:
+            # Another request is using this session right now.
+            continue
+        try:
+            state = _read_state(state_path)
+            if not state:
+                continue
+            try:
+                last_used = float(state.get("last_used") or 0)
+            except (TypeError, ValueError):
+                last_used = 0.0
+            if time.time() - last_used < idle:
+                continue
+            listed = _raw_post(endpoint, {"cmd": "sessions.list"}, timeout=5)
+            if isinstance(listed, dict) and str(
+                    listed.get("status") or "").casefold() == "ok":
+                sessions = listed.get("sessions") or []
+                if session in sessions:
+                    _raw_post(endpoint, {
+                        "cmd": "sessions.destroy",
+                        "session": session,
+                    }, timeout=10)
+                    destroyed.append(session)
+                try:
+                    state_path.unlink()
+                except OSError:
+                    pass
+        finally:
+            _release_lock(handle)
+    return destroyed
+
+
+def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
+                      timeout: float) -> Optional[Dict[str, Any]]:
+    """Send a queued, session-safe FlareSolverr API request.
+
+    At most ``FLARESOLVERR_MAX_CONCURRENCY`` requests (default 1) run at once
+    across processes sharing the lock directory.  Requests wait up to
+    ``FLARESOLVERR_QUEUE_TIMEOUT_MS`` for a slot.  Named sessions are also
+    locked so two requests never navigate the same browser tab concurrently,
+    and idle tracked sessions are destroyed when later requests run.
+    """
+    if not endpoint or not isinstance(payload, dict):
+        return None
+    endpoint = str(endpoint).strip()
+    if not endpoint:
+        return None
+    cmd = str(payload.get("cmd") or "")
+    session = str(payload.get("session") or "").strip()
+    queue_timeout = _env_int(
+        QUEUE_TIMEOUT_ENV, DEFAULT_QUEUE_TIMEOUT_MS, 0) / 1000.0
+    deadline = time.monotonic() + queue_timeout
+
+    session_handle: Optional[int] = None
+    slot_handle: Optional[int] = None
+    state_path: Optional[Path] = None
+    if session:
+        session_lock, state_path = _session_paths(endpoint, session)
+        session_handle = _acquire_lock(session_lock, deadline)
+        if session_handle is None:
+            return None
+    try:
+        slot_handle = _acquire_slot(deadline)
+        if slot_handle is None:
+            return None
+        try:
+            if cmd in ("request.get", "request.post"):
+                cleanup_idle_sessions(endpoint, exclude_session=session or None)
+            data = _raw_post(endpoint, payload, timeout)
+        finally:
+            _release_lock(slot_handle)
+            slot_handle = None
+
+        if session and state_path is not None:
+            if cmd == "sessions.destroy":
+                try:
+                    state_path.unlink()
+                except OSError:
+                    pass
+            elif cmd == "sessions.create":
+                if isinstance(data, dict) and str(
+                        data.get("status") or "").casefold() == "ok":
+                    _touch_session(endpoint, session, state_path)
+            elif cmd in ("request.get", "request.post"):
+                _touch_session(endpoint, session, state_path)
+        return data
+    finally:
+        _release_lock(slot_handle)
+        _release_lock(session_handle)

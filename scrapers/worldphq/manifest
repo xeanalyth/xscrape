@@ -5,9 +5,9 @@ metadata:
   performer_urls: []
   scene_urls:
   - worldphq.com/?video=
-version: "20261214.031321"
-date: "2026-12-14 03:13:21"
-content_hash: 526dcf9d7d6bd6a0fc7a0d445612986ea71bd0e613a4c520fad5a4d22a3e9da7
+version: "20261218.125056"
+date: "2026-12-18 12:50:56"
+content_hash: eb203148a9bd0f31c842ec74e880dc94ecf0754462db21639dcd8340da3e4e6f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

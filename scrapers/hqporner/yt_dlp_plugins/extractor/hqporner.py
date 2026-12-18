@@ -36,6 +36,23 @@ from yt_dlp.utils import (
     urljoin,
 )
 
+try:
+    from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
+        flaresolverr_post as _flaresolverr_post_shared,
+    )
+except ImportError:  # repo tests load plugins via spec_from_file_location
+    import sys as _sys
+    from pathlib import Path as _Path
+    _shared_plugins = (
+        _Path(__file__).resolve().parents[3]
+        / "hqporner" / "yt_dlp_plugins" / "extractor"
+    )
+    if str(_shared_plugins) not in _sys.path:
+        _sys.path.insert(0, str(_shared_plugins))
+    from _xscrape_flaresolverr import (  # type: ignore[no-redef]
+        flaresolverr_post as _flaresolverr_post_shared,
+    )
+
 __all__ = ["HQPornerIE"]
 
 FLARESOLVERR_URL = (
@@ -141,16 +158,9 @@ def _flaresolverr_page(url, proxy=None):
     solver_proxy = _solver_proxy_config(proxy)
     if solver_proxy:
         payload["proxy"] = solver_proxy
-    request = urllib.request.Request(
-        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"})
-    # FlareSolverr is a local service; do not route it through yt-dlp's proxy.
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(
-                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20) as response:
-            data = json.load(response)
-    except (OSError, ValueError, urllib.error.URLError):
+    data = _flaresolverr_post_shared(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20)
+    if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":
         return None

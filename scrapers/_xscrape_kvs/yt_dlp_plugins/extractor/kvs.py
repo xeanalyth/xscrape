@@ -51,6 +51,24 @@ from yt_dlp.utils import (
     urljoin,
 )
 
+try:
+    from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
+        flaresolverr_post as _flaresolverr_post_shared,
+    )
+except ImportError:  # repo tests load plugins via spec_from_file_location
+    import sys as _sys
+    from pathlib import Path as _Path
+    _shared_plugins = (
+        _Path(__file__).resolve().parents[3]
+        / "hqporner" / "yt_dlp_plugins" / "extractor"
+    )
+    if str(_shared_plugins) not in _sys.path:
+        _sys.path.insert(0, str(_shared_plugins))
+    from _xscrape_flaresolverr import (  # type: ignore[no-redef]
+        flaresolverr_post as _flaresolverr_post_shared,
+    )
+
+
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
@@ -617,15 +635,9 @@ def _solver_page(url, proxy=None):
             block["username"] = urllib.parse.unquote(parts.username)
             block["password"] = urllib.parse.unquote(parts.password or "")
         payload["proxy"] = block
-    request = urllib.request.Request(
-        FLARESOLVERR_URL, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"})
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(
-                request, timeout=FLARESOLVERR_TIMEOUT / 1000 + 10) as response:
-            data = json.load(response)
-    except (OSError, ValueError, urllib.error.URLError):
+    data = _flaresolverr_post_shared(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10)
+    if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":
         return None
