@@ -1,0 +1,82 @@
+name: "XS: PornoReino"
+
+# PornoReino is a KVS site served on en./www./pt. subdomains. Scene pages use
+# /videos/<slug> (or /embed/<id>) and /search-porn/<query>. Performer pages
+# live at /pornstar/<slug>; flashvars carries the tags plus JSON-LD carries the
+# cast, studio, duration and upload date.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornoreino.com/videos/
+      - pornoreino.com/embed/
+    script:
+      - python3
+      - pornoreino_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - pornoreino
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - pornoreino_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - pornoreino
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornoreino_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - pornoreino
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornoreino_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - pornoreino
+
+performerByURL:
+  - action: script
+    url:
+      - pornoreino.com/pornstar/
+    script:
+      - python3
+      - pornoreino_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - pornoreino
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornoreino_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - pornoreino
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornoreino_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - pornoreino

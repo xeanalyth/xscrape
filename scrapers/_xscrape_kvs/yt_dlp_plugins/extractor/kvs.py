@@ -74,7 +74,7 @@ __all__ = [
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
     "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
-    "PornBimboIE", "Love4PornIE", "CrazyPornIE",
+    "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -256,6 +256,33 @@ def _parse_duration(value):
         total = sum(float(amount) * units[unit.lower()] for amount, unit in parts)
         return int(total) or None
     return None
+
+
+def _ld_video_object(webpage):
+    """Return the first VideoObject anywhere in the page's JSON-LD."""
+    for match in re.finditer(
+        r'<script\b[^>]*\btype\s*=\s*'
+        r'(?:["\']application/ld\+json["\']|application/ld\+json)[^>]*>'
+        r"(.*?)</script>",
+        webpage or "",
+        re.S | re.I,
+    ):
+        try:
+            data = json.loads(match.group(1).strip())
+        except (TypeError, ValueError):
+            continue
+        stack = [data]
+        while stack:
+            node = stack.pop(0)
+            if isinstance(node, list):
+                stack.extend(node)
+                continue
+            if not isinstance(node, dict):
+                continue
+            if str(node.get("@type", "")).casefold() == "videoobject":
+                return node
+            stack.extend(node.values())
+    return {}
 
 
 def _upload_date(value):
@@ -1589,6 +1616,64 @@ class PornBimboIE(_KvsTubeIE):
             "params": {"skip_download": True},
         },
     ]
+
+
+class PornoReinoIE(_KvsTubeIE):
+    _SITE = "pornoreino.com"
+    _VALID_URL = (
+        r"https?://(?:(?:en|www|pt)\.)?pornoreino\.com/"
+        r"(?:videos/|embed/)(?P<id>[^/?#]+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://en.pornoreino.com/videos/"
+                "alina-li-monta-una-dura-polla-blanca"
+            ),
+            "info_dict": {
+                "id": "13550",
+                "title": "Alina Li rides a hard white cock",
+                "ext": "mp4",
+                "duration": 318,
+                "upload_date": "20170424",
+                "age_limit": 18,
+                "cast": ["Alina Li", "Erik Everhard"],
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://en.pornoreino.com/embed/25154",
+            "only_matching": True,
+        },
+    ]
+
+    def _extract_flashvars_info(self, url, url_id, webpage, flashvars):
+        info = super()._extract_flashvars_info(
+            url, url_id, webpage, flashvars)
+        video = _ld_video_object(webpage)
+        actors = video.get("actor") or []
+        if isinstance(actors, dict):
+            actors = [actors]
+        cast = []
+        for actor in actors:
+            if not isinstance(actor, dict):
+                continue
+            name = _clean_text(actor.get("name"))
+            if name:
+                cast.append(name)
+        if cast and not info.get("cast"):
+            info["cast"] = cast
+        description = re.search(
+            r'<div class="description">\s*(.*?)\s*</div>',
+            webpage,
+            re.S | re.I,
+        )
+        if description:
+            text = _clean_text(re.sub(
+                r"<[^>]+>", " ", description.group(1)))
+            if text:
+                info["description"] = text
+        return info
 
 
 class XGroovyIE(_KvsTubeIE):

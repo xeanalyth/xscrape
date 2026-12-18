@@ -88,6 +88,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Pornicom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornicom.com (KVS flashvars). |
 | PornoLab | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ? | — | Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration). |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
+| PornoReino | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
 | PornTrex | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for porntrex.com (KVS flashvars). |
 | PornTry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |

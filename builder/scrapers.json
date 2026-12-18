@@ -3808,6 +3808,50 @@
     "disabled": false
   },
   {
+    "name": "PornoReino",
+    "id": "pornoreino",
+    "filename": "pornoreino/pornoreino.yml",
+    "sites": [
+      "pornoreino.com/videos/",
+      "pornoreino.com/embed/",
+      "pornoreino.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:01.000Z",
+    "notes": "Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts).",
+    "disabled": false
+  },
+  {
     "name": "PornSlash",
     "id": "pornslash",
     "filename": "pornslash/pornslash.yml",
