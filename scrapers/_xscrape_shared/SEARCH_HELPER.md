@@ -21,8 +21,9 @@ sceneByName:
 ```
 
 It runs the child unchanged and, for `sceneByName` only, removes `image` and
-`images` fields from the JSON result. YAML-based search scrapers simply omit
-their `Image` field instead.
+`images` fields from the JSON result. The operation is read from the argument
+following `--stash`, so trailing options such as `--site <key>` do not hide it.
+YAML-based search scrapers simply omit their `Image` field instead.
 
 The helper ships in the `_xscrape_shared` package, which every xscrape package
 requires through `resolve_requires()`. It is installed at

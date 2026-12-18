@@ -77,6 +77,8 @@ All settings are environment variables; no `config.ini` is needed.
 
 - `KVS_PROXY` overrides the standard `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY`
   variables (upper or lower case) for every KVS site.
+- If a configured proxy is rejected or serves a Cloudflare challenge, the
+  request is retried directly before falling back to FlareSolverr.
 - `NO_PROXY` is honoured, and localhost, `127.0.0.1`, `::1`, `10.10.0.0/16`,
   `flaresolverr` and `jellyfin` always bypass the proxy.
 - `--proxy` overrides the environment for one run.

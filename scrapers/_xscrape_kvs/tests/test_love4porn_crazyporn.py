@@ -142,6 +142,55 @@ def test_non_solver_site_falls_back_to_the_solver(monkeypatch):
     assert calls == [url]
 
 
+def test_proxy_challenge_retries_directly(monkeypatch):
+    monkeypatch.setattr(kvs, "_proxy", lambda: "http://proxy:3128")
+    calls = []
+
+    def fake_plain(url, proxy):
+        calls.append(proxy)
+        if proxy:
+            raise kvs.ScraperError("HTTP 403 for url", status=403)
+        return "<html><body>direct ok</body></html>"
+
+    monkeypatch.setattr(kvs, "_plain_text", fake_plain)
+
+    url = "https://www.inxxx.com/v/example.xxx-video"
+    assert kvs.http_text(url) == "<html><body>direct ok</body></html>"
+    assert calls == ["http://proxy:3128", None]
+
+
+def test_proxy_challenge_page_retries_directly(monkeypatch):
+    monkeypatch.setattr(kvs, "_proxy", lambda: "http://proxy:3128")
+    calls = []
+
+    def fake_plain(url, proxy):
+        calls.append(proxy)
+        if proxy:
+            return "<title>Just a moment...</title>"
+        return "<title>Scene</title>"
+
+    monkeypatch.setattr(kvs, "_plain_text", fake_plain)
+
+    url = "https://www.inxxx.com/v/example.xxx-video"
+    assert kvs.http_text(url) == "<title>Scene</title>"
+    assert calls == ["http://proxy:3128", None]
+
+
+def test_good_proxy_response_does_not_retry_directly(monkeypatch):
+    monkeypatch.setattr(kvs, "_proxy", lambda: "http://proxy:3128")
+    calls = []
+
+    def fake_plain(url, proxy):
+        calls.append(proxy)
+        return "<title>Scene</title>"
+
+    monkeypatch.setattr(kvs, "_plain_text", fake_plain)
+
+    url = "https://www.porntrex.com/video/1/x"
+    assert kvs.http_text(url) == "<title>Scene</title>"
+    assert calls == ["http://proxy:3128"]
+
+
 def test_blocked_error_when_the_solver_fails(monkeypatch):
     monkeypatch.setattr(kvs, "solver_text", lambda url, proxy=None: None)
 

@@ -42,13 +42,21 @@ def strip_images(value):
     return value
 
 
+def stash_operation(args):
+    """Return the operation following ``--stash``, ignoring trailing options."""
+    for index, arg in enumerate(args[:-1]):
+        if arg == "--stash":
+            return args[index + 1]
+    return None
+
+
 def main() -> int:
     args = sys.argv[1:]
     if not args:
         print("usage: search_images_scraper.py <command> [args...]",
               file=sys.stderr)
         return 2
-    action = args[-1]
+    action = stash_operation(args)
     payload = sys.stdin.buffer.read()
     try:
         proc = subprocess.run(

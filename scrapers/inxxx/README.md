@@ -17,8 +17,9 @@ Scene URLs use `/v/<slug>.xxx-video` or `/embed/<id>`. Models live at
 ## Settings
 
 Requests honour `KVS_PROXY`, then `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` (upper
-or lower case), with `NO_PROXY` honoured. Pass `--proxy` to override for one
-run.
+or lower case), with `NO_PROXY` honoured. When a proxied request is rejected or
+answers a Cloudflare challenge, the request is retried directly before turning
+to FlareSolverr. Pass `--proxy` to override for one run.
 
 ## Tests
 

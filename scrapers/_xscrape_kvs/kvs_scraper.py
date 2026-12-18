@@ -659,13 +659,12 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
             "Accept-Language": "en-US,en;q=0.9",
         },
     )
-    if proxy:
-        opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({"http": proxy, "https": proxy})
-        )
-        open_request = opener.open
-    else:
-        open_request = urllib.request.urlopen
+    # ProxyHandler({}) disables urllib's implicit environment proxy. The
+    # caller has already resolved KVS_PROXY / HTTPS_PROXY / NO_PROXY, so None
+    # here means a genuinely direct request.
+    proxies = {"http": proxy, "https": proxy} if proxy else {}
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+    open_request = opener.open
 
     try:
         with open_request(request, timeout=TIMEOUT) as response:
@@ -777,14 +776,22 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
             f"Request failed for {url}; Cloudflare did not clear and "
             "FlareSolverr is unavailable")
 
-    body = None
-    try:
-        body = _plain_text(url, route)
-    except ScraperError as exc:
-        if exc.status not in CHALLENGE_STATUSES:
-            raise
-    if body is not None and not _challenge_text(body):
-        return body
+    # A configured proxy egress can itself be rejected by Cloudflare while the
+    # target answers direct requests. Try the configured route first, then
+    # repeat without it when the proxy fails or returns a challenge.
+    attempts: List[Optional[str]] = [route, None] if route else [None]
+    for attempt_proxy in attempts:
+        body = None
+        try:
+            body = _plain_text(url, attempt_proxy)
+        except ScraperError as exc:
+            if attempt_proxy is not None:
+                continue
+            if exc.status not in CHALLENGE_STATUSES:
+                raise
+        if body is not None and not _challenge_text(body):
+            return body
+        # A challenge or proxy failure on one route falls through to the next.
 
     solved = solver_text(url, route)
     if solved is not None and not _challenge_text(solved):
@@ -845,12 +852,9 @@ def _urllib_bytes(url: str, proxy: Optional[str]) -> bytes:
         "User-Agent": USER_AGENT,
         "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
     })
-    if proxy:
-        opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
-        open_request = opener.open
-    else:
-        open_request = urllib.request.urlopen
+    proxies = {"http": proxy, "https": proxy} if proxy else {}
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+    open_request = opener.open
     try:
         with open_request(request, timeout=TIMEOUT) as response:
             return response.read()
