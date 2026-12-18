@@ -5357,6 +5357,48 @@
     "disabled": false
   },
   {
+    "name": "UkDevilz",
+    "id": "ukdevilz",
+    "filename": "ukdevilz/ukdevilz.yml",
+    "sites": [
+      "ukdevilz.com/watch/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T14:56:03.000Z",
+    "notes": "Scene metadata for ukdevilz.com (title, artwork, date, duration, tags, direct MP4).",
+    "disabled": false
+  },
+  {
     "name": "VidZX",
     "id": "vidzx",
     "filename": "vidzx/vidzx.yml",

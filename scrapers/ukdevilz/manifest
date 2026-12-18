@@ -1,0 +1,17 @@
+id: ukdevilz
+name: "XS: UkDevilz"
+metadata:
+  description: Scene metadata for ukdevilz.com (title, artwork, date, duration, tags, direct MP4).
+  scene_urls:
+  - ukdevilz.com/watch/
+version: "20261218.145603"
+date: "2026-12-18 14:56:03"
+content_hash: a8caa6d71adbaa262a5b7e418aa4d0fd7b9356467499607f89d6f24331b4de97
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- ukdevilz.yml
+- ukdevilz_scraper.py
