@@ -1,0 +1,16 @@
+id: eros
+name: "XS: eros.ws"
+metadata:
+  description: Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores.
+  performer_urls:
+  - eros.ws/model/
+  scene_urls:
+  - eros.ws/
+version: "20261219.000001"
+date: "2026-12-19 00:00:01"
+content_hash: 73fd1c9f4c7763be66144556924a9de166a4193d33d23d14b62ccafc87be60da
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- eros.yml
+- eros_scraper.py

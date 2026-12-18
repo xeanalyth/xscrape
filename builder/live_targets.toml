@@ -445,6 +445,15 @@ performer_url = "https://www.peekvids.com/pornstar/Angela-White"
 performer_name = "Angela White"
 search_query = "xxxteenworld - free teen porn video 28"
 
+[packages.eros]
+scene_url = "https://eros.ws/morning-lust-francheska/2022-12-18/"
+performer_url = "https://eros.ws/model/francheska/"
+performer_name = "Francheska"
+search_query = "Morning Lust - Francheska"
+# eros.ws catalogues previews and links full videos to paid external stores;
+# the package is metadata-only.
+skip_ytdlp = true
+
 # Local-only package: Stash script scraper and yt-dlp extractor, not in the
 # published release set.
 [packages.iporntv]

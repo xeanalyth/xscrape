@@ -36,6 +36,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | DrTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for drtuber.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |
 | EastBoys | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for eastboys.com (JSON-LD). |
 | EPORNER | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for eporner.com via the public Eporner API v2. |
+| eros.ws | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores. |
 | FAKings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | — | Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages). |
 | Family Strokes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for familystrokes.com (JSON-LD and site search). |
 | FapHouse | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |

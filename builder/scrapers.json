@@ -1432,6 +1432,49 @@
     "disabled": false
   },
   {
+    "name": "eros.ws",
+    "id": "eros",
+    "filename": "eros/eros.yml",
+    "sites": [
+      "eros.ws/",
+      "eros.ws/model/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:01.000Z",
+    "notes": "Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores.",
+    "disabled": false
+  },
+  {
     "name": "FAKings",
     "id": "fakings",
     "filename": "fakings/fakings.yml",
@@ -3887,7 +3930,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-12T15:41:22.000Z",
+    "lastUpdate": "2026-12-18T13:04:06.000Z",
     "notes": "Scene and performer metadata for punishworld.com (JSON-LD).",
     "disabled": false
   },
