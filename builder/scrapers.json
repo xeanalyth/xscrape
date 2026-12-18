@@ -5259,6 +5259,49 @@
     "disabled": false
   },
   {
+    "name": "Tuboff",
+    "id": "tuboff",
+    "filename": "tuboff/tuboff.yml",
+    "sites": [
+      "tuboff.com/",
+      "tuboff.com/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T15:09:37.000Z",
+    "notes": "Scene and performer metadata for tuboff.com (title, description, artwork, date, duration, cast, tags, studio; pornstar pages). Direct MP4s are handled by yt-dlp's bundled generic extractor.",
+    "disabled": false
+  },
+  {
     "name": "Txxx",
     "id": "txxx",
     "filename": "txxx/txxx.yml",

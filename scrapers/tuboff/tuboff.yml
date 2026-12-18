@@ -1,0 +1,73 @@
+name: "XS: Tuboff"
+
+# Tuboff serves scenes at /<id>/ with schema.org VideoObject metadata and
+# server-rendered Cast, Tags, Added and Video Length rows.  Pornstar pages live
+# at /pornstars/<slug>/ and search cards render on /search/?q=<query>.
+
+sceneByURL:
+  - action: script
+    url:
+      - tuboff.com/
+    script:
+      - python3
+      - tuboff_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - tuboff_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - tuboff_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - tuboff_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - tuboff.com/pornstars/
+    script:
+      - python3
+      - tuboff_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - tuboff_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - tuboff_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.tuboff.com/'

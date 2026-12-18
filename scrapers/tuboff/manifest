@@ -1,0 +1,19 @@
+id: tuboff
+name: "XS: Tuboff"
+metadata:
+  description: Scene and performer metadata for tuboff.com (title, description, artwork, date, duration, cast, tags, studio; pornstar pages). Direct MP4s are handled by yt-dlp's bundled generic extractor.
+  performer_urls:
+  - tuboff.com/pornstars/
+  scene_urls:
+  - tuboff.com/
+version: "20261218.150937"
+date: "2026-12-18 15:09:37"
+content_hash: d243c07e4567d507868987a4572174ab73515889e53a4b88d71bb7af02b46a25
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- tuboff.yml
+- tuboff_scraper.py
