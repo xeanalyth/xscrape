@@ -1,8 +1,9 @@
 """yt-dlp extractor plugin for thumbzilla.com.
 
 Current Thumbzilla watch pages embed a schema.org VideoObject plus a player
-configuration containing signed HLS and MP4 URLs. Older ``/video/<viewkey>/``
-links are also accepted.
+configuration containing signed HLS and MP4 endpoints. Those endpoints return
+JSON lists of the actual media URLs, so the plugin resolves them into formats.
+Older ``/video/<viewkey>/`` links are also accepted.
 """
 
 from __future__ import annotations
@@ -54,18 +55,31 @@ def _clean(value):
 
 
 def _media_definitions(webpage):
-    match = re.search(
-        r'"mediaDefinitions"\s*:\s*(\[.*?\])\s*,\s*"video_unavailable_country"',
-        webpage,
-        re.S,
-    )
-    if not match:
+    marker = re.search(r'"mediaDefinitions"\s*:\s*', webpage)
+    if not marker:
         return []
     try:
-        data = json.loads(match.group(1))
+        data, _ = json.JSONDecoder().raw_decode(webpage, marker.end())
     except ValueError:
-        return []
+        # Older pages terminate the array directly before this key.
+        match = re.search(
+            r'"mediaDefinitions"\s*:\s*(\[.*?\])\s*,\s*'
+            r'"video_unavailable_country"',
+            webpage,
+            re.S,
+        )
+        if not match:
+            return []
+        try:
+            data = json.loads(match.group(1))
+        except ValueError:
+            return []
     return data if isinstance(data, list) else []
+
+
+def _quality_height(value):
+    match = re.match(r"\s*(\d{3,4})", str(value or ""))
+    return int(match.group(1)) if match else None
 
 
 class ThumbzillaIE(InfoExtractor):
@@ -106,7 +120,7 @@ class ThumbzillaIE(InfoExtractor):
             video.get("name")
             or self._og_search_title(webpage, default=None)
             or self._html_extract_title(webpage, default=None)
-             or f"Video {display_id}"
+            or f"Video {display_id}"
         )
 
         formats = []
@@ -130,6 +144,33 @@ class ThumbzillaIE(InfoExtractor):
             fmt.update(extra)
             formats.append(fmt)
 
+        def add_media_item(item, parent_kind, parent_id):
+            if not isinstance(item, dict):
+                return
+            video_url = item.get("videoUrl")
+            if not video_url:
+                return
+            kind = str(item.get("format") or parent_kind or "").casefold()
+            quality = item.get("quality")
+            height = _quality_height(quality) or _quality_height(
+                item.get("height"))
+            format_id = str(quality or "") or parent_id
+            if kind == "hls":
+                add_format(
+                    video_url,
+                    f"hls-{format_id}" if quality else "hls",
+                    ext="mp4",
+                    protocol="m3u8_native",
+                    height=height,
+                )
+            elif kind == "mp4":
+                add_format(
+                    video_url,
+                    f"mp4-{format_id}" if quality else "mp4",
+                    ext="mp4",
+                    height=height,
+                )
+
         for item in _media_definitions(webpage):
             if not isinstance(item, dict):
                 continue
@@ -137,15 +178,37 @@ class ThumbzillaIE(InfoExtractor):
             if not video_url:
                 continue
             kind = str(item.get("format") or "").casefold()
-            if kind == "hls":
-                add_format(
-                    video_url, "hls", ext="mp4", protocol="m3u8_native")
-            elif kind == "mp4":
-                add_format(video_url, "mp4", ext="mp4")
+            # The page's /media/hls/ and /media/mp4/ endpoints return JSON
+            # lists of the real (signed) media URLs rather than media bytes.
+            if re.search(r"/media/(?:hls|mp4)/?\?", video_url):
+                resolved = self._download_json(
+                    urljoin(page_url, video_url),
+                    display_id,
+                    note=f"Downloading {kind or 'media'} formats",
+                    fatal=False,
+                    headers={"Referer": page_url},
+                )
+                if isinstance(resolved, dict):
+                    resolved = resolved.get("data") or resolved.get("formats")
+                if isinstance(resolved, list):
+                    for resolved_item in resolved:
+                        add_media_item(
+                            resolved_item, kind, f"{kind or 'media'}-1")
+                continue
+            add_media_item(item, kind, kind or "media")
 
-        content_url = video.get("contentUrl") or image_obj.get("contentUrl")
+        # VideoObject.contentUrl can still be a direct source on older pages,
+        # but JSON-LD ImageObject.contentUrl is only the poster image.
+        content_url = video.get("contentUrl")
         if content_url:
-            add_format(content_url, "json-ld", ext="mp4", height=720)
+            posters = {
+                video.get("thumbnailUrl"),
+                image_obj.get("thumbnail"),
+                image_obj.get("contentUrl"),
+            }
+            posters.discard(None)
+            if content_url not in posters:
+                add_format(content_url, "json-ld", ext="mp4")
 
         if not formats:
             raise ExtractorError(

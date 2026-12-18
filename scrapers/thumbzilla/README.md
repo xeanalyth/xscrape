@@ -31,8 +31,10 @@ title, date, duration, thumbnail, studio, performers and tags.
 
 ## yt-dlp
 
-The plugin reads the signed 720p JSON-LD URL plus the page's HLS/MP4
-`mediaDefinitions` block.
+The plugin reads the page's HLS/MP4 `mediaDefinitions` block and resolves
+the `/media/hls/` and `/media/mp4/` JSON endpoints into the signed quality
+formats. The JSON-LD `ImageObject`/`VideoObject` image URL is used only as
+the poster, not as a video format.
 
 ```sh
 yt-dlp 'https://www.thumbzilla.com/watch/<id>/'
