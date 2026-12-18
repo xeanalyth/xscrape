@@ -135,13 +135,53 @@ def test_fetch_performer(monkeypatch):
     }
 
 
-def test_scene_by_fragment_uses_search(monkeypatch):
-    monkeypatch.setattr(tubeon, "http_text", lambda url, proxy=None: SEARCH_HTML)
+def test_scene_by_fragment_uses_search_and_hydrates(monkeypatch):
+    def fake_http(url, proxy=None):
+        if "/video/" in url:
+            return VIDEO_HTML
+        return SEARCH_HTML
+
+    monkeypatch.setattr(tubeon, "http_text", fake_http)
     scene = tubeon.stash_action("sceneByFragment", {
         "files": [{"path": "/media/Test Scene.mp4"}],
     })
     assert scene["code"] == "162184"
-    assert scene["title"] == "Test Scene"
+    assert scene["title"] == (
+        "Tattooed brunette fulfills her lesbian urges and enjoys a thick cock")
+    assert [tag["name"] for tag in scene["tags"]] == [
+        "Babe", "Lesbian", "Mature", "Threesome"]
+    assert scene["duration"] == 895
+
+
+def test_scene_by_name_hydrates_leading_cards(monkeypatch):
+    def fake_http(url, proxy=None):
+        if "/video/" in url:
+            return VIDEO_HTML
+        return SEARCH_HTML
+
+    monkeypatch.setattr(tubeon, "http_text", fake_http)
+    scenes = tubeon.stash_action("sceneByName", {"name": "Test Scene"})
+    assert len(scenes) == 1
+    assert scenes[0]["title"] == (
+        "Tattooed brunette fulfills her lesbian urges and enjoys a thick cock")
+    assert scenes[0]["studio"] == {"name": "SmutMerchants.com"}
+    assert [tag["name"] for tag in scenes[0]["tags"]] == [
+        "Babe", "Lesbian", "Mature", "Threesome"]
+    assert scenes[0]["duration"] == 895
+
+
+def test_scene_by_name_falls_back_to_card_when_hydration_fails(monkeypatch):
+    def fake_http(url, proxy=None):
+        if "/video/" in url:
+            raise tubeon.ScraperError("blocked")
+        return SEARCH_HTML
+
+    monkeypatch.setattr(tubeon, "http_text", fake_http)
+    scenes = tubeon.stash_action("sceneByName", {"name": "Test Scene"})
+    assert len(scenes) == 1
+    assert scenes[0]["title"] == "Test Scene"
+    assert scenes[0]["code"] == "162184"
+    assert scenes[0]["duration"] == 895
 
 
 def test_stash_scene_by_url_returns_normalised_tags(monkeypatch):

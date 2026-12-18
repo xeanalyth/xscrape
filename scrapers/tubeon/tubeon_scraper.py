@@ -21,6 +21,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, Iterable, List, Optional
 
 # Local packages sit beside the shared helper tree; import it explicitly.
@@ -49,6 +50,8 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 40
+MAX_SEARCH_HYDRATE = 8
+MAX_SEARCH_WORKERS = 4
 
 VIDEO_PATH_RE = re.compile(
     r"/(?:[a-z]{2}/)?video/(?P<id>\d+)(?:/(?P<slug>[^/?#]+))?/?", re.I)
@@ -426,7 +429,49 @@ def parse_scene_list(markup: str, limit: int = 20) -> List[Dict[str, Any]]:
     return scenes
 
 
-def search_scenes(title: Any, limit: int = 20) -> List[Dict[str, Any]]:
+def hydrate_scenes(scenes: Iterable[Dict[str, Any]],
+                   max_hydrate: int = MAX_SEARCH_HYDRATE
+                   ) -> List[Dict[str, Any]]:
+    """Fetch leading search cards so results carry full scene metadata.
+
+    Tubeon search cards only contain title, thumbnail, duration and URL;
+    tags, studio, date and performers live on the video pages.  Fetching the
+    leading cards keeps ``sceneByName`` previews complete without requesting
+    every page in a long result list.
+    """
+    cards = [dict(card) for card in scenes if isinstance(card, dict)]
+    if not cards:
+        return []
+
+    def hydrate(card: Dict[str, Any]) -> Dict[str, Any]:
+        urls = card.get("urls") or []
+        url = str(urls[0]) if urls else ""
+        if not url:
+            return card
+        try:
+            scene = parse_video(http_text(url), url)
+        except ScraperError:
+            return card
+        for key in ("title", "code", "image", "duration"):
+            if not scene.get(key) and card.get(key):
+                scene[key] = card[key]
+        if not scene.get("urls") and urls:
+            scene["urls"] = urls
+        return scene
+
+    count = min(len(cards), max(1, max_hydrate))
+    head = cards[:count]
+    if count > 1 and MAX_SEARCH_WORKERS > 1:
+        with ThreadPoolExecutor(
+                max_workers=min(MAX_SEARCH_WORKERS, count)) as pool:
+            hydrated = list(pool.map(hydrate, head))
+    else:
+        hydrated = [hydrate(card) for card in head]
+    return hydrated + cards[count:]
+
+
+def search_scenes(title: Any, limit: int = 20,
+                  hydrate: bool = False) -> List[Dict[str, Any]]:
     query = clean_title(title) or _clean_text(title)
     if not query:
         return []
@@ -437,6 +482,8 @@ def search_scenes(title: Any, limit: int = 20) -> List[Dict[str, Any]]:
         # Some queries only match when encoded as path words with hyphens.
         url = f"{BASE}/nl/search/videos/{urllib.parse.quote(query.replace(' ', '-'), safe='')}"
         results = parse_scene_list(http_text(url), limit=limit)
+    if hydrate:
+        results = hydrate_scenes(results)
     return results
 
 
@@ -567,7 +614,20 @@ def scene_for_title(title: Any, limit: int = 20) -> Optional[Dict[str, Any]]:
     query = clean_title(title)
     if not query:
         return None
-    return pick_best(search_scenes(query, limit=limit), query)
+    best = pick_best(search_scenes(query, limit=limit), query)
+    if not best:
+        return None
+    urls = best.get("urls") or []
+    if urls:
+        try:
+            scene = fetch_scene(urls[0])
+        except ScraperError:
+            return best
+        for key in ("title", "code", "image", "duration"):
+            if not scene.get(key) and best.get(key):
+                scene[key] = best[key]
+        return scene
+    return best
 
 
 def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -588,7 +648,9 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
         return fetch_scene(payload.get("url", ""))
     if action == "sceneByName":
-        return search_scenes(payload.get("name", ""), limit=20)
+        return search_scenes(
+            str(payload.get("name") or payload.get("title") or ""),
+            limit=20, hydrate=True)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
     if action == "performerByURL":

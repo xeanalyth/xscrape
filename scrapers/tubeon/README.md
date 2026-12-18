@@ -11,7 +11,9 @@ Stash scene and performer scraper for **tubeon.com**.
   pages still produce English tag names
 - relative publish date (`N days ago` / `N days geleden`) converted to ISO
 - linked performers when the page has `/pornstar/` links
-- title, thumbnail and duration from search cards
+- title, thumbnail and duration from search cards; title searches hydrate the
+  leading cards from their video pages so `sceneByName` and fragment lookups
+  also include tags, studio, date and performers
 - performer name, profile URL and image from `/pornstar/<slug>`
 
 ## URLs
