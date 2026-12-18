@@ -2829,6 +2829,49 @@
     "disabled": false
   },
   {
+    "name": "MegaTube",
+    "id": "megatube",
+    "filename": "megatube/megatube.yml",
+    "sites": [
+      "megatube.xxx/videos/",
+      "megatube.xxx/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:03.000Z",
+    "notes": "Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search).",
+    "disabled": false
+  },
+  {
     "name": "Mofos",
     "id": "mofos",
     "filename": "mofos/mofos.yml",
@@ -3846,7 +3889,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-13T09:03:24.000Z",
+    "lastUpdate": "2026-12-18T13:43:23.000Z",
     "notes": "Scene and performer metadata for pornzog.com (HTML pages and partner players).",
     "disabled": false
   },
