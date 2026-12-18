@@ -3,8 +3,16 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-19
+
+- **NEW SCRAPER: eros.ws.** Adds a Stash package for eros.ws covering `sceneByURL` (`/<slug>/<YYYY-MM-DD>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/model/<slug>/`), `performerByName` and `performerByFragment`. Scene pages supply the title, description, date, duration, studio, performers, tags and thumbnail from schema.org `VideoObject` JSON-LD and the rendered page; model pages supply the name and URL; site search feeds title and performer lookups. eros.ws is a metadata catalogue whose full videos are paid or membership-gated on external stores, so the package is metadata-only.
+
 ## 2026-12-18
 
+- **UPDATED SCRAPER: Punishworld.** Scene descriptions that use the
+  "The wait is over:" SEO template now have the template phrase and the
+  trailing "hosted by punishworld.com" plug removed, like the other generated
+  description templates.
 - **FlareSolverr request queue and idle-session cleanup.** Serialises
   FlareSolverr API requests across xscrape script scrapers, yt-dlp extractor
   plugins and orchestration search hints through shared lock slots, with a

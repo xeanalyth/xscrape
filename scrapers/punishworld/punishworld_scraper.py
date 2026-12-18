@@ -81,11 +81,12 @@ EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:]+|[\s\-–—_|:]+$")
 # "This one's hot: <title> – <tags> – click punishworld.com."  Strip the
 # template phrase and the trailing site plug, keep the descriptive middle.
 DESCRIPTION_PREFIX_RE = re.compile(
-    r"^(?:this\s+one[’']?s\s+hot|lust\s+unleashed|private\s+tape|hot\s+scene)"
+    r"^(?:this\s+one[’']?s\s+hot|lust\s+unleashed|private\s+tape|hot\s+scene"
+    r"|the\s+wait\s+is\s+over)"
     r"\s*:\s*", re.IGNORECASE)
 DESCRIPTION_SUFFIX_RE = re.compile(
-    r"\s*(?:[–—-]\s*)?(?:on|click|now\s+at|at)\s+punishworld\.com\.?\s*$",
-    re.IGNORECASE)
+    r"\s*(?:[–—-]\s*)?(?:on|click|now\s+at|at|hosted\s+by)\s+"
+    r"punishworld\.com\.?\s*$", re.IGNORECASE)
 
 
 class ScraperError(RuntimeError):

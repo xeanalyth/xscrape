@@ -83,6 +83,13 @@ def test_clean_description_strips_site_template():
         "Private tape: Spanking Whipping. Uncensored Spanking, Whipping, "
         "punishment. On punishworld.com."
     ) == "Spanking Whipping. Uncensored Spanking, Whipping, punishment."
+    assert pw.clean_description(
+        "The wait is over: Extreme Orgasm for Y. Teen Mad Rough anal Orgasm "
+        "Threesome Blowjob Facial – tags: Brutal, Anal, Facial – hosted by "
+        "punishworld.com."
+    ) == (
+        "Extreme Orgasm for Y. Teen Mad Rough anal Orgasm Threesome Blowjob "
+        "Facial – tags: Brutal, Anal, Facial")
 
 
 def test_pick_best_prefers_exact_title():
