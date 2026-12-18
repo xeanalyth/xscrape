@@ -1,10 +1,11 @@
 # RAT.XXX (KVS)
 
 Stash script scraper for rat.xxx. Scene and performer metadata come from the
-page's KVS `flashvars` block and server-rendered markup. The parser, HTTP and
-proxy handling and the Stash fragment wiring live in the shared
-[`_xscrape_kvs`](../_xscrape_kvs) runtime; this package owns the site YAML,
-manifest and entry point.
+page's KVS `flashvars` block and server-rendered markup, including the
+description when present and the scene's channel/author as the studio. The
+parser, HTTP and proxy handling and the Stash fragment wiring live in the
+shared [`_xscrape_kvs`](../_xscrape_kvs) runtime; this package owns the site
+YAML, manifest and entry point.
 
 ## Actions
 

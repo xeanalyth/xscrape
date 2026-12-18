@@ -2027,6 +2027,36 @@ def _bdsmhole_tags(html_text: str, base: str) -> List[str]:
 
 
 def _studio(site: str, html_text: str, base: str) -> Optional[Dict[str, str]]:
+    if site == "ratxxx":
+        for data in _json_ld_objects(html_text, "VideoObject"):
+            author = data.get("author")
+            if isinstance(author, list):
+                author = author[0] if author else None
+            if not isinstance(author, dict):
+                continue
+            name = _clean_text(author.get("name"))
+            if not name:
+                continue
+            studio = {"name": name}
+            url = _absolute_url(base, author.get("url"))
+            if url:
+                studio["url"] = url
+            return studio
+
+        match = re.search(
+            r'<a\b([^>]*class="[^"]*\bitem-link\b[^"]*colored[^"]*"[^>]*)>',
+            html_text,
+            re.I,
+        )
+        if match:
+            href = _attr(match.group(0), "href")
+            if href and "/sites/" in href:
+                url = _absolute_url(base, href)
+                name = _clean_text(_attr(match.group(0), "title"))
+                if url and name:
+                    return {"name": name, "url": url}
+        return None
+
     if site == "xozilla":
         match = re.search(
             r"Sponsored by:\s*<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I)
@@ -2133,6 +2163,11 @@ def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Opti
         description = _clean_details(_match(
             html_text,
             r'<div class="holder_desc">\s*<p>(.*?)</p>',
+        ))
+    elif site == "ratxxx" and not description:
+        description = _clean_details(_match(
+            html_text,
+            r'<p[^>]*class="[^"]*\bdescription\b[^"]*"[^>]*>(.*?)</p>',
         ))
     return description
 

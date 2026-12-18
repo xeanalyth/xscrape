@@ -24,6 +24,12 @@ def test_parse_scene():
         "This recording of Indian couple fucking spreads online")
     assert scene["date"] == "2026-09-01"
     assert scene["duration"] == 296
+    assert scene["details"].startswith(
+        "Caught footage goes viral as we see a leggy Indian GF")
+    assert scene["studio"] == {
+        "name": "FilmyFantasy",
+        "url": "https://www.rat.xxx/sites/filmyfantasy/",
+    }
     assert [t["name"] for t in scene["tags"]] == [
         "Blowjob", "Hardcore", "Indian", "Small Tits"]
 
