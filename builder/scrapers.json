@@ -87,6 +87,49 @@
     "disabled": false
   },
   {
+    "name": "21Sextury",
+    "id": "21sextury",
+    "filename": "21sextury/21sextury.yml",
+    "sites": [
+      "21sextury.com/en/video/",
+      "21sextury.com/en/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T14:47:05.000Z",
+    "notes": "Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs).",
+    "disabled": false
+  },
+  {
     "name": "3Movs",
     "id": "3movs",
     "filename": "3movs/3movs.yml",

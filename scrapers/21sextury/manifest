@@ -1,0 +1,16 @@
+id: 21sextury
+name: "XS: 21Sextury"
+metadata:
+  description: Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs).
+  performer_urls:
+  - 21sextury.com/en/pornstar/
+  scene_urls:
+  - 21sextury.com/en/video/
+version: "20261218.144705"
+date: "2026-12-18 14:47:05"
+content_hash: 0dda7cc309a00d656cad78036c2f7a58ab6c4aeff4cb3a8d0195238f3197a579
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- 21sextury.yml
+- 21sextury_scraper.py
