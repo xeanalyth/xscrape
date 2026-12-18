@@ -2018,6 +2018,53 @@
     "disabled": false
   },
   {
+    "name": "HDZog",
+    "id": "hdzog",
+    "filename": "hdzog/hdzog.yml",
+    "sites": [
+      "hdzog.com/videos/",
+      "hdzog.com/embed/",
+      "hdzog.tube/videos/",
+      "hdzog.tube/embed/",
+      "hdzog.com/models/",
+      "hdzog.tube/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:03.000Z",
+    "notes": "Scene and performer metadata for hdzog.com and hdzog.tube (JSON API based).",
+    "disabled": false
+  },
+  {
     "name": "Hot Guys Fuck",
     "id": "hotguysfuck",
     "filename": "hotguysfuck/hotguysfuck.yml",
@@ -2231,7 +2278,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-12T15:41:22.000Z",
+    "lastUpdate": "2026-12-18T13:17:46.000Z",
     "notes": "Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },

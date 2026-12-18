@@ -1,0 +1,23 @@
+id: hdzog
+name: "XS: HDZog"
+metadata:
+  description: Scene and performer metadata for hdzog.com and hdzog.tube (JSON API based).
+  performer_urls:
+  - hdzog.com/models/
+  - hdzog.tube/models/
+  scene_urls:
+  - hdzog.com/videos/
+  - hdzog.com/embed/
+  - hdzog.tube/videos/
+  - hdzog.tube/embed/
+version: "20261219.000003"
+date: "2026-12-19 00:00:03"
+content_hash: 78f662d89c512567d2e87e8c9f00c9ad6f2ad9c2397b10874f8f02a1127c8027
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hdzog.yml
+- hdzog_scraper.py

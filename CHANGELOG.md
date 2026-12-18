@@ -5,6 +5,8 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-19
 
+- **NEW SCRAPER: HDZog.** Adds a Stash package for hdzog.com and hdzog.tube covering `sceneByURL` (`/videos/<id>/<slug>/` and `/embed/<id>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/models/<slug>/`), `performerByName` and `performerByFragment`. Pages are populated from the KVS JSON API, which supplies the title, description, date, duration, thumbnail, channel studio, performers, categories/tags and model details. yt-dlp's bundled `TxxxIE` extractor covers the media hosts, so no site-specific plugin is shipped.
+- **UPDATED SCRAPER: Txxx.** The yt-dlp `TxxxIE` plugin now also matches `hdzog.com` and `hdzog.tube`, so installing the xscrape plugin tree no longer shadows yt-dlp's bundled extractor coverage for HDZog.
 - **UPDATED SCRAPER: IcePorn.** Scene studio now comes from the page's external `Website:` link when present, then the channel, and otherwise defaults to IcePorn itself instead of using the uploader/submitter as the studio.
 - **NEW SCRAPER: eros.ws.** Adds a Stash package for eros.ws covering `sceneByURL` (`/<slug>/<YYYY-MM-DD>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/model/<slug>/`), `performerByName` and `performerByFragment`. Scene pages supply the title, description, date, duration, studio, performers, tags and thumbnail from schema.org `VideoObject` JSON-LD and the rendered page; model pages supply the name and URL; site search feeds title and performer lookups. eros.ws is a metadata catalogue whose full videos are paid or membership-gated on external stores, so the package is metadata-only.
 

@@ -1,0 +1,70 @@
+name: "XS: HDZog"
+
+# Stash script scraper. The Python script does exact-title matching and can
+# batch scrape from the CLI. Keep hdzog_scraper.py next to this file, or
+# make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - hdzog.com/videos/
+      - hdzog.com/embed/
+      - hdzog.tube/videos/
+      - hdzog.tube/embed/
+    script:
+      - python3
+      - hdzog_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - hdzog_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hdzog_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hdzog_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - hdzog.com/models/
+      - hdzog.tube/models/
+    script:
+      - python3
+      - hdzog_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - hdzog_scraper.py
+    - --stash
+    - performerByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - hdzog_scraper.py
+    - --stash
+    - performerByName
