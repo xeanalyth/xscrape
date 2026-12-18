@@ -53,9 +53,9 @@ from yt_dlp.utils import (
 
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
-    "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "BDSMholeIE",
-    "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE", "PornBimboIE",
-    "Love4PornIE", "CrazyPornIE",
+    "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
+    "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
+    "PornBimboIE", "Love4PornIE", "CrazyPornIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -715,6 +715,11 @@ class _KvsTubeIE(InfoExtractor):
     def _extract_flashvars_info(self, url, url_id, webpage, flashvars):
         video_id = str(flashvars.get("video_id") or url_id)
         webpage_url = _canonical_url(webpage, url)
+        if self._SITE == "xxxi.porn":
+            og_url = self._og_search_property(
+                "url", webpage, default=None)
+            if og_url:
+                webpage_url = _absolute_url(webpage_url, og_url)
 
         title = _clean_text(flashvars.get("video_title"))
         if not title:
@@ -815,6 +820,9 @@ class _KvsTubeIE(InfoExtractor):
             description = None
         if description and self._SITE == "sleazyneasy.com" and re.match(
                 r"(?i)^watch\s.+?\s+porn movie at sleazyneasy", description):
+            description = None
+        if description and self._SITE == "xxxi.porn" and re.match(
+                r"(?i)^porn video:\s", description):
             description = None
 
         categories = _split_list(
@@ -1417,6 +1425,29 @@ class TrahKinoIE(_KvsTubeIE):
                 "ext": "mp4",
                 "duration": 2159,
                 "upload_date": "20260702",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+
+
+class XxxiIE(_KvsTubeIE):
+    _SITE = "xxxi.porn"
+    _VALID_URL = (
+        r"https?://(?:[a-z0-9-]+\.)*xxxi\.porn/"
+        r"(?:video|embed)/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": "https://xxxi.porn/video/216141",
+            "info_dict": {
+                "id": "216141",
+                "title": "The End of Anal Events",
+                "ext": "mp4",
+                "duration": 1941,
+                "upload_date": "20261120",
                 "age_limit": 18,
             },
             "params": {"skip_download": True},

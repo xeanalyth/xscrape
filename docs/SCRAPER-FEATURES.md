@@ -128,6 +128,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | xRedWap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN). |
 | XVideos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based). |
 | XXXBunker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index). |
+| XXXi.PORN | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for xxxi.porn (KVS flashvars, categories, tags and model pages). |
 | YouJizz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | — | Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs. |
 | YouPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | — | Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region. |
 | YouSexMe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for yousex.me (Article JSON-LD and page metadata). |

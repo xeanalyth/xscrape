@@ -1,0 +1,81 @@
+name: "XS: XXXi.PORN"
+
+# XXXi.PORN runs KVS flashvars on /video/<id> and /embed/<id>, models on
+# /model/<slug> and search results on /search/<query>/. Language subdomains
+# such as zh.xxxi.porn share the same layout.
+
+sceneByURL:
+  - action: script
+    url:
+      - xxxi.porn/video/
+      - xxxi.porn/embed/
+    script:
+      - python3
+      - xxxi_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - xxxi
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - xxxi_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - xxxi
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xxxi_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - xxxi
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xxxi_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - xxxi
+
+performerByURL:
+  - action: script
+    url:
+      - xxxi.porn/model/
+    script:
+      - python3
+      - xxxi_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - xxxi
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xxxi_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - xxxi
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xxxi_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - xxxi

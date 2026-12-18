@@ -5695,6 +5695,50 @@
     "disabled": false
   },
   {
+    "name": "XXXi.PORN",
+    "id": "xxxi",
+    "filename": "xxxi/xxxi.yml",
+    "sites": [
+      "xxxi.porn/video/",
+      "xxxi.porn/embed/",
+      "xxxi.porn/model/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T06:42:07.000Z",
+    "notes": "Scene and performer metadata for xxxi.porn (KVS flashvars, categories, tags and model pages).",
+    "disabled": false
+  },
+  {
     "name": "YouJizz",
     "id": "youjizz",
     "filename": "youjizz/youjizz.yml",

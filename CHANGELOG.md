@@ -3,6 +3,19 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-18
+
+- **NEW SCRAPER: XXXi.PORN.** Adds a Stash package for xxxi.porn (KVS
+  flashvars) covering `sceneByURL`, `sceneByName`, `sceneByFragment`,
+  `sceneByQueryFragment`, `performerByURL`, `performerByName` and
+  `performerByFragment`. Scene pages supply the title, date, duration, poster,
+  linked models, categories and tags; model pages supply the avatar and listed
+  facts; search results supply the title, link, thumbnail and duration. The
+  yt-dlp family extractor gains a matching `XxxiIE` for `video` and `embed`
+  URLs. Language subdomains such as `zh.xxxi.porn` share the same layout and
+  are routed to the package, and scraped URLs stay on the site's own domain
+  instead of the alias shown in its canonical link.
+
 ## 2026-12-17
 
 - **UPDATED SCRAPER: XNXX.** `sceneByName` (scrape by title/search) now

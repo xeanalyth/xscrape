@@ -271,6 +271,21 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://trahkino.cc/search/{query}/",
         "performer_index": "https://trahkino.cc/models/",
     },
+    "xxxi": {
+        "name": "XXXi.PORN",
+        "base": "https://xxxi.porn",
+        "scene_url": re.compile(
+            r"^https?://(?:[a-z0-9-]+\.)*xxxi\.porn/(?:video|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:[a-z0-9-]+\.)*xxxi\.porn/model/(?P<slug>[^/?#]+)/?",
+            re.I,
+        ),
+        "model_path": "/model/{slug}",
+        "search_url": "https://xxxi.porn/search/{query}/",
+        "performer_index": "https://xxxi.porn/porn-models",
+    },
     "bdsmhole": {
         "name": "BDSMhole",
         "base": "https://www.bdsmhole.com",
@@ -419,6 +434,7 @@ HOSTS = {
     "hdtube.porn": "hdtube",
     "trahkino.cc": "trahkino",
     "trahkino.net": "trahkino",
+    "xxxi.porn": "xxxi",
     "bdsmhole.com": "bdsmhole",
     "porngem.com": "porngem",
     "analdin.xxx": "analdin",
@@ -1064,6 +1080,28 @@ def _canonical_url(html_text: str, fallback: str) -> str:
     return fallback
 
 
+def _xxxi_canonical_url(
+        html_text: str, fallback: str, canonical: str) -> str:
+    """Keep XXXi.PORN URLs on the site's own domain.
+
+    The site aliases rusoska.com as its canonical host while OG metadata and
+    the requested URL stay on xxxi.porn (or a language subdomain).  Prefer the
+    first candidate on an xxxi.porn host so Stash stores and matches the URL
+    the user actually has.
+    """
+    candidates = [canonical, _og(html_text, "og:url"), fallback]
+    for candidate in candidates:
+        if not candidate:
+            continue
+        absolute = _absolute_url(fallback, candidate)
+        if not absolute:
+            continue
+        host = (urllib.parse.urlsplit(absolute).hostname or "").casefold()
+        if host == "xxxi.porn" or host.endswith(".xxxi.porn"):
+            return absolute
+    return canonical
+
+
 def _document_title(html_text: str) -> Optional[str]:
     return _clean_text(_match(html_text, r"(?is)<title\b[^>]*>(.*?)</title>"))
 
@@ -1089,6 +1127,7 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "pornbimbo": r"\s*\|\s*PornBimbo.*$",
         "love4porn": r"\s*[-|]\s*Love\s*4\s*Porn.*$",
         "crazyporn": r"\s*[-|/]\s*CrazyPorn.*$",
+        "xxxi": r"\s*-\s*XXXi\.PORN(?: Video)?\s*$",
     }
     pattern = patterns.get(site)
     if pattern:
@@ -1673,6 +1712,26 @@ def _pornbimbo_models(html_text: str, base: str) -> List[Dict[str, str]]:
     return _anchors(block or "", "/models/", base)
 
 
+def _xxxi_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    """Read linked models from the scene's info-content row."""
+    models: List[Dict[str, str]] = []
+    for match in re.finditer(
+            r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+        attrs, inner = match.groups()
+        if not re.search(r'class="[^"]*\blink\b', attrs, re.I):
+            continue
+        href = _attr(match.group(0), "href")
+        if not href or "/model/" not in href:
+            continue
+        name_block = _match(
+            inner, r'<span class="name">(.*?)</span>')
+        name = _clean_text(name_block)
+        url = _absolute_url(base, href)
+        if name and url:
+            models.append({"name": name, "url": url})
+    return models
+
+
 def _scene_duration(site: str, html_text: str) -> Optional[int]:
     value = _meta(html_text, "video:duration")
     if value:
@@ -2022,6 +2081,9 @@ def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Opti
     if site == "trahkino" and description and re.match(
             r"(?i)^watch online porn video\s", description):
         description = None
+    if site == "xxxi" and description and re.match(
+            r"(?i)^porn video:\s", description):
+        description = None
     if site == "gayxnow" and description and re.match(
             r"(?i)^watch\s.+?\s+in free hd gay porn streaming on gayxnow",
             description):
@@ -2051,6 +2113,8 @@ def parse_scene(
     base = cfg["base"]
     flashvars = _find_flashvars(html_text) or {}
     canonical = _canonical_url(html_text, url)
+    if site == "xxxi":
+        canonical = _xxxi_canonical_url(html_text, url, canonical)
 
     title = _clean_text(flashvars.get("video_title"))
     if not title:
@@ -2109,6 +2173,10 @@ def parse_scene(
     elif site == "hdtube":
         models = _hdtube_models(html_text, canonical)
         categories = _hdtube_categories(html_text, canonical)
+        tags = []
+    elif site == "xxxi":
+        models = _xxxi_models(html_text, canonical)
+        categories = []
         tags = []
     elif site == "xgroovy":
         models = []
@@ -2586,6 +2654,43 @@ def _parse_ratxxx_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     return scenes
 
 
+def _parse_xxxi_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    scenes: List[Dict[str, Any]] = []
+    for chunk in re.split(r'(?=<div class="item\b)', html_text):
+        if 'class="item' not in chunk:
+            continue
+        href = _match(
+            chunk,
+            r'href="(https?://(?:[a-z0-9-]+\.)?xxxi\.porn/video/\d+[^"]*)"',
+        )
+        if not href:
+            continue
+        title = _clean_text(_match(
+            chunk, r'<strong class="title">(.*?)</strong>'))
+        if not title:
+            title = _clean_text(_attr(
+                _match(chunk, r'(<a\b[^>]*href="[^"]*/video/\d+[^"]*"[^>]*>)')
+                or "", "title"))
+        if not title:
+            continue
+        image = (
+            _match(chunk, r'data-original="([^"]+)"')
+            or _match(chunk, r'data-webp="([^"]+)"')
+            or _img_src(chunk)
+        )
+        duration = _parse_duration(_match(
+            chunk, r'<div class="duration">\s*([^<]+?)\s*</div>'))
+        scenes.append(_without_empty({
+            "title": title,
+            "url": href,
+            "image": _absolute_url(SITES["xxxi"]["base"], image) if image else None,
+            "duration": duration,
+        }))
+        if limit and len(scenes) >= limit:
+            break
+    return scenes
+
+
 def _parse_trahkino_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     scenes: List[Dict[str, Any]] = []
     chunks = re.split(r'(?=<div class="item\s*")', html_text)
@@ -2805,6 +2910,8 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_ratxxx_list(html_text, limit)
     if site == "trahkino":
         return _parse_trahkino_list(html_text, limit)
+    if site == "xxxi":
+        return _parse_xxxi_list(html_text, limit)
     if site == "bdsmhole":
         return _parse_bdsmhole_list(html_text, limit)
     if site == "analdin":
@@ -2844,6 +2951,7 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|gayxnow\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|love\s*4\s*porn\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|crazyporn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
+        r"|xxxi\b\s*(?:[.\-]?\s*(?:porn|dot\s*porn))?"
         r"|xxx\s+videos?\b)"
         r"\s*[\)\]\}]*\s*"
     )
@@ -2957,7 +3065,7 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             value = _clean_text(match.group(2))
             if label and value:
                 info[label.casefold()] = value
-    elif site == "trahkino":
+    elif site in {"trahkino", "xxxi"}:
         for match in re.finditer(
             r"<li>\s*([^:<]+):\s*<span>(.*?)</span>\s*</li>",
             html_text,
@@ -3093,7 +3201,7 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
         )
         if name:
             return _clean_text(name)
-    if site == "trahkino":
+    if site in {"trahkino", "xxxi"}:
         name = _match(
             html_text,
             r'<div class="info-model">\s*<div class="headline">\s*<h2>(.*?)</h2>',
@@ -3199,7 +3307,7 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
             r'<div class="model-avatar no-center">(.*?)</div>',
         )
         return _absolute_url(base, _img_src(block or ""))
-    if site == "trahkino":
+    if site in {"trahkino", "xxxi"}:
         block = _match(
             html_text,
             r'<div class="block-model">.*?<div class="img-holder">(.*?)</div>',
@@ -3320,9 +3428,12 @@ def parse_performer(
         height = _as_int(info.get("height")) if info.get("height") else None
         weight = _as_int(info.get("weight")) if info.get("weight") else None
 
+    canonical = _canonical_url(html_text, url)
+    if site == "xxxi":
+        canonical = _xxxi_canonical_url(html_text, url, canonical)
     fragment = {
         "name": name,
-        "url": _canonical_url(html_text, url),
+        "url": canonical,
         "image": _performer_image(site, html_text, base),
         "aliases": aliases,
         "gender": gender,
@@ -3357,6 +3468,26 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
                 url = _absolute_url(base, href)
                 if name and url:
                     entries.append({"name": name, "url": url})
+    elif site == "xxxi":
+        for match in re.finditer(
+                r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
+            attrs, inner = match.groups()
+            if not re.search(r'class="[^"]*\bitem\b', attrs, re.I):
+                continue
+            href = _attr(match.group(0), "href")
+            if not href or "/model/" not in href:
+                continue
+            url = _absolute_url(base, href)
+            if not url or not is_model_url(site, url):
+                continue
+            name = (
+                _clean_text(_attr(match.group(0), "title"))
+                or _clean_text(_match(
+                    inner, r'<strong class="title">(.*?)</strong>'))
+                or _clean_text(inner)
+            )
+            if name:
+                entries.append({"name": name, "url": url})
     elif site == "trahkino":
         for match in re.finditer(
             r"<li>\s*([^:<]+):\s*<span>(.*?)</span>\s*</li>",
