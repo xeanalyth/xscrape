@@ -60,4 +60,6 @@ python3 -m pytest porntry/tests -q
 `yt_dlp_plugins/extractor/porntry.py` downloads the page's `get_file` MP4
 qualities (480p/720p, plus HLS when present) and writes the title, poster,
 cast, categories and uploader. It accepts `/videos/<id>/<hash>/`,
-`/videos/<id>/` and `/embed/<id>` URLs.
+`/videos/<id>/` and `/embed/<id>` URLs. Each candidate rendition is probed
+before yt-dlp selects a format, so a listed quality whose CDN object returns
+404 is skipped in favour of a working lower quality.

@@ -77,6 +77,7 @@ def test_invalid_url():
 def test_extract(monkeypatch):
     ie = plugin.PorntryIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     monkeypatch.setattr(ie, "_download_webpage", lambda *a, **k: PAGE_HTML)
+    monkeypatch.setattr(ie, "_check_formats", lambda *a, **k: None)
 
     info = ie._real_extract(PAGE_URL)
 
@@ -111,6 +112,7 @@ def test_download_labels_win_over_source_labels(monkeypatch):
     """.format(url=PAGE_URL)
     ie = plugin.PorntryIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     monkeypatch.setattr(ie, "_download_webpage", lambda *a, **k: html)
+    monkeypatch.setattr(ie, "_check_formats", lambda *a, **k: None)
 
     info = ie._real_extract(PAGE_URL)
 
@@ -119,3 +121,35 @@ def test_download_labels_win_over_source_labels(monkeypatch):
         "height"] == 480
     assert by_url["https://www.porntry.com/get_file/0/hd.mp4?token=1"][
         "height"] == 720
+
+
+def test_unreachable_format_is_dropped(monkeypatch):
+    """A 404 logo/rendition must not be chosen as the best format."""
+    from yt_dlp.utils import ExtractorError
+
+    ie = plugin.PorntryIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    monkeypatch.setattr(ie, "_download_webpage", lambda *a, **k: PAGE_HTML)
+
+    def request_webpage(url, *args, **kwargs):
+        if "/hd.mp4" in url:
+            raise ExtractorError("HTTP Error 404: Not Found", expected=True)
+        return object()
+
+    monkeypatch.setattr(ie, "_request_webpage", request_webpage)
+    info = ie._real_extract(PAGE_URL)
+
+    assert [fmt["height"] for fmt in info["formats"]] == [480]
+
+
+def test_all_unreachable_formats_fail(monkeypatch):
+    from yt_dlp.utils import ExtractorError
+
+    ie = plugin.PorntryIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    monkeypatch.setattr(ie, "_download_webpage", lambda *a, **k: PAGE_HTML)
+
+    def request_webpage(*args, **kwargs):
+        raise ExtractorError("HTTP Error 404: Not Found", expected=True)
+
+    monkeypatch.setattr(ie, "_request_webpage", request_webpage)
+    with pytest.raises(ExtractorError, match="No reachable video file"):
+        ie._real_extract(PAGE_URL)

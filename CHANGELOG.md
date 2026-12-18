@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-19
 
+- **UPDATED SCRAPER: PornTry.** The yt-dlp extractor now probes each listed MP4 rendition and drops unreachable ones before format selection, so a 720p download link that returns HTTP 404 from the CDN no longer causes downloads to fail when a working 480p rendition is available.
 - **UPDATED SCRAPER: Thumbzilla.** The yt-dlp extractor now resolves the page's `/media/hls/` and `/media/mp4/` JSON endpoints into the signed 240p-1080p HLS and MP4 formats instead of treating them as direct downloads. The JSON-LD poster image is no longer offered as a 720p MP4 format, which previously caused yt-dlp to save the thumbnail as the video.
 - **NEW SCRAPER: Tuboff.** Adds a Stash package for tuboff.com covering `sceneByURL` (`/<id>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/pornstars/<slug>/`), `performerByName` and `performerByFragment`. Scene pages supply the title, description, artwork, date, duration, cast, tags and linked channel studio; performer pages supply name and URL. Direct signed MP4s are left to yt-dlp's bundled generic extractor.
 - **NEW SCRAPER: UkDevilz.** Adds a Stash package for ukdevilz.com covering `sceneByURL` (`/watch/<owner>_<video>`), `sceneByName`, `sceneByFragment` and `sceneByQueryFragment`, plus a `UkDevilzIE` yt-dlp extractor for the signed 144p-720p MP4 renditions in the page playlist. Scene pages supply the title, artwork, upload date, duration and tag links; the site has no performers, studio or usable description.

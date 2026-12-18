@@ -2,7 +2,9 @@
 
 PornTry is a KVS-style tube.  Video pages expose OpenGraph metadata plus
 ``<source>`` tags and download links pointing at the same ``get_file`` MP4
-endpoints in 480p/720p (and sometimes higher) qualities.
+endpoints in 480p/720p (and sometimes higher) qualities.  Some listed qualities
+return HTTP 404 from the CDN, so unreachable candidates are probed and dropped
+before yt-dlp selects a format.
 
 Install from this folder:
 
@@ -165,6 +167,14 @@ class PorntryIE(InfoExtractor):
         if not formats:
             raise ExtractorError(
                 "No downloadable video file found on the page", expected=True)
+
+        # Listed renditions can point at a CDN object that returns 404 (for
+        # example a 720p entry whose file is missing while 480p works).  Probe
+        # each candidate so yt-dlp never selects a dead "best" format.
+        self._check_formats(formats, video_id)
+        if not formats:
+            raise ExtractorError(
+                "No reachable video file found on the page", expected=True)
 
         thumbnail = _absolute_url(
             self._og_search_thumbnail(webpage, default=None), page_url)
