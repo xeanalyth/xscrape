@@ -1,0 +1,16 @@
+id: tubeon
+name: "XS: Tubeon"
+metadata:
+  description: Scene and performer metadata for tubeon.com (player tags, paysite, relative date and search cards).
+  scene_urls:
+  - tubeon.com/
+  performer_urls:
+  - tubeon.com/pornstar/
+version: "20261219.000001"
+date: "2026-12-19 00:00:01"
+content_hash: ba100beb48fa48b525bd80b0f02ead93868b04606f63f1c1ee199e486c0953c4
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- tubeon.yml
+- tubeon_scraper.py

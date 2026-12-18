@@ -1,0 +1,67 @@
+name: "XS: Tubeon"
+
+# Tubeon is a multi-language tube. Video pages under /<lang>/video/<id>/<slug>
+# expose the title, poster, relative publish date, source paysite, player tags
+# and optional model links. Search cards supply title, thumbnail and duration,
+# and performer profiles live under /<lang>/pornstar/<slug>.
+
+sceneByURL:
+  - action: script
+    url:
+      - tubeon.com/
+    script:
+      - python3
+      - tubeon_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - tubeon_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - tubeon_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - tubeon_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - tubeon.com/
+    script:
+      - python3
+      - tubeon_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - tubeon_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - tubeon_scraper.py
+    - --stash
+    - performerByFragment

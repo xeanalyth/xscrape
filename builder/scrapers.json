@@ -5259,6 +5259,49 @@
     "disabled": false
   },
   {
+    "name": "Tubeon",
+    "id": "tubeon",
+    "filename": "tubeon/tubeon.yml",
+    "sites": [
+      "tubeon.com/",
+      "tubeon.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:01.000Z",
+    "notes": "Scene and performer metadata for tubeon.com (player tags, paysite, relative date and search cards).",
+    "disabled": false
+  },
+  {
     "name": "Tuboff",
     "id": "tuboff",
     "filename": "tuboff/tuboff.yml",
