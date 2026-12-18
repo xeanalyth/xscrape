@@ -1,0 +1,74 @@
+name: "XS: Gosexpod"
+
+# Gosexpod is a free tube with schema.org VideoObject JSON-LD on scene pages
+# (/videos/<slug>--<id>.html), signed MP4 sources in the HTML5 player, and
+# linked performers, categories and tags in the details block. Performer
+# profile pages live at /pornstars/indexpornstars.php?pornstar=<slug>.
+
+sceneByURL:
+  - action: script
+    url:
+      - gosexpod.com/videos/
+    script:
+      - python3
+      - gosexpod_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - gosexpod_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gosexpod_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gosexpod_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - gosexpod.com/pornstars/indexpornstars.php?pornstar=
+    script:
+      - python3
+      - gosexpod_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - gosexpod_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - gosexpod_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.gosexpod.com/'

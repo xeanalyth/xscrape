@@ -1,0 +1,19 @@
+id: gosexpod
+name: "XS: Gosexpod"
+metadata:
+  description: Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor).
+  performer_urls:
+  - gosexpod.com/pornstars/indexpornstars.php?pornstar=
+  scene_urls:
+  - gosexpod.com/videos/
+version: "20261218.113542"
+date: "2026-12-18 11:35:42"
+content_hash: d848dff4b4377bfd0adf42b5dba893c621b5c34d8ac1d020484c37a9e68a6b5c
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- gosexpod.yml
+- gosexpod_scraper.py

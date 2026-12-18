@@ -1889,6 +1889,49 @@
     "disabled": false
   },
   {
+    "name": "Gosexpod",
+    "id": "gosexpod",
+    "filename": "gosexpod/gosexpod.yml",
+    "sites": [
+      "gosexpod.com/videos/",
+      "gosexpod.com/pornstars/indexpornstars.php?pornstar="
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T11:35:42.000Z",
+    "notes": "Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor).",
+    "disabled": false
+  },
+  {
     "name": "HDTube",
     "id": "hdtube",
     "filename": "hdtube/hdtube.yml",

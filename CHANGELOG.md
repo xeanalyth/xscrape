@@ -5,6 +5,16 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-18
 
+- **NEW SCRAPER: Gosexpod.** Adds a Stash package for gosexpod.com covering
+  `sceneByURL` (`/videos/<slug>--<id>.html`), `sceneByName`,
+  `sceneByFragment`, `sceneByQueryFragment`, `performerByURL`
+  (`/pornstars/indexpornstars.php?pornstar=<slug>`), `performerByName` and
+  `performerByFragment`. Scene pages supply the title, description, date,
+  duration, poster, linked performers, categories, tags and `Site` studio from
+  the schema.org `VideoObject` JSON-LD and details block; performer pages
+  supply the name and URL. Title search reads `/search/videos.php?q=<query>`
+  cards and retries a shorter title query for older scenes. A matching
+  `GosexPodIE` yt-dlp plugin extracts the signed MP4 sources and metadata.
 - **NEW SCRAPER: inXXX.** Adds a Stash package for inxxx.com (KVS flashvars)
   covering `sceneByURL` (`/v/<slug>.xxx-video` and `/embed/<id>`),
   `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL`,
