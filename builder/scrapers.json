@@ -130,6 +130,49 @@
     "disabled": false
   },
   {
+    "name": "2beeg",
+    "id": "2beeg",
+    "filename": "2beeg/2beeg.yml",
+    "sites": [
+      "2beeg.me/video/",
+      "2beeg.mobi/video/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:01.000Z",
+    "notes": "Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search).",
+    "disabled": false
+  },
+  {
     "name": "3Movs",
     "id": "3movs",
     "filename": "3movs/3movs.yml",
@@ -769,6 +812,50 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-12T15:41:22.000Z",
     "notes": "Scene and performer metadata for beeg.com (Externulls fact API).",
+    "disabled": false
+  },
+  {
+    "name": "BigFuck",
+    "id": "bigfuck",
+    "filename": "bigfuck/bigfuck.yml",
+    "sites": [
+      "bigfuck.tv/video/",
+      "bigfuck.tv/embed/",
+      "bigfuck.tv/stars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-19T00:00:01.000Z",
+    "notes": "Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards).",
     "disabled": false
   },
   {

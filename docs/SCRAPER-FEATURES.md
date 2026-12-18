@@ -9,6 +9,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | 01Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for 01tube.com (JSON API based). |
 | 12MILF | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for 12milf.com (schema.org VideoObject, Clean Tube Player base64 sources and WordPress actors taxonomy). Stash: optional curl_cffi impersonation fallback. |
 | 21Sextury | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs). |
+| 2beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search). |
 | 3Movs | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for 3movs.com (KVS flashvars). |
 | AdultFilmIndex | ✓ | ✓ | — | — | — | — | ✓ | — | ✓ | — | — | — | — | ✓ | — | — | Group and performer metadata for adultfilmindex.com (Stash JSON API). |
 | Aloha Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback). |
@@ -23,6 +24,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | BDSMhole | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for bdsmhole.com (KVS flashvars). |
 | BDSMX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |
 | Beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for beeg.com (Externulls fact API). |
+| BigFuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards). |
 | BiGuysFuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for biguysfuck.com (HotGuysFuck network). |
 | BigVideo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search). |
 | BoyFriendTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy). |

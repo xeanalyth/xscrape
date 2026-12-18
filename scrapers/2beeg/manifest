@@ -1,0 +1,15 @@
+id: 2beeg
+name: "XS: 2beeg"
+metadata:
+  description: Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search).
+  scene_urls:
+  - 2beeg.me/video/
+  - 2beeg.mobi/video/
+version: "20261219.000001"
+date: "2026-12-19 00:00:01"
+content_hash: 5e44bf52f99555f3c5f38693dd3c1d27bac1585e0fb0a7e01bab34950cfd14b8
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- 2beeg.yml
+- 2beeg_scraper.py

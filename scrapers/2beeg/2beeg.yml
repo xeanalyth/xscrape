@@ -1,0 +1,41 @@
+name: "XS: 2beeg"
+
+# 2beeg serves scene pages at /video/<id>/<slug>.html with a direct MP4 source
+# in Open Graph metadata and <source>. Tag/search listings live at
+# /tube/<tag>.html; the site has no performer pages.
+
+sceneByURL:
+  - action: script
+    url:
+      - 2beeg.me/video/
+      - 2beeg.mobi/video/
+    script:
+      - python3
+      - 2beeg_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - 2beeg_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - 2beeg_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - 2beeg_scraper.py
+    - --stash
+    - sceneByFragment
