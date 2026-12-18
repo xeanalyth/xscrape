@@ -24,6 +24,7 @@ from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional
 from urllib.parse import urlparse
 
 import aylo_http as _http
+import aylo_bangusa as _bangusa
 try:
     from xscrape_common.titles import title_match_score
 except ImportError:  # direct aylo_api imports in package tests
@@ -614,6 +615,11 @@ def scene_from_url(
     *,
     site_key: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
+    if _bangusa.is_bangusa_url(url):
+        scene = _bangusa.scene_from_url(url, site_key=site_key)
+        if scene is None:
+            return None
+        return postprocess(scene, {})
     scene_id = _id_from_url(url, "scene")
     if not scene_id:
         return None
@@ -657,6 +663,11 @@ def performer_from_url(
     *,
     site_key: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
+    if _bangusa.is_bangusa_url(url):
+        performer = _bangusa.performer_from_url(url, site_key=site_key)
+        if performer is None:
+            return None
+        return postprocess(performer, {})
     performer_id = _id_from_url(url, "performer")
     if not performer_id:
         return None

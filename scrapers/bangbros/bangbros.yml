@@ -9,6 +9,7 @@ galleryByURL:
       - bangbros.com/video
       - sexselector.com/scene
       - virtualporn.com/video
+      - bangusa.com/
     script:
       - python3
       - bangbros_scraper.py
@@ -29,6 +30,7 @@ sceneByURL:
       - bangbros.com/video
       - sexselector.com/scene
       - virtualporn.com/video
+      - bangusa.com/
     script:
       - python3
       - bangbros_scraper.py
@@ -64,6 +66,7 @@ performerByURL:
     url:
       - sexselector.com/model/
       - bangbros.com/model/
+      - bangusa.com/girls/
     script:
       - python3
       - bangbros_scraper.py

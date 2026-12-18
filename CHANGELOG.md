@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-19
 
+- **UPDATED SCRAPER: Bang Bros.** `sceneByURL`, `galleryByURL` and `performerByURL` now also accept `bangusa.com` promotional pages that are absent from the Aylo catalogue API. The scraper reads the scene title, code, studio, cast, description and poster (and performer name, image and tags) from the page; BangUSA pages carry no date or tags, and full videos remain membership-only.
 - **UPDATED SCRAPER: RAT.XXX.** Scene pages now extract the channel/author (`/sites/` link or VideoObject author) as the studio and fall back to the page description paragraph when metadata descriptions are absent.
 - **NEW SCRAPER: MegaTube.** Adds a Stash package for megatube.xxx covering `sceneByURL` (`/videos/<id>/<slug>/`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/<slug>.pornstar`), `performerByName` and `performerByFragment`, plus a yt-dlp extractor for the HD and SD MP4 files on the player element. Scene pages supply the title, description, poster, duration, relative date, paysite studio, pornstars and categories/tags; site search feeds title lookups and performer lookup uses the direct performer page with a scene-cast fallback.
 - **UPDATED SCRAPER: PornZog.** Scene pages now extract the description into `details` when the page has one, and `sceneByName` fetches the leading result pages so name-search results include the description, performers and other page metadata instead of only the search card fields.

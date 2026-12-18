@@ -34,3 +34,12 @@ def test_yaml_declares_expected_stash_actions():
 def test_wrapper_selects_the_site_config():
     text = (ROOT / "bangbros_scraper.py").read_text(encoding="utf-8")
     assert 'main_for("bangbros")' in text
+
+
+def test_yaml_and_manifest_cover_bangusa():
+    yaml_text = (ROOT / "bangbros.yml").read_text(encoding="utf-8")
+    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
+    assert "bangusa.com/" in yaml_text
+    assert "bangusa.com/girls/" in yaml_text
+    assert "bangusa.com/" in manifest
+    assert "bangusa.com/girls/" in manifest

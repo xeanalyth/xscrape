@@ -543,8 +543,10 @@
       "bangbros.com/video",
       "sexselector.com/scene",
       "virtualporn.com/video",
+      "bangusa.com/",
       "sexselector.com/model/",
       "bangbros.com/model/",
+      "bangusa.com/girls/",
       "bangbros.com/movie",
       "sexselector.com/movie",
       "virtualporn.com/movie"
@@ -552,6 +554,7 @@
     "scrapes": [
       "Ass Parade",
       "Bang Bus",
+      "Big Mouthfuls",
       "Big Tit Cream Pie",
       "Brown Bunnies",
       "Monsters of Cock",
@@ -589,8 +592,8 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-13T08:36:36.000Z",
-    "notes": "Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API.",
+    "lastUpdate": "2026-12-18T14:19:34.000Z",
+    "notes": "Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API, with a BangUSA HTML fallback for promotional scene and performer pages that are not in the catalogue (title, studio, cast, description, image; no date or tags; full videos are membership-only).",
     "disabled": false
   },
   {

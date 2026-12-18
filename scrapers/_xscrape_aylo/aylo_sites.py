@@ -389,6 +389,7 @@ SITES: Dict[str, SiteConfig] = {
         key="bangbros",
         name="BangBros",
         domains=("bangbros", "sexselector", "virtualporn"),
+        url_domains=("bangbros", "sexselector", "virtualporn", "bangusa"),
         postprocess=bangbros_postprocess,
         prepare_url=bangbros_prepare_url,
         prepare_fragment=lambda fragment: {
