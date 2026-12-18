@@ -54,6 +54,7 @@ from yt_dlp.utils import (
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
+    "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
     "PornBimboIE", "Love4PornIE", "CrazyPornIE",
 ]
@@ -795,7 +796,7 @@ class _KvsTubeIE(InfoExtractor):
             )
         if not upload_date:
             published = re.search(
-                r'"datePublished"\s*:\s*"([^"]+)"', webpage
+                r'"(?:datePublished|uploadDate)"\s*:\s*"([^"]+)"', webpage
             )
             if published:
                 upload_date = _upload_date(published.group(1))
@@ -824,6 +825,11 @@ class _KvsTubeIE(InfoExtractor):
         if description and self._SITE == "xxxi.porn" and re.match(
                 r"(?i)^porn video:\s", description):
             description = None
+        if description and self._SITE == "inxxx.com":
+            description = re.sub(
+                r"(?is)\.?\s*video duration:.*$", "", description).strip() or None
+            if description and description.casefold() == title.casefold():
+                description = None
 
         categories = _split_list(
             _first_value(flashvars, ("video_categories", "categories"))
@@ -1454,6 +1460,45 @@ class XxxiIE(_KvsTubeIE):
         },
     ]
 
+
+
+class InxxxIE(_KvsTubeIE):
+    _SITE = "inxxx.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?inxxx\.com/"
+        r"(?:v/(?P<id>[^/?#]+)|embed/\d+)"
+    )
+    _DURATION_RE = r'"duration"\s*:\s*"(?P<duration>PT[^"]+)"'
+    _TESTS = [
+        {
+            "url": (
+                "https://www.inxxx.com/v/"
+                "brutal-handjob-by-horny-brunette-angelica-heart.xxx-video"
+            ),
+            "info_dict": {
+                "id": "135240",
+                "title": (
+                    "Brutal Handjob By Horny Brunette - Angelica Heart"
+                ),
+                "ext": "mp4",
+                "duration": 355,
+                "upload_date": "20240116",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.inxxx.com/embed/135240",
+            "only_matching": True,
+        },
+    ]
+
+    @classmethod
+    def _match_id(cls, url):
+        match = re.search(r"/embed/(\d+)", url)
+        if match:
+            return match.group(1)
+        return super()._match_id(url)
 
 
 class AnaldinIE(_KvsTubeIE):

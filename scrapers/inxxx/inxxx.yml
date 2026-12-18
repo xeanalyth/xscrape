@@ -1,0 +1,80 @@
+name: "XS: inXXX"
+
+# inXXX runs KVS flashvars on /v/<slug>.xxx-video and /embed/<id>, models on
+# /pornstars/<slug> and search results on /s/<query>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - inxxx.com/v/
+      - inxxx.com/embed/
+    script:
+      - python3
+      - inxxx_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - inxxx
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - inxxx_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - inxxx
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - inxxx_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - inxxx
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - inxxx_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - inxxx
+
+performerByURL:
+  - action: script
+    url:
+      - inxxx.com/pornstars/
+    script:
+      - python3
+      - inxxx_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - inxxx
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - inxxx_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - inxxx
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - inxxx_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - inxxx

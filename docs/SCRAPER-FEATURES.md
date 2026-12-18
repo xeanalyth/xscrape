@@ -53,6 +53,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | IAFD | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ✓ | — | Group, scene and performer metadata for iafd.com. |
 | IcePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |
 | InPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for inporn.com (JSON API based). |
+| inXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages). |
 | iPornTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search). Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS. |
 | iXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | KePorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for keporn.com (JSON API based). |

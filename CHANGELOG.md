@@ -5,6 +5,13 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-18
 
+- **NEW SCRAPER: inXXX.** Adds a Stash package for inxxx.com (KVS flashvars)
+  covering `sceneByURL` (`/v/<slug>.xxx-video` and `/embed/<id>`),
+  `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL`,
+  `performerByName` and `performerByFragment`. Scene pages supply the title,
+  date, duration, poster, linked models and tags; model pages supply the name
+  and URL; `/s/<query>/` search results supply the title, link, thumbnail and
+  duration. The yt-dlp family extractor gains a matching `InxxxIE`.
 - **NEW SCRAPER: CamSoda.** Adds a Stash package for camsoda.com covering
   scene and performer URL, name and fragment actions. Scene pages supply
   recorded model clips (`/<model>/media/<slug>/<id>`) and free exclusive

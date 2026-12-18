@@ -1,0 +1,18 @@
+id: inxxx
+name: "XS: inXXX"
+metadata:
+  description: Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages).
+  performer_urls:
+  - inxxx.com/pornstars/
+  scene_urls:
+  - inxxx.com/v/
+  - inxxx.com/embed/
+version: "20261218.112251"
+date: "2026-12-18 11:22:51"
+content_hash: 1431d1e7b2d028ef7bab522ee9bf41413ee6f0e10fe8c2f9342567030eeb9c4a
+requires:
+- _xscrape_kvs
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- inxxx.yml
+- inxxx_scraper.py

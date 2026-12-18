@@ -207,6 +207,14 @@ performer_url = "https://xxxi.porn/model/ravyn-alexa"
 performer_name = "Ravyn Alexa"
 search_query = "The End of Anal Events"
 
+[packages.inxxx]
+scene_url = "https://www.inxxx.com/v/brutal-handjob-by-horny-brunette-angelica-heart.xxx-video"
+performer_url = "https://www.inxxx.com/pornstars/angelica-heart/"
+performer_name = "Angelica Heart"
+search_query = "Brutal Handjob By Horny Brunette - Angelica Heart"
+# The shared proxy egress gets a Cloudflare challenge; the site works direct.
+ytdlp_direct = true
+
 # These KVS sites expose no free stream for the family extractor; Stash-only.
 [packages.3movs]
 skip_ytdlp = true

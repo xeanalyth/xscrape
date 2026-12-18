@@ -2195,6 +2195,50 @@
     "disabled": false
   },
   {
+    "name": "inXXX",
+    "id": "inxxx",
+    "filename": "inxxx/inxxx.yml",
+    "sites": [
+      "inxxx.com/v/",
+      "inxxx.com/embed/",
+      "inxxx.com/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T11:22:51.000Z",
+    "notes": "Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages).",
+    "disabled": false
+  },
+  {
     "name": "iPornTV",
     "id": "iporntv",
     "filename": "iporntv/iporntv.yml",
