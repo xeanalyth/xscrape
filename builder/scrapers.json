@@ -2068,6 +2068,50 @@
     "disabled": false
   },
   {
+    "name": "HeavyFetish",
+    "id": "heavyfetish",
+    "filename": "heavyfetish/heavyfetish.yml",
+    "sites": [
+      "heavyfetish.com/videos/",
+      "heavyfetish.com/embed/",
+      "heavyfetish.com/fetish-models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-18T14:36:00.000Z",
+    "notes": "Scene and performer metadata for heavyfetish.com (KVS flashvars, BunnyShield-aware, site search and fetish-model pages). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
+    "disabled": false
+  },
+  {
     "name": "Hot Guys Fuck",
     "id": "hotguysfuck",
     "filename": "hotguysfuck/hotguysfuck.yml",

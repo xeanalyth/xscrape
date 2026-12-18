@@ -1,0 +1,69 @@
+name: "XS: HeavyFetish"
+
+# HeavyFetish is a KVS fetish tube behind BunnyShield. Scene pages live at
+# /videos/<id>/<slug>/ or /videos/<slug>/ (with /embed/<id>/ for embeds) and
+# expose the player data through the standard KVS flashvars object. Models
+# have /fetish-models/<slug>/ pages, and /search/?q= supplies title search.
+# Keep heavyfetish_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - heavyfetish.com/videos/
+      - heavyfetish.com/embed/
+    script:
+      - python3
+      - heavyfetish_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - heavyfetish_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - heavyfetish_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - heavyfetish_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - heavyfetish.com/fetish-models/
+    script:
+      - python3
+      - heavyfetish_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - heavyfetish_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - heavyfetish_scraper.py
+    - --stash
+    - performerByFragment
