@@ -1,0 +1,21 @@
+id: okxxx
+name: "XS: OK.XXX"
+metadata:
+  description: Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).
+  performer_urls:
+  - ok.xxx/models/
+  scene_urls:
+  - ok.xxx/video/
+  - ok.xxx/embed/
+version: "20261222.000002"
+date: "2026-12-22 00:00:02"
+content_hash: 49b2c5653807f9cee57ddde5e056c473731097cf2566157aabff7b3a661a0b29
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- okxxx.yml
+- okxxx_scraper.py

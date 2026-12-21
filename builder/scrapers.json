@@ -3437,6 +3437,50 @@
     "disabled": false
   },
   {
+    "name": "OK.XXX",
+    "id": "okxxx",
+    "filename": "okxxx/okxxx.yml",
+    "sites": [
+      "ok.xxx/video/",
+      "ok.xxx/embed/",
+      "ok.xxx/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:02.000Z",
+    "notes": "Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).",
+    "disabled": false
+  },
+  {
     "name": "PeekVids",
     "id": "peekvids",
     "filename": "peekvids/peekvids.yml",

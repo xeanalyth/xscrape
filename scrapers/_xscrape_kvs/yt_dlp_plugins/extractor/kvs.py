@@ -76,7 +76,7 @@ __all__ = [
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
     "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
-    "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE",
+    "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE", "OkXxxIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -588,6 +588,119 @@ def _extract_balanced(text, start):
     return None
 
 
+def _okxxx_flashvars(webpage, url):
+    """Build a flashvars-like mapping from OK.XXX's JSON-LD and sources."""
+    data = _ld_video_object(webpage)
+    video_id = (
+        _match(str(data.get("embedUrl") or ""), r"/(?:video|embed)/(\d+)")
+        or _match(url, r"/(?:video|embed)/(\d+)")
+        or ""
+    )
+    title = _clean_text(data.get("name"))
+    if not title:
+        title = _clean_text(_match(
+            webpage,
+            r'<meta\b[^>]*\bproperty=["\']og:title["\'][^>]*'
+            r'\bcontent=["\']([^"\']*)["\']',
+        ))
+    if not title:
+        title = _clean_text(_match(
+            webpage, r"<title\b[^>]*>(.*?)</title>"))
+
+    sources = []
+    by_url = {}
+    for tag in re.findall(r"<source\b[^>]*>", webpage or "", re.S | re.I):
+        src = _clean_text(_match(
+            tag, r'\bsrc\s*=\s*["\']([^"\']+)["\']'))
+        if not src or "get_file/" not in src:
+            continue
+        label = _clean_text(
+            _match(tag, r'\blabel\s*=\s*["\']([^"\']*)["\']')
+            or _match(tag, r'\btitle\s*=\s*["\']([^"\']*)["\']'))
+        if label and label.casefold() == "auto":
+            label = None
+        if src in by_url:
+            entry = by_url[src]
+            if label and not entry["label"]:
+                entry["label"] = label
+            continue
+        entry = {"url": src, "label": label}
+        by_url[src] = entry
+        sources.append(entry)
+
+    if not sources:
+        for match in re.finditer(
+                r'["\'](https?://[^"\'\s]+/get_file/[^"\'\s]+\.mp4[^"\'\s]*)'
+                r'["\']',
+                webpage or ""):
+            src = match.group(1)
+            if src in by_url:
+                continue
+            entry = {"url": src, "label": None}
+            by_url[src] = entry
+            sources.append(entry)
+
+    payload = {
+        "video_id": video_id,
+        "video_title": title,
+        "preview_url": _clean_text(
+            data.get("thumbnailUrl")
+            or _match(
+                webpage,
+                r'<meta\b[^>]*\bproperty=["\']og:image["\'][^>]*'
+                r'\bcontent=["\']([^"\']*)["\']',
+            )
+        ),
+        "duration": (
+            data.get("duration")
+            or _match(
+                webpage,
+                r'<meta\b[^>]*\bproperty=["\']og:duration["\'][^>]*'
+                r'\bcontent=["\']([^"\']*)["\']',
+            )
+        ),
+        "video_date": data.get("uploadDate"),
+        "postfix": ".mp4",
+    }
+    for index, source in enumerate(sources):
+        key = (
+            "video_url" if index == 0
+            else "video_alt_url" if index == 1
+            else f"video_alt_url{index}"
+        )
+        payload[key] = source["url"]
+        if source["label"]:
+            payload[f"{key}_text"] = source["label"]
+
+    description = _clean_text(data.get("description"))
+    if description and title and description.casefold() == title.casefold():
+        description = None
+    if description:
+        payload["video_description"] = description
+
+    tags = _split_list(data.get("keywords"))
+    if tags:
+        payload["video_tags"] = ", ".join(tags)
+
+    actors = data.get("actor") or []
+    if isinstance(actors, (str, dict)):
+        actors = [actors]
+    names = []
+    for actor in actors:
+        if isinstance(actor, dict):
+            actor = actor.get("name")
+        name = _clean_text(actor)
+        if name and name.casefold() not in {item.casefold() for item in names}:
+            names.append(name)
+    if names:
+        payload["video_models"] = ", ".join(names)
+
+    return {
+        key: value for key, value in payload.items()
+        if value not in (None, "")
+    }
+
+
 def _find_flashvars(webpage):
     best = None
     best_score = -1
@@ -862,6 +975,10 @@ class _KvsTubeIE(InfoExtractor):
                 r"(?is)\.?\s*video duration:.*$", "", description).strip() or None
             if description and description.casefold() == title.casefold():
                 description = None
+
+        if (description and self._SITE == "ok.xxx"
+                and description.casefold() == title.casefold()):
+            description = None
 
         categories = _split_list(
             _first_value(flashvars, ("video_categories", "categories"))
@@ -1965,3 +2082,46 @@ class CrazyPornIE(_KvsTubeIE):
             info["cast"] = cast
 
         return info
+
+
+class OkXxxIE(_KvsTubeIE):
+    _SITE = "ok.xxx"
+    _VALID_URL = (
+        r"https?://(?:[a-z0-9-]+\.)*ok\.xxx/(?:video|embed)/(?P<id>\d+)"
+    )
+    _UPLOADER_RE = r'"author"\s*:\s*"(?P<uploader>[^"]+)"'
+    _TESTS = [
+        {
+            "url": "https://ok.xxx/video/618291/",
+            "info_dict": {
+                "id": "618291",
+                "title": "Emma Brown Ass Stretched Until She Can\u2019t Walk",
+                "ext": "mp4",
+                "duration": 386,
+                "upload_date": "20250816",
+                "age_limit": 18,
+                "uploader": "Ferr-Art",
+                "cast": ["Emma Brown"],
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://ok.xxx/embed/618291",
+            "only_matching": True,
+        },
+    ]
+
+    def _real_extract(self, url):
+        url_id = self._match_id(url)
+        page_url = url
+        if "/embed/" in url:
+            page_url = f"https://ok.xxx/video/{url_id}/"
+        webpage = self._fetch_page(page_url, url_id)
+        flashvars = _okxxx_flashvars(webpage, page_url)
+        if not flashvars.get("video_url"):
+            raise ExtractorError(
+                "Unable to extract the video sources from the OK.XXX page",
+                expected=True,
+            )
+        return self._extract_flashvars_info(
+            page_url, url_id, webpage, flashvars)

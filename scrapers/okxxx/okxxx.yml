@@ -1,0 +1,81 @@
+name: "XS: OK.XXX"
+
+# OK.XXX runs a KernelTeam template. Scene pages expose a schema.org VideoObject
+# JSON-LD block, source tags and a server-rendered info block; model pages live
+# under /models/<slug>/ and title search uses /search/?q=.
+
+sceneByURL:
+  - action: script
+    url:
+      - ok.xxx/video/
+      - ok.xxx/embed/
+    script:
+      - python3
+      - okxxx_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - okxxx
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - okxxx_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - okxxx
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - okxxx_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - okxxx
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - okxxx_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - okxxx
+
+performerByURL:
+  - action: script
+    url:
+      - ok.xxx/models/
+    script:
+      - python3
+      - okxxx_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - okxxx
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - okxxx_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - okxxx
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - okxxx_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - okxxx
