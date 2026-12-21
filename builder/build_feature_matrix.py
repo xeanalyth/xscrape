@@ -120,7 +120,8 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     # Not assessed: title too short to split, no target, or added later.
     "bang": None,
     "bangbros": None, "bdsmx": None, "boyfriendtv": None, "brazzers": None,
-    "classicretrosex": None, "czechhunter": None, "gayxnow": None,
+    "classicretrosex": None, "czechhunter": None, "gay0day": None,
+    "gayxnow": None,
     "hdzog": None, "hqporner": None, "loyalfans": None,
     "manporn": None, "pornolab": None, "qorno": None, "realitykings": None,
     "realitylovers": None, "rule34video": None, "subbyhubby": None,

@@ -76,6 +76,7 @@ __all__ = [
     "SleazyneasyIE", "PornGemIE", "RatXxxIE", "PornIdIE", "TrahKinoIE",
     "XxxiIE", "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
+    "Gay0DayIE",
     "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE", "OkXxxIE",
     "TeenPorn24IE", "XCafeIE",
 ]
@@ -1830,6 +1831,133 @@ class GayXNowIE(_KvsTubeIE):
             "params": {"skip_download": True},
         },
     ]
+
+
+class Gay0DayIE(_KvsTubeIE):
+    _SITE = "gay0day.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?gay0day\.com/videos/(?P<id>\d+)"
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://gay0day.com/videos/257350/"
+                "inexperienced-teens-bisexual-threesome-way-mmf/"
+            ),
+            "info_dict": {
+                "id": "257350",
+                "title": (
+                    "inexperienced teens bisexual threesome way mmf"
+                ),
+                "ext": "mp4",
+                "duration": 540,
+                "upload_date": "20220623",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
+    def _real_extract(self, url):
+        video_id = self._match_id(url)
+        webpage = self._fetch_page(url, video_id)
+        data = _ld_video_object(webpage)
+
+        title = (
+            _clean_text(data.get("name"))
+            or self._og_search_title(webpage, default=None)
+            or f"Video {video_id}"
+        )
+
+        formats = []
+        seen = set()
+        for match in re.finditer(r"<source\b[^>]*>", webpage, re.I):
+            tag = match.group(0)
+            src = re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            if not src:
+                continue
+            format_url = _absolute_url(url, src.group(1))
+            if not format_url or format_url in seen:
+                continue
+            seen.add(format_url)
+            label_match = re.search(
+                r'\btitle\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            label = _clean_text(label_match.group(1)) if label_match else None
+            resolution = parse_resolution(label or format_url)
+            format_id = label
+            if not format_id and resolution.get("height"):
+                format_id = f"{resolution['height']}p"
+            fmt = {
+                "url": format_url,
+                "ext": determine_ext(format_url) or "mp4",
+                "format_id": format_id,
+                "http_headers": {"Referer": url},
+            }
+            if resolution:
+                fmt.update(resolution)
+            formats.append(fmt)
+
+        if not formats:
+            content = _clean_text(data.get("contentUrl"))
+            if content:
+                format_url = _absolute_url(url, content)
+                formats = [{
+                    "url": format_url,
+                    "ext": determine_ext(format_url) or "mp4",
+                    "format_id": "source",
+                    "http_headers": {"Referer": url},
+                }]
+        if not formats:
+            raise ExtractorError(
+                "No downloadable video files found on the page",
+                expected=True,
+            )
+
+        webpage_url = _canonical_url(webpage, url)
+        info = {
+            "id": video_id,
+            "title": title,
+            "formats": formats,
+            "age_limit": 18,
+            "webpage_url": webpage_url,
+        }
+
+        thumbnail = (
+            _clean_text(data.get("thumbnailUrl"))
+            or self._og_search_thumbnail(webpage, default=None)
+        )
+        if isinstance(data.get("thumbnailUrl"), list):
+            thumbnail = _clean_text(
+                next(iter(data["thumbnailUrl"]), None))
+        if thumbnail:
+            info["thumbnail"] = _absolute_url(url, thumbnail)
+
+        duration = _parse_duration(data.get("duration"))
+        if duration:
+            info["duration"] = duration
+
+        upload_date = _upload_date(data.get("uploadDate"))
+        if upload_date:
+            info["upload_date"] = upload_date
+
+        description = _clean_text(data.get("description"))
+        if description and re.match(
+                r"(?i)^watch\s.+?\s+gay porn video hd as completely free\.",
+                description):
+            description = None
+        if description:
+            info["description"] = description
+
+        categories = _labelled_links(
+            webpage, "Categories", "/categories/", webpage_url)
+        tags = _labelled_links(
+            webpage, "Tags", "/tags/", webpage_url)
+        if categories:
+            info["categories"] = categories
+        if tags:
+            info["tags"] = tags
+
+        return info
 
 
 class PornBimboIE(_KvsTubeIE):

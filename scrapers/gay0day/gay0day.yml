@@ -1,0 +1,81 @@
+name: "XS: Gay0Day"
+
+# Gay0Day is a KVS tube. Scene pages expose the player source in a <video>
+# element and metadata in OpenGraph and a schema.org VideoObject JSON-LD block;
+# categories and tags are linked in the info tab. Model pages live under
+# /models/<slug>/ and title search uses /search/?q=.
+
+sceneByURL:
+  - action: script
+    url:
+      - gay0day.com/videos/
+    script:
+      - python3
+      - gay0day_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - gay0day
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - gay0day_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - gay0day
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gay0day_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - gay0day
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gay0day_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - gay0day
+
+performerByURL:
+  - action: script
+    url:
+      - gay0day.com/models/
+    script:
+      - python3
+      - gay0day_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - gay0day
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - gay0day_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - gay0day
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - gay0day_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - gay0day

@@ -13,6 +13,7 @@ Supported sites:
 - BabesTube
 - BDSMhole
 - CrazyPorn
+- Gay0Day
 - GayXNow
 - HDTube
 - inXXX
@@ -61,7 +62,7 @@ Every entry point accepts the standard explicit Stash form
 ## yt-dlp extractors
 
 The family ships one extractor module covering the sites that expose free
-media: BabesTube, BDSMhole, Analdin, CrazyPorn, GayXNow, HDTube, inXXX, Love4Porn,
+media: BabesTube, BDSMhole, Analdin, CrazyPorn, Gay0Day, GayXNow, HDTube, inXXX, Love4Porn,
 PornBimbo, PornID, PornoReino, PornGem, PornTrex, RAT.XXX, SexVid, Sleazy N Easy, TeenPorn24, TrahKino, XGroovy,
 Xozilla, inXXX, XXXi.PORN, xCafe and OK.XXX. 3Movs, Pornicom, VikiPorn and AveXXX expose no free stream the
 extractor can resolve, so those packages are Stash-only. The installer merges
