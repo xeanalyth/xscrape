@@ -65,3 +65,18 @@ def test_extract(monkeypatch):
         "output_67c84df5-156e-4468-9569-3a2f8dd29e86_high.mp4")
     assert content["ext"] == "mp4"
     assert content["http_headers"] == {"Referer": SCENE_URL}
+
+
+def test_extract_uses_browser_impersonation(monkeypatch):
+    ie = plugin.DarknessPornIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    page = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    calls = []
+
+    def fake_download(page_url, video_id, *args, **kwargs):
+        calls.append(kwargs)
+        return page
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
+    ie._real_extract(SCENE_URL)
+    assert calls and calls[0].get("impersonate") is True

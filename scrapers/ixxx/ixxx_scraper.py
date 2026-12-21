@@ -1424,7 +1424,8 @@ def performer_by_fragment(fragment: Dict[str, Any]) -> Dict[str, Any]:
             "performerByFragment needs a name, URL or file path to search for")
     results = search_performers(name)
     if not results:
-        raise ScraperError(f"No iXXX performer matched {name!r}")
+        # A name the site does not list is an ordinary miss, not an error.
+        return {}
     try:
         return performer_by_url(results[0]["url"])
     except ScraperError:

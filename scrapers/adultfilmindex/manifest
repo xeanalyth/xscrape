@@ -7,9 +7,9 @@ metadata:
   scene_urls: []
   group_urls:
   - adultfilmindex.com/movie/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 20ee979e118d660bac46aa83a785bdc56824744d9a2318463df571a9df3d34f2
+version: "20261221.135733"
+date: "2026-12-21 13:57:33"
+content_hash: 051a491e77a24d782c3f7fd3d1e2318538647f4599feaacb605468b8fd2d2664
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

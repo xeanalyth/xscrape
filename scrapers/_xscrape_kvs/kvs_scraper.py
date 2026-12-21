@@ -23,11 +23,9 @@ case).  SOCKS proxies are supported through ``curl``.
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime as _dt
 import html
 import json
-import mimetypes
 import os
 import re
 import shutil
@@ -45,6 +43,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.images import get_image_data_url
 from xscrape_common.titles import pick_best as _pick_best_title
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
@@ -67,6 +66,7 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+SEARCH_QUERY_MAX_CHARS = 80
 
 # Some KVS sites answer every request with a Cloudflare challenge, including
 # the media files.  For those sites a solved challenge is the only way in;
@@ -720,6 +720,9 @@ def _solver_active(url: str) -> bool:
     return _site_wants_solver(url) and bool(FLARESOLVERR_URL)
 
 
+_solver_last_error = ""
+
+
 def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     """Fetch *url* through FlareSolverr, or return ``None`` when unavailable.
 
@@ -728,7 +731,10 @@ def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     called directly: it is a local service and must never be routed through
     the external proxy.
     """
+    global _solver_last_error  # noqa: PLW0603 - diagnostics for http_text
+    _solver_last_error = ""
     if not FLARESOLVERR_URL:
+        _solver_last_error = "solver is not configured"
         return None
     proxy = proxy if proxy is not None else _proxy()
     if proxy and _bypass_proxy(url):
@@ -742,13 +748,44 @@ def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
         FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
         session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
+        _solver_last_error = "solver returned no response"
         return None
-    if str(data.get("status") or "").casefold() != "ok":
+    status = str(data.get("status") or "").strip()
+    if status.casefold() != "ok":
+        message = str(
+            data.get("message") or data.get("error") or "").strip()
+        detail = "solver status {}".format(status or "unknown")
+        if message:
+            detail += ": " + message
+        _solver_last_error = detail
         return None
     _persist_solution(url, data, proxy)
     solution = data.get("solution") or {}
     body = solution.get("response")
-    return str(body) if body else None
+    if not body:
+        _solver_last_error = "solver returned an empty response"
+        return None
+    return str(body)
+
+
+def _blocked_message(url: str, route: Optional[str],
+                     plain_error: str = "",
+                     saw_challenge: bool = False) -> str:
+    parts = []
+    if plain_error:
+        parts.append("request failed: " + plain_error)
+    elif saw_challenge:
+        parts.append("request returned a Cloudflare challenge")
+    if _solver_last_error:
+        parts.append(_solver_last_error)
+    elif not FLARESOLVERR_URL:
+        parts.append("solver is not configured")
+    else:
+        parts.append("solver returned no usable response")
+    via = "via configured proxy" if route else "direct"
+    return (
+        "Request failed for {} ({}); Cloudflare did not clear ({})".format(
+            url, via, "; ".join(parts)))
 
 
 def http_text(url: str, proxy: Optional[str] = None) -> str:
@@ -759,50 +796,61 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     keep the plain request and fall back to the solver only when the response
     is a challenge page.
     """
+    global _solver_last_error  # noqa: PLW0603 - cleared before each solver call
     explicit = bool(proxy) or bool(_proxy_override)
     route = proxy or _proxy()
     if route and not explicit and _bypass_proxy(url):
         route = None
 
     if _solver_active(url):
+        _solver_last_error = ""
         solved = solver_text(url, route)
         if solved is not None and not _challenge_text(solved):
             return solved
         # A warm clearance may let a plain request through even when a fresh
         # solve failed; try it before reporting a block.
+        plain_error = ""
+        body = None
         try:
             body = _plain_text(url, route)
-        except ScraperError:
-            body = None
+        except ScraperError as exc:
+            plain_error = str(exc)
         if body is not None and not _challenge_text(body):
             return body
-        raise BlockedError(
-            f"Request failed for {url}; Cloudflare did not clear and "
-            "FlareSolverr is unavailable")
+        raise BlockedError(_blocked_message(
+            url, route, plain_error=plain_error,
+            saw_challenge=body is not None))
 
     # A configured proxy egress can itself be rejected by Cloudflare while the
     # target answers direct requests. Try the configured route first, then
     # repeat without it when the proxy fails or returns a challenge.
     attempts: List[Optional[str]] = [route, None] if route else [None]
+    plain_errors: List[str] = []
+    saw_challenge = False
     for attempt_proxy in attempts:
         body = None
         try:
             body = _plain_text(url, attempt_proxy)
         except ScraperError as exc:
+            plain_errors.append(str(exc))
             if attempt_proxy is not None:
                 continue
             if exc.status not in CHALLENGE_STATUSES:
                 raise
+            continue
         if body is not None and not _challenge_text(body):
             return body
+        if body is not None:
+            saw_challenge = True
         # A challenge or proxy failure on one route falls through to the next.
 
+    _solver_last_error = ""
     solved = solver_text(url, route)
     if solved is not None and not _challenge_text(solved):
         return solved
-    raise BlockedError(
-        f"Request failed for {url}; Cloudflare did not clear and FlareSolverr "
-        "is unavailable")
+    raise BlockedError(_blocked_message(
+        url, route, plain_error="; ".join(plain_errors),
+        saw_challenge=saw_challenge))
 
 
 def _plain_text(url: str, proxy: Optional[str]) -> str:
@@ -889,16 +937,6 @@ def http_bytes(url: str, proxy: Optional[str] = None) -> bytes:
 EMBED_IMAGE_HOSTS = ("mjedge.net",)
 
 
-def _image_mime(body: bytes, url: str) -> str:
-    if body.startswith(b"\xff\xd8\xff"):
-        return "image/jpeg"
-    if body.startswith(b"\x89PNG\r\n\x1a\n"):
-        return "image/png"
-    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
-        return "image/webp"
-    return mimetypes.guess_type(url)[0] or "image/jpeg"
-
-
 def _embed_host(url: str) -> bool:
     host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
     return any(host == suffix or host.endswith("." + suffix)
@@ -906,17 +944,19 @@ def _embed_host(url: str) -> bool:
 
 
 def embed_image(url: Optional[str]) -> Optional[str]:
-    """Return a data URI for a flaky image host, or the URL unchanged."""
+    """Return a data URI for a flaky image host, or the URL unchanged.
+
+    Non-target hosts are left as plain URLs. A failed fetch on a target host
+    returns ``None`` so Stash does not retry the URL in its own HTTP context.
+    """
     if not url or url.startswith("data:") or not _embed_host(url):
         return url
-    try:
-        body = http_bytes(url)
-    except ScraperError:
-        return url
-    if not body:
-        return url
-    mime = _image_mime(body, url)
-    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
+    return get_image_data_url(
+        url,
+        client=lambda target, headers=None, timeout=None: (
+            http_bytes(target), ""),
+        timeout=TIMEOUT,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -3252,13 +3292,26 @@ def pick_best(
     return _pick_best_title(items, title, normalise=normalize_title)
 
 
+def _clamp_search_query(value: str,
+                        max_chars: int = SEARCH_QUERY_MAX_CHARS) -> str:
+    """Trim an overlong title query at a word boundary."""
+    text = " ".join(str(value or "").split())
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" -_,.;:") or text[:max_chars]
+
+
 def search_scenes(site: str, title: str, limit: int = 20) -> List[Dict[str, Any]]:
     """Search a site by title and return scene fragments."""
     cleaned = _clean_title(title, site) or title
     if not cleaned.strip():
         return []
+    query = _clamp_search_query(cleaned.strip())
     url = SITES[site]["search_url"].format(
-        query=urllib.parse.quote(cleaned.strip(), safe=""))
+        query=urllib.parse.quote(query, safe=""))
     try:
         markup = http_text(url)
     except ScraperError as exc:
@@ -3279,7 +3332,11 @@ def fetch_scene(value: Any, site: Optional[str] = None) -> Dict[str, Any]:
         raise ScraperError(f"Not a {SITES[site]['name']} scene URL: {value!r}")
     scene = parse_scene(http_text(url), url, site)
     if scene.get("image"):
-        scene["image"] = embed_image(scene["image"])
+        embedded = embed_image(scene["image"])
+        if embedded:
+            scene["image"] = embedded
+        else:
+            scene.pop("image", None)
     return scene
 
 

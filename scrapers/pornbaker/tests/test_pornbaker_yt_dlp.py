@@ -63,3 +63,18 @@ def test_extract(monkeypatch):
     for fmt in info["formats"]:
         assert fmt["ext"] == "mp4"
         assert fmt["http_headers"] == {"Referer": SCENE_URL}
+
+
+def test_extract_uses_browser_impersonation(monkeypatch):
+    ie = plugin.PornBakerIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    page = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    calls = []
+
+    def fake_download(page_url, video_id, *args, **kwargs):
+        calls.append(kwargs)
+        return page
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
+    ie._real_extract(SCENE_URL)
+    assert calls and calls[0].get("impersonate") is True

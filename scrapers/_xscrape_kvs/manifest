@@ -5,9 +5,9 @@ metadata:
   performer_urls: []
   scene_urls: []
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261221.115615"
-date: "2026-12-21 11:56:15"
-content_hash: a382eba8908512b83f36466caf15daf284601e931674603bcc738a2fe49ad46b
+version: "20261221.135733"
+date: "2026-12-21 13:57:33"
+content_hash: 3928dd50387f8e8a6e11d5b118c07eae46ff8286c6a62efd8982b0c5fa98061e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

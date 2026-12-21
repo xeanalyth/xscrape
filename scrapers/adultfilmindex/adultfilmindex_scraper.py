@@ -17,9 +17,7 @@ from __future__ import annotations
 
 import argparse
 import html as _html
-import base64
 import json
-import mimetypes
 import os
 import re
 import shutil
@@ -37,6 +35,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.images import get_image_data_url
 
 BASE = "https://www.adultfilmindex.com"
 API_BASE = "https://adultfilmindex.com/api/v1/stash"
@@ -202,28 +201,16 @@ def http_bytes(url: str, proxy: Optional[str] = None,
     return _urllib_bytes(url, proxy, headers)
 
 
-def _image_mime(body: bytes, url: str) -> str:
-    if body.startswith(b"\xff\xd8\xff"):
-        return "image/jpeg"
-    if body.startswith(b"\x89PNG\r\n\x1a\n"):
-        return "image/png"
-    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
-        return "image/webp"
-    return mimetypes.guess_type(url)[0] or "image/jpeg"
-
-
-def embed_image(url: str) -> str:
-    """Return a data URI so Stash does not refetch the CDN with a blocked UA."""
-    if not url or url.startswith("data:"):
-        return url
-    try:
-        body = http_bytes(url, headers={"Accept": "image/*,*/*;q=0.8"})
-    except ScraperError:
-        return url
-    if not body:
-        return url
-    mime = _image_mime(body, url)
-    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
+def embed_image(url: str) -> Optional[str]:
+    """Return a data URI, or ``None`` so Stash does not refetch a blocked CDN."""
+    if not url:
+        return None
+    return get_image_data_url(
+        url,
+        client=lambda target, headers=None, timeout=None: (
+            http_bytes(target, headers={"Accept": "image/*,*/*;q=0.8"}), ""),
+        timeout=TIMEOUT,
+    )
 
 
 def http_json(url: str, proxy: Optional[str] = None) -> Any:
@@ -420,7 +407,11 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
         raise ScraperError(f"Not an AdultFilmIndex performer URL: {value!r}")
     fragment = parse_performer(http_text(text), text)
     if fragment.get("image"):
-        fragment["image"] = embed_image(fragment["image"])
+        embedded = embed_image(fragment["image"])
+        if embedded:
+            fragment["image"] = embedded
+        else:
+            fragment.pop("image", None)
     return fragment
 
 
@@ -429,7 +420,11 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
         fragment = group_fragment(fetch_movie(payload.get("url", "")))
         for key in ("front_image", "back_image"):
             if fragment.get(key):
-                fragment[key] = embed_image(fragment[key])
+                embedded = embed_image(fragment[key])
+                if embedded:
+                    fragment[key] = embedded
+                else:
+                    fragment.pop(key, None)
         return fragment
     if action == "performerByURL":
         return fetch_performer(payload.get("url", ""))

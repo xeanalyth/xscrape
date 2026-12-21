@@ -243,3 +243,42 @@ def test_yt_dlp_extractors():
     assert info["duration"] == 786
     assert info["cast"] == ["Lilly Ford"]
     assert "309.mp4" in info["formats"][0]["url"]
+
+
+def test_blocked_error_includes_solver_and_proxy_failure(monkeypatch):
+    monkeypatch.setattr(kvs, "FLARESOLVERR_URL", "http://solver/v1")
+    monkeypatch.setattr(
+        kvs, "request_with_session",
+        lambda *args, **kwargs: {
+            "status": "error",
+            "message": "net::ERR_TUNNEL_CONNECTION_FAILED",
+        })
+
+    def fake_plain(url, proxy):
+        raise kvs.ScraperError("Request failed: proxy tunnel failed", status=503)
+
+    monkeypatch.setattr(kvs, "_plain_text", fake_plain)
+    with pytest.raises(kvs.BlockedError) as excinfo:
+        kvs.http_text(LOVE4PORN_SCENE)
+    message = str(excinfo.value)
+    assert "net::ERR_TUNNEL_CONNECTION_FAILED" in message
+    assert "proxy tunnel failed" in message
+    assert "FlareSolverr is unavailable" not in message
+
+
+def test_blocked_error_includes_solver_http_failure(monkeypatch):
+    monkeypatch.setattr(kvs, "FLARESOLVERR_URL", "http://solver/v1")
+    monkeypatch.setattr(
+        kvs, "request_with_session",
+        lambda *args, **kwargs: {
+            "status": "error",
+            "message": "Challenge not detected",
+        })
+    monkeypatch.setattr(
+        kvs, "_plain_text",
+        lambda url, proxy: "<title>Just a moment...</title>")
+    with pytest.raises(kvs.BlockedError) as excinfo:
+        kvs.http_text(LOVE4PORN_SCENE)
+    message = str(excinfo.value)
+    assert "solver status error: Challenge not detected" in message
+    assert "Cloudflare challenge" in message

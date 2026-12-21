@@ -8,9 +8,9 @@ metadata:
   - iafd.com/title.rme/
   group_urls:
   - iafd.com/title.rme/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 1069a9526d92716c3f3757a8b18cc9c791c285c3defdf450842087741413f8d3
+version: "20261221.135733"
+date: "2026-12-21 13:57:33"
+content_hash: 159a202d094ca88bb7fddc276f30ea1d7cce9331859cd70873dca865cf597155
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -296,3 +296,44 @@ def test_manifest_content_hash_matches_files():
     for name in files:
         digest.update((ROOT / name).read_bytes())
     assert f"content_hash: {digest.hexdigest()}" in manifest
+
+
+def test_rate_limit_retries_once_then_succeeds(monkeypatch):
+    sleeps = []
+    calls = []
+
+    def fake_json(url, proxy):
+        calls.append(url)
+        if len(calls) == 1:
+            raise ep.ScraperError("HTTP 429", status=429)
+        return {"videos": []}
+
+    monkeypatch.setattr(ep, "_urllib_json", fake_json)
+    monkeypatch.setattr(ep.time, "sleep", sleeps.append)
+    assert ep.http_json("https://www.eporner.com/api/test") == {"videos": []}
+    assert sleeps == [ep.RETRY_BACKOFF_SECONDS]
+    assert len(calls) == 2
+
+
+def test_rate_limit_gives_clear_message(monkeypatch):
+    monkeypatch.setattr(
+        ep, "_urllib_json",
+        lambda url, proxy: (_ for _ in ()).throw(
+            ep.ScraperError("HTTP 429", status=429)))
+    monkeypatch.setattr(ep.time, "sleep", lambda seconds: None)
+    with pytest.raises(ep.ScraperError) as excinfo:
+        ep.http_json("https://www.eporner.com/api/test")
+    assert "rate limited" in str(excinfo.value).lower()
+    assert excinfo.value.status == 429
+
+
+def test_curl_json_captures_http_status(monkeypatch):
+    class Proc:
+        returncode = 0
+        stderr = ""
+        stdout = '{"error": "slow down"}\n__HTTP_STATUS__429'
+
+    monkeypatch.setattr(ep.subprocess, "run", lambda *args, **kwargs: Proc())
+    with pytest.raises(ep.ScraperError) as excinfo:
+        ep._curl_json("https://www.eporner.com/api/test", "http://proxy:3128")
+    assert excinfo.value.status == 429

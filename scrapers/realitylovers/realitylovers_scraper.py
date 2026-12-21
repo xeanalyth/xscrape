@@ -615,7 +615,6 @@ def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
         return None
     candidates = performer_search(cleaned, limit=50)
     if not candidates:
-        print(f"No performer results for '{cleaned}'", file=sys.stderr)
         return None
     wanted = cleaned.casefold()
     exact = [

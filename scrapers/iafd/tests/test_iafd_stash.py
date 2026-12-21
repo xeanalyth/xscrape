@@ -73,13 +73,21 @@ def test_embed_image_returns_data_uri(monkeypatch):
     assert value.startswith("data:image/jpeg;base64,")
 
 
-def test_embed_image_falls_back_to_url(monkeypatch):
+def test_embed_image_drops_failed_fetch(monkeypatch):
     def fail(url, **kwargs):
         raise iafd.ScraperError("blocked")
 
     monkeypatch.setattr(iafd, "http_bytes", fail)
-    url = "https://www.iafd.com/graphics/headshots/x.jpg"
-    assert iafd.embed_image(url) == url
+    assert iafd.embed_image(
+        "https://www.iafd.com/graphics/headshots/x.jpg") is None
+
+
+def test_fetch_performer_drops_failed_image(monkeypatch):
+    monkeypatch.setattr(
+        iafd, "http_text", lambda url, proxy=None: fixture("person.html"))
+    monkeypatch.setattr(iafd, "embed_image", lambda url: None)
+    performer = iafd.fetch_performer(PERSON_URL)
+    assert "image" not in performer
 
 
 def test_fetch_performer_embeds_image(monkeypatch):
@@ -128,3 +136,20 @@ def test_scene_from_fragment_uses_search(monkeypatch):
     scene = iafd.stash_action(
         "sceneByFragment", {"title": "Swingers Party 14"})
     assert scene["title"] == "Swingers Party 14: Swinging BI Couples"
+
+
+def test_stash_list_errors_return_empty_array(monkeypatch, capsys):
+    import io
+    import json
+
+    def fail(action, payload):
+        raise iafd.ScraperError("temporary TLS failure")
+
+    monkeypatch.setattr(iafd, "stash_action", fail)
+    for action in ("performerByName", "sceneByName"):
+        monkeypatch.setattr(
+            iafd.sys, "stdin", io.StringIO(json.dumps({"name": "x"})))
+        assert iafd.main(["--stash", action]) == 0
+        out, err = capsys.readouterr()
+        assert json.loads(out) == []
+        assert "temporary TLS failure" in err

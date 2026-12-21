@@ -65,7 +65,7 @@ def test_fetch_scene_embeds_mjedge_image(monkeypatch):
     assert scene["image"].startswith("data:image/jpeg;base64,")
 
 
-def test_fetch_scene_keeps_image_url_when_embed_fails(monkeypatch):
+def test_fetch_scene_drops_image_when_embed_fails(monkeypatch):
     monkeypatch.setattr(
         kvs, "http_text", lambda url, proxy=None: fixture("sleazyneasy_scene.html"))
 
@@ -76,7 +76,7 @@ def test_fetch_scene_keeps_image_url_when_embed_fails(monkeypatch):
 
     scene = kvs.fetch_scene(SCENE_URL)
 
-    assert scene["image"].endswith("/3287196/preview.jpg")
+    assert "image" not in scene
 
 
 def test_parse_performer():

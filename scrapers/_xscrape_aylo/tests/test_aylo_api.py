@@ -293,3 +293,52 @@ def test_family_does_not_import_the_community_helper():
         assert "import AyloAPI" not in text
         assert "from py_common" not in text
         assert "import py_common" not in text
+
+
+def test_api_request_logs_provider_miss_at_info(monkeypatch):
+    class Response:
+        status_code = 200
+        text = ""
+
+        def json(self):
+            return {
+                "code": 2000,
+                "message": "Resource Not Found.",
+            }
+
+    infos = []
+    errors = []
+    monkeypatch.setattr(aylo_api._http, "request", lambda *a, **k: Response())
+    monkeypatch.setattr(aylo_api._http, "info", infos.append)
+    monkeypatch.setattr(aylo_api._http, "error", errors.append)
+    assert aylo_api._api_request(
+        "https://api.example/v2/releases", {}, site_key="brazzers") is None
+    assert not errors
+    assert len(infos) == 1
+    assert "code 2000" in infos[0]
+    assert "Resource Not Found" in infos[0]
+
+
+def test_api_request_logs_validation_miss_at_info(monkeypatch):
+    class Response:
+        status_code = 200
+        text = ""
+
+        def json(self):
+            return {
+                "code": 1000,
+                "message": "Input validation errors.",
+                "errors": [{"code": 1753, "message": "NCII", "field": "search"}],
+            }
+
+    infos = []
+    errors = []
+    monkeypatch.setattr(aylo_api._http, "request", lambda *a, **k: Response())
+    monkeypatch.setattr(aylo_api._http, "info", infos.append)
+    monkeypatch.setattr(aylo_api._http, "error", errors.append)
+    assert aylo_api._api_request(
+        "https://api.example/v2/releases", {}, site_key="brazzers") is None
+    assert not errors
+    assert len(infos) == 1
+    assert "code 1000" in infos[0]
+    assert "NCII" in infos[0]

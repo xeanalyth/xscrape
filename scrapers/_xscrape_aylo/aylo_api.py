@@ -223,10 +223,28 @@ def _api_request(url: str, headers: Dict[str, str],
         _http.error("Aylo API returned invalid JSON: {}".format(exc))
         return None
 
-    # Validation errors (for example a search term under three characters)
-    # come wrapped in a dict.
+    # Validation errors and provider misses come wrapped in a dict.
     if isinstance(api_response, dict) and "result" not in api_response:
-        api_response = api_response.get("message") or [api_response]
+        code = api_response.get("code")
+        message = str(api_response.get("message") or "").strip()
+        is_miss = code == 2000 or (
+            isinstance(code, int) and 1000 <= code < 2000)
+        if is_miss:
+            detail = message or "provider miss"
+            errors = api_response.get("errors") or []
+            if isinstance(errors, list) and errors:
+                bits = []
+                for error in errors:
+                    if isinstance(error, dict):
+                        bits.append(str(
+                            error.get("message") or error.get("code") or error))
+                    else:
+                        bits.append(str(error))
+                detail += " (" + "; ".join(bits) + ")"
+            _http.info("Aylo API miss for {}: code {} {}".format(
+                url, code, detail))
+            return None
+        api_response = [api_response]
     if isinstance(api_response, list):
         details = "\n- ".join(
             json.dumps(item, indent=None) for item in api_response)

@@ -217,6 +217,25 @@ def test_search_scenes_treats_404_as_no_results(monkeypatch):
     assert kvs.search_scenes("xgroovy", "nothing matches this") == []
 
 
+def test_search_scenes_clamps_long_query(monkeypatch):
+    import urllib.parse
+
+    requested = []
+
+    def fake_http(url, *args, **kwargs):
+        requested.append(url)
+        return ""
+
+    monkeypatch.setattr(kvs, "http_text", fake_http)
+    query = " ".join(["word%d" % index for index in range(40)])
+    kvs.search_scenes("trahkino", query)
+    encoded = urllib.parse.urlsplit(requested[0]).path
+    decoded = urllib.parse.unquote(encoded.split("/search/", 1)[1]).strip("/")
+    assert len(decoded) <= kvs.SEARCH_QUERY_MAX_CHARS
+    assert query.startswith(decoded)
+    assert decoded.endswith("word11")
+
+
 def test_clean_title_and_pick_best():
     assert kvs._clean_title(
         "Threesome Scene - Porntrex.com - XXX Videos.mp4") == "Threesome Scene"

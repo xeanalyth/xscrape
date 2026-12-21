@@ -17,11 +17,9 @@ Proxy support: ``IAFD_PROXY`` (or ``--proxy``), then the standard
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime as _dt
 import html as _html
 import json
-import mimetypes
 import os
 import re
 import shutil
@@ -39,6 +37,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.images import get_image_data_url
 
 BASE = "https://www.iafd.com"
 USER_AGENT = (
@@ -253,28 +252,16 @@ def http_bytes(url: str, proxy: Optional[str] = None) -> bytes:
     return _urllib_bytes(url, proxy)
 
 
-def _image_mime(body: bytes, url: str) -> str:
-    if body.startswith(b"\xff\xd8\xff"):
-        return "image/jpeg"
-    if body.startswith(b"\x89PNG\r\n\x1a\n"):
-        return "image/png"
-    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
-        return "image/webp"
-    return mimetypes.guess_type(url)[0] or "image/jpeg"
-
-
-def embed_image(url: str) -> str:
-    """Return a data URI so Stash does not refetch the image with a blocked UA."""
-    if not url or url.startswith("data:"):
-        return url
-    try:
-        body = http_bytes(url)
-    except ScraperError:
-        return url
-    if not body:
-        return url
-    mime = _image_mime(body, url)
-    return f"data:{mime};base64,{base64.b64encode(body).decode('ascii')}"
+def embed_image(url: str) -> Optional[str]:
+    """Return a data URI, or ``None`` so Stash does not retry with its own UA."""
+    if not url:
+        return None
+    return get_image_data_url(
+        url,
+        client=lambda target, headers=None, timeout=None: (
+            http_bytes(target), ""),
+        timeout=TIMEOUT,
+    )
 
 
 def _clean_text(value: Any) -> str:
@@ -537,7 +524,11 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
         raise ScraperError(f"Not an IAFD performer URL: {value!r}")
     fragment = parse_performer(http_text(text), text)
     if fragment.get("image"):
-        fragment["image"] = embed_image(fragment["image"])
+        embedded = embed_image(fragment["image"])
+        if embedded:
+            fragment["image"] = embedded
+        else:
+            fragment.pop("image", None)
     return fragment
 
 
@@ -740,12 +731,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             payload = json.load(sys.stdin)
             if not isinstance(payload, dict):
                 raise ScraperError("Stash input must be a JSON object")
+            search_action = args.stash.endswith("ByName")
             try:
                 result = stash_action(args.stash, payload)
             except Exception as exc:
                 print(f"error: {exc}", file=sys.stderr)
-                result = {}
-            print(json.dumps(_stash_result(result if result is not None else {}), ensure_ascii=False))
+                result = [] if search_action else {}
+            if result is None:
+                result = [] if search_action else {}
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
             return 0
         if not getattr(args, "func", None):
             parser.print_help()

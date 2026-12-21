@@ -195,3 +195,9 @@ def test_id_helpers():
 def test_clean_query_strips_filename_noise():
     assert rl.clean_query("Perfect_Together_1080p.mp4") == "Perfect Together"
     assert rl.clean_query("Perfect Together VR Porn") == "Perfect Together"
+
+
+def test_performer_for_name_miss_is_silent(monkeypatch, capsys):
+    monkeypatch.setattr(rl, "performer_search", lambda name, limit=50: [])
+    assert rl.performer_for_name("Nobody Here") is None
+    assert capsys.readouterr().err == ""

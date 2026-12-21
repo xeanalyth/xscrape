@@ -380,3 +380,9 @@ def test_socks_uses_curl_fallback(monkeypatch):
         "https://example.com/x", proxy="socks5://127.0.0.1:1080") == "ok"
     assert calls == [
         ("https://example.com/x", "socks5h://127.0.0.1:1080")]
+
+
+def test_performer_by_fragment_no_match_returns_empty(monkeypatch):
+    monkeypatch.setattr(ixxx, "search_performers", lambda name: [])
+    assert ixxx.stash_action(
+        "performerByFragment", {"title": "Nobody Here"}) == {}

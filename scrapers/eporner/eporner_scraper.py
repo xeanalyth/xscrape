@@ -30,6 +30,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -61,6 +62,8 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+RETRY_STATUSES = (429, 503)
+RETRY_BACKOFF_SECONDS = 2.0
 
 VIDEO_PATH_RE = re.compile(
     r"/(?:video-|embed/|porno-video/)(?P<id>[A-Za-z0-9]+)", re.I)
@@ -122,12 +125,13 @@ def _headers(accept: str = "application/json") -> Dict[str, str]:
 
 def _curl_json(url: str, proxy: str) -> Any:
     cmd = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy,
         "-A", USER_AGENT,
         "-H", "Accept: application/json",
         "-H", "Accept-Language: en-US,en;q=0.9",
         "-H", f"Referer: {BASE}/",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -140,8 +144,15 @@ def _curl_json(url: str, proxy: str) -> Any:
     if proc.returncode != 0:
         detail = proc.stderr.strip() or f"exit code {proc.returncode}"
         raise ScraperError(f"Request failed for {url}: {detail}")
+    body, _, status_text = proc.stdout.rpartition("\n__HTTP_STATUS__")
     try:
-        return json.loads(proc.stdout)
+        status = int((status_text or "").strip())
+    except ValueError:
+        status = 0
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    try:
+        return json.loads(body)
     except json.JSONDecodeError as exc:
         raise ScraperError(f"Invalid JSON from {url}") from exc
 
@@ -184,32 +195,56 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
+def _with_rate_limit_retry(url: str, request):
+    """Retry a 429/503 once, then surface a clear rate-limit error."""
+    for attempt in range(2):
+        try:
+            return request()
+        except ScraperError as exc:
+            if exc.status not in RETRY_STATUSES:
+                raise
+            if attempt == 0:
+                time.sleep(RETRY_BACKOFF_SECONDS)
+                continue
+            raise ScraperError(
+                f"Eporner rate limited (HTTP {exc.status}) for {url}; "
+                "try again later",
+                status=exc.status,
+            ) from exc
+    raise ScraperError(f"Request failed for {url}")
+
+
 def http_json(url: str, proxy: Optional[str] = None) -> Any:
     """GET *url* and decode JSON, using the configured proxy when present."""
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_json(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset the "
-                "proxy environment variables"
-            )
-        return _urllib_json(url, proxy)
-    return _urllib_json(url, None)
+
+    def request_once():
+        if proxy:
+            if shutil.which("curl"):
+                return _curl_json(url, proxy)
+            if proxy.lower().startswith("socks"):
+                raise ScraperError(
+                    "curl is required for SOCKS proxies; install curl or unset "
+                    "the proxy environment variables"
+                )
+            return _urllib_json(url, proxy)
+        return _urllib_json(url, None)
+
+    return _with_rate_limit_retry(url, request_once)
 
 
 def _curl_text(url: str, proxy: str) -> str:
     cmd = [
-        "curl", "-fsSL", "--compressed", "--max-time", str(TIMEOUT),
+        "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy,
         "-A", USER_AGENT,
         "-H", "Accept: text/html,application/xhtml+xml",
         "-H", "Accept-Language: en-US,en;q=0.9",
         "-H", f"Referer: {BASE}/",
+        "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
     try:
@@ -223,7 +258,14 @@ def _curl_text(url: str, proxy: str) -> str:
         detail = proc.stderr.decode("utf-8", "replace").strip() or (
             f"exit code {proc.returncode}")
         raise ScraperError(f"Request failed for {url}: {detail}")
-    return proc.stdout.decode("utf-8", "replace")
+    body, _, status_text = proc.stdout.rpartition(b"\n__HTTP_STATUS__")
+    try:
+        status = int((status_text or b"").strip())
+    except ValueError:
+        status = 0
+    if status >= 400:
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    return body.decode("utf-8", "replace")
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
@@ -257,16 +299,20 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset the "
-                "proxy environment variables"
-            )
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+
+    def request_once():
+        if proxy:
+            if shutil.which("curl"):
+                return _curl_text(url, proxy)
+            if proxy.lower().startswith("socks"):
+                raise ScraperError(
+                    "curl is required for SOCKS proxies; install curl or unset "
+                    "the proxy environment variables"
+                )
+            return _urllib_text(url, proxy)
+        return _urllib_text(url, None)
+
+    return _with_rate_limit_retry(url, request_once)
 
 
 # ---------------------------------------------------------------------------

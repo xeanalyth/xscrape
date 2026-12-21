@@ -173,7 +173,8 @@ class PunishWorldIE(InfoExtractor):
 
     def _real_extract(self, url):
         video_id = self._match_id(url)
-        webpage = self._download_webpage(url, video_id)
+        webpage = self._download_webpage(
+            url, video_id, impersonate=True)
         webpage_url = _canonical(webpage, url)
         graph = _ld_graph(webpage)
 
@@ -181,7 +182,8 @@ class PunishWorldIE(InfoExtractor):
         if not videos and webpage_url != url:
             # /embed/<id> pages only hold the player; the canonical URL is the
             # full scene page with the JSON-LD graph.
-            webpage = self._download_webpage(webpage_url, video_id)
+            webpage = self._download_webpage(
+                webpage_url, video_id, impersonate=True)
             graph = _ld_graph(webpage)
             videos = _typed(graph, "VideoObject")
         if not videos:

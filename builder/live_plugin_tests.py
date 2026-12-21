@@ -286,6 +286,40 @@ def clean_url(url: str) -> str:
     return url.rstrip(".,;)")
 
 
+_PLACEHOLDER_VALUES = {
+    "", "abc", "xyz", "test", "example", "placeholder", "none", "null",
+    "slug", "id", "video", "model",
+}
+
+
+def is_placeholder_url(url: str) -> bool:
+    """Reject documentation/test placeholder URLs such as ``id=`` or ``id=abc``."""
+    text = str(url or "").strip()
+    if not text:
+        return True
+    if any(char in text for char in "<>{}"):
+        return True
+    parts = urllib.parse.urlsplit(text)
+    host = (parts.hostname or "").casefold()
+    if host in {"example.com", "example.org", "example.net"} or host.endswith(
+            ".example"):
+        return True
+    values = []
+    for segment in (parts.path or "").split("/"):
+        if "=" in segment:
+            values.append(segment.split("=", 1)[1])
+    for _key, value in urllib.parse.parse_qsl(
+            parts.query, keep_blank_values=True):
+        values.append(value)
+    for value in values:
+        cleaned = value.strip().casefold()
+        if cleaned in _PLACEHOLDER_VALUES:
+            return True
+        if re.fullmatch(r"(?:x+|0+|\?+|\.\.\.|\u2026)", cleaned):
+            return True
+    return False
+
+
 def read_manifest(directory: pathlib.Path) -> Dict[str, Any]:
     path = directory / "manifest"
     if not path.is_file():
@@ -463,6 +497,8 @@ def matching_candidates(pattern: str, candidates: Iterable[str]) -> List[str]:
     for url in candidates:
         if not looks_like_content_url(url, pattern):
             continue
+        if is_placeholder_url(url):
+            continue
         if not is_public_url(url) or is_asset_url(url):
             continue
         result.append(url)
@@ -489,8 +525,9 @@ def find_stash_urls(kind: str, patterns: List[str], graphql_url: str,
         for item in data.get(list_key) or []:
             for url in item.get("urls") or []:
                 url = clean_url(str(url))
-                if (looks_like_content_url(url, pattern) and is_public_url(url)
-                        and not is_asset_url(url)):
+                if (looks_like_content_url(url, pattern)
+                        and not is_placeholder_url(url)
+                        and is_public_url(url) and not is_asset_url(url)):
                     urls.append(url)
         if urls:
             return pattern, list(dict.fromkeys(urls))

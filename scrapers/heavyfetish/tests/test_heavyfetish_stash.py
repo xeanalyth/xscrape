@@ -90,10 +90,29 @@ def test_parse_embed_scene():
         "Bondage", "Humiliation"]
 
 
-def test_embed_image_falls_back_without_curl_cffi():
-    assert heavyfetish.embed_image(THUMB) == THUMB
+def test_embed_image_drops_without_curl_cffi():
+    assert heavyfetish.embed_image(THUMB) is None
     assert heavyfetish.embed_image("data:image/jpeg;base64,abc") == (
         "data:image/jpeg;base64,abc")
+
+
+def test_fetch_scene_embeds_and_drops_image(monkeypatch):
+    monkeypatch.setattr(
+        heavyfetish, "http_text", lambda url, **kwargs: SCENE_HTML)
+    monkeypatch.setattr(
+        heavyfetish, "_curl_cffi_available", lambda: True)
+    monkeypatch.setattr(
+        heavyfetish, "_image_client",
+        lambda url, headers=None, timeout=30: (
+            b"\xff\xd8\xffjpeg", "image/jpeg"))
+    scene = heavyfetish.fetch_scene(SCENE_URL)
+    assert scene["image"].startswith("data:image/jpeg;base64,")
+
+    monkeypatch.setattr(
+        heavyfetish, "_image_client",
+        lambda url, headers=None, timeout=30: (b"", ""))
+    scene = heavyfetish.fetch_scene(SCENE_URL)
+    assert "image" not in scene
 
 
 def test_parse_scene_list():

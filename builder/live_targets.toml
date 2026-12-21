@@ -492,6 +492,9 @@ search_query = "Morning Lust - Francheska"
 # the package is metadata-only.
 skip_ytdlp = true
 
+[packages.iafd]
+group_url = "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"
+
 [packages.heavyfetish]
 scene_url = "https://heavyfetish.com/videos/91280/sex-and-submission-katrina-colt/"
 performer_url = "https://heavyfetish.com/fetish-models/ashley-graham/"

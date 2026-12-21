@@ -22,7 +22,6 @@ Only HTML pages are fetched; media is never downloaded.
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime as _dt
 import html
 import json
@@ -43,6 +42,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.images import get_image_data_url
 
 BASE = "https://pimpbunny.com"
 USER_AGENT = (
@@ -60,6 +60,7 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+IMAGE_MAX_BYTES = 2 * 1024 * 1024
 
 SCENE_PATH_RE = re.compile(r"^/videos/(?P<slug>[^/?#]+)/?", re.I)
 PERFORMER_PATH_RE = re.compile(
@@ -184,38 +185,42 @@ def _curl_cffi_text(url: str, proxy: Optional[str]) -> str:
     return text
 
 
-def embed_image(url: Optional[str]) -> Optional[str]:
-    """Return *url* as a data URI so Stash does not refetch a hotlink-blocked CDN.
-
-    PimpBunny's screenshot CDN returns 403 to plain HTTP clients but serves the
-    image to a TLS-impersonating client. Fetch it here and embed the bytes; if
-    that fails, keep the original URL as a fallback.
-    """
-    if not url or url.startswith("data:") or not _curl_cffi_available():
-        return url
-
+def _image_client(url: str, headers: Optional[Dict[str, str]] = None,
+                  timeout: float = TIMEOUT):
+    """Fetch an image with the same browser impersonation as page requests."""
+    if not _curl_cffi_available():
+        return b"", ""
     from curl_cffi import requests as curl_requests
 
+    request_headers = _headers()
+    request_headers.update(headers or {})
+    request_headers["Accept"] = "image/avif,image/webp,image/*,*/*;q=0.8"
     kwargs: Dict[str, Any] = {
         "impersonate": IMPERSONATE,
-        "timeout": TIMEOUT,
-        "headers": {**_headers(), "Accept": "image/*,*/*;q=0.8"},
+        "timeout": timeout,
+        "headers": request_headers,
         "allow_redirects": True,
     }
     proxy = _proxy()
     if proxy:
         kwargs["proxies"] = {"http": proxy, "https": proxy}
-
     try:
         response = curl_requests.get(url, **kwargs)
     except Exception:  # curl_cffi has its own exception hierarchy
-        return url
+        return b"", ""
+    return response.content, response.headers.get("content-type", "")
 
-    mime = (response.headers.get("content-type") or "").split(";")[0].strip()
-    if response.status_code != 200 or not response.content or not mime.startswith("image/"):
-        return url
-    encoded = base64.b64encode(response.content).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
+
+def embed_image(url: Optional[str]) -> Optional[str]:
+    """Return *url* as a data URI, or ``None`` when the image cannot be fetched.
+
+    PimpBunny's screenshot CDN returns 403 to plain HTTP clients but serves the
+    image to a TLS-impersonating client.
+    """
+    if not url:
+        return None
+    return get_image_data_url(
+        url, client=_image_client, timeout=TIMEOUT, max_bytes=IMAGE_MAX_BYTES)
 
 
 def _curl_text(url: str, proxy: str) -> str:
@@ -844,7 +849,7 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
         "title": title,
         "url": canonical,
         "date": upload_date,
-        "image": embed_image(image),
+        "image": image or None,
         "duration": duration,
         "details": _scene_details(markup, flashvars, title),
         "studio": {"name": "PimpBunny"},
@@ -856,7 +861,14 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
 
 def fetch_scene(value: Any) -> Dict[str, Any]:
     url = scene_url_from(value)
-    return parse_scene(http_text(url), url)
+    fragment = parse_scene(http_text(url), url)
+    if fragment.get("image"):
+        embedded = embed_image(fragment["image"])
+        if embedded:
+            fragment["image"] = embedded
+        else:
+            fragment.pop("image", None)
+    return fragment
 
 
 # ---------------------------------------------------------------------------
@@ -1105,7 +1117,7 @@ def parse_performer(markup: str, url: str) -> Dict[str, Any]:
         "name": name,
         "url": canonical,
         "urls": urls,
-        "image": embed_image(_performer_image(markup, canonical)),
+        "image": _performer_image(markup, canonical) or None,
         "details": _performer_details(markup),
         "tags": _performer_tags(markup),
     }
@@ -1114,7 +1126,14 @@ def parse_performer(markup: str, url: str) -> Dict[str, Any]:
 
 def fetch_performer(value: Any) -> Dict[str, Any]:
     url = performer_url_from(value)
-    return parse_performer(http_text(url), url)
+    fragment = parse_performer(http_text(url), url)
+    if fragment.get("image"):
+        embedded = embed_image(fragment["image"])
+        if embedded:
+            fragment["image"] = embedded
+        else:
+            fragment.pop("image", None)
+    return fragment
 
 
 def _astro_performer_list(

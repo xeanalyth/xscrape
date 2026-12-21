@@ -69,10 +69,17 @@ def test_group_action_embeds_cover_images(monkeypatch):
     assert group["back_image"].startswith("data:image/jpeg;base64,")
 
 
-def test_embed_image_falls_back_to_url(monkeypatch):
+def test_embed_image_drops_failed_fetch(monkeypatch):
     def fail(url, **kwargs):
         raise afi.ScraperError("blocked")
 
     monkeypatch.setattr(afi, "http_bytes", fail)
-    url = "https://cdn.example/actor.jpg"
-    assert afi.embed_image(url) == url
+    assert afi.embed_image("https://cdn.example/actor.jpg") is None
+
+
+def test_fetch_performer_drops_failed_image(monkeypatch):
+    monkeypatch.setattr(
+        afi, "http_text", lambda url, **kwargs: fixture("actor.html"))
+    monkeypatch.setattr(afi, "embed_image", lambda url: None)
+    performer = afi.fetch_performer(ACTOR_URL)
+    assert "image" not in performer

@@ -85,3 +85,20 @@ def test_extract_embed_resolves_canonical(monkeypatch):
     assert info["webpage_url"] == SCENE_URL
     assert info["title"] == "Sexy Amateur Bts Fitness Milf Riding Big Dick"
     assert info["duration"] == 209
+
+
+def test_extract_uses_browser_impersonation(monkeypatch):
+    ie = plugin.PunishWorldIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    scene_html = fixture("scene.html")
+    embed_html = fixture("embed.html")
+    calls = []
+
+    def fake_download(url, video_id, *args, **kwargs):
+        calls.append(kwargs)
+        return embed_html if "/embed/" in url else scene_html
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
+    ie._real_extract(SCENE_URL)
+    ie._real_extract(EMBED_URL)
+    assert calls and all(call.get("impersonate") is True for call in calls)

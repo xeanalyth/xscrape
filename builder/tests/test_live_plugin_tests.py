@@ -126,3 +126,22 @@ def test_graphql_bypasses_the_environment_proxy(monkeypatch):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_placeholder_urls_are_rejected():
+    assert live.is_placeholder_url("https://www.iafd.com/title.rme/id=")
+    assert live.is_placeholder_url("https://www.iafd.com/title.rme/id=abc")
+    assert live.is_placeholder_url("https://example.com/video/123")
+    assert live.is_placeholder_url("https://site.test/video/?id=")
+    assert not live.is_placeholder_url(
+        "https://www.iafd.com/title.rme/id="
+        "1eda0508-407c-4eaf-bf5b-ca4b5e4941e9")
+    assert not live.is_placeholder_url(
+        "https://www.iafd.com/title.rme/id=02af54f5-a633-45ad-89c8-a9fb456a7dde")
+    assert live.matching_candidates(
+        "iafd.com/title.rme/",
+        ["https://www.iafd.com/title.rme/id=abc",
+         "https://www.iafd.com/title.rme/id=",
+         "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"],
+    ) == [
+        "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"]
