@@ -6261,6 +6261,51 @@
     "disabled": false
   },
   {
+    "name": "WAYBIG",
+    "id": "waybig",
+    "filename": "waybig/waybig.yml",
+    "sites": [
+      "waybig.com/video/",
+      "waybig.com/embed/",
+      "waybig.com/blog/20",
+      "waybig.com/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:01.000Z",
+    "notes": "Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback).",
+    "disabled": false
+  },
+  {
     "name": "Why Not Bi",
     "id": "whynotbi",
     "filename": "whynotbi/whynotbi.yml",

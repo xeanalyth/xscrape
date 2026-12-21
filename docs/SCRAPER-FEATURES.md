@@ -141,6 +141,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | VIP4K | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata and free trailer extraction for the VIP4K network (A-Z model index). |
 | VXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for vxxx.com (JSON API based). |
 | WapBold | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds. |
+| WAYBIG | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback). |
 | Why Not Bi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✓ | — | Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API. |
 | WorldPHQ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages. |
 | xCafe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search). |

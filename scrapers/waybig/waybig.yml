@@ -1,0 +1,77 @@
+name: "XS: WAYBIG"
+
+# WAYBIG has tube video pages (/video/<slug>-<id>.html), blog review posts
+# (/blog/YYYY/MM/DD/<slug>/), bare player embeds (/embed/<id>) and performer
+# profiles (/pornstars/<slug>-<id>.html). Video search uses
+# /search/videos/<query>/, blog search uses /blog/?s=<query> and performer
+# search uses the closest-matches grid at /pornstars/<query>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - waybig.com/video/
+      - waybig.com/embed/
+      - waybig.com/blog/20
+    script:
+      - python3
+      - waybig_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - waybig_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - waybig_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - waybig_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - waybig.com/pornstars/
+    script:
+      - python3
+      - waybig_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - waybig_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - waybig_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.waybig.com/'

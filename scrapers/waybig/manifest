@@ -1,0 +1,21 @@
+id: waybig
+name: "XS: WAYBIG"
+metadata:
+  description: Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback).
+  scene_urls:
+  - waybig.com/video/
+  - waybig.com/embed/
+  - waybig.com/blog/20
+  performer_urls:
+  - waybig.com/pornstars/
+version: "20261222.000001"
+date: "2026-12-22 00:00:01"
+content_hash: b50041523a093b75572f90771f6dd28091509031194be57c272799b056906f29
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- waybig.yml
+- waybig_scraper.py
