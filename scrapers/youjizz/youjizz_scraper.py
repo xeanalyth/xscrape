@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -45,6 +46,11 @@ from xscrape_common.tags import split_compound_tag_name as _split_compound_tag_n
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
 from xscrape_common.titles import title_match_score
+
+try:  # pragma: no cover - depends on the host environment
+    from curl_cffi import requests as _curl_cffi_requests
+except Exception:  # pragma: no cover
+    _curl_cffi_requests = None
 
 try:
     from lxml import html as lxml_html
@@ -73,8 +79,15 @@ ISO_DURATION_RE = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
 _proxy_override: Optional[str] = None
 
 
+RETRY_STATUSES = (403, 429, 503)
+
+
 class ScraperError(RuntimeError):
     """Raised when the site cannot be read or returns unexpected data."""
+
+    def __init__(self, message: str, status: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 def _proxy() -> Optional[str]:
@@ -87,14 +100,12 @@ def _proxy() -> Optional[str]:
     return None
 
 
-def fetch_page(url: str) -> str:
-    """Download a page, honouring the configured proxy."""
+def _urllib_page(url: str, proxy: Optional[str]) -> str:
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en-US,en;q=0.9",
     })
-    proxy = _proxy()
     opener = urllib.request.build_opener(
         urllib.request.ProxyHandler({"http": proxy, "https": proxy})
     ) if proxy else urllib.request.build_opener()
@@ -104,12 +115,70 @@ def fetch_page(url: str) -> str:
             return response.read().decode(charset, errors="replace")
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            raise ScraperError(f"Not found: {url}") from exc
-        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+            raise ScraperError(f"Not found: {url}", status=404) from exc
+        raise ScraperError(f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
+        status = None
+        if "403" in str(exc.reason):
+            status = 403
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set YOUJIZZ_PROXY, "
-            "HTTPS_PROXY or HTTP_PROXY if the site is blocked.") from exc
+            "HTTPS_PROXY or HTTP_PROXY if the site is blocked.",
+            status=status) from exc
+
+
+def _curl_cffi_page(url: str, proxy: Optional[str]) -> str:
+    """Fetch *url* with Chrome TLS impersonation via optional curl_cffi."""
+    if _curl_cffi_requests is None:
+        raise ScraperError("curl_cffi is not installed")
+    kwargs: Dict[str, Any] = {}
+    if proxy:
+        kwargs["proxies"] = {"http": proxy, "https": proxy}
+    try:
+        response = _curl_cffi_requests.get(
+            url,
+            impersonate="chrome",
+            timeout=TIMEOUT,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+            **kwargs,
+        )
+    except Exception as exc:  # curl_cffi raises its own request exceptions
+        raise ScraperError(f"Request failed for {url}: {exc}") from exc
+    if response.status_code >= 400:
+        raise ScraperError(
+            f"HTTP {response.status_code} for {url}",
+            status=response.status_code)
+    return response.text
+
+
+def fetch_page(url: str) -> str:
+    """Download a page, honouring the configured proxy.
+
+    The site and its proxy egress occasionally answer a transient HTTP 403
+    (or tunnel 403). Retry those, preferring a browser-impersonated request
+    when ``curl_cffi`` is available.
+    """
+    proxy = _proxy()
+    last_error: Optional[ScraperError] = None
+    for attempt in range(3):
+        try:
+            return _urllib_page(url, proxy)
+        except ScraperError as exc:
+            last_error = exc
+            if exc.status is not None and exc.status not in RETRY_STATUSES:
+                raise
+        if attempt == 0 and _curl_cffi_requests is not None:
+            try:
+                return _curl_cffi_page(url, proxy)
+            except ScraperError as exc:
+                last_error = exc
+        time.sleep(1 + attempt)
+    assert last_error is not None
+    raise last_error
 
 
 def _clean(value: Any) -> str:

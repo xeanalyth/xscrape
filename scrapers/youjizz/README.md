@@ -49,7 +49,9 @@ out without tripping Stash's null-output panic.
 ## Proxy
 
 The scraper honours `YOUJIZZ_PROXY`, then the standard `HTTPS_PROXY`,
-`HTTP_PROXY` and `ALL_PROXY` variables (upper or lower case).
+`HTTP_PROXY` and `ALL_PROXY` variables (upper or lower case). Transient
+HTTP 403/429/503 responses are retried with short backoff and, when
+`curl_cffi` is installed, a browser-impersonated request.
 
 ## yt-dlp
 

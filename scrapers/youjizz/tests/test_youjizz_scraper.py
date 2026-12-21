@@ -167,3 +167,54 @@ def test_stash_scene_error_prints_empty_object(monkeypatch):
 def test_stash_result_renames_url_key():
     assert yj._stash_result({"url": "https://example.com/x"}) == {
         "urls": ["https://example.com/x"]}
+
+
+def test_fetch_page_retries_transient_403(monkeypatch):
+    calls = []
+
+    def fake_page(url, proxy):
+        calls.append(url)
+        if len(calls) == 1:
+            raise yj.ScraperError(
+                f"HTTP 403 for {url}", status=403)
+        return "ok"
+
+    monkeypatch.setattr(yj, "_urllib_page", fake_page)
+    monkeypatch.setattr(yj, "_curl_cffi_requests", None)
+    monkeypatch.setattr(yj.time, "sleep", lambda seconds: None)
+
+    assert yj.fetch_page("https://www.youjizz.com/search/x-1.html") == "ok"
+    assert len(calls) == 2
+
+
+def test_fetch_page_falls_back_to_browser_impersonation(monkeypatch):
+    monkeypatch.setattr(
+        yj, "_urllib_page",
+        lambda url, proxy: (_ for _ in ()).throw(
+            yj.ScraperError(f"HTTP 403 for {url}", status=403)))
+    monkeypatch.setattr(
+        yj, "_curl_cffi_page", lambda url, proxy: "impersonated")
+    monkeypatch.setattr(yj, "_curl_cffi_requests", object())
+
+    assert yj.fetch_page(
+        "https://www.youjizz.com/search/x-1.html") == "impersonated"
+
+
+def test_fetch_page_does_not_retry_404(monkeypatch):
+    calls = []
+
+    def fake_page(url, proxy):
+        calls.append(url)
+        raise yj.ScraperError(f"Not found: {url}", status=404)
+
+    monkeypatch.setattr(yj, "_urllib_page", fake_page)
+    monkeypatch.setattr(yj, "_curl_cffi_requests", None)
+    monkeypatch.setattr(yj.time, "sleep", lambda seconds: None)
+
+    try:
+        yj.fetch_page("https://www.youjizz.com/videos/gone-1.html")
+    except yj.ScraperError as exc:
+        assert exc.status == 404
+    else:
+        raise AssertionError("expected ScraperError")
+    assert len(calls) == 1
