@@ -2242,6 +2242,97 @@
     "disabled": false
   },
   {
+    "name": "Hegre",
+    "id": "hegre",
+    "filename": "hegre/hegre.yml",
+    "sites": [
+      "hegre.com/movies",
+      "hegre.com/films",
+      "hegre.com/massage",
+      "hegre.com/sexed",
+      "hegre.com/models",
+      "hegre.com/photos",
+      "hegre.com/galleries"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-21T13:45:29.000Z",
+    "notes": "Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).",
+    "disabled": false
+  },
+  {
+    "name": "HobbyPorn",
+    "id": "hobbyporn",
+    "filename": "hobbyporn/hobbyporn.yml",
+    "sites": [
+      "hobby.porn/video",
+      "hobby.porn/model"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-21T13:35:06.000Z",
+    "notes": "Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).",
+    "disabled": false
+  },
+  {
     "name": "Hot Guys Fuck",
     "id": "hotguysfuck",
     "filename": "hotguysfuck/hotguysfuck.yml",

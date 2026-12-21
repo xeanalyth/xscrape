@@ -1,0 +1,25 @@
+id: hegre
+name: "XS: Hegre"
+metadata:
+  description: Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).
+  gallery_urls:
+  - hegre.com/photos
+  - hegre.com/galleries
+  performer_urls:
+  - hegre.com/models
+  scene_urls:
+  - hegre.com/movies
+  - hegre.com/films
+  - hegre.com/massage
+  - hegre.com/sexed
+version: "20261221.134529"
+date: "2026-12-21 13:45:29"
+content_hash: cff3724ba6c9fa54002416281716e787479d26b4a880c835b38a7d9ea04012e8
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hegre.yml
+- hegre_scraper.py

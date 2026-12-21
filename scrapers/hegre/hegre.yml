@@ -1,0 +1,96 @@
+name: "XS: Hegre"
+
+# hegre.com renders pages in a locale guessed from the requester's IP, so the
+# script forces ?locale=en on every page request. Final scene/gallery/performer
+# results embed their thumbnail as a data: URI through the same browser session;
+# search results stay lightweight and sceneByName is wrapped to drop images.
+
+sceneByURL:
+  - action: script
+    url:
+      - hegre.com/movies
+      - hegre.com/films
+      - hegre.com/massage
+      - hegre.com/sexed
+    script:
+      - python3
+      - hegre_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - hegre_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hegre_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hegre_scraper.py
+    - --stash
+    - sceneByFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - hegre.com/photos
+      - hegre.com/galleries
+    script:
+      - python3
+      - hegre_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - hegre_scraper.py
+    - --stash
+    - galleryByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - hegre.com/models
+    script:
+      - python3
+      - hegre_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - hegre_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - hegre_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.hegre.com/'

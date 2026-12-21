@@ -1,0 +1,19 @@
+id: hobbyporn
+name: "XS: HobbyPorn"
+metadata:
+  description: Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).
+  performer_urls:
+  - hobby.porn/model
+  scene_urls:
+  - hobby.porn/video
+version: "20261221.133506"
+date: "2026-12-21 13:35:06"
+content_hash: 5ed3dd591498174badd990edb02dfdc2a27b0cd9a2a135d802719e913e13777b
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hobbyporn.yml
+- hobbyporn_scraper.py
