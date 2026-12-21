@@ -46,6 +46,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -70,7 +71,7 @@ TIMEOUT = 30
 FLARESOLVERR_URL = (
     os.environ.get("WORLDPHQ_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL")
-    or "http://flaresolverr:8191/v1"
+    or _solver_default_url()
 )
 # Keep the solver attempts inside the orchestrator's 45 s per-scraper budget.
 FLARESOLVERR_TIMEOUT = int(

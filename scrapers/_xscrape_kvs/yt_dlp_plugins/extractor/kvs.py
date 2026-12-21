@@ -54,6 +54,7 @@ from yt_dlp.utils import (
 try:
     from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
         request_with_session as _request_with_session_shared,
+        solver_default_url as _solver_default_url_shared,
     )
 except ImportError:  # repo tests load plugins via spec_from_file_location
     import sys as _sys
@@ -66,6 +67,7 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
         _sys.path.insert(0, str(_shared_plugins))
     from _xscrape_flaresolverr import (  # type: ignore[no-redef]
         request_with_session as _request_with_session_shared,
+        solver_default_url as _solver_default_url_shared,
     )
 
 
@@ -84,7 +86,7 @@ __all__ = [
 FLARESOLVERR_URL = (
     os.environ.get("KVS_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL")
-    or "http://flaresolverr:8191/v1"
+    or _solver_default_url_shared()
 )
 FLARESOLVERR_TIMEOUT = int(
     os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 45000)

@@ -53,27 +53,29 @@ case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
 `curl_cffi` is used when installed; otherwise the scraper falls back to
 `curl`/`urllib`.
 
-### FlareSolverr
+### Solver (FlareSolverr / Byparr)
 
-See [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+See [the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 A proxy in a non-gated country avoids the age gate but Cloudflare usually
 answers it with a JavaScript challenge. On a blocked or gated response the
-scraper retries through FlareSolverr at
+scraper retries through the configured solver at
 `BOYFRIENDTV_FLARESOLVERR_URL` / `FLARESOLVERR_URL` (default
-`http://flaresolverr:8191/v1`), forwarding the configured proxy to the solver.
+`http://flaresolverr:8191/v1`, or `http://byparr:8191/v1` when
+`USE_SOLVER=byparr`), forwarding the configured proxy to the solver.
 
-The Stash scraper and yt-dlp plugin use separate named FlareSolverr sessions
-(`BOYFRIENDTV_FLARESOLVERR_SESSION`, default `boyfriendtv` for Stash and
-`boyfriendtv-ytdlp` for yt-dlp) so a concurrent Stash scrape and downloader run
-cannot drive the same browser tab and crash it. Each session stays warm on its
-own: solving the challenge the first time takes roughly 80 seconds, then later
-requests for that client return in seconds. The script scraper's solver
-window defaults to 120 seconds, so an unattended cold scrape can complete;
-override it in milliseconds with `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS`. Warming
-the session is still the fastest option after a FlareSolverr restart or when
-the clearance expires:
+In FlareSolverr mode (the default) the Stash scraper and yt-dlp plugin use
+separate named sessions (`BOYFRIENDTV_FLARESOLVERR_SESSION`, default
+`boyfriendtv` for Stash and `boyfriendtv-ytdlp` for yt-dlp) so a concurrent
+Stash scrape and downloader run cannot drive the same browser tab and crash it.
+Each session stays warm on its own: solving the challenge the first time takes
+roughly 80 seconds, then later requests for that client return in seconds.
+Byparr is stateless, so it skips named sessions and sends the proxy as
+`X-Proxy-*` headers. The script scraper's solver window defaults to 120 seconds,
+so an unattended cold scrape can complete; override it in milliseconds with
+`BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS`. Warming is still the fastest option
+after a solver restart or when the clearance expires:
 
 ```sh
 python3 boyfriendtv_scraper.py --warm '<site>/videos/<id>/<slug>/'

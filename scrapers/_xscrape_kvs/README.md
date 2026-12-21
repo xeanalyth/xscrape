@@ -65,12 +65,14 @@ this tree with the other package extractors into one `xscrape` yt-dlp plugin
 package.
 
 Love4Porn and CrazyPorn answer every request with a Cloudflare challenge, so
-both the scraper and the extractor fetch pages through FlareSolverr. Configure
+both the scraper and the extractor fetch pages through a solver (FlareSolverr
+by default, or Byparr with `USE_SOLVER=byparr`). Configure
 `KVS_FLARESOLVERR_URL` (or `FLARESOLVERR_URL`) and, optionally,
-`KVS_FLARESOLVERR_TIMEOUT_MS` (default 45000). Both clients reuse named
-sessions (`KVS_FLARESOLVERR_SESSION`, default `kvs` for Stash and `kvs-ytdlp`
-for yt-dlp), rebuilding a dead session once. See
-[the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+`KVS_FLARESOLVERR_TIMEOUT_MS` (default 45000). In FlareSolverr mode both
+clients reuse named sessions (`KVS_FLARESOLVERR_SESSION`, default `kvs` for
+Stash and `kvs-ytdlp` for yt-dlp), rebuilding a dead session once; Byparr is
+stateless and uses per-request `X-Proxy-*` headers. See
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 ## Settings
@@ -82,7 +84,7 @@ All settings are environment variables; no `config.ini` is needed.
 - If a configured proxy is rejected or serves a Cloudflare challenge, the
   request is retried directly before falling back to FlareSolverr.
 - `NO_PROXY` is honoured, and localhost, `127.0.0.1`, `::1`, `10.10.0.0/16`,
-  `flaresolverr` and `jellyfin` always bypass the proxy.
+  `flaresolverr`, `byparr` and `jellyfin` always bypass the proxy.
 - `--proxy` overrides the environment for one run.
 - SOCKS proxies are supported through `curl`.
 

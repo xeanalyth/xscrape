@@ -36,6 +36,7 @@ try:
         flaresolverr_post as _flaresolverr_post_shared,
         request_with_session as _request_with_session_shared,
         session_failed as _session_failed_shared,
+        solver_default_url as _solver_default_url_shared,
     )
 except ImportError:  # repo tests load plugins via spec_from_file_location
     import sys as _sys
@@ -51,6 +52,7 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
         flaresolverr_post as _flaresolverr_post_shared,
         request_with_session as _request_with_session_shared,
         session_failed as _session_failed_shared,
+        solver_default_url as _solver_default_url_shared,
     )
 
 
@@ -59,7 +61,7 @@ __all__ = ["BoyFriendTVIE"]
 FLARESOLVERR_URL = (
     os.environ.get("BOYFRIENDTV_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL")
-    or "http://flaresolverr:8191/v1"
+    or _solver_default_url_shared()
 )
 def _timeout_ms(name, default):
     raw = os.environ.get(name)
@@ -108,11 +110,16 @@ def _flaresolverr_payload(url, proxy):
     return payload
 
 
-def _flaresolverr_post(payload, timeout):
+def _flaresolverr_post(payload, timeout, headers=None):
+    if headers:
+        return _flaresolverr_post_shared(
+            FLARESOLVERR_URL, payload, timeout, headers=headers)
     return _flaresolverr_post_shared(FLARESOLVERR_URL, payload, timeout)
 
 
-def _flaresolverr_post_endpoint(endpoint, payload, timeout):
+def _flaresolverr_post_endpoint(endpoint, payload, timeout, headers=None):
+    if headers:
+        return _flaresolverr_post(payload, timeout, headers=headers)
     return _flaresolverr_post(payload, timeout)
 
 

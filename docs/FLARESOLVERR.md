@@ -1,12 +1,16 @@
-# FlareSolverr
+# FlareSolverr and Byparr
 
 Some sites in the collection answer automated requests with a Cloudflare
-challenge. xscrape handles those as follows:
+challenge. xscrape can drive either FlareSolverr or
+[Byparr](https://github.com/ThePhaseless/Byparr) as the solver backend. Select
+it with `USE_SOLVER=flaresolverr` (default) or `USE_SOLVER=byparr`; all other
+solver settings and package variables keep their existing names. xscrape
+handles challenges as follows:
 
 - ordinary scrapers return a usable result when the direct request succeeds;
-- several packages retry a blocked or challenge page through
-  [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr), a small API that
-  drives Chrome to clear the challenge and returns the solved HTML and cookies;
+- several packages retry a blocked or challenge page through a solver API
+  (FlareSolverr or Byparr) that drives a browser to clear the challenge and
+  returns the solved HTML and cookies;
 - the shared cookie store can replay the solved clearance with the solver's
   User-Agent for the same proxy route (see
   [`COOKIES.md`](COOKIES.md)).
@@ -30,12 +34,14 @@ empty result or a documented block instead of failing the whole Stash job.
 Other KVS-family sites can also fall back to the solver when a challenge page is
 returned. The disabled SpankBang package has an optional solver fallback too.
 
-Every solver-backed package now uses a reusable named FlareSolverr session, so
-a challenge solved on the first request stays warm for later requests from the
-same client. The Stash scraper and the yt-dlp plugin use separate session names
-by default so a concurrent scrape and download cannot drive the same browser
-tab. A session that FlareSolverr reports as crashed or disconnected is
-recreated once and the request retried.
+With `USE_SOLVER=flaresolverr` (the default), every solver-backed package reuses
+a named FlareSolverr session, so a challenge solved on the first request stays
+warm for later requests from the same client. The Stash scraper and the yt-dlp
+plugin use separate session names by default so a concurrent scrape and
+download cannot drive the same browser tab. A session that FlareSolverr
+reports as crashed or disconnected is recreated once and the request retried.
+Byparr is stateless, so in `byparr` mode sessions are skipped and each solve
+opens a fresh browser.
 
 ## Docker Compose example
 
@@ -60,8 +66,8 @@ services:
       # Default used by xscrape when no package-specific variable is set.
       - FLARESOLVERR_URL=http://flaresolverr:8191/v1
       # Keep the local solver and other LAN services off the external proxy.
-      - NO_PROXY=localhost,127.0.0.1,::1,flaresolverr,jellyfin
-      - no_proxy=localhost,127.0.0.1,::1,flaresolverr,jellyfin
+      - NO_PROXY=localhost,127.0.0.1,::1,flaresolverr,byparr,jellyfin
+      - no_proxy=localhost,127.0.0.1,::1,flaresolverr,byparr,jellyfin
       # Optional external proxy. xscrape forwards the configured proxy to
       # FlareSolverr in each request payload.
       # - HTTPS_PROXY=http://proxy.example:3128
@@ -106,6 +112,64 @@ services:
       start_period: 20s
 ```
 
+### Byparr Compose example
+
+To use Byparr instead of FlareSolverr, replace the FlareSolverr service with
+Byparr, point the solver endpoint at the Byparr service
+(`FLARESOLVERR_URL=http://byparr:8191/v1`), and set `USE_SOLVER=byparr` in both
+the Stash and downloader environments:
+
+```yaml
+services:
+  stash:
+    image: stashapp/stash:latest
+    container_name: stash
+    restart: unless-stopped
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./stash-config:/root/.stash
+      - /path/to/media:/data
+    environment:
+      - USE_SOLVER=byparr
+      - FLARESOLVERR_URL=http://byparr:8191/v1
+      # Keep the local solver and other LAN services off the external proxy.
+      - NO_PROXY=localhost,127.0.0.1,::1,flaresolverr,byparr,jellyfin
+      - no_proxy=localhost,127.0.0.1,::1,flaresolverr,byparr,jellyfin
+      # Optional external proxy. xscrape sends it to Byparr as per-request
+      # X-Proxy-Server/X-Proxy-Username/X-Proxy-Password request headers.
+      # - HTTPS_PROXY=http://proxy.example:3128
+      # - HTTP_PROXY=http://proxy.example:3128
+      # - ALL_PROXY=http://proxy.example:3128
+    depends_on:
+      - byparr
+
+  byparr:
+    # Pin the release and get the current tag from
+    # https://github.com/ThePhaseless/Byparr/releases.
+    image: ghcr.io/thephaseless/byparr:latest
+    container_name: byparr
+    restart: unless-stopped
+    environment:
+      # Pin locale and timezone. Without these, proxied requests make an extra
+      # lookup through the proxy to derive them from the public IP.
+      - BROWSER_LOCALE=en-US
+      - BROWSER_TIMEZONE=UTC
+    # Chrome needs more than Docker's default 64 MiB /dev/shm.
+    shm_size: 2gb
+    # Only publish on loopback for host-side downloaders. Proxy credentials
+    # travel in plaintext HTTP headers, so never expose this API to the
+    # internet; the service has no authentication.
+    ports:
+      - "127.0.0.1:8191:8191"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8191/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+```
+
 Start it with:
 
 ```sh
@@ -120,8 +184,8 @@ curl -fsS http://127.0.0.1:8191/
 docker compose ps
 ```
 
-`GET /` returns the FlareSolverr version and the browser User-Agent it will
-use. `GET /health` returns `{"status": "ok"}`.
+`GET /` returns the solver version and the browser User-Agent it will use.
+`GET /health` returns `{"status": "ok"}`.
 
 ### Installing xscrape into the Stash volume
 
@@ -150,6 +214,30 @@ downloader runs in another container on the same Compose network, point it at
 `http://flaresolverr:8191/v1` instead.
 
 ## Configuration
+
+### Solver backend
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `USE_SOLVER` | `flaresolverr` | `flaresolverr` or `byparr`. Unknown values fall back to `flaresolverr`. |
+
+When `USE_SOLVER=byparr`:
+
+- the default endpoint becomes `http://byparr:8191/v1`; `FLARESOLVERR_URL` and
+  the package-specific `*_FLARESOLVERR_URL` variables still override it;
+- only GET-style `request.get` payloads are sent. Byparr is stateless and does
+  not support sessions or `request.post`, so `sessions.*` and POST payloads
+  return no result instead of being sent;
+- named sessions are skipped, because Byparr opens a fresh browser per request.
+  The shared session-locking/cleanup machinery stays inactive in this mode;
+- proxy details are removed from the JSON body and sent as per-request
+  `X-Proxy-Server`, `X-Proxy-Username` and `X-Proxy-Password` headers instead.
+  Byparr silently ignores a FlareSolverr-style JSON `proxy` object.
+  `X-Proxy-Username` and `X-Proxy-Password` only apply alongside
+  `X-Proxy-Server`; xscrape omits credentials when no proxy server is set.
+
+With `USE_SOLVER=flaresolverr` (the default), named sessions are reused, and
+the proxy is passed in the request payload.
 
 ### Endpoint and timeouts
 
@@ -189,8 +277,9 @@ package's `README.md` for its full list of variables.
 
 ### Named sessions
 
-All solver-backed packages reuse a named session. The defaults keep Stash and
-yt-dlp separate; setting the environment variable overrides both clients.
+In FlareSolverr mode all solver-backed packages reuse a named session. The
+defaults keep Stash and yt-dlp separate; setting the environment variable
+overrides both clients. Byparr ignores these settings.
 
 | Variable | Default | Notes |
 | --- | --- | --- |
@@ -236,20 +325,31 @@ and profile.
 
 ### Proxy behavior
 
-FlareSolverr's Chrome instance does not inherit `HTTP_PROXY`/`HTTPS_PROXY`.
-xscrape therefore resolves the proxy for the request (site override, then the
-standard proxy environment variables), skips it for `NO_PROXY` hosts, and sends
-it in the solver payload as FlareSolverr's `proxy` object. The browser that
-solves the challenge then uses the same egress as the direct requests. The API
-call to FlareSolverr itself is always made directly and must bypass the
-external proxy, so include `flaresolverr` (and any hostname you use for it) in
-`NO_PROXY` on the Stash and downloader containers.
+The solver browser does not inherit `HTTP_PROXY`/`HTTPS_PROXY`. xscrape
+therefore resolves the proxy for the request (site override, then the standard
+proxy environment variables), skips it for `NO_PROXY` hosts, and forwards it to
+the solver:
 
-Credentials are passed to FlareSolverr in the request body. Because INFO logging
+- in `flaresolverr` mode it is sent in the request payload as FlareSolverr's
+  `proxy` object;
+- in `byparr` mode it is sent as the `X-Proxy-Server`, `X-Proxy-Username` and
+  `X-Proxy-Password` HTTP request headers.
+
+The browser that solves the challenge then uses the same egress as the direct
+requests. The API call to the solver itself is always made directly and must
+bypass the external proxy, so include `flaresolverr` and `byparr` (plus any
+hostname you use for them) in `NO_PROXY` on the Stash and downloader
+containers.
+
+FlareSolverr receives credentials in the request body. Because its INFO logging
 prints the whole body, keep `LOG_LEVEL=warning` unless you are actively
-debugging and can protect the logs.
+debugging and can protect the logs. Byparr receives proxy credentials in
+plaintext HTTP request headers, so keep Byparr on loopback or a private
+container network and never publish it to the internet.
 
 ### Solver container settings
+
+FlareSolverr settings:
 
 | Variable | Default | Notes |
 | --- | --- | --- |
@@ -260,8 +360,21 @@ debugging and can protect the logs.
 | `TZ` | `UTC` | Log and browser timezone. |
 | `LANG` | none | Browser language, for example `en_GB`. |
 
+Byparr settings:
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `BROWSER_LOCALE` | none | Pin the browser locale, for example `en-US`. Without it a proxied request looks up the public IP through the proxy to derive the locale. |
+| `BROWSER_TIMEZONE` | none | Pin the browser timezone, for example `UTC`. Without it a proxied request looks up the public IP through the proxy to derive the timezone. |
+
+Pinning `BROWSER_LOCALE` and `BROWSER_TIMEZONE` avoids an extra public-IP lookup
+through the proxy on every request, which adds latency and can fail when the
+egress is slow or blocked.
+
 The solver has no authentication. Keep it on a private Docker network or bound
-to loopback; never publish port 8191 to the internet.
+to loopback; never publish port 8191 to the internet. Because Byparr carries
+proxy credentials in plaintext request headers, plain loopback or a private
+Docker network is strongly preferred over exposing it beyond the host.
 
 ### Clearance replay
 
@@ -291,13 +404,19 @@ User-Agent are not stored. The store lives under `XSCRAPE_COOKIE_DIR` (default
   establish its session. If solves time out repeatedly after earlier crashes,
   restart the solver container.
 - **`ERR_TUNNEL_CONNECTION_FAILED` or "your IP is banned"** — the solver cannot
-  reach the site through the forwarded proxy or egress. This is a route or IP
+  reach the site through the forwarded proxy or egress. In Byparr mode check
+  that proxy details are sent as `X-Proxy-Server`/`X-Proxy-Username`/
+  `X-Proxy-Password` headers (Byparr ignores a JSON `proxy` body and ignores
+  username/password headers without `X-Proxy-Server`). This is a route or IP
   ban problem, not a solver configuration problem; change the proxy/egress and
   retry.
+- **Byparr solves are slow or proxy-dependent** — pin `BROWSER_LOCALE` and
+  `BROWSER_TIMEZONE` in the Byparr container so proxied requests do not look up
+  the public IP through the proxy to derive them on every solve.
 - **Solver works from the host but not from Stash** — inside a container
   `localhost` is the Stash container itself. Use the Compose service name
-  (`http://flaresolverr:8191/v1`) on the shared network, or the host's address
-  only if it is reachable from the container.
+  (`http://flaresolverr:8191/v1` or `http://byparr:8191/v1`) on the shared
+  network, or the host's address only if it is reachable from the container.
 - **Proxy credentials appear in solver logs** — `LOG_LEVEL=info` logs the
   complete request body. Switch to `warning`, rotate any credentials that were
   written to old logs, and restrict access to the log volume.

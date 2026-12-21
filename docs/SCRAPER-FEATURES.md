@@ -176,7 +176,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 
 ## Network requirements
 
-- **FlareSolverr:** optional fallback in BoyFriendTV, Classic Retro Sex, HQPorner, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; the disabled SpankBang package also supports it.
+- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, HQPorner, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.

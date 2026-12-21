@@ -17,3 +17,9 @@ def isolated_cookie_store():
                 os.environ.pop("XSCRAPE_COOKIE_DIR", None)
             else:
                 os.environ["XSCRAPE_COOKIE_DIR"] = previous
+
+
+@pytest.fixture(autouse=True)
+def default_solver_backend(monkeypatch):
+    """Keep tests deterministic regardless of the host solver backend."""
+    monkeypatch.setenv("USE_SOLVER", "flaresolverr")

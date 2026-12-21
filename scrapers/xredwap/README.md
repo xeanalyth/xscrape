@@ -46,17 +46,20 @@ Proxy order: `--proxy`, `XREDWAP_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY`. `NO_PROXY` is honoured for environment proxies. `curl` handles
 HTTP(S) and SOCKS proxies.
 
-FlareSolverr is used as a fallback for Cloudflare/403/429/503 responses. See
-[the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+A solver (FlareSolverr by default, or Byparr with `USE_SOLVER=byparr`) is used
+as a fallback for Cloudflare/403/429/503 responses. See
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour. Set
 `XREDWAP_FLARESOLVERR_URL` or `FLARESOLVERR_URL` (default
-`http://flaresolverr:8191/v1`). When either variable is set explicitly, any
-request failure also falls back to FlareSolverr. The configured proxy is
+`http://flaresolverr:8191/v1`, or `http://byparr:8191/v1` with
+`USE_SOLVER=byparr`). When either variable is set explicitly, any
+request failure also falls back to the solver. The configured proxy is
 forwarded to the solver's browser, so the solve uses the same egress as direct
-requests; hosts excluded by `NO_PROXY` are fetched directly. The Stash scraper
-and yt-dlp plugin reuse named sessions (`XREDWAP_FLARESOLVERR_SESSION`, default
-`xredwap` for Stash and `xredwap-ytdlp` for yt-dlp), rebuilding a dead session
-once. FlareSolverr
+requests; hosts excluded by `NO_PROXY` are fetched directly. In FlareSolverr
+mode the Stash scraper and yt-dlp plugin reuse named sessions
+(`XREDWAP_FLARESOLVERR_SESSION`, default `xredwap` for Stash and
+`xredwap-ytdlp` for yt-dlp), rebuilding a dead session once; Byparr is
+stateless. FlareSolverr
 cannot fix the current `CONNECT 503`/direct-timeout block because the solver
 host cannot reach xredwap.com either.
 

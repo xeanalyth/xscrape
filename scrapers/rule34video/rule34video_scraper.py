@@ -42,6 +42,7 @@ from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,

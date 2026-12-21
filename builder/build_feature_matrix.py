@@ -477,11 +477,12 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
         "",
         "## Network requirements",
         "",
-        "- **FlareSolverr:** optional fallback in " +
+        "- **Solver (FlareSolverr or Byparr):** optional fallback in " +
         ", ".join(flaresolverr_names()) +
         ". Configure it with the package-specific variable "
         "(for example `HQPORNER_FLARESOLVERR_URL`) or the shared "
-        "`FLARESOLVERR_URL`; the disabled SpankBang package also supports it.",
+        "`FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. "
+        "The disabled SpankBang package also supports the solver.",
         "- **TLS impersonation (`curl_cffi`):** noted per package above. Stash",
         "  scripts use it when available and fall back to stdlib/system `curl`;",
         "  yt-dlp plugins use the host yt-dlp impersonation support.",

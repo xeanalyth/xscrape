@@ -76,9 +76,9 @@ metadata:
   - boyfriendstar.com/embed/
   - boyfriendfan.com/videos/
   - boyfriendfan.com/embed/
-version: "20261221.113523"
-date: "2026-12-21 11:35:23"
-content_hash: ac83f9afa544d05c7ba47e2ff316269a186259df27758933a84264f5a295d555
+version: "20261221.115615"
+date: "2026-12-21 11:56:15"
+content_hash: 2d5344131227581844b4d2ad094d48694e99b6a3e4212bead716f5394c3dad6e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

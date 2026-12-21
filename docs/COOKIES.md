@@ -51,12 +51,12 @@ service binds to the egress IP and User-Agent (`cf_clearance`, `__cf_bm`,
 `cf_chl_*`, `__ddg*`, `datadome`) are **not** harvested from ordinary
 responses, because reusing a stale clearance after a proxy or browser-profile
 change only produces confusing failures. Paste those through the site's
-environment override, or let a configured solver (FlareSolverr) import the
-cookies it solved.
+environment override, or let a configured solver (FlareSolverr or Byparr)
+import the cookies it solved.
 
 ## Solver clearance replay
 
-When a FlareSolverr request succeeds, the script scrapers store the solution's
+When a solver request succeeds, the script scrapers store the solution's
 cookies with the solver's exact `User-Agent` and an egress key derived from the
 proxy that solved the challenge. A later solve for the same site and egress
 replaces the previous solver cookies, including across parent/subdomain cookie
@@ -91,7 +91,7 @@ yt-dlp --cookies /somewhere/cookies.txt '<scene url>'
 ```
 
 Solver-bound entries are omitted from the export, so yt-dlp never replays a
-challenge clearance from a different egress; the extractor's own FlareSolverr
+challenge clearance from a different egress; the extractor's own solver
 fallback re-solves instead.
 
 ### Mounting one shared cookies file

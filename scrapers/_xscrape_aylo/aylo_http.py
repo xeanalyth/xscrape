@@ -133,7 +133,7 @@ def _first_env(names: Iterable[str]) -> Optional[str]:
 
 def _is_local_url(url: str) -> bool:
     host = urllib.parse.urlsplit(url).hostname or ""
-    if host in ("localhost", "127.0.0.1", "::1", "flaresolverr", "jellyfin"):
+    if host in ("localhost", "127.0.0.1", "::1", "flaresolverr", "byparr", "jellyfin"):
         return True
     if host.startswith("10.10."):
         return True

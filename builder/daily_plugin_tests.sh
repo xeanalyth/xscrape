@@ -13,7 +13,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG_DIR="$ROOT/logs/live-tests"
 mkdir -p "$LOG_DIR"
 
-export NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,jellyfin"
+export NO_PROXY="localhost,127.0.0.1,::1,10.10.0.0/16,flaresolverr,byparr,jellyfin"
 export no_proxy="$NO_PROXY"
 
 exec 9>"$LOG_DIR/.run.lock"

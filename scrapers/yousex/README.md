@@ -38,20 +38,23 @@ Parsed fields:
 YouSexMe does not provide reliable performer or studio credits. The page's
 "starring" value is the upstream source (`Xvideos`), not a performer.
 
-## Search and FlareSolverr
+## Search and solver
 
-See [the FlareSolverr guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+See [the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
 shared behaviour.
 
 Scene pages are directly fetchable. The `/find/?s=` search results are loaded
-through a Cloudflare-protected AJAX endpoint, so the scraper uses FlareSolverr
-for name search when it is reachable.
+through a Cloudflare-protected AJAX endpoint, so the scraper uses a solver
+(FlareSolverr by default, or Byparr with `USE_SOLVER=byparr`) for name search
+when it is reachable.
 
 Default endpoint:
 
 ```text
 http://flaresolverr:8191/v1
 ```
+
+With `USE_SOLVER=byparr` the default becomes `http://byparr:8191/v1`.
 
 Override with:
 
@@ -61,10 +64,11 @@ export YOUSEX_FLARESOLVERR_URL=http://your-flaresolverr:8191/v1
 export FLARESOLVERR_URL=http://your-flaresolverr:8191/v1
 ```
 
-The scraper reuses a named session (`YOUSEX_FLARESOLVERR_SESSION`, default
-`yousex`), rebuilding it once if FlareSolverr reports the browser or tab as
-gone. If FlareSolverr is unavailable, URL scraping still works and name search
-simply returns no results.
+In FlareSolverr mode the scraper reuses a named session
+(`YOUSEX_FLARESOLVERR_SESSION`, default `yousex`), rebuilding it once if
+FlareSolverr reports the browser or tab as gone; Byparr skips named sessions.
+If the solver is unavailable, URL scraping still works and name search simply
+returns no results.
 
 ## Standalone CLI
 
@@ -81,8 +85,9 @@ Proxy order: `--proxy`, `YOUSEX_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY` (upper or lower case). `NO_PROXY` is honoured for environment
 proxies. `curl` handles HTTP(S) and SOCKS proxies.
 
-FlareSolverr is always contacted without the external proxy, but the
-configured proxy is forwarded to its browser.
+The solver is always contacted without the external proxy, but the configured
+proxy is forwarded to its browser (as a FlareSolverr JSON proxy block or Byparr
+`X-Proxy-*` headers).
 
 ## Tests
 

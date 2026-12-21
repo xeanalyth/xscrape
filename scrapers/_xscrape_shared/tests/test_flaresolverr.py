@@ -370,3 +370,243 @@ def test_request_with_session_runs_without_session_when_create_fails():
     assert [call["cmd"] for call in calls] == [
         "sessions.list", "sessions.create", "sessions.list", "request.get"]
     assert "session" not in calls[-1]
+
+
+def test_byparr_request_uses_proxy_headers_without_sessions(
+        tmp_path, monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(fr, "_raw_post", fake_raw)
+    endpoint = "http://byparr:8191/v1"
+    data = fr.request_with_session(
+        endpoint,
+        {"cmd": "request.get", "url": "https://example.test/",
+         "session": "old", "proxy": {"url": "http://old:1"}},
+        5, session="site-session",
+        proxy="http://user:p%40ss@proxy.example:3128")
+    assert data["solution"]["response"] == "<html/>"
+    assert len(calls) == 1
+    payload, headers = calls[0]
+    assert "session" not in payload
+    assert "proxy" not in payload
+    assert headers["X-Proxy-Server"] == "http://proxy.example:3128"
+    assert headers["X-Proxy-Username"] == "user"
+    assert headers["X-Proxy-Password"] == "p@ss"
+    assert fr.ensure_session(endpoint, "site-session") is None
+    assert fr.flaresolverr_post(
+        endpoint, {"cmd": "sessions.list"}, 5) is None
+
+
+def test_byparr_post_translates_payload_proxy_and_strips_session(
+        tmp_path, monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok"}
+
+    monkeypatch.setattr(fr, "_raw_post", fake_raw)
+    fr.flaresolverr_post(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/",
+         "proxy": {"url": "socks5://proxy.example:1080",
+                   "username": "u", "password": "p"},
+         "session": "ignored"},
+        5)
+    payload, headers = calls[0]
+    assert payload["url"] == "https://example.test/"
+    assert "proxy" not in payload and "session" not in payload
+    assert headers == {
+        "X-Proxy-Server": "socks5://proxy.example:1080",
+        "X-Proxy-Username": "u",
+        "X-Proxy-Password": "p",
+    }
+
+
+def test_default_solver_url_follows_backend(monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.delenv("USE_SOLVER", raising=False)
+    assert fr.solver_kind() == "flaresolverr"
+    assert fr.solver_default_url() == "http://flaresolverr:8191/v1"
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    assert fr.solver_kind() == "byparr"
+    assert fr.solver_default_url() == "http://byparr:8191/v1"
+
+
+def test_ytdlp_session_helper_supports_byparr_mode(tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    helper = Path(__file__).parents[2] / "hqporner" / "yt_dlp_plugins" / "extractor" / "_xscrape_flaresolverr.py"
+    spec = importlib.util.spec_from_file_location("solver_byparr", helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok", "solution": {"response": "ok"}}
+
+    monkeypatch.setattr(module, "_raw_post", fake_raw)
+    assert module.request_with_session(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://x.test/",
+         "session": "ignored"},
+        5, session="site", proxy="http://proxy.example:3128"
+    )["status"] == "ok"
+    assert calls[0][0]["url"] == "https://x.test/"
+    assert "session" not in calls[0][0]
+    assert calls[0][1]["X-Proxy-Server"] == "http://proxy.example:3128"
+    assert module.solver_default_url() == "http://byparr:8191/v1"
+
+
+def test_byparr_rejects_sessions_and_post_requests(tmp_path, monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append(payload)
+        return {"status": "ok"}
+
+    monkeypatch.setattr(fr, "_raw_post", fake_raw)
+    endpoint = "http://byparr:8191/v1"
+    assert fr.flaresolverr_post(
+        endpoint, {"cmd": "sessions.create", "session": "s"}, 5) is None
+    assert fr.flaresolverr_post(
+        endpoint, {"cmd": "request.post", "url": "https://example.test/",
+                   "postData": "a=b"}, 5) is None
+    assert calls == []
+
+
+def test_byparr_drops_proxy_credentials_without_server(
+        tmp_path, monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok"}
+
+    monkeypatch.setattr(fr, "_raw_post", fake_raw)
+    fr.flaresolverr_post(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/",
+         "proxy": {"username": "lonely", "password": "secret"}},
+        5)
+    assert "proxy" not in calls[0][0]
+    assert calls[0][1] == {}
+
+    fr.flaresolverr_post(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/"}, 5,
+        headers={"X-Proxy-Username": "u", "X-Proxy-Password": "p"})
+    assert calls[1][1] == {}
+    assert fr.solver_proxy_headers("http://proxy.example:3128") == {
+        "X-Proxy-Server": "http://proxy.example:3128",
+    }
+    assert fr.solver_proxy_headers("not-a-url") == {}
+
+
+def test_byparr_request_with_session_translates_payload_proxy_fallback(
+        monkeypatch):
+    import xscrape_common.flaresolverr as fr
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    calls = []
+
+    def fake_post(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok"}
+
+    fr.request_with_session(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/",
+         "session": "old",
+         "proxy": {"url": "http://proxy.example:3128",
+                   "username": "u", "password": "p"}},
+        5, session="site-session", post=fake_post)
+    payload, headers = calls[0]
+    assert "session" not in payload and "proxy" not in payload
+    assert headers == {
+        "X-Proxy-Server": "http://proxy.example:3128",
+        "X-Proxy-Username": "u",
+        "X-Proxy-Password": "p",
+    }
+
+    fr.request_with_session(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/",
+         "proxy": {"url": "http://payload.example:3128"}},
+        5, proxy="http://explicit.example:3128", post=fake_post)
+    assert calls[1][1] == {
+        "X-Proxy-Server": "http://explicit.example:3128",
+    }
+
+
+def test_ytdlp_byparr_helper_rejects_post_and_translates_payload_proxy(
+        tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    helper = Path(__file__).parents[2] / "hqporner" / "yt_dlp_plugins" / "extractor" / "_xscrape_flaresolverr.py"
+    spec = importlib.util.spec_from_file_location("solver_byparr_reject", helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setenv("XSCRAPE_FLARESOLVERR_LOCK_DIR", str(tmp_path / "locks"))
+    monkeypatch.setenv("FLARESOLVERR_QUEUE_TIMEOUT_MS", "1000")
+    calls = []
+
+    def fake_raw(endpoint, payload, timeout, headers=None):
+        calls.append((dict(payload), dict(headers or {})))
+        return {"status": "ok"}
+
+    monkeypatch.setattr(module, "_raw_post", fake_raw)
+    assert module.flaresolverr_post(
+        "http://byparr:8191/v1",
+        {"cmd": "request.post", "url": "https://example.test/"}, 5) is None
+    assert module.flaresolverr_post(
+        "http://byparr:8191/v1",
+        {"cmd": "sessions.list"}, 5) is None
+    assert calls == []
+
+    module.request_with_session(
+        "http://byparr:8191/v1",
+        {"cmd": "request.get", "url": "https://example.test/",
+         "session": "old",
+         "proxy": {"url": "http://proxy.example:3128",
+                   "username": "u", "password": "p"}},
+        5, session="site")
+    payload, headers = calls[0]
+    assert "session" not in payload and "proxy" not in payload
+    assert headers == {
+        "X-Proxy-Server": "http://proxy.example:3128",
+        "X-Proxy-Username": "u",
+        "X-Proxy-Password": "p",
+    }

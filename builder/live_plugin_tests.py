@@ -268,7 +268,7 @@ def is_public_url(url: str) -> bool:
     if not host:
         return False
     host = host.lower()
-    if host in {"localhost", "jellyfin", "flaresolverr"} or host.endswith(".local"):
+    if host in {"localhost", "jellyfin", "flaresolverr", "byparr"} or host.endswith(".local"):
         return False
     try:
         address = ipaddress.ip_address(host)

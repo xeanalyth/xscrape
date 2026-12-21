@@ -17,7 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 try:  # pragma: no cover - Linux is the target platform
     import fcntl
@@ -182,11 +182,14 @@ def _touch_session(endpoint: str, session: str, state_path: Path) -> None:
 
 
 def _raw_post(endpoint: str, payload: Dict[str, Any],
-              timeout: float) -> Optional[Dict[str, Any]]:
+              timeout: float,
+              headers: Optional[Mapping[str, str]] = None) -> Optional[Dict[str, Any]]:
     """POST one API call directly (no queue/lock management)."""
+    request_headers = dict(headers or {})
+    request_headers.setdefault("Content-Type", "application/json")
     request = urllib.request.Request(
         endpoint, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"})
+        headers=request_headers)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(request, timeout=timeout) as response:
@@ -268,22 +271,33 @@ def cleanup_idle_sessions(endpoint: str,
 
 
 def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
-                      timeout: float) -> Optional[Dict[str, Any]]:
-    """Send a queued, session-safe FlareSolverr API request.
-
-    At most ``FLARESOLVERR_MAX_CONCURRENCY`` requests (default 1) run at once
-    across processes sharing the lock directory.  Requests wait up to
-    ``FLARESOLVERR_QUEUE_TIMEOUT_MS`` for a slot.  Named sessions are also
-    locked so two requests never navigate the same browser tab concurrently,
-    and idle tracked sessions are destroyed when later requests run.
-    """
+                      timeout: float,
+                      headers: Optional[Mapping[str, str]] = None
+                      ) -> Optional[Dict[str, Any]]:
+    """Send a queued, session-safe FlareSolverr or Byparr API request."""
     if not endpoint or not isinstance(payload, dict):
         return None
     endpoint = str(endpoint).strip()
     if not endpoint:
         return None
+    kind = solver_kind()
+    request_headers = dict(headers or {})
+    request_payload = payload
     cmd = str(payload.get("cmd") or "")
-    session = str(payload.get("session") or "").strip()
+    if kind == SOLVER_BYPARR:
+        # Byparr is stateless and only implements GET solves.
+        if cmd != "request.get":
+            return None
+        request_payload = dict(payload)
+        proxy_block = request_payload.pop("proxy", None)
+        request_payload.pop("session", None)
+        if not request_headers and isinstance(proxy_block, dict):
+            request_headers = _proxy_headers_from_config(proxy_block)
+        request_headers = _sanitize_byparr_headers(request_headers)
+        cmd = str(request_payload.get("cmd") or "")
+    else:
+        request_payload = dict(payload)
+    session = str(request_payload.get("session") or "").strip()
     queue_timeout = _env_int(
         QUEUE_TIMEOUT_ENV, DEFAULT_QUEUE_TIMEOUT_MS, 0) / 1000.0
     deadline = time.monotonic() + queue_timeout
@@ -301,9 +315,14 @@ def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
         if slot_handle is None:
             return None
         try:
-            if cmd in ("request.get", "request.post"):
+            if kind != SOLVER_BYPARR and cmd in ("request.get", "request.post"):
                 cleanup_idle_sessions(endpoint, exclude_session=session or None)
-            data = _raw_post(endpoint, payload, timeout)
+            if request_headers:
+                data = _raw_post(
+                    endpoint, request_payload, timeout,
+                    headers=request_headers)
+            else:
+                data = _raw_post(endpoint, request_payload, timeout)
         finally:
             _release_lock(slot_handle)
             slot_handle = None
@@ -365,6 +384,58 @@ def apply_solver_proxy(payload: Dict[str, Any],
     return payload
 
 
+SOLVER_ENV = "USE_SOLVER"
+SOLVER_FLARESOLVERR = "flaresolverr"
+SOLVER_BYPARR = "byparr"
+
+
+def solver_kind() -> str:
+    """Return the configured solver backend (``flaresolverr`` by default)."""
+    value = str(os.environ.get(SOLVER_ENV) or "").strip().casefold()
+    return SOLVER_BYPARR if value == SOLVER_BYPARR else SOLVER_FLARESOLVERR
+
+
+def solver_default_url() -> str:
+    """Return the default API endpoint for the configured solver backend."""
+    if solver_kind() == SOLVER_BYPARR:
+        return "http://byparr:8191/v1"
+    return "http://flaresolverr:8191/v1"
+
+
+def _proxy_headers_from_config(config: Mapping[str, Any]) -> Dict[str, str]:
+    headers: Dict[str, str] = {}
+    server = str(config.get("url") or "").strip()
+    if not server:
+        return headers
+    headers["X-Proxy-Server"] = server
+    username = config.get("username")
+    if username:
+        headers["X-Proxy-Username"] = str(username)
+    password = config.get("password")
+    if password:
+        headers["X-Proxy-Password"] = str(password)
+    return headers
+
+
+def solver_proxy_headers(proxy: Optional[str]) -> Dict[str, str]:
+    """Return Byparr per-request ``X-Proxy-*`` headers for *proxy*."""
+    config = solver_proxy_config(proxy) or {}
+    return _proxy_headers_from_config(config)
+
+
+def _sanitize_byparr_headers(headers: Mapping[str, str]) -> Dict[str, str]:
+    """Drop proxy credentials that Byparr would ignore without a server."""
+    cleaned = dict(headers)
+    server = str(cleaned.get("X-Proxy-Server") or "").strip()
+    if not server:
+        cleaned.pop("X-Proxy-Server", None)
+        cleaned.pop("X-Proxy-Username", None)
+        cleaned.pop("X-Proxy-Password", None)
+    else:
+        cleaned["X-Proxy-Server"] = server
+    return cleaned
+
+
 _SESSION_FAILURE_TOKENS = (
     "invalid session id",
     "session deleted",
@@ -409,7 +480,7 @@ def ensure_session(endpoint: str, session: Optional[str],
     """Reuse a named FlareSolverr session, creating it when needed."""
     endpoint = str(endpoint or "").strip()
     session = str(session or "").strip()
-    if not endpoint or not session:
+    if not endpoint or not session or solver_kind() == SOLVER_BYPARR:
         return None
     post = post or flaresolverr_post
     if recreate:
@@ -443,6 +514,17 @@ def request_with_session(endpoint: str, payload: Dict[str, Any],
         return None
     post = post or flaresolverr_post
     request_payload = dict(payload)
+    if solver_kind() == SOLVER_BYPARR:
+        request_payload.pop("session", None)
+        proxy_block = request_payload.pop("proxy", None)
+        request_headers = solver_proxy_headers(proxy)
+        if not request_headers and isinstance(proxy_block, dict):
+            request_headers = _proxy_headers_from_config(proxy_block)
+        request_headers = _sanitize_byparr_headers(request_headers)
+        if request_headers:
+            return post(endpoint, request_payload, timeout,
+                        headers=request_headers)
+        return post(endpoint, request_payload, timeout)
     if proxy:
         apply_solver_proxy(request_payload, proxy)
     chosen = str(session or request_payload.get("session") or "").strip()

@@ -47,6 +47,7 @@ from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
 from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -74,7 +75,7 @@ TIMEOUT = 30
 FLARESOLVERR_URL = (
     os.environ.get("KVS_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL")
-    or "http://flaresolverr:8191/v1"
+    or _solver_default_url()
 )
 # Keep a cold solve inside the orchestrator's per-scraper budget.  The solver
 # API call itself must stay well below the Stash scraper timeout.

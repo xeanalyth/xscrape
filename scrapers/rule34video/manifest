@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - rule34video.com/videos/
   - rule34video.com/video/
-version: "20261221.113523"
-date: "2026-12-21 11:35:23"
-content_hash: 1f188264f03c4debf9afaa547cec2c86491efcc5d4960593f6b04dd53d340a5b
+version: "20261221.115615"
+date: "2026-12-21 11:56:15"
+content_hash: 4d17f30a7aa40bf4d8ae57a6115dbdc6ccdb2003ae1063e9998534868b993ef7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

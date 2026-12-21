@@ -62,6 +62,8 @@ from xscrape_common.flaresolverr import (
     flaresolverr_post,
     request_with_session as _request_with_session,
     session_failed as _session_failed,
+    solver_default_url as _solver_default_url,
+    solver_kind as _solver_kind,
 )
 from xscrape_common.flaresolverr import solver_proxy_config as _solver_proxy_config
 from xscrape_common.flaresolverr import (
@@ -94,7 +96,7 @@ TIMEOUT = 30
 FLARESOLVERR_URL = (
     os.environ.get("BOYFRIENDTV_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL")
-    or "http://flaresolverr:8191/v1"
+    or _solver_default_url()
 )
 # FlareSolverr solve window in milliseconds. A cold Cloudflare solve takes
 # roughly 80 seconds on the current proxy, so allow enough time for an
@@ -322,12 +324,17 @@ def _flaresolverr_payload(url: str, proxy: Optional[str]) -> Dict[str, Any]:
     return payload
 
 
-def _flaresolverr_post(payload: Dict[str, Any],
-                       timeout: float) -> Optional[Dict[str, Any]]:
+def _flaresolverr_post(payload: Dict[str, Any], timeout: float,
+                       headers=None) -> Optional[Dict[str, Any]]:
+    if headers:
+        return flaresolverr_post(
+            FLARESOLVERR_URL, payload, timeout, headers=headers)
     return flaresolverr_post(FLARESOLVERR_URL, payload, timeout)
 
 
-def _flaresolverr_post_endpoint(endpoint, payload, timeout):
+def _flaresolverr_post_endpoint(endpoint, payload, timeout, headers=None):
+    if headers:
+        return _flaresolverr_post(payload, timeout, headers=headers)
     return _flaresolverr_post(payload, timeout)
 
 
@@ -374,7 +381,7 @@ def warm_session(url: str = BASE) -> Dict[str, Any]:
         raise ScraperError("FlareSolverr is not configured")
     proxy = _proxy()
     session = _flaresolverr_session(proxy, recreate=True)
-    if not session:
+    if not session and _solver_kind() != "byparr":
         raise ScraperError(
             f"Could not create a FlareSolverr session at {FLARESOLVERR_URL}")
     payload = _flaresolverr_payload(url, proxy)
