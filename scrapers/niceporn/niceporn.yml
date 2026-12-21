@@ -1,0 +1,52 @@
+name: "XS: NicePorn.Tv"
+
+# NicePorn indexes videos hosted by other tube sites under
+# /mov/<id>/<slug>/ and hosts its own /xid/<id>/ videos. Scene pages expose
+# schema.org VideoObject JSON-LD, a video_data object and an info card with the
+# source tube and categories. The site has no performer pages; title search
+# uses the /cache/find/ AJAX endpoint.
+
+sceneByURL:
+  - action: script
+    url:
+      - niceporn.tv/mov/
+      - niceporn.tv/xid/
+      - niceporn.tv/embed/
+      - niceporn.tv/embedx/
+    script:
+      - python3
+      - niceporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - niceporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - niceporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - niceporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://niceporn.tv/'

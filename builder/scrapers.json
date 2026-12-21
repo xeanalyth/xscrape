@@ -1373,7 +1373,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-22T00:00:00.000Z",
+    "lastUpdate": "2026-12-22T00:00:01.000Z",
     "notes": "Scene and performer metadata for cumeatingcuckolds.com (OpenGraph/JSON-LD tour pages and model profiles; no title search, full scenes are members-only).",
     "disabled": false
   },
@@ -3436,6 +3436,51 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-13T08:03:59.000Z",
     "notes": "Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses.",
+    "disabled": false
+  },
+  {
+    "name": "NicePorn.Tv",
+    "id": "niceporn",
+    "filename": "niceporn/niceporn.yml",
+    "sites": [
+      "niceporn.tv/mov/",
+      "niceporn.tv/xid/",
+      "niceporn.tv/embed/",
+      "niceporn.tv/embedx/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:01.000Z",
+    "notes": "Scene metadata for niceporn.tv (VideoObject JSON-LD, video_data object, source tube, categories and AJAX search; no performer pages).",
     "disabled": false
   },
   {

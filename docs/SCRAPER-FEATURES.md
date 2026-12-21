@@ -80,6 +80,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | MyPervyFamily | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✗ | — | Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API. |
 | MyVidster | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions. |
 | Nasty Club | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | — | Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses. |
+| NicePorn.Tv | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for niceporn.tv (VideoObject JSON-LD, video_data object, source tube, categories and AJAX search; no performer pages). |
 | Nuvid | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for nuvid.com (player config JSON and site search). |
 | OK.XXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search). |
 | PeekVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows). |
