@@ -116,6 +116,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Sex.com | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup). |
 | SexVid | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for sexvid.xxx (KVS flashvars). |
 | SexyHub | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✓ | — | Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only. |
+| Sinx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for sinx.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor). |
 | Sleazy N Easy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for sleazyneasy.com (KVS flashvars). |
 | Some.Porn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for some.porn (JSON-LD, HTML and site search). |
 | StepRoleplay | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for steproleplay.com (VideoObject JSON-LD). |

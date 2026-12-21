@@ -610,3 +610,11 @@ scene_url = "https://gay.bingo/video/2834755"
 performer_url = "https://gay.bingo/model/Alex%20Adams"
 performer_name = "Alex Adams"
 search_query = "Tino bisexual teens, 18 year old first time, erste mal bi"
+
+[packages.sinx]
+scene_url = "https://www.sinx.com/Bimaxx-Vol-6/movie/6586/painting-up-a-bi-masterpiece"
+performer_url = "https://www.sinx.com/girls/329-Adel-Sunshine"
+performer_name = "Adel Sunshine"
+search_query = "Painting Up A Bi Masterpiece"
+# Full videos are purchase-gated (Pay-Per-Video / All Access).
+skip_ytdlp = true

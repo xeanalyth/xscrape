@@ -5121,6 +5121,49 @@
     "disabled": false
   },
   {
+    "name": "Sinx",
+    "id": "sinx",
+    "filename": "sinx/sinx.yml",
+    "sites": [
+      "sinx.com/",
+      "sinx.com/girls/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:02.000Z",
+    "notes": "Scene and performer metadata for sinx.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
+    "disabled": false
+  },
+  {
     "name": "Sleazy N Easy",
     "id": "sleazyneasy",
     "filename": "sleazyneasy/sleazyneasy.yml",

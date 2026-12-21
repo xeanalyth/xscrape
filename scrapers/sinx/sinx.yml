@@ -1,0 +1,76 @@
+name: "XS: Sinx"
+
+# Sinx serves scene pages at /<channel>/movie/<id>/<slug>, performer profiles
+# at /girls/<id>-<slug> and the performer directory at /performer/<letter>.
+# Every scene URL contains a variable channel segment before /movie/, so the
+# scene URL pattern matches the host root and the script validates the path.
+# Final scene/performer results embed artwork as a data: URI through the same
+# request session; sceneByName is wrapped to drop search-card images.
+
+sceneByURL:
+  - action: script
+    url:
+      - sinx.com/
+    script:
+      - python3
+      - sinx_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - sinx_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - sinx_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - sinx_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - sinx.com/girls/
+    script:
+      - python3
+      - sinx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - sinx_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - sinx_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.sinx.com/'
