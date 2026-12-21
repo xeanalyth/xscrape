@@ -6,6 +6,7 @@ changes are not listed here; see the commit history for those.
 ## 2026-12-21
 
 - **Solver backend switch for FlareSolverr and Byparr.** `USE_SOLVER=flaresolverr` (default) keeps the existing named-session behavior, while `USE_SOLVER=byparr` switches the solver clients to Byparr: the default endpoint becomes `http://byparr:8191/v1`, only `request.get` payloads are sent (stateless sessions and POST payloads are skipped because Byparr does not implement them), and per-request proxy credentials are sent through the `X-Proxy-Server`, `X-Proxy-Username` and `X-Proxy-Password` headers instead of the JSON proxy block. Proxy credentials are omitted unless `X-Proxy-Server` is present, local `byparr` hosts bypass the proxy, and the guide covers Byparr's loopback/plaintext-header warning and pinning `BROWSER_LOCALE`/`BROWSER_TIMEZONE` to avoid per-request public-IP lookups. Existing `FLARESOLVERR_URL` and package-specific URL overrides still apply in either mode. `byparr` is included in the built-in no-proxy host lists and `.env.example` documents `USE_SOLVER`.
+- **Solver guide renamed.** Renamed the solver guide to `docs/SOLVERS.md` and updated all links to it.
 - **FlareSolverr named sessions for all solver scrapers and extractors.** The shared create/reuse, proxy-binding and broken-session recovery logic now lives in the shared FlareSolverr helper and the standalone yt-dlp plugin helper. BoyFriendTV uses that common implementation, and HQPorner, Classic Retro Sex, WorldPHQ, Rule34Video, xRedWap, YouSexMe, the KVS family and their yt-dlp extractors now reuse named sessions instead of opening a temporary browser for every solve. Stash and yt-dlp default to separate session names per package, and each package accepts a `<SITE>_FLARESOLVERR_SESSION` override.
 
 ## 2026-12-19
@@ -98,7 +99,7 @@ changes are not listed here; see the commit history for those.
   reloads the best match from its video page, so the description, tags,
   performers, studio and date are included instead of only the search result
   card's title, URL and thumbnail.
-- **FlareSolverr guide.** Added `docs/FLARESOLVERR.md` with a Stash and
+- **FlareSolverr guide.** Added `docs/SOLVERS.md` with a Stash and
   FlareSolverr Docker Compose example, the endpoint and timeout environment
   variables used by each package, proxy forwarding, clearance replay, and
   troubleshooting for crashed Chrome tabs, log-level credential leakage and

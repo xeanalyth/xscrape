@@ -1,4 +1,4 @@
-# FlareSolverr and Byparr
+# Solvers: FlareSolverr and Byparr
 
 Some sites in the collection answer automated requests with a Cloudflare
 challenge. xscrape can drive either FlareSolverr or
@@ -19,7 +19,7 @@ handles challenges as follows:
 FlareSolverr is optional. Without it, packages that need a solver return an
 empty result or a documented block instead of failing the whole Stash job.
 
-## Packages that use FlareSolverr
+## Packages that use a solver
 
 | Package | Use |
 | --- | --- |

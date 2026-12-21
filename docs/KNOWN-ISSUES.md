@@ -197,7 +197,7 @@ harness runs the two BoyFriendTV halves sequentially (`sequential = true`, Stash
 timeout 180 s) so two cold solves do not contend. FlareSolverr also needs room
 under `/tmp` (each named Chrome session keeps roughly 100-130 MiB of profile
 there): the local solver container had a 256 MiB `/tmp` tmpfs that filled up
-and crashed both tabs; it was recreated with `size=1g`, and `docs/FLARESOLVERR.md`
+and crashed both tabs; it was recreated with `size=1g`, and `docs/SOLVERS.md`
 now documents the requirement. Cold sequential retest on 2026-12-17 14:11
 (`logs/live-tests/bf-sequential-2026-12-17/2026-12-17T14-11-04`) passed both
 halves: Stash `performerByName` `Adrian Hart` in 121.8 s and yt-dlp scene in

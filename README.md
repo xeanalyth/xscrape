@@ -187,7 +187,7 @@ site. Proxy credentials and addresses must not be hard-coded in source files;
 supply them through the environment instead.
 
 Cloudflare-gated packages can retry through FlareSolverr. See
-[`docs/FLARESOLVERR.md`](docs/FLARESOLVERR.md) for a Stash + FlareSolverr Docker
+[`docs/SOLVERS.md`](docs/SOLVERS.md) for a Stash + FlareSolverr Docker
 Compose example, environment variables, proxy forwarding, clearance replay and
 troubleshooting.
 

@@ -41,7 +41,7 @@ export RULE34VIDEO_COOKIES='__ddgid_=...; __ddgmark_=...; PHPSESSID=...'
 
 or point the scraper at a solver instance (FlareSolverr by default, or Byparr
 with `USE_SOLVER=byparr`; see
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour):
 
 ```sh

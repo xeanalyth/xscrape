@@ -72,7 +72,7 @@ by default, or Byparr with `USE_SOLVER=byparr`). Configure
 clients reuse named sessions (`KVS_FLARESOLVERR_SESSION`, default `kvs` for
 Stash and `kvs-ytdlp` for yt-dlp), rebuilding a dead session once; Byparr is
 stateless and uses per-request `X-Proxy-*` headers. See
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour.
 
 ## Settings

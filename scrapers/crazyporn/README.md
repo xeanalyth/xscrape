@@ -19,7 +19,7 @@ Every page answers a Cloudflare challenge on most egress routes; the direct
 request cannot clear it. The runtime therefore requests the page through a
 solver (FlareSolverr by default, or Byparr with `USE_SOLVER=byparr`) and reuses
 the stored clearance while it is warm. See
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour.
 
 - `KVS_FLARESOLVERR_URL` / `FLARESOLVERR_URL` — solver API (default

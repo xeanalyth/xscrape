@@ -50,7 +50,7 @@ impersonation and repeats a challenged proxied request directly. A solver
 (FlareSolverr by default, or Byparr with `USE_SOLVER=byparr`) is the last
 resort; in FlareSolverr mode it reuses a named session
 (`CLASSICRETROSEX_FLARESOLVERR_SESSION`, default `classicretrosex`); see
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md).
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md).
 Media downloads keep the downloader's normal proxy settings.
 
 ## Tests

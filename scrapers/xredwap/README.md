@@ -48,7 +48,7 @@ HTTP(S) and SOCKS proxies.
 
 A solver (FlareSolverr by default, or Byparr with `USE_SOLVER=byparr`) is used
 as a fallback for Cloudflare/403/429/503 responses. See
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour. Set
 `XREDWAP_FLARESOLVERR_URL` or `FLARESOLVERR_URL` (default
 `http://flaresolverr:8191/v1`, or `http://byparr:8191/v1` with

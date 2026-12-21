@@ -48,7 +48,7 @@ challenges that egress, the request is repeated directly with the same
 fingerprint. A solver (FlareSolverr by default, or Byparr with
 `USE_SOLVER=byparr`) is the last resort; in FlareSolverr mode it reuses a named
 session (`WORLDPHQ_FLARESOLVERR_SESSION`, default `worldphq`); see
-[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md)).
+[the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md)).
 
 ## Tests
 

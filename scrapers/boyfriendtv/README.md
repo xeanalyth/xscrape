@@ -55,7 +55,7 @@ case) are used when `BOYFRIENDTV_PROXY` is unset. `NO_PROXY` is honoured.
 
 ### Solver (FlareSolverr / Byparr)
 
-See [the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/FLARESOLVERR.md) for solver setup and
+See [the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour.
 
 A proxy in a non-gated country avoids the age gate but Cloudflare usually
