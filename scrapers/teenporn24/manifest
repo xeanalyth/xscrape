@@ -1,0 +1,21 @@
+id: teenporn24
+name: "XS: TeenPorn24"
+metadata:
+  description: Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search).
+  performer_urls:
+  - teenporn24.net/models/
+  scene_urls:
+  - teenporn24.net/videos/
+  - teenporn24.net/embed/
+version: "20261222.000002"
+date: "2026-12-22 00:00:02"
+content_hash: 2f013f257ab02427035b8400f9200b8c6ab502aaa44ba67fb881e2ad1a5cebd4
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- teenporn24.yml
+- teenporn24_scraper.py

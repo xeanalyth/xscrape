@@ -125,7 +125,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "manporn": None, "pornolab": None, "qorno": None, "realitykings": None,
     "realitylovers": None, "rule34video": None, "subbyhubby": None,
     "txxx": None,
-    "xcavy": None, "xredwap": None,
+    "xcavy": None, "xcafe": None, "xredwap": None,
     "okxxx": None,
 }
 TITLE_ACTIONS = ("sceneByName", "sceneByFragment", "sceneByQueryFragment")

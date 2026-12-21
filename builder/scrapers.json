@@ -3520,7 +3520,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-14T02:54:42.000Z",
+    "lastUpdate": "2026-12-21T15:08:59.000Z",
     "notes": "Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).",
     "disabled": false
   },
@@ -3981,6 +3981,51 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-13T09:03:24.000Z",
     "notes": "Scene and performer metadata for pornicom.com (KVS flashvars).",
+    "disabled": false
+  },
+  {
+    "name": "PornID",
+    "id": "pornid",
+    "filename": "pornid/pornid.yml",
+    "sites": [
+      "pornid.xxx/",
+      "pornid.tv/",
+      "pornid.xxx/pornstars/",
+      "pornid.tv/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:01.000Z",
+    "notes": "Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search).",
     "disabled": false
   },
   {
@@ -5207,6 +5252,50 @@
     "disabled": false
   },
   {
+    "name": "TeenPorn24",
+    "id": "teenporn24",
+    "filename": "teenporn24/teenporn24.yml",
+    "sites": [
+      "teenporn24.net/videos/",
+      "teenporn24.net/embed/",
+      "teenporn24.net/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:02.000Z",
+    "notes": "Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search).",
+    "disabled": false
+  },
+  {
     "name": "TeenTuber",
     "id": "teentuber",
     "filename": "teentuber/teentuber.yml",
@@ -6169,6 +6258,50 @@
     "disabled": false
   },
   {
+    "name": "xCafe",
+    "id": "xcafe",
+    "filename": "xcafe/xcafe.yml",
+    "sites": [
+      "xcafe.com/",
+      "xcafe.com/embed/",
+      "xcafe.com/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-21T18:49:23.000Z",
+    "notes": "Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search).",
+    "disabled": false
+  },
+  {
     "name": "XCavy",
     "id": "xcavy",
     "filename": "xcavy/xcavy.yml",
@@ -6658,7 +6791,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-14T02:49:27.000Z",
+    "lastUpdate": "2026-12-21T15:37:29.000Z",
     "notes": "Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs.",
     "disabled": false
   },

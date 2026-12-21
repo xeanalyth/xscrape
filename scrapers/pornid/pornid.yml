@@ -1,0 +1,81 @@
+name: "XS: PornID"
+
+# PornID runs classic KVS flashvars on /<slug>.html scene URLs and
+# /pornstars/<slug>/ model pages, with a pornid.tv mirror host.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornid.xxx/
+      - pornid.tv/
+    script:
+      - python3
+      - pornid_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - pornid
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - pornid_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - pornid
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornid_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - pornid
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornid_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - pornid
+
+performerByURL:
+  - action: script
+    url:
+      - pornid.xxx/pornstars/
+      - pornid.tv/pornstars/
+    script:
+      - python3
+      - pornid_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - pornid
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornid_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - pornid
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornid_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - pornid

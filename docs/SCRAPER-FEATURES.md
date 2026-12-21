@@ -92,6 +92,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | PornHat | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for pornhat.com (schema.org JSON-LD). |
 | Pornhub | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | ✓ | ✓ | Local Stash scraper for Pornhub. |
 | Pornicom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornicom.com (KVS flashvars). |
+| PornID | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search). |
 | PornoLab | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ? | — | Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration). |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornoReino | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts). |
@@ -118,6 +119,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Subby Hubby | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream). |
 | SugarDaddyPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network). |
 | Teen21 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for teen21.com (JSON API based). |
+| TeenPorn24 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search). |
 | TeenTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards). |
 | TheFantazy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for thefantazy.com (Next.js JSON-LD + media API). |
 | Thumbzilla | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML). |
@@ -139,6 +141,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | WapBold | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds. |
 | Why Not Bi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✓ | — | Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API. |
 | WorldPHQ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages. |
+| xCafe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search). |
 | XCavy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for xcavy.com (KVS HTML). |
 | Xfeed | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for xfeed.com (VIDEO_INFO globals and site search). |
 | XGroovy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for xgroovy.com (KVS flashvars). |

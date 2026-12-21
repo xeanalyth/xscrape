@@ -232,6 +232,36 @@ def test_sexvid_extract(monkeypatch):
         assert fmt["url"].startswith("https://www.sexvid.xxx/get_file/")
 
 
+def test_teenporn24_valid_url():
+    url = "https://teenporn24.net/videos/1234/test-scene/"
+    for candidate in (
+        url,
+        "https://mac.teenporn24.net/videos/1234/test-scene/",
+        "https://teenporn24.net/embed/1234",
+    ):
+        assert re.match(plugin.TeenPorn24IE._VALID_URL, candidate)
+
+
+def test_teenporn24_extract(monkeypatch):
+    url = "https://mac.teenporn24.net/videos/1234/test-scene/"
+    info = extract(
+        monkeypatch, plugin.TeenPorn24IE, url, "teenporn24.html")
+
+    assert info["id"] == "1234"
+    assert info["title"] == "Test Scene"
+    assert info["webpage_url"] == "https://teenporn24.net/videos/1234/test-scene/"
+    assert info["duration"] == 1421
+    assert info["categories"] == ["Category A", "Category B"]
+    assert info["tags"] == ["Tag A", "Tag B"]
+    assert info["cast"] == ["Model One", "Model Two"]
+    assert info["thumbnail"] == (
+        "https://teenporn24.net/contents/videos_screenshots/1000/1234/preview.jpg"
+    )
+    assert [fmt["url"] for fmt in info["formats"]] == [
+        "https://teenporn24.net/get_file/1/hash/1000/1234/1234.mp4/"
+    ]
+
+
 def test_sexvid_flashvars_skips_interpolated_field():
     webpage = (FIXTURES / "sexvid.html").read_text(encoding="utf-8")
     flashvars = plugin._find_flashvars(webpage)

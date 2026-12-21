@@ -1,0 +1,21 @@
+id: xcafe
+name: "XS: xCafe"
+metadata:
+  description: Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search).
+  performer_urls:
+  - xcafe.com/models/
+  scene_urls:
+  - xcafe.com/
+  - xcafe.com/embed/
+version: "20261221.184923"
+date: "2026-12-21 18:49:23"
+content_hash: fd5e655a8921a1500d77666ff8ca822b39bc9792e286fb55b7f658def5d4f33d
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- xcafe.yml
+- xcafe_scraper.py

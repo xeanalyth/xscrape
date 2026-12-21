@@ -1,0 +1,81 @@
+name: "XS: xCafe"
+
+# xCafe runs a KVS-style KernelTeam template. Scene pages expose microdata,
+# a pageContext block and the player's direct MP4 source; model pages live
+# under /models/<slug>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - xcafe.com/embed/
+      - xcafe.com/
+    script:
+      - python3
+      - xcafe_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - xcafe
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - xcafe_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - xcafe
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xcafe_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - xcafe
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xcafe_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - xcafe
+
+performerByURL:
+  - action: script
+    url:
+      - xcafe.com/models/
+    script:
+      - python3
+      - xcafe_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - xcafe
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xcafe_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - xcafe
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xcafe_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - xcafe

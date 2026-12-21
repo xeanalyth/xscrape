@@ -1,0 +1,82 @@
+name: "XS: TeenPorn24"
+
+# TeenPorn24 runs the classic KVS flashvars player on teenporn24.net and the
+# mac.teenporn24.net host alias. Scene pages expose cast, categories and tags
+# in flashvars and in server-rendered info rows; model pages live under
+# /models/<slug>/ and title search uses /search/?q=.
+
+sceneByURL:
+  - action: script
+    url:
+      - teenporn24.net/videos/
+      - teenporn24.net/embed/
+    script:
+      - python3
+      - teenporn24_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - teenporn24
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - teenporn24_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - teenporn24
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - teenporn24_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - teenporn24
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - teenporn24_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - teenporn24
+
+performerByURL:
+  - action: script
+    url:
+      - teenporn24.net/models/
+    script:
+      - python3
+      - teenporn24_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - teenporn24
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - teenporn24_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - teenporn24
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - teenporn24_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - teenporn24

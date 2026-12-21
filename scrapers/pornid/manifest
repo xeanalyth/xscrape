@@ -1,0 +1,22 @@
+id: pornid
+name: "XS: PornID"
+metadata:
+  description: Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search).
+  performer_urls:
+  - pornid.xxx/pornstars/
+  - pornid.tv/pornstars/
+  scene_urls:
+  - pornid.xxx/
+  - pornid.tv/
+version: "20261222.000001"
+date: "2026-12-22 00:00:01"
+content_hash: e253d1c2bda0435a6d891c166684ceccf5f5dc8f84bac6f5a64f95229d006fb4
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornid.yml
+- pornid_scraper.py

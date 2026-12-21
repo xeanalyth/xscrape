@@ -73,10 +73,11 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
 
 __all__ = [
     "BabesTubeIE", "PorntrexIE", "XozillaIE", "SexVidIE",
-    "SleazyneasyIE", "PornGemIE", "RatXxxIE", "TrahKinoIE", "XxxiIE",
-    "InxxxIE",
+    "SleazyneasyIE", "PornGemIE", "RatXxxIE", "PornIdIE", "TrahKinoIE",
+    "XxxiIE", "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
     "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE", "OkXxxIE",
+    "TeenPorn24IE", "XCafeIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -213,8 +214,8 @@ def _parse_duration(value):
         return int(float(text)) or None
 
     iso = re.fullmatch(
-        r"P(?:(\d+(?:\.\d+)?)D)?"
-        r"(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?"
+        r"P?(?:(\d+(?:\.\d+)?)D)?"
+        r"(?:T?(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?"
         r"(?:(\d+(?:\.\d+)?)S)?)?",
         text,
         re.I,
@@ -312,6 +313,11 @@ def _clean_text(value):
     if value is None:
         return None
     return re.sub(r"\s+", " ", str(value)).strip() or None
+
+
+def _match(text, pattern, flags=re.S | re.I):
+    match = re.search(pattern, text or "", flags)
+    return match.group(1) if match else None
 
 
 def _split_list(value):
@@ -586,6 +592,96 @@ def _extract_balanced(text, start):
                 return text[start : index + 1]
         index += 1
     return None
+
+
+def _xcafe_flashvars(webpage, url):
+    """Build a flashvars-like mapping from xCafe's microdata page."""
+    video_id = (
+        _clean_text(_first_value(
+            {"id": _match(
+                webpage, r'videoId\s*:\s*[\'"]([^\'"]+)')},
+            ("id",),
+        ))
+        or _match(
+            url, r'xcafe\.com/(?:embed/)?(\d+)')
+        or ""
+    )
+    title = _clean_text(_match(
+        webpage, r'<h1\b[^>]*\bitemprop="name"[^>]*>(.*?)</h1>'))
+    if not title:
+        title = _clean_text(_match(
+            webpage,
+            r'<meta\b[^>]*\bproperty="og:title"[^>]*\bcontent="([^"]*)"'))
+    if not title:
+        title = _clean_text(_match(
+            webpage, r"<title\b[^>]*>(.*?)</title>"))
+
+    video_url = _clean_text(_match(
+        webpage,
+        r'<source\b[^>]*\bid="video_source_1"[^>]*\bsrc="([^"]+)"',
+    ))
+    if not video_url:
+        video_url = _clean_text(_match(
+            webpage,
+            r'<source\b[^>]*\bsrc="([^"]+)"',
+        ))
+    if not video_url:
+        video_url = _clean_text(_match(
+            webpage,
+            r'<meta\b[^>]*\bitemprop="contentUrl"[^>]*\bcontent="([^"]+)"',
+        ))
+
+    def meta(prop):
+        for tag in re.findall(r"<meta\b[^>]*>", webpage or "", re.I):
+            if (re.search(
+                    rf'\bitemprop\s*=\s*["\']{re.escape(prop)}["\']',
+                    tag, re.I)):
+                match = re.search(
+                    r'\bcontent\s*=\s*["\']([^"\']*)["\']', tag, re.I)
+                if match:
+                    return _clean_text(match.group(1))
+        return None
+
+    categories = _clean_text(_match(
+        webpage, r'video_categories_title\s*:\s*"([^"]*)"'))
+    tags = _clean_text(_match(
+        webpage, r'video_tags_title\s*:\s*"([^"]*)"'))
+    models = []
+    for match in re.finditer(
+            r'(<a\b[^>]*\bitemprop="actor"[^>]*>)(.*?)</a>',
+            webpage or "", re.S | re.I):
+        inner = match.group(2)
+        name = _clean_text(_match(
+            inner,
+            r'<meta\b[^>]*\bitemprop="name"[^>]*\bcontent="([^"]*)"'))
+        if not name:
+            name = _clean_text(re.sub(r"<[^>]+>", " ", inner))
+        if name:
+            models.append(name)
+
+    data = {
+        "video_id": video_id,
+        "video_title": title,
+        "video_url": video_url,
+        "video_url_text": "source",
+        "preview_url": _clean_text(_match(
+            webpage,
+            r'<meta\b[^>]*\bproperty="og:image"[^>]*\bcontent="([^"]*)"',
+        )),
+        "duration": meta("duration"),
+        "video_date": meta("uploadDate"),
+        "video_description": _clean_text(_match(
+            webpage,
+            r'<meta\b[^>]*\bname="description"[^>]*\bcontent="([^"]*)"',
+        )),
+        "video_categories": categories,
+        "video_tags": tags,
+        "video_models": ", ".join(models),
+    }
+    return {
+        key: value for key, value in data.items()
+        if value not in (None, "")
+    }
 
 
 def _okxxx_flashvars(webpage, url):
@@ -975,7 +1071,6 @@ class _KvsTubeIE(InfoExtractor):
                 r"(?is)\.?\s*video duration:.*$", "", description).strip() or None
             if description and description.casefold() == title.casefold():
                 description = None
-
         if (description and self._SITE == "ok.xxx"
                 and description.casefold() == title.casefold()):
             description = None
@@ -1444,6 +1539,40 @@ class RatXxxIE(_KvsTubeIE):
             "params": {"skip_download": True},
         },
     ]
+
+class PornIdIE(_KvsTubeIE):
+    _SITE = "pornid.xxx"
+    # Slug-only scene URLs; the numeric id comes from flashvars.
+    _VALID_URL = (
+        r"https?://(?:www\.)?pornid\.(?:xxx|tv)/"
+        r"(?P<id>[^/?#]+\.html)(?:[?#].*)?$"
+    )
+    _UPLOADER_RE = (
+        r'<div class="name">Channel:</div>\s*'
+        r'<div class="values[^"]*">\s*<a\b[^>]*>(?P<uploader>.*?)</a>'
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://www.pornid.xxx/"
+                "rebecca-sonya-sweet-in-a-steamy-ffm-threesome-scene.html"
+            ),
+            "info_dict": {
+                "id": "60629",
+                "title": (
+                    "Rebecca & Sonya Sweet in a steamy FFM threesome scene"
+                ),
+                "ext": "mp4",
+                "duration": 481,
+                "upload_date": "20220616",
+                "age_limit": 18,
+                "uploader": "The Art Porn",
+                "cast": ["Anita Sparkle", "Sonya Sweet"],
+            },
+            "params": {"skip_download": True},
+        },
+    ]
+
 
 class HdtubeIE(_KvsTubeIE):
     _SITE = "hdtube.porn"
@@ -2084,6 +2213,51 @@ class CrazyPornIE(_KvsTubeIE):
         return info
 
 
+class XCafeIE(_KvsTubeIE):
+    _SITE = "xcafe.com"
+    _VALID_URL = (
+        r"https?://(?:www\.)?xcafe\.com/(?:embed/)?(?P<id>\d+)(?:/|$)"
+    )
+    _UPLOADER_RE = (
+        r'<div\b[^>]*\bitemprop="productionCompany"[^>]*>.*?'
+        r'<meta\b[^>]*\bitemprop="name"[^>]*\bcontent="(?P<uploader>[^"]+)"'
+    )
+    _TESTS = [
+        {
+            "url": "https://xcafe.com/23724/",
+            "info_dict": {
+                "id": "23724",
+                "title": (
+                    "Long haired slim beauty Leila exposes her tight "
+                    "body in the wild"
+                ),
+                "ext": "mp4",
+                "duration": 570,
+                "upload_date": "20150524",
+                "age_limit": 18,
+                "uploader": "WTF Pass",
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://xcafe.com/embed/23724/",
+            "only_matching": True,
+        },
+    ]
+
+    def _real_extract(self, url):
+        url_id = self._match_id(url)
+        webpage = self._fetch_page(url, url_id)
+        flashvars = _xcafe_flashvars(webpage, url)
+        if not flashvars.get("video_url"):
+            raise ExtractorError(
+                "Unable to extract the video source from the xCafe page",
+                expected=True,
+            )
+        return self._extract_flashvars_info(
+            url, url_id, webpage, flashvars)
+
+
 class OkXxxIE(_KvsTubeIE):
     _SITE = "ok.xxx"
     _VALID_URL = (
@@ -2125,3 +2299,43 @@ class OkXxxIE(_KvsTubeIE):
             )
         return self._extract_flashvars_info(
             page_url, url_id, webpage, flashvars)
+
+
+class TeenPorn24IE(_KvsTubeIE):
+    _SITE = "teenporn24.net"
+    _VALID_URL = (
+        r"https?://(?:[a-z0-9-]+\.)*teenporn24\.net/"
+        r"(?:videos|embed)/(?P<id>\d+)"
+    )
+    _DURATION_RE = (
+        r'icon-time[^>]*>\s*</i>\s*<em[^>]*>(?P<duration>[^<]+)</em>'
+    )
+    _TESTS = [
+        {
+            "url": (
+                "https://teenporn24.net/videos/4942/"
+                "lucky-guy-gets-to-bang-these-two-petite-sexy-babes-"
+                "sandra-luberc-and-angie-koks/"
+            ),
+            "info_dict": {
+                "id": "4942",
+                "title": (
+                    "Lucky guy gets to bang these two petite sexy babes "
+                    "Sandra Luberc and Angie Koks"
+                ),
+                "ext": "mp4",
+                "duration": 1421,
+                "age_limit": 18,
+                "cast": ["Sandra Luberc", "Angie Koks"],
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": (
+                "https://mac.teenporn24.net/videos/4942/"
+                "lucky-guy-gets-to-bang-these-two-petite-sexy-babes-"
+                "sandra-luberc-and-angie-koks/"
+            ),
+            "only_matching": True,
+        },
+    ]
