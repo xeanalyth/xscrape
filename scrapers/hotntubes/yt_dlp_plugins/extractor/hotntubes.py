@@ -22,6 +22,10 @@ from yt_dlp.utils import ExtractorError, determine_ext, urljoin
 
 __all__ = ["HotNtubesIE"]
 
+# The site serves an unrelated listing page to full modern browser user
+# agents; a short plain UA returns the video page.
+_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0)"
+
 
 def _clean_text(value):
     if value is None:
@@ -106,7 +110,8 @@ class HotNtubesIE(InfoExtractor):
 
     def _real_extract(self, url):
         video_id = self._match_id(url)
-        webpage = self._download_webpage(url, video_id)
+        webpage = self._download_webpage(
+            url, video_id, headers={"User-Agent": _USER_AGENT})
         webpage_url = _og(webpage, "og:url") or url
 
         title = _page_title(webpage) or f"Video {video_id}"

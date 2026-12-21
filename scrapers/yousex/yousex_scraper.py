@@ -44,6 +44,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
@@ -184,15 +185,27 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset the "
-                "proxy environment variables")
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+    try:
+        if proxy:
+            if shutil.which("curl"):
+                body = _curl_text(url, proxy)
+            elif proxy.lower().startswith("socks"):
+                raise ScraperError(
+                    "curl is required for SOCKS proxies; install curl or unset "
+                    "the proxy environment variables")
+            else:
+                body = _urllib_text(url, proxy)
+        else:
+            body = _urllib_text(url, None)
+    except ScraperError as exc:
+        status = getattr(exc, "status", None)
+        if status is None:
+            match = re.search(r"HTTP (\d{3})", str(exc))
+            status = int(match.group(1)) if match else None
+        _note_response(url, status, proxy)
+        raise
+    _note_response(url, 200, proxy)
+    return body
 
 
 def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:

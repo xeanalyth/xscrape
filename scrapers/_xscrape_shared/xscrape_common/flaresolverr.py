@@ -147,6 +147,14 @@ def persist_solution(url: str, data: Any,
     return default_store().solver_solution(url, solution, proxy)
 
 
+def note_response(url: str, status: Optional[int],
+                  proxy: Optional[str] = None) -> int:
+    """Drop stored clearance/cookie entries after repeated 401/403 failures."""
+    from .cookies import default_store
+
+    return default_store().note_response(url, status, proxy)
+
+
 def clearance_headers(url: str, proxy: Optional[str] = None
                       ) -> Dict[str, str]:
     """Return ``Cookie``/``User-Agent`` for a stored solver clearance."""
@@ -407,6 +415,50 @@ def cleanup_idle_sessions(endpoint: str,
     return destroyed
 
 
+_PROXY_ERROR_CODES = (
+    "ERR_NO_SUPPORTED_PROXIES",
+    "ERR_PROXY_CONNECTION_FAILED",
+    "ERR_TUNNEL_CONNECTION_FAILED",
+    "ERR_PROXY_AUTH_REQUESTED",
+    "ERR_PROXY_AUTH_UNSUPPORTED",
+)
+
+
+def solver_proxy_error(data: Optional[Dict[str, Any]]) -> Optional[str]:
+    """Return a proxy error code when the solver returned a Chrome error page.
+
+    FlareSolverr can answer ``status: ok`` with a 200 solution whose body is
+    the Chromium error page (for example ``ERR_NO_SUPPORTED_PROXIES`` when a
+    proxy configuration is unsupported).  Callers must not mistake that for a
+    solved page or a "challenge not detected" result.
+    """
+    if not isinstance(data, dict):
+        return None
+    solution = data.get("solution")
+    if not isinstance(solution, dict):
+        return None
+    body = str(solution.get("response") or "")
+    if not body:
+        return None
+    for code in _PROXY_ERROR_CODES:
+        if code in body:
+            return code
+    return None
+
+
+def normalize_solver_response(data: Optional[Dict[str, Any]]
+                              ) -> Optional[Dict[str, Any]]:
+    """Turn a Chromium proxy-error solution into an explicit solver error."""
+    code = solver_proxy_error(data)
+    if not data or not code:
+        return data
+    normalized = dict(data)
+    normalized["status"] = "error"
+    normalized["message"] = (
+        "solver proxy failed ({})".format(code))
+    return normalized
+
+
 def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
                       timeout: float,
                       headers: Optional[Mapping[str, str]] = None
@@ -485,7 +537,7 @@ def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
                     _touch_session(endpoint, session, state_path)
             elif cmd in ("request.get", "request.post"):
                 _touch_session(endpoint, session, state_path)
-        return data
+        return normalize_solver_response(data)
     finally:
         _release_lock(slot_handle)
         _release_lock(session_handle)

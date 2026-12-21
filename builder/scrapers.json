@@ -441,9 +441,8 @@
     "id": "avexxx",
     "filename": "avexxx/avexxx.yml",
     "sites": [
-      "avexxx.com/video/",
-      "avexxx.com/embed/",
-      "avexxx.com/models/"
+      "avexxx.com/watch/",
+      "avexxx.com/members/"
     ],
     "scrapes": [],
     "searchTypes": {
@@ -466,8 +465,8 @@
       },
       "performer": {
         "url": true,
-        "name": true,
-        "fragment": true
+        "name": false,
+        "fragment": false
       }
     },
     "requires": {
@@ -476,8 +475,8 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-13T09:03:24.000Z",
-    "notes": "Scene and performer metadata for avexxx.com (KVS flashvars).",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
+    "notes": "Scene and uploader metadata for avexxx.com (gtube layout; no performer search).",
     "disabled": false
   },
   {
@@ -1242,7 +1241,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene metadata for classicretrosex.com (free tube aggregator with query scene URLs; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -1963,7 +1962,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-13T08:36:36.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata).",
     "disabled": false
   },
@@ -2457,7 +2456,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene and performer metadata for hqporner.com (HTML pages and partner players).",
     "disabled": false
   },
@@ -5986,7 +5985,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -6299,7 +6298,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN).",
     "disabled": false
   },
@@ -6568,7 +6567,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:45:33.000Z",
     "notes": "Scene metadata for yousex.me (Article JSON-LD and page metadata).",
     "disabled": false
   },

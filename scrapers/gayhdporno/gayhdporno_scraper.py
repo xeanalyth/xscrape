@@ -37,6 +37,9 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
+from xscrape_common.flaresolverr import persist_solution as _persist_solution
 
 BASE = "https://gayhdporno.com"
 STUDIO = "GayHDPorno"
@@ -57,6 +60,16 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+FLARESOLVERR_URL = (
+    os.environ.get("GAYHDPORNO_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or _solver_default_url()
+)
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("GAYHDPORNO_FLARESOLVERR_TIMEOUT_MS") or 25000)
+FLARESOLVERR_SESSION = (
+    os.environ.get("GAYHDPORNO_FLARESOLVERR_SESSION") or "gayhdporno")
+SOLVER_STATUSES = (403, 429, 503)
 EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
 SITE_NOISE_RE = re.compile(
@@ -166,6 +179,31 @@ def _request(url: str, proxy: Optional[str]) -> str:
     return _urllib_text(url, None)
 
 
+def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
+    """Fetch *url* through the configured solver, or return None."""
+    if not FLARESOLVERR_URL:
+        return None
+    proxy = proxy if proxy is not None else _proxy()
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    payload = {
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }
+    data = request_with_session(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
+    if not isinstance(data, dict):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    _persist_solution(url, data, proxy)
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
+
+
 def http_text(url: str, proxy: Optional[str] = None) -> str:
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
@@ -173,13 +211,24 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         proxy = None
     # The WAF intermittently answers 448/429/503 under load; one or two short
     # retries clear it without stalling a scan for the full request timeout.
+    last_error: Optional[ScraperError] = None
     for attempt in range(len(RETRY_DELAYS) + 1):
         try:
             return _request(url, proxy)
         except ScraperError as exc:
+            last_error = exc
             if exc.status not in TRANSIENT_STATUSES or attempt >= len(RETRY_DELAYS):
-                raise
+                break
             time.sleep(RETRY_DELAYS[attempt])
+    # The configured direct/proxy egress gets a plain nginx 403 while the
+    # solver clears the site's edge filter.  Prefer a solved page when the
+    # direct route was blocked.
+    if last_error is not None and last_error.status in SOLVER_STATUSES:
+        solved = _flaresolverr_text(url, proxy)
+        if solved:
+            return solved
+    if last_error is not None:
+        raise last_error
     raise AssertionError("unreachable")
 
 

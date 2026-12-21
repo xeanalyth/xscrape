@@ -68,10 +68,45 @@ def test_http_text_stops_after_retry_budget(monkeypatch):
     monkeypatch.setattr(scraper, "_proxy", lambda: None)
     monkeypatch.setattr(scraper, "_request", blocked)
     monkeypatch.setattr(scraper.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(scraper, "_flaresolverr_text", lambda url, proxy=None: None)
 
     with pytest.raises(scraper.ScraperError):
         scraper.http_text("https://gayhdporno.com/se/?query=x")
     assert len(calls) == len(scraper.RETRY_DELAYS) + 1
+
+
+def test_http_text_falls_back_to_solver_on_403(monkeypatch):
+    calls = []
+
+    def blocked(url, proxy):
+        calls.append(url)
+        raise scraper.ScraperError("HTTP 403", status=403)
+
+    monkeypatch.setattr(scraper, "_proxy", lambda: None)
+    monkeypatch.setattr(scraper, "_request", blocked)
+    monkeypatch.setattr(
+        scraper, "_flaresolverr_text", lambda url, proxy=None: "<html>solved</html>")
+
+    assert scraper.http_text("https://gayhdporno.com/se/?query=x") == (
+        "<html>solved</html>")
+    assert len(calls) == 1
+
+
+def test_flaresolverr_payload_forwards_proxy(monkeypatch):
+    captured = {}
+
+    def fake_request(endpoint, payload, timeout, **kwargs):
+        captured.update(payload=payload, kwargs=kwargs)
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(scraper, "FLARESOLVERR_URL", "http://solver:8191/v1")
+    monkeypatch.setattr(scraper, "request_with_session", fake_request)
+    monkeypatch.setattr(scraper, "_persist_solution", lambda *a, **k: None)
+
+    assert scraper._flaresolverr_text(
+        "https://gayhdporno.com/", "http://proxy:3128") == "<html/>"
+    assert captured["kwargs"]["session"] == scraper.FLARESOLVERR_SESSION
+    assert captured["kwargs"]["proxy"] == "http://proxy:3128"
 
 
 def test_http_text_does_not_retry_404(monkeypatch):

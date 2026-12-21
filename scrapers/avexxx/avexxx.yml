@@ -1,20 +1,18 @@
 name: "XS: AveXXX"
 
-# Avexxx runs KVS flashvars.  Categories and tags come from the player config;
-# its scene URLs use the singular /video/<id>/ form.
+# AveXXX runs a gtube-rendered tube: scene pages are /watch/<slug>_<id>,
+# search is /search/<query>, and uploader profiles are /members/<id>.
+# There is no member directory or member search.
 
 sceneByURL:
   - action: script
     url:
-      - avexxx.com/video/
-      - avexxx.com/embed/
+      - avexxx.com/watch/
     script:
       - python3
       - avexxx_scraper.py
       - --stash
       - sceneByURL
-      - --site
-      - avexxx
 
 sceneByName:
   action: script
@@ -24,8 +22,6 @@ sceneByName:
     - avexxx_scraper.py
     - --stash
     - sceneByName
-    - --site
-    - avexxx
 
 sceneByQueryFragment:
   action: script
@@ -34,8 +30,6 @@ sceneByQueryFragment:
     - avexxx_scraper.py
     - --stash
     - sceneByQueryFragment
-    - --site
-    - avexxx
 
 sceneByFragment:
   action: script
@@ -44,37 +38,13 @@ sceneByFragment:
     - avexxx_scraper.py
     - --stash
     - sceneByFragment
-    - --site
-    - avexxx
 
 performerByURL:
   - action: script
     url:
-      - avexxx.com/models/
+      - avexxx.com/members/
     script:
       - python3
       - avexxx_scraper.py
       - --stash
       - performerByURL
-      - --site
-      - avexxx
-
-performerByName:
-  action: script
-  script:
-    - python3
-    - avexxx_scraper.py
-    - --stash
-    - performerByName
-    - --site
-    - avexxx
-
-performerByFragment:
-  action: script
-  script:
-    - python3
-    - avexxx_scraper.py
-    - --stash
-    - performerByFragment
-    - --site
-    - avexxx

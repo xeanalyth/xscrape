@@ -56,6 +56,21 @@ gitignored `.env.dev`:
 ./builder/test.sh          # forward extra args to pytest
 ```
 
+## Testing repository yt-dlp extractors
+
+`tools/run_ytdlp.py` runs yt-dlp with an empty temporary `XDG_CONFIG_HOME` and
+the working-tree `scrapers/` directory as the only plugin directory, so a stale
+installed plugin cannot shadow the extractor under test:
+
+```sh
+python3 tools/run_ytdlp.py -F '<url>'
+python3 tools/run_ytdlp.py --ytdlp ~/path/to/yt-dlp --simulate --dump-single-json '<url>'
+python3 tools/run_ytdlp.py --no-plugins -F '<url>'   # bundled extractors only
+```
+
+`--no-plugins` sets `YTDLP_NO_PLUGINS=1`; both modes use `--ignore-config`.
+The default binary is `XSCRAPE_YTDLP_BIN` or `yt-dlp` on `PATH`.
+
 ## Daily live plugin tests
 
 `live_plugin_tests.py` exercises every package against real sites: the

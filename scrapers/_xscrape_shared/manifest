@@ -4,9 +4,9 @@ metadata:
   description: Shared runtime, dependency discovery and Stash protocol helpers for xscrape.
   scene_urls: []
   performer_urls: []
-version: "20261221.133656"
-date: "2026-12-21 13:36:56"
-content_hash: 1f666293e4cf9adfc6ef437bfdf3762bcda60dea39f33d40d55d2c150e956eda
+version: "20261221.144533"
+date: "2026-12-21 14:45:33"
+content_hash: 7cd0f479e60a387df480197099e096b018d153c64ae8bd41dace18450df74040
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

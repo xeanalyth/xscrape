@@ -38,18 +38,6 @@ THREEMOVS = """
 </div>
 """
 
-AVEXXX = """
-<div class="thumb thumb_rel item">
-  <a href="https://avexxx.com/video/4/test-title/" title="Avexxx title">
-    <div class="img-holder">
-      <img data-original="https://cdn.example/avexxx.jpg" alt="Avexxx title">
-      <div class="time">2:50</div>
-    </div>
-  </a>
-</div>
-"""
-
-
 BABESTUBE = """
 <div class="item thumb">
   <a href="https://www.babestube.com/videos/290372/test-title/" title="BabesTube title">
@@ -197,14 +185,4 @@ def test_parse_3movs_search_results():
         "url": "https://www.3movs.com/videos/3/test-title/",
         "image": "https://cdn.example/3movs.jpg",
         "duration": 107,
-    }]
-
-
-def test_parse_avexxx_search_results():
-    scenes = kvs.parse_scene_list(AVEXXX, "avexxx")
-    assert scenes == [{
-        "title": "Avexxx title",
-        "url": "https://avexxx.com/video/4/test-title/",
-        "image": "https://cdn.example/avexxx.jpg",
-        "duration": 170,
     }]

@@ -28,7 +28,9 @@ N days” age, so it can be off by a day.
 ## yt-dlp
 
 The plugin reads `/player_config_json/` and exposes every available MP4
-quality (`360p`, `720p`, `4k` when present).
+quality (`360p`, `720p`, `4k` when present). It is a local replacement for the
+official `NuvidIE` shipped with yt-dlp 2026.12.06; re-check upstream when live
+extraction regresses.
 
 ```sh
 yt-dlp 'https://www.nuvid.com/video/<id>/<slug>'

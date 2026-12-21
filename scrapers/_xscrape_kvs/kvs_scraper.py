@@ -46,6 +46,7 @@ from xscrape_common.index import run_index_cli
 from xscrape_common.images import get_image_data_url
 from xscrape_common.titles import pick_best as _pick_best_title
 from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
@@ -195,21 +196,6 @@ SITES: Dict[str, Dict[str, Any]] = {
         "model_path": "/pornstars/{slug}/",
         "search_url": "https://www.vikiporn.com/search/?q={query}",
         "performer_index": "https://www.vikiporn.com/pornstars/",
-    },
-    "avexxx": {
-        "name": "Avexxx",
-        "base": "https://avexxx.com",
-        "scene_url": re.compile(
-            r"^https?://(?:www\.)?avexxx\.com/(?:video|embed)/(?P<id>\d+)",
-            re.I,
-        ),
-        "model_url": re.compile(
-            r"^https?://(?:www\.)?avexxx\.com/models/(?P<slug>[^/?#]+)/?",
-            re.I,
-        ),
-        "model_path": "/models/{slug}/",
-        "search_url": "https://avexxx.com/search/?q={query}",
-        "performer_index": "https://avexxx.com/models/",
     },
     "sleazyneasy": {
         "name": "Sleazyneasy",
@@ -452,7 +438,7 @@ SITES: Dict[str, Dict[str, Any]] = {
 }
 
 FLASHVARS_SITES = {
-    "babestube", "pornicom", "3movs", "vikiporn", "avexxx",
+    "babestube", "pornicom", "3movs", "vikiporn",
     "sleazyneasy", "porngem", "bdsmhole", "analdin", "gayxnow",
 }
 
@@ -464,7 +450,6 @@ HOSTS = {
     "pornicom.com": "pornicom",
     "3movs.com": "3movs",
     "vikiporn.com": "vikiporn",
-    "avexxx.com": "avexxx",
     "sleazyneasy.com": "sleazyneasy",
     "rat.xxx": "ratxxx",
     "hdtube.porn": "hdtube",
@@ -854,13 +839,21 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
 
 
 def _plain_text(url: str, proxy: Optional[str]) -> str:
-    if proxy:
-        if shutil.which("curl"):
-            return _curl_text(url, proxy)
-        if proxy.lower().startswith("socks"):
-            raise ScraperError(SOCKS_HINT)
-        return _urllib_text(url, proxy)
-    return _urllib_text(url, None)
+    try:
+        if proxy:
+            if shutil.which("curl"):
+                body = _curl_text(url, proxy)
+            elif proxy.lower().startswith("socks"):
+                raise ScraperError(SOCKS_HINT)
+            else:
+                body = _urllib_text(url, proxy)
+        else:
+            body = _urllib_text(url, None)
+    except ScraperError as exc:
+        _note_response(url, exc.status, proxy)
+        raise
+    _note_response(url, 200, proxy)
+    return body
 
 
 def _curl_bytes(url: str, proxy: str) -> bytes:
@@ -1195,7 +1188,6 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "pornicom": r"\s*-\s*pornicom\.com.*$",
         "3movs": r"\s*-\s*(?:Porn Movies\s*-\s*)?3Movs.*$",
         "vikiporn": r"\s*-\s*vikiporn\.com.*$",
-        "avexxx": r"\s*-\s*Avexxx.*$",
         "porngem": r"\s*\|\s*PornGem.*$",
         "bdsmhole": r"\s*\|\s*BDSMhole.*$",
         "analdin": r"\s*/\s*Analdin\.com\s*$",
@@ -2698,41 +2690,6 @@ def _parse_3movs_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     return scenes
 
 
-def _parse_avexxx_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
-    scenes: List[Dict[str, Any]] = []
-    chunks = re.split(r'(?=<div class="thumb thumb_rel item)', html_text)
-    for chunk in chunks:
-        if 'thumb_rel item' not in chunk:
-            continue
-        href = _match(
-            chunk,
-            r'<a\b[^>]*href="(https?://(?:www\.)?avexxx\.com/video/\d+/[^"]+)"',
-        )
-        if not href:
-            continue
-        title = _attr(
-            _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?avexxx\.com/video/\d+/[^"]+"[^>]*>)') or "",
-            "title",
-        )
-        if not title:
-            title = _match(chunk, r'<img\b[^>]*alt="([^"]*)"')
-        title = _clean_text(title)
-        if not title:
-            continue
-        image = _img_src(chunk)
-        duration = _parse_duration(_match(
-            chunk, r'<div class="time">\s*([^<]+?)\s*</div>'))
-        scenes.append(_without_empty({
-            "title": title,
-            "url": _absolute_url("https://avexxx.com/", href),
-            "image": _absolute_url("https://avexxx.com/", image),
-            "duration": duration,
-        }))
-        if limit and len(scenes) >= limit:
-            break
-    return scenes
-
-
 def _parse_babestube_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
     scenes: List[Dict[str, Any]] = []
     chunks = re.split(r'(?=<div class="item thumb")', html_text)
@@ -3202,8 +3159,6 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_vikiporn_list(html_text, limit)
     if site == "3movs":
         return _parse_3movs_list(html_text, limit)
-    if site == "avexxx":
-        return _parse_avexxx_list(html_text, limit)
     if site == "sleazyneasy":
         return _parse_sleazyneasy_list(html_text, limit)
     if site == "porngem":

@@ -16,7 +16,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Analdin | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for analdin.xxx (KVS flashvars). |
 | AnalVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages. |
 | APornVideo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | — | — | — | — | ? | ✓ | Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor. |
-| AveXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for avexxx.com (KVS flashvars). |
+| AveXXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | ? | — | Scene and uploader metadata for avexxx.com (gtube layout; no performer search). |
 | AZNude | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search). |
 | BabesTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for babestube.com (KVS flashvars). |
 | Bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only). |
@@ -178,7 +178,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 
 ## Network requirements
 
-- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, HQPorner, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
+- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, Gay HD Porno, HQPorner, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.

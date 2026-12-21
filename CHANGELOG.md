@@ -5,6 +5,14 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-22
 
+- **UPDATED SCRAPER: AveXXX.** The site migrated from KVS to a gtube-rendered layout, so AveXXX is now a standalone package for `/watch/<slug>_<id>` scenes, `/search/<query>` title lookup and numeric `/members/<id>` uploader profiles. Scene pages supply the title, artwork, relative date, categories/tags and uploader; `sceneByURL`, `sceneByName`, `sceneByFragment`, `sceneByQueryFragment` and `performerByURL` are supported. The site has no member directory or search, so `performerByName` and `performerByFragment` were dropped.
+- **UPDATED SCRAPER: PornSlash.** The yt-dlp extractor now recognises the current `pimps.top` HLS master URL shape instead of only the old `/master/<token>` path.
+- **UPDATED SCRAPER: HotNtubes.** The yt-dlp extractor now sends a short plain User-Agent so the site returns the video page instead of an unrelated category listing for full modern browser UAs.
+- **UPDATED SCRAPER: GayHDPorno.** Stash requests that get HTTP 403/429/503 from the edge now fall back to the configured FlareSolverr/Byparr solver and persist its clearance, instead of failing the scrape directly.
+- **Solver proxy error handling.** Solver responses whose body is a Chromium proxy error page (for example `ERR_NO_SUPPORTED_PROXIES`) are now reported as solver errors rather than being returned as a solved page or "challenge not detected". Authenticated HTTP proxies keep the split `url`/`username`/`password` payload that FlareSolverr 3.5.2 accepts.
+- **Stale clearance and cookie invalidation.** Stored solver clearances and seeded cookies are dropped after two consecutive 401/403 responses on the matching route, and a successful response resets the failure count, so a stale clearance is not replayed indefinitely.
+- **Repository yt-dlp test helper.** `tools/run_ytdlp.py` runs yt-dlp in isolation with a temporary `XDG_CONFIG_HOME` and the working-tree plugin tree (or `YTDLP_NO_PLUGINS=1` with `--no-plugins`), preventing an installed copy from shadowing repository extractors.
+
 - **UPDATED SCRAPER: PornZog disabled.** Moved the PornZog package to `disabled/pornzog` because `pornzog.com` is offline (NXDOMAIN), so it is no longer installed or included in the published index.
 
 ## 2026-12-21

@@ -43,10 +43,6 @@ VIKIPORN_URL = (
     "https://www.vikiporn.com/videos/4374279/"
     "disciplinary-stepdaughter-orgy/"
 )
-AVEXXX_URL = (
-    "https://avexxx.com/video/61724/"
-    "her-place-after-the-club-big-tits-ride-my-face-glasses-on/"
-)
 
 
 def fixture(name: str) -> str:
@@ -527,7 +523,6 @@ def test_url_helpers_reject_unknown_site():
     ("pornicom", PORNICOM_URL),
     ("3movs", THREEMOVS_URL),
     ("vikiporn", VIKIPORN_URL),
-    ("avexxx", AVEXXX_URL),
 ])
 def test_new_site_url_helpers(site, url):
     assert kvs.site_from_url(url) == site
@@ -556,7 +551,6 @@ def _flashvars_page(models="", categories="Category A", tags="Tag A"):
     ("pornicom", PORNICOM_URL, ["Model One"]),
     ("3movs", THREEMOVS_URL, []),
     ("vikiporn", VIKIPORN_URL, []),
-    ("avexxx", AVEXXX_URL, []),
 ])
 def test_parse_flashvars_sites(site, url, performers):
     html_text = _flashvars_page(

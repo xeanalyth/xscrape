@@ -757,6 +757,72 @@ class CookieStore:
         self._with_entries(mutate)
         return len(incoming)
 
+    def note_response(self, url: str, status: Optional[int],
+                      proxy: Optional[str] = None,
+                      threshold: int = 2) -> int:
+        """Track authentication failures for cookies replayed on *url*.
+
+        A stale solver clearance or imported override otherwise stays in the
+        store until it expires.  After *threshold* consecutive 401/403
+        responses the matching entries are dropped; a successful response
+        clears the counter.  Returns the number of entries dropped.
+        """
+        if not status:
+            return 0
+        host, path, scheme = _request_parts(url)
+        if not host:
+            return 0
+        egress = egress_key(proxy)
+        failed = int(status) in (401, 403)
+        dropped = 0
+
+        def matches(entry: Dict[str, Any]) -> bool:
+            if not _is_live(entry):
+                return False
+            if entry.get("secure") and scheme != "https":
+                return False
+            if not _inside_path(path, str(entry.get("path") or "/")):
+                return False
+            if not _domain_matches(host, str(entry.get("domain") or ""),
+                                   bool(entry.get("host_only"))):
+                return False
+            binding = entry.get("binding")
+            if isinstance(binding, dict):
+                return str(binding.get("egress") or "") == egress
+            return True
+
+        def mutate(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+            nonlocal dropped
+            kept = []
+            for entry in entries:
+                if not matches(entry):
+                    kept.append(entry)
+                    continue
+                failures = int(entry.get("auth_failures") or 0)
+                if not failed:
+                    if failures:
+                        entry = dict(entry)
+                        entry.pop("auth_failures", None)
+                    kept.append(entry)
+                    continue
+                failures += 1
+                if failures >= max(1, int(threshold)):
+                    dropped += 1
+                    continue
+                entry = dict(entry)
+                entry["auth_failures"] = failures
+                kept.append(entry)
+            return kept
+
+        entries = self.entries()
+        if failed:
+            if not any(matches(entry) for entry in entries):
+                return 0
+        elif not any(entry.get("auth_failures") for entry in entries):
+            return 0
+        self._with_entries(mutate)
+        return dropped
+
     def clear(self) -> None:
         """Remove the persisted jar and its Netscape export."""
         try:
@@ -843,3 +909,8 @@ def update_from_url(url: str, set_cookie_headers: Optional[Iterable[str]] = None
 def cookiefile() -> Path:
     """Convenience wrapper for :meth:`CookieStore.cookiefile`."""
     return default_store().cookiefile()
+
+def note_response(url: str, status: Optional[int],
+                  proxy: Optional[str] = None) -> int:
+    """Convenience wrapper for :meth:`CookieStore.note_response`."""
+    return default_store().note_response(url, status, proxy)

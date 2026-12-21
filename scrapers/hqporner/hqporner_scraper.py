@@ -42,6 +42,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
 from xscrape_common.flaresolverr import (
@@ -301,11 +302,13 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         else:
             body = _urllib_text(url, None)
     except ScraperError as exc:
+        _note_response(url, exc.status, proxy)
         if exc.status not in (None, 403, 429, 503):
             raise
         body = None
 
     if body is not None and not _looks_like_challenge(body):
+        _note_response(url, 200, proxy)
         return body
 
     solved = _flaresolverr_text(url)

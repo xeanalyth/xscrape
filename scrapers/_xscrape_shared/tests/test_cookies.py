@@ -249,3 +249,38 @@ def test_concurrent_writers_do_not_lose_cookies(tmp_path):
     }
     assert stored == {"%s%d" % (prefix, index)
                       for prefix in ("a", "b", "c", "d") for index in range(10)}
+
+
+def test_repeated_auth_failures_drop_stored_cookies(store):
+    store.seed("session=stale", URL)
+    assert store.note_response(URL, 403) == 0
+    assert _pairs(store.header(URL)) == {"session": "stale"}
+    assert store.note_response(URL, 401) == 1
+    assert store.header(URL) is None
+
+
+def test_successful_response_resets_auth_failure_count(store):
+    store.seed("session=live", URL)
+    assert store.note_response(URL, 403) == 0
+    assert store.note_response(URL, 200) == 0
+    assert store.note_response(URL, 403) == 0
+    assert _pairs(store.header(URL)) == {"session": "live"}
+    assert store.note_response(URL, 403) == 1
+    assert store.header(URL) is None
+
+
+def test_auth_failures_drop_only_matching_egress_clearance(store):
+    proxy = "http://user:secret@192.0.2.10:3128"
+    other = "http://user:secret@192.0.2.11:3128"
+    store.solver_solution(URL, {
+        "userAgent": "SolverUA/1.0",
+        "cookies": [{"name": "cf_clearance", "value": "one",
+                     "domain": ".example.com", "path": "/"}],
+    }, proxy)
+    assert store.note_response(URL, 403, other) == 0
+    header, _ = store.bound_header(URL, cookies.egress_key(proxy))
+    assert _pairs(header) == {"cf_clearance": "one"}
+    assert store.note_response(URL, 403, proxy) == 0
+    assert store.note_response(URL, 403, proxy) == 1
+    header, _ = store.bound_header(URL, cookies.egress_key(proxy))
+    assert header is None

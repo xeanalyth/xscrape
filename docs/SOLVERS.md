@@ -240,6 +240,14 @@ When `USE_SOLVER=byparr`:
 With `USE_SOLVER=flaresolverr` (the default), named sessions are reused, and
 the proxy is passed in the request payload.
 
+FlareSolverr 3.5.2 accepts an authenticated HTTP proxy as a `proxy` object
+with `url` (without credentials), `username` and `password`; the inline
+credential URL form is reported as `ERR_NO_SUPPORTED_PROXIES`. xscrape keeps the
+split-field payload and normalises Chromium solver error pages such as
+`ERR_NO_SUPPORTED_PROXIES` or `ERR_PROXY_CONNECTION_FAILED` into solver errors,
+so callers see the proxy failure instead of a misleading "challenge not
+detected" page.
+
 ### Endpoint and timeouts
 
 Every package accepts the shared `FLARESOLVERR_URL`, and most also accept a

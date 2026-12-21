@@ -10,6 +10,7 @@ from xscrape_common.flaresolverr import (  # noqa: E402
     clearance_headers,
     persist_solution,
     solver_proxy_config,
+    normalize_solver_response,
 )
 
 
@@ -620,3 +621,20 @@ def test_ytdlp_byparr_helper_rejects_post_and_translates_payload_proxy(
     }
     assert all(call[0].get("cmd") != "sessions.list" for call in calls)
     assert all(call[0].get("cmd") != "sessions.create" for call in calls)
+
+
+def test_solver_proxy_error_page_becomes_error():
+    data = {
+        "status": "ok",
+        "message": "Challenge not detected!",
+        "solution": {
+            "status": 200,
+            "response": "<html><body>ERR_NO_SUPPORTED_PROXIES</body></html>",
+        },
+    }
+    normalized = normalize_solver_response(data)
+    assert normalized["status"] == "error"
+    assert "ERR_NO_SUPPORTED_PROXIES" in normalized["message"]
+    # The original payload dictionary is not mutated in place.
+    assert data["status"] == "ok"
+    assert normalize_solver_response({"status": "ok"})["status"] == "ok"

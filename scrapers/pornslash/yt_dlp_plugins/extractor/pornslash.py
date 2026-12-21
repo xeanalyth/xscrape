@@ -76,7 +76,8 @@ def _ld_video(webpage):
 
 def _master_url(webpage):
     return re.search(
-        r"(https?://[^\"'\s]+/master/[A-Za-z0-9_-]+)", webpage or "")
+        r"(https?://[^\"'\s\\]+/master(?:/[A-Za-z0-9_-]+"
+        r"|\.m3u8(?:\?[^\"'\s\\]*)?))", webpage or "")
 
 
 class PornSlashIE(InfoExtractor):

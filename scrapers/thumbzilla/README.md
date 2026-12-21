@@ -34,7 +34,9 @@ title, date, duration, thumbnail, studio, performers and tags.
 The plugin reads the page's HLS/MP4 `mediaDefinitions` block and resolves
 the `/media/hls/` and `/media/mp4/` JSON endpoints into the signed quality
 formats. The JSON-LD `ImageObject`/`VideoObject` image URL is used only as
-the poster, not as a video format.
+the poster, not as a video format. It tracks the official yt-dlp 2026.12.06
+`PornHubIE`/Thumbzilla handling while fixing the media endpoint resolution;
+re-check upstream when live extraction regresses.
 
 ```sh
 yt-dlp 'https://www.thumbzilla.com/watch/<id>/'

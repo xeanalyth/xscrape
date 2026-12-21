@@ -57,3 +57,13 @@ def test_extract(monkeypatch):
     assert requested == [(
         "https://editorial-ltd-friends-oops.trycloudflare.com/master/"
         "HxktwMwkzeuQzwkQeoez", "mp4")]
+
+
+def test_master_url_accepts_current_hls_path():
+    page = (
+        'Hls.isSupported() ? '
+        'fetch("https://pimps.top/hls/Token_-123/master.m3u8") : null'
+    )
+    match = plugin._master_url(page)
+    assert match and match.group(1) == (
+        "https://pimps.top/hls/Token_-123/master.m3u8")

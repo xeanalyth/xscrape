@@ -51,3 +51,20 @@ def test_real_extract(monkeypatch):
         "https://hocdn2.an-cdn.com/media/mp4/2918272.mp4")
     assert info["formats"][0]["ext"] == "mp4"
     assert info["formats"][0]["http_headers"]["Referer"] == SCENE_URL
+
+
+def test_real_extract_uses_short_user_agent(monkeypatch):
+    ie = plugin.HotNtubesIE(
+        YoutubeDL({"quiet": True, "no_warnings": True}))
+    captured = {}
+
+    def fake_download(url, video_id, *args, **kwargs):
+        captured.update(kwargs)
+        return fixture("scene.html")
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
+    monkeypatch.setattr(ie, "_extract_m3u8_formats",
+                        lambda *a, **k: [], raising=False)
+    ie._real_extract(SCENE_URL)
+
+    assert captured["headers"]["User-Agent"] == "Mozilla/5.0 (Windows NT 10.0)"
