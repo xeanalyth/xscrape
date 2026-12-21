@@ -165,16 +165,87 @@ def test_scene_by_query_fragment_with_url(monkeypatch):
     assert scene["title"] == "xxxteenworld - free teen porn video 28"
 
 
-def test_rate_limit_page_raises(monkeypatch):
+def test_rate_limit_page_raises_after_retries(monkeypatch):
     monkeypatch.setattr(pv, "_proxy", lambda: None)
-    monkeypatch.setattr(
-        pv, "_urllib_text",
-        lambda url, proxy: "<title>Rate Limit Exceeded</title>")
+    monkeypatch.setattr(pv.time, "sleep", lambda seconds: None)
+    calls = []
+
+    def fake_urllib(url, proxy):
+        calls.append(proxy)
+        return "<title>Rate Limit Exceeded</title>"
+
+    monkeypatch.setattr(pv, "_urllib_text", fake_urllib)
 
     with pytest.raises(pv.ScraperError) as excinfo:
         pv.http_text(SCENE_URL)
 
     assert excinfo.value.status == 429
+    assert len(calls) == len(pv.RETRY_DELAYS) + 1
+
+
+def test_proxy_rate_limit_falls_back_direct(monkeypatch):
+    monkeypatch.setattr(pv, "_proxy", lambda: "http://proxy:3128")
+    monkeypatch.setattr(pv, "_curl_text", lambda url, proxy: (
+        "<title>Rate Limit Exceeded</title>"))
+    direct = []
+
+    def fake_urllib(url, proxy):
+        direct.append(proxy)
+        return fixture("search.html")
+
+    monkeypatch.setattr(pv, "_urllib_text", fake_urllib)
+
+    body = pv.http_text("https://www.peekvids.com/videos?qry=test")
+
+    assert direct == [None]
+    assert "card video-item-" in body
+
+
+def test_rate_limit_retries_then_succeeds(monkeypatch):
+    monkeypatch.setattr(pv, "_proxy", lambda: None)
+    sleeps = []
+    monkeypatch.setattr(pv.time, "sleep", sleeps.append)
+    calls = []
+
+    def fake_urllib(url, proxy):
+        calls.append(url)
+        if len(calls) == 1:
+            return "<title>Rate Limit Exceeded</title>"
+        return fixture("scene.html")
+
+    monkeypatch.setattr(pv, "_urllib_text", fake_urllib)
+
+    body = pv.http_text(SCENE_URL)
+
+    assert body == fixture("scene.html")
+    assert sleeps == [pv.RETRY_DELAYS[0]]
+
+
+def test_http_text_sends_configured_cookie(monkeypatch, tmp_path):
+    monkeypatch.setenv("XSCRAPE_COOKIE_DIR", str(tmp_path))
+    monkeypatch.setattr(pv, "_proxy", lambda: None)
+    monkeypatch.setenv("PEEKVIDS_COOKIE", "session=abc123")
+    seen = {}
+
+    def fake_urlopen(request, timeout=None):
+        seen["cookie"] = request.get_header("Cookie")
+        raise pv.urllib.error.URLError("stop")
+
+    monkeypatch.setattr(pv.urllib.request, "urlopen", fake_urlopen)
+
+    with pytest.raises(pv.ScraperError):
+        pv.http_text(SCENE_URL)
+
+    assert seen["cookie"] == "session=abc123"
+
+
+def test_rate_limited_search_returns_empty(monkeypatch):
+    def fake_http_text(url, proxy=None):
+        raise pv.ScraperError("rate limited", status=429)
+
+    monkeypatch.setattr(pv, "http_text", fake_http_text)
+
+    assert pv.search_scenes("Brazzers") == []
 
 
 def test_duration_parsing():

@@ -82,11 +82,25 @@ Proxy order: `--proxy`, `PEEKVIDS_PROXY`, `HTTPS_PROXY`, `HTTP_PROXY`,
 `ALL_PROXY` (upper or lower case). `NO_PROXY` is honoured for environment
 proxies. `curl` handles HTTP(S) and SOCKS proxies.
 
+## Cookies and rate limits
+
+When a captcha has been solved in a browser, pass the resulting cookie header
+through `PEEKVIDS_COOKIE` or `PEEKVIDS_COOKIES` (or seed the shared cookie
+store). Cookies are sent with every scraper request.
+
+PeekVids rate limits bursts of requests with a reCAPTCHA page ("Rate Limit
+Exceeded"). The scraper detects that page, retries briefly with backoff, and
+repeats an environment-proxied request directly once when the proxy egress is
+the limited route. If the limit persists, URL/scene lookups report a clear
+rate-limit error; search and name lookups return an empty result so Stash does
+not log a scraper error for a rate-limited miss.
+
 ## Limitations
 
 - PeekVids rate limits bursts of requests with a captcha ("Rate Limit
-  Exceeded"). The scraper detects that page and reports it instead of returning
-  an empty fragment; wait, or pass the captcha in a browser and supply cookies.
+  Exceeded"). If both the proxy and direct routes stay limited, wait, or pass
+  the captcha in a browser and supply the cookie via `PEEKVIDS_COOKIE` or
+  `PEEKVIDS_COOKIES`.
 - Pornstar profiles have no bio or aliases, and many have no image. Only the
   name, profile URL and (when present) the avatar are returned.
 - The related channel is used as the studio. It is the network the uploader

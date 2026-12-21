@@ -19,8 +19,12 @@ use the header autocomplete endpoint (``/search/suggests-all``), whose
 ``stars`` map carries the pornstar name and profile URL.
 
 The site answers bursts of requests with a captcha ("Rate Limit Exceeded").
-The scraper detects that page and raises a clear error instead of returning an
-empty fragment.
+The scraper detects that page, retries briefly, and repeats an
+environment-proxied request directly when the proxy egress is the one being
+limited.  If the limit persists, it raises a clear error instead of returning an
+empty fragment.  Cookies from ``PEEKVIDS_COOKIE``/``PEEKVIDS_COOKIES`` or the
+shared cookie store are sent with every request.  A rate-limited search is
+treated as an empty result so it does not fail the whole Stash job.
 
 Proxy support follows the environment Stash runs in: ``PEEKVIDS_PROXY`` (or
 ``--proxy``) overrides, then the standard ``HTTPS_PROXY``/``HTTP_PROXY``/
@@ -38,6 +42,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -48,6 +53,7 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
+from xscrape_common.cookies import CookieStore
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
@@ -62,7 +68,10 @@ PROXY_ENV_VARS = (
     "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy",
     "ALL_PROXY", "all_proxy",
 )
+COOKIE_ENV_VARS = ("PEEKVIDS_COOKIE", "PEEKVIDS_COOKIES")
 TIMEOUT = 30
+RETRY_STATUSES = (429, 503)
+RETRY_DELAYS = (2.0, 4.0)
 
 SCENE_PATH_RE = re.compile(r"^/v/(?P<slug>[^/?#]+)/(?P<id>[A-Za-z0-9_-]+)/?$")
 LEGACY_SCENE_PATH_RE = re.compile(
@@ -105,16 +114,42 @@ def _proxy() -> Optional[str]:
     return None
 
 
+def _cookie_store() -> CookieStore:
+    return CookieStore()
+
+
+def _cookie_header(url: str) -> Optional[str]:
+    store = _cookie_store()
+    store.seed_from_env(COOKIE_ENV_VARS, url)
+    return store.header(url)
+
+
+def _headers(url: str) -> Dict[str, str]:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/json",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": f"{BASE}/",
+    }
+    cookie = _cookie_header(url)
+    if cookie:
+        headers["Cookie"] = cookie
+    return headers
+
+
 def _curl_text(url: str, proxy: str) -> str:
+    headers = _headers(url)
     cmd = [
         "curl", "-sSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
-        "-A", USER_AGENT,
-        "-H", "Accept: text/html,application/xhtml+xml,application/json",
-        "-H", "Accept-Language: en-US,en;q=0.9",
-        "-H", f"Referer: {BASE}/",
+        "-A", headers["User-Agent"],
+        "-H", f"Accept: {headers['Accept']}",
+        "-H", f"Accept-Language: {headers['Accept-Language']}",
+        "-H", f"Referer: {headers['Referer']}",
         "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
+    if headers.get("Cookie"):
+        cmd[1:1] = ["-H", f"Cookie: {headers['Cookie']}"]
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True)
     except FileNotFoundError as exc:  # pragma: no cover - environment specific
@@ -137,15 +172,7 @@ def _curl_text(url: str, proxy: str) -> str:
 
 
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml,application/json",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Referer": f"{BASE}/",
-        },
-    )
+    request = urllib.request.Request(url, headers=_headers(url))
     if proxy:
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
@@ -155,6 +182,9 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
     try:
         with open_request(request, timeout=TIMEOUT) as response:
             body = response.read()
+            charset = response.headers.get_content_charset() or "utf-8"
+            final_url = response.geturl()
+            set_cookies = response.headers.get_all("Set-Cookie") or []
     except urllib.error.HTTPError as exc:
         if exc.code == 429:
             raise ScraperError(_rate_limit_message(url), status=429) from exc
@@ -165,13 +195,15 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
             f"Request failed for {url}: {exc.reason}. Set PEEKVIDS_PROXY, "
             "HTTPS_PROXY or HTTP_PROXY if the site is blocked."
         ) from exc
-    return body.decode("utf-8", "replace")
+    _cookie_store().update_from_url(final_url or url, set_cookies)
+    return body.decode(charset, "replace")
 
 
 def _rate_limit_message(url: str) -> str:
     return (
         f"PeekVids rate limited the request to {url} (captcha page). Wait a "
-        "while, or pass the captcha in a browser and provide cookies.")
+        "while, or pass the captcha in a browser and provide cookies via "
+        "PEEKVIDS_COOKIE or PEEKVIDS_COOKIES.")
 
 
 def _bypass_proxy(url: str) -> bool:
@@ -184,26 +216,66 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
+def _raw_text(url: str, proxy: Optional[str]) -> str:
+    if proxy:
+        if shutil.which("curl"):
+            return _curl_text(url, proxy)
+        if proxy.lower().startswith("socks"):
+            raise ScraperError(
+                "curl is required for SOCKS proxies; install curl or unset the "
+                "proxy environment variables")
+        return _urllib_text(url, proxy)
+    return _urllib_text(url, None)
+
+
+def _is_rate_limited(body: str) -> bool:
+    return any(marker in (body or "")[:4000]
+               for marker in RATE_LIMIT_MARKERS)
+
+
 def http_text(url: str, proxy: Optional[str] = None) -> str:
-    """GET *url* and return text, using the configured proxy when present."""
+    """GET *url* and return text, using the configured proxy when present.
+
+    PeekVids rate-limits shared proxy egresses with a reCAPTCHA page. When an
+    environment proxy is answered with that page or a 429, repeat the request
+    directly once before backing off, then surface a clear rate-limit error.
+    An explicit ``proxy``/``--proxy`` is still treated as the only route.
+    """
     explicit = bool(proxy) or bool(_proxy_override)
     proxy = proxy or _proxy()
     if proxy and not explicit and _bypass_proxy(url):
         proxy = None
-    if proxy:
-        if shutil.which("curl"):
-            body = _curl_text(url, proxy)
-        elif proxy.lower().startswith("socks"):
-            raise ScraperError(
-                "curl is required for SOCKS proxies; install curl or unset the "
-                "proxy environment variables")
-        else:
-            body = _urllib_text(url, proxy)
-    else:
-        body = _urllib_text(url, None)
-    if any(marker in body[:4000] for marker in RATE_LIMIT_MARKERS):
-        raise ScraperError(_rate_limit_message(url), status=429)
-    return body
+    routes = [proxy, None] if proxy and not explicit else [proxy]
+
+    last_error: Optional[ScraperError] = None
+    for index, route in enumerate(routes):
+        has_next_route = index + 1 < len(routes)
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            try:
+                body = _raw_text(url, route)
+            except ScraperError as exc:
+                last_error = exc
+                if exc.status not in RETRY_STATUSES:
+                    raise
+                if has_next_route:
+                    # The proxy egress is the limited route; try direct first.
+                    break
+                if attempt < len(RETRY_DELAYS):
+                    time.sleep(RETRY_DELAYS[attempt])
+                    continue
+                raise
+            if not _is_rate_limited(body):
+                return body
+            last_error = ScraperError(_rate_limit_message(url), status=429)
+            if has_next_route:
+                break
+            if attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
+                continue
+            raise last_error
+    if last_error is not None:
+        raise last_error
+    raise ScraperError(f"Request failed for {url}")
 
 
 def http_json(url: str, proxy: Optional[str] = None) -> Any:
@@ -537,7 +609,8 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     try:
         html_text = http_text(build_search_url(cleaned))
     except ScraperError as exc:
-        if exc.status == 404:
+        # A rate-limited search is a miss, not a scraper crash for Stash.
+        if exc.status in (404, 429, 503):
             return []
         raise
     return parse_scene_list(html_text, limit=limit)[:limit]

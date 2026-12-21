@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - peekvids.com/v/
   - peekvids.com/embed
-version: "20261214.025442"
-date: "2026-12-14 02:54:42"
-content_hash: f596b38aab615254eafb0f437232984252edb7e6342b73dd3802b018debcdea0
+version: "20261221.150859"
+date: "2026-12-21 15:08:59"
+content_hash: c068a2c3a19a813f72e8b076c5d5b4cbe351fd70175f07dcdbd7162433f96519
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
