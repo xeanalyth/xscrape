@@ -4162,50 +4162,6 @@
     "disabled": false
   },
   {
-    "name": "PornZog",
-    "id": "pornzog",
-    "filename": "pornzog/pornzog.yml",
-    "sites": [
-      "pornzog.com/video/",
-      "pornzog.com/embed.php",
-      "pornzog.com/pornstar/"
-    ],
-    "scrapes": [],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": true,
-    "partialTitle": "no",
-    "lastUpdate": "2026-12-18T13:43:23.000Z",
-    "notes": "Scene and performer metadata for pornzog.com (HTML pages and partner players).",
-    "disabled": false
-  },
-  {
     "name": "PrivateHomeClips",
     "id": "privatehomeclips",
     "filename": "privatehomeclips/privatehomeclips.yml",
@@ -6701,6 +6657,50 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-08T02:40:38.000Z",
     "notes": "Scene and performer metadata for porn300.com (schema.org microdata). Disabled package.",
+    "disabled": true
+  },
+  {
+    "name": "PornZog",
+    "id": "pornzog",
+    "filename": "pornzog/pornzog.yml",
+    "sites": [
+      "pornzog.com/video/",
+      "pornzog.com/embed.php",
+      "pornzog.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "no",
+    "lastUpdate": "2026-12-18T13:43:23.000Z",
+    "notes": "Scene and performer metadata for pornzog.com (HTML pages and partner players). Disabled package.",
     "disabled": true
   },
   {

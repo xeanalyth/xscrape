@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-22
+
+- **UPDATED SCRAPER: PornZog disabled.** Moved the PornZog package to `disabled/pornzog` because `pornzog.com` is offline (NXDOMAIN), so it is no longer installed or included in the published index.
+
 ## 2026-12-21
 
 - **UPDATED SCRAPER: AdultFilmIndex.** Final group cover images and performer images now use the shared image data-URI helper, and a failed image fetch drops the image instead of returning a raw URL for Stash to retry in its own HTTP context.
