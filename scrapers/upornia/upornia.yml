@@ -1,0 +1,74 @@
+name: "XS: Upornia"
+
+# Stash script scraper. The Python script does exact-title matching and can
+# batch scrape from the CLI. Keep upornia_scraper.py next to this file, or
+# make the script path absolute below.
+
+sceneByURL:
+  - action: script
+    url:
+      - upornia.com/videos/
+      - upornia.com/video/
+      - upornia.com/embed/
+      - upornia.tube/videos/
+      - upornia.tube/video/
+      - upornia.tube/embed/
+    script:
+      - python3
+      - upornia_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - upornia_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - upornia_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - upornia_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - upornia.com/models/
+      - upornia.com/model/
+      - upornia.tube/models/
+      - upornia.tube/model/
+    script:
+      - python3
+      - upornia_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - upornia_scraper.py
+    - --stash
+    - performerByFragment
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - upornia_scraper.py
+    - --stash
+    - performerByName

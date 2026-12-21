@@ -22,6 +22,8 @@ def test_valid_urls():
         "https://txxx.me/videos/15360873/slug/",
         "https://hdzog.com/videos/36389/freeway-loads-feat-autumn-briggs/",
         "https://hdzog.tube/embed/36389/",
+        "https://upornia.com/videos/647299/obedient-girl-sensi-pearl/",
+        "https://upornia.tube/embed/647299/",
     ):
         assert re.match(plugin.TxxxIE._VALID_URL, url)
 

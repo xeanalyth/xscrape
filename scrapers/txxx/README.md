@@ -36,8 +36,9 @@ yt-dlp 'https://txxx.com/videos/<id>/<slug>/'
 
 The plugin reads `/api/videofile.php` and `/api/json/video/...` and decodes the
 obfuscated base64 file URLs. It accepts `txxx.com`, `txxx.tube` and `txxx.me`,
-and also the hdzog.com/hdzog.tube hosts covered by yt-dlp's bundled extractor,
-so installing the xscrape plugin tree does not shadow HDZog downloads.
+and also the hdzog.com/hdzog.tube and upornia.com/upornia.tube hosts covered by
+yt-dlp's bundled extractor, so installing the xscrape plugin tree does not
+shadow HDZog or Upornia downloads.
 
 ## Proxy
 

@@ -1,5 +1,6 @@
 """yt-dlp extractor plugin for txxx.com (and the txxx.tube mirror), also
-covering the hdzog.com/hdzog.tube hosts that share the same KVS API.
+covering the hdzog.com/hdzog.tube and upornia.com/upornia.tube hosts that
+share the same KVS API.
 
 The page shell is client-rendered; the KVS API is still public:
 
@@ -68,8 +69,8 @@ def _clean(value):
 
 class TxxxIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?(?:txxx\.(?:com|tube|me)|hdzog\.(?:com|tube))/"
-        r"(?:videos?|embed2?)/(?P<id>\d+)"
+        r"https?://(?:www\.)?(?:txxx\.(?:com|tube|me)|hdzog\.(?:com|tube)"
+        r"|upornia\.(?:com|tube))/(?:videos?|embed2?)/(?P<id>\d+)"
     )
     _TESTS = [
         {
