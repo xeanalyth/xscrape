@@ -1,0 +1,19 @@
+id: sexcom
+name: "XS: Sex.com"
+metadata:
+  description: Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup).
+  performer_urls:
+  - sex.com/en/pornstars/
+  scene_urls:
+  - sex.com/en/videos/
+version: "20261222.000002"
+date: "2026-12-22 00:00:02"
+content_hash: 94c7464af9d00ded308e410b1dea896a886afdfa538cca552355ccaf239c8525
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- sexcom.yml
+- sexcom_scraper.py

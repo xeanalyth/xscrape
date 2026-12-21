@@ -1,0 +1,75 @@
+name: "XS: Sex.com"
+
+# Sex.com is a Next.js site. Scene pages expose schema.org VideoObject JSON-LD
+# plus React flight data with the channel, performers, tags and CloudFront
+# playback cookies; performer pages expose biography fields in that flight
+# data. Final scene/performer results embed artwork as a data: URI through the
+# same proxy/headers; sceneByName is wrapped to drop search-card images.
+
+sceneByURL:
+  - action: script
+    url:
+      - sex.com/en/videos/
+    script:
+      - python3
+      - sexcom_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - sexcom_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - sexcom_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - sexcom_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - sex.com/en/pornstars/
+    script:
+      - python3
+      - sexcom_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - sexcom_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - sexcom_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.sex.com/'

@@ -1055,7 +1055,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:53:44.000Z",
     "notes": "Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).",
     "disabled": false
   },
@@ -4665,8 +4665,51 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-21T11:56:15.000Z",
+    "lastUpdate": "2026-12-21T14:53:44.000Z",
     "notes": "Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.",
+    "disabled": false
+  },
+  {
+    "name": "Sex.com",
+    "id": "sexcom",
+    "filename": "sexcom/sexcom.yml",
+    "sites": [
+      "sex.com/en/videos/",
+      "sex.com/en/pornstars/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:02.000Z",
+    "notes": "Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup).",
     "disabled": false
   },
   {
