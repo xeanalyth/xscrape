@@ -1,0 +1,74 @@
+name: "XS: Gay.Bingo"
+
+# Gay.Bingo exposes scene pages under /video/<id> and /embed/<id>, model
+# profiles under /model/<name> and model search under /models/search/<query>.
+# Scene title search uses the server-rendered /search/<query> route.
+
+sceneByURL:
+  - action: script
+    url:
+      - gay.bingo/video/
+      - gay.bingo/embed/
+    script:
+      - python3
+      - gaybingo_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - gaybingo_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gaybingo_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gaybingo_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - gay.bingo/model/
+    script:
+      - python3
+      - gaybingo_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - gaybingo_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - gaybingo_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://gay.bingo/'

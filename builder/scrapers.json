@@ -2109,6 +2109,51 @@
     "disabled": false
   },
   {
+    "name": "Gay.Bingo",
+    "id": "gaybingo",
+    "filename": "gaybingo/gaybingo.yml",
+    "sites": [
+      "gay.bingo/video/",
+      "gay.bingo/embed/",
+      "gay.bingo/model/",
+      "gay.bingo/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:02.000Z",
+    "notes": "Scene and performer metadata for gay.bingo (microdata, videoInfo JSON, linked models, tags, model profiles and title search).",
+    "disabled": false
+  },
+  {
     "name": "Gay0Day",
     "id": "gay0day",
     "filename": "gay0day/gay0day.yml",
