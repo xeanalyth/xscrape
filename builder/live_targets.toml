@@ -422,6 +422,8 @@ performer_url = "https://www.subbyhubby.com/tour/models/NadiaWhite.html"
 [packages.worldphq]
 scene_url = "https://www.worldphq.com/?video=jozwkgN4bvz&category=hardcore"
 search_query = "Skyla Novea In Hot Doggy-style"
+known_issue_stash = "Cloudflare/IP block: direct and proxy egress get HTTP 403 and the solver also gets the blocked page"
+known_issue_ytdlp = "Cloudflare/IP block: direct and proxy egress get HTTP 403; the extractor does not use the solver"
 
 [packages.classicretrosex]
 scene_url = "https://www.classicretrosex.com/?v=CYSGQxpWVEG&cat=babes"
@@ -536,3 +538,9 @@ search_query = "A Roommate's Duty"
 [packages.iporntv]
 scene_url = "https://iporntv.net/video/735215/slim-brunette-natalie-brooks-pegs-her-sissy-hubby-then-brings-two-bbc-guys-in-front-of-him/"
 ytdlp_url = "https://iporntv.net/video/486906/"
+
+[packages.sexcom]
+scene_url = "https://www.sex.com/en/videos/748202"
+performer_url = "https://www.sex.com/en/pornstars/8796"
+performer_name = "Nataly Von"
+search_query = "Nataly Engages in a Wild Threesome Featuring Double Penetration"

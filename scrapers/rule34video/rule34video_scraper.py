@@ -40,6 +40,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
@@ -240,14 +241,20 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
         try:
             if proxy:
                 if shutil.which("curl"):
-                    return _curl_text(url, proxy)
+                    body = _curl_text(url, proxy)
+                    _note_response(url, 200, proxy)
+                    return body
                 if proxy.lower().startswith("socks"):
                     raise ScraperError(
                         "curl is required for SOCKS proxies; install curl or "
                         "unset the proxy environment variables")
-            return _urllib_text(url, proxy)
+            body = _urllib_text(url, proxy)
+            _note_response(url, 200, proxy)
+            return body
         except ScraperError as exc:
             last = exc
+            _note_response(
+                url, 403 if "http 403" in str(exc).casefold() else None, proxy)
             if "http 403" in str(exc).casefold():
                 if solved := _flaresolverr_text(url):
                     return solved

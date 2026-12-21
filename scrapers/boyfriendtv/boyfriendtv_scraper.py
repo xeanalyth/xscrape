@@ -56,6 +56,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
+from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.flaresolverr import (
     ensure_session as _ensure_session,
@@ -407,9 +408,14 @@ def http_text(url: str, proxy: Optional[str] = None,
     try:
         text = _direct_text(url, proxy, referer)
         _check_blocked(text, url)
+        _note_response(url, 200, proxy)
         return text
     except ScraperError as exc:
         error = exc
+        status = getattr(exc, "status", None)
+        if status is None and "403" in str(exc):
+            status = 403
+        _note_response(url, status, proxy)
     solved = _flaresolverr_text(url, proxy)
     if solved is not None:
         try:

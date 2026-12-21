@@ -62,6 +62,20 @@ and yt-dlp reported `Tunnel connection failed: 503 Service Unavailable`.
 
 Priority: medium (environment-dependent).
 
+## WorldPHQ — Cloudflare/IP block returns HTTP 403
+
+Both the Stash scraper and the yt-dlp extractor get HTTP 403 from the site's
+edge on the configured proxy and on direct egress. FlareSolverr reports
+`Cloudflare has blocked this request. Probably your IP is banned for this
+site`. The scene URL and title search both fail, while the site had passed
+intermittently on other days. This is an egress/IP block rather than a parser
+change; rotate the proxy/direct route before clearing the known flags.
+
+Rechecked 2026-12-22: the scene URL returned HTTP 403 on both proxy and direct
+routes, and a Byparr solve also returned the blocked page.
+
+Priority: medium (environment-dependent).
+
 ## HQPorner — Cloudflare challenge returns 403
 
 Both the Stash scraper and the yt-dlp extractor receive a Cloudflare

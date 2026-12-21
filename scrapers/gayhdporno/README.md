@@ -31,7 +31,10 @@ resolves it without a custom plugin.
 
 The script honours `GAYHDPORNO_PROXY`, then the standard
 `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables (upper or lower case).
-SOCKS proxies are routed through `curl`.
+SOCKS proxies are routed through `curl`. When the direct or proxy request gets
+HTTP 403/429/503, the script retries through the configured FlareSolverr or
+Byparr solver (`FLARESOLVERR_URL`, or `GAYHDPORNO_FLARESOLVERR_URL`) and
+replays its clearance.
 
 ## Tests
 
