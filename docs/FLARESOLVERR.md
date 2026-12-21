@@ -3,8 +3,9 @@
 Some sites in the collection answer automated requests with a Cloudflare
 challenge. xscrape can drive either FlareSolverr or
 [Byparr](https://github.com/ThePhaseless/Byparr) as the solver backend. Select
-it with `USE_SOLVER=flaresolverr` (default) or `USE_SOLVER=byparr`; all other
-solver settings and package variables keep their existing names. xscrape
+it with `USE_SOLVER=flaresolverr` (default; `flaresolver` is accepted as an
+alias) or `USE_SOLVER=byparr`; all other solver settings and package variables
+keep their existing names. xscrape
 handles challenges as follows:
 
 - ordinary scrapers return a usable result when the direct request succeeds;
@@ -219,7 +220,7 @@ downloader runs in another container on the same Compose network, point it at
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `USE_SOLVER` | `flaresolverr` | `flaresolverr` or `byparr`. Unknown values fall back to `flaresolverr`. |
+| `USE_SOLVER` | `flaresolverr` | `flaresolverr` (or alias `flaresolver`) or `byparr`. Unknown values fall back to `flaresolverr`. |
 
 When `USE_SOLVER=byparr`:
 

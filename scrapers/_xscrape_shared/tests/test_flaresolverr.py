@@ -443,9 +443,17 @@ def test_default_solver_url_follows_backend(monkeypatch):
     monkeypatch.delenv("USE_SOLVER", raising=False)
     assert fr.solver_kind() == "flaresolverr"
     assert fr.solver_default_url() == "http://flaresolverr:8191/v1"
+    monkeypatch.setenv("USE_SOLVER", "flaresolverr")
+    assert fr.solver_kind() == "flaresolverr"
+    assert fr.solver_default_url() == "http://flaresolverr:8191/v1"
+    monkeypatch.setenv("USE_SOLVER", "flaresolver")
+    assert fr.solver_kind() == "flaresolverr"
+    assert fr.solver_default_url() == "http://flaresolverr:8191/v1"
     monkeypatch.setenv("USE_SOLVER", "byparr")
     assert fr.solver_kind() == "byparr"
     assert fr.solver_default_url() == "http://byparr:8191/v1"
+    monkeypatch.setenv("USE_SOLVER", "unknown")
+    assert fr.solver_kind() == "flaresolverr"
 
 
 def test_ytdlp_session_helper_supports_byparr_mode(tmp_path, monkeypatch):
@@ -610,3 +618,5 @@ def test_ytdlp_byparr_helper_rejects_post_and_translates_payload_proxy(
         "X-Proxy-Username": "u",
         "X-Proxy-Password": "p",
     }
+    assert all(call[0].get("cmd") != "sessions.list" for call in calls)
+    assert all(call[0].get("cmd") != "sessions.create" for call in calls)

@@ -392,7 +392,11 @@ SOLVER_BYPARR = "byparr"
 def solver_kind() -> str:
     """Return the configured solver backend (``flaresolverr`` by default)."""
     value = str(os.environ.get(SOLVER_ENV) or "").strip().casefold()
-    return SOLVER_BYPARR if value == SOLVER_BYPARR else SOLVER_FLARESOLVERR
+    if value == SOLVER_BYPARR:
+        return SOLVER_BYPARR
+    if value in ("", SOLVER_FLARESOLVERR, "flaresolver"):
+        return SOLVER_FLARESOLVERR
+    return SOLVER_FLARESOLVERR
 
 
 def solver_default_url() -> str:
