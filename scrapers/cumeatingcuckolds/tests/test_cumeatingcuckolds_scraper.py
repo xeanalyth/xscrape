@@ -50,6 +50,7 @@ def test_parse_update_scene_uses_full_blurb_and_linked_performer():
         "name": "Ashley Stone",
         "url": PERFORMER_URL,
     }]
+    assert scene["studio"]["name"] == "Cum Eating Cuckolds"
     assert "cec_update_thumbs/815_b.jpg" in scene["image"]
 
 

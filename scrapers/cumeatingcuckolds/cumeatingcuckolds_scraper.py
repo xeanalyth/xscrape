@@ -375,18 +375,17 @@ def _scene_performers(doc, video_ld: Dict[str, Any],
     return performers
 
 
-def _scene_studio(video_ld: Dict[str, Any]) -> Optional[Dict[str, str]]:
+def _scene_studio(video_ld: Dict[str, Any]) -> Dict[str, str]:
     publisher = video_ld.get("publisher")
-    if not isinstance(publisher, dict):
-        return None
-    name = _clean(publisher.get("name"))
-    if not name:
-        return None
-    studio: Dict[str, str] = {"name": name}
-    url = _absolute(publisher.get("url"), BASE + "/")
-    if url:
-        studio["url"] = url
-    return studio
+    if isinstance(publisher, dict):
+        name = _clean(publisher.get("name"))
+        if name:
+            studio: Dict[str, str] = {"name": name}
+            url = _absolute(publisher.get("url"), BASE + "/")
+            if url:
+                studio["url"] = url
+            return studio
+    return {"name": "Cum Eating Cuckolds", "url": BASE + "/"}
 
 
 def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
