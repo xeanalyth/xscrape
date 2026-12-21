@@ -1333,6 +1333,51 @@
     "disabled": false
   },
   {
+    "name": "Cum Eating Cuckolds",
+    "id": "cumeatingcuckolds",
+    "filename": "cumeatingcuckolds/cumeatingcuckolds.yml",
+    "sites": [
+      "cumeatingcuckolds.com/fhgs/flash/",
+      "cumeatingcuckolds.com/fhgs/movies/",
+      "cumeatingcuckolds.com/tour/updates/",
+      "cumeatingcuckolds.com/tour/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-22T00:00:00.000Z",
+    "notes": "Scene and performer metadata for cumeatingcuckolds.com (OpenGraph/JSON-LD tour pages and model profiles; no title search, full scenes are members-only).",
+    "disabled": false
+  },
+  {
     "name": "Czech Hunter",
     "id": "czechhunter",
     "filename": "czechhunter/czechhunter.yml",

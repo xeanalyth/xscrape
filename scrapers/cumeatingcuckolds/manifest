@@ -1,0 +1,21 @@
+id: cumeatingcuckolds
+name: "XS: Cum Eating Cuckolds"
+metadata:
+  description: Scene and performer metadata for cumeatingcuckolds.com (OpenGraph/JSON-LD tour pages and model profiles; no title search, full scenes are members-only).
+  performer_urls:
+  - cumeatingcuckolds.com/tour/models/
+  scene_urls:
+  - cumeatingcuckolds.com/fhgs/flash/
+  - cumeatingcuckolds.com/fhgs/movies/
+  - cumeatingcuckolds.com/tour/updates/
+version: "20261222.000000"
+date: "2026-12-22 00:00:00"
+content_hash: 34f97b8a2bc5b03d95ec5fc6dd543fc5f0d2a620e9670bea09411abfa0d4d427
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- cumeatingcuckolds.yml
+- cumeatingcuckolds_scraper.py

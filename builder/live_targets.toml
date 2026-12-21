@@ -581,3 +581,10 @@ ytdlp_url = "https://mac.teenporn24.net/videos/4942/lucky-guy-gets-to-bang-these
 performer_url = "https://teenporn24.net/models/sandra-luberc/"
 performer_name = "Sandra Luberc"
 search_query = "Lucky guy gets to bang these two petite sexy babes Sandra Luberc and Angie Koks"
+
+[packages.cumeatingcuckolds]
+scene_url = "https://www.cumeatingcuckolds.com/fhgs/flash/nadia-ali/323/1902778"
+performer_url = "https://www.cumeatingcuckolds.com/tour/models/274"
+performer_name = "Ashley Stone"
+# Tour pages expose only a free trailer; full scenes are members-only.
+skip_ytdlp = true
