@@ -57,7 +57,12 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
-from xscrape_common.flaresolverr import flaresolverr_post
+from xscrape_common.flaresolverr import (
+    ensure_session as _ensure_session,
+    flaresolverr_post,
+    request_with_session as _request_with_session,
+    session_failed as _session_failed,
+)
 from xscrape_common.flaresolverr import solver_proxy_config as _solver_proxy_config
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
@@ -322,53 +327,15 @@ def _flaresolverr_post(payload: Dict[str, Any],
     return flaresolverr_post(FLARESOLVERR_URL, payload, timeout)
 
 
+def _flaresolverr_post_endpoint(endpoint, payload, timeout):
+    return _flaresolverr_post(payload, timeout)
+
+
 def _flaresolverr_session(proxy: Optional[str],
                           recreate: bool = False) -> Optional[str]:
-    session = FLARESOLVERR_SESSION
-    if not session or not FLARESOLVERR_URL:
-        return None
-    if recreate:
-        _flaresolverr_post(
-            {"cmd": "sessions.destroy", "session": session}, timeout=15)
-    else:
-        # Reuse the live session when present and create only when it is
-        # missing. Stash and yt-dlp use separate session names so a concurrent
-        # scrape cannot drive the same browser tab.
-        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
-        if (status and str(status.get("status") or "").casefold() == "ok"
-                and session in (status.get("sessions") or [])):
-            return session
-    create: Dict[str, Any] = {"cmd": "sessions.create", "session": session}
-    solver_proxy = _solver_proxy_config(proxy)
-    if solver_proxy:
-        create["proxy"] = solver_proxy
-    data = _flaresolverr_post(create, timeout=15)
-    if not data or str(data.get("status") or "").casefold() != "ok":
-        # Two processes can create the same named session concurrently; one
-        # gets an "already exists" error. Re-check before giving up so both
-        # clients reuse the session that was just created.
-        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
-        if (status and str(status.get("status") or "").casefold() == "ok"
-                and session in (status.get("sessions") or [])):
-            return session
-        return None
-    return session
-
-
-def _session_failed(data: Optional[Dict[str, Any]]) -> bool:
-    """Return True when FlareSolverr reports a broken browser/session."""
-    if not isinstance(data, dict):
-        return False
-    if str(data.get("status") or "").casefold() == "ok":
-        return False
-    message = str(data.get("message") or "").casefold()
-    return any(token in message for token in (
-        "invalid session id", "session deleted", "session not found",
-        "session invalid", "browser has closed", "tab crashed",
-        "cannot connect to chrome", "chrome not reachable",
-        "unable to receive message from renderer", "disconnected",
-        "connection refused", "no such session",
-    ))
+    return _ensure_session(
+        FLARESOLVERR_URL, FLARESOLVERR_SESSION, proxy,
+        recreate=recreate, post=_flaresolverr_post_endpoint)
 
 
 def _flaresolverr_fetch(url: str, proxy: Optional[str],
@@ -376,18 +343,9 @@ def _flaresolverr_fetch(url: str, proxy: Optional[str],
                         max_timeout: int) -> Optional[Dict[str, Any]]:
     payload = _flaresolverr_payload(url, proxy)
     payload["maxTimeout"] = max_timeout
-    if session:
-        payload["session"] = session
-    else:
-        payload.pop("session", None)
-    data = _flaresolverr_post(
-        payload, timeout=max_timeout / 1000 + 10)
-    if _session_failed(data) and session:
-        session = _flaresolverr_session(proxy, recreate=True)
-        if session:
-            payload["session"] = session
-            data = _flaresolverr_post(payload, timeout=max_timeout / 1000 + 10)
-    return data
+    return _request_with_session(
+        FLARESOLVERR_URL, payload, max_timeout / 1000 + 10,
+        session=session, proxy=proxy, post=_flaresolverr_post_endpoint)
 
 
 def _flaresolverr_text(url: str, proxy: Optional[str] = None,
@@ -397,8 +355,11 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None,
         return None
     # A named session keeps the solved Cloudflare clearance warm: the first
     # request pays for the challenge, later requests return in seconds.
-    session = _flaresolverr_session(proxy)
-    data = _flaresolverr_fetch(url, proxy, session, max_timeout)
+    payload = _flaresolverr_payload(url, proxy)
+    payload["maxTimeout"] = max_timeout
+    data = _request_with_session(
+        FLARESOLVERR_URL, payload, max_timeout / 1000 + 10,
+        session=FLARESOLVERR_SESSION, proxy=proxy, post=_flaresolverr_post_endpoint)
     if not data or str(data.get("status") or "").casefold() != "ok":
         return None
     _persist_solution(url, data, proxy)
@@ -416,7 +377,10 @@ def warm_session(url: str = BASE) -> Dict[str, Any]:
     if not session:
         raise ScraperError(
             f"Could not create a FlareSolverr session at {FLARESOLVERR_URL}")
-    data = _flaresolverr_fetch(url, proxy, session, FLARESOLVERR_WARM_TIMEOUT)
+    payload = _flaresolverr_payload(url, proxy)
+    payload["maxTimeout"] = FLARESOLVERR_WARM_TIMEOUT
+    data = _flaresolverr_post(
+        payload, timeout=FLARESOLVERR_WARM_TIMEOUT / 1000 + 10)
     if not data or str(data.get("status") or "").casefold() != "ok":
         message = str((data or {}).get("message") or "no response")
         raise ScraperError(f"FlareSolverr warm-up failed: {message}")

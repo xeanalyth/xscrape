@@ -147,3 +147,17 @@ def test_stash_scene_by_url_reads_payload(monkeypatch, capsys):
     result = json.loads(capsys.readouterr().out)
     assert result["title"] == "T"
     assert result["urls"] == [SCENE_URL]
+
+
+def test_flaresolverr_uses_named_session(monkeypatch):
+    calls = {}
+
+    def fake_request(endpoint, payload, timeout, **kwargs):
+        calls.update(payload=payload, kwargs=kwargs)
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(wp, "FLARESOLVERR_URL", "http://solver/v1")
+    monkeypatch.setattr(wp, "request_with_session", fake_request)
+    assert wp._flaresolverr_text(SCENE_URL, "http://proxy:3128") == "<html/>"
+    assert calls["kwargs"]["session"] == wp.FLARESOLVERR_SESSION
+    assert calls["kwargs"]["proxy"] == "http://proxy:3128"

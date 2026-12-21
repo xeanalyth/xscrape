@@ -53,7 +53,9 @@ from this host. Cookies solved by FlareSolverr, or exported through
 [docs/COOKIES.md](https://github.com/xeanalyth/xscrape/blob/main/docs/COOKIES.md). Also set `RULE34VIDEO_PROXY`, or the standard
 `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` variables, when a proxy is required.
 The configured proxy is forwarded to FlareSolverr's browser; the solver API
-itself is always called directly.
+itself is always called directly. The scraper reuses a named session
+(`RULE34VIDEO_FLARESOLVERR_SESSION`, default `rule34video`) and rebuilds it
+once if FlareSolverr reports the browser or tab as gone.
 
 ## Fields
 

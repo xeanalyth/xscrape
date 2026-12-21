@@ -38,7 +38,7 @@ from yt_dlp.utils import (
 
 try:
     from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
-        flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
     )
 except ImportError:  # repo tests load plugins via spec_from_file_location
     import sys as _sys
@@ -50,7 +50,7 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
     if str(_shared_plugins) not in _sys.path:
         _sys.path.insert(0, str(_shared_plugins))
     from _xscrape_flaresolverr import (  # type: ignore[no-redef]
-        flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
     )
 
 __all__ = ["HQPornerIE"]
@@ -61,6 +61,8 @@ FLARESOLVERR_URL = (
     or "http://flaresolverr:8191/v1"
 )
 FLARESOLVERR_TIMEOUT = 120000
+FLARESOLVERR_SESSION = (
+    os.environ.get("HQPORNER_FLARESOLVERR_SESSION") or "hqporner-ytdlp")
 
 _USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -122,31 +124,12 @@ def _format_height(label):
     return int_or_none(match.group(1)) if match else None
 
 
-def _solver_proxy_config(proxy):
-    """Translate a proxy URL into a FlareSolverr ``proxy`` payload block."""
-    text = str(proxy or "").strip()
-    if not text:
-        return None
-    parts = urllib.parse.urlsplit(text)
-    if not parts.hostname:
-        return None
-    scheme = (parts.scheme or "http").casefold()
-    scheme = {"socks5h": "socks5", "socks4a": "socks4"}.get(scheme, scheme)
-    host = parts.hostname
-    if parts.port:
-        host = "%s:%d" % (host, parts.port)
-    config = {"url": "%s://%s" % (scheme, host)}
-    if parts.username:
-        config["username"] = urllib.parse.unquote(parts.username)
-        config["password"] = urllib.parse.unquote(parts.password or "")
-    return config
-
-
 def _flaresolverr_page(url, proxy=None):
     """Return *url* through FlareSolverr, or None when it is unavailable.
 
     The solver's browser does not inherit yt-dlp's proxy, so it is forwarded in
-    the payload; the solver API itself is called directly.
+    the payload; the solver API itself is called directly. A named session is
+    reused so later solves skip the Cloudflare challenge.
     """
     if not FLARESOLVERR_URL:
         return None
@@ -155,11 +138,9 @@ def _flaresolverr_page(url, proxy=None):
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
     }
-    solver_proxy = _solver_proxy_config(proxy)
-    if solver_proxy:
-        payload["proxy"] = solver_proxy
-    data = _flaresolverr_post_shared(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20)
+    data = _request_with_session_shared(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":

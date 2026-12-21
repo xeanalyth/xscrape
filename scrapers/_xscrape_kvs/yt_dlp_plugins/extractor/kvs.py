@@ -53,7 +53,7 @@ from yt_dlp.utils import (
 
 try:
     from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
-        flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
     )
 except ImportError:  # repo tests load plugins via spec_from_file_location
     import sys as _sys
@@ -65,7 +65,7 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
     if str(_shared_plugins) not in _sys.path:
         _sys.path.insert(0, str(_shared_plugins))
     from _xscrape_flaresolverr import (  # type: ignore[no-redef]
-        flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
     )
 
 
@@ -88,6 +88,8 @@ FLARESOLVERR_URL = (
 )
 FLARESOLVERR_TIMEOUT = int(
     os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 45000)
+FLARESOLVERR_SESSION = (
+    os.environ.get("KVS_FLARESOLVERR_SESSION") or "kvs-ytdlp")
 PROXY_ENV_VARS = (
     "KVS_PROXY", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy",
     "ALL_PROXY", "all_proxy",
@@ -650,20 +652,9 @@ def _solver_page(url, proxy=None):
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
     }
-    if proxy:
-        parts = urllib.parse.urlsplit(proxy)
-        host = parts.hostname or ""
-        if parts.port:
-            host = f"{host}:{parts.port}"
-        scheme = (parts.scheme or "http").casefold()
-        scheme = {"socks5h": "socks5", "socks4a": "socks4"}.get(scheme, scheme)
-        block = {"url": f"{scheme}://{host}"}
-        if parts.username:
-            block["username"] = urllib.parse.unquote(parts.username)
-            block["password"] = urllib.parse.unquote(parts.password or "")
-        payload["proxy"] = block
-    data = _flaresolverr_post_shared(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10)
+    data = _request_with_session_shared(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":

@@ -290,3 +290,20 @@ def test_json_api_mode(monkeypatch):
     assert info["cast"] == ["Model"]
     assert info["formats"][0]["url"] == "https://cdn.example.test/video.mp4"
     assert info["formats"][0]["height"] == 1080
+
+
+def test_solver_page_uses_named_session(monkeypatch):
+    calls = []
+
+    def fake_request(endpoint, payload, timeout, **kwargs):
+        calls.append((endpoint, payload, timeout, kwargs))
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://solver/v1")
+    monkeypatch.setattr(
+        plugin, "_request_with_session_shared", fake_request)
+    assert plugin._solver_page("https://www.love4porn.com/video/1/") == (
+        "<html/>")
+    assert len(calls) == 1
+    assert calls[0][3]["session"] == plugin.FLARESOLVERR_SESSION
+    assert calls[0][2] == plugin.FLARESOLVERR_TIMEOUT / 1000 + 10

@@ -30,6 +30,13 @@ empty result or a documented block instead of failing the whole Stash job.
 Other KVS-family sites can also fall back to the solver when a challenge page is
 returned. The disabled SpankBang package has an optional solver fallback too.
 
+Every solver-backed package now uses a reusable named FlareSolverr session, so
+a challenge solved on the first request stays warm for later requests from the
+same client. The Stash scraper and the yt-dlp plugin use separate session names
+by default so a concurrent scrape and download cannot drive the same browser
+tab. A session that FlareSolverr reports as crashed or disconnected is
+recreated once and the request retried.
+
 ## Docker Compose example
 
 The example below runs Stash and FlareSolverr on one Compose network. Stash
@@ -171,7 +178,6 @@ can take much longer than a warm one.
 | --- | --- | --- |
 | `BOYFRIENDTV_FLARESOLVERR_TIMEOUT_MS` | `120000` | BoyFriendTV Stash and yt-dlp solves. |
 | `BOYFRIENDTV_FLARESOLVERR_WARM_TIMEOUT_MS` | `150000` | BoyFriendTV session warm-up. |
-| `BOYFRIENDTV_FLARESOLVERR_SESSION` | `boyfriendtv` (Stash), `boyfriendtv-ytdlp` (yt-dlp) | Named solver session; set it to override both clients. |
 | `CLASSICRETROSEX_FLARESOLVERR_TIMEOUT_MS` | `25000` | Classic Retro Sex Stash scraper. |
 | `HQPORNER_FLARESOLVERR_TIMEOUT_MS` | `20000` | HQPorner Stash scraper (the yt-dlp plugin allows 120 s). |
 | `KVS_FLARESOLVERR_TIMEOUT_MS` | `45000` | KVS Stash and yt-dlp solves. |
@@ -180,6 +186,22 @@ can take much longer than a warm one.
 
 Rule34Video (45 s) and YouSexMe (60 s) have fixed solver budgets. See each
 package's `README.md` for its full list of variables.
+
+### Named sessions
+
+All solver-backed packages reuse a named session. The defaults keep Stash and
+yt-dlp separate; setting the environment variable overrides both clients.
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `BOYFRIENDTV_FLARESOLVERR_SESSION` | `boyfriendtv` (Stash), `boyfriendtv-ytdlp` (yt-dlp) | BoyFriendTV Stash and yt-dlp. |
+| `CLASSICRETROSEX_FLARESOLVERR_SESSION` | `classicretrosex` | Classic Retro Sex Stash scraper. |
+| `HQPORNER_FLARESOLVERR_SESSION` | `hqporner` (Stash), `hqporner-ytdlp` (yt-dlp) | HQPorner Stash scraper and yt-dlp plugin. |
+| `KVS_FLARESOLVERR_SESSION` | `kvs` (Stash), `kvs-ytdlp` (yt-dlp) | CrazyPorn, Love4Porn and the KVS family. |
+| `RULE34VIDEO_FLARESOLVERR_SESSION` | `rule34video` | Rule34Video Stash scraper. |
+| `WORLDPHQ_FLARESOLVERR_SESSION` | `worldphq` | WorldPHQ Stash scraper. |
+| `XREDWAP_FLARESOLVERR_SESSION` | `xredwap` (Stash), `xredwap-ytdlp` (yt-dlp) | xRedWap Stash scraper and yt-dlp plugin. |
+| `YOUSEX_FLARESOLVERR_SESSION` | `yousex` | YouSexMe Stash scraper. |
 
 ### Concurrency queue and idle sessions
 
@@ -207,10 +229,10 @@ two requests cannot navigate the same session tab concurrently.
 | `FLARESOLVERR_SESSION_IDLE_SECONDS` | `300` | Named sessions idle longer than this are destroyed on a later solver call (closing their browser tab). Set `0` to disable idle cleanup. |
 
 Requests without a session already close their temporary Chrome driver after
-each solve. Named sessions (BoyFriendTV's Stash and yt-dlp sessions) stay warm
-while active; once idle past `FLARESOLVERR_SESSION_IDLE_SECONDS`, the next
-solver request from any package destroys them through `sessions.destroy`, which
-also releases the browser tab and profile.
+each solve. Named sessions stay warm while active; once idle past
+`FLARESOLVERR_SESSION_IDLE_SECONDS`, the next solver request from any package
+destroys them through `sessions.destroy`, which also releases the browser tab
+and profile.
 
 ### Proxy behavior
 

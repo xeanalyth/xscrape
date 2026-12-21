@@ -400,3 +400,123 @@ def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
     finally:
         _release_lock(slot_handle)
         _release_lock(session_handle)
+
+
+# ---------------------------------------------------------------------------
+# Named-session lifecycle shared by script scrapers and yt-dlp plugins
+# ---------------------------------------------------------------------------
+
+_SESSION_FAILURE_TOKENS = (
+    "invalid session id",
+    "session deleted",
+    "session not found",
+    "session invalid",
+    "browser has closed",
+    "tab crashed",
+    "cannot connect to chrome",
+    "chrome not reachable",
+    "unable to receive message from renderer",
+    "disconnected",
+    "connection refused",
+    "no such session",
+)
+
+
+def session_failed(data: Optional[Dict[str, Any]]) -> bool:
+    """Return True when FlareSolverr reports a broken browser/session."""
+    if not isinstance(data, dict):
+        return False
+    if str(data.get("status") or "").casefold() == "ok":
+        return False
+    message = str(data.get("message") or "").casefold()
+    return any(token in message for token in _SESSION_FAILURE_TOKENS)
+
+
+def _session_list(endpoint: str, post, timeout: float) -> List[str]:
+    listed = post(endpoint, {"cmd": "sessions.list"}, timeout)
+    if not isinstance(listed, dict):
+        return []
+    if str(listed.get("status") or "").casefold() != "ok":
+        return []
+    sessions = listed.get("sessions")
+    return list(sessions) if isinstance(sessions, list) else []
+
+
+def ensure_session(endpoint: str, session: Optional[str],
+                   proxy: Optional[str] = None, *, recreate: bool = False,
+                   post=None, list_timeout: float = 10,
+                   create_timeout: float = 15,
+                   destroy_timeout: float = 15) -> Optional[str]:
+    """Reuse a named FlareSolverr session, creating it when needed.
+
+    With ``recreate`` the session is destroyed first so a dead browser or tab
+    is replaced.  A concurrent create of the same name is tolerated by listing
+    the sessions again before giving up.  ``post`` defaults to
+    :func:`flaresolverr_post` and can be supplied by callers or tests that wrap
+    the queue.
+    """
+    endpoint = str(endpoint or "").strip()
+    session = str(session or "").strip()
+    if not endpoint or not session:
+        return None
+    post = post or flaresolverr_post
+    if recreate:
+        post(endpoint, {"cmd": "sessions.destroy", "session": session},
+             destroy_timeout)
+    elif session in _session_list(endpoint, post, list_timeout):
+        return session
+    create: Dict[str, Any] = {
+        "cmd": "sessions.create",
+        "session": session,
+    }
+    apply_solver_proxy(create, proxy)
+    data = post(endpoint, create, create_timeout)
+    if isinstance(data, dict) and str(
+            data.get("status") or "").casefold() == "ok":
+        return session
+    if session in _session_list(endpoint, post, list_timeout):
+        return session
+    return None
+
+
+def request_with_session(endpoint: str, payload: Dict[str, Any],
+                         timeout: float, *, session: Optional[str] = None,
+                         proxy: Optional[str] = None, post=None,
+                         list_timeout: float = 10,
+                         create_timeout: float = 15,
+                         destroy_timeout: float = 15
+                         ) -> Optional[Dict[str, Any]]:
+    """Send a request through a reusable named session when one is given.
+
+    The session is created or reused first; a broken session reported by
+    FlareSolverr is recreated once and the request retried.  If no session can
+    be established, the request still runs once without a session.
+    """
+    if not endpoint or not isinstance(payload, dict):
+        return None
+    post = post or flaresolverr_post
+    request_payload = dict(payload)
+    if proxy:
+        apply_solver_proxy(request_payload, proxy)
+    chosen = str(session or request_payload.get("session") or "").strip()
+    if chosen:
+        chosen = ensure_session(
+            endpoint, chosen, proxy, post=post,
+            list_timeout=list_timeout, create_timeout=create_timeout,
+            destroy_timeout=destroy_timeout) or ""
+        if chosen:
+            request_payload["session"] = chosen
+        else:
+            request_payload.pop("session", None)
+    data = post(endpoint, request_payload, timeout)
+    if chosen and session_failed(data):
+        recreated = ensure_session(
+            endpoint, chosen, proxy, recreate=True, post=post,
+            list_timeout=list_timeout, create_timeout=create_timeout,
+            destroy_timeout=destroy_timeout)
+        if recreated:
+            request_payload["session"] = recreated
+        else:
+            request_payload.pop("session", None)
+        data = post(endpoint, request_payload, timeout)
+    return data

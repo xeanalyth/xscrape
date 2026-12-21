@@ -49,7 +49,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
-from xscrape_common.flaresolverr import apply_solver_proxy, flaresolverr_post
+from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -82,6 +82,9 @@ FLARESOLVERR_TIMEOUT = int(
 _FLARESOLVERR_EXPLICIT = bool(
     os.environ.get("CLASSICRETROSEX_FLARESOLVERR_URL")
     or os.environ.get("FLARESOLVERR_URL"))
+FLARESOLVERR_SESSION = (
+    os.environ.get("CLASSICRETROSEX_FLARESOLVERR_SESSION")
+    or "classicretrosex")
 
 SCENE_TOKEN_RE = re.compile(r"^[A-Za-z0-9]+$")
 EXTENSION_RE = re.compile(r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -253,13 +256,14 @@ def _flaresolverr_text(url: str, proxy: Optional[str],
     if proxy and _bypass_proxy(url):
         proxy = None
     max_timeout = timeout_ms or FLARESOLVERR_TIMEOUT
-    payload_ = apply_solver_proxy({
+    payload_ = {
         "cmd": "request.get",
         "url": url,
         "maxTimeout": max_timeout,
-    }, proxy)
-    data = flaresolverr_post(
-        FLARESOLVERR_URL, payload_, max_timeout / 1000 + 5)
+    }
+    data = request_with_session(
+        FLARESOLVERR_URL, payload_, max_timeout / 1000 + 5,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":

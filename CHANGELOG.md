@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-21
+
+- **FlareSolverr named sessions for all solver scrapers and extractors.** The shared create/reuse, proxy-binding and broken-session recovery logic now lives in the shared FlareSolverr helper and the standalone yt-dlp plugin helper. BoyFriendTV uses that common implementation, and HQPorner, Classic Retro Sex, WorldPHQ, Rule34Video, xRedWap, YouSexMe, the KVS family and their yt-dlp extractors now reuse named sessions instead of opening a temporary browser for every solve. Stash and yt-dlp default to separate session names per package, and each package accepts a `<SITE>_FLARESOLVERR_SESSION` override.
+
 ## 2026-12-19
 
 - **UPDATED SCRAPER: Tubeon.** `sceneByName` now hydrates the leading search cards from their video pages, so title-search candidates in the Scrape Orchestrator include the player tags, studio, date and performers instead of only the search-card fields. `sceneByFragment` and `sceneByQueryFragment` title lookups fetch the matched video page for the same metadata.

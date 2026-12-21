@@ -129,6 +129,7 @@ def test_flaresolverr_payload_forwards_proxy(monkeypatch):
         "username": "user",
         "password": "p@ss",
     }
+    assert captured["session"] == yx.FLARESOLVERR_SESSION
 
 
 def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
@@ -138,3 +139,4 @@ def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
 
     assert yx._flaresolverr_text(SCENE_URL) == "<html/>"
     assert "proxy" not in captured
+    assert captured["session"] == yx.FLARESOLVERR_SESSION

@@ -584,3 +584,17 @@ def test_every_site_has_a_sibling_package():
     for site in kvs.SITES:
         assert (packages / site / "manifest").is_file(), site
         assert (packages / site / f"{site}.yml").is_file(), site
+
+
+def test_solver_text_uses_named_session(monkeypatch):
+    calls = {}
+
+    def fake_request(endpoint, payload, timeout, **kwargs):
+        calls.update(payload=payload, kwargs=kwargs)
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(kvs, "FLARESOLVERR_URL", "http://solver/v1")
+    monkeypatch.setattr(kvs, "request_with_session", fake_request)
+    assert kvs.solver_text(PORNTREX_URL, "http://proxy:3128") == "<html/>"
+    assert calls["kwargs"]["session"] == kvs.FLARESOLVERR_SESSION
+    assert calls["kwargs"]["proxy"] == "http://proxy:3128"

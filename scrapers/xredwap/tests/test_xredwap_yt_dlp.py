@@ -72,6 +72,7 @@ def test_flaresolverr_page_forwards_proxy(monkeypatch):
         "password": "p@ss",
     }
     assert captured["url"] == SCENE_URL
+    assert captured["session"] == plugin.FLARESOLVERR_SESSION
 
 
 def test_solver_proxy_prefers_yt_dlp_option(monkeypatch):

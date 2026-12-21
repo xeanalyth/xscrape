@@ -225,3 +225,148 @@ def test_ytdlp_queue_helper_matches_protocol(tmp_path, monkeypatch):
             {"cmd": "request.get", "url": "https://example.test/"}, 5) is None
     finally:
         shared._release_lock(holder)
+
+
+def test_ytdlp_session_helper_matches_shared_protocol():
+    import importlib.util
+    from pathlib import Path
+    import xscrape_common.flaresolverr as shared
+
+    helper = Path(__file__).parents[2] / "hqporner" / "yt_dlp_plugins" / "extractor" / "_xscrape_flaresolverr.py"
+    spec = importlib.util.spec_from_file_location("solver_session", helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    shared_calls = []
+    module_calls = []
+
+    def shared_post(endpoint, payload, timeout):
+        shared_calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": []}
+        if payload["cmd"] == "sessions.create":
+            return {"status": "ok"}
+        return {"status": "ok", "solution": {"response": "page"}}
+
+    def module_post(endpoint, payload, timeout):
+        module_calls.append(payload)
+        return shared_post(endpoint, payload, timeout)
+
+    shared.request_with_session(
+        "http://solver/v1", {"cmd": "request.get", "url": "https://x.test/"},
+        5, session="site-session", post=shared_post)
+    shared_cmds = [call["cmd"] for call in shared_calls]
+    module.request_with_session(
+        "http://solver/v1", {"cmd": "request.get", "url": "https://x.test/"},
+        5, session="site-session", post=module_post)
+    assert [call["cmd"] for call in module_calls] == shared_cmds
+    assert module.session_failed({"status": "error", "message": "tab crashed"})
+    assert module.solver_proxy_config(
+        "http://user:pass@proxy:3128") == {
+            "url": "http://proxy:3128",
+            "username": "user",
+            "password": "pass",
+        }
+
+
+def test_session_failed_matches_solver_errors():
+    from xscrape_common.flaresolverr import session_failed
+
+    assert session_failed({"status": "ok"}) is False
+    assert session_failed({"status": "error", "message": "invalid session id"})
+    assert session_failed({"status": "error", "message": "tab crashed"})
+    assert session_failed({"status": "error", "message": "some other error"}) is False
+
+
+def test_ensure_session_reuses_an_existing_session():
+    from xscrape_common.flaresolverr import ensure_session
+
+    calls = []
+
+    def fake_post(endpoint, payload, timeout):
+        calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": ["site-session"]}
+        raise AssertionError("should not create a session")
+
+    assert ensure_session("http://solver/v1", "site-session",
+                          post=fake_post) == "site-session"
+    assert [call["cmd"] for call in calls] == ["sessions.list"]
+
+
+def test_ensure_session_creates_with_proxy_and_tolerates_peer_create():
+    from xscrape_common.flaresolverr import ensure_session
+
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": []},
+        {"status": "error", "message": "session already exists"},
+        {"status": "ok", "sessions": ["site-session"]},
+    ]
+
+    def fake_post(endpoint, payload, timeout):
+        calls.append(payload)
+        return responses.pop(0)
+
+    assert ensure_session(
+        "http://solver/v1", "site-session",
+        "socks5h://user:p%40ss@proxy.example:1080",
+        post=fake_post) == "site-session"
+    assert [call["cmd"] for call in calls] == [
+        "sessions.list", "sessions.create", "sessions.list"]
+    assert calls[1]["proxy"] == {
+        "url": "socks5://proxy.example:1080",
+        "username": "user",
+        "password": "p@ss",
+    }
+
+
+def test_request_with_session_recreates_a_broken_session():
+    from xscrape_common.flaresolverr import request_with_session
+
+    calls = []
+    responses = [
+        {"status": "ok", "sessions": ["site-session"]},
+        {"status": "error", "message": "Connection refused"},
+        {"status": "ok"},
+        {"status": "ok"},
+        {"status": "ok", "solution": {"response": "recovered"}},
+    ]
+
+    def fake_post(endpoint, payload, timeout):
+        calls.append(payload)
+        return responses.pop(0)
+
+    data = request_with_session(
+        "http://solver/v1",
+        {"cmd": "request.get", "url": "https://example.test/"},
+        5, session="site-session", post=fake_post)
+    assert data["solution"]["response"] == "recovered"
+    assert [call["cmd"] for call in calls] == [
+        "sessions.list", "request.get",
+        "sessions.destroy", "sessions.create", "request.get"]
+    assert all("session" not in call or call["session"] == "site-session"
+               for call in calls if call["cmd"] != "sessions.list")
+
+
+def test_request_with_session_runs_without_session_when_create_fails():
+    from xscrape_common.flaresolverr import request_with_session
+
+    calls = []
+
+    def fake_post(endpoint, payload, timeout):
+        calls.append(payload)
+        if payload["cmd"] == "sessions.list":
+            return {"status": "ok", "sessions": []}
+        if payload["cmd"] == "sessions.create":
+            return {"status": "error", "message": "cannot connect to chrome"}
+        return {"status": "ok", "solution": {"response": "plain"}}
+
+    data = request_with_session(
+        "http://solver/v1",
+        {"cmd": "request.get", "url": "https://example.test/"},
+        5, session="site-session", post=fake_post)
+    assert data["solution"]["response"] == "plain"
+    assert [call["cmd"] for call in calls] == [
+        "sessions.list", "sessions.create", "sessions.list", "request.get"]
+    assert "session" not in calls[-1]

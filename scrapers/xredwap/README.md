@@ -53,7 +53,10 @@ shared behaviour. Set
 `http://flaresolverr:8191/v1`). When either variable is set explicitly, any
 request failure also falls back to FlareSolverr. The configured proxy is
 forwarded to the solver's browser, so the solve uses the same egress as direct
-requests; hosts excluded by `NO_PROXY` are fetched directly. FlareSolverr
+requests; hosts excluded by `NO_PROXY` are fetched directly. The Stash scraper
+and yt-dlp plugin reuse named sessions (`XREDWAP_FLARESOLVERR_SESSION`, default
+`xredwap` for Stash and `xredwap-ytdlp` for yt-dlp), rebuilding a dead session
+once. FlareSolverr
 cannot fix the current `CONNECT 503`/direct-timeout block because the solver
 host cannot reach xredwap.com either.
 

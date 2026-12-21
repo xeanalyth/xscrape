@@ -46,7 +46,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
-from xscrape_common.flaresolverr import apply_solver_proxy, flaresolverr_post
+from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -80,6 +80,8 @@ FLARESOLVERR_URL = (
 # API call itself must stay well below the Stash scraper timeout.
 FLARESOLVERR_TIMEOUT = int(
     os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 45000)
+FLARESOLVERR_SESSION = (
+    os.environ.get("KVS_FLARESOLVERR_SESSION") or "kvs")
 CHALLENGE_STATUSES = (403, 429, 503)
 
 EXTENSION_RE = re.compile(
@@ -730,13 +732,14 @@ def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     proxy = proxy if proxy is not None else _proxy()
     if proxy and _bypass_proxy(url):
         proxy = None
-    payload = apply_solver_proxy({
+    payload = {
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }, proxy)
-    data = flaresolverr_post(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10)
+    }
+    data = request_with_session(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
     if str(data.get("status") or "").casefold() != "ok":

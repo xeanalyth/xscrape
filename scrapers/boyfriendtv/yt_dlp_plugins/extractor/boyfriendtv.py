@@ -32,7 +32,10 @@ from yt_dlp.utils import (
 
 try:
     from yt_dlp_plugins.extractor._xscrape_flaresolverr import (
+        ensure_session as _ensure_session_shared,
         flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
+        session_failed as _session_failed_shared,
     )
 except ImportError:  # repo tests load plugins via spec_from_file_location
     import sys as _sys
@@ -44,7 +47,10 @@ except ImportError:  # repo tests load plugins via spec_from_file_location
     if str(_shared_plugins) not in _sys.path:
         _sys.path.insert(0, str(_shared_plugins))
     from _xscrape_flaresolverr import (  # type: ignore[no-redef]
+        ensure_session as _ensure_session_shared,
         flaresolverr_post as _flaresolverr_post_shared,
+        request_with_session as _request_with_session_shared,
+        session_failed as _session_failed_shared,
     )
 
 
@@ -106,69 +112,28 @@ def _flaresolverr_post(payload, timeout):
     return _flaresolverr_post_shared(FLARESOLVERR_URL, payload, timeout)
 
 
+def _flaresolverr_post_endpoint(endpoint, payload, timeout):
+    return _flaresolverr_post(payload, timeout)
+
+
 def _flaresolverr_session(proxy=None, recreate=False):
-    session = FLARESOLVERR_SESSION
-    if not session or not FLARESOLVERR_URL:
-        return None
-    if recreate:
-        _flaresolverr_post(
-            {"cmd": "sessions.destroy", "session": session}, timeout=15)
-    else:
-        # Stash and the downloader use separate named sessions so a concurrent
-        # scrape cannot navigate the same browser tab under the other request.
-        # Reuse the live one when present and create only when it is missing.
-        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
-        if (status and str(status.get("status") or "").casefold() == "ok"
-                and session in (status.get("sessions") or [])):
-            return session
-    create = {"cmd": "sessions.create", "session": session}
-    solver_proxy = _solver_proxy_config(proxy)
-    if solver_proxy:
-        create["proxy"] = solver_proxy
-    data = _flaresolverr_post(create, timeout=15)
-    if not data or str(data.get("status") or "").casefold() != "ok":
-        # A concurrent request may have created the named session first.
-        status = _flaresolverr_post({"cmd": "sessions.list"}, timeout=10)
-        if (status and str(status.get("status") or "").casefold() == "ok"
-                and session in (status.get("sessions") or [])):
-            return session
-        return None
-    return session
+    return _ensure_session_shared(
+        FLARESOLVERR_URL, FLARESOLVERR_SESSION, proxy,
+        recreate=recreate, post=_flaresolverr_post_endpoint)
 
 
 def _session_failed(data):
-    """Return True when FlareSolverr reports a broken browser/session."""
-    if not isinstance(data, dict):
-        return False
-    if str(data.get("status") or "").casefold() == "ok":
-        return False
-    message = str(data.get("message") or "").casefold()
-    return any(token in message for token in (
-        "invalid session id", "session deleted", "session not found",
-        "session invalid", "browser has closed", "tab crashed",
-        "cannot connect to chrome", "chrome not reachable",
-        "unable to receive message from renderer", "disconnected",
-        "connection refused", "no such session",
-    ))
+    return _session_failed_shared(data)
 
 
 def _flaresolverr_page(url, proxy=None):
     """Return *url* through FlareSolverr, or None when it is unavailable."""
     if not FLARESOLVERR_URL:
         return None
-    session = _flaresolverr_session(proxy)
     payload = _flaresolverr_payload(url, proxy)
-    if session:
-        payload["session"] = session
-    else:
-        payload.pop("session", None)
-    data = _flaresolverr_post(payload, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20)
-    if _session_failed(data) and session:
-        session = _flaresolverr_session(proxy, recreate=True)
-        if session:
-            payload["session"] = session
-            data = _flaresolverr_post(
-                payload, timeout=FLARESOLVERR_TIMEOUT / 1000 + 20)
+    data = _request_with_session_shared(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20,
+        session=FLARESOLVERR_SESSION, proxy=proxy, post=_flaresolverr_post_endpoint)
     if not data or str(data.get("status") or "").casefold() != "ok":
         return None
     solution = data.get("solution") or {}

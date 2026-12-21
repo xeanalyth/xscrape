@@ -14,6 +14,7 @@ import os
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -323,3 +324,146 @@ def flaresolverr_post(endpoint: str, payload: Dict[str, Any],
     finally:
         _release_lock(slot_handle)
         _release_lock(session_handle)
+
+
+# ---------------------------------------------------------------------------
+# Proxy payload and named-session lifecycle
+# ---------------------------------------------------------------------------
+
+_SCHEME_ALIASES = {
+    "socks5h": "socks5",
+    "socks4a": "socks4",
+}
+
+
+def solver_proxy_config(proxy: Optional[str]) -> Optional[Dict[str, str]]:
+    """Return the FlareSolverr ``proxy`` payload block for *proxy*."""
+    text = str(proxy or "").strip()
+    if not text:
+        return None
+    parts = urllib.parse.urlsplit(text)
+    if not parts.hostname:
+        return None
+    scheme = (parts.scheme or "http").casefold()
+    scheme = _SCHEME_ALIASES.get(scheme, scheme)
+    host = parts.hostname
+    if parts.port:
+        host = "%s:%d" % (host, parts.port)
+    config: Dict[str, str] = {"url": "%s://%s" % (scheme, host)}
+    if parts.username:
+        config["username"] = urllib.parse.unquote(parts.username)
+        config["password"] = urllib.parse.unquote(parts.password or "")
+    return config
+
+
+def apply_solver_proxy(payload: Dict[str, Any],
+                       proxy: Optional[str]) -> Dict[str, Any]:
+    """Add the FlareSolverr ``proxy`` block to *payload* in place."""
+    config = solver_proxy_config(proxy) or {}
+    if config:
+        payload["proxy"] = dict(config)
+    return payload
+
+
+_SESSION_FAILURE_TOKENS = (
+    "invalid session id",
+    "session deleted",
+    "session not found",
+    "session invalid",
+    "browser has closed",
+    "tab crashed",
+    "cannot connect to chrome",
+    "chrome not reachable",
+    "unable to receive message from renderer",
+    "disconnected",
+    "connection refused",
+    "no such session",
+)
+
+
+def session_failed(data: Optional[Dict[str, Any]]) -> bool:
+    """Return True when FlareSolverr reports a broken browser/session."""
+    if not isinstance(data, dict):
+        return False
+    if str(data.get("status") or "").casefold() == "ok":
+        return False
+    message = str(data.get("message") or "").casefold()
+    return any(token in message for token in _SESSION_FAILURE_TOKENS)
+
+
+def _session_list(endpoint: str, post, timeout: float) -> List[str]:
+    listed = post(endpoint, {"cmd": "sessions.list"}, timeout)
+    if not isinstance(listed, dict):
+        return []
+    if str(listed.get("status") or "").casefold() != "ok":
+        return []
+    sessions = listed.get("sessions")
+    return list(sessions) if isinstance(sessions, list) else []
+
+
+def ensure_session(endpoint: str, session: Optional[str],
+                   proxy: Optional[str] = None, *, recreate: bool = False,
+                   post=None, list_timeout: float = 10,
+                   create_timeout: float = 15,
+                   destroy_timeout: float = 15) -> Optional[str]:
+    """Reuse a named FlareSolverr session, creating it when needed."""
+    endpoint = str(endpoint or "").strip()
+    session = str(session or "").strip()
+    if not endpoint or not session:
+        return None
+    post = post or flaresolverr_post
+    if recreate:
+        post(endpoint, {"cmd": "sessions.destroy", "session": session},
+             destroy_timeout)
+    elif session in _session_list(endpoint, post, list_timeout):
+        return session
+    create: Dict[str, Any] = {
+        "cmd": "sessions.create",
+        "session": session,
+    }
+    apply_solver_proxy(create, proxy)
+    data = post(endpoint, create, create_timeout)
+    if isinstance(data, dict) and str(
+            data.get("status") or "").casefold() == "ok":
+        return session
+    if session in _session_list(endpoint, post, list_timeout):
+        return session
+    return None
+
+
+def request_with_session(endpoint: str, payload: Dict[str, Any],
+                         timeout: float, *, session: Optional[str] = None,
+                         proxy: Optional[str] = None, post=None,
+                         list_timeout: float = 10,
+                         create_timeout: float = 15,
+                         destroy_timeout: float = 15
+                         ) -> Optional[Dict[str, Any]]:
+    """Send a request through a reusable named session when one is given."""
+    if not endpoint or not isinstance(payload, dict):
+        return None
+    post = post or flaresolverr_post
+    request_payload = dict(payload)
+    if proxy:
+        apply_solver_proxy(request_payload, proxy)
+    chosen = str(session or request_payload.get("session") or "").strip()
+    if chosen:
+        chosen = ensure_session(
+            endpoint, chosen, proxy, post=post,
+            list_timeout=list_timeout, create_timeout=create_timeout,
+            destroy_timeout=destroy_timeout) or ""
+        if chosen:
+            request_payload["session"] = chosen
+        else:
+            request_payload.pop("session", None)
+    data = post(endpoint, request_payload, timeout)
+    if chosen and session_failed(data):
+        recreated = ensure_session(
+            endpoint, chosen, proxy, recreate=True, post=post,
+            list_timeout=list_timeout, create_timeout=create_timeout,
+            destroy_timeout=destroy_timeout)
+        if recreated:
+            request_payload["session"] = recreated
+        else:
+            request_payload.pop("session", None)
+        data = post(endpoint, request_payload, timeout)
+    return data

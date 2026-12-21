@@ -41,7 +41,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
-from xscrape_common.flaresolverr import apply_solver_proxy, flaresolverr_post
+from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import (
     clearance_headers as _clearance_headers,
     persist_solution as _persist_solution,
@@ -83,6 +83,8 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
 )
 FLARESOLVERR_TIMEOUT = 45000
+FLARESOLVERR_SESSION = (
+    os.environ.get("RULE34VIDEO_FLARESOLVERR_SESSION") or "rule34video")
 
 
 class ScraperError(RuntimeError):
@@ -199,13 +201,14 @@ def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     proxy = proxy or _proxy()
     if proxy and _bypass_proxy(url):
         proxy = None
-    payload = apply_solver_proxy({
+    payload = {
         "cmd": "request.get",
         "url": url,
         "maxTimeout": FLARESOLVERR_TIMEOUT,
-    }, proxy)
-    data = flaresolverr_post(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20)
+    }
+    data = request_with_session(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 20,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
     solution = data.get("solution") if isinstance(data, dict) else None

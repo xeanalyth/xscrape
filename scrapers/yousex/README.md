@@ -61,8 +61,10 @@ export YOUSEX_FLARESOLVERR_URL=http://your-flaresolverr:8191/v1
 export FLARESOLVERR_URL=http://your-flaresolverr:8191/v1
 ```
 
-If FlareSolverr is unavailable, URL scraping still works and name search simply
-returns no results.
+The scraper reuses a named session (`YOUSEX_FLARESOLVERR_SESSION`, default
+`yousex`), rebuilding it once if FlareSolverr reports the browser or tab as
+gone. If FlareSolverr is unavailable, URL scraping still works and name search
+simply returns no results.
 
 ## Standalone CLI
 
