@@ -225,3 +225,28 @@ def test_flaresolverr_fallback(monkeypatch):
 
     assert info["title"] == "Stripped and Fucked raw by a Muscle cop"
     assert seen == {"url": SCENE_URL, "proxy": "http://proxy:3128"}
+
+
+def test_flaresolverr_page_byparr_uses_headers_and_get_only(monkeypatch):
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    calls = []
+
+    def fake_post(payload, timeout, headers=None):
+        calls.append((payload, headers))
+        return {"status": "ok", "solution": {"response": "page"}}
+
+    monkeypatch.setattr(plugin, "_flaresolverr_post", fake_post)
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://byparr:8191/v1")
+
+    assert plugin._flaresolverr_page(
+        SCENE_URL, "http://user:p%40ss@proxy.example:3128") == "page"
+    assert len(calls) == 1
+    payload, headers = calls[0]
+    assert payload["cmd"] == "request.get"
+    assert payload["url"] == SCENE_URL
+    assert "session" not in payload and "proxy" not in payload
+    assert headers == {
+        "X-Proxy-Server": "http://proxy.example:3128",
+        "X-Proxy-Username": "user",
+        "X-Proxy-Password": "p@ss",
+    }

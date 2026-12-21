@@ -89,3 +89,41 @@ def test_solver_proxy_falls_back_to_env(monkeypatch):
     monkeypatch.setenv("HTTPS_PROXY", "http://env:3128")
 
     assert ie._solver_proxy() == "http://env:3128"
+
+
+def test_flaresolverr_page_byparr_uses_headers_and_get_only(monkeypatch):
+    import json
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    calls = []
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"status": "ok", "solution": {"response": "<html/>"}}'
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            calls.append((
+                json.loads(request.data.decode("utf-8")),
+                {k.lower(): v for k, v in request.headers.items()},
+            ))
+            return _Response()
+
+    monkeypatch.setattr(
+        plugin.urllib.request, "build_opener", lambda *a, **k: _Opener())
+    assert plugin._flaresolverr_page(
+        SCENE_URL, "socks5h://user:p%40ss@proxy.example:1080") == "<html/>"
+    assert len(calls) == 1
+    payload, headers = calls[0]
+    assert payload["cmd"] == "request.get"
+    assert payload["url"] == SCENE_URL
+    assert "session" not in payload and "proxy" not in payload
+    assert headers["x-proxy-server"] == "socks5://proxy.example:1080"
+    assert headers["x-proxy-username"] == "user"
+    assert headers["x-proxy-password"] == "p@ss"

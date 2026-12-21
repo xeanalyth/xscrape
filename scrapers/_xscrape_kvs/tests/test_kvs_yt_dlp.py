@@ -307,3 +307,43 @@ def test_solver_page_uses_named_session(monkeypatch):
     assert len(calls) == 1
     assert calls[0][3]["session"] == plugin.FLARESOLVERR_SESSION
     assert calls[0][2] == plugin.FLARESOLVERR_TIMEOUT / 1000 + 10
+
+
+def test_solver_page_byparr_uses_headers_and_get_only(monkeypatch):
+    import json
+
+    monkeypatch.setenv("USE_SOLVER", "byparr")
+    monkeypatch.setattr(plugin, "FLARESOLVERR_URL", "http://byparr:8191/v1")
+    calls = []
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"status": "ok", "solution": {"response": "<html/>"}}'
+
+    class _Opener:
+        def open(self, request, timeout=None):
+            calls.append((
+                json.loads(request.data.decode("utf-8")),
+                {k.lower(): v for k, v in request.headers.items()},
+            ))
+            return _Response()
+
+    monkeypatch.setattr(
+        plugin.urllib.request, "build_opener", lambda *a, **k: _Opener())
+    url = "https://www.love4porn.com/video/1056100/slug/"
+    assert plugin._solver_page(
+        url, "http://user:p%40ss@proxy.example:3128") == "<html/>"
+    assert len(calls) == 1
+    payload, headers = calls[0]
+    assert payload["cmd"] == "request.get"
+    assert payload["url"] == url
+    assert "session" not in payload and "proxy" not in payload
+    assert headers["x-proxy-server"] == "http://proxy.example:3128"
+    assert headers["x-proxy-username"] == "user"
+    assert headers["x-proxy-password"] == "p@ss"
