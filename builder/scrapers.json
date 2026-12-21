@@ -393,6 +393,49 @@
     "disabled": false
   },
   {
+    "name": "AnyPorn",
+    "id": "anyporn",
+    "filename": "anyporn/anyporn.yml",
+    "sites": [
+      "anyporn.com/",
+      "anyporn.com/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:00:00.000Z",
+    "notes": "Scene and performer metadata for anyporn.com (JSON-LD, HTML info block and site search, plus MP4 sources).",
+    "disabled": false
+  },
+  {
     "name": "APornVideo",
     "id": "apornvideo",
     "filename": "apornvideo/apornvideo.yml",

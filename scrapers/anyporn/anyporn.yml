@@ -1,0 +1,76 @@
+name: "XS: AnyPorn"
+
+# AnyPorn serves scenes at /<id>/ (and /embed/<id>/), models at
+# /models/<slug>/, and title search at /search/<query>/. Scene pages carry a
+# schema.org VideoObject JSON-LD block plus a server-rendered info block with
+# the channel, categories and models. Keep anyporn_scraper.py next to this
+# file (or make the script path absolute).
+
+sceneByURL:
+  - action: script
+    url:
+      - anyporn.com/embed/
+      - anyporn.com/
+    script:
+      - python3
+      - anyporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - anyporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - anyporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - anyporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - anyporn.com/models/
+    script:
+      - python3
+      - anyporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - anyporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - anyporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://anyporn.com/'
