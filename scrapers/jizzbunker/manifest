@@ -1,0 +1,18 @@
+id: jizzbunker
+name: "XS: JizzBunker"
+metadata:
+  description: Scene metadata for jizzbunker.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).
+  scene_urls:
+  - jizzbunker.com/
+  - jizzbunker.com/embed/
+version: "20261222.011254"
+date: "2026-12-22 01:12:54"
+content_hash: f8993447a8127eecbb603aa30917d16d4098061e548069b8c48771ff501b1204
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- jizzbunker.yml
+- jizzbunker_scraper.py

@@ -1,0 +1,48 @@
+name: "XS: JizzBunker"
+
+# JizzBunker scene pages live at /<id>/<slug>.html and embed pages at
+# /embed/<id>. There are no performer profile pages, so only scene actions are
+# declared. Title search runs through /search?query=<query>.
+
+sceneByURL:
+  - action: script
+    url:
+      - jizzbunker.com/embed/
+      - jizzbunker.com/
+    script:
+      - python3
+      - jizzbunker_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - jizzbunker_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - jizzbunker_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - jizzbunker_scraper.py
+    - --stash
+    - sceneByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://jizzbunker.com/'

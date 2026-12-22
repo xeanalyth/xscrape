@@ -2956,6 +2956,49 @@
     "disabled": false
   },
   {
+    "name": "JizzBunker",
+    "id": "jizzbunker",
+    "filename": "jizzbunker/jizzbunker.yml",
+    "sites": [
+      "jizzbunker.com/",
+      "jizzbunker.com/embed/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T01:12:54.000Z",
+    "notes": "Scene metadata for jizzbunker.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).",
+    "disabled": false
+  },
+  {
     "name": "KePorn",
     "id": "keporn",
     "filename": "keporn/keporn.yml",
