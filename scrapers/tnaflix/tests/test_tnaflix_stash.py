@@ -137,3 +137,22 @@ def test_pick_best():
     items = [{"title": "Petite anal babe 2"},
              {"title": "Petite anal babe"}]
     assert tf.pick_best(items, "Petite anal babe") is items[1]
+
+
+def test_parse_scene_splits_slash_combined_category():
+    html = (
+        '<script type="application/ld+json">'
+        '{"@type":"VideoObject","name":"Bisex dudes ass railed"}</script>'
+        '<div class="video-detail-badges">'
+        '<a class="badge badge-video" href="https://www.tnaflix.com/gay-porn">'
+        'Gay / Bi-Male Sex</a>'
+        '<a class="badge badge-video" href="https://www.tnaflix.com/hd-videos">'
+        'HD Porn</a></div>'
+        '<div id="video-data">'
+        '{"tags":"Gay \\/ Bi-Male Sex,HD Porn"}</div>')
+    scene = tf.parse_scene(html, SCENE_URL)
+    names = [t["name"] for t in scene["tags"]]
+    assert names == ["Gay", "Bi-Male Sex", "HD Porn"]
+    stashed = tf._stash_result(scene)
+    assert [t["name"] for t in stashed["tags"]] == [
+        "Gay", "Bi Male Sex", "HD Porn"]

@@ -213,10 +213,13 @@ def _dedupe(values: Iterable[str]) -> List[str]:
     out: List[str] = []
     seen = set()
     for value in values:
-        name = _clean_text(value)
-        if name and name.casefold() not in seen:
-            seen.add(name.casefold())
-            out.append(name)
+        # Combined site categories such as "Gay / Bi-Male Sex" become separate
+        # tags so each side survives Stash/Orchestrator tag filters.
+        for part in re.split(r"\s+/\s+", _clean_text(value)):
+            name = _clean_text(part)
+            if name and name.casefold() not in seen:
+                seen.add(name.casefold())
+                out.append(name)
     return out
 
 

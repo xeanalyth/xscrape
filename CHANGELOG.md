@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-23
+
+- **UPDATED SCRAPER: TNAFlix.** Combined category labels such as "Gay / Bi-Male Sex" are now split into separate tags ("Gay" and "Bi-Male Sex"), so the tags survive Stash/Scrape Orchestrator tag filters instead of being dropped as a single over-long tag. Scenes that only carry those category tags now contribute tags on URL and name lookups.
+
 ## 2026-12-22
 
 - **NEW SCRAPER: TheGay.** Adds a Stash package for thegay.com and its thegay.tube and thegay.cc mirrors covering `sceneByURL` (`/videos/<id>/<slug>/` and `/embed/<id>`), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/models/<slug>/`), `performerByName` and `performerByFragment`, plus a `TheGayIE` yt-dlp extractor for the direct MP4 source. Scene metadata comes from the KVS JSON API (title, code, date, duration, artwork, description, linked performers, categories/tags and real channel studios; the placeholder "FULL VIDEO" channel is ignored), model pages supply biography, birthdate, country, gender, height, weight, measurements and aliases, and title search runs through `/api/videos2.php`.
