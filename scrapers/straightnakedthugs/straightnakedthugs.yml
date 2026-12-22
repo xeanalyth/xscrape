@@ -1,0 +1,38 @@
+name: "XS: Straight Naked Thugs"
+
+# The Straight Naked Thugs tour is a Next.js site; model pages carry the
+# profile data in __NEXT_DATA__. Keep straightnakedthugs_scraper.py next to
+# this file (or make the script path absolute).
+
+performerByURL:
+  - action: script
+    url:
+      - straightnakedthugs.com/models/
+    script:
+      - python3
+      - straightnakedthugs_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - straightnakedthugs_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - straightnakedthugs_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.straightnakedthugs.com/'

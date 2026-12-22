@@ -1,0 +1,15 @@
+id: straightnakedthugs
+name: "XS: Straight Naked Thugs"
+metadata:
+  description: Performer metadata for straightnakedthugs.com (model profiles and physical details).
+  performer_urls:
+  - straightnakedthugs.com/models/
+  scene_urls: []
+version: "20261222.201036"
+date: "2026-12-22 20:10:36"
+content_hash: 0b99aded138f6b3da2acbd9ee0b847d29dbbf36ff689f5ffdf81e8c8937ab825
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- straightnakedthugs.yml
+- straightnakedthugs_scraper.py

@@ -5512,6 +5512,48 @@
     "disabled": false
   },
   {
+    "name": "Straight Naked Thugs",
+    "id": "straightnakedthugs",
+    "filename": "straightnakedthugs/straightnakedthugs.yml",
+    "sites": [
+      "straightnakedthugs.com/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-22T20:10:36.000Z",
+    "notes": "Performer metadata for straightnakedthugs.com (model profiles and physical details).",
+    "disabled": false
+  },
+  {
     "name": "Subby Hubby",
     "id": "subbyhubby",
     "filename": "subbyhubby/subbyhubby.yml",

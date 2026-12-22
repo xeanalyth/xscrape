@@ -532,6 +532,11 @@ performer_url = "https://www.indexxx.com/m/leyla-morgan"
 performer_name = "Leyla Morgan"
 skip_ytdlp = true
 
+[packages.straightnakedthugs]
+performer_url = "https://www.straightnakedthugs.com/models/alex-rikers"
+performer_name = "Alex Rikers"
+skip_ytdlp = true
+
 [packages.iafd]
 group_url = "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"
 
