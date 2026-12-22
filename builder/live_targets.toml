@@ -618,3 +618,12 @@ performer_name = "Adel Sunshine"
 search_query = "Painting Up A Bi Masterpiece"
 # Full videos are purchase-gated (Pay-Per-Video / All Access).
 skip_ytdlp = true
+
+[packages.hotmovies]
+scene_url = "https://www.hotmovies.com/adult-clips/686350/katy-rose-enjoys-a-bisexual-threesome-with-two-studs"
+group_url = "https://www.hotmovies.com/2723901/bi-curious-6-porn-video.html"
+performer_url = "https://www.hotmovies.com/666880/katy-rose-pornstar.html"
+performer_name = "Katy Rose"
+search_query = "Katy Rose Enjoys a Bisexual Threesome with Two Studs"
+# Clips and full movies are purchase-gated (PPM/Unlimited/purchase).
+skip_ytdlp = true

@@ -1,0 +1,86 @@
+name: "XS: HotMovies"
+
+# HotMovies clip pages (Stash scenes) live at /adult-clips/<id>/<slug>, movie
+# pages (Stash groups) at /<id>/<slug>-porn-video.html and performer profiles
+# at /<id>/<slug>-pornstar.html. All three URL shapes start at the host root,
+# so the performer and group patterns match the host and the script validates
+# the path before scraping. Scene names are looked up through the clip search
+# and search-card images are stripped by the shared wrapper.
+
+sceneByURL:
+  - action: script
+    url:
+      - hotmovies.com/adult-clips/
+    script:
+      - python3
+      - hotmovies_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - hotmovies_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hotmovies_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hotmovies_scraper.py
+    - --stash
+    - sceneByFragment
+
+groupByURL:
+  action: script
+  url:
+    - hotmovies.com/
+  script:
+    - python3
+    - hotmovies_scraper.py
+    - --stash
+    - groupByURL
+
+performerByURL:
+  - action: script
+    url:
+      - hotmovies.com/
+    script:
+      - python3
+      - hotmovies_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - hotmovies_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - hotmovies_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.hotmovies.com/'

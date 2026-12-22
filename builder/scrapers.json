@@ -2551,6 +2551,49 @@
     "disabled": false
   },
   {
+    "name": "HotMovies",
+    "id": "hotmovies",
+    "filename": "hotmovies/hotmovies.yml",
+    "sites": [
+      "hotmovies.com/adult-clips/",
+      "hotmovies.com/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:04:28.000Z",
+    "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
+    "disabled": false
+  },
+  {
     "name": "HotNtubes",
     "id": "hotntubes",
     "filename": "hotntubes/hotntubes.yml",
