@@ -46,7 +46,15 @@ def test_parse_performer():
     assert performer["name"] == "Abigaiil Morris"
     assert performer["aliases"] == "Abigail Morris"
     assert performer["birthdate"] == "2000-06-07"
+    assert performer["country"] == "US"
     assert performer["image"].endswith("/s2_Abigaiil-Morris.jpg")
+
+
+def test_parse_performer_birthplace_country_name():
+    html = fixture("ratxxx_model.html").replace(
+        "Ohio, United States", "Saint Petersburg, Russian Federation")
+    performer = kvs.parse_performer(html, MODEL_URL)
+    assert performer["country"] == "RU"
 
 
 def test_yt_dlp_extractor():

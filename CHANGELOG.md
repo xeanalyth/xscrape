@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-23
 
+- **UPDATED SCRAPER: RAT.XXX.** Performer profiles now map the `Birthplace` row to Stash's `country` field (for example `Saint Petersburg, Russian Federation` becomes `RU`), and the shared KVS parser accepts the `Birthplace` label used by RAT.XXX as well as `Place of birth`.
 - **UPDATED SCRAPER: TNAFlix.** Combined category labels such as "Gay / Bi-Male Sex" are now split into separate tags ("Gay" and "Bi-Male Sex"), so the tags survive Stash/Scrape Orchestrator tag filters instead of being dropped as a single over-long tag. Scenes that only carry those category tags now contribute tags on URL and name lookups.
 
 ## 2026-12-22

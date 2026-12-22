@@ -582,6 +582,7 @@ COUNTRY_MAP = {
     "south korea": "KR",
     "china": "CN",
     "russia": "RU",
+    "russian federation": "RU",
     "ukraine": "UA",
     "czech republic": "CZ",
     "czechia": "CZ",
@@ -4418,7 +4419,9 @@ def parse_performer(
     aliases = info.get("aliases")
     gender = info.get("gender")
     birthdate = _date(info.get("birthday") or info.get("birth date"))
-    country = _country_code(info.get("place of birth") or info.get("country"))
+    country = _country_code(
+        info.get("place of birth") or info.get("birthplace")
+        or info.get("country"))
     ethnicity = info.get("ethnicity")
     hair_color = info.get("hair color")
     eye_color = info.get("eye color")
