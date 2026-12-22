@@ -5733,6 +5733,56 @@
     "disabled": false
   },
   {
+    "name": "TheGay",
+    "id": "thegay",
+    "filename": "thegay/thegay.yml",
+    "sites": [
+      "thegay.com/videos/",
+      "thegay.com/embed/",
+      "thegay.tube/videos/",
+      "thegay.tube/embed/",
+      "thegay.cc/videos/",
+      "thegay.cc/embed/",
+      "thegay.com/models/",
+      "thegay.tube/models/",
+      "thegay.cc/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T01:16:23.000Z",
+    "notes": "Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).",
+    "disabled": false
+  },
+  {
     "name": "Thumbzilla",
     "id": "thumbzilla",
     "filename": "thumbzilla/thumbzilla.yml",

@@ -1,0 +1,26 @@
+id: thegay
+name: "XS: TheGay"
+metadata:
+  description: Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).
+  performer_urls:
+  - thegay.com/models/
+  - thegay.tube/models/
+  - thegay.cc/models/
+  scene_urls:
+  - thegay.com/videos/
+  - thegay.com/embed/
+  - thegay.tube/videos/
+  - thegay.tube/embed/
+  - thegay.cc/videos/
+  - thegay.cc/embed/
+version: "20261222.011623"
+date: "2026-12-22 01:16:23"
+content_hash: bc0df5e30c74578f7e8181f0663388488923a67ca61baa81dfd8042c9809c67b
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- thegay.yml
+- thegay_scraper.py
