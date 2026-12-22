@@ -3003,6 +3003,49 @@
     "disabled": false
   },
   {
+    "name": "King Twinks",
+    "id": "kingtwinks",
+    "filename": "kingtwinks/kingtwinks.yml",
+    "sites": [
+      "kingtwinks.com/view/gallery-",
+      "kingtwinks.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-22T00:41:05.000Z",
+    "notes": "Scene and performer metadata for kingtwinks.com (gallery pages, tags/categories, linked pornstars, channel studio and title search).",
+    "disabled": false
+  },
+  {
     "name": "Kink",
     "id": "kink",
     "filename": "kink/kink.yml",
