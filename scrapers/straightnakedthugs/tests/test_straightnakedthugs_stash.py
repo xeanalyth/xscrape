@@ -96,7 +96,7 @@ def test_parse_performer():
     assert performer["hair_color"] == "Black"
     assert performer["height"] == "175 cm"
     assert performer["ethnicity"] == "White"
-    assert performer["circumcised"] is True
+    assert performer["circumcised"] == "Cut"
     assert "Although he's straight" in performer["details"]
     assert "Age: 21" in performer["details"]
     assert "Dick Size: 8.5" in performer["details"]
@@ -107,7 +107,7 @@ def test_parse_performer_uncut_and_height():
     performer = snt.parse_performer(
         UNCAT_HTML, "https://www.straightnakedthugs.com/models/blinx")
     assert performer["name"] == "Alex Rikers"
-    assert performer["circumcised"] is False
+    assert performer["circumcised"] == "Uncut"
     assert performer["hair_color"] == "Brunette"
     assert performer["height"] == "173 cm"
 

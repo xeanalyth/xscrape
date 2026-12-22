@@ -496,9 +496,9 @@ def parse_performer(markup: str, url: str) -> Dict[str, Any]:
     foreskin = (fields.get("cut / uncut") or fields.get("cut/uncut")
                 or fields.get("foreskin") or "").casefold()
     if foreskin in {"cut", "circumcised", "yes"}:
-        circumcised = True
+        circumcised = "Cut"
     elif foreskin in {"uncut", "uncircumcised", "no"}:
-        circumcised = False
+        circumcised = "Uncut"
 
     def yes_only(value: Optional[str]) -> Optional[str]:
         if not value:
