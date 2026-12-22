@@ -1,0 +1,18 @@
+id: teamskeet
+name: "XS: TeamSkeet"
+metadata:
+  description: Scene, performer and series metadata for teamskeet.com (JSON-LD, model profiles and site search).
+  performer_urls:
+  - teamskeet.com/models/
+  scene_urls:
+  - teamskeet.com/movies/
+  group_urls:
+  - teamskeet.com/series/
+version: "20261222.181438"
+date: "2026-12-22 18:14:38"
+content_hash: fc3a04afd3b78cb6be6aa802ec378794a6f2f3f0a402726ea8e1b72fd849d13a
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- teamskeet.yml
+- teamskeet_scraper.py
