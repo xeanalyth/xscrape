@@ -27,6 +27,7 @@ empty result or a documented block instead of failing the whole Stash job.
 | Classic Retro Sex | Last-resort solve after browser-impersonated requests. |
 | CrazyPorn, Love4Porn | Shared KVS runtime; these sites go through the solver because they challenge every request. |
 | HQPorner | Challenge fallback for Stash and yt-dlp. |
+| Indexxx | Cloudflare challenge solve on model and search pages; replays the stored clearance. |
 | Rule34Video | Challenge fallback for Stash. |
 | WorldPHQ | Last-resort solve after browser-impersonated requests. |
 | xRedWap | Challenge/blocked-response fallback for Stash and yt-dlp. |

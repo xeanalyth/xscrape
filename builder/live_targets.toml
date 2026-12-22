@@ -527,6 +527,11 @@ search_query = "Morning Lust - Francheska"
 # the package is metadata-only.
 skip_ytdlp = true
 
+[packages.indexxx]
+performer_url = "https://www.indexxx.com/m/leyla-morgan"
+performer_name = "Leyla Morgan"
+skip_ytdlp = true
+
 [packages.iafd]
 group_url = "https://www.iafd.com/title.rme/id=1eda0508-407c-4eaf-bf5b-ca4b5e4941e9"
 

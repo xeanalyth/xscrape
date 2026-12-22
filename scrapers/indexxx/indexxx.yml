@@ -1,0 +1,40 @@
+name: "XS: Indexxx"
+
+# Indexxx is an adult-model metadata catalogue behind Cloudflare. The script
+# reads model profiles and the site search in Python and retries a challenged
+# request through the configured solver. Keep indexxx_scraper.py next to this
+# file (or make the script path absolute).
+
+performerByURL:
+  - action: script
+    url:
+      - indexxx.com/m/
+      - indexxx.com/models/
+    script:
+      - python3
+      - indexxx_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - indexxx_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - indexxx_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.indexxx.com/'

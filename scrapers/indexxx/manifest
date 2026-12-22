@@ -1,0 +1,15 @@
+id: indexxx
+name: "XS: Indexxx"
+metadata:
+  description: Performer metadata for indexxx.com (model profiles, physical facts and name search).
+  performer_urls:
+  - indexxx.com/m/
+  scene_urls: []
+version: "20261222.192956"
+date: "2026-12-22 19:29:56"
+content_hash: 758d0038c301effe40275b0967f471b07453758125d82ec5703c9741f0caceed
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- indexxx.yml
+- indexxx_scraper.py
