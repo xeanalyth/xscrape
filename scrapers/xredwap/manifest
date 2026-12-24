@@ -1,13 +1,13 @@
 id: xredwap
-name: "XS: xRedWap"
+name: "xRedWap (XS)"
 metadata:
   description: Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN).
   performer_urls: []
   scene_urls:
   - xredwap.com/xvid/video/
-version: "20261221.144533"
-date: "2026-12-21 14:45:33"
-content_hash: 2e8e44a9cd187079cab355a8d56a667f88fa1273425aec439165254572466c30
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: b90a2976b4b7508c1230a2e9344ab25a89fb7a0bba6bf54cde17c8dd26659867
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

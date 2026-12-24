@@ -1,5 +1,5 @@
 id: sugardaddyporn
-name: "XS: SugarDaddyPorn"
+name: "SugarDaddyPorn (XS)"
 metadata:
   description: Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network).
   index_url: https://www.sugardaddyporn.com/
@@ -7,9 +7,9 @@ metadata:
   - sugardaddyporn.com/video/
   performer_urls:
   - sugardaddyporn.com/model/
-version: "20261213.083636"
-date: "2026-12-13 08:36:36"
-content_hash: f90f33ddab173602c827c320270e279e03f6ca5816bcb01ed62e0c29a3082aa0
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: ff4294effff8f0fa369d27582fbfdde62114aba7ffae38eb6af228463adea804
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

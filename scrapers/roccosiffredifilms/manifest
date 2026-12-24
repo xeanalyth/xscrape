@@ -1,5 +1,5 @@
 id: roccosiffredifilms
-name: "XS: Rocco Siffredi Films"
+name: "Rocco Siffredi Films (XS)"
 metadata:
   description: Scene and performer metadata for roccosiffredifilms.com (Next.js RSC and JSON-LD).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   scene_urls:
   - roccosiffredifilms.com/watch/
   - roccosiffredi.fr/watch/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: d0172b374d0b666a8bea54f9c17de17c393f948d6275bb8924ec93bcd2082244
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 9a207064000fb01d33a3934670b07a18359e479b90e1314358300571c81d505c
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

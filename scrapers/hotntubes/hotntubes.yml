@@ -1,4 +1,4 @@
-name: "XS: HotNtubes"
+name: "HotNtubes (XS)"
 
 # Hotntubes serves scene pages at /to/<id>-<slug>.html; its own cards link to
 # /too/<id>-<slug>, which redirects to the canonical /to/ URL. Search is the

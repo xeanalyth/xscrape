@@ -1,5 +1,5 @@
 id: pimpbunny
-name: "XS: PimpBunny"
+name: "PimpBunny (XS)"
 metadata:
   description: Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - pimpbunny.com/videos/
 # First 8 characters of SHA-256(pimpbunny.yml + pimpbunny_scraper.py), so
 # changes to the shared script also bump the package version.
-version: "20261221.135733"
-date: "2026-12-21 13:57:33"
-content_hash: 653f8b606e48e9375360600de581414626bad1ab8d03a52e3f842d532d331ea3
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 08d7dba117e99d3b3d358e1b9aba9d787c82f5857360ecb4f10ed105a067371d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

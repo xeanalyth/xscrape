@@ -1,14 +1,14 @@
 id: kingtwinks
-name: "XS: King Twinks"
+name: "King Twinks (XS)"
 metadata:
   description: Scene and performer metadata for kingtwinks.com (gallery pages, tags/categories, linked pornstars, channel studio and title search).
   performer_urls:
   - kingtwinks.com/pornstar/
   scene_urls:
   - kingtwinks.com/view/gallery-
-version: "20261222.004105"
-date: "2026-12-22 00:41:05"
-content_hash: 30620d5c1b71dfcdf61d7c262327b600da4253aae5db4bd855900cd87e8b34ac
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: e4a9747a045293e189a0ebbc817ce7c1f6df43c1f15086db334b6ed9d66a096f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

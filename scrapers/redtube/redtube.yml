@@ -1,4 +1,4 @@
-name: "XS: RedTube"
+name: "RedTube (XS)"
 
 # RedTube scene pages publish schema.org VideoObject JSON-LD and render
 # categories/tags and performer links in the page. yt-dlp already has a

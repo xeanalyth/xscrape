@@ -1,14 +1,14 @@
 id: gay0day
-name: "XS: Gay0Day"
+name: "Gay0Day (XS)"
 metadata:
   description: Scene and performer metadata for gay0day.com (KVS JSON-LD, info rows, model pages and title search).
   performer_urls:
   - gay0day.com/models/
   scene_urls:
   - gay0day.com/videos/
-version: "20261222.000001"
-date: "2026-12-22 00:00:01"
-content_hash: f1c3ee36336fc9d3fb0a8e5184b1420856f38965461bf15e7c4685d2978f908c
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: dcceba9e91e5c567fdf0b1d0a60ca3e01e87f3af90d03f88ac2d5b921c7e00a1
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

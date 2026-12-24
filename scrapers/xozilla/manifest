@@ -1,5 +1,5 @@
 id: xozilla
-name: "XS: Xozilla"
+name: "Xozilla (XS)"
 metadata:
   description: Scene and performer metadata for xozilla.com (KVS flashvars).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - xozilla.com/videos/
   - xozilla.com/embed/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 9758d0723a3764110d1f587ac4935c7f91c5e17eba3856b8f5f932c722c72611
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 5da85b858ee4b1d05e4b3b2bf80842307c1526a508de2af34eceb594e9188058
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

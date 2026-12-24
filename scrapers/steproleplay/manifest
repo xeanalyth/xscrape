@@ -1,14 +1,14 @@
 id: steproleplay
-name: "XS: StepRoleplay"
+name: "StepRoleplay (XS)"
 metadata:
   description: Scene and performer metadata for steproleplay.com (VideoObject JSON-LD).
   performer_urls:
   - steproleplay.com/models/
   scene_urls:
   - steproleplay.com/videos/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: 3b4633d9ebc876393579994dc53eeb09c9ec9edd409ac02f179ee3c538a9888c
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: c84b58d45b59ba7e272877d4b14890e297ae4cfca4cd87e7ac2b5402db175769
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

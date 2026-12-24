@@ -1,5 +1,5 @@
 id: hdtube
-name: "XS: HDTube"
+name: "HDTube (XS)"
 metadata:
   description: Scene and performer metadata for hdtube.porn (KVS flashvars).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - hdtube.porn/videos/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 53e013c1e493e38bf342114aa714a811d02ab21951f324122cac5e4625bf8fb9
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 0fdf6eb41d87ef99c09ea3330fe400130c0a8881fc536c576cb9eb3cfc207930
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

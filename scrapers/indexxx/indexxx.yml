@@ -1,4 +1,4 @@
-name: "XS: Indexxx"
+name: "Indexxx (XS)"
 
 # Indexxx is an adult-model metadata catalogue behind Cloudflare. The script
 # reads model profiles and the site search in Python and retries a challenged

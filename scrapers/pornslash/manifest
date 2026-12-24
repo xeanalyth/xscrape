@@ -1,5 +1,5 @@
 id: pornslash
-name: "XS: PornSlash"
+name: "PornSlash (XS)"
 metadata:
   description: Scene and performer metadata for pornslash.com (JSON-LD, HLS).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - pornslash.com/watch/
   - pornslash.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 508d7356d3d577b474644ade546b2f82bd2ce35b63380a830ad49ef5addacec1
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: e2097442732703bff32c1f6e56d20b8c88799804ac2b275b6037ec8d7b03fdf9
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

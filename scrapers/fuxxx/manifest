@@ -1,5 +1,5 @@
 id: fuxxx
-name: "XS: Fuxxx"
+name: "Fuxxx (XS)"
 metadata:
   description: Scene and performer metadata for fuxxx.com (JSON API based).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - fuxxx.com/videos/
   - fuxxx.com/embed/
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 261ff91fdda43d36ef42392589ad6657a26c84463992e4ed1b774abc1a4887df
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 146fec7e1fc195d34db344de64ae56c24db1a0cfd2b57986f4276e3756baa866
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

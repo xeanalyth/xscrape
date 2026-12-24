@@ -1,14 +1,14 @@
 id: beeg
-name: "XS: Beeg"
+name: "Beeg (XS)"
 metadata:
   description: Scene and performer metadata for beeg.com (Externulls fact API).
   scene_urls:
   - beeg.com/
   performer_urls:
   - beeg.com/tag/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: d144d479d1089920d0cf5c11526df09e33cb2d02deeb623001e9afbc4e87b40e
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 2d65617deda00c9603d49f6fa9e365c54aeb12e9acf6f677f726e376f9542aa2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

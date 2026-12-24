@@ -1,14 +1,14 @@
 id: familystrokes
-name: "XS: Family Strokes"
+name: "Family Strokes (XS)"
 metadata:
   description: Scene and performer metadata for familystrokes.com (JSON-LD and site search).
   performer_urls:
   - familystrokes.com/models/
   scene_urls:
   - familystrokes.com/movies/
-version: "20261213.083636"
-date: "2026-12-13 08:36:36"
-content_hash: 72a3bff31b4b8cc04d20d1f56570d3113852ca295a739ad5f1649533dd60f8ac
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: ffcffb7723ffe2071c558cbc6939ce9cb69feca239e8d4f3705cde0262357d3e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -1,4 +1,4 @@
-name: "XS: Tubeon"
+name: "Tubeon (XS)"
 
 # Tubeon is a multi-language tube. Video pages under /<lang>/video/<id>/<slug>
 # expose the title, poster, relative publish date, source paysite, player tags

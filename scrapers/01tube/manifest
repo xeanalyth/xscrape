@@ -1,5 +1,5 @@
 id: 01tube
-name: "XS: 01Tube"
+name: "01Tube (XS)"
 metadata:
   description: Scene and performer metadata for 01tube.com (JSON API based).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - 01tube.com/videos/
   - 01tube.com/embed/
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 7530556ec0d7e91f8df068fa62bc89d04222289f3cf174f11c931b278be2009e
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 424dadacdfda1ce6af2dcfebda9028882ba7e08e9bcb7f773e67684a58eeb966
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

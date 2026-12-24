@@ -1,5 +1,5 @@
 id: xcafe
-name: "XS: xCafe"
+name: "xCafe (XS)"
 metadata:
   description: Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - xcafe.com/
   - xcafe.com/embed/
-version: "20261221.184923"
-date: "2026-12-21 18:49:23"
-content_hash: fd5e655a8921a1500d77666ff8ca822b39bc9792e286fb55b7f658def5d4f33d
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: e325e790d1710df5c90d77e16334b2d29bd4a97164783dd7ec996e15adcb320a
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

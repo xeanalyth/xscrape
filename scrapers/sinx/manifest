@@ -1,14 +1,14 @@
 id: sinx
-name: "XS: Sinx"
+name: "Sinx (XS)"
 metadata:
   description: Scene and performer metadata for sinx.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).
   performer_urls:
   - sinx.com/girls/
   scene_urls:
   - sinx.com/
-version: "20261222.000002"
-date: "2026-12-22 00:00:02"
-content_hash: 494442331552b6dce9d1c77072f77eb4d2b4a919baebecbd87afc233b260241b
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 33c384bff81f951e63c6f670d3166ec72656a93c5c80d49109367c8a3d5be3f8
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

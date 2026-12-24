@@ -1,5 +1,5 @@
 id: fakings
-name: "XS: FAKings"
+name: "FAKings (XS)"
 metadata:
   description: Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - fakings.com/video/
   - fakings.com/en/video/
   - fakings.com/es/video/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: ea1fc9dee13d3840fdb67b11bbc2f99001ebd9f9575271571e760c25181a32cf
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 71d443d6cd54dd647dac6b98bf76bba9640ae7c8a99a382b62b3420b99e40cc8
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

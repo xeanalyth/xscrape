@@ -1,5 +1,5 @@
 id: bigvideo
-name: "XS: BigVideo"
+name: "BigVideo (XS)"
 metadata:
   description: Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).
   index_url: https://bigvideo.net/best
@@ -8,9 +8,9 @@ metadata:
   - bigvideo.net/embed/
   performer_urls:
   - bigvideo.net/star/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: cd08fea8c30d66b806f2bcb419b50cb6b9a95270e11c11e2c75e0c9c03c4a0c0
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: eebc8c9dcbf2f11556e1338ea50aebcc457cce24fca22c1ee010f7dafb682f62
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

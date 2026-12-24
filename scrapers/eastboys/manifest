@@ -1,5 +1,5 @@
 id: eastboys
-name: "XS: EastBoys"
+name: "EastBoys (XS)"
 metadata:
   description: Scene and performer metadata for eastboys.com (JSON-LD).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   - eastboys.com/tour/actor-from-eastboys/
   scene_urls:
   - eastboys.com/tour/eastboys-trailer/
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 4071dc08ca1cae320ead41662c4cb11cb045ac41fba56287421e22248f7c2870
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 352e9d7d0596f25fb42c850bf1eb5c9a4ac5198727dda938f33614854d8cb302
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -1,5 +1,5 @@
 id: biguysfuck
-name: "XS: BiGuysFuck"
+name: "BiGuysFuck (XS)"
 metadata:
   description: Scene and performer metadata for biguysfuck.com (HotGuysFuck network).
   index_url: https://www.biguysfuck.com/
@@ -7,9 +7,9 @@ metadata:
   - biguysfuck.com/video/
   performer_urls:
   - biguysfuck.com/model/
-version: "20261213.083636"
-date: "2026-12-13 08:36:36"
-content_hash: 3ac30321c739b6708cc4f04765922af43fbe722e3f6351d5dd2212941bc6955c
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 610327df91a6366bd2c438c18567cfdf1db73729d9a532f44285a8ae17dd3709
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

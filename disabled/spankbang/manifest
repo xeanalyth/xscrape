@@ -1,5 +1,5 @@
 id: spankbang
-name: SpankBang
+name: "SpankBang (XS)"
 metadata:
   description: Scene, performer and channel metadata for spankbang.com (Cloudflare-safe curl_cffi script).
   performer_urls:

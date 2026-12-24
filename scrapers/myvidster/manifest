@@ -1,14 +1,14 @@
 id: myvidster
-name: "XS: MyVidster"
+name: "MyVidster (XS)"
 metadata:
   description: Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions.
   scene_urls:
   - myvidster.com/video/
   - myvidster.com/vsearch/
   - myvidster.com/mobile/video/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 26cb963927f3c8733b62a2be7480b878ef72b634cbd98f5536a6dbf63411d53f
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: a72784445291dbb9b7a3d3db79c14e135308b76cd7b7f9cfa4016974f29adde9
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

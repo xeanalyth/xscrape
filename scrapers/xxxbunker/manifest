@@ -1,13 +1,13 @@
 id: xxxbunker
-name: "XS: XXXBunker"
+name: "XXXBunker (XS)"
 metadata:
   description: Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index).
   performer_urls: []
   scene_urls:
   - xxxbunker.com/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: 0843df6aa893900e147b12c24cdbc2bcfbad00f00ba01e2da1e2c7746d66e0e7
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 7ca289c4e44977b31098ce57e11a2021b692fddab886e4f544abcaef58b9e90a
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

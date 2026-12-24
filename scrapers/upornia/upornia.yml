@@ -1,4 +1,4 @@
-name: "XS: Upornia"
+name: "Upornia (XS)"
 
 # Stash script scraper. The Python script does exact-title matching and can
 # batch scrape from the CLI. Keep upornia_scraper.py next to this file, or

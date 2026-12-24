@@ -1,5 +1,5 @@
 id: xvideos
-name: "XS: XVideos"
+name: "XVideos (XS)"
 metadata:
   description: Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based).
   performer_urls:
@@ -15,9 +15,9 @@ metadata:
   - xvideos2.com/video
   - xvideos.red/video
 # First 8 characters of SHA-256(xvideos.yml + xvideos_scraper.py).
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: d6e7b871488714a4d360b8fed9a006e7198c069ba03daa0bac175e7ba4d2620f
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: f1e0fe06aab27489655cc2d26b7ecd87aa457ecb95a738e7917c7936e9b5444e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,5 +1,5 @@
 id: porntrex
-name: "XS: PornTrex"
+name: "PornTrex (XS)"
 metadata:
   description: Scene and performer metadata for porntrex.com (KVS flashvars).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - porntrex.com/video/
   - porntrex.com/embed/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: eef00a0e0d9bef5f103130c964b33ecfc27ac8ec5a1d000482cc03ce79a7a2ce
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 04c93a4865f098f00514822b43f48af0f2c27c643e7d3f55c6745e3d69ad30ef
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

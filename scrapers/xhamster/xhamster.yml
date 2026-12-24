@@ -1,4 +1,4 @@
-name: "XS: xHamster"
+name: "xHamster (XS)"
 
 # xHamster is server-rendered, but the useful metadata lives in the large
 # `window.initials` JavaScript object. A Python script parses it directly and

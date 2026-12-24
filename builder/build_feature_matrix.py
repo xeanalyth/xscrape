@@ -227,10 +227,11 @@ def parse_manifest(directory: Path) -> Dict[str, Any]:
 
 
 def display_name(manifest: Dict[str, Any], directory: Path) -> str:
-    """Manifest name without the xscrape "XS: " prefix Stash uses for grouping."""
+    """Manifest name without the xscrape " (XS)" suffix Stash uses for grouping."""
     name = str(manifest.get("name") or directory.name).strip()
-    if name.startswith("XS: "):
-        name = name[len("XS: "):].strip()
+    suffix = " (XS)"
+    if name.endswith(suffix):
+        name = name[:-len(suffix)].strip()
     return name
 
 

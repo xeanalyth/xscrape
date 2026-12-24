@@ -1,4 +1,4 @@
-name: "XS: Gay.Bingo"
+name: "Gay.Bingo (XS)"
 
 # Gay.Bingo exposes scene pages under /video/<id> and /embed/<id>, model
 # profiles under /model/<name> and model search under /models/search/<query>.

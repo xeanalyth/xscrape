@@ -1,5 +1,5 @@
 id: iceporn
-name: "XS: IcePorn"
+name: "IcePorn (XS)"
 metadata:
   description: Scene and performer metadata for iceporn.com (player JSON, HTML and site search).
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   - iceporn.com/embed/
   - iceporn.tv/video/
 # First 8 characters of SHA-256(iceporn.yml + iceporn_scraper.py).
-version: "20261218.131746"
-date: "2026-12-18 13:17:46"
-content_hash: 7f101f16e9b161a93a41343f25a514c2421cf8823ade3d8f5a35696d137c1cfd
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 6a354f31c73da3516adbd456417c685dc888e4a827b3d157616a7def5b27f7eb
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

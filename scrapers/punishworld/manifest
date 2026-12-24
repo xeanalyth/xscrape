@@ -1,5 +1,5 @@
 id: punishworld
-name: "XS: Punishworld"
+name: "Punishworld (XS)"
 metadata:
   description: Scene and performer metadata for punishworld.com (JSON-LD).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - punishworld.com/
   - punishworld.com/embed/
-version: "20261218.130406"
-date: "2026-12-18 13:04:06"
-content_hash: 14a811a31fd377e2019bd0b7ff8dd7ec659190311afe059cb292b6564766c3bc
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: d8f8652b9e39a3e54e63f0d001063c1dddfd6aff44ce33f2e0dc7e8bcd1d3bb8
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

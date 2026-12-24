@@ -1,4 +1,4 @@
-name: "XS: NicePorn.Tv"
+name: "NicePorn.Tv (XS)"
 
 # NicePorn indexes videos hosted by other tube sites under
 # /mov/<id>/<slug>/ and hosts its own /xid/<id>/ videos. Scene pages expose

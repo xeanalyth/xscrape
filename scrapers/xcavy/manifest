@@ -1,5 +1,5 @@
 id: xcavy
-name: "XS: XCavy"
+name: "XCavy (XS)"
 metadata:
   description: Scene and performer metadata for xcavy.com (KVS HTML).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - xcavy.com/videos/
   - xcavy.com/embed/
-version: "20261212.154706"
-date: "2026-12-12 15:47:06"
-content_hash: 7e504a333e87c091c699541b9d1f85a4d982837dea243ac84ccb50b41587c0fc
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: efe38843d206991a9beb1390fa051c53099a3b74b0daa6da6f2f8680dc6311ef
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

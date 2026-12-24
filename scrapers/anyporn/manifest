@@ -1,14 +1,14 @@
 id: anyporn
-name: "XS: AnyPorn"
+name: "AnyPorn (XS)"
 metadata:
   description: Scene and performer metadata for anyporn.com (JSON-LD, HTML info block and site search, plus MP4 sources).
   performer_urls:
   - anyporn.com/models/
   scene_urls:
   - anyporn.com/
-version: "20261222.000000"
-date: "2026-12-22 00:00:00"
-content_hash: 5d387544a4ef22758c62be0c8739808a6a5c23e190d6593386bff2f9ac33f258
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 6a8adf6aaea85f8067d2a26ee87896abfd8dbd8566b1634be6b94568080f628a
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,5 +1,5 @@
 id: porngem
-name: "XS: PornGem"
+name: "PornGem (XS)"
 metadata:
   description: Scene and performer metadata for porngem.com (KVS flashvars).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - porngem.com/videos/
   - porngem.com/embed/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 14a0b9587f7bd9d701707c8e0a8ab2098ff3b9c3edd7abe6bd17c65723064851
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 84a256e2da0b75c178d153d2c0241e4386527b9055886302ab1d6683da5a1a06
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

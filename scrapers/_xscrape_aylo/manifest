@@ -1,5 +1,5 @@
 id: _xscrape_aylo
-name: "XS: Aylo Network Shared Library"
+name: "Aylo Network Shared Library (XS)"
 metadata:
   description: Self-contained Aylo catalogue-API runtime for the xscrape Aylo site packages; no scraper actions and no community helper dependency.
   scene_urls: []

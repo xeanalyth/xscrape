@@ -1,5 +1,5 @@
 id: inporn
-name: "XS: InPorn"
+name: "InPorn (XS)"
 metadata:
   description: Scene and performer metadata for inporn.com (JSON API based).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - inporn.com/video/
   - inporn.com/videos/
   - inporn.com/embed/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: 1eff0c3a0e50eb941586b6b52c7263a4fe52e404d9aec6a7bbeb8568e45dde35
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 769a00cbc52ca6b3ac204e9e36f240243d1a37317cbacc97b2a43d53b0154f2f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

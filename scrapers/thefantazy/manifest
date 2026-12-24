@@ -1,14 +1,14 @@
 id: thefantazy
-name: "XS: TheFantazy"
+name: "TheFantazy (XS)"
 metadata:
   description: Scene metadata for thefantazy.com (Next.js JSON-LD + media API).
   index_url: https://thefantazy.com/latest
   performer_urls: []
   scene_urls:
   - thefantazy.com/video/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 3fdc405d2527ccf7842babfd5305ffb4e27f578c719fd98b9775b12ae0e0b63a
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 34970689857792746178b795c93a95f493f845ad977b81a0dec7ad29d8dfa895
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -47,7 +47,7 @@ def test_date_is_valid_and_not_future():
 
 def test_manifest_identity_and_metadata():
     assert _field("id") == "heavyfetish"
-    assert _field("name") == "XS: HeavyFetish"
+    assert _field("name") == "HeavyFetish (XS)"
     assert "heavyfetish.com/fetish-models/" in MANIFEST
     assert "heavyfetish.com/videos/" in MANIFEST
     assert "heavyfetish.com/embed/" in MANIFEST

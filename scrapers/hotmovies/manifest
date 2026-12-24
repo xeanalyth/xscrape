@@ -1,5 +1,5 @@
 id: hotmovies
-name: "XS: HotMovies"
+name: "HotMovies (XS)"
 metadata:
   description: Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - hotmovies.com/adult-clips/
   group_urls:
   - hotmovies.com/
-version: "20261222.000428"
-date: "2026-12-22 00:04:28"
-content_hash: a3defb692fcb39c4b99348741dc3d90aadc71e1f7bbfce350f7d6308dc18b917
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 1c721221818f5ffdc282a07710254a3561a01e04385dc13020fa153ceef99db8
 requires: []
 source_repository: https://xeanalyth.github.io/xscrape/main/index.yml
 files:

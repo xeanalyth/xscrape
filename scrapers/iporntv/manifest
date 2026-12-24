@@ -1,5 +1,5 @@
 id: iporntv
-name: "XS: iPornTV"
+name: "iPornTV (XS)"
 metadata:
   description: Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search).
   scene_urls:
@@ -10,9 +10,9 @@ metadata:
   - iporntv.net/pornstar/
   - iporntv.com/pornstar/
   - iporntv.tv/pornstar/
-version: "20261213.070531"
-date: "2026-12-13 07:05:31"
-content_hash: 0b15eeb49a44de50c14b0a82fc73198e5233d76c17483f6b4e78852373617d40
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 3f3c1c0532e152a7839c48485d1671fb370762a7ace70103ce9dfdca858af80e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

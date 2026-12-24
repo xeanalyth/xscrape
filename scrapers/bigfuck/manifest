@@ -1,5 +1,5 @@
 id: bigfuck
-name: "XS: BigFuck"
+name: "BigFuck (XS)"
 metadata:
   description: Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - bigfuck.tv/video/
   - bigfuck.tv/embed/
-version: "20261219.000001"
-date: "2026-12-19 00:00:01"
-content_hash: 7ab7e85094d38fc930001557b066224e334ccfa99be60693f64bc978a5673715
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 7626d979eb8e31b0686bfb473e1808be2053079a6b7b535bc66d4bf1ec2ccd70
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

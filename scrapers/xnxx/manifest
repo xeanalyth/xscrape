@@ -1,5 +1,5 @@
 id: xnxx
-name: "XS: XNXX"
+name: "XNXX (XS)"
 metadata:
   description: Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based).
   index_url: https://www.xnxx.com/best
@@ -12,9 +12,9 @@ metadata:
   - xnxx.es/video
   - xnxx.gold/video
   - xnxx.com/embedframe/
-version: "20261217.111819"
-date: "2026-12-17 11:18:19"
-content_hash: 81712458a10cda6591a33e03e8cb75a75f4b34b3a7bd696d2e4242922261169f
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 41a203db1c4ca5f628877fd9591d0e56566483c683db1a7b1cd6726f4f862369
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

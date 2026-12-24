@@ -1,4 +1,4 @@
-name: "XS: TNAFlix"
+name: "TNAFlix (XS)"
 
 # TNAFlix scene pages publish schema.org VideoObject JSON-LD, a plain
 # <video><source> player and category/tag badges. yt-dlp already has a built-in

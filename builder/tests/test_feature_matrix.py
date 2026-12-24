@@ -15,7 +15,7 @@ def test_parse_manifest_reads_metadata_lists(tmp_path):
     package.mkdir()
     (package / "manifest").write_text(
         "id: example\n"
-        'name: "XS: Example"\n'
+        'name: "Example (XS)"\n'
         "metadata:\n"
         "  description: Example site.\n"
         "  scene_urls:\n"
@@ -28,7 +28,7 @@ def test_parse_manifest_reads_metadata_lists(tmp_path):
         'date: "2026-01-01 00:00:00"\n',
         encoding="utf-8")
     (package / "example.yml").write_text(
-        "name: \"XS: Example\"\n"
+        "name: \"Example (XS)\"\n"
         "sceneByURL:\n"
         "  - action: script\n"
         "    url:\n"
@@ -55,7 +55,7 @@ def test_package_sites_fall_back_to_yaml_urls(tmp_path):
     package.mkdir()
     (package / "manifest").write_text(
         "id: example\n"
-        'name: "XS: Example"\n'
+        'name: "Example (XS)"\n'
         "metadata:\n"
         "  description: Example site.\n"
         'date: "2026-01-01 00:00:00"\n',

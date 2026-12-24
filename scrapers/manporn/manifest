@@ -1,14 +1,14 @@
 id: manporn
-name: "XS: ManPorn"
+name: "ManPorn (XS)"
 metadata:
   description: Scene and performer metadata for manporn.xxx (JSON-LD, KVS player).
   performer_urls:
   - manporn.xxx/models/
   scene_urls:
   - manporn.xxx/videos/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: 7fc467980cb2f181d1f7241f01e094ce139bcf9859649f39ecf055f5ffa7f132
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: f64fba710a78d2226c55b515804893b1f61b77a21bc4e8c477eadbcedd3d2c03
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

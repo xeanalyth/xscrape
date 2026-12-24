@@ -264,7 +264,7 @@ def test_stash_scene_by_url_rejects_other_hosts(monkeypatch):
 def test_manifest_metadata_and_hash():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     assert re.search(r"^id: thegay$", manifest, re.M)
-    assert re.search(r'^name: "XS: TheGay"$', manifest, re.M)
+    assert re.search(r'^name: "TheGay \(XS\)"$', manifest, re.M)
     files = re.findall(r"^- (\S+)$", manifest, re.M)
     assert files == ["thegay.yml", "thegay_scraper.py"]
     digest = hashlib.sha256()

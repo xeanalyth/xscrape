@@ -1,5 +1,5 @@
 id: niceporn
-name: "XS: NicePorn.Tv"
+name: "NicePorn.Tv (XS)"
 metadata:
   description: Scene metadata for niceporn.tv (VideoObject JSON-LD, video_data object, source tube, categories and AJAX search; no performer pages).
   scene_urls:
@@ -7,9 +7,9 @@ metadata:
   - niceporn.tv/xid/
   - niceporn.tv/embed/
   - niceporn.tv/embedx/
-version: "20261222.000001"
-date: "2026-12-22 00:00:01"
-content_hash: a4d29092bf5963841400a7cb0f86befd5f40df17071e76fec53bd8d0cebe8194
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: aa8e0321548e5a21af39624ddc970574324c13b44a7eaaae88ae21f7ce39a338
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,4 +1,4 @@
-name: "XS: XNXX"
+name: "XNXX (XS)"
 
 # Stash script scraper. The Python script extracts an embedded video id from
 # file names, fetches the full scene page for title matches, and can batch

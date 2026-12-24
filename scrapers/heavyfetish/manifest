@@ -1,5 +1,5 @@
 id: heavyfetish
-name: "XS: HeavyFetish"
+name: "HeavyFetish (XS)"
 metadata:
   description: Scene and performer metadata for heavyfetish.com (KVS flashvars, BunnyShield-aware, site search and fetish-model pages).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - heavyfetish.com/videos/
   - heavyfetish.com/embed/
-version: "20261221.135733"
-date: "2026-12-21 13:57:33"
-content_hash: e2a5a2bcc4ebee4a4f64b8a21ffef604a58221d21e5a95dec93c49d798f43776
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 16a89fb7535414371953415a0f7beb91bba51b7e7b475b4a1549c8244a7bd01e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

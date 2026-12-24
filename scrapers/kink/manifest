@@ -1,5 +1,5 @@
 id: kink
-name: "XS: Kink"
+name: "Kink (XS)"
 metadata:
   description: Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate).
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   - kink.com
   - kinkmen.com
   - kinktrans.com
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: d08a7d05d67bfdf9bf3eaa0b4853cb76aa6322036237da396bcc6e9f939a4c8b
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: c27b4e0cf4df8075d100d980efdfa9cbfd48a8f3d09d3bf4174ec96efc9b6e91
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

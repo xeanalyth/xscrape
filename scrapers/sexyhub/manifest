@@ -1,5 +1,5 @@
 id: sexyhub
-name: "XS: SexyHub"
+name: "SexyHub (XS)"
 metadata:
   description: Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only.
   index_url: https://sexyhub.com/
@@ -22,9 +22,9 @@ metadata:
   - Lesbea
   - Massage Rooms
   - Mom XXX
-version: "20261213.091137"
-date: "2026-12-13 09:11:37"
-content_hash: 9c68d11b7cc15ef68c1fe7950cf09baf3ebe19ab4181961f6d8a3ce089f6de7d
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: b557081f58a7b0b103c2cf94c3972960071d6241b163e8383b6bee55633c5175
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

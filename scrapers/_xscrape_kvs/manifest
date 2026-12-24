@@ -1,5 +1,5 @@
 id: _xscrape_kvs
-name: "XS: KVS Shared Library"
+name: "KVS Shared Library (XS)"
 metadata:
   description: Self-contained KVS runtime for the xscrape KVS site packages; no scraper actions and no community helper dependency.
   performer_urls: []

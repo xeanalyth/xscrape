@@ -1,5 +1,5 @@
 id: txxx
-name: "XS: Txxx"
+name: "Txxx (XS)"
 metadata:
   description: Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search).
   scene_urls:
@@ -16,9 +16,9 @@ metadata:
   - txxx.com/models/
   - txxx.tube/models/
   - txxx.me/models/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: b96161ffb6bb5f3d55c2836883f2b380a64a94904365e819242e1261de02584b
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: d1deddeb5a565931233473974c96afa79cc38496f329b7524fd7531ab3c744db
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

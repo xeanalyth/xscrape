@@ -1,4 +1,4 @@
-name: "XS: AdultFilmIndex"
+name: "AdultFilmIndex (XS)"
 
 # AdultFilmIndex exposes a Stash-oriented JSON API for movies. Movie pages map to
 # Stash groups; performer pages are ordinary HTML. Keep the scraper script next

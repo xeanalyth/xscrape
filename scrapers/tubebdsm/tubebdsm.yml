@@ -1,4 +1,4 @@
-name: "XS: Tube BDSM"
+name: "Tube BDSM (XS)"
 
 # Tube BDSM is an aggregator. Video cards link to /out/?l=<token>; the token
 # contains the destination URL. The Python script reads the card metadata

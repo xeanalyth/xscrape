@@ -1,5 +1,5 @@
 id: teenporn24
-name: "XS: TeenPorn24"
+name: "TeenPorn24 (XS)"
 metadata:
   description: Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - teenporn24.net/videos/
   - teenporn24.net/embed/
-version: "20261222.000002"
-date: "2026-12-22 00:00:02"
-content_hash: 2f013f257ab02427035b8400f9200b8c6ab502aaa44ba67fb881e2ad1a5cebd4
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 37c3e977a214305f64e16fed5a7d827cf7b52711037fc52d5858c535255ad74f
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

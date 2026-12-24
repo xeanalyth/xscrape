@@ -1,5 +1,5 @@
 id: keporn
-name: "XS: KePorn"
+name: "KePorn (XS)"
 metadata:
   description: Scene and performer metadata for keporn.com (JSON API based).
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   - keporn.com/video/
   - f1.keporn.com/videos/
   - keporn.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 5c3216a2786668f8012afbc76afb3b27e0cacfe1733e577727456a8e8a8bb768
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: d7022a4db2fa8a2e908d71f5bd3fd90388238c902d3eba8aa8834d49773f200f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

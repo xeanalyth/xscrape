@@ -1,4 +1,4 @@
-name: "XS: CrazyPorn"
+name: "CrazyPorn (XS)"
 
 # CrazyPorn runs KVS.  Scene pages carry the metadata in the server-rendered
 # info block; the player is an embedded Love4Porn (KVS) player.  Every page

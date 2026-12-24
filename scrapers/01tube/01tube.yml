@@ -1,4 +1,4 @@
-name: "XS: 01Tube"
+name: "01Tube (XS)"
 
 # Stash script scraper. The Python script does exact-title matching and can
 # batch scrape from the CLI. Keep 01tube_scraper.py next to this file, or

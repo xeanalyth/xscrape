@@ -1,4 +1,4 @@
-name: "XS: RealityLovers"
+name: "RealityLovers (XS)"
 
 # Script scraper for the RealityLovers network. Every operation accepts the
 # explicit --stash <camelCaseOperation> form. sceneByQueryFragment is required

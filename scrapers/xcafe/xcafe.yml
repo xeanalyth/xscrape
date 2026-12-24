@@ -1,4 +1,4 @@
-name: "XS: xCafe"
+name: "xCafe (XS)"
 
 # xCafe runs a KVS-style KernelTeam template. Scene pages expose microdata,
 # a pageContext block and the player's direct MP4 source; model pages live

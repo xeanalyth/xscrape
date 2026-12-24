@@ -1,4 +1,4 @@
-name: "XS: TeenTuber"
+name: "TeenTuber (XS)"
 
 # TeenTuber publishes schema.org VideoObject JSON-LD with a direct MP4 and
 # exposes search results as data-* video cards. Keep teentuber_scraper.py next

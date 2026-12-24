@@ -1,5 +1,5 @@
 id: pornbaker
-name: "XS: PornBaker"
+name: "PornBaker (XS)"
 metadata:
   description: Scene and performer metadata for pornbaker.com (JSON-LD).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - pornbaker.com/
   - pornbaker.com/embed/
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 6bfe430e7ea7817241975be9f48d0106d83c179a2ab29d079fc95e8782e3ec4e
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: f9f526e3e14a3761f0623072a9057b3c2829608e46e4bb88f0a8cf799ccc30a6
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

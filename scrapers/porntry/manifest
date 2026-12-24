@@ -1,5 +1,5 @@
 id: porntry
-name: "XS: PornTry"
+name: "PornTry (XS)"
 metadata:
   description: Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards).
   scene_urls:
@@ -8,9 +8,9 @@ metadata:
   performer_urls:
   - porntry.com/models/
 # First 8 characters of SHA-256(porntry.yml + porntry_scraper.py).
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: b002e559b1290fa175fa4a2c21ea23641930278387b2dce2f8934af5f1b4e753
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 17b2f9fcad34d73def8936a0bef992d01a70365e54de250367e107ad49fa1749
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

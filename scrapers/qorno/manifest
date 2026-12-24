@@ -1,5 +1,5 @@
 id: qorno
-name: "XS: Qorno"
+name: "Qorno (XS)"
 metadata:
   description: Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware).
   index_url: https://qorno.com/new
@@ -9,9 +9,9 @@ metadata:
   - qorno.com/out/
 # First 8 characters of SHA-256(qorno.yml + qorno_scraper.py), so script
 # changes also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: d4f66a560c04d01e8f44761a749eb78d932523969bd17c667121266acd222756
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 832130ca42017a7724faef1d1bdeb563ee81134570d31af21059a719fb50de81
 # Qorno needs curl_cffi in the Python environment Stash runs
 # (pip install curl_cffi). It is not a Stash package dependency.
 requires: []

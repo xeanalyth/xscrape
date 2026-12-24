@@ -28,7 +28,7 @@ def manifest_files():
 
 def test_manifest_id_matches_directory():
     assert re.search(r"^id: gosexpod$", manifest_text(), re.M)
-    assert re.search(r'^name: "XS: Gosexpod"$', manifest_text(), re.M)
+    assert re.search(r'^name: "Gosexpod \(XS\)"$', manifest_text(), re.M)
 
 
 def test_manifest_lists_the_yaml_and_scraper():

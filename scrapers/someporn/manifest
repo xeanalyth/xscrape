@@ -1,5 +1,5 @@
 id: someporn
-name: "XS: Some.Porn"
+name: "Some.Porn (XS)"
 metadata:
   description: Scene and performer metadata for some.porn (JSON-LD, HTML and site search).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - some.porn/embed/
 # First 8 characters of SHA-256(someporn.yml + someporn_scraper.py), so script
 # changes also bump the package version.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 21f66ca1d55e2df9f151bb49377a51c800cdacad686c830b206ee646c9c2459b
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: d732ed0e41c8a64fd59ed764df1704b58c6d349d0e1594e91cafd7c36d85cd08
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

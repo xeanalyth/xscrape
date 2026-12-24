@@ -1,5 +1,5 @@
 id: tporn
-name: "XS: TPorn"
+name: "TPorn (XS)"
 metadata:
   description: Scene and performer metadata for tporn.xxx (video pages, search cards, model pages).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - tporn.xxx/video/
   - tporn.xxx//video/
 # First 8 characters of SHA-256(tporn.yml + tporn_scraper.py).
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 59b646f8279d6620937d1b2bdb549f731c650f82711fd5f6756f6472d782fe94
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 00fe32fd20e67f60480295bcc199f406b82abca4cf73c26d8676681fa81779b0
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

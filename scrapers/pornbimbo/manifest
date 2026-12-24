@@ -1,5 +1,5 @@
 id: pornbimbo
-name: "XS: PornBimbo"
+name: "PornBimbo (XS)"
 metadata:
   description: Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - pornbimbo.com/video/
   - pornbimbo.com/embed/
-version: "20261214.032413"
-date: "2026-12-14 03:24:13"
-content_hash: b60c3c5057704f47f004eb864517b6a3d9af18c254cefcd356b0f2123a487cf5
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: a5134ae31ca41e058441c3f1f6a2998b8c4a8a8f9fc404a6e01898479203085d
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

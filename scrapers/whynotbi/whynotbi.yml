@@ -1,4 +1,4 @@
-name: "XS: Why Not Bi"
+name: "Why Not Bi (XS)"
 
 # Aylo catalogue API; shared dispatch lives in ../_xscrape_aylo.
 # All operations accept the explicit --stash <camelCaseOperation> form.

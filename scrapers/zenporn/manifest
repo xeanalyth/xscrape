@@ -1,5 +1,5 @@
 id: zenporn
-name: "XS: ZenPorn"
+name: "ZenPorn (XS)"
 metadata:
   description: Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search).
   index_url: https://zenporn.com/videos
@@ -7,9 +7,9 @@ metadata:
   - zenporn.com/pornstar/
   scene_urls:
   - zenporn.com/video/
-version: "20261213.034434"
-date: "2026-12-13 03:44:34"
-content_hash: 5b809c9973b4e017bd353194d9540243c1f6990d4ded125061533969609dff8a
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 0282bebd5fec89445dfc36db25bb38679802be1e499739f1ed88dc089ea260bb
 requires: []
 source_repository: ""
 files:

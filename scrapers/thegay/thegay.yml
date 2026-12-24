@@ -1,4 +1,4 @@
-name: "XS: TheGay"
+name: "TheGay (XS)"
 
 # TheGay uses a client-rendered KVS shell. The script calls the public JSON
 # API directly. Keep thegay_scraper.py next to this file (or make the script

@@ -1,5 +1,5 @@
 id: thumbzilla
-name: "XS: Thumbzilla"
+name: "Thumbzilla (XS)"
 metadata:
   description: Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML).
   scene_urls:
@@ -8,9 +8,9 @@ metadata:
   - thumbzilla.com/video/
   performer_urls:
   - thumbzilla.com/pornstar/
-version: "20261213.071957"
-date: "2026-12-13 07:19:57"
-content_hash: fb24952a1c4a151272cff971e38a1a5d991cce108029047c54afa2c2d5130fda
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: c289cf5b0e673fa025c42dcaa5862cb260a00124d69083246759534838e86d8e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

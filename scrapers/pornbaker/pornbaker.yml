@@ -1,4 +1,4 @@
-name: "XS: PornBaker"
+name: "PornBaker (XS)"
 
 # pornbaker.com publishes scene metadata as schema.org VideoObject JSON-LD.
 # The Python script reads the JSON-LD graph for scenes and performers, and only

@@ -1,5 +1,5 @@
 id: apornvideo
-name: "XS: APornVideo"
+name: "APornVideo (XS)"
 metadata:
   description: Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.
   scene_urls:
@@ -7,9 +7,9 @@ metadata:
   - apornvideo.com/embed/
   performer_urls:
   - apornvideo.com/porn/
-version: "20261218.064609"
-date: "2026-12-18 06:46:09"
-content_hash: 9850b52ae7f176c27ff29beff833b61b1a4f9aa3d651103dcde9f915953250cc
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: c2af482a3e97a5195d8ab1ecff3218a8637075686b08442b7dec3c991ce57ef6
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

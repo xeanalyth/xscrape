@@ -1,4 +1,4 @@
-name: "XS: Nasty Club"
+name: "Nasty Club (XS)"
 
 # Script scraper for the Nasty Club network. Every operation accepts the
 # explicit --stash <camelCaseOperation> form. sceneByQueryFragment is required

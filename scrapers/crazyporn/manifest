@@ -1,5 +1,5 @@
 id: crazyporn
-name: "XS: CrazyPorn"
+name: "CrazyPorn (XS)"
 metadata:
   description: Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - crazyporn.xxx/videos/
   - crazyporn.xxx/embed/
-version: "20261214.032724"
-date: "2026-12-14 03:27:24"
-content_hash: 23a71d4531e64798ae9b6773e5842e97939091bd1fbd3bca2bd8b842ac26c82b
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: ce390f59ad10556f05063450f67fd3144c96d5b03fbf3387ce3d69f2ce37f4e6
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

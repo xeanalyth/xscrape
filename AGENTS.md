@@ -140,12 +140,14 @@ lowercase even when the site brands itself otherwise; new scrapers follow this
 convention.
 
 The scraper YAML `name` carries the display name. Use the name as the site
-writes it, including its spacing and capitalisation (`XS: Darkness Porn`,
-`XS: Bang Bros`, `XS: EPORNER`), rather than the domain string. Every scraper
-YAML `name` is quoted and prefixed with `XS: ` so xscrape scrapers stand out
-from community scrapers in Stash and the Scrape Orchestrator. The YAML filename
-stays lowercase and determines the installed Stash scraper ID. `--scrapers`
-accepts either the directory name or the manifest id, case-insensitively.
+writes it, including its spacing and capitalisation (`Darkness Porn`, `Bang
+Bros`, `EPORNER`), rather than the domain string. Every scraper YAML and
+manifest `name` is quoted and suffixed with ` (XS)` (for example
+`name: "Darkness Porn (XS)"`) so xscrape scrapers sort alongside community
+scrapers in Stash and the Scrape Orchestrator while still standing out. The
+YAML filename stays lowercase and determines the installed Stash scraper ID.
+`--scrapers` accepts either the directory name or the manifest id,
+case-insensitively.
 
 ## Community scraper adoption
 

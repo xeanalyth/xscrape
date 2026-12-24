@@ -1,4 +1,4 @@
-name: "XS: UkDevilz"
+name: "UkDevilz (XS)"
 
 # Scene pages live at /watch/<owner>_<video>.  Title search and tag listings
 # share the /video/<term> route and render server-side result cards.

@@ -1,5 +1,5 @@
 id: analdin
-name: "XS: Analdin"
+name: "Analdin (XS)"
 metadata:
   description: Scene and performer metadata for analdin.xxx (KVS flashvars).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - analdin.xxx/videos/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: f989eaf5b3cc6216d1056e82ad3e30204b8d3fbaebd8be552e77238fdf753dcd
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 8f838042180670a22e9de00fdba1bddff660eae968db0dc800b5518a91dbaf5d
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

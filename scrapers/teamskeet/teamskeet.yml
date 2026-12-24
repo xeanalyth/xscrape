@@ -1,4 +1,4 @@
-name: "XS: TeamSkeet"
+name: "TeamSkeet (XS)"
 
 # TeamSkeet is a server-rendered Astro tour site. Movie, model and series pages
 # carry schema.org JSON-LD. Keep teamskeet_scraper.py next to this file (or make

@@ -1,5 +1,5 @@
 id: letsdoeit
-name: "XS: LetsDoeIt"
+name: "LetsDoeIt (XS)"
 metadata:
   description: Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API.
   gallery_urls:
@@ -21,9 +21,9 @@ metadata:
   - LetsDoeIt
   - DoeGirls
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261212.154122"
-date: "2026-12-12 15:41:22"
-content_hash: 82bf6d91cb8a8ab5c26dc67844db742c5de65df30590afe48173f3e840d3bd2c
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 5665d25979f07fa9c2f9db3d5bdd3006e548c0400102293fcbf03bce89386a61
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

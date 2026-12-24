@@ -1,5 +1,5 @@
 id: ratxxx
-name: "XS: RAT.XXX"
+name: "RAT.XXX (XS)"
 metadata:
   description: Scene and performer metadata for rat.xxx (KVS flashvars).
   performer_urls:
@@ -7,9 +7,9 @@ metadata:
   scene_urls:
   - rat.xxx/videos/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 2f625caa9f04aed66eaeff874bf79c82758e4679cda5f71d83dfe1b059bdd007
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: c6de6353da3fe5b0710c39466e1f3c51c52a4f6f02a8e00cf8680ae302ccd728
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

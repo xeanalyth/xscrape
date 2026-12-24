@@ -1,5 +1,5 @@
 id: bdsmhole
-name: "XS: BDSMhole"
+name: "BDSMhole (XS)"
 metadata:
   description: Scene and performer metadata for bdsmhole.com (KVS flashvars).
   performer_urls:
@@ -8,9 +8,9 @@ metadata:
   - bdsmhole.com/video/
   - bdsmhole.com/embed/
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261213.090324"
-date: "2026-12-13 09:03:24"
-content_hash: 39344886517d5faf2e3ecdddf77854626ab63fa064b5845950aeac4b9187975a
+version: "20261224.211135"
+date: "2026-12-24 21:11:35"
+content_hash: 5deee2f2693099d18beb0902df766c1789f7c13eb0ac40556e8a5d4f2cfe0825
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when
