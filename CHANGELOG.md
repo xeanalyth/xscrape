@@ -6,9 +6,6 @@ changes are not listed here; see the commit history for those.
 ## 2026-12-25
 
 - **NEW SCRAPER: SexyPorn.** Adds a yt-dlp extractor package for sxyprn.com post pages (`/post/<id>.html`, with optional query strings). The plugin decodes the page's hidden `vidsnfo` stream path into the direct MP4, returning the title, description, duration, upload date, thumbnail, tags, linked performers, studio/uploader and a single source-quality MP4 format with height, bitrate and file size when available. The package is extractor-only with no Stash scraper actions, and the plugin takes precedence over yt-dlp's built-in unsupported-site classification for the domain.
-
-## 2026-12-25
-
 - **UPDATED SCRAPER: PornDoe.** The yt-dlp extractor now mirrors the Stash scraper's proxy policy: it requests watch pages and player manifests directly by default because PornDoe's edge returns HTTP 403 to the shared datacenter proxy. `PORNDOE_PROXY` can override the proxy (`direct`/`none`/`off` forces direct), and `PORNDOE_USE_GLOBAL_PROXY=1` restores the global yt-dlp proxy.
 - **UPDATED SCRAPER: JizzBunker.** The jizzbunker2.com mirror is now recognised by the Stash scene scraper (canonicalised to jizzbunker.com) and by the `JizzBunkerIE` yt-dlp extractor, so downloader URLs on either host extract the signed MP4 source.
 

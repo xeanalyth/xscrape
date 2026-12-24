@@ -1,0 +1,13 @@
+id: sexyporn
+name: "XS: SexyPorn"
+metadata:
+  description: Direct MP4 video metadata for sxyprn.com (SexyPorn) post pages (yt-dlp extractor only; no Stash scraper actions).
+  scene_urls:
+  - sxyprn.com/post/
+version: "20261224.184801"
+date: "2026-12-24 18:48:01"
+content_hash: 5617f4897cbe4928e8a55575bd36dddffca7b8fe8e47adf49e9c83356b68b462
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- yt_dlp_plugins/extractor/sexyporn.py

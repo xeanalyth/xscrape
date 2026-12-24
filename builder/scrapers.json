@@ -5294,6 +5294,48 @@
     "disabled": false
   },
   {
+    "name": "SexyPorn",
+    "id": "sexyporn",
+    "filename": "",
+    "sites": [
+      "sxyprn.com/post/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-24T18:48:01.000Z",
+    "notes": "Direct MP4 video metadata for sxyprn.com (SexyPorn) post pages (yt-dlp extractor only; no Stash scraper actions).",
+    "disabled": false
+  },
+  {
     "name": "Sinx",
     "id": "sinx",
     "filename": "sinx/sinx.yml",
