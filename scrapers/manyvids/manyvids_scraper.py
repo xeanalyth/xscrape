@@ -52,6 +52,7 @@ PROXY_ENV_VARS = (
 )
 TIMEOUT = 30
 VIDEO_PATH_RE = re.compile(r"/Video/(\d+)", re.I)
+POST_PATH_RE = re.compile(r"/Post/(\d+)", re.I)
 PROFILE_PATH_RE = re.compile(r"/Profile/(\d+)", re.I)
 NUMBER_RE = re.compile(r"\d{6,8}")
 EXTENSION_RE = re.compile(
@@ -199,6 +200,18 @@ def _video_id(value: Any) -> Optional[str]:
     return match.group(1) if match else None
 
 
+def _post_id(value: Any) -> Optional[str]:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    match = POST_PATH_RE.search(urllib.parse.urlsplit(text).path or text)
+    return match.group(1) if match else None
+
+
+def _post_scene_url(post_id: Any) -> Optional[str]:
+    return f"{BASE}/Post/{post_id}" if post_id else None
+
+
 def _profile_id(value: Any) -> Optional[str]:
     text = str(value or "").strip()
     if not text:
@@ -272,7 +285,77 @@ def _scene_from_data(data: Dict[str, Any]) -> Dict[str, Any]:
     return _without_empty(scene)
 
 
+def _post_from_data(data: Dict[str, Any], post_id: Optional[str] = None) -> Dict[str, Any]:
+    pid = data.get("postId") or data.get("id") or post_id
+    raw_text = _clean(data.get("text") or data.get("title"))
+    title = _clean(data.get("title")) or raw_text
+    details = _clean(data.get("details") or data.get("description"))
+    if raw_text and raw_text != title and not details:
+        details = raw_text
+    if not title:
+        raise ScraperError("ManyVids post has no title")
+    date_source = data.get("timestamp") or data.get("date") or data.get("createdAt")
+    date = _date(date_source)
+    if not date and isinstance(date_source, (int, float)):
+        import datetime as _datetime
+        date = _datetime.datetime.fromtimestamp(
+            date_source / 1000 if date_source > 1e11 else date_source,
+            _datetime.timezone.utc).date().isoformat()
+    scene: Dict[str, Any] = {
+        "title": title,
+        "details": details or None,
+        "code": str(pid) if pid else None,
+        "date": date,
+        "url": _post_scene_url(pid),
+    }
+    image = data.get("image") or data.get("thumbnail") or data.get("imageUrl")
+    if isinstance(image, dict):
+        image = image.get("url")
+    if image:
+        scene["image"] = _absolute(image)
+    handle = _clean(data.get("handle") or data.get("username") or data.get("displayName"))
+    if handle:
+        scene["performers"] = [{"name": handle}]
+        scene["studio"] = {"name": f"{handle} (ManyVids)"}
+    tags = []
+    for tag in data.get("tags") or []:
+        if isinstance(tag, dict):
+            tag = tag.get("name") or tag.get("label")
+        if tag and _clean(tag):
+            tags.append(_clean(tag))
+    if tags:
+        scene["tags"] = _normalise_tag_list([{"name": name} for name in tags])
+    return _without_empty(scene)
+
+
+def fetch_post(value: Any) -> Dict[str, Any]:
+    post_id = _post_id(value)
+    if not post_id:
+        raise ScraperError(f"Could not find a ManyVids post id in {value!r}")
+    payload = http_json(f"{API}/feed/posts/{post_id}")
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if isinstance(data, dict):
+        if isinstance(data.get("post"), dict):
+            data = data["post"]
+    elif isinstance(payload, dict):
+        data = payload
+    if not isinstance(data, dict):
+        raise ScraperError(f"No ManyVids post found for id {post_id}")
+    return _post_from_data(data, post_id)
+
+
+def _fetch_post_optional(value: Any) -> Dict[str, Any]:
+    try:
+        return fetch_post(value)
+    except ScraperError as exc:
+        if getattr(exc, "status", None) in (403, 404, 410):
+            return {}
+        raise
+
+
 def fetch_scene(value: Any) -> Dict[str, Any]:
+    if _post_id(value):
+        return _fetch_post_optional(value)
     video_id = _video_id(value)
     if not video_id:
         raise ScraperError(f"Could not find a ManyVids video id in {value!r}")
@@ -466,6 +549,8 @@ def _fragment_title(payload: Dict[str, Any]) -> str:
 
 def scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = _fragment_url(payload)
+    if url and _post_id(url):
+        return _fetch_post_optional(url)
     if url and _video_id(url):
         return _fetch_scene_optional(url)
     code = str(payload.get("code") or "").strip()
@@ -498,7 +583,10 @@ def performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
     if action == "sceneByURL":
-        return _fetch_scene_optional(_fragment_url(payload) or "")
+        url = _fragment_url(payload) or ""
+        if _post_id(url):
+            return _fetch_post_optional(url)
+        return _fetch_scene_optional(url)
     if action == "sceneByName":
         return search_scenes(str(payload.get("name") or payload.get("title") or ""))
     if action in ("sceneByFragment", "sceneByQueryFragment"):

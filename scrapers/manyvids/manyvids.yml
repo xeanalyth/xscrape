@@ -60,6 +60,7 @@ sceneByURL:
   - action: script
     url:
       - manyvids.com/Video/
+      - manyvids.com/Post/
     script:
       - python3
       - manyvids_scraper.py

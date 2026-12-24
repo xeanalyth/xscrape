@@ -173,6 +173,40 @@ def test_scene_actions_are_scripts():
     assert "jsonScrapers" not in text
 
 
+
+def test_fetch_post_maps_feed_response(monkeypatch):
+    monkeypatch.setattr(mv, "http_json", lambda url, proxy=None: {
+        "postId": 98765,
+        "text": "Post title",
+        "details": "<p>Post body</p>",
+        "handle": "Alex Doe",
+        "timestamp": "2024-05-06T12:00:00.000Z",
+        "image": "/images/post.jpg",
+    })
+    post = mv.fetch_post("https://www.manyvids.com/Post/98765")
+    assert post["title"] == "Post title"
+    assert post["details"] == "Post body"
+    assert post["code"] == "98765"
+    assert post["url"] == "https://www.manyvids.com/Post/98765"
+    assert post["date"] == "2024-05-06"
+    assert post["performers"] == [{"name": "Alex Doe"}]
+    assert post["studio"] == {"name": "Alex Doe (ManyVids)"}
+    assert post["image"] == "https://www.manyvids.com/images/post.jpg"
+
+
+def test_post_url_routes_to_feed_endpoint(monkeypatch):
+    requested = []
+
+    def fake_json(url, proxy=None):
+        requested.append(url)
+        return {"postId": 98765, "text": "Post title"}
+
+    monkeypatch.setattr(mv, "http_json", fake_json)
+    post = mv.stash_action(
+        "sceneByURL", {"url": "https://www.manyvids.com/Post/98765"})
+    assert post["title"] == "Post title"
+    assert requested == ["https://api.manyvids.com/feed/posts/98765"]
+
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

@@ -1,6 +1,6 @@
 # ManyVids package
 
-Stash scrapers for `manyvids.com` scenes and performers.
+Stash scrapers for `manyvids.com` scenes, posts and performers.
 
 ## Contents
 
@@ -24,8 +24,9 @@ Could not set image using URL ...: context canceled
 ```
 
 This package omits images from `sceneSearch`. The chosen result is fetched
-again by `sceneByQueryFragment`, which supplies the full scene image. All
-other actions (URL, filename, performer search/URL) are unchanged.
+again by `sceneByQueryFragment`, which supplies the full scene image. `sceneByURL` also handles legacy `/Post/<id>` URLs through the public
+`api.manyvids.com/feed/posts/<id>` endpoint. All other actions (URL, filename,
+performer search/URL) are unchanged.
 
 ## yt-dlp
 

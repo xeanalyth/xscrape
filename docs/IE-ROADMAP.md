@@ -195,7 +195,7 @@ New sites:
 | `_xscrape_kvs/` | `PornGemIE` | classic KVS flashvars; canonical `/videos/<slug>-<id>/` URLs |
 | `pornone/` | `PornOneIE` | canonical `/category/slug/id/` URLs; 480p + 1080p player sources |
 | `txxx/` | `TxxxIE` | KVS JSON API for txxx.com and txxx.tube scenes/search |
-| `familystrokes/` | `FamilyStrokesIE` | TeamSkeet/Gamma JSON-LD; public HLS trailer via the stream endpoint |
+| `reptyle/` | `ReptyleIE` | TeamSkeet/Reptyle/Gamma network JSON-LD; public HLS trailer via the stream endpoint |
 | `nuvid/` | `NuvidIE` | player config JSON; direct MP4 qualities on desktop and mobile URLs |
 | `teentuber/` | `TeenTuberIE` | schema.org JSON-LD direct MP4; data-attribute search cards |
 

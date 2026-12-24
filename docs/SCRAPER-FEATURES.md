@@ -11,6 +11,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | 21Sextury | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs). |
 | 2beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search). |
 | 3Movs | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for 3movs.com (KVS flashvars). |
+| Adult Time | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API). |
 | AdultFilmIndex | ✓ | ✓ | — | — | — | — | ✓ | — | ✓ | — | — | — | — | ✓ | — | — | Group and performer metadata for adultfilmindex.com (Stash JSON API). |
 | Aloha Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback). |
 | Analdin | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for analdin.xxx (KVS flashvars). |
@@ -43,7 +44,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | EPORNER | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for eporner.com via the public Eporner API v2. |
 | eros.ws | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores. |
 | FAKings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | — | Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages). |
-| Family Strokes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for familystrokes.com (JSON-LD and site search). |
 | FapHouse | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | Faplane | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4). |
 | FapNado | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel). |
@@ -80,7 +80,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Love4Porn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | — | Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived "performers" ignored). |
 | LoyalFans | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | ? | — | Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only). |
 | ManPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for manporn.xxx (JSON-LD, KVS player). |
-| ManyVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for manyvids.com (BFF search API and store API). |
+| ManyVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene, post and performer metadata for manyvids.com (BFF search API and store/feed APIs). |
 | MegaTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search). |
 | Mofos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ✓ | — | Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API. |
 | MyPervyFamily | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✗ | — | Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API. |
@@ -117,7 +117,8 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Reality Kings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | — | Scene, gallery and performer metadata for the Reality Kings network via the Aylo catalogue API. |
 | RealityLovers | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API. |
 | RedTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for redtube.com (JSON-LD). |
-| Rocco Siffredi Films | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for roccosiffredifilms.com (Next.js RSC and JSON-LD). |
+| Reptyle | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ? | ✓ | Scene, performer and series metadata for the Reptyle/TeamSkeet/Gamma network (JSON-LD, model profiles and site search). |
+| Rocco Siffredi Films | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ✗ | ✓ | Scene, gallery, group and performer metadata for roccosiffredifilms.com (Next.js RSC/JSON-LD) and legacy roccosiffredi.com (Gamma Algolia API). |
 | Rule34Video | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr. |
 | Sex.com | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup). |
 | SexVid | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for sexvid.xxx (KVS flashvars). |
@@ -131,7 +132,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Straight Naked Thugs | ✓ | ✓ | — | — | — | — | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | Performer metadata for straightnakedthugs.com (model profiles and physical details). |
 | Subby Hubby | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream). |
 | SugarDaddyPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network). |
-| TeamSkeet | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ? | ✓ | Scene, performer and series metadata for teamskeet.com (JSON-LD, model profiles and site search). |
 | Teen21 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for teen21.com (JSON API based). |
 | TeenPorn24 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search). |
 | TeenTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | ✓ | Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards). |

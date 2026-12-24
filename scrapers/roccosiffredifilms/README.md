@@ -1,4 +1,4 @@
-# roccosiffredifilms.com scraper
+# Rocco Siffredi scraper
 
 Stash scene and performer metadata, a yt-dlp extractor and a standalone Python
 CLI/script scraper for **roccosiffredifilms.com** (and the French mirror,
@@ -8,8 +8,8 @@ CLI/script scraper for **roccosiffredifilms.com** (and the French mirror,
 
 | File | Purpose |
 | --- | --- |
-| `roccosiffredifilms.yml` | Stash script scraper. |
-| `roccosiffredifilms_scraper.py` | Standalone CLI, batch tool and Stash script scraper. |
+| `roccosiffredifilms.yml` | Stash script scraper for both sites. |
+| `roccosiffredifilms_scraper.py` | Next.js scraper for roccosiffredifilms.com plus Gamma/Algolia support for legacy roccosiffredi.com; standalone CLI, batch tool and Stash script scraper. |
 | `yt_dlp_plugins/extractor/roccosiffredifilms.py` | yt-dlp plugin (`RoccoSiffrediFilmsIE`). |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline unit tests and fixtures. |
@@ -22,6 +22,10 @@ CLI/script scraper for **roccosiffredifilms.com** (and the French mirror,
 3. Scrape a scene from `https://www.roccosiffredifilms.com/watch/<id>`, a
    localised `/it/watch/<id>` URL, or by title/filename. Performers work from
    `/actor/<slug>` and by name.
+
+It also supports the legacy `roccosiffredi.com` Gamma site (`/en/video/`,
+`/en/photo/`, `/en/dvd/`, `/en/pornstar/`) through the public Algolia catalogue,
+including galleries and groups.
 
 Scene pages publish a schema.org `VideoObject` graph and a Next.js React Server
 Components payload. The payload supplies duration, release date, series,

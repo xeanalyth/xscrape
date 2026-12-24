@@ -16,6 +16,7 @@ sceneByURL:
       - roccosiffredi.fr/watch/
       - roccosiffredi.fr/it/watch/
       - roccosiffredi.fr/fr/watch/
+      - roccosiffredi.com/en/video/
     script:
       - python3
       - roccosiffredifilms_scraper.py
@@ -56,6 +57,7 @@ performerByURL:
       - roccosiffredi.fr/actor/
       - roccosiffredi.fr/it/actor/
       - roccosiffredi.fr/fr/actor/
+      - roccosiffredi.com/en/pornstar/
     script:
       - python3
       - roccosiffredifilms_scraper.py
@@ -77,6 +79,36 @@ performerByFragment:
     - roccosiffredifilms_scraper.py
     - --stash
     - performerByFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - roccosiffredi.com/en/photo/
+      - roccosiffredi.com/en/video/
+    script:
+      - python3
+      - roccosiffredifilms_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - roccosiffredifilms_scraper.py
+    - --stash
+    - galleryByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - roccosiffredi.com/en/dvd/
+      - roccosiffredi.com/en/movie/
+    script:
+      - python3
+      - roccosiffredifilms_scraper.py
+      - --stash
+      - groupByURL
 
 driver:
   headers:

@@ -131,3 +131,56 @@ def test_http_text_honours_no_proxy(monkeypatch):
     monkeypatch.setattr(rsf, "_urllib_text", fake_urllib)
     assert rsf.http_text(SCENE_URL) == "<html></html>"
     assert captured["proxy"] is None
+
+
+def test_old_site_scene_and_performer_parsing():
+    hit = {
+        "clip_id": 292652,
+        "title": "Rocco's Sex Experience: Italian Studs",
+        "description": "<p>Old site description.</p>",
+        "release_date": "2027-01-13",
+        "length": 1784,
+        "sitename": "roccosiffredi",
+        "availableOnSite": ["roccosiffredi"],
+        "url_title": "Roccos-Sex-Experience-Italian-Studs",
+        "studio_name": "Rocco Siffredi",
+        "actors": [{"actor_id": "116524", "name": "Ada Paradiso",
+                    "gender": "female", "url_name": "Ada-Paradiso"}],
+        "categories": [{"name": "Anal"}],
+    }
+    scene = rsf._old_parse_scene(
+        hit,
+        "https://www.roccosiffredi.com/en/video/roccosiffredi/"
+        "Roccos-Sex-Experience-Italian-Studs/292652")
+    assert scene["title"] == "Rocco's Sex Experience: Italian Studs"
+    assert scene["code"] == "292652"
+    assert scene["date"] == "2027-01-13"
+    assert scene["duration"] == 1784
+    assert scene["studio"] == {"name": "Rocco Siffredi"}
+    assert scene["performers"][0]["url"] == (
+        "https://www.roccosiffredi.com/en/pornstar/view/Ada-Paradiso/116524")
+
+    performer = rsf._old_parse_performer({
+        "actor_id": "116524",
+        "name": "Ada Paradiso",
+        "gender": "female",
+        "url_name": "Ada-Paradiso",
+        "availableOnSite": ["roccosiffredi"],
+        "attributes": {"height": "5' 5\"", "weight": "120 lbs"},
+    })
+    assert performer["name"] == "Ada Paradiso"
+    assert performer["height"] == "165"
+    assert performer["weight"] == "54"
+
+
+def test_old_site_routing_and_ids():
+    assert rsf._is_old_site(
+        "https://www.roccosiffredi.com/en/video/roccosiffredi/slug/292652")
+    assert not rsf._is_old_site(
+        "https://www.roccosiffredifilms.com/watch/292641")
+    assert rsf._old_id(
+        "https://www.roccosiffredi.com/en/photo/slug/152724",
+        rsf.OLD_GALLERY_RE) == "152724"
+    assert rsf._old_id(
+        "https://www.roccosiffredi.com/en/dvd/slug/165741",
+        rsf.OLD_GROUP_RE) == "165741"

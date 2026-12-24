@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Scrape scene, performer and series metadata from teamskeet.com.
+"""Scrape scene, performer and series metadata from the Reptyle network.
 
-TeamSkeet is a server-rendered Astro tour site:
+The TeamSkeet/Reptyle/Gamma tour sites (teamskeet.com, familystrokes.com,
+mylf.com, freeuse.com, swappz.com, badmilfs.com, ...) are server-rendered
+Astro sites with a shared template:
 
 * ``/movies/<slug>`` movie pages carry schema.org ``VideoObject`` JSON-LD
   (title, description, thumbnail, upload date, performers, tags) plus the
@@ -12,9 +14,9 @@ TeamSkeet is a server-rendered Astro tour site:
   the "Load More" button reveals.
 * ``/series/<slug>`` collection pages carry ``CollectionPage`` JSON-LD.
 
-The site redirects traffic outside its allowed regions to a ``/verify`` funnel,
-so proxy support follows the environment Stash runs in: ``TEAMSKEET_PROXY``
-(or ``--proxy``) overrides, then the standard
+The sites redirect traffic outside their allowed regions to a ``/verify``
+funnel, so proxy support follows the environment Stash runs in:
+``REPTYLE_PROXY`` (or ``--proxy``) overrides, then the standard
 ``HTTPS_PROXY``/``HTTP_PROXY``/``ALL_PROXY`` variables.
 
 Two ways to use it:
@@ -54,12 +56,28 @@ from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.titles import pick_best as _pick_best_title
 
 BASE = "https://www.teamskeet.com"
+SITE_DOMAINS = (
+    "analmom.com", "app.reptyle.com", "badmilfs.com", "bbcparadise.com",
+    "bffs.com", "blackvalleygirls.com", "dadcrush.com", "daughterswap.com",
+    "dyked.com", "exxxtrasmall.com", "familystrokes.com", "fostertapes.com",
+    "freakyfembots.com", "freeuse.com", "freeusefantasy.com",
+    "freeusemilf.com", "gingerpatch.com", "hijabhookup.com",
+    "hijabmylfs.com", "innocenthigh.com", "latinateam.com", "littleasians.com",
+    "lusthd.com", "momswap.com", "mormongirlz.com", "mybabysittersclub.com",
+    "mylf.com", "mylfdom.com", "notmygrandpa.com", "pervdoctor.com",
+    "pervmom.com", "pervnana.com", "pervprincipal.com", "pervtherapy.com",
+    "pervz.com", "povlife.com", "shoplyfter.com", "shoplyftermylf.com",
+    "sislovesme.com", "sisswap.com", "stayhomepov.com", "stepsiblings.com",
+    "swappz.com", "teamskeet.com", "teencurves.com", "teenpies.com",
+    "teensloveanal.com", "teensloveblackcocks.com", "thickumz.com",
+    "tinysis.com", "usepov.com",
+)
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 )
 PROXY_ENV_VARS = (
-    "TEAMSKEET_PROXY",
+    "REPTYLE_PROXY",
     "HTTPS_PROXY",
     "https_proxy",
     "HTTP_PROXY",
@@ -73,7 +91,7 @@ SCENE_PATH_RE = re.compile(r"/movies/(?P<slug>[^/?#]+)", re.I)
 MODEL_PATH_RE = re.compile(r"/models/(?P<slug>[^/?#]+)", re.I)
 SERIES_PATH_RE = re.compile(r"/series/(?P<slug>[^/?#]+)", re.I)
 SITEMAP_MODEL_RE = re.compile(
-    r"<loc>\s*https?://(?:www\.)?teamskeet\.com/models/([^/<\s]+)\s*</loc>",
+    r"<loc>\s*https?://(?:www\.)?[^/<\s]+/models/([^/<\s]+)\s*</loc>",
     re.I,
 )
 EXTENSION_RE = re.compile(
@@ -82,10 +100,69 @@ TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
 EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
 SITE_NOISE_RE = re.compile(
-    r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\bteam\s*skeet\b"
-    r"\s*(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*",
+    r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\b(?:team\s*skeet|team\s*skeet\s*com|"
+    r"family\s*strokes|familystrokes|mylf|freeuse|swappz|bad\s*milfs|"
+    r"daughterswap|dad\s*crush)\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+    r"\s*[\)\]\}]*\s*",
     re.I,
 )
+STUDIO_MAP = {
+    "BFFS": "BFFs",
+    "BadMilfs": "Bad MILFs",
+    "DadCrush": "Dad Crush",
+    "Extras": "TeamSkeet Extras",
+    "GingerPatch": "Ginger Patch",
+    "Hussie Pass": "Hussie Pass (Reptyle)",
+    "StayHomePOV": "Stay Home POV",
+    "StepSiblings": "Step Siblings",
+    "TeenJoi": "Teen JOI",
+    "TeamSkeet X BritStudioxxx": "TeamSkeet X BritStudio.XXX",
+    "TeamSkeet X EvilAngel": "TeamSkeet X Evil Angel",
+    "TeamSkeet X Joy Bear": "TeamSkeet X JoyBear",
+    "TeamSkeet X Molly RedWolf": "TeamSkeet X MollyRedWolf",
+    "TeamSkeet X OZ Fellatio Queens": "TeamSkeet X Aussie Fellatio Queens",
+    "TeamSkeet X SpankMonster": "TeamSkeet X Spank Monster",
+    "Family Strokes": "Family Strokes: The Series",
+    "Not My Grandpa": "Not My Grandpa!",
+    "FreeUse Milf": "Freeuse MILF",
+    "FreeUse Singles": "Freeuse Singles",
+    "UsePOV": "Use POV",
+    "AnalMom": "Anal Mom",
+    "BBCParadise": "BBC Paradise",
+    "FullOfJoi": "Full Of JOI",
+    "GotMylf": "Got MYLF",
+    "LoneMilf": "Lone MILF",
+    "MYLF Of The Month": "MYLF of the Month",
+    "MilfBody": "MILF Body",
+    "MomDrips": "Mom Drips",
+    "MomShoot": "Mom Shoot",
+    "MylfBlows": "MYLF Blows",
+    "MylfBoss": "MYLF Boss",
+    "MylfSelects": "MYLF Selects",
+    "StayHomeMilf": "Stay Home MILF",
+}
+DEFAULT_TAGS = {
+    "TeamSkeet Classics": ["Re-release"],
+    "TeamSkeet Selects": ["Compilation"],
+    "Mylf Classics": ["Re-release"],
+    "Mylf Selects": ["Compilation"],
+    "SayUncle Classics": ["Re-release"],
+}
+TAGS_MAP = {
+    "Pumps": "Woman's Heels",
+    "Boy / Girl": "Twosome (Straight)",
+    "Girl / Girl": "Twosome (Lesbian)",
+    "Boy / Boy": "Twosome (Gay)",
+    "Boy / Girl / Girl": "Threesome (BGG)",
+    "Boy / Boy / Girl": "Threesome (BBG)",
+    "Girl / Girl / Girl": "Threesome (Lesbian)",
+    "Boy / Boy / Boy": "Threesome (Gay)",
+    "Boy / Girl / Boy / Girl": "Foursome (BBGG)",
+    "Boy / Girl / Girl / Girl": "Foursome (BGGG)",
+    "Girl / Boy / Boy / Boy": "Foursome (BBBG)",
+    "2 Girl Bj": "Double Blowjob (2 Mouths)",
+    "Veiny": "Veiny Dick",
+}
 JSON_LD_RE = re.compile(
     r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.S | re.I,
@@ -205,7 +282,7 @@ _MONTHS = {
     "nov": 11, "december": 12, "dec": 12,
 }
 
-_sitemap_model_slugs: Optional[List[str]] = None
+_sitemap_model_caches: Dict[str, List[str]] = {}
 _proxy_override: Optional[str] = None
 
 
@@ -269,8 +346,8 @@ def _is_verify_url(url: str) -> bool:
 
 def _verify_error(url: str) -> ScraperError:
     return ScraperError(
-        "TeamSkeet redirected %s to its region/age verification funnel; "
-        "configure TEAMSKEET_PROXY or HTTPS_PROXY for the site" % url,
+        "Reptyle site redirected %s to its region/age verification funnel; "
+        "configure REPTYLE_PROXY or HTTPS_PROXY for the site" % url,
         status=403,
     )
 
@@ -293,7 +370,7 @@ def _curl_text(url: str, proxy: str, referer: Optional[str] = None) -> str:
     except FileNotFoundError as exc:  # pragma: no cover
         raise ScraperError(
             "curl is required when a proxy is configured; install curl or "
-            "unset TEAMSKEET_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+            "unset REPTYLE_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
         ) from exc
     if proc.returncode != 0:
         detail = proc.stderr.decode("utf-8", "replace").strip() or (
@@ -339,7 +416,7 @@ def _urllib_text(url: str, proxy: Optional[str],
             f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
-            f"Request failed for {url}: {exc.reason}. Set TEAMSKEET_PROXY, "
+            f"Request failed for {url}: {exc.reason}. Set REPTYLE_PROXY, "
             "HTTPS_PROXY or HTTP_PROXY if the site is blocked."
         ) from exc
     return body.decode(charset, "replace")
@@ -608,16 +685,55 @@ def is_group_url(value: Any) -> bool:
     return bool(SERIES_PATH_RE.search(str(value or "")))
 
 
+def _base_for(value: Any, default: str = BASE) -> str:
+    text = str(value or "").strip()
+    if text.startswith(("http://", "https://")):
+        parts = urllib.parse.urlsplit(text)
+        if parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    return default
+
+
+def _url_on_same_host(value: Any, kind: str, slug: str,
+                      default: str = BASE) -> str:
+    text = str(value or "").strip()
+    if text.startswith(("http://", "https://")):
+        parts = urllib.parse.urlsplit(text)
+        if parts.netloc:
+            return urllib.parse.urlunsplit(
+                (parts.scheme, parts.netloc, f"/{kind}/{slug}", "", ""))
+    return f"{default}/{kind}/{slug}"
+
+
 def scene_url_from(value: Any) -> str:
-    return f"{BASE}/movies/{scene_slug_from(value)}"
+    return _url_on_same_host(
+        value, "movies", scene_slug_from(value), BASE)
 
 
 def performer_url_from(value: Any) -> str:
-    return f"{BASE}/models/{model_slug_from(value)}"
+    return _url_on_same_host(
+        value, "models", model_slug_from(value), BASE)
 
 
 def series_url_from(value: Any) -> str:
-    return f"{BASE}/series/{series_slug_from(value)}"
+    return _url_on_same_host(
+        value, "series", series_slug_from(value), BASE)
+
+
+def _site_display_name(url: str) -> str:
+    host = (urllib.parse.urlsplit(str(url or "")).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return {
+        "teamskeet.com": "TeamSkeet",
+        "familystrokes.com": "Family Strokes",
+        "mylf.com": "MYLF",
+        "mylfdom.com": "MYLF",
+        "freeuse.com": "Freeuse",
+        "swappz.com": "Swappz",
+        "pervz.com": "Pervz",
+        "app.reptyle.com": "Reptyle",
+    }.get(host, host.split(".")[0].replace("-", " ").title())
 
 
 # ---------------------------------------------------------------------------
@@ -688,16 +804,17 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
     for genre in video.get("genre") or []:
         name = _clean_text(genre)
         if name and name.casefold() != "null":
-            tags.append(name)
+            tags.append(TAGS_MAP.get(name, name))
     if not tags:
         for match in re.finditer(
                 r'<li\b[^>]*class=["\'][^"\']*\btag\b[^"\']*["\'][^>]*>(.*?)</li>',
                 markup, re.S | re.I):
             name = _clean_text(match.group(1))
             if name and name.casefold() != "null":
-                tags.append(name)
+                tags.append(TAGS_MAP.get(name, name))
 
     studio: Optional[Dict[str, Any]] = None
+    studio_name = ""
     for anchor in ANCHOR_RE.finditer(markup):
         attrs = anchor.group(1)
         classes = (_attr(attrs, "class") or "").split()
@@ -706,13 +823,17 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
         studio_name = _clean_text(anchor.group(2))
         href = _attr(attrs, "href")
         if studio_name:
+            studio_name = STUDIO_MAP.get(studio_name, studio_name)
             studio = {"name": studio_name}
             studio_url = _absolute(href, url)
             if studio_url:
                 studio["url"] = studio_url
             break
     if studio is None:
-        studio = {"name": "TeamSkeet"}
+        studio = {"name": _site_display_name(url)}
+        studio_name = studio["name"]
+    for extra in DEFAULT_TAGS.get(studio_name, []):
+        tags.append(extra)
 
     canonical = _match(
         markup,
@@ -745,7 +866,8 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
     return _without_empty(fragment)
 
 
-def parse_scene_list(markup: str) -> List[Dict[str, Any]]:
+def parse_scene_list(markup: str,
+                     base_url: str = BASE + "/") -> List[Dict[str, Any]]:
     scenes: List[Dict[str, Any]] = []
     seen = set()
     for anchor in ANCHOR_RE.finditer(markup):
@@ -756,7 +878,7 @@ def parse_scene_list(markup: str) -> List[Dict[str, Any]]:
         href = _attr(attrs, "href")
         if not href or "/movies/" not in href:
             continue
-        url = _absolute(href)
+        url = _absolute(href, base_url)
         if not url or url in seen:
             continue
         body = anchor.group(2)
@@ -776,6 +898,8 @@ def parse_scene_list(markup: str) -> List[Dict[str, Any]]:
             body,
             r'<span\b[^>]*class=["\'][^"\']*vcard-series[^"\']*["\'][^>]*>'
             r'(.*?)</span>')
+        series_name = _clean_text(series)
+        series_name = STUDIO_MAP.get(series_name, series_name)
         names = _match(
             body,
             r'<span\b[^>]*class=["\'][^"\']*vcard-views[^"\']*["\'][^>]*>'
@@ -787,8 +911,8 @@ def parse_scene_list(markup: str) -> List[Dict[str, Any]]:
         scene: Dict[str, Any] = {
             "title": title,
             "url": url,
-            "image": _absolute(image),
-            "studio": {"name": _clean_text(series)} if series else None,
+            "image": _absolute(image, base_url),
+            "studio": {"name": series_name} if series_name else None,
             "performers": performers,
         }
         seen.add(url)
@@ -796,12 +920,14 @@ def parse_scene_list(markup: str) -> List[Dict[str, Any]]:
     return scenes
 
 
-def search_scenes(title: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+def search_scenes(title: str, limit: Optional[int] = None,
+                  base: str = BASE) -> List[Dict[str, Any]]:
     if not title or not title.strip():
         return []
     query = urllib.parse.urlencode({"filter": title.strip()})
     try:
-        scenes = parse_scene_list(http_text(f"{BASE}/search?{query}"))
+        scenes = parse_scene_list(
+            http_text(f"{base}/search?{query}"), f"{base}/")
     except ScraperError as exc:
         if exc.status in (404, 429, 503):
             return []
@@ -821,11 +947,12 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     return fragment
 
 
-def scene_for_title(title: str, limit: int = 20) -> Optional[Dict[str, Any]]:
+def scene_for_title(title: str, limit: int = 20,
+                    base: str = BASE) -> Optional[Dict[str, Any]]:
     cleaned = clean_title(title)
     if not cleaned:
         return None
-    scenes = search_scenes(cleaned, limit=limit)
+    scenes = search_scenes(cleaned, limit=limit, base=base)
     best = _pick_best_title(scenes, cleaned, keys=("title",))
     if not best:
         return None
@@ -1022,20 +1149,20 @@ def fetch_performer(value: Any) -> Dict[str, Any]:
     return _fetch_performer_profile(value, embed=True)
 
 
-def _model_slugs_from_sitemap() -> List[str]:
-    global _sitemap_model_slugs  # noqa: PLW0603
-    if _sitemap_model_slugs is not None:
-        return _sitemap_model_slugs
+def _model_slugs_from_sitemap(base: str = BASE) -> List[str]:
+    if base in _sitemap_model_caches:
+        return _sitemap_model_caches[base]
     try:
-        markup = http_text(f"{BASE}/sitemap.xml")
+        markup = http_text(f"{base}/sitemap.xml")
     except ScraperError:
-        _sitemap_model_slugs = []
+        _sitemap_model_caches[base] = []
         return []
-    _sitemap_model_slugs = _dedupe(SITEMAP_MODEL_RE.findall(markup))
-    return _sitemap_model_slugs
+    _sitemap_model_caches[base] = _dedupe(SITEMAP_MODEL_RE.findall(markup))
+    return _sitemap_model_caches[base]
 
 
-def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+def search_performers(name: str, limit: int = 20,
+                      base: str = BASE) -> List[Dict[str, Any]]:
     cleaned = _clean_text(name)
     if not cleaned:
         return []
@@ -1047,7 +1174,8 @@ def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
     direct_slug = model_slug_from(cleaned)
     if direct_slug:
         try:
-            fragment = _fetch_performer_profile(direct_slug, embed=False)
+            fragment = _fetch_performer_profile(
+                f"{base}/models/{direct_slug}", embed=False)
         except ScraperError as exc:
             if exc.status not in (404, 410):
                 raise
@@ -1058,7 +1186,7 @@ def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
 
     candidates: List[str] = []
     compact = wanted.replace("-", "")
-    for slug in _model_slugs_from_sitemap():
+    for slug in _model_slugs_from_sitemap(base):
         if slug == direct_slug:
             continue
         if _slugify(slug) == wanted or slug.replace("-", "") == compact:
@@ -1068,7 +1196,8 @@ def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
 
     for slug in candidates:
         try:
-            fragment = _fetch_performer_profile(slug, embed=False)
+            fragment = _fetch_performer_profile(
+                f"{base}/models/{slug}", embed=False)
         except ScraperError as exc:
             if exc.status in (404, 410):
                 continue
@@ -1080,8 +1209,8 @@ def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
     return results[:limit]
 
 
-def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
-    results = search_performers(name, limit=1)
+def performer_for_name(name: str, base: str = BASE) -> Optional[Dict[str, Any]]:
+    results = search_performers(name, limit=1, base=base)
     return results[0] if results else None
 
 
@@ -1115,7 +1244,7 @@ def parse_group(markup: str, url: str) -> Dict[str, Any]:
         "synopsis": synopsis,
         "url": _absolute(canonical, url) if canonical else series_url_from(url),
         "front_image": _absolute(image, url),
-        "studio": {"name": "TeamSkeet"},
+        "studio": {"name": _site_display_name(url)},
     }
     return _without_empty(fragment)
 
@@ -1138,15 +1267,17 @@ def fetch_group(value: Any) -> Dict[str, Any]:
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
+    url = payload.get("url")
+    base = _base_for(url)
+
     if action == "sceneByURL":
-        return fetch_scene(payload.get("url", ""))
+        return fetch_scene(url or "")
 
     if action == "sceneByName":
         name = clean_title(str(payload.get("name") or payload.get("title") or ""))
-        return search_scenes(name, limit=20)
+        return search_scenes(name, limit=20, base=base)
 
     if action in ("sceneByFragment", "sceneByQueryFragment"):
-        url = payload.get("url")
         if url and is_scene_url(url):
             return fetch_scene(url)
         title = payload.get("title") or ""
@@ -1154,24 +1285,24 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
             files = payload.get("files")
             if isinstance(files, list) and files and isinstance(files[0], dict):
                 title = os.path.basename(str(files[0].get("path") or ""))
-        return scene_for_title(str(title)) or {}
+        return scene_for_title(str(title), base=base) or {}
 
     if action == "performerByURL":
-        return fetch_performer(payload.get("url", ""))
+        return fetch_performer(url or "")
 
     if action == "performerByName":
         return search_performers(
-            str(payload.get("name") or payload.get("title") or ""), limit=20)
+            str(payload.get("name") or payload.get("title") or ""),
+            limit=20, base=base)
 
     if action == "performerByFragment":
-        url = payload.get("url")
         if url and is_performer_url(url):
             return fetch_performer(url)
         return performer_for_name(
-            str(payload.get("name") or "")) or {}
+            str(payload.get("name") or ""), base=base) or {}
 
     if action == "groupByURL":
-        return fetch_group(payload.get("url", ""))
+        return fetch_group(url or "")
 
     raise ScraperError(f"Unsupported Stash action: {action}")
 
@@ -1221,7 +1352,7 @@ def _cmd_group(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Scrape teamskeet.com metadata (Stash-compatible fragments)."
+            "Scrape Reptyle network metadata (Stash-compatible fragments)."
         ))
     parser.add_argument("--proxy", help="Proxy URL (overrides environment)")
     parser.add_argument(

@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import teamskeet_scraper as ts  # noqa: E402
+import reptyle_scraper as ts  # noqa: E402
 
 SCENE_URL = "https://www.teamskeet.com/movies/test-scene"
 PERFORMER_URL = "https://www.teamskeet.com/models/riley-reid"
@@ -232,7 +232,7 @@ def test_search_performers_sitemap_fallback(monkeypatch):
         raise AssertionError(url)
 
     monkeypatch.setattr(ts, "http_text", fake_http)
-    monkeypatch.setattr(ts, "_sitemap_model_slugs", None)
+    monkeypatch.setattr(ts, "_sitemap_model_caches", {})
     results = ts.search_performers("Riley Reid")
     assert results[0]["name"] == "Riley Reid"
     assert requested[0] == PERFORMER_URL
@@ -274,6 +274,25 @@ def test_stash_result_renames_urls_and_normalises_tags():
     assert result["performers"][0]["urls"] == [PERFORMER_URL]
     assert result["tags"] == [{"name": "Big Ass"}, {"name": "Blowjob"}]
 
+
+
+def test_parse_scene_other_network_domain():
+    html = SCENE_HTML.replace(
+        "https://www.teamskeet.com", "https://www.mylf.com")
+    scene = ts.parse_scene(html, "https://www.mylf.com/movies/test-scene")
+    assert scene["url"] == "https://www.mylf.com/movies/test-scene"
+    assert scene["studio"]["url"] == "https://www.mylf.com/series/exxxtrasmall"
+
+
+def test_url_helpers_preserve_host():
+    url = "https://www.mylf.com/movies/doctor"
+    assert ts.scene_url_from(url) == url
+    assert ts.performer_url_from(
+        "https://www.badmilfs.com/models/some-model"
+    ) == "https://www.badmilfs.com/models/some-model"
+    assert ts.series_url_from(
+        "https://www.freeuse.com/series/some-series"
+    ) == "https://www.freeuse.com/series/some-series"
 
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")

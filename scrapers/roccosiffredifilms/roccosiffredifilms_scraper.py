@@ -835,12 +835,434 @@ def performer_for_name(name: str) -> Optional[Dict[str, Any]]:
 
 
 # ---------------------------------------------------------------------------
+# Legacy roccosiffredi.com (Gamma/Algolia) support
+# ---------------------------------------------------------------------------
+
+OLD_BASE = "https://www.roccosiffredi.com"
+OLD_IMAGE_CDN = "https://images03-fame.gammacdn.com"
+OLD_TRANSFORM_CDN = "https://transform.gammacdn.com"
+OLD_ENV_RE = re.compile(r"window\.env\s*=\s*(\{.*?\});", re.S)
+OLD_SCENE_RE = re.compile(
+    r"/(?:[a-z]{2}/)?video/(?:[^/?#]+/)*?(?P<id>\d+)(?:[/?#]|$)", re.I)
+OLD_GALLERY_RE = re.compile(
+    r"/(?:[a-z]{2}/)?photo/(?:[^/?#]+/)*?(?P<id>\d+)(?:[/?#]|$)", re.I)
+OLD_PERFORMER_RE = re.compile(
+    r"/(?:[a-z]{2}/)?pornstar/(?:view/)?(?:[^/?#]+/)*(?P<id>\d+)(?:[/?#]|$)",
+    re.I)
+OLD_GROUP_RE = re.compile(
+    r"/(?:[a-z]{2}/)?(?:dvd|movie)/(?:[^/?#]+/)*?(?P<id>\d+)(?:[/?#]|$)", re.I)
+_old_auth_cache: Optional[Dict[str, str]] = None
+
+
+def _is_old_site(value: Any) -> bool:
+    text = str(value or "")
+    return "roccosiffredi.com" in text or "/en/video/" in text or "/en/dvd/" in text
+
+
+def _old_auth() -> Dict[str, str]:
+    global _old_auth_cache  # noqa: PLW0603
+    if _old_auth_cache is None:
+        markup = http_text(f"{OLD_BASE}/en/videos/")
+        match = OLD_ENV_RE.search(markup)
+        if match:
+            try:
+                env = json.loads(match.group(1))
+            except ValueError:
+                env = {}
+            algolia = ((env.get("api") or {}).get("algolia") or {})
+            if algolia.get("applicationID") and algolia.get("apiKey"):
+                _old_auth_cache = {
+                    "app_id": str(algolia["applicationID"]),
+                    "api_key": str(algolia["apiKey"]),
+                }
+        if _old_auth_cache is None:
+            raise ScraperError("Could not find Algolia credentials on old Rocco Siffredi site")
+    return _old_auth_cache
+
+
+def _old_search(index: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    auth = _old_auth()
+    url = (
+        f"https://{auth['app_id']}-dsn.algolia.net/1/indexes/"
+        f"{urllib.parse.quote(index, safe='')}/query"
+    )
+    headers = {
+        "Content-Type": "application/json",
+        "X-Algolia-Application-Id": auth["app_id"],
+        "X-Algolia-API-Key": auth["api_key"],
+        "Referer": f"{OLD_BASE}/",
+        "Origin": OLD_BASE,
+        "User-Agent": USER_AGENT,
+    }
+    body = json.dumps(payload)
+    raw = http_post_text(url, body, headers)
+    try:
+        data = json.loads(raw)
+    except ValueError as exc:
+        raise ScraperError(f"Invalid Algolia JSON: {exc}") from exc
+    return data if isinstance(data, dict) else {}
+
+
+def _old_scene_url(hit: Dict[str, Any]) -> str:
+    sitename = hit.get("sitename") or "roccosiffredi"
+    title = hit.get("url_title") or ""
+    clip_id = hit.get("clip_id") or hit.get("objectID") or ""
+    if title:
+        return f"{OLD_BASE}/en/video/{sitename}/{title}/{clip_id}"
+    return f"{OLD_BASE}/en/video/{sitename}/{clip_id}"
+
+
+def _old_performer_url(hit: Dict[str, Any]) -> str:
+    return (
+        f"{OLD_BASE}/en/pornstar/view/{hit.get('url_name') or ''}/"
+        f"{hit.get('actor_id') or ''}"
+    )
+
+
+def _old_scene_image(hit: Dict[str, Any]) -> Optional[str]:
+    pictures = hit.get("pictures")
+    if not isinstance(pictures, dict):
+        return None
+    best = None
+    for group in ("nsfw", "sfw"):
+        top = ((pictures.get(group) or {}).get("top") or {})
+        if isinstance(top, dict):
+            for value in top.values():
+                if value:
+                    best = str(value)
+    if not best:
+        for key in ("1920x1080", "1280x720", "960x544", "485x270", "307x224"):
+            if pictures.get(key):
+                best = str(pictures[key])
+                break
+    if not best:
+        return None
+    return f"{OLD_IMAGE_CDN}/movies{best}" if best.startswith("/") else best
+
+
+def _old_performer_image(hit: Dict[str, Any]) -> Optional[str]:
+    pictures = hit.get("pictures")
+    if not isinstance(pictures, dict) or not pictures:
+        return None
+    value = list(pictures.values())[-1]
+    if not value:
+        return None
+    return f"{OLD_IMAGE_CDN}/actors{value}" if str(value).startswith("/") else str(value)
+
+
+def _old_height_to_cm(value: Any) -> Optional[int]:
+    text = str(value or "").strip()
+    match = re.match(r"(\d+)\s*['\u2032]\s*(\d+)", text)
+    if match:
+        return round((int(match.group(1)) * 12 + int(match.group(2))) * 2.54)
+    match = re.match(r"(\d+)\s*cm", text, re.I)
+    return int(match.group(1)) if match else None
+
+
+def _old_weight_to_kg(value: Any) -> Optional[int]:
+    text = str(value or "").strip()
+    match = re.match(r"(\d+(?:\.\d+)?)\s*lbs?", text, re.I)
+    if match:
+        return round(float(match.group(1)) * 0.45359237)
+    match = re.match(r"(\d+(?:\.\d+)?)\s*kg", text, re.I)
+    return round(float(match.group(1))) if match else None
+
+
+def _old_studio(hit: Dict[str, Any]) -> Optional[Dict[str, str]]:
+    name = _clean_text(
+        hit.get("studio_name") or (hit.get("mainChannel") or {}).get("name")
+        or hit.get("sitename_pretty"))
+    return {"name": name} if name else None
+
+
+def _old_parse_scene(hit: Dict[str, Any], source_url: Optional[str] = None) -> Dict[str, Any]:
+    clip_id = str(hit.get("clip_id") or "").strip()
+    title = _clean_text(hit.get("title"))
+    if not clip_id or not title:
+        raise ScraperError("Old Rocco Siffredi scene has no id or title")
+    details = _clean_text(hit.get("description")) or None
+    performers = []
+    for actor in hit.get("actors") or []:
+        if isinstance(actor, dict) and _clean_text(actor.get("name")):
+            ref = {"name": _clean_text(actor.get("name"))}
+            if actor.get("url_name") and actor.get("actor_id"):
+                ref["url"] = _old_performer_url(actor)
+            performers.append(ref)
+    tags = []
+    for item in hit.get("categories") or []:
+        if isinstance(item, dict):
+            tags.append(item.get("name") or "")
+        elif item:
+            tags.append(str(item))
+    tags.extend(str(value) for value in hit.get("content_tags") or [])
+    tag_names = _dedupe(tags)
+    duration = hit.get("length")
+    if not isinstance(duration, int):
+        duration = _parse_duration(hit.get("clip_length"))
+    return {
+        key: value for key, value in {
+            "title": title,
+            "code": clip_id,
+            "url": source_url or _old_scene_url(hit),
+            "date": hit.get("release_date"),
+            "image": _old_scene_image(hit),
+            "details": details,
+            "duration": duration if duration and duration >= 10 else None,
+            "studio": _old_studio(hit),
+            "performers": performers,
+            "tags": _normalise_tag_list([{"name": n} for n in tag_names]),
+        }.items() if value not in (None, "", [], {})
+    }
+
+
+def _old_parse_performer(hit: Dict[str, Any], source_url: Optional[str] = None) -> Dict[str, Any]:
+    name = _clean_text(hit.get("name"))
+    if not name:
+        raise ScraperError("Old Rocco Siffredi performer has no name")
+    attrs = hit.get("attributes") or {}
+    height = _old_height_to_cm(attrs.get("height"))
+    weight = _old_weight_to_kg(attrs.get("weight"))
+    return {
+        key: value for key, value in {
+            "name": name,
+            "url": source_url or (
+                _old_performer_url(hit)
+                if hit.get("url_name") and hit.get("actor_id") else None),
+            "image": _old_performer_image(hit),
+            "details": _clean_text(hit.get("description")) or None,
+            "gender": str(hit.get("gender") or "").upper() or None,
+            "aliases": _clean_text(attrs.get("alternate_names")) or None,
+            "eye_color": _clean_text(attrs.get("eye_color")) or None,
+            "hair_color": _clean_text(attrs.get("hair_color")) or None,
+            "ethnicity": _clean_text(attrs.get("ethnicity")) or None,
+            "height": str(height) if height else None,
+            "weight": str(weight) if weight else None,
+            "country": _clean_text(attrs.get("home")) or None,
+        }.items() if value not in (None, "", [], {})
+    }
+
+
+def _old_parse_gallery(hit: Dict[str, Any], source_url: Optional[str] = None) -> Dict[str, Any]:
+    title = _clean_text(hit.get("photoset_name") or hit.get("title"))
+    if not title:
+        raise ScraperError("Old Rocco Siffredi gallery has no title")
+    set_id = hit.get("set_id") or hit.get("photoset_id")
+    url = source_url or (
+        f"{OLD_BASE}/en/photo/{hit.get('url_title') or ''}/{set_id or ''}")
+    picture = hit.get("picture")
+    image = None
+    if picture:
+        image = (str(picture) if str(picture).startswith("http")
+                 else f"{OLD_TRANSFORM_CDN}/photo_set{picture}")
+    gallery: Dict[str, Any] = {
+        "title": title,
+        "url": url,
+        "date": hit.get("date_online") or hit.get("release_date"),
+        "image": image,
+    }
+    if set_id:
+        gallery["code"] = str(set_id)
+    if details := _clean_text(hit.get("description")):
+        gallery["details"] = details
+    if studio := _old_studio(hit):
+        gallery["studio"] = studio
+    performers = []
+    for actor in hit.get("actors") or []:
+        if isinstance(actor, dict) and _clean_text(actor.get("name")):
+            ref = {"name": _clean_text(actor.get("name"))}
+            if actor.get("url_name") and actor.get("actor_id"):
+                ref["url"] = _old_performer_url(actor)
+            performers.append(ref)
+    if performers:
+        gallery["performers"] = performers
+    tags = []
+    for item in hit.get("categories") or []:
+        if isinstance(item, dict):
+            tags.append(item.get("name") or "")
+        elif item:
+            tags.append(str(item))
+    if tag_names := _dedupe(tags):
+        gallery["tags"] = _normalise_tag_list(
+            [{"name": name} for name in tag_names])
+    directors = [item.get("name") for item in hit.get("directors") or []
+                 if isinstance(item, dict) and item.get("name")]
+    if directors:
+        gallery["photographer"] = ", ".join(directors)
+    return {k: v for k, v in gallery.items() if v not in (None, "", [], {})}
+
+
+def _old_parse_group(hit: Dict[str, Any], source_url: Optional[str] = None) -> Dict[str, Any]:
+    title = _clean_text(hit.get("title"))
+    if not title:
+        raise ScraperError("Old Rocco Siffredi group has no title")
+    movie_id = str(hit.get("movie_id") or "")
+    dates = []
+    try:
+        scenes = _old_search("all_scenes", {
+            "query": "", "filters": f"movie_id:{movie_id}", "hitsPerPage": 100,
+            "attributesToHighlight": [], "attributesToRetrieve": ["release_date"],
+        })
+        dates = [str(h.get("release_date")) for h in scenes.get("hits") or []
+                 if isinstance(h, dict) and h.get("release_date")]
+    except ScraperError:
+        pass
+    group: Dict[str, Any] = {
+        "name": title,
+        "url": source_url or (
+            f"{OLD_BASE}/en/dvd/{hit.get('url_title') or ''}/{movie_id}"),
+        "date": max(dates) if dates else hit.get("date_created"),
+    }
+    if details := _clean_text(hit.get("description")):
+        group["synopsis"] = details
+    if studio := _old_studio(hit):
+        group["studio"] = studio
+    if isinstance(hit.get("length"), int) and hit["length"] > 0:
+        group["duration"] = str(hit["length"])
+    directors = [item.get("name") for item in hit.get("directors") or []
+                 if isinstance(item, dict) and item.get("name")]
+    if directors:
+        group["director"] = ", ".join(directors)
+    if cover := hit.get("cover_path"):
+        group["front_image"] = (
+            f"{OLD_TRANSFORM_CDN}/movies{cover}_front_400x625.jpg"
+            "?width=450&height=636")
+        group["back_image"] = (
+            f"{OLD_TRANSFORM_CDN}/movies{cover}_back_400x625.jpg"
+            "?width=450&height=636")
+    return {k: v for k, v in group.items() if v not in (None, "", [], {})}
+
+
+def _old_id(value: Any, pattern: re.Pattern) -> str:
+    text = str(value or "").strip()
+    if re.fullmatch(r"\d+", text):
+        return text
+    match = pattern.search(text)
+    if match:
+        return match.group("id")
+    raise ScraperError(f"Could not find an old Rocco Siffredi id in {value!r}")
+
+
+def fetch_old_scene(value: Any) -> Dict[str, Any]:
+    clip_id = _old_id(value, OLD_SCENE_RE)
+    data = _old_search("all_scenes", {
+        "query": "", "filters": f"clip_id:{clip_id}", "hitsPerPage": 1,
+        "attributesToHighlight": [],
+    })
+    hits = [h for h in data.get("hits") or [] if isinstance(h, dict)]
+    if not hits:
+        raise ScraperError(f"Old Rocco Siffredi scene {clip_id} was not found")
+    source = str(value).strip() if str(value or "").startswith("http") else None
+    return _old_parse_scene(hits[0], source)
+
+
+def search_old_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
+    cleaned = clean_title(title)
+    if not cleaned:
+        return []
+    data = _old_search("all_scenes", {
+        "query": cleaned, "hitsPerPage": max(1, min(limit * 3, 100)),
+        "attributesToHighlight": [],
+    })
+    results = []
+    for hit in data.get("hits") or []:
+        if not isinstance(hit, dict):
+            continue
+        if "roccosiffredi" not in (hit.get("availableOnSite") or [hit.get("sitename")]):
+            continue
+        results.append(_old_parse_scene(hit))
+        if len(results) >= limit:
+            break
+    return results
+
+
+def fetch_old_gallery(value: Any) -> Dict[str, Any]:
+    text = str(value or "").strip()
+    if "/video/" in text:
+        clip_id = _old_id(text, OLD_SCENE_RE)
+        data = _old_search("all_scenes", {
+            "query": "", "filters": f"clip_id:{clip_id}", "hitsPerPage": 1,
+            "attributesToHighlight": [],
+        })
+        hits = data.get("hits") or []
+        if not hits:
+            raise ScraperError(f"Old Rocco Siffredi scene {clip_id} was not found")
+        scene = hits[0]
+        set_id = scene.get("photoset_id")
+        if set_id:
+            hit = _old_gallery_by_set(str(set_id))
+            if hit:
+                return _old_parse_gallery(hit, text if text.startswith("http") else None)
+        return _old_parse_gallery(scene, text if text.startswith("http") else None)
+    set_id = _old_id(text, OLD_GALLERY_RE)
+    hit = _old_gallery_by_set(set_id)
+    if not hit:
+        raise ScraperError(f"Old Rocco Siffredi gallery {set_id} was not found")
+    return _old_parse_gallery(hit, text if text.startswith("http") else None)
+
+
+def _old_gallery_by_set(set_id: str) -> Optional[Dict[str, Any]]:
+    data = _old_search("all_photosets", {
+        "query": "", "filters": f"set_id:{set_id}", "hitsPerPage": 1,
+        "attributesToHighlight": [],
+    })
+    hits = [h for h in data.get("hits") or [] if isinstance(h, dict)]
+    return hits[0] if hits else None
+
+
+def fetch_old_group(value: Any) -> Dict[str, Any]:
+    movie_id = _old_id(value, OLD_GROUP_RE)
+    data = _old_search("all_movies", {
+        "query": "", "filters": f"movie_id:{movie_id}", "hitsPerPage": 1,
+        "attributesToHighlight": [],
+    })
+    hits = [h for h in data.get("hits") or [] if isinstance(h, dict)]
+    if not hits:
+        raise ScraperError(f"Old Rocco Siffredi group {movie_id} was not found")
+    source = str(value).strip() if str(value or "").startswith("http") else None
+    return _old_parse_group(hits[0], source)
+
+
+def fetch_old_performer(value: Any) -> Dict[str, Any]:
+    actor_id = _old_id(value, OLD_PERFORMER_RE)
+    data = _old_search("all_actors_latest_desc", {
+        "query": "", "filters": f"actor_id:{actor_id}", "hitsPerPage": 1,
+        "attributesToHighlight": [],
+    })
+    hits = [h for h in data.get("hits") or [] if isinstance(h, dict)]
+    if not hits:
+        raise ScraperError(f"Old Rocco Siffredi performer {actor_id} was not found")
+    source = str(value).strip() if str(value or "").startswith("http") else None
+    return _old_parse_performer(hits[0], source)
+
+
+def search_old_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
+    cleaned = _clean_text(name)
+    if not cleaned:
+        return []
+    data = _old_search("all_actors_latest_desc", {
+        "query": cleaned, "hitsPerPage": max(1, min(limit * 3, 100)),
+        "attributesToHighlight": [],
+    })
+    results = []
+    for hit in data.get("hits") or []:
+        if not isinstance(hit, dict):
+            continue
+        results.append(_old_parse_performer(hit))
+        if len(results) >= limit:
+            break
+    return results
+
+
+# ---------------------------------------------------------------------------
 # Stash script scraper entry point
 # ---------------------------------------------------------------------------
 
 
 def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = str(payload.get("url") or "").strip()
+    if url and _is_old_site(url):
+        if OLD_SCENE_RE.search(url):
+            return fetch_old_scene(url)
     if url and SCENE_PATH_RE.search(url):
         return fetch_scene(url)
 
@@ -851,32 +1273,94 @@ def _scene_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
             title = os.path.basename(str(files[0].get("path") or ""))
     if not title:
         return {}
-    return scene_for_title(title) or {}
+    result = scene_for_title(title) or {}
+    if result:
+        return result
+    try:
+        old = search_old_scenes(title, limit=5)
+    except ScraperError:
+        old = []
+    if old:
+        best = pick_best(old, clean_title(title))
+        return fetch_old_scene(str(best.get("url") or old[0].get("url") or ""))
+    return {}
 
 
 def _performer_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     url = str(payload.get("url") or "").strip()
+    if url and _is_old_site(url):
+        if OLD_PERFORMER_RE.search(url):
+            return fetch_old_performer(url)
     if url and ACTOR_PATH_RE.search(url):
         return fetch_performer(url)
     name = str(payload.get("name") or "")
     if not name:
         return {}
-    return performer_for_name(name) or {}
+    result = performer_for_name(name)
+    if result:
+        return result
+    try:
+        old = search_old_performers(name, limit=1)
+    except ScraperError:
+        old = []
+    if old:
+        return fetch_old_performer(str(old[0].get("url") or old[0].get("name") or ""))
+    return {}
+
+
+def _old_gallery_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    url = str(payload.get("url") or "").strip()
+    if url and (OLD_GALLERY_RE.search(url) or OLD_SCENE_RE.search(url)):
+        return fetch_old_gallery(url)
+    title = str(payload.get("title") or "")
+    if title:
+        results = search_old_scenes(title, limit=5)
+        if results:
+            return fetch_old_gallery(str(results[0].get("url") or ""))
+    return {}
 
 
 def stash_action(action: str, payload: Dict[str, Any]) -> Any:
+    url = str(payload.get("url") or "")
     if action == "sceneByURL":
-        return fetch_scene(payload.get("url", ""))
+        return fetch_old_scene(url) if _is_old_site(url) else fetch_scene(url)
     if action == "sceneByName":
-        return search_scenes(str(payload.get("name") or ""), limit=20)
+        name = str(payload.get("name") or "")
+        results = search_scenes(name, limit=20)
+        if not results:
+            try:
+                results = search_old_scenes(name, limit=20)
+            except ScraperError:
+                results = []
+        return results
     if action in ("sceneByFragment", "sceneByQueryFragment"):
         return _scene_from_fragment(payload)
     if action == "performerByURL":
-        return fetch_performer(payload.get("url", ""))
+        return (
+            fetch_old_performer(url) if _is_old_site(url)
+            else fetch_performer(url)
+        )
     if action == "performerByName":
-        return search_performers(str(payload.get("name") or ""), limit=20)
+        name = str(payload.get("name") or "")
+        results = search_performers(name, limit=20)
+        if not results:
+            try:
+                results = search_old_performers(name, limit=20)
+            except ScraperError:
+                results = []
+        return results
     if action == "performerByFragment":
         return _performer_from_fragment(payload)
+    if action == "galleryByURL":
+        if _is_old_site(url):
+            return fetch_old_gallery(url)
+        raise ScraperError("Gallery scraping is only available for roccosiffredi.com")
+    if action == "galleryByFragment":
+        return _old_gallery_from_fragment(payload)
+    if action == "groupByURL":
+        if _is_old_site(url):
+            return fetch_old_group(url)
+        raise ScraperError("Group scraping is only available for roccosiffredi.com")
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
@@ -966,7 +1450,8 @@ def build_parser() -> argparse.ArgumentParser:
         choices=[
             "sceneByURL", "sceneByName", "sceneByFragment",
             "sceneByQueryFragment", "performerByURL", "performerByName",
-            "performerByFragment",
+            "performerByFragment", "galleryByURL", "galleryByFragment",
+            "groupByURL",
         ],
         help=("Run as a Stash script scraper: read JSON on stdin, write JSON "
               "on stdout"))

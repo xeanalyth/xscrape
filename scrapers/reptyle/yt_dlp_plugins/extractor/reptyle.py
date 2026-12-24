@@ -1,4 +1,4 @@
-"""yt-dlp extractor plugin for familystrokes.com.
+"""yt-dlp extractor plugin for the Reptyle/TeamSkeet/Gamma network.
 
 Movie pages embed a Cloudflare Stream video id in schema.org JSON-LD. The tour
 player resolves it through the network's public stream endpoint:
@@ -20,7 +20,7 @@ from yt_dlp.utils import (
     url_or_none,
 )
 
-__all__ = ["FamilyStrokesIE"]
+__all__ = ["ReptyleIE"]
 
 _JSON_LD_RE = re.compile(
     r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -67,31 +67,36 @@ def _stream_id(webpage, video):
     match = re.search(r'"videoSrc"\s*:\s*"([A-Za-z0-9]+)"', webpage)
     if match:
         return match.group(1)
-    match = re.search(r"&quot;videoSrc&quot;:\[0,&quot;([A-Za-z0-9]+)&quot;", webpage)
+    match = re.search(
+        r"&quot;videoSrc&quot;:\[0,&quot;([A-Za-z0-9]+)&quot;", webpage)
     return match.group(1) if match else None
 
 
-class FamilyStrokesIE(InfoExtractor):
+class ReptyleIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?familystrokes\.com/movies/(?P<id>[^/?#]+)"
+        r"https?://(?:www\.)?(?:analmom|app\.reptyle|badmilfs|bbcparadise|bffs|blackvalleygirls|dadcrush|daughterswap|dyked|exxxtrasmall|familystrokes|fostertapes|freakyfembots|freeuse|freeusefantasy|freeusemilf|gingerpatch|hijabhookup|hijabmylfs|innocenthigh|latinateam|littleasians|lusthd|momswap|mormongirlz|mybabysittersclub|mylf|mylfdom|notmygrandpa|pervdoctor|pervmom|pervnana|pervprincipal|pervtherapy|pervz|povlife|shoplyfter|shoplyftermylf|sislovesme|sisswap|stayhomepov|stepsiblings|swappz|teamskeet|teencurves|teenpies|teensloveanal|teensloveblackcocks|thickumz|tinysis|usepov)\.com/movies/(?P<id>[^/?#]+)"
     )
     _TESTS = [
         {
             "url": (
-                "https://www.familystrokes.com/movies/"
-                "testing-limits-i-know-you-want-me-bro-just-take-me"
+                "https://www.teamskeet.com/movies/"
+                "extreme-makeover-stepbro-edition"
             ),
             "info_dict": {
-                "id": "testing-limits-i-know-you-want-me-bro-just-take-me",
-                "title": "Testing Limits: “I Know You Want Me Bro, Just Take Me…”",
+                "id": "extreme-makeover-stepbro-edition",
+                "title": "Extreme Makeover Stepbro Edition",
                 "ext": "mp4",
-                "upload_date": "20261212",
+                "upload_date": "20180324",
                 "age_limit": 18,
             },
             "params": {"skip_download": True},
         },
         {
-            "url": "https://www.familystrokes.com/movies/some-other-scene",
+            "url": "https://www.mylf.com/movies/doctor",
+            "only_matching": True,
+        },
+        {
+            "url": "https://www.teamskeet.com/movies/some-other-scene",
             "only_matching": True,
         },
     ]
@@ -105,13 +110,15 @@ class FamilyStrokesIE(InfoExtractor):
             raise ExtractorError(
                 "Could not find the Cloudflare Stream video id", expected=True)
 
+        base = url.split("/", 3)
+        origin = "/".join(base[:3])
         stream = self._download_json(
             "https://sstg2.psmcode.com/",
             slug, note="Downloading trailer stream info",
             query={"videoId": stream_id, "provider": "auto"},
             headers={
-                "Origin": "https://www.familystrokes.com",
-                "Referer": "https://www.familystrokes.com/",
+                "Origin": origin,
+                "Referer": origin + "/",
             },
         )
         stream_url = stream.get("url") if isinstance(stream, dict) else None
@@ -128,7 +135,7 @@ class FamilyStrokesIE(InfoExtractor):
         title = _clean(
             video.get("name")
             or self._og_search_title(webpage, default=None)
-            or f"FamilyStrokes {slug}"
+            or f"Reptyle {slug}"
         )
         description = _clean(video.get("description") or "") or None
         if description and description.casefold() == title.casefold():
@@ -168,5 +175,5 @@ class FamilyStrokesIE(InfoExtractor):
             "upload_date": upload_date,
             "cast": cast or None,
             "tags": tags or None,
-            "uploader": "Family Strokes",
+            "uploader": "Reptyle",
         }
