@@ -2589,7 +2589,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-24T21:55:54.000Z",
     "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },

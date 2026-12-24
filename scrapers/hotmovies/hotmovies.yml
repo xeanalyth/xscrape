@@ -43,14 +43,14 @@ sceneByFragment:
     - sceneByFragment
 
 groupByURL:
-  action: script
-  url:
-    - hotmovies.com/
-  script:
-    - python3
-    - hotmovies_scraper.py
-    - --stash
-    - groupByURL
+  - action: script
+    url:
+      - hotmovies.com/
+    script:
+      - python3
+      - hotmovies_scraper.py
+      - --stash
+      - groupByURL
 
 performerByURL:
   - action: script
