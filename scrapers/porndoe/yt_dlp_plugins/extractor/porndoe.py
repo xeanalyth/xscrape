@@ -21,10 +21,12 @@ from __future__ import annotations
 import datetime
 import html
 import json
+import os
 import re
 import urllib.parse
 
 from yt_dlp.extractor.common import InfoExtractor
+from yt_dlp.networking.common import Request
 from yt_dlp.utils import (
     ExtractorError,
     determine_ext,
@@ -173,9 +175,33 @@ class PornDoeIE(InfoExtractor):
         link = str(player.get("link") or "")
         return not link or video_id.casefold() in link.casefold()
 
+    def _request_target(self, url):
+        """Return a yt-dlp request target with PornDoe's proxy policy.
+
+        PornDoe's edge rejects the shared datacenter proxy with HTTP 403.
+        Mirror the Stash scraper: use direct egress by default, honour an
+        explicit ``PORNDOE_PROXY`` (``direct``/``none``/``off`` forces direct),
+        and keep the configured yt-dlp proxy only when
+        ``PORNDOE_USE_GLOBAL_PROXY`` is enabled.  Without a configured proxy,
+        a plain URL keeps tests and direct commands unchanged.
+        """
+        specific = os.environ.get("PORNDOE_PROXY")
+        if specific is not None:
+            value = specific.strip()
+            if not value or value.casefold() in ("direct", "none", "off"):
+                return Request(url, proxies={"all": None})
+            return Request(url, proxies={"all": value})
+        if os.environ.get("PORNDOE_USE_GLOBAL_PROXY", "").strip().casefold() in (
+                "1", "true", "yes", "on"):
+            return url
+        if self.get_param("proxy"):
+            return Request(url, proxies={"all": None})
+        return url
+
     def _download_json_optional(self, url, video_id, **kwargs):
         data = self._download_json(
-            url, video_id, fatal=False, impersonate="chrome", **kwargs)
+            self._request_target(url), video_id, fatal=False,
+            impersonate="chrome", **kwargs)
         return data if isinstance(data, dict) else None
 
     # -- formats ----------------------------------------------------------
@@ -281,7 +307,8 @@ class PornDoeIE(InfoExtractor):
         page_url = f"https://{host}/watch/{video_id}"
 
         webpage = self._download_webpage(
-            page_url, video_id, note="Downloading video page",
+            self._request_target(page_url), video_id,
+            note="Downloading video page",
             headers={"Referer": f"https://{host}/"},
             impersonate="chrome")
 

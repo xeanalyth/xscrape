@@ -3,6 +3,15 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-25
+
+- **NEW SCRAPER: SexyPorn.** Adds a yt-dlp extractor package for sxyprn.com post pages (`/post/<id>.html`, with optional query strings). The plugin decodes the page's hidden `vidsnfo` stream path into the direct MP4, returning the title, description, duration, upload date, thumbnail, tags, linked performers, studio/uploader and a single source-quality MP4 format with height, bitrate and file size when available. The package is extractor-only with no Stash scraper actions, and the plugin takes precedence over yt-dlp's built-in unsupported-site classification for the domain.
+
+## 2026-12-25
+
+- **UPDATED SCRAPER: PornDoe.** The yt-dlp extractor now mirrors the Stash scraper's proxy policy: it requests watch pages and player manifests directly by default because PornDoe's edge returns HTTP 403 to the shared datacenter proxy. `PORNDOE_PROXY` can override the proxy (`direct`/`none`/`off` forces direct), and `PORNDOE_USE_GLOBAL_PROXY=1` restores the global yt-dlp proxy.
+- **UPDATED SCRAPER: JizzBunker.** The jizzbunker2.com mirror is now recognised by the Stash scene scraper (canonicalised to jizzbunker.com) and by the `JizzBunkerIE` yt-dlp extractor, so downloader URLs on either host extract the signed MP4 source.
+
 ## 2026-12-23
 
 - **NEW SCRAPER: Straight Naked Thugs.** Adds a performer-metadata package for straightnakedthugs.com covering `performerByURL` (`/models/<slug>`), `performerByName` and `performerByFragment`, with a standalone CLI. Model profiles supply the name, canonical profile URL, image, gender, biography, hair/eye colour, height, weight, ethnicity, circumcision status, tattoos, piercings and birthdate when present from the page's `__NEXT_DATA__` payload; remaining profile fields (age, body, dick size, orientation, sexual positions, pubic) are appended to `details`. Final results embed the profile image as a data URI. The tour has no model directory, so name lookup resolves the canonical model slug directly, and full scenes remain members-only, so the package has no scene actions or yt-dlp extractor.

@@ -37,6 +37,8 @@ def test_valid_and_invalid_urls():
         "https://www.jizzbunker.com/2014445/slug.html",
         EMBED_URL,
         "https://jizzbunker.com/fr/2014445/orgie.html",
+        "https://jizzbunker2.com/4312939/arab-love.html",
+        "https://www.jizzbunker2.com/4312939/arab-love.html",
     ):
         assert re.match(plugin.JizzBunkerIE._VALID_URL, url)
     for url in (
@@ -110,3 +112,21 @@ def test_missing_media_raises():
         "<body><h1>Scene</h1></body></html>")
     with pytest.raises(ExtractorError, match="No downloadable video sources"):
         ie._real_extract(SCENE_URL)
+
+
+def test_mirror_domain_is_accepted_and_uses_page_host():
+    ie = plugin.JizzBunkerIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    mirror_url = "https://jizzbunker2.com/4312939/arab-love.html"
+    html = (
+        '<html><head><title>arab love | JizzBunker.com</title></head>'
+        '<body><h1 class="vp-title">arab love</h1>'
+        '<script>sources.push({type:"video/mp4",'
+        'src:"/media/0004312939.480"});</script>'
+        '<a class="tag-row__item">Gay</a></body></html>')
+    ie._download_webpage = lambda *args, **kwargs: html
+    info = ie._real_extract(mirror_url)
+    assert info["id"] == "4312939"
+    assert info["title"] == "arab love"
+    assert info["formats"][0]["url"] == (
+        "https://jizzbunker2.com/media/0004312939.480")
+    assert info["tags"] == ["Gay"]

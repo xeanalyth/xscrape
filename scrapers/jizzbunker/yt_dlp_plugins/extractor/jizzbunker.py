@@ -13,6 +13,7 @@ from __future__ import annotations
 import html as _html
 import json
 import re
+import urllib.parse
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError, determine_ext, urljoin
@@ -139,22 +140,22 @@ def _upload_date(webpage, info):
     return "".join(match.groups()) if match else None
 
 
-def _thumbnail(webpage, info):
+def _thumbnail(webpage, info, base=SITE):
     for key in ("og:image", "twitter:image"):
         value = _meta(webpage, key)
         if value:
-            return urljoin(SITE, value)
+            return urljoin(base, value)
     if info.get("thumbnailUrl"):
-        return urljoin(SITE, _clean(info.get("thumbnailUrl")))
+        return urljoin(base, _clean(info.get("thumbnailUrl")))
     match = re.search(
         r"splashUrl\s*=\s*[\"']([^\"']+)[\"']", webpage or "", re.I)
     if match:
         value = match.group(1).replace("\\/", "/")
-        return urljoin(SITE, _html.unescape(value))
+        return urljoin(base, _html.unescape(value))
     return None
 
 
-def _media_urls(webpage):
+def _media_urls(webpage, base=SITE):
     urls = []
     seen = set()
     patterns = (
@@ -163,7 +164,7 @@ def _media_urls(webpage):
     )
     for match in re.finditer(patterns[0], webpage or "", re.I | re.S):
         value = _html.unescape(match.group(1)).replace("\\/", "/")
-        url = urljoin(SITE, value)
+        url = urljoin(base, value)
         if url not in seen:
             seen.add(url)
             urls.append(url)
@@ -173,7 +174,7 @@ def _media_urls(webpage):
         value = _attr(tag, "src")
         if not value:
             continue
-        url = urljoin(SITE, _html.unescape(value))
+        url = urljoin(base, _html.unescape(value))
         if url not in seen:
             seen.add(url)
             urls.append(url)
@@ -181,7 +182,7 @@ def _media_urls(webpage):
         value = _attr(tag, "src")
         if not value:
             continue
-        url = urljoin(SITE, _html.unescape(value))
+        url = urljoin(base, _html.unescape(value))
         if url not in seen:
             seen.add(url)
             urls.append(url)
@@ -206,7 +207,7 @@ def _tags(webpage):
 
 class JizzBunkerIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?jizzbunker\.com/"
+        r"https?://(?:www\.)?jizzbunker(?:2)?\.com/"
         r"(?:[a-z]{2}/)?(?:embed/)?"
         r"(?P<id>\d+)"
         r"(?:/[^/?#]+\.html)?/?(?:[?#].*)?$"
@@ -228,11 +229,13 @@ class JizzBunkerIE(InfoExtractor):
 
     def _real_extract(self, url):
         video_id = self._match_id(url)
+        parsed_url = urllib.parse.urlsplit(url)
+        base = f"{parsed_url.scheme or 'https'}://{parsed_url.netloc}/"
         webpage = self._download_webpage(
             url, video_id, headers={"User-Agent": USER_AGENT})
         info = _video_object(webpage)
         title = _title(webpage, info, video_id)
-        media_urls = _media_urls(webpage)
+        media_urls = _media_urls(webpage, base)
         if not media_urls:
             raise ExtractorError(
                 "No downloadable video sources found on the page",
@@ -266,7 +269,7 @@ class JizzBunkerIE(InfoExtractor):
         duration = _duration(info.get("duration"))
         if duration:
             result["duration"] = duration
-        thumbnail = _thumbnail(webpage, info)
+        thumbnail = _thumbnail(webpage, info, base)
         if thumbnail:
             result["thumbnail"] = thumbnail
         upload_date = _upload_date(webpage, info)

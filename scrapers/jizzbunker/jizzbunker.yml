@@ -9,6 +9,8 @@ sceneByURL:
     url:
       - jizzbunker.com/embed/
       - jizzbunker.com/
+      - jizzbunker2.com/embed/
+      - jizzbunker2.com/
     script:
       - python3
       - jizzbunker_scraper.py

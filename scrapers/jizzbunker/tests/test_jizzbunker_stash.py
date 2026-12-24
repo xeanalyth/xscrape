@@ -141,6 +141,11 @@ def test_url_helpers():
     assert jb.scene_url_from("jizzbunker.com/2014445/slug.html") == (
         "https://jizzbunker.com/2014445/slug.html")
     assert jb.scene_url_from("2014445") == EMBED_URL
+    assert jb.is_scene_url(
+        "https://jizzbunker2.com/4312939/arab-love.html")
+    assert jb.scene_url_from(
+        "https://jizzbunker2.com/4312939/arab-love.html") == (
+        "https://jizzbunker.com/4312939/arab-love.html")
 
 
 def test_stash_action_shape():

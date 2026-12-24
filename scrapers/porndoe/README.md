@@ -91,11 +91,18 @@ during one scrape is available to the next process.
 
 ## Proxy handling
 
-`PORNDOE_PROXY` is checked first, then `HTTPS_PROXY`, `HTTP_PROXY` and
-`ALL_PROXY` (upper or lower case). `socks5://` is rewritten to `socks5h://` and
-`socks4://` to `socks4a://`, so DNS is resolved by the proxy in containers. A
-`curl` subprocess fallback keeps SOCKS proxies working when `curl_cffi` is
-missing.
+PornDoe's edge rejects the shared datacenter proxy with Cloudflare 403s, so both
+scrapers use direct egress by default. `PORNDOE_PROXY` overrides the proxy for
+the Stash scraper; `PORNDOE_USE_GLOBAL_PROXY=1` restores the inherited
+`HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` behaviour. `socks5://` is rewritten to
+`socks5h://` and `socks4://` to `socks4a://`, so DNS is resolved by the proxy
+in containers. A `curl` subprocess fallback keeps SOCKS proxies working when
+`curl_cffi` is missing.
+
+The yt-dlp extractor mirrors that policy: with a yt-dlp proxy configured it
+sends the page and manifest requests directly, honours `PORNDOE_PROXY` when
+set (`direct`/`none`/`off` forces direct), and uses the global yt-dlp proxy
+again when `PORNDOE_USE_GLOBAL_PROXY=1`.
 
 ## CLI
 

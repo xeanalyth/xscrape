@@ -3003,7 +3003,9 @@
     "filename": "jizzbunker/jizzbunker.yml",
     "sites": [
       "jizzbunker.com/",
-      "jizzbunker.com/embed/"
+      "jizzbunker.com/embed/",
+      "jizzbunker2.com/",
+      "jizzbunker2.com/embed/"
     ],
     "scrapes": [],
     "searchTypes": {
@@ -3036,8 +3038,8 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-22T01:12:54.000Z",
-    "notes": "Scene metadata for jizzbunker.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).",
+    "lastUpdate": "2026-12-24T18:47:57.000Z",
+    "notes": "Scene metadata for jizzbunker.com and jizzbunker2.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).",
     "disabled": false
   },
   {

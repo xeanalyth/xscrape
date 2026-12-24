@@ -192,3 +192,31 @@ def test_no_formats_raises(monkeypatch):
     with pytest.raises(
             plugin.ExtractorError, match="No downloadable video files"):
         ie._real_extract(VIDEO_URL)
+
+
+def test_proxy_bypass_uses_direct_request_target(monkeypatch):
+    from yt_dlp.networking.common import Request
+
+    ie = plugin.PornDoeIE(YoutubeDL({
+        "quiet": True, "no_warnings": True,
+        "proxy": "http://proxy.example:3128",
+    }))
+    target = ie._request_target(VIDEO_URL)
+    assert isinstance(target, Request)
+    assert target.proxies == {"all": None}
+
+    monkeypatch.setenv("PORNDOE_PROXY", "socks5://proxy.example:1080")
+    target = plugin.PornDoeIE(YoutubeDL({
+        "quiet": True, "no_warnings": True,
+        "proxy": "http://proxy.example:3128",
+    }))._request_target(VIDEO_URL)
+    assert isinstance(target, Request)
+    assert target.proxies == {"all": "socks5://proxy.example:1080"}
+
+    monkeypatch.setenv("PORNDOE_USE_GLOBAL_PROXY", "1")
+    monkeypatch.delenv("PORNDOE_PROXY", raising=False)
+    target = plugin.PornDoeIE(YoutubeDL({
+        "quiet": True, "no_warnings": True,
+        "proxy": "http://proxy.example:3128",
+    }))._request_target(VIDEO_URL)
+    assert target == VIDEO_URL

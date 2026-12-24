@@ -1,6 +1,7 @@
 # JizzBunker scraper
 
-Stash scene metadata and a yt-dlp extractor for **jizzbunker.com**.
+Stash scene metadata and a yt-dlp extractor for **jizzbunker.com** and
+its **jizzbunker2.com** mirror.
 
 ## Files
 
@@ -28,7 +29,9 @@ profiles, so no performer actions are declared.
 ## yt-dlp
 
 The extractor resolves the signed direct MP4 source from the page's player
-script, with poster, duration, upload date and tags.
+script, with poster, duration, upload date and tags. It accepts both the
+`jizzbunker.com` and `jizzbunker2.com` hosts; Stash URLs on the mirror resolve
+to the canonical `jizzbunker.com` scene URL.
 
 ```bash
 ./install.sh --no-stash
