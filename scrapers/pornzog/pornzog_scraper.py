@@ -37,14 +37,10 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, Iterable, List, Optional
 
 # Local packages sit beside the shared helper tree; import it explicitly.
-# Disabled packages live under disabled/, so also check scrapers/ in the repo.
-_PACKAGE_DIR = os.path.dirname(os.path.realpath(__file__))
-for _XSCRAPE_SHARED in (
-        os.path.join(os.path.dirname(_PACKAGE_DIR), "_xscrape_shared"),
-        os.path.join(os.path.dirname(os.path.dirname(_PACKAGE_DIR)),
-                     "scrapers", "_xscrape_shared")):
-    if os.path.isdir(_XSCRAPE_SHARED) and _XSCRAPE_SHARED not in sys.path:
-        sys.path.insert(0, _XSCRAPE_SHARED)
+_XSCRAPE_SHARED = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
+if _XSCRAPE_SHARED not in sys.path:
+    sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title

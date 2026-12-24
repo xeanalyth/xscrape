@@ -108,6 +108,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
 | PornTrex | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for porntrex.com (KVS flashvars). |
 | PornTry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
+| PornZog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for pornzog.com (HTML pages and partner players). |
 | PrivateHomeClips | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for privatehomeclips.com (KVS JSON API and search). |
 | PRNVIDS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy). |
 | Punishworld | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for punishworld.com (JSON-LD). |
@@ -177,7 +178,6 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Platform | Python | Stash | Scene URL | Scene name | Scene fragment | Scene query fragment | Performer URL | Performer name | Performer fragment | Images URL | Images fragment | Gallery URL | Gallery fragment | Groups URL | Partial title | YT-DLP | Notes |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | Porn300 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for porn300.com (schema.org microdata). Disabled package. |
-| PornZog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for pornzog.com (HTML pages and partner players). Disabled package. |
 | SpankBang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene, performer and channel metadata for spankbang.com (Cloudflare-safe curl_cffi script). Disabled package. |
 
 ## Legend
