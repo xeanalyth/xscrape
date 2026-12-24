@@ -4512,6 +4512,49 @@
     "disabled": false
   },
   {
+    "name": "PornoXO",
+    "id": "pornoxo",
+    "filename": "",
+    "sites": [
+      "pornoxo.com/videos/",
+      "pornoxo.com/embed/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-24T19:04:17.000Z",
+    "notes": "Scene metadata and HLS/MP4 sources for pornoxo.com video and embed pages (yt-dlp extractor only; no Stash scraper actions).",
+    "disabled": false
+  },
+  {
     "name": "PornSlash",
     "id": "pornslash",
     "filename": "pornslash/pornslash.yml",

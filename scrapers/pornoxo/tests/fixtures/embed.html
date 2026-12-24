@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head>
+<title>PornoXO.com - Japanese hot girl in stockings satisfies horny legs lover</title>
+</head><body><script>
+var playerConfig = {
+            sources: {"hlsAuto":"https:\/\/cdn.pornoxo.com\/key=03Z6rQ08xGtYK7NTbllY6w,end=1798145203\/media=hls4A\/multi=854x480:0a443d9f7ac6cf38ab41a408c0362a87,426x240:m_0a443d9f7ac6cf38ab41a408c0362a87\/2026-12\/_TPL_.mp4"},
+            aspectRatio: isEmbedMode ? getEmebededAspectRatio() : '600/370',
+            videoDuration: 858,
+            // dvh, not '100%': the wrappers above the player are auto-height, so a percentage
+            // never resolves and a portrait ratio blows the height past the frame
+            maxHeight: isEmbedMode ? '100dvh' : 'min(600px, 80dvh)',
+            defaultPreferences: {
+                quality: '480p',
+                autoplay: false,
+            },
+            
+            
+                // guests can't toggle these — pin to the resolved default (also overrides stale localStorage from a past login)
+                userInitialPreferences: {
+                    autoplay: false,
+                    cinemaMode: false,
+                },
+            
+            poster: 'https://cdn77-t.pornoxo.com/b-pornoxo/thumbs/pxo-full/2026-12/9f/a0a443d9f7ac6cf38ab41a408c0362a87.mp4-full-1.jpg',
+            translationIso: 'en',
+            copyVideoUrl: 'https://www.pornoxo.com/videos/3013690/japanese-hot-girl-in-stockings-satisfies-horny-legs-lover/',
+            copyEmbedUrl: '',
+            accentColor: getComputedStyle(document.documentElement).getPropertyValue('--color-active').trim() || '#f68425',
+            cinemaModeEnabled: false,
+            controlItemsDisplayConfig: {
+                chromecast: "bar",
+                airplay: false ? 'bar' : 'none',
+                imagePreview: true ? 'menu' : 'none',
+                autoplay: false ? 'menu' : 'none',
+                quality: 'menu',
+                playbackSpeed: 'menu',
+                hotspotsChart: '1'
+            },
+            hlsConfig: {
+                maxBufferLength: hlsMaxBufferLength / 2,
+                maxMaxBufferLength: hlsMaxBufferLength,
+                startLevel: 1,
+                fragLoadingMaxRetry: 2,
+                fragLoadingRetryDelay: 1000,
+                workerPath: hlsWorkerBlobUrl,
+                enableWorker: !!hlsWorkerBlobUrl,
+            },
+            hotspotsData: {},
+            adSegments: [],
+            vttThumbnailsUrl: 'https://cdn77.pornoxo.com/thumbs/pxo-full/2026-12/9f/0a443d9f7ac6cf38ab41a408c0362a87-vtt-320x180.vtt',
+            vttSpritePreloadCount: 0,
+            playNextProps: playNextProps,
+            playPreviousProps: playPreviousProps,
+            autoplayNextTimeout: undefined,
+            showControlBarOnInitialLoad: true,
+            enableNativeHls: null,
+            sfwPreviewMode: {
+                enabled: false,
+                blurPoster: true,
+                blurIntensity: undefined,
+                onPlayCallback: () => {
+                    try {
+                        LoginModal.show(null, null, window.location.href);
+                    } catch (error) {
+                        $('.js-wide-login').show();
+                    }
+                },
+            },
+            // VAST player behavior (skip timing, duration limit) — consumed directly by the player library.
+            // VAST scheduling (vastURL, firstRoll, rollPeriod) lives in renderArgs.preRoll below.
+            vast: {
+                minSkipTime: 0,
+                maxSkipTime: 5,
+                maxAdDuration: 60,
+            },
+            
+            // Releases the mount clip (video-player-page.js). The flag covers the eager-mount
+            // path, where the player is up before that script's DOMContentLoaded handler runs.
+            onMounted: function () {
+                window.__playerV3Mounted = true;
+                window.dispatchEvent(new Event('playerv3:mounted'));
+            },
+        }
+</script></body></html>

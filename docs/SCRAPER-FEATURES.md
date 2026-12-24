@@ -104,6 +104,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | PornoLab | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ? | — | Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration). |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |
 | PornoReino | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts). |
+| PornoXO | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ | Scene metadata and HLS/MP4 sources for pornoxo.com video and embed pages (yt-dlp extractor only; no Stash scraper actions). |
 | PornSlash | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornslash.com (JSON-LD, HLS). |
 | PornTrex | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for porntrex.com (KVS flashvars). |
 | PornTry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards). |
@@ -199,7 +200,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 
 ## Network requirements
 
-- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, Gay HD Porno, HQPorner, Indexxx, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
+- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, Gay HD Porno, HQPorner, Indexxx, PornoXO, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.
