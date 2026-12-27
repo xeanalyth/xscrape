@@ -155,8 +155,22 @@ This is a standing order: when triage finds an error that comes from a
 community scraper, do not patch the community copy. Record the failure in
 `docs/BACKLOG.md` and adopt the scraper as an xscrape package.
 
+Every new scraper starts with a community check, not only scrapers found
+through triage. Before creating a package, search the installed community
+scraper tree and the upstream Stash community collection (when available) for
+an existing scraper covering the same site. Match by filename stem,
+directory/display name and URL domains or patterns, not just by package name.
+If a community scraper exists, treat the package as an adoption below rather
+than an independent rewrite: investigate the original first, and disable the
+community copy when the xscrape package is deployed.
+
 An adoption is a rewrite into the xscrape fold, not a copy:
 
+- Investigate the original community scraper before rewriting it: read its
+  YAML or script plus any overview notes and recent history so its URL shapes,
+  metadata mappings, fallbacks and quirks are understood, then carry them over
+  or deliberately replace them. Note what the original covered and how the
+  rewrite differs in the package README and `CHANGELOG.md`.
 - If the community scraper is a YAML/XPath parser, rewrite it as a script
   scraper that follows the `--stash <camelCaseOperation>` convention above.
   Adopted YAML scrapers do not get carried over as YAML.
@@ -168,9 +182,12 @@ An adoption is a rewrite into the xscrape fold, not a copy:
   `tests/`, shared `xscrape_common` helpers (including
   `normalise_tag_list`), server-specific tolerances (proxy, FlareSolverr,
   impersonation) where needed, and `builder/live_targets.toml` coverage.
-- Move the community copy out of the scrapers tree (for example to
-  `.community-backup/`) and reload the scraper index, so only one scraper
-  answers for the site.
+- Disable the community copy as part of deploying the xscrape package on every
+  target: move the matching community directory or YAML out of the scrapers
+  tree (for example to `.community-backup/` or `scrapers-disabled/`) and reload
+  the scraper index, so only one scraper answers for the site. Do not leave a
+  covering community scraper active after deployment; verify the reload and
+  live-test summary report no duplicate community scraper.
 
 For media, add a dedicated yt-dlp plugin when the content is free rather than
 paid or behind a paywall, unless a bundled yt-dlp extractor already covers the
