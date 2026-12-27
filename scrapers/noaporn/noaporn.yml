@@ -1,0 +1,75 @@
+name: "Noa Porn (XS)"
+
+# Noa Porn indexes videos hosted by Pornhub and XVideos under
+# /video/<embedId>/<slug>.  The Angular SSR page and the public JSON API
+# (/api/video, /api/search, /api/suggest, /api/pornstar) expose the title,
+# artwork, duration, date, source tube, cast, tags and categories.  Performer
+# pages live at /pornstar/<slug>.
+
+sceneByURL:
+  - action: script
+    url:
+      - noaporn.com/video/
+    script:
+      - python3
+      - noaporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - noaporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - noaporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - noaporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - noaporn.com/pornstar/
+    script:
+      - python3
+      - noaporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - noaporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - noaporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://noaporn.com/'

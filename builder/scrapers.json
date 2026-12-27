@@ -4045,6 +4045,49 @@
     "disabled": false
   },
   {
+    "name": "Noa Porn",
+    "id": "noaporn",
+    "filename": "noaporn/noaporn.yml",
+    "sites": [
+      "noaporn.com/video/",
+      "noaporn.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "notes": "Scene and performer metadata for noaporn.com (public JSON API index of Pornhub and XVideos videos) plus a yt-dlp extractor delegating to the source tube.",
+    "disabled": false
+  },
+  {
     "name": "Nuvid",
     "id": "nuvid",
     "filename": "nuvid/nuvid.yml",
