@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import urllib.parse
 from pathlib import Path
 
 import pytest
@@ -145,3 +146,26 @@ def test_proxy_env_priority(monkeypatch):
     assert noa._proxy() == "http://site-proxy:8080"
     monkeypatch.delenv("NOAPORN_PROXY")
     assert noa._proxy() == "http://standard-proxy:3128"
+
+
+def test_search_retries_shorter_punctuation_free_prefix(monkeypatch):
+    calls = []
+
+    def fake_json(url):
+        query = urllib.parse.parse_qs(
+            urllib.parse.urlsplit(url).query)["q"][0]
+        calls.append(query)
+        if query == "BiPhoria Anything Goes":
+            return fixture_json("search.json")
+        return {"videos": []}
+
+    monkeypatch.setattr(noa, "http_json", fake_json)
+    results = noa.search_scenes(
+        "BiPhoria - Anything Goes At Couple's First Bisexual Orgy Party")
+
+    assert len(results) == 2
+    assert calls == [
+        "BiPhoria - Anything Goes At Couple's First Bisexual Orgy Party",
+        "BiPhoria Anything Goes At Couple s",
+        "BiPhoria Anything Goes",
+    ]

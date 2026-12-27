@@ -6,9 +6,9 @@ metadata:
   - noaporn.com/pornstar/
   scene_urls:
   - noaporn.com/video/
-version: "20261228.000001"
-date: "2026-12-28 00:00:01"
-content_hash: 69d688d09a4adefbe45cdfdac976e8d8712a493ad735ff251ce1cf61e1ea4843
+version: "20261228.000002"
+date: "2026-12-28 00:00:02"
+content_hash: ba80321647af5ef8a746957c59f7203596e9886ed4f171fd073f0c33a6ffef9e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

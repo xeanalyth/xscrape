@@ -401,11 +401,22 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     return parse_scene_payload(payload)
 
 
-def search_scenes(
-        title: str, limit: Optional[int] = None, max_pages: int = 3) -> List[Dict[str, Any]]:
-    cleaned = " ".join((title or "").split())
-    if not cleaned:
-        return []
+def _search_queries(cleaned: str):
+    seen = set()
+    yield cleaned
+    seen.add(cleaned.casefold())
+    words = re.findall(r"[A-Za-z0-9]+", _html.unescape(cleaned))
+    for count in (6, 3):
+        if len(words) <= count:
+            continue
+        candidate = " ".join(words[:count])
+        if candidate and candidate.casefold() not in seen:
+            seen.add(candidate.casefold())
+            yield candidate
+
+
+def _search_scenes_query(
+        cleaned: str, limit: Optional[int], max_pages: int) -> List[Dict[str, Any]]:
     scenes: List[Dict[str, Any]] = []
     seen = set()
     for page in range(1, max_pages + 1):
@@ -430,6 +441,21 @@ def search_scenes(
         if limit is None:
             break
     return scenes
+
+
+def search_scenes(
+        title: str, limit: Optional[int] = None, max_pages: int = 3) -> List[Dict[str, Any]]:
+    cleaned = " ".join((title or "").split())
+    if not cleaned:
+        return []
+    # The site's endpoint returns nothing for some long/ punctuation-heavy
+    # full titles even though a shorter prefix matches.  Try the full query
+    # first, then progressively shorter punctuation-free prefixes.
+    for query_text in _search_queries(cleaned):
+        scenes = _search_scenes_query(query_text, limit, max_pages)
+        if scenes:
+            return scenes
+    return []
 
 
 def pick_best_scene(
