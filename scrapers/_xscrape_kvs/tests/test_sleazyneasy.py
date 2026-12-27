@@ -33,6 +33,33 @@ def test_parse_scene():
     assert "3D Anal" in tags
 
 
+def test_parse_scene_uses_json_ld_description():
+    html = fixture("sleazyneasy_scene.html").replace(
+        '"description": "18-yo Red-headed Pervy Nurse treats her Elderly '
+        'Patient with her Mouth and Ass"',
+        '"description": "A unique scene blurb from the VideoObject block."',
+        1,
+    )
+    scene = kvs.parse_scene(html, SCENE_URL)
+    assert scene["details"] == (
+        "A unique scene blurb from the VideoObject block.")
+
+
+def test_parse_scene_removes_performer_name_from_tags():
+    html = fixture("sleazyneasy_scene.html").replace(
+        "video_tags: 'hentai, 3D Anal",
+        "video_tags: 'Britni kitten, hentai, 3D Anal",
+        1,
+    ).replace(
+        "video_models: ''",
+        "video_models: 'Britni kitten'",
+        1,
+    )
+    scene = kvs.parse_scene(html, SCENE_URL)
+    assert [item["name"] for item in scene["performers"]] == ["Britni kitten"]
+    assert "Britni kitten" not in [tag["name"] for tag in scene["tags"]]
+
+
 def test_embed_image_targets_mjedge_hosts(monkeypatch):
     calls = []
 

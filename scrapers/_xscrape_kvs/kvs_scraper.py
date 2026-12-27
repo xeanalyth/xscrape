@@ -2657,9 +2657,15 @@ def _scene_details(site: str, html_text: str, flashvars: Dict[str, Any]) -> Opti
         description = _clean_details(_meta(html_text, "description"))
     if description and description.casefold() in GENERIC_DESCRIPTIONS.get(site, set()):
         description = None
-    if site == "sleazyneasy" and description and re.match(
-            r"(?i)^watch\s.+?\s+porn movie at sleazyneasy", description):
-        description = None
+    if site == "sleazyneasy":
+        if description and re.match(
+                r"(?i)^watch\s.+?\s+porn movie at sleazyneasy", description):
+            description = None
+        if not description:
+            # The meta description is a boilerplate "Watch ... Porn Movie"
+            # wrapper, while the VideoObject JSON-LD carries the real blurb.
+            description = _clean_details(
+                _video_ld_object(html_text).get("description"))
     if site == "trahkino" and description and re.match(
             r"(?i)^watch online porn video\s", description):
         description = None
@@ -2890,6 +2896,16 @@ def parse_scene(
 
     all_tags = _tags_from((categories, tags))
     performers = _performers_from((models,))
+    if site == "sleazyneasy" and performers:
+        # Sleazyneasy repeats the model name in video_tags; keep it as cast
+        # rather than duplicating it as a tag.
+        performer_keys = {
+            normalize_title(item["name"]) for item in performers
+        }
+        all_tags = [
+            tag for tag in all_tags
+            if normalize_title(tag["name"]) not in performer_keys
+        ]
 
     fragment = {
         "title": title,
@@ -3970,17 +3986,6 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             if label and value:
                 info[label.casefold()] = value
-        if site == "sleazyneasy":
-            for match in re.finditer(
-                r'<div class="row(?:-item)?">\s*<span class="label">([^<]+):</span>\s*'
-                r'<span class="text">(.*?)</span>',
-                html_text,
-                re.S | re.I,
-            ):
-                label = _clean_text(match.group(1))
-                value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
-                if label and value:
-                    info[label.casefold()] = value
         for match in re.finditer(
             r'<div class="row">\s*([^<:]+):\s*<span>(.*?)</span>',
             html_text,
