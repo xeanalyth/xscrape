@@ -524,10 +524,7 @@ def parse_scene_list(html_text: str, limit: int = 20) -> List[Dict[str, Any]]:
     return scenes
 
 
-def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
-    query = clean_title(title) or _clean_text(title)
-    if not query:
-        return []
+def _search_once(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     url = f"{BASE}/find/?s={urllib.parse.quote_plus(query)}"
     try:
         scenes = parse_scene_list(http_text(url), limit=limit)
@@ -538,6 +535,33 @@ def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
     solved = _flaresolverr_text(url)
     if solved:
         return parse_scene_list(solved, limit=limit)
+    return []
+
+
+def search_queries(title: str) -> List[str]:
+    """Return search queries to try, longest first.
+
+    The site returns an empty page for long queries, so fall back to shorter
+    leading-word prefixes while there are enough words to stay specific.
+    """
+    query = clean_title(title) or _clean_text(title)
+    if not query:
+        return []
+    words = query.split()
+    queries = [query]
+    if len(words) > 5:
+        for count in range(min(5, len(words) - 1), 1, -1):
+            candidate = " ".join(words[:count])
+            if candidate not in queries:
+                queries.append(candidate)
+    return queries
+
+
+def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
+    for query in search_queries(title):
+        scenes = _search_once(query, limit=limit)
+        if scenes:
+            return scenes
     return []
 
 

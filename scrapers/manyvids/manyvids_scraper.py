@@ -37,6 +37,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.stash import coerce_stash_field as _coerce_stash_field
 
 BASE = "https://www.manyvids.com"
 API = "https://api.manyvids.com"
@@ -626,7 +627,9 @@ def _stash_result(value):
                 if "urls" not in value and item not in (None, "", [], {}):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
-            result[key] = _stash_result(item)
+            key = {"hairColor": "hair_color",
+                   "careerStart": "career_start"}.get(key, key)
+            result[key] = _coerce_stash_field(key, _stash_result(item))
         return result
     if isinstance(value, list):
         return [_stash_result(item) for item in value]

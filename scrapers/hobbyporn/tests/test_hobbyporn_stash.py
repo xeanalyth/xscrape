@@ -173,3 +173,7 @@ def test_scene_for_title_strips_fallback_image(monkeypatch):
     assert result["title"] == (
         "Amateur couple enjoys a juicy pussy pounding and cumshot finale")
     assert "image" not in result
+
+
+def test_stash_result_stringifies_height():
+    assert hobby._stash_result({"height": 165})["height"] == "165"

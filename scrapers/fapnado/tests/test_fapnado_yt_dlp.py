@@ -107,3 +107,25 @@ def test_extract_current_source_tags_and_data_layer(monkeypatch):
     assert set(formats) == {"480p", "hd"}
     assert formats["480p"]["height"] == 480
     assert formats["hd"]["preference"] == 1
+
+
+def test_extract_adds_missing_trailing_slash(monkeypatch):
+    ie = plugin.FapnadoIE(YoutubeDL({"quiet": True, "no_warnings": True}))
+    requested = []
+
+    def fake_download(url, *args, **kwargs):
+        requested.append(url)
+        return SCENE_HTML
+
+    monkeypatch.setattr(ie, "_download_webpage", fake_download)
+    url = (
+        "https://www.fapnado.xxx/videos/116610/"
+        "after-party-foursome-lustful-white-chicks-huge-black-dicks-"
+        "escalates-quickly"
+    )
+    info = ie._real_extract(url)
+    assert requested == [
+        "https://www.fapnado.com/videos/116610/"
+        "after-party-foursome-lustful-white-chicks-huge-black-dicks-"
+        "escalates-quickly/"]
+    assert info["id"] == "116610"

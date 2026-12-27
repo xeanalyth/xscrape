@@ -83,3 +83,7 @@ def test_fetch_performer_drops_failed_image(monkeypatch):
     monkeypatch.setattr(afi, "embed_image", lambda url: None)
     performer = afi.fetch_performer(ACTOR_URL)
     assert "image" not in performer
+
+
+def test_stash_result_stringifies_duration():
+    assert afi._stash_result({"duration": 5105})["duration"] == "5105"

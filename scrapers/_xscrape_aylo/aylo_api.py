@@ -993,7 +993,9 @@ def scene_from_fragment(
 ) -> Optional[Dict[str, Any]]:
     """Scrape a scene from a fragment's URLs, falling back to its title."""
     _http.debug("fragment scraping scene {}".format(fragment.get("id")))
+    tried = False
     for url in fragment_urls(fragment, search_domains, url_domains):
+        tried = True
         _http.debug("using scene URL: '{}'".format(url))
         if scene := scene_from_url(url, postprocess=postprocess,
                                    site_key=site_key):
@@ -1009,6 +1011,7 @@ def scene_from_fragment(
         _http.debug("failed to scrape scene from URL")
 
     if title := fragment.get("title"):
+        tried = True
         _http.debug("searching for '{}'".format(title))
         # Filename fragments have no URL anchor, so be deliberately permissive
         # instead of rejecting weak title matches.
@@ -1019,7 +1022,9 @@ def scene_from_fragment(
             return scene
         _http.debug("failed to find scene by title")
 
-    _http.debug("cannot scrape from this fragment: need a title or URL")
+    _http.debug(
+        "cannot scrape from this fragment: no matching scene"
+        if tried else "cannot scrape from this fragment: need a title or URL")
     return None
 
 
@@ -1034,7 +1039,9 @@ def gallery_from_fragment(
 ) -> Optional[Dict[str, Any]]:
     """Scrape a gallery from a fragment's URLs, falling back to its title."""
     _http.debug("fragment scraping gallery {}".format(fragment.get("id")))
+    tried = False
     for url in fragment_urls(fragment, search_domains, url_domains):
+        tried = True
         _http.debug("using gallery URL: '{}'".format(url))
         if gallery := gallery_from_url(url, postprocess=postprocess,
                                        site_key=site_key):
@@ -1042,6 +1049,7 @@ def gallery_from_fragment(
         _http.debug("failed to scrape gallery from URL")
 
     if title := fragment.get("title"):
+        tried = True
         _http.debug("searching for '{}'".format(title))
         if scene := find_scene(
             title, search_domains, min_ratio=min_ratio,
@@ -1050,7 +1058,9 @@ def gallery_from_fragment(
             return to_scraped_gallery(scene)
         _http.debug("failed to find gallery by title")
 
-    _http.debug("cannot scrape from this fragment: need a title or URL")
+    _http.debug(
+        "cannot scrape from this fragment: no matching gallery"
+        if tried else "cannot scrape from this fragment: need a title or URL")
     return None
 
 

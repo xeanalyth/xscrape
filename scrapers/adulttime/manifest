@@ -225,9 +225,9 @@ metadata:
   - wheretheboysarent.com/en/video/
   - whiteghetto.com/en/video/
   - wolfwagner.com/en/video/
-version: "20261225.000002"
-date: "2026-12-25 00:00:02"
-content_hash: 078fe78b58382f360174b99277f9eedb0e68f2e0185154d768488fed488859ed
+version: "20261227.150447"
+date: "2026-12-27 15:04:47"
+content_hash: 4ce88ad0697a8b488fcaaf9b6e4d5f955981447fbb26c51b0389babc48d7ed79
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

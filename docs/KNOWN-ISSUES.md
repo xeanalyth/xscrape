@@ -121,6 +121,21 @@ flags stay. The stored-clearance replay still works once a solve succeeds.
 
 Priority: medium (environment-dependent).
 
+## Indexxx — Cloudflare challenge does not clear
+
+Indexxx returns the Cloudflare challenge to both direct and proxy requests.
+The Stash performer lookup retries through the configured solver, but Byparr
+does not return a solved page for `indexxx.com` within the 50-second solver
+window (a 95-second manual probe also timed out). The live test reports
+`Cloudflare did not clear and the solver is unavailable` after ~58 s, or
+`no performer search result` / `no performer result` for the same reason.
+
+Rechecked 2026-12-27: both the performer URL and name path fail; a manual
+Byparr request timed out without a response. Treat this as a solver/anti-bot
+limitation until the site serves a page again or the solver route changes.
+
+Priority: medium (environment-dependent).
+
 ## StepRoleplay — HLS CDN returns 404
 
 Scene metadata scraping works, but the JSON-LD `embedUrl` and the ad-SDK player

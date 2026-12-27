@@ -93,3 +93,25 @@ def test_extractor_does_not_download(extractor):
     extractor._download_json = fail
     info = extractor._real_extract(OUT_URL)
     assert info["url"] == TARGET_URL
+
+
+def test_resolves_gid_only_redirect(extractor, monkeypatch):
+    class Response:
+        url = TARGET_URL
+
+        def close(self):
+            pass
+
+    captured = {}
+
+    def fake_request(request, video_id, **kwargs):
+        captured["url"] = request.url
+        captured["method"] = request.method
+        return Response()
+
+    monkeypatch.setattr(extractor, "_request_webpage", fake_request)
+    url = "https://www.alohatube.com/ktm/view.cgi?gid=240255123"
+    info = extractor._real_extract(url)
+    assert captured == {"url": url, "method": "HEAD"}
+    assert info["_type"] == "url"
+    assert info["url"] == TARGET_URL

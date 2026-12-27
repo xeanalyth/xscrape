@@ -377,3 +377,17 @@ def test_performer_for_name_uses_search(monkeypatch):
 
     performer = bf.performer_for_name("Sean Duran")
     assert performer["name"] == "Sean Duran"
+
+
+def test_stash_result_stringifies_fields():
+    result = bf._stash_result({
+        "duration": 486,
+        "performers": [{
+            "name": "Sean Duran",
+            "height": 178,
+            "circumcised": True,
+        }],
+    })
+    assert result["duration"] == "486"
+    assert result["performers"][0]["height"] == "178"
+    assert result["performers"][0]["circumcised"] == "Cut"

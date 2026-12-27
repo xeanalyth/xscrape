@@ -8,9 +8,9 @@ metadata:
   - gay.bingo/embed/
   performer_urls:
   - gay.bingo/model/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
-content_hash: f5e5762bf24a62d8fd3b981daafb2710fea94756959e4a8bee81202f31c3bbc6
+version: "20261227.150447"
+date: "2026-12-27 15:04:47"
+content_hash: 74198cec165bea251ec6ad81d162506ce69542c6ea9ecd48fbb0e783182c720d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

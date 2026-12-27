@@ -74,6 +74,9 @@ def test_parse_scene_list():
         "url": f"{BASE}/source/xozilla",
     }
     assert first["rating"] == 73
+    stripped = ixxx._stash_result(first)
+    assert "rating" not in stripped
+    assert stripped["duration"] == str(first["duration"])
     assert first["date"]
     assert scenes[1]["title"] == "Busty Angela White hot porn video"
     assert scenes[1]["duration"] == 39 * 60 + 7

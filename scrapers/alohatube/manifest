@@ -6,9 +6,9 @@ metadata:
   scene_urls:
   - alohatube.com/ktm/view.cgi
 # First 8 characters of SHA-256(alohatube.yml + alohatube_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
-content_hash: f9da2095a58812d9368fc3bbaef689408c0d0477b626d7b376d86835a40c6f4a
+version: "20261227.150447"
+date: "2026-12-27 15:04:47"
+content_hash: 8694849af8265cf7ecb474ff4632b1fb2fb43b72397f4f6856e64ceecad35f63
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

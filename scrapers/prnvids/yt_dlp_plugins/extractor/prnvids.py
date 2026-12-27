@@ -85,17 +85,20 @@ def _attr(tag, name):
 
 
 def _itemprop(article, name):
+    found = None
     for tag in re.findall(r"<meta\b[^>]*>", article or "", re.I | re.S):
         if (_attr(tag, "itemprop") or "").casefold() == name.casefold():
             value = _attr(tag, "content")
-            if value is not None:
-                return value
-    return None
+            if value:
+                found = value
+    return found
 
 
 def _main_article(webpage):
     match = re.search(
-        r"<article\b([^>]*itemprop=[\"']video[\"'][^>]*)>(.*?)</article>",
+        r"<article\b((?=[^>]*(?:itemprop=[\"']video[\"']|"
+        r"itemtype=[\"']https?://schema\.org/VideoObject[\"']))[^>]*)>"
+        r"(.*?)</article>",
         webpage or "", re.S | re.I)
     return match.groups() if match else (None, "")
 

@@ -215,3 +215,16 @@ def test_manifest_content_hash_matches_files():
     for name in files:
         digest.update((ROOT / name).read_bytes())
     assert f"content_hash: {digest.hexdigest()}" in manifest
+
+
+def test_stash_result_maps_performer_fields():
+    result = mv._stash_result({
+        "name": "Alex Doe",
+        "hairColor": "Brown",
+        "careerStart": "2020",
+    })
+    assert result == {
+        "name": "Alex Doe",
+        "hair_color": "Brown",
+        "career_start": "2020",
+    }

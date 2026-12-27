@@ -26,6 +26,7 @@ known_issue_ytdlp = "12milf rate-limits repeated live test runs with HTTP 429"
 [packages.alohatube]
 # The redirect target (txxx.me) is blocked through the shared proxy but works
 # direct; the Stash scraper is unaffected.
+scene_url = "https://www.alohatube.com/ktm/view.cgi?gid=240255123"
 ytdlp_direct = true
 
 [packages.analvids]
@@ -158,6 +159,9 @@ search_query = "Sexy Amateur Bts Fitness Milf Riding Big Dick"
 
 [packages.eastboys]
 scene_url = "https://www.eastboys.com/tour/eastboys-trailer/3758/antonio-pe%C3%B1a-handjob-casting"
+
+[packages.fapnado]
+scene_url = "https://www.fapnado.xxx/videos/15894/a-petite-with-pom-poms-harley-ann-wolf/"
 
 [packages.faphouse]
 scene_url = "https://faphouse.com/videos/kira-avon-my-body-7hT3vd"
@@ -541,6 +545,7 @@ skip_ytdlp = true
 performer_url = "https://www.indexxx.com/m/leyla-morgan"
 performer_name = "Leyla Morgan"
 skip_ytdlp = true
+known_issue_stash = "Cloudflare challenge does not clear through Byparr within the solver window"
 
 [packages.straightnakedthugs]
 performer_url = "https://www.straightnakedthugs.com/models/alex-rikers"

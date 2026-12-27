@@ -269,3 +269,9 @@ def test_date_and_duration_helpers():
     assert gb.clean_title(
         "Tino bisexual teens - Gay.Bingo - 1080p.mp4") == (
             "Tino bisexual teens")
+
+
+def test_stash_result_stringifies_performer_fields():
+    result = gb._stash_result({"height": 178, "circumcised": True})
+    assert result["height"] == "178"
+    assert result["circumcised"] == "Cut"

@@ -154,3 +154,7 @@ def test_scene_urls_and_locale_normalisation():
     assert hegre._locale_url(
         "https://www.hegre.com/movies/x?locale=de") == (
             "https://www.hegre.com/movies/x?locale=en")
+
+
+def test_stash_result_stringifies_height():
+    assert hegre._stash_result({"height": 178})["height"] == "178"

@@ -280,17 +280,20 @@ def clean_title(value: str) -> str:
 
 
 def _itemprop(html_text: str, name: str) -> Optional[str]:
+    found = None
     for tag in re.findall(r"<meta\b[^>]*>", html_text or "", re.I | re.S):
         if (_attr(tag, "itemprop") or "").casefold() == name.casefold():
             value = _attr(tag, "content")
-            if value is not None:
-                return value
-    return None
+            if value:
+                found = value
+    return found
 
 
 def _main_article(html_text: str) -> tuple[Optional[str], str]:
     match = re.search(
-        r"<article\b([^>]*itemprop=[\"']video[\"'][^>]*)>(.*?)</article>",
+        r"<article\b((?=[^>]*(?:itemprop=[\"']video[\"']|"
+        r"itemtype=[\"']https?://schema\.org/VideoObject[\"']))[^>]*)>"
+        r"(.*?)</article>",
         html_text or "", re.S | re.I)
     if not match:
         return None, ""

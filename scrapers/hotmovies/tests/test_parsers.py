@@ -141,3 +141,9 @@ def test_url_normalisation_rejects_wrong_shapes():
     with pytest.raises(hotmovies.ScraperError):
         hotmovies.performer_url_from(
             "https://www.hotmovies.com/porn-star/search?q=Katy")
+
+
+def test_stash_result_stringifies_duration_and_height():
+    result = hotmovies._stash_result({"duration": 7380, "height": 163})
+    assert result["duration"] == "7380"
+    assert result["height"] == "163"

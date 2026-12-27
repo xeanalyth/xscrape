@@ -205,6 +205,10 @@ class FapnadoIE(InfoExtractor):
         # the browser used.
         page_url = re.sub(
             r"(?i)^(https?://(?:www\.)?fapnado)\.xxx/", r"\1.com/", url)
+        base, _, query = page_url.partition("?")
+        if not base.endswith("/"):
+            base += "/"
+        page_url = base + ("?" + query if query else "")
         webpage = self._download_webpage(
             page_url,
             video_id,

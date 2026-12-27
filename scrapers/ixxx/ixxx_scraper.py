@@ -55,6 +55,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.cookies import CookieStore
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.stash import coerce_stash_field as _coerce_stash_field
 
 BASE = "https://www.ixxx.com"
 USER_AGENT = (
@@ -1539,10 +1540,12 @@ def _stash_result(value):
                 if "urls" not in value and item not in (None, "", [], {}):
                     result["urls"] = [item] if isinstance(item, str) else item
                 continue
+            if key == "rating":
+                continue
             if key == "tags" and isinstance(item, list):
                 result[key] = _normalise_tag_list(item)
                 continue
-            result[key] = _stash_result(item)
+            result[key] = _coerce_stash_field(key, _stash_result(item))
         return result
     if isinstance(value, list):
         return [_stash_result(item) for item in value]

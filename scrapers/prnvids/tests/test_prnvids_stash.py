@@ -117,3 +117,33 @@ def test_search_performers(monkeypatch):
         "urls": ["https://prnvids.com/actor/aaliyah-love/"],
         "details": "An actor bio.",
     }]
+
+
+def test_parse_scene_accepts_itemtype_without_itemprop_video():
+    html = """
+    <article id="post-42" class="post-42" itemprop="video" itemscope
+      itemtype="https://schema.org/VideoObject">
+      <meta itemprop="name" content="Itemtype Scene">
+      <meta itemprop="duration" content="PT2M0S">
+    </article>
+    """
+    html = html.replace('itemprop="video" ', "")
+    scene = pv.parse_scene(html, "https://prnvids.com/anal/actor-scene/")
+    assert scene["title"] == "Itemtype Scene"
+    assert scene["duration"] == 120
+    assert scene["code"] == "42"
+
+
+def test_parse_scene_prefers_last_itemprop_name():
+    html = """
+    <article id="post-252" itemscope
+      itemtype="https://schema.org/VideoObject">
+      <meta itemprop="name" content="PRNVIDS">
+      <meta itemprop="name" content="Arab Babe Mia Khalifa Gives Us The Girlfriend Experience in POV">
+      <meta itemprop="duration" content="P0DT0H11M53S">
+    </article>
+    """
+    scene = pv.parse_scene(html, "https://prnvids.com/arab-porn/arab-babe/")
+    assert scene["title"] == (
+        "Arab Babe Mia Khalifa Gives Us The Girlfriend Experience in POV")
+    assert scene["duration"] == 713

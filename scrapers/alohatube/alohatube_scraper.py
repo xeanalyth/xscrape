@@ -266,6 +266,83 @@ def decode_redirect(value: Any) -> Optional[str]:
     return target
 
 
+def _needs_redirect_lookup(value: Any) -> bool:
+    """True for a /ktm/view.cgi link that carries only a gid (no u param)."""
+    url = urllib.parse.urljoin(BASE, _html.unescape(str(value or "").strip()))
+    parsed = urllib.parse.urlsplit(url)
+    if not OUT_PATH_RE.search(parsed.path):
+        return False
+    query = urllib.parse.parse_qs(parsed.query)
+    if query.get("u") or query.get("url"):
+        return False
+    return bool(query.get("gid"))
+
+
+def _curl_final_url(url: str, proxy: str) -> Optional[str]:
+    cmd = [
+        "curl", "-fsSL", "--max-time", str(TIMEOUT), "--proxy", proxy,
+        "-A", USER_AGENT,
+        "-o", "/dev/null", "-w", "%{url_effective}", url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError as exc:  # pragma: no cover - environment specific
+        raise ScraperError(
+            "curl is required when a proxy is configured; install curl or "
+            "unset ALOHATUBE_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+        ) from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.strip() or f"exit code {proc.returncode}"
+        raise ScraperError(f"Request failed for {url}: {detail}")
+    return proc.stdout.strip() or None
+
+
+def _urllib_final_url(url: str, proxy: Optional[str]) -> Optional[str]:
+    request = urllib.request.Request(url, method="HEAD", headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+    })
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+        open_request = opener.open
+    else:
+        open_request = urllib.request.urlopen
+    try:
+        with open_request(request, timeout=TIMEOUT) as response:
+            return response.geturl()
+    except urllib.error.HTTPError as exc:
+        raise ScraperError(f"HTTP {exc.code} for {url}") from exc
+    except urllib.error.URLError as exc:
+        raise ScraperError(
+            f"Request failed for {url}: {exc.reason}. Set ALOHATUBE_PROXY, "
+            "HTTPS_PROXY or HTTP_PROXY if the site is blocked."
+        ) from exc
+
+
+def resolve_target(value: Any) -> Optional[str]:
+    """Resolve a gid-only /ktm/view.cgi link by following its HTTP redirect."""
+    if not _needs_redirect_lookup(value):
+        return decode_redirect(value)
+    url = urllib.parse.urljoin(BASE, _html.unescape(str(value).strip()))
+    proxy = _proxy()
+    if proxy and not _bypass_proxy(url):
+        if shutil.which("curl"):
+            final = _curl_final_url(url, proxy)
+        elif proxy.lower().startswith("socks"):
+            raise ScraperError(
+                "curl is required for SOCKS proxies; install curl or unset the "
+                "proxy environment variables")
+        else:
+            final = _urllib_final_url(url, proxy)
+    else:
+        final = _urllib_final_url(url, None)
+    if final and re.match(r"^https?://", final, re.I):
+        return final
+    return None
+
+
 def _target_metadata(url: str) -> Dict[str, Any]:
     """Read title/image/duration from a partner page, with a URL fallback."""
     try:
@@ -440,7 +517,7 @@ def fetch_scene(value: Any) -> Dict[str, Any]:
     if not text:
         raise ScraperError("Scene URL is empty")
     out_url = urllib.parse.urljoin(BASE, _html.unescape(text))
-    target = decode_redirect(out_url)
+    target = resolve_target(out_url)
     if not target:
         raise ScraperError(
             f"Not an Alohatube outgoing video URL: {value!r}")

@@ -8,9 +8,9 @@ metadata:
   - hotmovies.com/adult-clips/
   group_urls:
   - hotmovies.com/
-version: "20261224.215554"
-date: "2026-12-24 21:55:54"
-content_hash: 1dfa42bee8d5a3f22f4a5fd2346bc9878e45927666ca8db83f0739af4f1c8380
+version: "20261227.150447"
+date: "2026-12-27 15:04:47"
+content_hash: b90458ebeca7866134fe825bdcdac4bc93b6b095d7e0f4e11b691743b7ea5f4d
 requires: []
 source_repository: https://xeanalyth.github.io/xscrape/main/index.yml
 files:

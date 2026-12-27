@@ -106,3 +106,22 @@ def test_stash_scene_by_fragment_uses_filename(monkeypatch):
                            "Stepsister Fucked In The Shower.mp4"}],
     })
     assert result["code"] == "240255123"
+
+
+def test_fetch_scene_resolves_gid_only_redirect(monkeypatch):
+    gid_only = "https://www.alohatube.com/ktm/view.cgi?gid=240255123"
+    requests = []
+
+    def fake_final(url, proxy=None):
+        requests.append(url)
+        return TARGET_URL
+
+    monkeypatch.setattr(alohatube, "_urllib_final_url", fake_final)
+    monkeypatch.setattr(alohatube, "_proxy", lambda: None)
+    monkeypatch.setattr(alohatube, "http_text", lambda url, proxy=None: SCENE_HTML)
+
+    scene = alohatube.fetch_scene(gid_only)
+    assert requests == [gid_only]
+    assert scene["code"] == "240255123"
+    assert scene["title"] == (
+        "Skinny Big Tits Hot Cute Teen Stepsister Fucked In The Shower")

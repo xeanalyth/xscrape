@@ -12,9 +12,9 @@ metadata:
   - hegre.com/films
   - hegre.com/massage
   - hegre.com/sexed
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
-content_hash: a1a32315b047f3a3bd142e9be7908b89549c123ae270339e2e7f4fe39295a6b6
+version: "20261227.150447"
+date: "2026-12-27 15:04:47"
+content_hash: da4265a2f13cc8a8ceb3b08e18da1be6a2c6693dfc686ee9a290f0eadcdd0989
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -140,3 +140,33 @@ def test_flaresolverr_payload_skips_bypassed_hosts(monkeypatch):
     assert yx._flaresolverr_text(SCENE_URL) == "<html/>"
     assert "proxy" not in captured
     assert captured["session"] == yx.FLARESOLVERR_SESSION
+
+
+def test_search_queries_shorten_long_titles():
+    queries = yx.search_queries(
+        "Insane guy anal fucks three slaves")
+    assert queries == [
+        "Insane guy anal fucks three slaves",
+        "Insane guy anal fucks three",
+        "Insane guy anal fucks",
+        "Insane guy anal",
+        "Insane guy",
+    ]
+
+
+def test_search_scenes_falls_back_to_shorter_query(monkeypatch):
+    calls = []
+
+    def fake_search_once(query, limit=20):
+        calls.append(query)
+        if query == "Insane guy anal fucks three":
+            return yx.parse_scene_list(fixture("search.html"), limit=1)
+        return []
+
+    monkeypatch.setattr(yx, "_search_once", fake_search_once)
+    results = yx.search_scenes("Insane guy anal fucks three slaves")
+    assert len(results) == 1
+    assert calls[:2] == [
+        "Insane guy anal fucks three slaves",
+        "Insane guy anal fucks three",
+    ]

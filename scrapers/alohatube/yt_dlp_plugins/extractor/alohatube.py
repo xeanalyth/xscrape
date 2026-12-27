@@ -19,6 +19,7 @@ import re
 import urllib.parse
 
 from yt_dlp.extractor.common import InfoExtractor
+from yt_dlp.networking import Request
 from yt_dlp.utils import ExtractorError, determine_ext
 
 __all__ = ["AlohatubeIE"]
@@ -46,6 +47,17 @@ def decode_target(url):
     if not re.match(r"^https?://", target, re.I):
         return None
     return target
+
+
+def needs_redirect_lookup(url):
+    """True for a /ktm/view.cgi link with a gid but no destination param."""
+    parsed = urllib.parse.urlsplit(str(url or ""))
+    if "/ktm/view.cgi" not in parsed.path:
+        return False
+    query = urllib.parse.parse_qs(parsed.query)
+    if query.get("u") or query.get("url"):
+        return False
+    return bool(query.get("gid"))
 
 
 def _title_from_url(url):
@@ -85,9 +97,25 @@ class AlohatubeIE(InfoExtractor):
             return str(gid)
         return hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
 
+    def _resolve_redirect(self, url, video_id):
+        response = self._request_webpage(
+            Request(url, method="HEAD"), video_id,
+            note="Resolving Alohatube outgoing link", fatal=False)
+        if not response:
+            return None
+        try:
+            final = response.url
+        finally:
+            response.close()
+        if final and re.match(r"^https?://", final, re.I):
+            return final
+        return None
+
     def _real_extract(self, url):
         video_id = self._match_id(url)
         target = decode_target(url)
+        if not target and needs_redirect_lookup(url):
+            target = self._resolve_redirect(url, video_id)
         if not target:
             raise ExtractorError(
                 "Could not decode the Alohatube outgoing link", expected=True)

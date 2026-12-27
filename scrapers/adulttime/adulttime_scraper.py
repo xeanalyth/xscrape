@@ -900,7 +900,6 @@ def parse_gallery(hit: Dict[str, Any],
         "url": source_url or _gallery_url(hit, preferred),
         "date": hit.get("date_online") or hit.get("release_date"),
         "studio": _studio_for_hit(hit),
-        "image": _gallery_picture(hit),
     }
     set_id = hit.get("set_id") or hit.get("photoset_id")
     if set_id:
