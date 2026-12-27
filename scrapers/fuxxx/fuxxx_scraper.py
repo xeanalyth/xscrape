@@ -324,25 +324,44 @@ def _performers(video: Dict[str, Any]) -> List[Dict[str, str]]:
     return result
 
 
-def _tags(video: Dict[str, Any]) -> List[Dict[str, str]]:
-    tags = video.get("tags")
-    if isinstance(tags, dict):
-        names = [
-            item.get("title")
-            for item in tags.values()
-            if isinstance(item, dict) and item.get("title")
+def _tag_names(value: Any) -> List[str]:
+    if isinstance(value, dict):
+        return [
+            str(item.get("title")) if isinstance(item, dict) else str(item)
+            for item in value.values()
+            if (isinstance(item, dict) and item.get("title")) or isinstance(item, str)
         ]
-    elif isinstance(tags, str):
-        names = [part.strip() for part in tags.split(",")]
-    else:
+    if isinstance(value, list):
+        return [
+            str(item.get("title") if isinstance(item, dict) else item)
+            for item in value
+            if (isinstance(item, dict) and item.get("title")) or isinstance(item, str)
+        ]
+    if isinstance(value, str):
         names = []
+        for part in value.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            # categories_data entries are "dir|id|Title".
+            names.append(part.rsplit("|", 1)[-1].strip())
+        return names
+    return []
+
+
+def _tags(video: Dict[str, Any]) -> List[Dict[str, str]]:
+    """Collect the video's tags and categories into one deduplicated list."""
+    names: List[str] = []
+    for key in ("tags", "categories", "categories_data"):
+        names.extend(_tag_names(video.get(key)))
 
     seen = set()
     result = []
     for name in names:
         cleaned = name.strip()
-        if cleaned and cleaned not in seen:
-            seen.add(cleaned)
+        key = cleaned.casefold()
+        if cleaned and key not in seen:
+            seen.add(key)
             result.append({"name": cleaned})
     return result
 

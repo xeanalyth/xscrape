@@ -123,6 +123,50 @@ def test_scene_fragment_skips_get_full_video_studio():
     assert "studio" not in fragment
 
 
+def test_scene_fragment_uses_categories_when_tags_are_empty():
+    video = {
+        "video_id": "1017821",
+        "title": "Wild New Year college orgy, part 4",
+        "dir": "wild-new-year-college-orgy-part-4",
+        "post_date": "2024-11-14 00:06:18",
+        "tags": None,
+        "categories": {
+            "1598": {"title": "Blonde", "dir": "blonde"},
+            "1585": {"title": "Brunette", "dir": "brunette"},
+            "1417": {"title": "Lesbian", "dir": "lesbian"},
+        },
+        "models": {},
+        "channel": {"title": "WTF Pass", "dir": "wtf-pass"},
+        "thumb": "https://example.test/thumb.jpg",
+    }
+
+    fragment = fx.scene_fragment(video)
+
+    assert fragment["tags"] == [
+        {"name": "Blonde"},
+        {"name": "Brunette"},
+        {"name": "Lesbian"},
+    ]
+
+
+def test_scene_fragment_merges_tags_and_categories_without_case_duplicates():
+    video = {
+        "video_id": "2130394",
+        "title": "What A Woman - Alisa I",
+        "dir": "what-a-woman-alisa-i",
+        "tags": {"11044": {"title": "boobs", "dir": "boobs"}},
+        "categories": {
+            "1854": {"title": "Boobs", "dir": "boobs"},
+            "1598": {"title": "Blonde", "dir": "blonde"},
+        },
+        "models": {},
+    }
+
+    fragment = fx.scene_fragment(video)
+
+    assert fragment["tags"] == [{"name": "boobs"}, {"name": "Blonde"}]
+
+
 def test_scene_fragment_skips_ignored_studio_dir():
     video = {
         "video_id": "1",
