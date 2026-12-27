@@ -1,0 +1,19 @@
+id: pornotubeguru
+name: "PornoTubeguru (XS)"
+metadata:
+  description: Scene metadata for pornotubeguru.com (free phono-theme tube aggregator; tags, HLS stream, Cloudflare solver fallback). No performer pages.
+  performer_urls: []
+  scene_urls:
+  - pornotubeguru.com/?v=
+  - pornotubeguru.com/c/?
+version: "20261228.000001"
+date: "2026-12-28 00:00:01"
+content_hash: 1f61a8ab34431569450d576b6e69d20c158d2b04b594b68b5e84c30ff4880720
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornotubeguru.yml
+- pornotubeguru_scraper.py

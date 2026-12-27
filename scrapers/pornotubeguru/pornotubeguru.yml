@@ -1,0 +1,42 @@
+name: "PornoTubeguru (XS)"
+
+# PornoTubeguru is a free tube aggregator running the custom "phono" theme.
+# Scene URLs are query URLs, /?v=<token>&c=<name>; related-video links use
+# /c/?... and redirect to the canonical scene URL. There are no performer
+# pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornotubeguru.com/?v=
+      - pornotubeguru.com/c/?
+    script:
+      - python3
+      - pornotubeguru_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - pornotubeguru_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornotubeguru_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornotubeguru_scraper.py
+    - --stash
+    - sceneByFragment

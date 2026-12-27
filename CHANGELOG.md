@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-28
+
+- **NEW SCRAPER: PornoTubeguru.** Adds a Stash package for pornotubeguru.com, a free tube aggregator running the custom "phono" theme. Scene URLs are query URLs (`/?v=<token>&c=<name>`) and related `/c/?...` links redirect to them. Scene actions cover URL, name, fragment and query fragment; scene pages supply the title, thumbnail, duration and tag list including the category, and the site has no performer pages. Name and fragment lookups retry with shorter leading-word queries when the search results are noisy. The scraper uses browser impersonation with FlareSolverr/Byparr as the Cloudflare fallback, and the package ships a yt-dlp extractor for the free HLS stream that also falls back to the configured solver when challenged.
+
 ## 2026-12-25
 
 - **NEW SCRAPER: JustSexTube.** Adds a Stash package for justsextube.com, a free tube aggregator running the custom "phono" theme. Scene URLs are query URLs (`/?video=<token>&c=<name>`) and related `/c/?...` links redirect to them. Scene actions cover URL, name, fragment and query fragment; scene pages supply the title, thumbnail, duration and tag list. The site has no performer pages, so no performer actions are offered. Search results are noisy for long titles, so name and fragment lookups retry with shorter leading-word queries. The scraper uses `curl_cffi` browser impersonation with a direct retry when the proxy is challenged and FlareSolverr as a last resort. The package ships a yt-dlp extractor for the free HLS stream.
