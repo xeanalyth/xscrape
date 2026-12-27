@@ -92,6 +92,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | OK.XXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search). |
 | PeekVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows). |
 | PimpBunny | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required. |
+| PlayVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources). |
 | Porn Mega Load | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
 | PornBaker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornbaker.com (JSON-LD). |
 | PornBimbo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages). |

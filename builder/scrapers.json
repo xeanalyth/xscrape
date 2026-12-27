@@ -468,7 +468,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-25T00:00:02.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API).",
     "disabled": false
   },
@@ -511,7 +511,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Group and performer metadata for adultfilmindex.com (Stash JSON API).",
     "disabled": false
   },
@@ -554,7 +554,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).",
     "disabled": false
   },
@@ -1354,7 +1354,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).",
     "disabled": false
   },
@@ -2362,7 +2362,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene and performer metadata for gay.bingo (microdata, videoInfo JSON, linked models, tags, model profiles and title search).",
     "disabled": false
   },
@@ -2673,7 +2673,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).",
     "disabled": false
   },
@@ -2716,7 +2716,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).",
     "disabled": false
   },
@@ -2802,7 +2802,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:55:54.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },
@@ -3206,7 +3206,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -3697,7 +3697,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T22:06:20.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene, post and performer metadata for manyvids.com (BFF search API and store/feed APIs).",
     "disabled": false
   },
@@ -4128,7 +4128,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:04:47.000Z",
     "notes": "Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).",
     "disabled": false
   },
@@ -4176,6 +4176,48 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-24T21:11:35.000Z",
     "notes": "Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
+    "disabled": false
+  },
+  {
+    "name": "PlayVids",
+    "id": "playvids",
+    "filename": "playvids/playvids.yml",
+    "sites": [
+      "playvids.com/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-27T15:11:12.000Z",
+    "notes": "Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources).",
     "disabled": false
   },
   {
@@ -5113,7 +5155,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:12:45.000Z",
     "notes": "Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).",
     "disabled": false
   },
@@ -6577,7 +6619,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:02:26.000Z",
     "notes": "Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges).",
     "disabled": false
   },
@@ -8035,7 +8077,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-27T15:06:41.000Z",
     "notes": "Scene metadata for yousex.me (Article JSON-LD and page metadata).",
     "disabled": false
   },

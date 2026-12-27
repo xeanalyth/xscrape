@@ -1,0 +1,19 @@
+id: playvids
+name: "PlayVids (XS)"
+metadata:
+  description: Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources).
+  performer_urls:
+  - playvids.com/
+  scene_urls:
+  - playvids.com/
+version: "20261227.151112"
+date: "2026-12-27 15:11:12"
+content_hash: 03dee35e378566d3b967e61f6cd477aac22da0615497e6875c0e86f784e0e375
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- playvids.yml
+- playvids_scraper.py

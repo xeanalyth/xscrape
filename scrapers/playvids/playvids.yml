@@ -1,0 +1,77 @@
+name: "PlayVids (XS)"
+
+# PlayVids is a server-rendered tube. Scene URLs are
+# /<locale>/<short-id>/<slug> (locale and /vf/ marker optional), with legacy
+# /v/<short-id> and /embed/<short-id> forms. Scene pages expose a schema.org
+# VideoObject block and a detail block with performers, categories and tags;
+# the linked channel is used as the studio. User uploads are not mapped to a
+# studio. Performer profiles live at /pornstar/<slug>, and name lookup uses
+# the header autocomplete (/s/suggests-all).
+
+sceneByURL:
+  - action: script
+    url:
+      - playvids.com/
+    script:
+      - python3
+      - playvids_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - playvids_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - playvids_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - playvids_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - playvids.com/
+    script:
+      - python3
+      - playvids_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - playvids_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - playvids_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.playvids.com/'
