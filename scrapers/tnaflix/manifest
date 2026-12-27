@@ -6,9 +6,9 @@ metadata:
   - tnaflix.com/profile/
   scene_urls:
   - tnaflix.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
-content_hash: a11c7a2675bd30ae0e55823a82938d49799581a40f730645a74874de89ffd13d
+version: "20261227.150226"
+date: "2026-12-27 15:02:26"
+content_hash: fdb53d3cafcca207989bbb6f97fe610fd23d0eae1b080c5431e9555d72475986
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

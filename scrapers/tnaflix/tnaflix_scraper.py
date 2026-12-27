@@ -164,6 +164,19 @@ def _attr(tag: str, name: str) -> Optional[str]:
     return _html.unescape(match.group(2)).strip() if match else None
 
 
+def _meta_content(html_text: str, *keys: str) -> Optional[str]:
+    wanted = {key.casefold() for key in keys}
+    for tag in re.findall(r"<meta\b[^>]*>", html_text or "", re.I):
+        key = (_attr(tag, "property") or _attr(tag, "name")
+               or _attr(tag, "itemprop") or "")
+        if key.casefold() not in wanted:
+            continue
+        content = _attr(tag, "content")
+        if content:
+            return content
+    return None
+
+
 def _canonical(html_text: str, fallback: str) -> str:
     for tag in re.findall(r"<link\b[^>]*>", html_text or "", re.I):
         if re.search(r"\brel\s*=\s*[\"']?canonical\b", tag, re.I):
@@ -349,9 +362,16 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
     if not title:
         raise ScraperError("Video has no title")
 
-    thumbs = video.get("thumbnailUrl")
-    image = _clean_text(thumbs[0] if isinstance(thumbs, list) and thumbs
-                        else thumbs)
+    # Older scenes keep a legacy JSON-LD thumbnailUrl whose resized variant
+    # can return 404, while og:image still points at a working copy.
+    image = _clean_text(_meta_content(
+        html_text, "og:image", "twitter:image"))
+    if not image:
+        thumbs = video.get("thumbnailUrl")
+        image = _clean_text(thumbs[0] if isinstance(thumbs, list) and thumbs
+                            else thumbs)
+    if not image:
+        image = _clean_text(_meta_content(html_text, "image"))
     if not image:
         image = _attr(_match(r"(<video\b[^>]*>)", html_text) or "", "poster")
     if image:

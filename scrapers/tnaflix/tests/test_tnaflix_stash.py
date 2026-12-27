@@ -50,6 +50,18 @@ def test_parse_scene_performers_and_description_fallback():
         {"name": "Annabelle Lee",
          "url": "https://www.tnaflix.com/profile/annabelle-lee-1639"},
     ]
+    assert scene["image"].endswith("/5_2144115l.jpg")
+
+
+def test_parse_scene_prefers_og_image_over_legacy_thumbnail():
+    html = (
+        '<meta content="https://img.example/og/12.jpg" property="og:image">'
+        '<script type="application/ld+json">'
+        '{"@type":"VideoObject","name":"Example",'
+        '"thumbnailUrl":"https://img.example/legacy/12.jpg"}</script>'
+        '<video poster="https://img.example/legacy/12.jpg"></video>')
+    scene = tf.parse_scene(html, SCENE_URL)
+    assert scene["image"] == "https://img.example/og/12.jpg"
 
 
 def test_parse_scene_skips_placeholder_description():

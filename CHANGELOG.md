@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-28
 
+- **UPDATED SCRAPER: TNAFlix.** Scene artwork now prefers the page's Open Graph image over the legacy JSON-LD `thumbnailUrl`, so older scenes whose resized JSON-LD variant returns HTTP 404 still supply a working cover image to Stash and the Scrape Orchestrator.
 - **NEW SCRAPER: PornoTubeguru.** Adds a Stash package for pornotubeguru.com, a free tube aggregator running the custom "phono" theme. Scene URLs are query URLs (`/?v=<token>&c=<name>`) and related `/c/?...` links redirect to them. Scene actions cover URL, name, fragment and query fragment; scene pages supply the title, thumbnail, duration and tag list including the category, and the site has no performer pages. Name and fragment lookups retry with shorter leading-word queries when the search results are noisy. The scraper uses browser impersonation with FlareSolverr/Byparr as the Cloudflare fallback, and the package ships a yt-dlp extractor for the free HLS stream that also falls back to the configured solver when challenged.
 
 ## 2026-12-25
