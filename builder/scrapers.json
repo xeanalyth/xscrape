@@ -4722,6 +4722,49 @@
     "disabled": false
   },
   {
+    "name": "PornLUX",
+    "id": "pornlux",
+    "filename": "pornlux/pornlux.yml",
+    "sites": [
+      "pornlux.com/video/",
+      "pornlux.com/pornstar/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-27T17:09:45.000Z",
+    "notes": "Scene and performer metadata for pornlux.com (index of Pornhub and xHamster videos; scene pages, title search and performer JSON search, plus a local yt-dlp extractor that delegates embeds to the source extractors).",
+    "disabled": false
+  },
+  {
     "name": "PornoLab",
     "id": "pornolab",
     "filename": "pornolab/pornolab.yml",
