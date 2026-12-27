@@ -1,0 +1,42 @@
+name: "JustSexTube (XS)"
+
+# JustSexTube is a free tube aggregator running the custom "phono" theme.
+# Scene URLs are query URLs, /?video=<token>&c=<name>; related-video links
+# use /c/?... and redirect to the canonical scene URL. There are no performer
+# pages, so only scene actions are provided.
+
+sceneByURL:
+  - action: script
+    url:
+      - justsextube.com/?video=
+      - justsextube.com/c/?
+    script:
+      - python3
+      - justsextube_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - justsextube_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - justsextube_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - justsextube_scraper.py
+    - --stash
+    - sceneByFragment

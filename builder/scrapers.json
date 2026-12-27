@@ -3256,6 +3256,49 @@
     "disabled": false
   },
   {
+    "name": "JustSexTube",
+    "id": "justsextube",
+    "filename": "justsextube/justsextube.yml",
+    "sites": [
+      "justsextube.com/?video=",
+      "justsextube.com/c/?"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "notes": "Scene metadata for justsextube.com (free phono-theme tube aggregator; tags, HLS stream and browser impersonation). No performer pages.",
+    "disabled": false
+  },
+  {
     "name": "KePorn",
     "id": "keporn",
     "filename": "keporn/keporn.yml",

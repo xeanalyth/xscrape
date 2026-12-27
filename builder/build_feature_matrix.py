@@ -122,7 +122,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "bangbros": None, "bdsmx": None, "boyfriendtv": None, "brazzers": None,
     "classicretrosex": None, "czechhunter": None, "gay0day": None,
     "gayxnow": None,
-    "hdzog": None, "hqporner": None, "loyalfans": None,
+    "hdzog": None, "hqporner": None, "justsextube": None, "loyalfans": None,
     "manporn": None, "pornolab": None, "qorno": None, "realitykings": None,
     "realitylovers": None, "rule34video": None, "subbyhubby": None,
     "txxx": None,
