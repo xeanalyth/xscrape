@@ -41,6 +41,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | DefineBabe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for definebabe.com (script based). |
 | DrTuber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for drtuber.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback. |
 | EastBoys | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for eastboys.com (JSON-LD). |
+| EMPFlix | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for empflix.com (TNAFlix network; schema.org VideoObject, scene tags, profile pages and a local yt-dlp extractor for the signed MP4 sources). |
 | EPORNER | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for eporner.com via the public Eporner API v2. |
 | eros.ws | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores. |
 | FAKings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | — | Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages). |

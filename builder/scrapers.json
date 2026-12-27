@@ -1863,6 +1863,49 @@
     "disabled": false
   },
   {
+    "name": "EMPFlix",
+    "id": "empflix",
+    "filename": "empflix/empflix.yml",
+    "sites": [
+      "empflix.com/",
+      "empflix.com/profile/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "notes": "Scene and performer metadata for empflix.com (TNAFlix network; schema.org VideoObject, scene tags, profile pages and a local yt-dlp extractor for the signed MP4 sources).",
+    "disabled": false
+  },
+  {
     "name": "EPORNER",
     "id": "eporner",
     "filename": "eporner/eporner.yml",
