@@ -1,0 +1,83 @@
+name: "4kPorn.XXX (XS)"
+
+# 4kPorn.XXX runs KVS. Scene pages expose a flashvars block and server-rendered
+# Pornstars, category and tag rows; model pages live under /models/<slug>/ and
+# title search uses /search/<query>/. Every page answers a Cloudflare challenge
+# to a plain HTTP client, so the family runtime impersonates a browser and falls
+# back to FlareSolverr/Byparr.
+
+sceneByURL:
+  - action: script
+    url:
+      - 4kporn.xxx/videos/
+      - 4kporn.xxx/embed/
+    script:
+      - python3
+      - 4kporn_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - 4kporn
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - 4kporn_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - 4kporn
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - 4kporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - 4kporn
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - 4kporn_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - 4kporn
+
+performerByURL:
+  - action: script
+    url:
+      - 4kporn.xxx/models/
+    script:
+      - python3
+      - 4kporn_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - 4kporn
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - 4kporn_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - 4kporn
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - 4kporn_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - 4kporn

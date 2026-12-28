@@ -11,6 +11,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | 21Sextury | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs). |
 | 2beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search). |
 | 3Movs | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for 3movs.com (KVS flashvars). |
+| 4kPorn.XXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr). |
 | Adult Time | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API). |
 | AdultFilmIndex | ✓ | ✓ | — | — | — | — | ✓ | — | ✓ | — | — | — | — | ✓ | — | — | Group and performer metadata for adultfilmindex.com (Stash JSON API). |
 | Aloha Tube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | ✓ | Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback). |

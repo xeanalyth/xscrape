@@ -8,6 +8,7 @@ fragment wiring live here.
 Supported sites:
 
 - 3Movs
+- 4kPorn.XXX
 - Analdin
 - AveXXX
 - BabesTube
@@ -62,7 +63,7 @@ Every entry point accepts the standard explicit Stash form
 ## yt-dlp extractors
 
 The family ships one extractor module covering the sites that expose free
-media: BabesTube, BDSMhole, Analdin, CrazyPorn, Gay0Day, GayXNow, HDTube, inXXX, Love4Porn,
+media: 4kPorn.XXX, BabesTube, BDSMhole, Analdin, CrazyPorn, Gay0Day, GayXNow, HDTube, inXXX, Love4Porn,
 PornBimbo, PornID, PornoReino, PornGem, PornTrex, RAT.XXX, SexVid, Sleazy N Easy, TeenPorn24, TrahKino, XGroovy,
 Xozilla, inXXX, XXXi.PORN, xCafe and OK.XXX. 3Movs, Pornicom, VikiPorn and AveXXX expose no free stream the
 extractor can resolve, so those packages are Stash-only. The installer merges
@@ -71,12 +72,16 @@ package.
 
 Love4Porn and CrazyPorn answer every request with a Cloudflare challenge, so
 both the scraper and the extractor fetch pages through a solver (FlareSolverr
-by default, or Byparr with `USE_SOLVER=byparr`). Configure
+by default, or Byparr with `USE_SOLVER=byparr`). 4kPorn.XXX uses `curl_cffi`
+Chrome impersonation first and falls back to the solver when the challenge is
+not cleared; `KVS_IMPERSONATE` overrides the browser profile. Configure
 `KVS_FLARESOLVERR_URL` (or `FLARESOLVERR_URL`) and, optionally,
 `KVS_FLARESOLVERR_TIMEOUT_MS` (default 45000). In FlareSolverr mode both
 clients reuse named sessions (`KVS_FLARESOLVERR_SESSION`, default `kvs` for
 Stash and `kvs-ytdlp` for yt-dlp), rebuilding a dead session once; Byparr is
-stateless and uses per-request `X-Proxy-*` headers. See
+stateless and uses per-request `X-Proxy-*` headers. Solver cookies are stored
+in the shared cookie jar and replayed on the matching proxy route by both the
+Stash runtime and the 4kPorn yt-dlp extractor. See
 [the solver guide](https://github.com/xeanalyth/xscrape/blob/main/docs/SOLVERS.md) for solver setup and
 shared behaviour.
 

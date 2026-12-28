@@ -217,6 +217,50 @@
     "disabled": false
   },
   {
+    "name": "4kPorn.XXX",
+    "id": "4kporn",
+    "filename": "4kporn/4kporn.yml",
+    "sites": [
+      "4kporn.xxx/videos/",
+      "4kporn.xxx/embed/",
+      "4kporn.xxx/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T16:07:01.000Z",
+    "notes": "Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr).",
+    "disabled": false
+  },
+  {
     "name": "Adult Time",
     "id": "adulttime",
     "filename": "adulttime/adulttime.yml",

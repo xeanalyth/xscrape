@@ -44,6 +44,7 @@ shared = "_xscrape_shared"
 # Site package id -> family key. Packages not listed here have no family
 # requirement yet.
 [site_family]
+"4kporn" = "kvs"
 "01tube" = "spa"
 "bdsmx" = "spa"
 "fuxxx" = "spa"

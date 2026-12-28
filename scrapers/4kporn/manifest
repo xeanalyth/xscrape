@@ -1,0 +1,21 @@
+id: 4kporn
+name: "4kPorn.XXX (XS)"
+metadata:
+  description: Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr).
+  performer_urls:
+  - 4kporn.xxx/models/
+  scene_urls:
+  - 4kporn.xxx/videos/
+  - 4kporn.xxx/embed/
+version: "20261228.160701"
+date: "2026-12-28 16:07:01"
+content_hash: 3ace8c28064b1b2d9ae0203ac136c7a59aaf0e057cea2adebdcb79f6f0076e3d
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- 4kporn.yml
+- 4kporn_scraper.py

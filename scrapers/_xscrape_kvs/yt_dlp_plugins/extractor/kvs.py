@@ -39,9 +39,11 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import (
@@ -77,8 +79,8 @@ __all__ = [
     "XxxiIE", "InxxxIE",
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
     "Gay0DayIE",
-    "PornBimboIE", "PornoReinoIE", "Love4PornIE", "CrazyPornIE", "OkXxxIE",
-    "TeenPorn24IE", "XCafeIE",
+    "PornBimboIE", "PornoReinoIE", "FourKPornIE", "Love4PornIE",
+    "CrazyPornIE", "OkXxxIE", "TeenPorn24IE", "XCafeIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -855,17 +857,18 @@ def _solver_proxy(ie):
     return None
 
 
-def _solver_page(url, proxy=None):
+def _solver_page(url, proxy=None, timeout_ms=None):
     """Return the solved page HTML, or ``None`` when the solver is unavailable."""
     if not FLARESOLVERR_URL:
         return None
+    timeout_ms = int(timeout_ms or FLARESOLVERR_TIMEOUT)
     payload = {
         "cmd": "request.get",
         "url": url,
-        "maxTimeout": FLARESOLVERR_TIMEOUT,
+        "maxTimeout": timeout_ms,
     }
     data = _request_with_session_shared(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        FLARESOLVERR_URL, payload, timeout_ms / 1000 + 10,
         session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         return None
@@ -2207,6 +2210,185 @@ def _labelled_links(webpage, label, href_part, base):
     return names
 
 
+def _cookie_egress_key(proxy):
+    text = str(proxy or "").strip()
+    if not text:
+        return "direct"
+    parts = urllib.parse.urlsplit(text)
+    if not parts.hostname:
+        return text
+    user = parts.username or ""
+    auth = user + "@" if user else ""
+    port = ":{}".format(parts.port) if parts.port else ""
+    return "{}://{}{}{}".format(
+        (parts.scheme or "http").casefold(), auth, parts.hostname, port)
+
+
+def _cookie_store_file():
+    configured = os.environ.get("XSCRAPE_COOKIE_DIR")
+    if configured and configured.strip():
+        path = (
+            Path(configured.strip()).expanduser() / "cookies.json")
+        return path if path.is_file() else None
+    candidates = []
+    here = Path(__file__).resolve()
+    for parents in (3, 2):
+        try:
+            candidates.append(
+                here.parents[parents] / "_xscrape_shared" / ".state"
+                / "cookies" / "cookies.json")
+        except IndexError:
+            pass
+    candidates.append(
+        Path.home() / ".cache" / "xscrape" / "cookies" / "cookies.json")
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
+def _bound_clearance_headers(url, proxy):
+    """Replay solver clearance cookies stored by the Stash scraper."""
+    path = _cookie_store_file()
+    if path is None:
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    cookies = payload.get("cookies") if isinstance(payload, dict) else None
+    if not isinstance(cookies, list):
+        return {}
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").casefold()
+    request_path = parts.path or "/"
+    scheme = parts.scheme or ""
+    egress = _cookie_egress_key(proxy)
+    now = time.time()
+    selected = []
+    bound_ua = None
+    for entry in cookies:
+        if not isinstance(entry, dict):
+            continue
+        binding = entry.get("binding")
+        if not isinstance(binding, dict):
+            continue
+        if str(binding.get("egress") or "") != egress:
+            continue
+        try:
+            if entry.get("expires") is not None and float(
+                    entry["expires"]) <= now:
+                continue
+        except (TypeError, ValueError):
+            pass
+        if entry.get("secure") and scheme != "https":
+            continue
+        cookie_path = str(entry.get("path") or "/")
+        if not (request_path == cookie_path
+                or (request_path.startswith(cookie_path)
+                    and (cookie_path.endswith("/")
+                         or request_path[len(cookie_path)] == "/"))):
+            continue
+        domain = str(entry.get("domain") or "").casefold().lstrip(".")
+        if not (host == domain or host.endswith("." + domain)):
+            continue
+        selected.append(entry)
+        bound_ua = str(binding.get("user_agent") or bound_ua or "")
+    if not selected:
+        return {}
+    selected.sort(
+        key=lambda item: (
+            len(str(item.get("path") or "/")), str(item.get("name"))),
+        reverse=True)
+    headers = {
+        "Cookie": "; ".join(
+            "{}={}".format(item["name"], item["value"])
+            for item in selected),
+    }
+    if bound_ua:
+        headers["User-Agent"] = bound_ua
+    return headers
+
+
+class FourKPornIE(_KvsTubeIE):
+    _SITE = "4kporn.xxx"
+    _VALID_URL = (
+        r"https?://(?:www\.)?4kporn\.xxx/(?:videos|embed)/(?P<id>\d+)"
+    )
+    _GENERIC_DESCRIPTIONS = frozenset({
+        "find the best and latest hd porn videos here, "
+        "search by tag, category, model, date.",
+    })
+    _SOLVER_TIMEOUT_MS = int(
+        os.environ.get("KVS_FLARESOLVERR_TIMEOUT_MS") or 60000)
+    _TESTS = [
+        {
+            "url": (
+                "https://4kporn.xxx/videos/22144/"
+                "college-slut-s-first-time9/"
+            ),
+            "info_dict": {
+                "id": "22144",
+                "title": (
+                    "College Slut's First Time Swinger Party - "
+                    "Facialized by Multiple Men"
+                ),
+                "ext": "mp4",
+                "duration": 598,
+                "upload_date": "20201206",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+            "skip": "Cloudflare challenge requires curl_cffi or FlareSolverr",
+        },
+        {
+            "url": "https://4kporn.xxx/embed/22144",
+            "only_matching": True,
+        },
+    ]
+
+    def _fetch_page(self, url, video_id):
+        try:
+            from curl_cffi import requests as curl_requests
+        except ImportError:
+            curl_requests = None
+        proxy = _solver_proxy(self)
+        if curl_requests is not None:
+            headers = {
+                "Accept": (
+                    "text/html,application/xhtml+xml,application/xml;"
+                    "q=0.9,*/*;q=0.8"
+                ),
+                "Accept-Language": "en-US,en;q=0.9",
+            }
+            headers.update(_bound_clearance_headers(url, proxy))
+            kwargs = {
+                "impersonate": (
+                    os.environ.get("KVS_IMPERSONATE", "chrome") or "chrome"),
+                "timeout": 30,
+                "headers": headers,
+                "allow_redirects": True,
+            }
+            if proxy:
+                kwargs["proxies"] = {"http": proxy, "https": proxy}
+            try:
+                response = curl_requests.get(url, **kwargs)
+                if (response.status_code < 400
+                        and not _looks_blocked(response.text)):
+                    return response.text
+            except Exception:
+                pass
+        solved = _solver_page(
+            url, proxy, timeout_ms=self._SOLVER_TIMEOUT_MS)
+        if solved is not None and not _looks_blocked(solved):
+            return solved
+        raise ExtractorError(
+            "Cloudflare challenge. Install curl_cffi or configure "
+            "FlareSolverr/Byparr.",
+            expected=True,
+        )
+
+
 class Love4PornIE(_KvsTubeIE):
     _SITE = "love4porn.com"
     _VALID_URL = (
@@ -2427,6 +2609,7 @@ class OkXxxIE(_KvsTubeIE):
             )
         return self._extract_flashvars_info(
             page_url, url_id, webpage, flashvars)
+
 
 
 class TeenPorn24IE(_KvsTubeIE):

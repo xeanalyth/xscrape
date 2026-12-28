@@ -18,6 +18,12 @@ concurrency = 4
 stash_timeout = 90
 ytdlp_timeout = 120
 
+[packages.4kporn]
+scene_url = "https://4kporn.xxx/videos/22144/college-slut-s-first-time9/"
+performer_url = "https://4kporn.xxx/models/cory-chase/"
+performer_name = "Cory Chase"
+search_query = "College Slut's First Time Swinger Party - Facialized by Multiple Men"
+
 [packages.12milf]
 scene_url = "https://www.12milf.com/my-wife-gets-a-taste-of-black-cock-in-our-car-onyx-reign/"
 known_issue_stash = "12milf rate-limits repeated live test runs with HTTP 429"

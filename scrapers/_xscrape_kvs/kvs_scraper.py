@@ -68,6 +68,7 @@ PROXY_ENV_VARS = (
 )
 TIMEOUT = 30
 SEARCH_QUERY_MAX_CHARS = 80
+IMPERSONATE = os.environ.get("KVS_IMPERSONATE", "chrome") or "chrome"
 
 # Some KVS sites answer every request with a Cloudflare challenge, including
 # the media files.  For those sites a solved challenge is the only way in;
@@ -518,6 +519,27 @@ SITES: Dict[str, Dict[str, Any]] = {
         "search_url": "https://ok.xxx/search/?q={query}",
         "performer_index": "https://ok.xxx/models/",
     },
+    "4kporn": {
+        "name": "4kPorn.XXX",
+        "base": "https://4kporn.xxx",
+        "scene_url": re.compile(
+            r"^https?://(?:www\.)?4kporn\.xxx/(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:www\.)?4kporn\.xxx/models/"
+            r"(?!\d+/?(?:[?#].*)?$)(?P<slug>[^/?#]+)/?(?:[?#].*)?$",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://4kporn.xxx/search/{query}/",
+        "performer_index": "https://4kporn.xxx/models/",
+        # Every page answers a Cloudflare challenge without a browser TLS
+        # fingerprint on this egress; impersonate first, with the solver as
+        # fallback.
+        "impersonate": True,
+        "solver_timeout_ms": 60000,
+    },
 }
 
 FLASHVARS_SITES = {
@@ -555,10 +577,15 @@ HOSTS = {
     "teenporn24.net": "teenporn24",
     "xcafe.com": "xcafe",
     "ok.xxx": "okxxx",
+    "4kporn.xxx": "4kporn",
 }
 
 GENERIC_DESCRIPTIONS = {
     "xozilla": frozenset({"xozilla hd free porn videos and sex movies"}),
+    "4kporn": frozenset({
+        "find the best and latest hd porn videos here, "
+        "search by tag, category, model, date.",
+    }),
 }
 
 COUNTRY_MAP = {
@@ -689,7 +716,22 @@ def _proxy() -> Optional[str]:
     return None
 
 
+def _request_headers(url: str, proxy: Optional[str]) -> Dict[str, str]:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    clearance = _clearance_headers(url, proxy)
+    if clearance.get("User-Agent"):
+        headers["User-Agent"] = clearance["User-Agent"]
+    if clearance.get("Cookie"):
+        headers["Cookie"] = clearance["Cookie"]
+    return headers
+
+
 def _curl_text(url: str, proxy: str) -> str:
+    headers = _request_headers(url, proxy)
     cmd = [
         "curl",
         "-sSL",
@@ -698,15 +740,19 @@ def _curl_text(url: str, proxy: str) -> str:
         "--proxy",
         proxy,
         "-A",
-        USER_AGENT,
+        headers["User-Agent"],
         "-H",
-        "Accept: text/html,application/xhtml+xml",
+        "Accept: " + headers["Accept"],
         "-H",
-        "Accept-Language: en-US,en;q=0.9",
+        "Accept-Language: " + headers["Accept-Language"],
+    ]
+    if headers.get("Cookie"):
+        cmd.extend(["-H", "Cookie: " + headers["Cookie"]])
+    cmd.extend([
         "-w",
         "\n__HTTP_STATUS__%{http_code}",
         url,
-    ]
+    ])
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True)
     except FileNotFoundError as exc:  # pragma: no cover - environment specific
@@ -731,11 +777,7 @@ def _curl_text(url: str, proxy: str) -> str:
 def _urllib_text(url: str, proxy: Optional[str]) -> str:
     request = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
+        headers=_request_headers(url, proxy),
     )
     # ProxyHandler({}) disables urllib's implicit environment proxy. The
     # caller has already resolved KVS_PROXY / HTTPS_PROXY / NO_PROXY, so None
@@ -783,12 +825,22 @@ def _challenge_text(text: str) -> bool:
     )
 
 
-def _site_wants_solver(url: str) -> bool:
+def _site_config(url: str) -> Optional[Dict[str, Any]]:
     host = (urllib.parse.urlsplit(url).hostname or "").casefold()
     if host.startswith("www."):
         host = host[4:]
     site = HOSTS.get(host)
-    return bool(site and SITES[site].get("solver"))
+    return SITES.get(site) if site else None
+
+
+def _site_wants_solver(url: str) -> bool:
+    cfg = _site_config(url)
+    return bool(cfg and cfg.get("solver"))
+
+
+def _site_impersonates(url: str) -> bool:
+    cfg = _site_config(url)
+    return bool(cfg and cfg.get("impersonate"))
 
 
 def _solver_active(url: str) -> bool:
@@ -814,13 +866,17 @@ def solver_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
     proxy = proxy if proxy is not None else _proxy()
     if proxy and _bypass_proxy(url):
         proxy = None
+    timeout_ms = FLARESOLVERR_TIMEOUT
+    cfg = _site_config(url)
+    if cfg and cfg.get("solver_timeout_ms"):
+        timeout_ms = int(cfg["solver_timeout_ms"])
     payload = {
         "cmd": "request.get",
         "url": url,
-        "maxTimeout": FLARESOLVERR_TIMEOUT,
+        "maxTimeout": timeout_ms,
     }
     data = request_with_session(
-        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        FLARESOLVERR_URL, payload, timeout_ms / 1000 + 10,
         session=FLARESOLVERR_SESSION, proxy=proxy)
     if not isinstance(data, dict):
         _solver_last_error = "solver returned no response"
@@ -900,9 +956,20 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     # target answers direct requests. Try the configured route first, then
     # repeat without it when the proxy fails or returns a challenge.
     attempts: List[Optional[str]] = [route, None] if route else [None]
+    impersonate = _site_impersonates(url)
     plain_errors: List[str] = []
     saw_challenge = False
     for attempt_proxy in attempts:
+        if impersonate:
+            try:
+                body = _curl_cffi_text(url, attempt_proxy)
+            except ScraperError as exc:
+                plain_errors.append(str(exc))
+                body = None
+            if body is not None and not _challenge_text(body):
+                return body
+            if body is not None:
+                saw_challenge = True
         body = None
         try:
             body = _plain_text(url, attempt_proxy)
@@ -926,6 +993,34 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     raise BlockedError(_blocked_message(
         url, route, plain_error="; ".join(plain_errors),
         saw_challenge=saw_challenge))
+
+
+def _curl_cffi_text(url: str, proxy: Optional[str]) -> str:
+    """Fetch *url* with Chrome TLS impersonation when curl_cffi is present."""
+    try:
+        from curl_cffi import requests as curl_requests
+    except ImportError as exc:
+        raise ScraperError("curl_cffi is not installed") from exc
+
+    kwargs: Dict[str, Any] = {
+        "impersonate": IMPERSONATE,
+        "timeout": TIMEOUT,
+        "headers": _request_headers(url, proxy),
+        "allow_redirects": True,
+    }
+    if proxy:
+        kwargs["proxies"] = {"http": proxy, "https": proxy}
+    try:
+        response = curl_requests.get(url, **kwargs)
+    except Exception as exc:  # curl_cffi has its own exception hierarchy
+        raise ScraperError(f"Request failed for {url}: {exc}") from exc
+
+    status = int(response.status_code)
+    if status >= 400:
+        _note_response(url, status, proxy)
+        raise ScraperError(f"HTTP {status} for {url}", status=status)
+    _note_response(url, status, proxy)
+    return response.text
 
 
 def _plain_text(url: str, proxy: Optional[str]) -> str:
@@ -1304,6 +1399,7 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "xcafe": r"\s*-\s*xCafe(?:\.Com)?\s*$",
         "pornid": r"\s*-\s*PornID(?:\s+XXX)?\s*$",
         "okxxx": r"\s*-\s*OK\.XXX\s*$",
+        "4kporn": r"\s*[-|]?\s*4kPorn\.XXX\s*$",
         "gay0day": r"(?:'s)?\s+Gay porn model\s*$",
     }
     pattern = patterns.get(site)
@@ -2874,6 +2970,14 @@ def parse_scene(
         models = _pornid_models(html_text, canonical)
         categories = _pornid_categories(html_text, canonical)
         tags = _split_list(flashvars.get("video_tags"))
+    elif site == "4kporn":
+        models = _labelled_models(
+            html_text, "Pornstars", "/models/", canonical)
+        if not models:
+            models = _labelled_models(
+                html_text, "Models", "/models/", canonical)
+        categories = []
+        tags = []
     elif site in FLASHVARS_SITES:
         # These templates carry the cast/categories/tags in flashvars.
         models = []
@@ -3795,7 +3899,7 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_pornbimbo_list(html_text, limit)
     if site == "hdtube":
         return _parse_kvs_card_list(html_text, "hdtube", limit)
-    if site in {"love4porn", "crazyporn", "teenporn24"}:
+    if site in {"4kporn", "love4porn", "crazyporn", "teenporn24"}:
         return _parse_kvs_card_list(html_text, site, limit)
     raise ScraperError(f"Unsupported KVS site: {site!r}")
 
@@ -3823,6 +3927,7 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|love\s*4\s*porn\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|crazyporn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
         r"|pornoreino\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
+        r"|4k\s*porn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
         r"|ok\s*\.?\s*xxx\b"
         r"|xxxi\b\s*(?:[.\-]?\s*(?:porn|dot\s*porn))?"
         r"|xxx\s+videos?\b)"
@@ -4009,7 +4114,7 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             html_text, r"<strong>Alias:</strong>\s*<span>(.*?)</span>")
         if alias:
             info["aliases"] = _clean_text(alias)
-    elif site in {"crazyporn", "pornbimbo", "pornoreino", "gay0day"}:
+    elif site in {"4kporn", "crazyporn", "pornbimbo", "pornoreino", "gay0day"}:
         for match in re.finditer(
             r"<li>\s*([^<:]+):\s*<span>(.*?)</span>\s*</li>",
             html_text,
@@ -4019,6 +4124,11 @@ def _parse_info_rows(html_text: str, site: str) -> Dict[str, str]:
             value = _clean_text(re.sub(r"<[^>]+>", " ", match.group(2)))
             if not label or not value:
                 continue
+            if site == "4kporn":
+                label = {
+                    "hair": "hair color",
+                    "eyes": "eye color",
+                }.get(label.casefold(), label)
             if value.casefold() in {"n/a", "none", "-", "0"}:
                 continue
             info[label.casefold()] = value
@@ -4230,6 +4340,13 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
         )
         if name:
             return _clean_text(name)
+    if site == "4kporn":
+        name = _match(
+            html_text,
+            r'<div class="block-model">.*?<img\b[^>]*\balt="([^"]*)"',
+        )
+        if name:
+            return _clean_text(name)
 
     name = _strip_site_suffix(_document_title(html_text), site)
     if not name:
@@ -4248,6 +4365,9 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
         name = re.sub(r"'s\s+(?:New\s+)?Videos\s*$", "", name, flags=re.I)
     if site == "xcafe":
         name = re.sub(r"\s+HD\s+Porn\s+Videos\s*$", "", name, flags=re.I)
+    if site == "4kporn":
+        name = re.sub(
+            r"(?:'s)?\s+(?:Trending\s+)?Videos\s*$", "", name, flags=re.I)
     return _clean_text(name)
 
 
@@ -4348,6 +4468,12 @@ def _performer_image(site: str, html_text: str, base: str) -> Optional[str]:
             r'<div class="block-avatar">\s*<div class="avatar">(.*?)</div>',
         )
         return _absolute_url(base, _img_src(block or ""))
+    if site == "4kporn":
+        block = _match(
+            html_text,
+            r'<div class="block-model">.*?<div class="img">(.*?)</div>',
+        )
+        return _absolute_url(base, _img_src(block or ""))
     return None
 
 
@@ -4408,6 +4534,14 @@ def _performer_details(site: str, html_text: str) -> Optional[str]:
         if details and details.casefold() in {"no description", "n/a"}:
             return None
         return details
+    if site == "4kporn":
+        details = _clean_details(_match(
+            html_text,
+            r'<div class="desc"[^>]*>(.*?)</div>',
+        ))
+        if details and details.casefold() in {"no description", "n/a"}:
+            return None
+        return details
     return None
 
 
@@ -4431,7 +4565,7 @@ def parse_performer(
     hair_color = info.get("hair color")
     eye_color = info.get("eye color")
 
-    if site in {"porngem", "pornoreino"}:
+    if site in {"4kporn", "porngem", "pornoreino"}:
         height = _height_cm(info.get("height"))
         weight = _weight_kg(info.get("weight"))
     else:
@@ -4525,10 +4659,10 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
             url = _absolute_url(base, href)
             if name and url:
                 entries.append({"name": name, "url": url})
-    elif site in {"analdin", "xgroovy", "hdtube", "gayxnow", "inxxx",
-                  "pornid", "teenporn24"}:
+    elif site in {"4kporn", "analdin", "xgroovy", "hdtube", "gayxnow",
+                  "inxxx", "pornid", "teenporn24"}:
         marker = (
-            "/models/" if site in {"analdin", "teenporn24"}
+            "/models/" if site in {"4kporn", "analdin", "teenporn24"}
             else "/pornstars/")
         for match in re.finditer(
                 r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
