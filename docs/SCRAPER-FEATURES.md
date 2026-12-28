@@ -28,7 +28,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | BDSMX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |
 | Beeg | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for beeg.com (Externulls fact API). |
 | BigFuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards). |
-| BiGuysFuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for biguysfuck.com (HotGuysFuck network). |
+| BiGuysFuck | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | — | Scene and performer metadata for biguysfuck.com (HotGuysFuck network). Metadata only; full scenes are members-only and the public preview is a short trailer. |
 | BigVideo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search). |
 | BoyFriendTV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy). |
 | Brazzers | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ? | — | Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API. |

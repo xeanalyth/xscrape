@@ -21,17 +21,9 @@ python3 biguysfuck_scraper.py --index
 python3 biguysfuck_scraper.py --index 'https://www.biguysfuck.com/'
 ```
 
-## yt-dlp extractor
+## Media
 
-`yt_dlp_plugins/extractor/biguysfuck.py` adds a local yt-dlp extractor for
-`https://www.biguysfuck.com/video/<slug>` scene pages. It calls the public
-`api.hotguysfuck.com/api/video` endpoint with the network `SITE: 5` header and
-returns the title, id, description, duration, release date, thumbnail, cast,
-tags and the trailer HLS stream (plus any member streams present).
+Full scenes are members-only and the public media is only a short trailer, so
+this package is metadata-only and ships no yt-dlp extractor.
 
-```sh
-yt-dlp 'https://www.biguysfuck.com/video/<slug>'
-```
-
-The extractor is scene-focused; model pages stay with the Stash scraper.
-Offline tests live in `tests/test_biguysfuck_yt_dlp.py`.
+Offline tests live in `tests/test_biguysfuck_stash.py`.

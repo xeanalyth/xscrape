@@ -337,6 +337,13 @@ scene_url = "https://www.roccosiffredifilms.com/watch/292641"
 # The package also handles the legacy roccosiffredi.com Gamma site.
 # scene_url = "https://www.roccosiffredi.com/en/video/roccosiffredi/Roccos-Sex-Experience-Italian-Studs/292652"
 
+[packages.biguysfuck]
+scene_url = "https://www.biguysfuck.com/video/awkward-af-jayden-marcos-gets-hit-on-in-bathroom-by-horny-french-model-joe-mason"
+performer_url = "https://www.biguysfuck.com/model/jayden-marcos"
+performer_name = "Jayden Marcos"
+# Public media is a short trailer; full scenes are members-only.
+skip_ytdlp = true
+
 [packages.sugardaddyporn]
 scene_url = "https://www.sugardaddyporn.com/video/citlali-hall-comes-back-for-sugar-daddy-seconds"
 performer_url = "https://www.sugardaddyporn.com/model/citlali-hall"

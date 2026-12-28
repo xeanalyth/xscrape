@@ -25,6 +25,10 @@ def test_all_actions_are_scripts():
     assert "action: script" in text
 
 
+def test_package_ships_no_ytdlp_extractor():
+    assert not (ROOT / "yt_dlp_plugins").exists()
+
+
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)
