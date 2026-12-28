@@ -128,6 +128,17 @@ Do not use py_common's kebab-case `scraper_args()` operations such as
 `--stash sceneByURL`; `scrapers/_xscrape_shared/tests/test_stash_cli_conventions.py`
 enforces both rules across every installed package.
 
+### Default trigger words
+
+Every new scraper package exposes a module-level `trigger_words()` function in
+its site script returning a list of default filename keywords for Scrape
+Orchestrator's Keyword Triggers. The script also handles `--trigger-words` by
+calling `xscrape_common.triggers.run_trigger_words_cli()` before its regular
+parser, which prints the same list as a JSON array. Keep the words specific to
+the site and include joined and spaced forms of multi-word brands. Existing
+packages adopt this progressively; see `docs/TRIGGER-WORDS.md` for the full
+contract and how Orchestrator discovers the list.
+
 Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `builder/packages.toml`.
 Do not add release-excluded packages to a release by hand.

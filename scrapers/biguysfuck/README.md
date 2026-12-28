@@ -21,6 +21,18 @@ python3 biguysfuck_scraper.py --index
 python3 biguysfuck_scraper.py --index 'https://www.biguysfuck.com/'
 ```
 
+## Trigger words
+
+`trigger_words()` returns `["BiGuysFuck", "Bi Guys Fuck"]` as the default
+filename keywords for Scrape Orchestrator's Keyword Triggers. The same list is
+available without importing the module:
+
+```sh
+python3 biguysfuck_scraper.py --trigger-words
+```
+
+See `docs/TRIGGER-WORDS.md` for the discovery contract used by Orchestrator.
+
 ## Media
 
 Full scenes are members-only and the public media is only a short trailer, so

@@ -1,5 +1,9 @@
 import hashlib
+import importlib.util
+import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -27,6 +31,23 @@ def test_all_actions_are_scripts():
 
 def test_package_ships_no_ytdlp_extractor():
     assert not (ROOT / "yt_dlp_plugins").exists()
+
+
+def test_trigger_words_function_and_cli():
+    shared = ROOT.parent / "_xscrape_shared"
+    if str(shared) not in sys.path:
+        sys.path.insert(0, str(shared))
+    spec = importlib.util.spec_from_file_location(
+        "biguysfuck_scraper_test", ROOT / "biguysfuck_scraper.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.trigger_words() == ["BiGuysFuck", "Bi Guys Fuck"]
+
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "biguysfuck_scraper.py"),
+         "--trigger-words"],
+        capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == ["BiGuysFuck", "Bi Guys Fuck"]
 
 
 def test_manifest_content_hash_matches_files():

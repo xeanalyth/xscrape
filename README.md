@@ -160,6 +160,14 @@ needs narrower patterns than Stash URL routing. JavaScript-only sites such as
 01tube supply their own index provider. The option honours the standard proxy
 environment variables and never reads Stash stdin.
 
+### Default trigger words
+
+New packages also expose a `trigger_words()` function and a `--trigger-words`
+flag that returns the scraper's default filename keywords as a JSON array for
+Scrape Orchestrator's Keyword Triggers. Adoption is progressive; see
+[`docs/TRIGGER-WORDS.md`](docs/TRIGGER-WORDS.md) for the contract and how
+Orchestrator can discover the list from installed packages.
+
 ### Package and documentation checks
 
 These run in CI and fail on drift:
