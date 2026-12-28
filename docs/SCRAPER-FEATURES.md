@@ -50,6 +50,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Faplane | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4). |
 | FapNado | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel). |
 | FetishShrine | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search). |
+| Freeones | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ? | — | Scene, group and performer metadata for freeones.com (metadata-only; full media is paid or external). Rewritten from the community FreeonesCommunity scraper. |
 | Fuxxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for fuxxx.com (JSON API based). |
 | Gay HD Porno | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✗ | — | Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata). |
 | Gay Wire | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ✓ | — | Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API. |
@@ -210,7 +211,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 
 ## Network requirements
 
-- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, Gay HD Porno, HQPorner, Indexxx, JustSexTube, PornoTubeguru, PornoXO, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
+- **Solver (FlareSolverr or Byparr):** optional fallback in BoyFriendTV, Classic Retro Sex, Gay HD Porno, HQPorner, Indexxx, JustSexTube, PimpBunny, PornoTubeguru, PornoXO, Rule34Video, WorldPHQ, xRedWap, YouSexMe. Configure it with the package-specific variable (for example `HQPORNER_FLARESOLVERR_URL`) or the shared `FLARESOLVERR_URL`; select Byparr with `USE_SOLVER=byparr`. The disabled SpankBang package also supports the solver.
 - **TLS impersonation (`curl_cffi`):** noted per package above. Stash
   scripts use it when available and fall back to stdlib/system `curl`;
   yt-dlp plugins use the host yt-dlp impersonation support.

@@ -2269,6 +2269,51 @@
     "disabled": false
   },
   {
+    "name": "Freeones",
+    "id": "freeones",
+    "filename": "freeones/freeones.yml",
+    "sites": [
+      "freeones.com/movie/",
+      "freeones.com/vod/",
+      "freeones.com/",
+      "freeones.com/movies/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T00:00:03.000Z",
+    "notes": "Scene, group and performer metadata for freeones.com (metadata-only; full media is paid or external). Rewritten from the community FreeonesCommunity scraper.",
+    "disabled": false
+  },
+  {
     "name": "Fuxxx",
     "id": "fuxxx",
     "filename": "fuxxx/fuxxx.yml",
@@ -4349,7 +4394,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-28T17:47:36.000Z",
     "notes": "Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "disabled": false
   },
@@ -5111,7 +5156,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "lastUpdate": "2026-12-28T17:47:36.000Z",
     "notes": "Scene metadata for pornotubeguru.com (free phono-theme tube aggregator; tags, HLS stream, Cloudflare solver fallback). No performer pages.",
     "disabled": false
   },
@@ -7977,7 +8022,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T16:20:59.000Z",
+    "lastUpdate": "2026-12-28T17:50:01.000Z",
     "notes": "Scene and performer metadata for xhamster.tv (server-rendered video pages, model profiles and search, plus a local yt-dlp extractor delegating to xHamster).",
     "disabled": false
   },

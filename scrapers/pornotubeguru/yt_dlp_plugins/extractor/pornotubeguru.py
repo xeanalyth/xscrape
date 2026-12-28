@@ -24,7 +24,7 @@ from yt_dlp.utils import DownloadError, ExtractorError, urljoin
 
 __all__ = ["PornoTubeguruIE"]
 
-DEFAULT_TIMEOUT_MS = 120000
+DEFAULT_TIMEOUT_MS = 60000
 
 
 def _clean_text(value):

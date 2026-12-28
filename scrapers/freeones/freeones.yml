@@ -1,0 +1,89 @@
+name: "Freeones (XS)"
+
+# Freeones is a metadata catalogue: movie pages carry scene/group metadata and
+# full media is paid or external. Keep freeones_scraper.py next to this file.
+
+sceneByURL:
+  - action: script
+    url:
+      - freeones.com/movie/
+      - freeones.com/vod/
+      - freeones.xxx/movie/
+      - freeones.xxx/vod/
+    script:
+      - python3
+      - freeones_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - freeones_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - freeones_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - freeones_scraper.py
+    - --stash
+    - sceneByFragment
+
+groupByURL:
+  - action: script
+    url:
+      - freeones.com/movie/
+      - freeones.com/vod/
+      - freeones.xxx/movie/
+      - freeones.xxx/vod/
+    script:
+      - python3
+      - freeones_scraper.py
+      - --stash
+      - groupByURL
+
+performerByURL:
+  - action: script
+    url:
+      - freeones.com/
+      - freeones.xxx/
+    script:
+      - python3
+      - freeones_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - freeones_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - freeones_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://www.freeones.com/'

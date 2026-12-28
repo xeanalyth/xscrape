@@ -62,6 +62,19 @@ and yt-dlp reported `Tunnel connection failed: 503 Service Unavailable`.
 
 Priority: medium (environment-dependent).
 
+## GayHDPorno — Stash edge returns HTTP 403
+
+The Stash path gets HTTP 403 from the site edge on both the search route and
+scene pages through the configured egress. The scraper implements the
+configured FlareSolverr/Byparr fallback for 403/429/503 responses, but a solver
+attempt still receives the same 403 block. Failures have been consecutive
+across recent full runs (2026-12-22 through 2026-12-28), sometimes surfacing as
+`Scene page has no title` when the block page returns 200-style HTML. This is a
+site/egress block rather than a parser regression; rotate the route or wait for
+the site edge to clear, then retest before removing the Stash known flag.
+
+Priority: medium (environment-dependent).
+
 ## WorldPHQ — Cloudflare/IP block returns HTTP 403
 
 Both the Stash scraper and the yt-dlp extractor get HTTP 403 from the site's

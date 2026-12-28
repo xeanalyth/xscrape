@@ -200,6 +200,18 @@ def test_performer_url_helpers():
         "https://pimpbunny.com/onlyfans-creators/aria-taylor/")
 
 
+def test_trigger_words_function_and_cli(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    assert pimpbunny.trigger_words() == ["PimpBunny", "Pimp Bunny"]
+    result = subprocess.run(
+        [sys.executable, str(SCRAPER), "--trigger-words"],
+        capture_output=True, text=True, check=True, cwd=tmp_path)
+    assert json.loads(result.stdout) == ["PimpBunny", "Pimp Bunny"]
+
+
 def test_proxy_normalization():
     assert pimpbunny._normalize_proxy(
         "socks5://user:pass@host:1080") == (
@@ -222,6 +234,80 @@ def test_http_text_without_curl_cffi_uses_urllib(monkeypatch):
     monkeypatch.setattr(pimpbunny, "_proxy", lambda: None)
 
     assert pimpbunny.http_text(SCENE_URL) == "plain"
+
+
+def test_http_text_falls_back_to_solver_on_challenge(monkeypatch):
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_available", lambda: True)
+    monkeypatch.setattr(pimpbunny, "_proxy", lambda: None)
+
+    def challenged(url, proxy):
+        raise pimpbunny.ScraperError(pimpbunny.CHALLENGE_ERROR, status=403)
+
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_text", challenged)
+    calls = []
+
+    def solved(url, proxy=None):
+        calls.append((url, proxy))
+        return SCENE_HTML
+
+    monkeypatch.setattr(pimpbunny, "_flaresolverr_text", solved)
+
+    assert pimpbunny.http_text(SCENE_URL) == SCENE_HTML
+    assert calls == [(SCENE_URL, None)]
+
+
+def test_http_text_falls_back_to_solver_on_edge_404(monkeypatch):
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_available", lambda: True)
+    monkeypatch.setattr(pimpbunny, "_proxy", lambda: None)
+
+    def missing(url, proxy):
+        raise pimpbunny.ScraperError("HTTP 404 for edge", status=404)
+
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_text", missing)
+    monkeypatch.setattr(
+        pimpbunny, "_flaresolverr_text",
+        lambda url, proxy=None: PERFORMER_HTML)
+
+    assert pimpbunny.http_text(PERFORMER_URL) == PERFORMER_HTML
+
+
+def test_http_text_raises_original_error_when_solver_fails(monkeypatch):
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_available", lambda: True)
+    monkeypatch.setattr(pimpbunny, "_proxy", lambda: None)
+
+    def challenged(url, proxy):
+        raise pimpbunny.ScraperError(pimpbunny.CHALLENGE_ERROR, status=403)
+
+    monkeypatch.setattr(pimpbunny, "_curl_cffi_text", challenged)
+    monkeypatch.setattr(
+        pimpbunny, "_flaresolverr_text", lambda url, proxy=None: None)
+
+    with pytest.raises(pimpbunny.ScraperError, match="BunnyShield"):
+        pimpbunny.http_text(SCENE_URL)
+
+
+def test_flaresolverr_uses_named_session(monkeypatch):
+    calls = {}
+
+    def fake_request(endpoint, payload, timeout, **kwargs):
+        calls["endpoint"] = endpoint
+        calls["payload"] = payload
+        calls["timeout"] = timeout
+        calls["kwargs"] = kwargs
+        return {"status": "ok", "solution": {"response": "<html/>"}}
+
+    monkeypatch.setattr(pimpbunny, "request_with_session", fake_request)
+    monkeypatch.setattr(
+        pimpbunny, "FLARESOLVERR_URL", "http://solver:8191/v1")
+    monkeypatch.setattr(pimpbunny, "FLARESOLVERR_TIMEOUT", 25000)
+    monkeypatch.setattr(pimpbunny, "_persist_solution", lambda *a, **k: 0)
+
+    assert pimpbunny._flaresolverr_text(
+        SCENE_URL, "socks5h://proxy:1080") == "<html/>"
+    assert calls["payload"]["url"] == SCENE_URL
+    assert calls["payload"]["maxTimeout"] == 25000
+    assert calls["kwargs"]["session"] == pimpbunny.FLARESOLVERR_SESSION
+    assert calls["kwargs"]["proxy"] == "socks5h://proxy:1080"
 
 
 def test_http_text_without_curl_cffi_or_curl_for_socks(monkeypatch):

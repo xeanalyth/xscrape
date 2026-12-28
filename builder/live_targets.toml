@@ -503,8 +503,16 @@ scene_url = "https://steproleplay.com/videos/89glwc/pornbox-greta-foss-100-hells
 performer_url = "https://steproleplay.com/models/89glwc/greta-foss/"
 skip_ytdlp = true
 
+[packages.freeones]
+scene_url = "https://www.freeones.com/movie/atk-virtual-date-with-riley-reid/"
+group_url = "https://www.freeones.com/movie/atk-virtual-date-with-riley-reid/"
+performer_url = "https://www.freeones.com/riley-reid/bio/"
+performer_name = "Riley Reid"
+search_query = "ATK Virtual Date With Riley Reid"
+
 [packages.gayhdporno]
 scene_url = "https://gayhdporno.com/videos/bisex-guys-cum-swapping-6438313537373634383438.html"
+known_issue_stash = "Site edge returns HTTP 403 on search and scene routes from the configured egress; solver fallback also receives the 403"
 
 [packages.hqporner]
 known_issue_stash = "Cloudflare challenge is intermittent; a cold solve can exceed the 45s cap, but a stored clearance replays on the direct path"

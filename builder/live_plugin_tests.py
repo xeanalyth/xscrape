@@ -463,6 +463,16 @@ def load_targets(path: pathlib.Path) -> Dict[str, Any]:
     return data
 
 
+def resolve_timeout(cli_value: Any, configured_value: Any,
+                    fallback: float) -> float:
+    """Resolve a timeout with CLI > config default > built-in fallback."""
+    if cli_value is not None:
+        return float(cli_value)
+    if configured_value is not None:
+        return float(configured_value)
+    return float(fallback)
+
+
 def target_candidates(directory: pathlib.Path) -> List[str]:
     """URLs mentioned in README/tests, for fallback discovery."""
     candidates: List[str] = []
@@ -1231,8 +1241,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--kind", choices=["all", "stash", "ytdlp"],
                         default="all")
     parser.add_argument("--concurrency", type=int, default=4)
-    parser.add_argument("--stash-timeout", type=float, default=90.0)
-    parser.add_argument("--ytdlp-timeout", type=float, default=120.0)
+    parser.add_argument("--stash-timeout", type=float, default=None)
+    parser.add_argument("--ytdlp-timeout", type=float, default=None)
     parser.add_argument("--dry-run", action="store_true",
                         help="Resolve and print targets without testing")
     args = parser.parse_args(argv)
@@ -1241,10 +1251,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     defaults = config.get("defaults") or {}
     overrides_all = config.get("packages") or {}
     concurrency = args.concurrency or int(defaults.get("concurrency", 4))
-    stash_timeout = args.stash_timeout or float(
-        defaults.get("stash_timeout", 90))
-    ytdlp_timeout = args.ytdlp_timeout or float(
-        defaults.get("ytdlp_timeout", 120))
+    stash_timeout = resolve_timeout(
+        args.stash_timeout, defaults.get("stash_timeout"), 90.0)
+    ytdlp_timeout = resolve_timeout(
+        args.ytdlp_timeout, defaults.get("ytdlp_timeout"), 120.0)
 
     packages = discover_packages()
     if args.package:
@@ -1353,6 +1363,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "package": pid, "type": "ytdlp", "url": url,
                     "use_proxy": not overrides.get("ytdlp_direct"),
                     "known_issue": overrides.get("known_issue_ytdlp"),
+                    "ytdlp_timeout": overrides.get("ytdlp_timeout"),
                     "_lock": package_lock,
                 })
 
@@ -1413,8 +1424,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             if lock is not None:
                 lock.acquire()
             try:
+                task_timeout = task.get("ytdlp_timeout")
                 result = ytdlp_test(
-                    task["url"], ytdlp_timeout,
+                    task["url"],
+                    float(task_timeout if task_timeout is not None
+                          else ytdlp_timeout),
                     task.get("use_proxy", True))
             finally:
                 if lock is not None:

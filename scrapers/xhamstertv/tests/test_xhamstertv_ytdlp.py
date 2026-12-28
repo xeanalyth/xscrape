@@ -56,6 +56,10 @@ def test_iframe_and_id_helpers():
         "https://xhamster.com/embed/11497663?xh_proxy=1") == "11497663"
     assert plugin._xhamster_id(
         "https://xhamster.com/videos/sample-scene-11497663") == "11497663"
+    assert plugin._xhamster_id(
+        "https://xhamster46.desi/embed/11497663?xh_proxy=1") == "11497663"
+    assert plugin._xhamster_id(
+        "https://xhamster46.desi/videos/sample-scene-11497663") == "11497663"
     assert plugin._xhamster_id("https://example.com/embed/1") is None
     assert plugin._extract_iframe("<html><body>none</body></html>") == ""
 

@@ -1,0 +1,21 @@
+id: freeones
+name: "Freeones (XS)"
+metadata:
+  description: Scene, group and performer metadata for freeones.com (metadata-only; full media is paid or external). Rewritten from the community FreeonesCommunity scraper.
+  index_url: https://www.freeones.com/movies/
+  performer_urls:
+  - freeones.com/
+  group_urls:
+  - freeones.com/movie/
+  - freeones.com/vod/
+  scene_urls:
+  - freeones.com/movie/
+  - freeones.com/vod/
+version: "20261229.000003"
+date: "2026-12-29 00:00:03"
+content_hash: 817e5bc5d277f181bf7a8e9b5adadf4e7d3f07f78d815e9b1fe35914d7c697d1
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- freeones.yml
+- freeones_scraper.py

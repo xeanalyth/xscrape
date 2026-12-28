@@ -62,10 +62,13 @@ PIMPBUNNY_PROXY='socks5h://user:pass@host:1080' \
 A direct datacenter request is usually answered with a 403 BunnyShield
 proof-of-work page (`Establishing a secure connection ...`, `data-pow`,
 `shield-challenge.js`). With the configured SOCKS proxy and `curl_cffi`
-Chrome impersonation, the live pages return 200 without solving the challenge.
-The script does not ship a challenge solver; if a proxy is unavailable and the
-page is challenged, it raises an explicit error explaining how to configure
-`curl_cffi` and the proxy.
+Chrome impersonation, live pages usually return 200 without solving the
+challenge. When the direct route is still challenged or returns an edge
+403/404, the script retries once through the configured FlareSolverr/Byparr
+solver (`PIMPBUNNY_FLARESOLVERR_URL` or `FLARESOLVERR_URL`, with
+`PIMPBUNNY_FLARESOLVERR_TIMEOUT_MS` defaulting to 25 s). If no solver clears
+it, the scraper raises an explicit error explaining how to configure
+`curl_cffi`, the proxy and the solver.
 
 ## Tests
 

@@ -9,9 +9,9 @@ metadata:
   - xhamster.tv/
   scene_urls:
   - xhamster.tv/
-version: "20261228.162059"
-date: "2026-12-28 16:20:59"
-content_hash: 5dc4786ee30b099df37a93c9e194ddc4d3d849f858d78b421329b7fb88d54853
+version: "20261228.175001"
+date: "2026-12-28 17:50:01"
+content_hash: c36ade5df07b8bbfa043cb565f3fa4f993bf07d66e1baa585c225af2ef9dbf6f
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

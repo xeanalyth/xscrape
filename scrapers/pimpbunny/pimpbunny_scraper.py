@@ -43,6 +43,15 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.images import get_image_data_url
+from xscrape_common.flaresolverr import persist_solution as _persist_solution
+from xscrape_common.flaresolverr import request_with_session
+from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
+from xscrape_common.triggers import run_trigger_words_cli
+
+TRIGGER_WORDS = (
+    "PimpBunny",
+    "Pimp Bunny",
+)
 
 BASE = "https://pimpbunny.com"
 USER_AGENT = (
@@ -61,6 +70,16 @@ PROXY_ENV_VARS = (
 )
 TIMEOUT = 30
 IMAGE_MAX_BYTES = 2 * 1024 * 1024
+FLARESOLVERR_URL = (
+    os.environ.get("PIMPBUNNY_FLARESOLVERR_URL")
+    or os.environ.get("FLARESOLVERR_URL")
+    or _solver_default_url()
+)
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("PIMPBUNNY_FLARESOLVERR_TIMEOUT_MS") or 25000)
+FLARESOLVERR_SESSION = (
+    os.environ.get("PIMPBUNNY_FLARESOLVERR_SESSION") or "pimpbunny")
+SOLVER_STATUSES = (403, 404, 429, 503)
 
 SCENE_PATH_RE = re.compile(r"^/videos/(?P<slug>[^/?#]+)/?", re.I)
 PERFORMER_PATH_RE = re.compile(
@@ -311,13 +330,7 @@ def _bypass_proxy(url: str) -> bool:
         return False
 
 
-def http_text(url: str, proxy: Optional[str] = None) -> str:
-    """GET *url* and return HTML, using TLS impersonation and the proxy."""
-    explicit = bool(proxy) or bool(_proxy_override)
-    proxy = proxy or _proxy()
-    if proxy and not explicit and _bypass_proxy(url):
-        proxy = None
-
+def _plain_text(url: str, proxy: Optional[str]) -> str:
     if _curl_cffi_available():
         return _curl_cffi_text(url, proxy)
 
@@ -334,6 +347,58 @@ def http_text(url: str, proxy: Optional[str] = None) -> str:
     # No impersonation library and no proxy: try once so the challenge error
     # is explicit instead of a bare HTTP 403.
     return _urllib_text(url, None)
+
+
+def _flaresolverr_text(url: str, proxy: Optional[str] = None) -> Optional[str]:
+    """Fetch *url* through the configured solver, or return None."""
+    if not FLARESOLVERR_URL:
+        return None
+    if proxy and _bypass_proxy(url):
+        proxy = None
+    payload = {
+        "cmd": "request.get",
+        "url": url,
+        "maxTimeout": FLARESOLVERR_TIMEOUT,
+    }
+    data = request_with_session(
+        FLARESOLVERR_URL, payload, FLARESOLVERR_TIMEOUT / 1000 + 10,
+        session=FLARESOLVERR_SESSION, proxy=proxy)
+    if not isinstance(data, dict):
+        return None
+    if str(data.get("status") or "").casefold() != "ok":
+        return None
+    _persist_solution(url, data, proxy)
+    solution = data.get("solution") or {}
+    body = solution.get("response")
+    return str(body) if body else None
+
+
+def _should_try_solver(exc: ScraperError) -> bool:
+    if exc.status in SOLVER_STATUSES:
+        return True
+    return "BunnyShield" in str(exc) or str(exc) == CHALLENGE_ERROR
+
+
+def http_text(url: str, proxy: Optional[str] = None) -> str:
+    """GET *url* and return HTML, using TLS impersonation and the proxy.
+
+    When the direct route is challenged or returns an edge 403/404, retry once
+    through the configured FlareSolverr/Byparr solver before failing.
+    """
+    explicit = bool(proxy) or bool(_proxy_override)
+    proxy = proxy or _proxy()
+    if proxy and not explicit and _bypass_proxy(url):
+        proxy = None
+
+    try:
+        return _plain_text(url, proxy)
+    except ScraperError as exc:
+        if not _should_try_solver(exc):
+            raise
+        solved = _flaresolverr_text(url, proxy)
+        if solved and not _looks_like_challenge(solved):
+            return solved
+        raise exc
 
 
 # ---------------------------------------------------------------------------
@@ -1443,13 +1508,22 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def trigger_words() -> List[str]:
+    """Return default filename trigger words for Scrape Orchestrator."""
+    return list(TRIGGER_WORDS)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    trigger_result = run_trigger_words_cli(arguments, trigger_words)
+    if trigger_result is not None:
+        return trigger_result
+    _index_result = run_index_cli(arguments, __file__)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(arguments)
     _proxy_override = args.proxy
 
     try:

@@ -23,7 +23,8 @@ __all__ = ["XHamsterTvIE"]
 _IFRAME_RE = re.compile(
     r'<iframe\b[^>]*\bsrc=["\']([^"\']+)["\']', re.S | re.I)
 _VIDEO_ID_RE = re.compile(
-    r'xhamster\.com/(?:embed/|videos/(?:[^"\'/?#\s]*-)?)(\d+)', re.I)
+    r'(?:xhamster(?:[0-9]+)?\.(?:com|desi|xxx|one|porn)|rdrfw\.com)/'
+    r'(?:embed/|videos/(?:[^"\'/?#\s]*-)?)(\d+)', re.I)
 _H1_RE = re.compile(
     r'<h1\b[^>]*\bclass=["\'][^"\']*\byt\b[^"\']*["\'][^>]*>(.*?)</h1>',
     re.S | re.I)

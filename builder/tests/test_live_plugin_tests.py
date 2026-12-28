@@ -22,6 +22,70 @@ def test_content_url_filter_rejects_roots_and_listings():
         "alohatube.com/ktm/view.cgi")
 
 
+def test_resolve_timeout_precedence():
+    assert live.resolve_timeout(None, None, 120) == 120.0
+    assert live.resolve_timeout(None, 150, 120) == 150.0
+    assert live.resolve_timeout(90, 150, 120) == 90.0
+
+
+def test_main_applies_package_and_default_ytdlp_timeouts(
+        tmp_path, monkeypatch):
+    package_dir = tmp_path / "fake"
+    package_dir.mkdir()
+    packages = {
+        "fake": {
+            "id": "fake",
+            "parent": None,
+            "directory": package_dir,
+            "name": "Fake",
+            "actions": [],
+            "has_ytdlp": True,
+            "has_tests": True,
+            "requires": [],
+        },
+    }
+    monkeypatch.setattr(live, "discover_packages", lambda: packages)
+    monkeypatch.setattr(live, "installed_scrapers", lambda *args: {})
+    monkeypatch.setattr(
+        live, "resolve_targets",
+        lambda *args, **kwargs: {"ytdlp_url": "https://example.test/video"})
+    seen = []
+
+    def fake_ytdlp(url, timeout, use_proxy):
+        seen.append((url, timeout, use_proxy))
+        return {"status": "pass", "seconds": 0.1, "target": url, "error": ""}
+
+    monkeypatch.setattr(live, "ytdlp_test", fake_ytdlp)
+
+    targets = tmp_path / "targets.toml"
+    targets.write_text(
+        "[defaults]\n"
+        "ytdlp_timeout = 150\n"
+        "\n"
+        "[packages.fake]\n"
+        "ytdlp_url = \"https://example.test/video\"\n"
+        "ytdlp_timeout = 260\n",
+        encoding="utf-8")
+    assert live.main([
+        "--targets", str(targets), "--output", str(tmp_path / "out-pkg"),
+        "--kind", "ytdlp", "--package", "fake",
+    ]) == 0
+    assert seen[-1][1] == 260.0
+
+    targets.write_text(
+        "[defaults]\n"
+        "ytdlp_timeout = 150\n"
+        "\n"
+        "[packages.fake]\n"
+        "ytdlp_url = \"https://example.test/video\"\n",
+        encoding="utf-8")
+    assert live.main([
+        "--targets", str(targets), "--output", str(tmp_path / "out-default"),
+        "--kind", "ytdlp", "--package", "fake",
+    ]) == 0
+    assert seen[-1][1] == 150.0
+
+
 def test_yaml_url_patterns_extracts_per_action_urls(tmp_path):
     if live.yaml is None:
         pytest.skip("PyYAML is not installed")
