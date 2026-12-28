@@ -130,13 +130,16 @@ enforces both rules across every installed package.
 
 ### Default trigger words
 
-Every new scraper package exposes a module-level `trigger_words()` function in
-its site script returning a list of default filename keywords for Scrape
-Orchestrator's Keyword Triggers. The script also handles `--trigger-words` by
-calling `xscrape_common.triggers.run_trigger_words_cli()` before its regular
-parser, which prints the same list as a JSON array. Keep the words specific to
-the site and include joined and spaced forms of multi-word brands. Existing
-packages adopt this progressively; see `docs/TRIGGER-WORDS.md` for the full
+Whenever you add a new scraper package or modify an existing one, add the
+default trigger words feature to that scraper's site script: expose a
+module-level `trigger_words()` function returning a list of default filename
+keywords for Scrape Orchestrator's Keyword Triggers, and handle
+`--trigger-words` by calling
+`xscrape_common.triggers.run_trigger_words_cli()` before the regular parser so
+it prints the same list as a JSON array. Keep the words specific to the site
+and include joined and spaced forms of multi-word brands. The feature is being
+rolled out across existing packages progressively, but any scraper you touch
+should adopt it in the same change. See `docs/TRIGGER-WORDS.md` for the full
 contract and how Orchestrator discovers the list.
 
 Package manifests drive builds and installs. Publishing exclusions, family
