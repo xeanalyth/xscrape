@@ -4809,6 +4809,50 @@
     "disabled": false
   },
   {
+    "name": "PORNKUT",
+    "id": "pornkut",
+    "filename": "pornkut/pornkut.yml",
+    "sites": [
+      "pornkut.com/videos/",
+      "pornkut.com/embed/",
+      "pornkut.com/models/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T16:41:02.000Z",
+    "notes": "Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search).",
+    "disabled": false
+  },
+  {
     "name": "PornLUX",
     "id": "pornlux",
     "filename": "pornlux/pornlux.yml",

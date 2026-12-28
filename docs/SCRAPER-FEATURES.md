@@ -106,6 +106,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Pornhub | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | ✓ | ✓ | Local Stash scraper for Pornhub. |
 | Pornicom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornicom.com (KVS flashvars). |
 | PornID | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search). |
+| PORNKUT | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search). |
 | PornLUX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for pornlux.com (index of Pornhub and xHamster videos; scene pages, title search and performer JSON search, plus a local yt-dlp extractor that delegates embeds to the source extractors). |
 | PornoLab | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ? | — | Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration). |
 | PornOne | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornone.com (JSON-LD, HTML and site search). |

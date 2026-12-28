@@ -1,0 +1,81 @@
+name: "PORNKUT (XS)"
+
+# PORNKUT runs KVS. Scene pages expose flashvars metadata plus server-rendered
+# category, tag and model rows; model pages live under /models/<slug>/ and
+# title search uses /search/?q=<query>. The site requires no solver.
+
+sceneByURL:
+  - action: script
+    url:
+      - pornkut.com/videos/
+      - pornkut.com/embed/
+    script:
+      - python3
+      - pornkut_scraper.py
+      - --stash
+      - sceneByURL
+      - --site
+      - pornkut
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - pornkut_scraper.py
+    - --stash
+    - sceneByName
+    - --site
+    - pornkut
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - pornkut_scraper.py
+    - --stash
+    - sceneByQueryFragment
+    - --site
+    - pornkut
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - pornkut_scraper.py
+    - --stash
+    - sceneByFragment
+    - --site
+    - pornkut
+
+performerByURL:
+  - action: script
+    url:
+      - pornkut.com/models/
+    script:
+      - python3
+      - pornkut_scraper.py
+      - --stash
+      - performerByURL
+      - --site
+      - pornkut
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - pornkut_scraper.py
+    - --stash
+    - performerByName
+    - --site
+    - pornkut
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornkut_scraper.py
+    - --stash
+    - performerByFragment
+    - --site
+    - pornkut

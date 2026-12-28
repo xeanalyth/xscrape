@@ -80,7 +80,7 @@ __all__ = [
     "BDSMholeIE", "AnaldinIE", "XGroovyIE", "HdtubeIE", "GayXNowIE",
     "Gay0DayIE",
     "PornBimboIE", "PornoReinoIE", "FourKPornIE", "Love4PornIE",
-    "CrazyPornIE", "OkXxxIE", "TeenPorn24IE", "XCafeIE",
+    "CrazyPornIE", "OkXxxIE", "TeenPorn24IE", "XCafeIE", "PornkutIE",
 ]
 
 # FlareSolverr is the only transport that clears the challenge on the two
@@ -1076,6 +1076,9 @@ class _KvsTubeIE(InfoExtractor):
             if description and description.casefold() == title.casefold():
                 description = None
         if (description and self._SITE == "ok.xxx"
+                and description.casefold() == title.casefold()):
+            description = None
+        if (description and self._SITE == "pornkut.com"
                 and description.casefold() == title.casefold()):
             description = None
 
@@ -2610,6 +2613,38 @@ class OkXxxIE(_KvsTubeIE):
         return self._extract_flashvars_info(
             page_url, url_id, webpage, flashvars)
 
+
+class PornkutIE(_KvsTubeIE):
+    _SITE = "pornkut.com"
+    _VALID_URL = (
+        r"https?://(?:[a-z0-9-]+\.)*pornkut\.com/"
+        r"(?:videos|embed)/(?P<id>\d+)"
+    )
+    _DURATION_RE = r'"duration"\s*:\s*"(PT[^"]+)"'
+    _TESTS = [
+        {
+            "url": (
+                "https://www.pornkut.com/videos/37980/"
+                "mattiedoll-deepthroats-gives-a-pov-handjob-to-her-counselor/"
+            ),
+            "info_dict": {
+                "id": "37980",
+                "title": (
+                    "MattieDoll deepthroats & gives a POV handjob to "
+                    "her counselor"
+                ),
+                "ext": "mp4",
+                "duration": 126,
+                "upload_date": "20190924",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
+        {
+            "url": "https://www.pornkut.com/embed/37980/",
+            "only_matching": True,
+        },
+    ]
 
 
 class TeenPorn24IE(_KvsTubeIE):

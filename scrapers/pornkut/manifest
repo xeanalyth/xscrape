@@ -1,0 +1,21 @@
+id: pornkut
+name: "PORNKUT (XS)"
+metadata:
+  description: Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search).
+  performer_urls:
+  - pornkut.com/models/
+  scene_urls:
+  - pornkut.com/videos/
+  - pornkut.com/embed/
+version: "20261228.164102"
+date: "2026-12-28 16:41:02"
+content_hash: ed67b89c250a6cdcd72db7cd97615a8683684b38e449d98859c722a8df6144e8
+requires:
+- _xscrape_kvs
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornkut.yml
+- pornkut_scraper.py

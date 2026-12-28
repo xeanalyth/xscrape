@@ -540,6 +540,23 @@ SITES: Dict[str, Dict[str, Any]] = {
         "impersonate": True,
         "solver_timeout_ms": 60000,
     },
+    "pornkut": {
+        "name": "PORNKUT",
+        "base": "https://www.pornkut.com",
+        "scene_url": re.compile(
+            r"^https?://(?:[a-z0-9-]+\.)*pornkut\.com/"
+            r"(?:videos|embed)/(?P<id>\d+)",
+            re.I,
+        ),
+        "model_url": re.compile(
+            r"^https?://(?:[a-z0-9-]+\.)*pornkut\.com/models/"
+            r"(?!\d+/?(?:[?#].*)?$)(?P<slug>[^/?#]+)/?(?:[?#].*)?$",
+            re.I,
+        ),
+        "model_path": "/models/{slug}/",
+        "search_url": "https://www.pornkut.com/search/?q={query}",
+        "performer_index": "https://www.pornkut.com/models/",
+    },
 }
 
 FLASHVARS_SITES = {
@@ -578,6 +595,7 @@ HOSTS = {
     "xcafe.com": "xcafe",
     "ok.xxx": "okxxx",
     "4kporn.xxx": "4kporn",
+    "pornkut.com": "pornkut",
 }
 
 GENERIC_DESCRIPTIONS = {
@@ -1400,6 +1418,7 @@ def _strip_site_suffix(title: Optional[str], site: str) -> Optional[str]:
         "pornid": r"\s*-\s*PornID(?:\s+XXX)?\s*$",
         "okxxx": r"\s*-\s*OK\.XXX\s*$",
         "4kporn": r"\s*[-|]?\s*4kPorn\.XXX\s*$",
+        "pornkut": r"\s*[-|]\s*PORNKUT(?:\.COM)?\s*$",
         "gay0day": r"(?:'s)?\s+Gay porn model\s*$",
     }
     pattern = patterns.get(site)
@@ -2261,7 +2280,7 @@ def _scene_duration(site: str, html_text: str) -> Optional[int]:
         parsed = _parse_duration(value)
         if parsed:
             return parsed
-    if site in {"okxxx", "gay0day"}:
+    if site in {"okxxx", "gay0day", "pornkut"}:
         parsed = _parse_duration(_video_ld_object(html_text).get("duration"))
         if parsed:
             return parsed
@@ -2456,6 +2475,12 @@ def _labelled_models(
         ) -> List[Dict[str, str]]:
     return _anchors(
         _labelled_anchor_block(html_text, label), href_part, base)
+
+
+def _pornkut_models(html_text: str, base: str) -> List[Dict[str, str]]:
+    block = _match(
+        html_text, r"Models:\s*</div>(.*?)</div>\s*</div>", re.S)
+    return _anchors(block or "", "/models/", base)
 
 
 def _sexvid_categories(html_text: str, base: str) -> List[str]:
@@ -2976,6 +3001,10 @@ def parse_scene(
         if not models:
             models = _labelled_models(
                 html_text, "Models", "/models/", canonical)
+        categories = []
+        tags = []
+    elif site == "pornkut":
+        models = _pornkut_models(html_text, canonical)
         categories = []
         tags = []
     elif site in FLASHVARS_SITES:
@@ -3600,6 +3629,12 @@ def _parse_kvs_card_list(
             title = _clean_text(
                 _match(chunk, r'<a[^>]*class="[^"]*card__title[^"]*"[^>]*>(.*?)</a>'))
         if not title:
+            title = _clean_text(
+                _match(chunk, r'<span class="title">\s*(.*?)\s*</span>'))
+        if not title:
+            title = _clean_text(
+                _match(chunk, r'<a\b[^>]*\btitle="([^"]+)"'))
+        if not title:
             title = _clean_text(_attr(chunk, "alt"))
         if not title:
             continue
@@ -3899,7 +3934,7 @@ def parse_scene_list(html_text: str, site: str, limit: int = 20) -> List[Dict[st
         return _parse_pornbimbo_list(html_text, limit)
     if site == "hdtube":
         return _parse_kvs_card_list(html_text, "hdtube", limit)
-    if site in {"4kporn", "love4porn", "crazyporn", "teenporn24"}:
+    if site in {"4kporn", "love4porn", "crazyporn", "teenporn24", "pornkut"}:
         return _parse_kvs_card_list(html_text, site, limit)
     raise ScraperError(f"Unsupported KVS site: {site!r}")
 
@@ -3928,6 +3963,7 @@ def _clean_title(value: str, site: Optional[str] = None) -> str:
         r"|crazyporn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
         r"|pornoreino\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|4k\s*porn\b\s*(?:[.\-]?\s*(?:xxx|dot\s*xxx))?"
+        r"|pornkut\b\s*(?:[.\-]?\s*(?:com|dot\s*com))?"
         r"|ok\s*\.?\s*xxx\b"
         r"|xxxi\b\s*(?:[.\-]?\s*(?:porn|dot\s*porn))?"
         r"|xxx\s+videos?\b)"
@@ -4013,7 +4049,14 @@ def fetch_scene(value: Any, site: Optional[str] = None) -> Dict[str, Any]:
         if match:
             fetch_url = (
                 f"{SITES[site]['base']}/video/{match.group('id')}/")
-    scene = parse_scene(http_text(fetch_url), fetch_url, site)
+    markup = http_text(fetch_url)
+    if site == "pornkut" and "/embed/" in fetch_url:
+        canonical = _canonical_url(markup, fetch_url)
+        if (canonical and canonical != fetch_url
+                and is_scene_url(site, canonical)):
+            markup = http_text(canonical)
+            fetch_url = canonical
+    scene = parse_scene(markup, fetch_url, site)
     if scene.get("image"):
         embedded = embed_image(scene["image"])
         if embedded:
@@ -4347,6 +4390,14 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
         )
         if name:
             return _clean_text(name)
+    if site == "pornkut":
+        name = _match(html_text, r'<h1 class="title">\s*(.*?)\s*</h1>')
+        if name:
+            name = re.sub(
+                r"(?i)\s+New\s+porn\s+videos\s*$", "",
+                _clean_text(name) or "")
+            if name:
+                return name
 
     name = _strip_site_suffix(_document_title(html_text), site)
     if not name:
@@ -4368,6 +4419,10 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
     if site == "4kporn":
         name = re.sub(
             r"(?:'s)?\s+(?:Trending\s+)?Videos\s*$", "", name, flags=re.I)
+    if site == "pornkut":
+        name = re.sub(
+            r"\s+(?:Free\s+)?(?:New\s+)?(?:porn\s+)?videos\s*$", "",
+            name, flags=re.I)
     return _clean_text(name)
 
 
@@ -4660,9 +4715,9 @@ def _parse_model_index(html_text: str, site: str) -> List[Dict[str, str]]:
             if name and url:
                 entries.append({"name": name, "url": url})
     elif site in {"4kporn", "analdin", "xgroovy", "hdtube", "gayxnow",
-                  "inxxx", "pornid", "teenporn24"}:
+                  "inxxx", "pornid", "teenporn24", "pornkut"}:
         marker = (
-            "/models/" if site in {"4kporn", "analdin", "teenporn24"}
+            "/models/" if site in {"4kporn", "analdin", "teenporn24", "pornkut"}
             else "/pornstars/")
         for match in re.finditer(
                 r"<a\b([^>]*)>(.*?)</a>", html_text, re.S | re.I):
