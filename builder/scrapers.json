@@ -7807,6 +7807,48 @@
     "disabled": false
   },
   {
+    "name": "xHamster TV",
+    "id": "xhamstertv",
+    "filename": "xhamstertv/xhamstertv.yml",
+    "sites": [
+      "xhamster.tv/"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T16:20:59.000Z",
+    "notes": "Scene and performer metadata for xhamster.tv (server-rendered video pages, model profiles and search, plus a local yt-dlp extractor delegating to xHamster).",
+    "disabled": false
+  },
+  {
     "name": "XNXX",
     "id": "xnxx",
     "filename": "xnxx/xnxx.yml",

@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-29
+
+- **NEW SCRAPER: xHamster TV.** Adds a Stash package for xhamster.tv covering `sceneByURL` (`/video/<slug>/`, including optional language and `gay`/`shemale` orientation prefixes), `sceneByName`, `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/model/<slug>/`), `performerByName` and `performerByFragment`, plus an `XHamsterTvIE` yt-dlp extractor that resolves the `xh.video` player embed to its xHamster video id and delegates transparently to the xHamster extractor. Scene pages supply the title, canonical URL, published date, duration, artwork, linked models and the combined category/tag list; language-prefixed URLs are normalised to English metadata while preserving orientation. The site has no studio field and its meta description is a generic SEO template, so neither studio nor details are returned; model pages supply only the name and profile URL. No existing community scraper was found in the installed tree.
+
 ## 2026-12-28
 
 - **NEW SCRAPER: Noa Porn.** Adds a Stash package for noaporn.com, an index of videos hosted by Pornhub and XVideos, covering `sceneByURL` (`/video/<embedId>/<slug>`), `sceneByName` (the site's `/api/search` JSON endpoint), `sceneByFragment`, `sceneByQueryFragment`, `performerByURL` (`/pornstar/<slug>`), `performerByName` (the `/api/suggest` JSON search) and `performerByFragment`, plus a `NoaPornIE` yt-dlp extractor that reads the page's SSR state or JSON-LD and delegates to the bundled Pornhub or XVideos extractor. Scene lookups return the title, `embedId` code, canonical URL, publish date, duration, artwork, source studio, linked performers and normalized tags; performer lookups return the name and profile URL. The package ships a standalone CLI, batch mode and offline tests. Long title searches retry with shorter punctuation-free prefixes when the site search API returns no matches. No existing community scraper was found in the installed tree.

@@ -1,0 +1,76 @@
+name: "xHamster TV (XS)"
+
+# xHamster TV is a server-rendered tube that embeds videos hosted by
+# xHamster.com. Scene pages live at /video/<slug>/ (with optional language and
+# gay/shemale orientation prefixes) and model pages live at /model/<slug>/.
+# Scene pages expose the title, date, duration, artwork, categories, tags and
+# linked models. The meta description is a generic SEO template and is not
+# returned as scene details. Title search uses /search/<slug>/.
+
+sceneByURL:
+  - action: script
+    url:
+      - xhamster.tv/
+    script:
+      - python3
+      - xhamstertv_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - xhamstertv_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - xhamstertv_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - xhamstertv_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - xhamster.tv/
+    script:
+      - python3
+      - xhamstertv_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - xhamstertv_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - xhamstertv_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://xhamster.tv/'

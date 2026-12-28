@@ -1,0 +1,19 @@
+id: xhamstertv
+name: "xHamster TV (XS)"
+metadata:
+  description: Scene and performer metadata for xhamster.tv (server-rendered video pages, model profiles and search, plus a local yt-dlp extractor delegating to xHamster).
+  index_url: https://xhamster.tv/
+  index_urls:
+  - xhamster.tv/
+  performer_urls:
+  - xhamster.tv/
+  scene_urls:
+  - xhamster.tv/
+version: "20261228.162059"
+date: "2026-12-28 16:20:59"
+content_hash: 5dc4786ee30b099df37a93c9e194ddc4d3d849f858d78b421329b7fb88d54853
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- xhamstertv.yml
+- xhamstertv_scraper.py
