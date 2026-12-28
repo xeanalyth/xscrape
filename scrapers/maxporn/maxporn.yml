@@ -1,0 +1,75 @@
+name: "MAX.PORN (XS)"
+
+# MAX.PORN is a server-rendered tube. Scene pages live at
+# /videos/<id>/<slug>/ and publish schema.org VideoObject JSON-LD plus a
+# channel/model/tag row. Embed URLs (/embed/<id>) resolve to the scene page,
+# model pages live at /models/<slug>/ and title search uses /search/?q=<query>.
+
+sceneByURL:
+  - action: script
+    url:
+      - max.porn/videos/
+      - max.porn/embed/
+    script:
+      - python3
+      - maxporn_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - maxporn_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - maxporn_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - maxporn_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - max.porn/models/
+    script:
+      - python3
+      - maxporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - maxporn_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - maxporn_scraper.py
+    - --stash
+    - performerByFragment
+
+driver:
+  headers:
+    - Key: User-Agent
+      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    - Key: Referer
+      Value: 'https://max.porn/'

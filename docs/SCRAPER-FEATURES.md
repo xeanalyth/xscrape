@@ -84,6 +84,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | LoyalFans | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | ? | — | Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only). |
 | ManPorn | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for manporn.xxx (JSON-LD, KVS player). |
 | ManyVids | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene, post and performer metadata for manyvids.com (BFF search API and store/feed APIs). |
+| MAX.PORN | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor). |
 | MegaTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search). |
 | Mofos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ✓ | — | Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API. |
 | MyPervyFamily | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ✗ | — | Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API. |

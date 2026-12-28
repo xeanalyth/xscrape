@@ -1,0 +1,21 @@
+id: maxporn
+name: "MAX.PORN (XS)"
+metadata:
+  description: Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor).
+  index_url: https://max.porn/search/?q=hd
+  performer_urls:
+  - max.porn/models/
+  scene_urls:
+  - max.porn/videos/
+  - max.porn/embed/
+version: "20261228.164138"
+date: "2026-12-28 16:41:38"
+content_hash: 5862dddbf1e4bd8521c258d91bb25df80c6834af7479eb3bc32060254558b7e2
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- maxporn.yml
+- maxporn_scraper.py

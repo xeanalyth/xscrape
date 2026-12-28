@@ -3789,6 +3789,51 @@
     "disabled": false
   },
   {
+    "name": "MAX.PORN",
+    "id": "maxporn",
+    "filename": "maxporn/maxporn.yml",
+    "sites": [
+      "max.porn/videos/",
+      "max.porn/embed/",
+      "max.porn/models/",
+      "max.porn/search/?q=hd"
+    ],
+    "scrapes": [],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-28T16:41:38.000Z",
+    "notes": "Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor).",
+    "disabled": false
+  },
+  {
     "name": "MegaTube",
     "id": "megatube",
     "filename": "megatube/megatube.yml",
