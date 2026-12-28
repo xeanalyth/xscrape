@@ -216,6 +216,74 @@ Notes column in `docs/SCRAPER-FEATURES.md`) and move on. Do not keep a backlog
 entry for a permanent limitation such as "no extractor because the video is
 paywalled".
 
+## Building a new scraper
+
+When asked to add a scraper or extractor for a site, follow the usual build
+process:
+
+1. **Community check first.** Search the installed community scraper tree and
+   the upstream Stash community collection for the site's filename stem,
+   display name and URL domains or patterns. If a community scraper covers the
+   site, treat the work as an adoption (see
+   [Community scraper adoption](#community-scraper-adoption)) rather than an
+   independent rewrite, and disable the community copy when deploying.
+2. **Investigate the live site through the proxy.** Fetch representative pages
+   for a scene, performer/model, search results and an index or listing page.
+   Record the URL shapes, canonicalisation (language prefixes, embeds, query
+   noise), metadata sources (JSON-LD, embedded player config, meta tags,
+   visible rows), pagination, media renditions, proxy/solver/age/Cloudflare
+   behaviour and any fields the site cannot provide. Use the configured proxy
+   environment variables; do not hard-code hosts or credentials.
+3. **Choose the package shape.** Use an existing family package
+   (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network runtime) when the
+   site is a member of that platform; otherwise create a standalone package
+   under `scrapers/<id>/`. The package id is the lowercase directory/manifest
+   id, the Stash YAML name is the site display name plus ` (XS)`, the YAML
+   filename is lowercase and the site script is `<id>_scraper.py`. Prefer
+   shared helpers (`xscrape_common`) over site-specific copies.
+4. **Implement the scraper.** Include a standalone CLI and the
+   `--stash <camelCaseOperation>` protocol; support every Stash action the
+   site can provide (scene by URL/name/fragment/query-fragment, performer by
+   URL/name/fragment, studio/tag/group/gallery where exposed). Return `{}` on
+   a fragment miss. Honour proxy/solver/impersonation needs, add the
+   `trigger_words()` / `--trigger-words` hook, and support `--index` discovery
+   (manifest `metadata.index_url` / `index_urls` or a custom provider).
+5. **Add the yt-dlp extractor when the content is free.** Check whether a
+   bundled yt-dlp extractor covers the site and test it against a real URL
+   first. If a bundled extractor works, rely on it; if it fails or none
+   exists, add or extend `yt_dlp_plugins/extractor/<site>.py`. Use
+   `python3 tools/run_ytdlp.py -F '<url>'` or
+   `--simulate --dump-single-json` to exercise the working-tree extractor
+   without a stale installed plugin shadowing it. Paid or member-only media is
+   a permanent limitation: record it in the manifest notes and README, not as
+   an extractor.
+6. **Write package files and fixtures.** Include `manifest`, Stash YAML,
+   `README.md` (site overview, community-check result, files, actions,
+   yt-dlp, proxy, CLI, tests), offline tests and recorded HTML/JSON fixtures
+   under `tests/fixtures/`. Tests must not touch the network. Cover URL
+   routing, parsers, scene/performer actions, fragment misses, title search
+   and extractor format selection.
+7. **Wire the package into the collection.** Add `builder/live_targets.toml`
+   coverage (scene/performer/search targets, plus `known_issue_*` only for
+   permanent site limitations), add any `site_family` mapping in
+   `builder/packages.toml`, regenerate the feature matrix with
+   `python3 builder/build_feature_matrix.py`, bump manifest
+   version/date/content_hash with `python3 builder/bump_manifest_versions.py`,
+   and verify with `python3 builder/build_release.py --check`,
+   `python3 builder/build_feature_matrix.py --check` and
+   `python3 builder/bump_manifest_versions.py --check`.
+8. **Test the new content only.** Run the new package's tests (plus tests for
+   any shared or family code you changed) and the targeted live CLI/extractor
+   checks. Do not run the entire suite while building; see
+   [Testing and validation](#testing-and-validation).
+9. **Document, deploy and commit.** Add a `NEW SCRAPER:` (or `UPDATED
+   SCRAPER:`) entry to `CHANGELOG.md`, add the live target, deploy the changed
+   package with `./install.sh --stash-container stash` (or the configured
+   target), verify the installed copy and reload logs, and commit all code,
+   YAML, manifest, test and documentation changes with a descriptive message.
+   When adopting a community scraper, disable the community copy and reload so
+   only one scraper answers for the site.
+
 ## Development environment
 
 - This host is also the Docker host for Stash. The local
@@ -347,6 +415,13 @@ earlier versions created. Reloading a long-running daemon is a local-only step,
 not part of the public installer.
 
 ## Testing and validation
+
+**When building new content, do not run the entire test suite.** Run only the
+tests for the content that has just been completed — for example the new
+package's tests plus any directly affected shared or family tests — and re-run
+only those after follow-up edits. A full-suite run belongs to a dedicated
+end-of-task validation pass (or the `full-e2e-test-run` skill), not the build
+loop.
 
 Test what you changed while you work. Run the tests for the affected package
 (`python -m pytest scrapers/<site>/tests -q`) or a targeted selection rather
