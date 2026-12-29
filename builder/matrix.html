@@ -82,7 +82,7 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 <div class="table-scroll">
 <table>
 <thead><tr>
-  <th>Name</th><th>Category</th><th>Sites</th><th>Python</th><th>Wrapper</th><th>Scene</th><th>Performer</th>
+  <th>Name</th><th>Category</th><th>Sites</th><th>Python</th><th>Scene</th><th>Performer</th>
   <th>Images</th><th>Gallery</th><th>Groups</th><th>Partial title</th>
   <th>yt-dlp</th><th>Last update</th><th>Notes</th>
 </tr></thead>
@@ -97,7 +97,8 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
   <strong>Tube</strong> — a multi-studio tube site or general index. Hover a
   capability cell for its search types (🔗 URL, 🔍 name, 🧠 fragment, 🔎 query
   fragment). Partial title reflects the 2026-12-13 head/middle/tail audit;
-  ? means not assessed. <strong>Wrapper</strong> means the script wraps the
+  ? means not assessed.</p>
+  <p><strong>Python</strong>: 🐍 pure Python script scraper; 🧩 wraps the
   shared community XPath/JSON parser runtime for now so Scrape Orchestrator's
   external queue can run it.</p>
 </footer>
@@ -198,13 +199,11 @@ function buildRow(item) {
 
   const python = tr.insertCell();
   python.className = 'num';
-  boolCell(python, item.requires.python, '🐍', '—');
-
-  const wrapper = tr.insertCell();
-  wrapper.className = 'num';
-  boolCell(wrapper, item.wrapper, '✅', '—');
   if (item.wrapper) {
-    wrapper.title = "Wraps the shared community XPath/JSON parser runtime for Scrape Orchestrator's external queue";
+    python.textContent = '🧩';
+    python.title = "Wraps the shared community XPath/JSON parser runtime for Scrape Orchestrator's external queue";
+  } else {
+    boolCell(python, item.requires.python, '🐍', '—');
   }
 
   for (const key of Object.keys(GROUP_LABELS)) {

@@ -273,7 +273,7 @@ def uses_script(directory: Path) -> bool:
             text = path.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        if re.search(r"^\s*action:\s*script\s*$", text, re.M):
+        if re.search(r"^\s*(?:-\s*)?action:\s*script\s*$", text, re.M):
             return True
     return False
 
@@ -462,6 +462,15 @@ def tick(value: bool) -> str:
     return "✓" if value else "—"
 
 
+def python_tick(data: Dict[str, Any]) -> str:
+    """Pure Python script icon or wrapper-runtime icon."""
+    if data.get("wrapper"):
+        return "🧩"
+    if data.get("python"):
+        return "🐍"
+    return "—"
+
+
 def partial_title_tick(data: Dict[str, Any]) -> str:
     """Indicate whether partial titles resolve reliably for this package."""
     if not any(data["actions"][key] for key in TITLE_ACTIONS):
@@ -476,8 +485,7 @@ def row(name: str, data: Dict[str, Any]) -> str:
     phase = data.get("preferredPhase")
     fields = [name, data.get("category") or "—",
               str(phase) if phase is not None else "—",
-              tick(data["python"]), tick(data["stash"]),
-              tick(data["wrapper"])]
+              python_tick(data), tick(data["stash"])]
     fields.extend(tick(data["actions"][key]) for key, _ in MARKDOWN_COLUMNS)
     fields.append(partial_title_tick(data))
     fields.append(tick(data["ytdlp"]))
@@ -486,10 +494,10 @@ def row(name: str, data: Dict[str, Any]) -> str:
 
 
 def table_header() -> List[str]:
-    columns = ["Platform", "Category", "Phase", "Python", "Stash", "Wrapper"]
+    columns = ["Platform", "Category", "Phase", "Python", "Stash"]
     columns.extend(label for _, label in MARKDOWN_COLUMNS)
     columns.extend(["Partial title", "YT-DLP", "Notes"])
-    aligns = ["---", ":---:", ":---:", ":---:", ":---:", ":---:"]
+    aligns = ["---", ":---:", ":---:", ":---:", ":---:"]
     aligns.extend(":---:" for _ in MARKDOWN_COLUMNS)
     aligns.extend([":---:", ":---:", "---"])
     return [
@@ -536,7 +544,7 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
         "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for marketplaces and aggregators.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
-        "- **Wrapper** — the script is currently a wrapper around the shared community XPath/JSON parser runtime, so it can run through Scrape Orchestrator's external script-scraper queue.",
+        "- **Python** — `🐍` pure Python script scraper; `🧩` wrapper around the shared community XPath/JSON parser runtime for now so it can run through Scrape Orchestrator's external script-scraper queue; `—` no script scraper.",
         "- **Partial title** — `✓` head/middle/tail/short-head fragments of a"
         " known scene title resolved to that scene in the 2026-12-29 audit;"
         " `✗` at least one tested fragment returned another scene or no result;"

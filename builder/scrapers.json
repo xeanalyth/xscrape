@@ -912,7 +912,7 @@
       }
     },
     "requires": {
-      "python": false,
+      "python": true,
       "cdp": false
     },
     "wrapper": true,
