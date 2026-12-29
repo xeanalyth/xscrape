@@ -1,7 +1,9 @@
 """End-to-end checks for the unified installer's local mode."""
 
+import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -235,3 +237,124 @@ def test_no_stash_requires_extractors():
 
     assert result.returncode == 1
     assert "do not combine with --no-ytdlp" in result.stderr
+
+
+FAKE_DOCKER = r'''
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(os.environ["FAKE_CONTAINER_ROOT"])
+log = Path(os.environ["FAKE_DOCKER_LOG"])
+args = sys.argv[1:]
+with log.open("a", encoding="utf-8") as handle:
+    handle.write(json.dumps(args) + "\n")
+
+
+def container_path(value):
+    if value.startswith("/"):
+        return root / value.lstrip("/")
+    return Path(value)
+
+
+if not args:
+    sys.exit(1)
+command = args[0]
+if command == "inspect":
+    print("true")
+    sys.exit(0)
+if command == "cp":
+    source = Path(args[1])
+    if ":" not in args[2]:
+        sys.exit(1)
+    _, destination_text = args[2].split(":", 1)
+    destination = container_path(destination_text)
+    if source.is_dir():
+        if destination.exists():
+            destination = destination / source.name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, destination, copy_function=shutil.copy2)
+    else:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+    sys.exit(0)
+if command == "exec":
+    index = 1
+    while index < len(args) and args[index].startswith("-"):
+        if args[index] in ("-e", "--env"):
+            index += 2
+        else:
+            index += 1
+    index += 1  # container name
+    translated = []
+    for value in args[index:]:
+        if (value.startswith("/root/.stash")
+                or value.startswith("/tmp/xscrape-install")):
+            translated.append(str(container_path(value)))
+        else:
+            translated.append(value)
+    sys.exit(subprocess.call(translated))
+sys.exit(2)
+'''
+
+
+def test_container_install_stages_all_packages_in_one_transfer(tmp_path):
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    fake_docker = tmp_path / "fake_docker.py"
+    fake_docker.write_text(FAKE_DOCKER, encoding="utf-8")
+    wrapper = fake_bin / "docker"
+    wrapper.write_text(
+        f"#!/bin/sh\nexec {sys.executable!r} {str(fake_docker)!r} \"$@\"\n",
+        encoding="utf-8",
+    )
+    wrapper.chmod(0o755)
+
+    container_root = tmp_path / "container"
+    installed = container_root / "root" / ".stash" / "scrapers" / "xscrape"
+    legacy = installed / "Pornhub"
+    legacy.mkdir(parents=True)
+    (legacy / "stale.yml").write_text("old: true\n", encoding="utf-8")
+    community = (
+        container_root / "root" / ".stash" / "scrapers" / "community" /
+        "FreeonesCommunity")
+    community.mkdir(parents=True)
+    (community / "FreeonesCommunity.yml").write_text(
+        "name: FreeonesCommunity\n", encoding="utf-8")
+    log = tmp_path / "docker.log"
+
+    env = {
+        "PATH": f"{fake_bin}:{os.environ.get('PATH', '')}",
+        "FAKE_CONTAINER_ROOT": str(container_root),
+        "FAKE_DOCKER_LOG": str(log),
+    }
+    result = run(
+        "--stash-container", "stash", "--scrapers", "pornhub,freeones",
+        "--no-ytdlp", "--no-reload", "--skip-deps", env=env,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert (installed / "pornhub" / "pornhub.yml").is_file()
+    assert (installed / "pornhub" / "pornhub_scraper.py").is_file()
+    assert (installed / "_xscrape_shared" / "xscrape_common").is_dir()
+    assert (installed / "freeones" / "freeones.yml").is_file()
+    assert not legacy.exists()
+    assert not community.exists()
+    assert (
+        container_root / "root" / ".stash" / "scrapers-disabled" /
+        "community" / "FreeonesCommunity" / "FreeonesCommunity.yml").is_file()
+
+    calls = [
+        json.loads(line)
+        for line in log.read_text(encoding="utf-8").splitlines()
+    ]
+    copies = [call for call in calls if call and call[0] == "cp"]
+    execs = [call for call in calls if call and call[0] == "exec"]
+    assert len(copies) == 1
+    # Apply the payload and clean up the temporary directory; no per-package
+    # docker mkdir/cp/exec calls.
+    assert len(execs) == 2
+    assert all("mkdir" not in " ".join(call) for call in execs)

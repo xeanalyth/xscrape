@@ -571,6 +571,43 @@ disable_superseded() {
 }
 
 # ---------------------------------------------------------------------------
+# Container payload deployment
+# ---------------------------------------------------------------------------
+
+deploy_container_bundle() {
+  local stage container_stage disabled_dir status
+  stage="$(mktemp -d "${TMPDIR:-/tmp}/xscrape-container.XXXXXX")"
+  chmod 0755 "$stage"
+  printf '%s\n' "${SELECTED[@]}" > "$stage/selected.txt"
+  if ! python3 "$ROOT/tools/install_container_payload.py" prepare \
+      --root "$ROOT" --stage "$stage" --selected "$stage/selected.txt"; then
+    rm -rf "$stage"
+    return 1
+  fi
+  rm -f "$stage/selected.txt"
+
+  # Copy the whole staged payload into one temporary directory in the
+  # container, then run the installer there. This avoids several docker calls
+  # per scraper package.
+  container_stage="/tmp/xscrape-install.$(date +%s).$$.$RANDOM"
+  if ! docker cp "$stage" "$CONTAINER:$container_stage" >/dev/null; then
+    rm -rf "$stage"
+    return 1
+  fi
+  rm -rf "$stage"
+
+  disabled_dir="${XSCRAPE_DISABLED_DIR:-$(dirname "$(dirname "$SCRAPERS_DIR")")/scrapers-disabled}"
+  status=0
+  docker exec "$CONTAINER" python3 \
+    "$container_stage/tools/install_container_payload.py" apply \
+    --stage "$container_stage" \
+    --scrapers-dir "$SCRAPERS_DIR" \
+    --disabled-dir "$disabled_dir" || status=$?
+  docker exec "$CONTAINER" rm -rf "$container_stage" >/dev/null 2>&1 || true
+  return "$status"
+}
+
+# ---------------------------------------------------------------------------
 # Reload
 # ---------------------------------------------------------------------------
 
@@ -606,18 +643,22 @@ check_deps || {
 
 if [ ${#SELECTED[@]} -gt 0 ]; then
   echo "Installing ${#SELECTED[@]} package(s) into $SCRAPERS_DIR"
-  for site in "${SELECTED[@]}"; do
-    while IFS=$'\t' read -r kind name; do
-      [ -n "$kind" ] && [ -n "$name" ] || continue
-      case "$kind" in
-        community) DISABLE_COMMUNITY+=("$name") ;;
-        xscrape) DISABLE_XSCRAPE+=("$name") ;;
-      esac
-    done < <(python3 "$ROOT/tools/select_packages.py" \
-      --disable-targets "$site") || exit 2
-    install_package "$site"
-  done
-  disable_superseded
+  if is_container && [ "$DRY_RUN" -eq 0 ]; then
+    deploy_container_bundle || exit $?
+  else
+    for site in "${SELECTED[@]}"; do
+      while IFS=$'\t' read -r kind name; do
+        [ -n "$kind" ] && [ -n "$name" ] || continue
+        case "$kind" in
+          community) DISABLE_COMMUNITY+=("$name") ;;
+          xscrape) DISABLE_XSCRAPE+=("$name") ;;
+        esac
+      done < <(python3 "$ROOT/tools/select_packages.py" \
+        --disable-targets "$site") || exit 2
+      install_package "$site"
+    done
+    disable_superseded
+  fi
   reload_stash reloadScrapers
 fi
 
