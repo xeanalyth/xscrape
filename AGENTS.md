@@ -144,7 +144,11 @@ manifest metadata current:
   runtime, CMS or catalogue family is not a network: KVS is a content management
   system powering many independent sites, and Aylo is a shared catalogue-API
   runtime. Keep such sites as separate packages unless they belong to the same
-  named multi-studio network or brand family.
+  named multi-studio network or brand family. Mirrors, domain aliases and
+  language variants of one site are not a network: if the base site names are
+  the same and only the prefix or suffix differs (for example `.com`/`.net`
+  domains or localised hosts), handle them in the same site package rather than
+  treating them as separate network brands.
 - `metadata.preferred_phase`: the preferred Scrape Orchestrator phase, `2` for
   `studio` and `network` scrapers and `3` for `marketplace` and `aggregator`
   scrapers.
