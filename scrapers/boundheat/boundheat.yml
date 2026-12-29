@@ -1,0 +1,38 @@
+name: "Bound Heat (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - boundheat.com
+    script:
+      - python3
+      - boundheat_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - boundheat_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - boundheat_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - boundheat_scraper.py
+    - --stash
+    - sceneByQueryFragment

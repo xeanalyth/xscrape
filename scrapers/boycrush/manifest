@@ -1,0 +1,25 @@
+id: boycrush
+name: "BoyCrush Network (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for BoyCrush Network (adopted from the community BoyCrush scraper); no local yt-dlp extractor is shipped."
+  index_url: https://tour.boycrush.com/
+  scene_urls:
+  - tour.boycrush.com/boy-crush-watch-gay-movies/
+  scrapes:
+  - BoyCrush Network
+  category: network
+  trigger_words:
+  - BoyCrushNetwork
+  - Boy Crush Network
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: d8b342e558b5ee23bdd0b64e3dcad38396247b0ba8561a0dcb52344c497e0cca
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BoyCrush
+files:
+- boycrush.yml
+- boycrush_scraper.py

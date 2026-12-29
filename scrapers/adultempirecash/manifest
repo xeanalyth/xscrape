@@ -1,0 +1,74 @@
+id: adultempirecash
+name: "AdultEmpireCash (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for AdultEmpireCash (adopted from the community AdultEmpireCash scraper); no local yt-dlp extractor is shipped."
+  index_url: https://18lust.com/
+  scene_urls:
+  - 18lust.com/
+  - blackmassivecocks.com/
+  - braziliantransgirls.com/
+  - bruthasinc.com/
+  - concoxxxion.com/
+  - elegantangel.com/
+  - evasiveangles.com/
+  - forbiddenfruitsfilms.com/
+  - helixstudios.com/
+  - hornyhousehold.com/
+  - jayspov.net/
+  - jodiwest.com/
+  - jonathanjordanxxx.com/
+  - kingsoffetish.com/
+  - latinoguysporn.com/
+  - lewood.com/
+  - only3x.com/
+  - reaganfoxx.com/
+  - rodneymoorestore.com
+  - sinematica.com/
+  - spankmonster.com/
+  - starstroker.com/
+  - stephousexxx.com/
+  - store.evilangel.com/
+  - store.evilangelvideo.com/
+  - store.freeones.com/
+  - store18.com/
+  - streaming.iafd.com/
+  - taboolu.com/
+  - thirdworldxxx.com/
+  - transationalfantasies.com/
+  - wcpclub.com/
+  - westcoastproductions.com/
+  group_urls:
+  - braziliantransgirls.com/
+  - concoxxxion.com/
+  - elegantangel.com/
+  - forbiddenfruitsfilms.com/
+  - helixstudios.com/
+  - lewood.com/
+  - rodneymoorestore.com
+  - store.evilangel.com/
+  - store.evilangelvideo.com/
+  - store.freeones.com/
+  - store18.com/
+  - streaming.iafd.com/
+  - thirdworldxxx.com/
+  - transationalfantasies.com/
+  - wcpclub.com/
+  - westcoastproductions.com/
+  scrapes:
+  - AdultEmpireCash
+  category: network
+  trigger_words:
+  - AdultEmpireCash
+  - Adult Empire Cash
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 9c78603300c10091195d3188e2facef232ca2b1dbcac235bf99c6cb4674e9a6a
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - AdultEmpireCash
+files:
+- adultempirecash.yml
+- adultempirecash_scraper.py

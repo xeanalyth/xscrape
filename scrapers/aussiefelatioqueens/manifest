@@ -1,0 +1,25 @@
+id: aussiefelatioqueens
+name: "Aussie Fellatio Queens (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Aussie Fellatio Queens (adopted from the community AussieFelatioQueens scraper); no local yt-dlp extractor is shipped."
+  index_url: https://aussiefellatioqueens.com/
+  scene_urls:
+  - aussiefellatioqueens.com/
+  scrapes:
+  - Aussie Fellatio Queens
+  category: studio
+  trigger_words:
+  - AussieFellatioQueens
+  - Aussie Fellatio Queens
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: fec7e850c96a6458bf7238746cdc07693fe436135a9f37d73d64a9352026c4a6
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - AussieFelatioQueens
+files:
+- aussiefelatioqueens.yml
+- aussiefelatioqueens_scraper.py

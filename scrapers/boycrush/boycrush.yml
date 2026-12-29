@@ -1,0 +1,29 @@
+name: "BoyCrush Network (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - tour.boycrush.com/boy-crush-watch-gay-movies/
+    script:
+      - python3
+      - boycrush_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - boycrush_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - boycrush_scraper.py
+    - --stash
+    - sceneByQueryFragment

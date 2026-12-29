@@ -1,0 +1,47 @@
+name: "Slim4k (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - slim4k.com/videos
+    script:
+      - python3
+      - slim4k_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - slim4k_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - slim4k_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - slim4k.com/models
+    script:
+      - python3
+      - slim4k_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - slim4k_scraper.py
+    - --stash
+    - performerByFragment

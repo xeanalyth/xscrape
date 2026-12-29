@@ -1,0 +1,25 @@
+id: bondagecafe
+name: "BondageCafe (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for BondageCafe (adopted from the community BondageCafe scraper); no local yt-dlp extractor is shipped."
+  index_url: https://bondagecafe.com/
+  scene_urls:
+  - bondagecafe.com
+  scrapes:
+  - BondageCafe
+  category: studio
+  trigger_words:
+  - BondageCafe
+  - Bondage Cafe
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 9a614204d86dc632e81f2e181d0b672f86265c8b5b24b9105c87149aa62f880b
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BondageCafe
+files:
+- bondagecafe.yml
+- bondagecafe_scraper.py

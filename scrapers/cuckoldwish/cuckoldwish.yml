@@ -1,0 +1,29 @@
+name: "CuckoldWish (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - cuckoldwish.com/videos/
+    script:
+      - python3
+      - cuckoldwish_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - cuckoldwish_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - cuckoldwish_scraper.py
+    - --stash
+    - sceneByQueryFragment

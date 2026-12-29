@@ -1,0 +1,24 @@
+id: fetishnetwork
+name: "Fetishnetwork (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Fetishnetwork (adopted from the community FetishNetwork scraper); no local yt-dlp extractor is shipped."
+  index_url: https://fetishnetwork.com/
+  scene_urls:
+  - fetishnetwork.com/t2/showgal
+  scrapes:
+  - Fetishnetwork
+  category: network
+  trigger_words:
+  - Fetishnetwork
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: d8efcf3d1c2b2fac63cafd4a6f3aa419953b5b38316d1b3fc63052484bc4cec4
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - FetishNetwork
+files:
+- fetishnetwork.yml
+- fetishnetwork_scraper.py

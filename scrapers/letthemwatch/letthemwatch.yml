@@ -1,0 +1,34 @@
+name: "LetThemWatch (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - letthemwatch.com
+      - cumdumpvan.com
+      - hungpapi.com
+      - uncutking.com
+      - uncutlatinos.com
+      - uncuttwinks.com
+    script:
+      - python3
+      - letthemwatch_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - letthemwatch_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - letthemwatch_scraper.py
+    - --stash
+    - sceneByQueryFragment

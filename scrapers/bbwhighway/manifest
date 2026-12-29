@@ -1,0 +1,26 @@
+id: bbwhighway
+name: "BBW Highway (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for BBW Highway (adopted from the community BBWHighway scraper); no local yt-dlp extractor is shipped."
+  index_url: https://bbwhighway.com/
+  scene_urls:
+  - bbwhighway.com/tour/trailers/
+  - bbwhighway.com/bbwstore/scenes/
+  scrapes:
+  - BBW Highway
+  category: studio
+  trigger_words:
+  - BBWHighway
+  - BBW Highway
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 10da25ac67f9487c693b2d83cdae06ff5127a6a407671e9c67d419ae31ad884b
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BBWHighway
+files:
+- bbwhighway.yml
+- bbwhighway_scraper.py

@@ -1,0 +1,21 @@
+name: "ModelMayhem (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+performerByURL:
+  - action: script
+    url:
+      - www.modelmayhem.com
+    script:
+      - python3
+      - modelmayhem_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - modelmayhem_scraper.py
+    - --stash
+    - performerByFragment

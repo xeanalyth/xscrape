@@ -1,0 +1,56 @@
+name: "Femjoy (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - femjoy.com/post/
+    script:
+      - python3
+      - femjoy_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - femjoy_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - femjoy_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - femjoy_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - femjoy.com/post/
+    script:
+      - python3
+      - femjoy_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - femjoy_scraper.py
+    - --stash
+    - galleryByFragment

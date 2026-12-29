@@ -1,0 +1,25 @@
+id: boundheat
+name: "Bound Heat (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Bound Heat (adopted from the community BoundHeat scraper); no local yt-dlp extractor is shipped."
+  index_url: https://boundheat.com/
+  scene_urls:
+  - boundheat.com
+  scrapes:
+  - Bound Heat
+  category: studio
+  trigger_words:
+  - BoundHeat
+  - Bound Heat
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: c6a7a74812f20cd557448eac792863d4bc19d737434f1e875063585536a3c890
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BoundHeat
+files:
+- boundheat.yml
+- boundheat_scraper.py

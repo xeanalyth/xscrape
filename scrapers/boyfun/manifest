@@ -1,0 +1,29 @@
+id: boyfun
+name: "BoyFun (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for BoyFun (adopted from the community BoyFun scraper); no local yt-dlp extractor is shipped."
+  index_url: https://boyfun.com/
+  scene_urls:
+  - boyfun.com/video
+  - jawked.com/video
+  performer_urls:
+  - boyfun.com/model
+  - jawked.com/model
+  scrapes:
+  - BoyFun
+  category: studio
+  trigger_words:
+  - BoyFun
+  - Boy Fun
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 12e793d016c7e2c8474b60f74a31fe96755177611b3a64f77713651a2f996ee5
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BoyFun
+files:
+- boyfun.yml
+- boyfun_scraper.py

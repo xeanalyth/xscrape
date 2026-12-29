@@ -1,0 +1,21 @@
+name: "CruisingPorn (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+performerByURL:
+  - action: script
+    url:
+      - cruisingporn.com/tour/models/
+    script:
+      - python3
+      - cruisingporn_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - cruisingporn_scraper.py
+    - --stash
+    - performerByFragment

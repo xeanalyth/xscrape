@@ -1,0 +1,30 @@
+name: "EroProfile (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - eroprofile.com/m/videos/view/
+      - m.eroprofile.com/p/videos/view/
+    script:
+      - python3
+      - eroprofile_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - eroprofile_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - eroprofile_scraper.py
+    - --stash
+    - sceneByQueryFragment

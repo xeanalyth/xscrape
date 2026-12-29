@@ -1,0 +1,29 @@
+name: "Aussie Fellatio Queens (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - aussiefellatioqueens.com/
+    script:
+      - python3
+      - aussiefelatioqueens_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - aussiefelatioqueens_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - aussiefelatioqueens_scraper.py
+    - --stash
+    - sceneByQueryFragment

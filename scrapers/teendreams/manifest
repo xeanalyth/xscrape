@@ -1,0 +1,29 @@
+id: teendreams
+name: "Teen Dreams (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Teen Dreams (adopted from the community TeenDreams scraper); no local yt-dlp extractor is shipped."
+  index_url: https://teendreams.com/
+  scene_urls:
+  - teendreams.com/t4/trailers/
+  - teen-depot.com/t4/trailers/
+  gallery_urls:
+  - teendreams.com/t4/scenes/
+  - teen-depot.com/t4/scenes/
+  scrapes:
+  - Teen Dreams
+  category: network
+  trigger_words:
+  - TeenDreams
+  - Teen Dreams
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: dc421f3652d76cd45cb4e16209fc524388884fc5c4bcc099232e108091ea2c0b
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - TeenDreams
+files:
+- teendreams.yml
+- teendreams_scraper.py

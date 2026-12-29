@@ -1,0 +1,42 @@
+name: "AdultPrime (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - adultprime.com/studios/video
+      - adult-prime.com/video.php
+      - adult-prime.com/video/
+      - adult-prime.com/de/video/
+      - adult-prime.com/nl/video/
+    script:
+      - python3
+      - adultprime_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - adultprime_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - adultprime_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - adultprime_scraper.py
+    - --stash
+    - sceneByQueryFragment

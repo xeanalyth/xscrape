@@ -1,0 +1,86 @@
+name: "AdultEmpireCash (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - 18lust.com/
+      - blackmassivecocks.com/
+      - braziliantransgirls.com/
+      - bruthasinc.com/
+      - concoxxxion.com/
+      - elegantangel.com/
+      - evasiveangles.com/
+      - forbiddenfruitsfilms.com/
+      - helixstudios.com/
+      - hornyhousehold.com/
+      - jayspov.net/
+      - jodiwest.com/
+      - jonathanjordanxxx.com/
+      - kingsoffetish.com/
+      - latinoguysporn.com/
+      - lewood.com/
+      - only3x.com/
+      - reaganfoxx.com/
+      - rodneymoorestore.com
+      - sinematica.com/
+      - spankmonster.com/
+      - starstroker.com/
+      - stephousexxx.com/
+      - store.evilangel.com/
+      - store.evilangelvideo.com/
+      - store.freeones.com/
+      - store18.com/
+      - streaming.iafd.com/
+      - taboolu.com/
+      - thirdworldxxx.com/
+      - transationalfantasies.com/
+      - wcpclub.com/
+      - westcoastproductions.com/
+    script:
+      - python3
+      - adultempirecash_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - adultempirecash_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - adultempirecash_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+groupByURL:
+  - action: script
+    url:
+      - braziliantransgirls.com/
+      - concoxxxion.com/
+      - elegantangel.com/
+      - forbiddenfruitsfilms.com/
+      - helixstudios.com/
+      - lewood.com/
+      - rodneymoorestore.com
+      - store.evilangel.com/
+      - store.evilangelvideo.com/
+      - store.freeones.com/
+      - store18.com/
+      - streaming.iafd.com/
+      - thirdworldxxx.com/
+      - transationalfantasies.com/
+      - wcpclub.com/
+      - westcoastproductions.com/
+    script:
+      - python3
+      - adultempirecash_scraper.py
+      - --stash
+      - groupByURL

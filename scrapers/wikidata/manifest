@@ -1,0 +1,24 @@
+id: wikidata
+name: "Wikidata (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Wikidata (adopted from the community WikiData scraper); no local yt-dlp extractor is shipped."
+  index_url: https://wikidata.org/
+  performer_urls:
+  - https://www.wikidata.org/wiki/Q
+  scrapes:
+  - Wikidata
+  category: aggregator
+  trigger_words:
+  - Wikidata
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: b0810a0d7f87b2204656a6b90fc0937e5bdc0b2f76870cc0b2e2eb266ba5d63e
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - WikiData
+files:
+- wikidata.yml
+- wikidata_scraper.py

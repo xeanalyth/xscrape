@@ -1,0 +1,29 @@
+name: "Fetishnetwork (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - fetishnetwork.com/t2/showgal
+    script:
+      - python3
+      - fetishnetwork_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - fetishnetwork_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - fetishnetwork_scraper.py
+    - --stash
+    - sceneByQueryFragment

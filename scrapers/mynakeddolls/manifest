@@ -1,0 +1,29 @@
+id: mynakeddolls
+name: "MyNakedDolls (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for MyNakedDolls (adopted from the community MyNakedDolls scraper); no local yt-dlp extractor is shipped."
+  index_url: https://mndmag.com/
+  scene_urls:
+  - mndmag.com/updates/
+  - mynakeddolls.com/updates/
+  gallery_urls:
+  - mndmag.com/updates/
+  - mynakeddolls.com/updates/
+  scrapes:
+  - MyNakedDolls
+  category: studio
+  trigger_words:
+  - MyNakedDolls
+  - My Naked Dolls
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 8c4f3bd242fb5300796cad8f4a9f1f46537d0525fb43fd5faf2f4623c2c0f993
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - MyNakedDolls
+files:
+- mynakeddolls.yml
+- mynakeddolls_scraper.py

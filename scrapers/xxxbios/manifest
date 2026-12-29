@@ -1,0 +1,24 @@
+id: xxxbios
+name: "XXXBios (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for XXXBios (adopted from the community XXXBios scraper); no local yt-dlp extractor is shipped."
+  index_url: https://xxxbios.com/
+  performer_urls:
+  - xxxbios.com
+  scrapes:
+  - XXXBios
+  category: aggregator
+  trigger_words:
+  - XXXBios
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 952b43a5edbcfb2eaa307c5ddc963c629796a8a92846a80685e10b2026c21df0
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - XXXBios
+files:
+- xxxbios.yml
+- xxxbios_scraper.py

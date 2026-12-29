@@ -1,0 +1,55 @@
+id: adultsiterunner
+name: "AdultSiteRunner (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for AdultSiteRunner (adopted from the community AdultSiteRunner scraper); no local yt-dlp extractor is shipped."
+  index_url: https://daddycarl.com/
+  scene_urls:
+  - daddycarl.com/scene/
+  - blackboyaddictionz.com/scene/
+  - blacksondaddies.com/scene/
+  - boundjocks.com/scene/
+  - boyshalfwayhouse.com/scene/
+  - coltstudiogroup.com/scene/
+  - daddyluiggi.com/scene/
+  - daddyraw.com/scene/
+  - hotoldermale.com/scene/
+  - monstercub.com/scene/
+  - myfirstdaddy.com/scene/
+  - mystepfucker.com/scene/
+  - older4me.com/scene/
+  - playdaddy.com/scene/
+  - raunchybastards.com/scene/
+  - stockydudes.com/scene/
+  - toplatindaddies.com/scene/
+  performer_urls:
+  - blackboyaddictionz.com/profile/
+  - blacksondaddies.com/profile/
+  - boundjocks.com/profile/
+  - boyshalfwayhouse.com/profile/
+  - coltstudiogroup.com/profile/
+  - hotoldermale.com/profile/
+  - monstercub.com/profile/
+  - myfirstdaddy.com/profile/
+  - older4me.com/profile/
+  - playdaddy.com/profile/
+  - raunchybastards.com/profile/
+  - stockydudes.com/profile/
+  - toplatindaddies.com/profile/
+  scrapes:
+  - AdultSiteRunner
+  category: network
+  trigger_words:
+  - AdultSiteRunner
+  - Adult Site Runner
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 7712a7b858967716d14a47b2218a890bd64c13a1524d4fa63db822aac34df848
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - AdultSiteRunner
+files:
+- adultsiterunner.yml
+- adultsiterunner_scraper.py

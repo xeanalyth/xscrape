@@ -1,0 +1,25 @@
+id: vtubie
+name: "vTubie (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for vTubie (adopted from the community vTubie scraper); no local yt-dlp extractor is shipped."
+  index_url: https://vtubie.com/
+  performer_urls:
+  - vtubie.com
+  scrapes:
+  - vTubie
+  category: aggregator
+  trigger_words:
+  - vTubie
+  - v Tubie
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 2a39d24f87a4d8c975fafdb053865d3b0a9a468283259bff0e02f517c7abf324
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - vTubie
+files:
+- vtubie.yml
+- vtubie_scraper.py

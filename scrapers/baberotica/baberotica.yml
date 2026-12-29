@@ -1,0 +1,61 @@
+name: "Baberotica (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - avidolz.com
+      - baberotica.com
+      - baberoticavr.com
+      - hamezo.com
+      - nucosplay.com
+      - suckmevr.com
+      - teenthais.com
+      - vrpornpass.com
+    script:
+      - python3
+      - baberotica_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - baberotica_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - baberotica_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - avidolz.com
+      - baberotica.com
+      - baberoticavr.com
+      - hamezo.com
+      - nucosplay.com
+      - suckmevr.com
+      - teenthais.com
+      - vrpornpass.com
+    script:
+      - python3
+      - baberotica_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - baberotica_scraper.py
+    - --stash
+    - performerByFragment

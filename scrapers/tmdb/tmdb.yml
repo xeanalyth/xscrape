@@ -1,0 +1,39 @@
+name: "TheMovieDB (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - themoviedb.org
+    script:
+      - python3
+      - tmdb_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - tmdb_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - tmdb_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+groupByURL:
+  - action: script
+    url:
+      - themoviedb.org
+    script:
+      - python3
+      - tmdb_scraper.py
+      - --stash
+      - groupByURL

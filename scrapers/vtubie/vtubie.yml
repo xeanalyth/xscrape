@@ -1,0 +1,29 @@
+name: "vTubie (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+performerByURL:
+  - action: script
+    url:
+      - vtubie.com
+    script:
+      - python3
+      - vtubie_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - vtubie_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - vtubie_scraper.py
+    - --stash
+    - performerByFragment

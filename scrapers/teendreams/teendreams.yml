@@ -1,0 +1,49 @@
+name: "Teen Dreams (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - teendreams.com/t4/trailers/
+      - teen-depot.com/t4/trailers/
+    script:
+      - python3
+      - teendreams_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - teendreams_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - teendreams_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - teendreams.com/t4/scenes/
+      - teen-depot.com/t4/scenes/
+    script:
+      - python3
+      - teendreams_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - teendreams_scraper.py
+    - --stash
+    - galleryByFragment

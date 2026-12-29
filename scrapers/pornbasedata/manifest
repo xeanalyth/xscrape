@@ -1,0 +1,25 @@
+id: pornbasedata
+name: "PornBaseData (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for PornBaseData (adopted from the community PornBaseData scraper); no local yt-dlp extractor is shipped."
+  index_url: https://pornbasedata.com/
+  performer_urls:
+  - https://pornbasedata.com/wiki/Q
+  scrapes:
+  - PornBaseData
+  category: aggregator
+  trigger_words:
+  - PornBaseData
+  - Porn Base Data
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: f98ddf2e429f3b0f67a60cb4f73d995df065d90117b23314b0e39fd835aff2aa
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - PornBaseData
+files:
+- pornbasedata.yml
+- pornbasedata_scraper.py

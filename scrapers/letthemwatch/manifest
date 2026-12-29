@@ -1,0 +1,30 @@
+id: letthemwatch
+name: "LetThemWatch (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for LetThemWatch (adopted from the community LetThemWatch scraper); no local yt-dlp extractor is shipped."
+  index_url: https://letthemwatch.com/
+  scene_urls:
+  - letthemwatch.com
+  - cumdumpvan.com
+  - hungpapi.com
+  - uncutking.com
+  - uncutlatinos.com
+  - uncuttwinks.com
+  scrapes:
+  - LetThemWatch
+  category: network
+  trigger_words:
+  - LetThemWatch
+  - Let Them Watch
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 94769c70eb5e94f497aca1a3384709c852a9f716c443cf90fd58338432d53b19
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - LetThemWatch
+files:
+- letthemwatch.yml
+- letthemwatch_scraper.py

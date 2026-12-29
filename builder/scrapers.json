@@ -296,6 +296,57 @@
     "disabled": false
   },
   {
+    "name": "AbuseMe",
+    "id": "abuseme",
+    "filename": "abuseme/abuseme.yml",
+    "sites": [
+      "abuseme.net/",
+      "abuseme.com/video"
+    ],
+    "scrapes": [
+      "AbuseMe"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AbuseMe",
+      "Abuse Me"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AbuseMe (adopted from the community AbuseMe scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "Adult Empire",
     "id": "adultempire",
     "filename": "adultempire/adultempire.yml",
@@ -728,6 +779,139 @@
     "disabled": false
   },
   {
+    "name": "AdultEmpireCash",
+    "id": "adultempirecash",
+    "filename": "adultempirecash/adultempirecash.yml",
+    "sites": [
+      "18lust.com/",
+      "blackmassivecocks.com/",
+      "braziliantransgirls.com/",
+      "bruthasinc.com/",
+      "concoxxxion.com/",
+      "elegantangel.com/",
+      "evasiveangles.com/",
+      "forbiddenfruitsfilms.com/",
+      "helixstudios.com/",
+      "hornyhousehold.com/",
+      "jayspov.net/",
+      "jodiwest.com/",
+      "jonathanjordanxxx.com/",
+      "kingsoffetish.com/",
+      "latinoguysporn.com/",
+      "lewood.com/",
+      "only3x.com/",
+      "reaganfoxx.com/",
+      "rodneymoorestore.com",
+      "sinematica.com/",
+      "spankmonster.com/",
+      "starstroker.com/",
+      "stephousexxx.com/",
+      "store.evilangel.com/",
+      "store.evilangelvideo.com/",
+      "store.freeones.com/",
+      "store18.com/",
+      "streaming.iafd.com/",
+      "taboolu.com/",
+      "thirdworldxxx.com/",
+      "transationalfantasies.com/",
+      "wcpclub.com/",
+      "westcoastproductions.com/"
+    ],
+    "scrapes": [
+      "AdultEmpireCash"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AdultEmpireCash",
+      "Adult Empire Cash"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AdultEmpireCash (adopted from the community AdultEmpireCash scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "AdultFilmDatabase",
+    "id": "adultfilmdatabase",
+    "filename": "adultfilmdatabase/adultfilmdatabase.yml",
+    "sites": [
+      "adultfilmdatabase.com/video/",
+      "adultfilmdatabase.com/"
+    ],
+    "scrapes": [
+      "AdultFilmDatabase"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AdultFilmDatabase",
+      "Adult Film Database"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AdultFilmDatabase (adopted from the community AdultFilmDatabase scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "AdultFilmIndex",
     "id": "adultfilmindex",
     "filename": "adultfilmindex/adultfilmindex.yml",
@@ -774,6 +958,141 @@
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T10:30:45.000Z",
     "notes": "Group and performer metadata for adultfilmindex.com (Stash JSON API).",
+    "disabled": false
+  },
+  {
+    "name": "AdultPrime",
+    "id": "adultprime",
+    "filename": "adultprime/adultprime.yml",
+    "sites": [
+      "adultprime.com/studios/video",
+      "adult-prime.com/video.php",
+      "adult-prime.com/video/",
+      "adult-prime.com/de/video/",
+      "adult-prime.com/nl/video/",
+      "adultprime.com/"
+    ],
+    "scrapes": [
+      "AdultPrime"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AdultPrime",
+      "Adult Prime"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AdultPrime (adopted from the community AdultPrime scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "AdultSiteRunner",
+    "id": "adultsiterunner",
+    "filename": "adultsiterunner/adultsiterunner.yml",
+    "sites": [
+      "daddycarl.com/scene/",
+      "blackboyaddictionz.com/scene/",
+      "blacksondaddies.com/scene/",
+      "boundjocks.com/scene/",
+      "boyshalfwayhouse.com/scene/",
+      "coltstudiogroup.com/scene/",
+      "daddyluiggi.com/scene/",
+      "daddyraw.com/scene/",
+      "hotoldermale.com/scene/",
+      "monstercub.com/scene/",
+      "myfirstdaddy.com/scene/",
+      "mystepfucker.com/scene/",
+      "older4me.com/scene/",
+      "playdaddy.com/scene/",
+      "raunchybastards.com/scene/",
+      "stockydudes.com/scene/",
+      "toplatindaddies.com/scene/",
+      "blackboyaddictionz.com/profile/",
+      "blacksondaddies.com/profile/",
+      "boundjocks.com/profile/",
+      "boyshalfwayhouse.com/profile/",
+      "coltstudiogroup.com/profile/",
+      "hotoldermale.com/profile/",
+      "monstercub.com/profile/",
+      "myfirstdaddy.com/profile/",
+      "older4me.com/profile/",
+      "playdaddy.com/profile/",
+      "raunchybastards.com/profile/",
+      "stockydudes.com/profile/",
+      "toplatindaddies.com/profile/",
+      "daddycarl.com/"
+    ],
+    "scrapes": [
+      "AdultSiteRunner"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AdultSiteRunner",
+      "Adult Site Runner"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AdultSiteRunner (adopted from the community AdultSiteRunner scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -1073,6 +1392,107 @@
     "disabled": false
   },
   {
+    "name": "Aussie Fellatio Queens",
+    "id": "aussiefelatioqueens",
+    "filename": "aussiefelatioqueens/aussiefelatioqueens.yml",
+    "sites": [
+      "aussiefellatioqueens.com/"
+    ],
+    "scrapes": [
+      "Aussie Fellatio Queens"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AussieFellatioQueens",
+      "Aussie Fellatio Queens"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Aussie Fellatio Queens (adopted from the community AussieFelatioQueens scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "AussieAss",
+    "id": "aussieass",
+    "filename": "aussieass/aussieass.yml",
+    "sites": [
+      "aussieass.com",
+      "aussieass.com/"
+    ],
+    "scrapes": [
+      "AussieAss"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AussieAss",
+      "Aussie Ass"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for AussieAss (adopted from the community AussieAss scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "AveXXX",
     "id": "avexxx",
     "filename": "avexxx/avexxx.yml",
@@ -1169,6 +1589,63 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search).",
+    "disabled": false
+  },
+  {
+    "name": "Baberotica",
+    "id": "baberotica",
+    "filename": "baberotica/baberotica.yml",
+    "sites": [
+      "avidolz.com",
+      "baberotica.com",
+      "baberoticavr.com",
+      "hamezo.com",
+      "nucosplay.com",
+      "suckmevr.com",
+      "teenthais.com",
+      "vrpornpass.com",
+      "avidolz.com/"
+    ],
+    "scrapes": [
+      "Baberotica"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Baberotica"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Baberotica (adopted from the community Baberotica scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -1344,6 +1821,58 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
     "notes": "Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API, with a BangUSA HTML fallback for promotional scene and performer pages that are not in the catalogue (title, studio, cast, description, image; no date or tags; full videos are membership-only).",
+    "disabled": false
+  },
+  {
+    "name": "BBW Highway",
+    "id": "bbwhighway",
+    "filename": "bbwhighway/bbwhighway.yml",
+    "sites": [
+      "bbwhighway.com/tour/trailers/",
+      "bbwhighway.com/bbwstore/scenes/",
+      "bbwhighway.com/"
+    ],
+    "scrapes": [
+      "BBW Highway"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BBWHighway",
+      "BBW Highway"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for BBW Highway (adopted from the community BBWHighway scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -1664,6 +2193,210 @@
     "disabled": false
   },
   {
+    "name": "BondageCafe",
+    "id": "bondagecafe",
+    "filename": "bondagecafe/bondagecafe.yml",
+    "sites": [
+      "bondagecafe.com",
+      "bondagecafe.com/"
+    ],
+    "scrapes": [
+      "BondageCafe"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BondageCafe",
+      "Bondage Cafe"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for BondageCafe (adopted from the community BondageCafe scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "BornToBeBound",
+    "id": "borntobebound",
+    "filename": "borntobebound/borntobebound.yml",
+    "sites": [
+      "borntobebound.com/updates/",
+      "borntobebound.com/"
+    ],
+    "scrapes": [
+      "BornToBeBound"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BornToBeBound",
+      "Born To Be Bound"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for BornToBeBound (adopted from the community BornToBeBound scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "Bound Heat",
+    "id": "boundheat",
+    "filename": "boundheat/boundheat.yml",
+    "sites": [
+      "boundheat.com",
+      "boundheat.com/"
+    ],
+    "scrapes": [
+      "Bound Heat"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BoundHeat",
+      "Bound Heat"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Bound Heat (adopted from the community BoundHeat scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "BoyCrush Network",
+    "id": "boycrush",
+    "filename": "boycrush/boycrush.yml",
+    "sites": [
+      "tour.boycrush.com/boy-crush-watch-gay-movies/",
+      "tour.boycrush.com/"
+    ],
+    "scrapes": [
+      "BoyCrush Network"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BoyCrushNetwork",
+      "Boy Crush Network"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for BoyCrush Network (adopted from the community BoyCrush scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "BoyFriendTV",
     "id": "boyfriendtv",
     "filename": "boyfriendtv/boyfriendtv.yml",
@@ -1780,6 +2513,60 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).",
+    "disabled": false
+  },
+  {
+    "name": "BoyFun",
+    "id": "boyfun",
+    "filename": "boyfun/boyfun.yml",
+    "sites": [
+      "boyfun.com/video",
+      "jawked.com/video",
+      "boyfun.com/model",
+      "jawked.com/model",
+      "boyfun.com/"
+    ],
+    "scrapes": [
+      "BoyFun"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BoyFun",
+      "Boy Fun"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for BoyFun (adopted from the community BoyFun scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -2109,6 +2896,108 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).",
+    "disabled": false
+  },
+  {
+    "name": "CruisingPorn",
+    "id": "cruisingporn",
+    "filename": "cruisingporn/cruisingporn.yml",
+    "sites": [
+      "cruisingporn.com/tour/models/",
+      "cruisingporn.com/"
+    ],
+    "scrapes": [
+      "CruisingPorn"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "CruisingPorn",
+      "Cruising Porn"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for CruisingPorn (adopted from the community CruisingPorn scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "CuckoldWish",
+    "id": "cuckoldwish",
+    "filename": "cuckoldwish/cuckoldwish.yml",
+    "sites": [
+      "cuckoldwish.com/videos/",
+      "cuckoldwish.com/"
+    ],
+    "scrapes": [
+      "CuckoldWish"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "CuckoldWish",
+      "Cuckold Wish"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for CuckoldWish (adopted from the community CuckoldWish scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -2578,6 +3467,56 @@
     "disabled": false
   },
   {
+    "name": "ENFHub",
+    "id": "enfhub",
+    "filename": "enfhub/enfhub.yml",
+    "sites": [
+      "enfhub.com/20",
+      "enfhub.com/"
+    ],
+    "scrapes": [
+      "ENFHub"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ENFHub"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for ENFHub (adopted from the community ENFHub scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "EPORNER",
     "id": "eporner",
     "filename": "eporner/eporner.yml",
@@ -2625,6 +3564,58 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
     "notes": "Scene and performer metadata for eporner.com via the public Eporner API v2.",
+    "disabled": false
+  },
+  {
+    "name": "EroProfile",
+    "id": "eroprofile",
+    "filename": "eroprofile/eroprofile.yml",
+    "sites": [
+      "eroprofile.com/m/videos/view/",
+      "m.eroprofile.com/p/videos/view/",
+      "eroprofile.com/"
+    ],
+    "scrapes": [
+      "EroProfile"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "EroProfile",
+      "Ero Profile"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for EroProfile (adopted from the community EroProfile scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -2724,6 +3715,61 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
     "notes": "Scene metadata for exploitedteens.com public preview pages and members.exploitedteens.com scene pages (members pages use optional EXPLOITEDTEENS_COOKIES). Metadata-only studio package; full videos require a membership.",
+    "disabled": false
+  },
+  {
+    "name": "ExploitedX",
+    "id": "exploitedx",
+    "filename": "exploitedx/exploitedx.yml",
+    "sites": [
+      "backroomcastingcouch.com/trailers/",
+      "bbcsurprise.com/trailers/",
+      "hotmilfsfuck.com/trailers/",
+      "excogigirls.com/trailers/",
+      "exploitedcollegegirls.com/trailers/",
+      "backroomcastingcouch.com/"
+    ],
+    "scrapes": [
+      "ExploitedX"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "ExploitedX",
+      "Exploited X"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for ExploitedX (adopted from the community ExploitedX scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -3371,6 +4417,106 @@
     "disabled": false
   },
   {
+    "name": "Femjoy",
+    "id": "femjoy",
+    "filename": "femjoy/femjoy.yml",
+    "sites": [
+      "femjoy.com/post/",
+      "femjoy.com/"
+    ],
+    "scrapes": [
+      "Femjoy"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Femjoy"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Femjoy (adopted from the community Femjoy scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "Fetishnetwork",
+    "id": "fetishnetwork",
+    "filename": "fetishnetwork/fetishnetwork.yml",
+    "sites": [
+      "fetishnetwork.com/t2/showgal",
+      "fetishnetwork.com/"
+    ],
+    "scrapes": [
+      "Fetishnetwork"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Fetishnetwork"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Fetishnetwork (adopted from the community FetishNetwork scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "FetishShrine",
     "id": "fetishshrine",
     "filename": "fetishshrine/fetishshrine.yml",
@@ -3730,6 +4876,191 @@
     "disabled": false
   },
   {
+    "name": "GayAdultEmpire",
+    "id": "gayadultempire",
+    "filename": "gayadultempire/gayadultempire.yml",
+    "sites": [
+      "gaydvdempire.com/clip/",
+      "gayempire.com/clip/",
+      "gaydvdempire.com",
+      "gayempire.com",
+      "gaydvdempire.com/"
+    ],
+    "scrapes": [
+      "GayAdultEmpire"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "GayAdultEmpire",
+      "Gay Adult Empire"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for GayAdultEmpire (adopted from the community GayAdultEmpire scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "GayNetwork",
+    "id": "gaynetwork",
+    "filename": "gaynetwork/gaynetwork.yml",
+    "sites": [
+      "alphamales.com/en/videos/detail/",
+      "andolinixxl.com/en/videos/detail/",
+      "attackboys.com/en/videos/detail/",
+      "berryboys.fr/en/videos/detail/",
+      "bolatino.com/en/videos/detail/",
+      "bravofucker.com/en/videos/detail/",
+      "brett-tyler.com/en/videos/detail/",
+      "bulldogxxx.com/en/videos/detail/",
+      "cadinot.fr/en/videos/detail/",
+      "cazzofilm.com/en/videos/detail/",
+      "citebeur.com/en/videos/detail/",
+      "clairprod.com/en/videos/detail/",
+      "cocksuckerprod.com/en/videos/detail/",
+      "crunchboy.com/en/videos/detail/",
+      "darkcruising.com/en/videos/detail/",
+      "enzorimenez.com/en/videos/detail/",
+      "eurocreme.com/en/videos/detail/",
+      "frenchporn.fr/en/videos/detail/",
+      "gayarabclub.com/en/videos/detail/",
+      "gayfrenchkiss.fr/en/videos/detail/",
+      "gaynetwork.com/en/videos/detail/",
+      "hardkinks.com/en/videos/detail/",
+      "harlemsex.com/en/videos/detail/",
+      "hotcast.fr/en/videos/detail/",
+      "jessroyan.com/en/videos/detail/",
+      "jnrc.fr/en/videos/detail/",
+      "kinkytwink.com/en/videos/detail/",
+      "mackstudio.com/en/videos/detail/",
+      "maxence-angel.com/en/videos/detail/",
+      "menoboy.com/en/videos/detail/",
+      "mika-ayden.com/en/videos/detail/",
+      "militarygayxxx.com/en/videos/detail/",
+      "mistermale.com/en/videos/detail/",
+      "philippwants.com/en/videos/detail/",
+      "rawfuck.com/en/videos/detail/",
+      "sketboy.com/en/videos/detail/",
+      "universblack.com/en/videos/detail/",
+      "viktor-rom.com/en/videos/detail/",
+      "vintagegaymovies.com/en/videos/detail/",
+      "wantonboy.com/en/videos/detail/",
+      "wurstfilm.com/en/videos/detail/",
+      "alphamales.com/en/dvd/detail/",
+      "andolinixxl.com/en/dvd/detail/",
+      "attackboys.com/en/dvd/detail/",
+      "berryboys.fr/en/dvd/detail/",
+      "bolatino.com/en/dvd/detail/",
+      "bravofucker.com/en/dvd/detail/",
+      "brett-tyler.com/en/dvd/detail/",
+      "bulldogxxx.com/en/dvd/detail/",
+      "cadinot.fr/en/dvd/detail/",
+      "cazzofilm.com/en/dvd/detail/",
+      "citebeur.com/en/dvd/detail/",
+      "clairprod.com/en/dvd/detail/",
+      "cocksuckerprod.com/en/dvd/detail/",
+      "crunchboy.com/en/dvd/detail/",
+      "darkcruising.com/en/dvd/detail/",
+      "enzorimenez.com/en/dvd/detail/",
+      "eurocreme.com/en/dvd/detail/",
+      "frenchporn.fr/en/dvd/detail/",
+      "gayarabclub.com/en/dvd/detail/",
+      "gayfrenchkiss.fr/en/dvd/detail/",
+      "gaynetwork.com/en/dvd/detail/",
+      "hardkinks.com/en/dvd/detail/",
+      "harlemsex.com/en/dvd/detail/",
+      "hotcast.fr/en/dvd/detail/",
+      "jessroyan.com/en/dvd/detail/",
+      "jnrc.fr/en/dvd/detail/",
+      "kinkytwink.com/en/dvd/detail/",
+      "mackstudio.com/en/dvd/detail/",
+      "maxence-angel.com/en/dvd/detail/",
+      "menoboy.com/en/dvd/detail/",
+      "mika-ayden.com/en/dvd/detail/",
+      "militarygayxxx.com/en/dvd/detail/",
+      "mistermale.com/en/dvd/detail/",
+      "philippwants.com/en/dvd/detail/",
+      "rawfuck.com/en/dvd/detail/",
+      "sketboy.com/en/dvd/detail/",
+      "universblack.com/en/dvd/detail/",
+      "viktor-rom.com/en/dvd/detail/",
+      "vintagegaymovies.com/en/dvd/detail/",
+      "wurstfilm.com/en/dvd/detail/",
+      "alphamales.com/"
+    ],
+    "scrapes": [
+      "GayNetwork"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "GayNetwork",
+      "Gay Network"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "GayXNow",
     "id": "gayxnow",
     "filename": "gayxnow/gayxnow.yml",
@@ -3824,6 +5155,57 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor).",
+    "disabled": false
+  },
+  {
+    "name": "HDPorn",
+    "id": "hdporn",
+    "filename": "hdporn/hdporn.yml",
+    "sites": [
+      "/hdporn.com",
+      ".hdporn.com",
+      "hdporn.com/"
+    ],
+    "scrapes": [
+      "HDPorn"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HDPorn"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for HDPorn (adopted from the community HDPorn scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -4891,6 +6273,56 @@
     "disabled": false
   },
   {
+    "name": "kinkyfamily",
+    "id": "kinkyfamily",
+    "filename": "kinkyfamily/kinkyfamily.yml",
+    "sites": [
+      "kinkyfamily.com/index.php/main/view_movie",
+      "kinkyfamily.com/"
+    ],
+    "scrapes": [
+      "kinkyfamily"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "kinkyfamily"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for kinkyfamily (adopted from the community kinkyfamily scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "LetsDoeIt",
     "id": "letsdoeit",
     "filename": "letsdoeit/letsdoeit.yml",
@@ -4945,6 +6377,62 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
     "notes": "Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API.",
+    "disabled": false
+  },
+  {
+    "name": "LetThemWatch",
+    "id": "letthemwatch",
+    "filename": "letthemwatch/letthemwatch.yml",
+    "sites": [
+      "letthemwatch.com",
+      "cumdumpvan.com",
+      "hungpapi.com",
+      "uncutking.com",
+      "uncutlatinos.com",
+      "uncuttwinks.com",
+      "letthemwatch.com/"
+    ],
+    "scrapes": [
+      "LetThemWatch"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "LetThemWatch",
+      "Let Them Watch"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for LetThemWatch (adopted from the community LetThemWatch scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -5205,6 +6693,56 @@
     "disabled": false
   },
   {
+    "name": "Max-Hardcore",
+    "id": "maxhardcore",
+    "filename": "maxhardcore/maxhardcore.yml",
+    "sites": [
+      "max-hardcore.com/video/",
+      "max-hardcore.com/"
+    ],
+    "scrapes": [
+      "Max-Hardcore"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Max-Hardcore"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Max-Hardcore (adopted from the community MaxHardcore scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "MAX.PORN",
     "id": "maxporn",
     "filename": "maxporn/maxporn.yml",
@@ -5303,6 +6841,57 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search).",
+    "disabled": false
+  },
+  {
+    "name": "ModelMayhem",
+    "id": "modelmayhem",
+    "filename": "modelmayhem/modelmayhem.yml",
+    "sites": [
+      "modelmayhem.com",
+      "modelmayhem.com/"
+    ],
+    "scrapes": [
+      "ModelMayhem"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ModelMayhem",
+      "Model Mayhem"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for ModelMayhem (adopted from the community ModelMayhem scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -5424,6 +7013,58 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
     "notes": "Scene metadata for mydirtyhobby.com and mydirtyhobby.de amateur profiles and videos. Metadata-only marketplace package; full videos require a membership.",
+    "disabled": false
+  },
+  {
+    "name": "MyNakedDolls",
+    "id": "mynakeddolls",
+    "filename": "mynakeddolls/mynakeddolls.yml",
+    "sites": [
+      "mndmag.com/updates/",
+      "mynakeddolls.com/updates/",
+      "mndmag.com/"
+    ],
+    "scrapes": [
+      "MyNakedDolls"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "MyNakedDolls",
+      "My Naked Dolls"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for MyNakedDolls (adopted from the community MyNakedDolls scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -6347,6 +7988,57 @@
     "disabled": false
   },
   {
+    "name": "PornBaseData",
+    "id": "pornbasedata",
+    "filename": "pornbasedata/pornbasedata.yml",
+    "sites": [
+      "pornbasedata.com/wiki/Q",
+      "pornbasedata.com/"
+    ],
+    "scrapes": [
+      "PornBaseData"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornBaseData",
+      "Porn Base Data"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for PornBaseData (adopted from the community PornBaseData scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "PornBimbo",
     "id": "pornbimbo",
     "filename": "pornbimbo/pornbimbo.yml",
@@ -6998,6 +8690,56 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornone.com (JSON-LD, HTML and site search).",
+    "disabled": false
+  },
+  {
+    "name": "Pornopedia",
+    "id": "pornopedia",
+    "filename": "pornopedia/pornopedia.yml",
+    "sites": [
+      "pornopedia.com",
+      "pornopedia.com/"
+    ],
+    "scrapes": [
+      "Pornopedia"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Pornopedia"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Pornopedia (adopted from the community Pornopedia scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -8756,6 +10498,57 @@
     "disabled": false
   },
   {
+    "name": "Slim4k",
+    "id": "slim4k",
+    "filename": "slim4k/slim4k.yml",
+    "sites": [
+      "slim4k.com/videos",
+      "slim4k.com/models",
+      "slim4k.com/"
+    ],
+    "scrapes": [
+      "Slim4k"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Slim4k"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Slim4k (adopted from the community Slim4k scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "Some.Porn",
     "id": "someporn",
     "filename": "someporn/someporn.yml",
@@ -9052,6 +10845,111 @@
     "disabled": false
   },
   {
+    "name": "sweetfemdom",
+    "id": "sweetfemdom",
+    "filename": "sweetfemdom/sweetfemdom.yml",
+    "sites": [
+      "sweetfemdom.com/detail/",
+      "sweetfemdom.com/videos/",
+      "sweetfemdom.com/"
+    ],
+    "scrapes": [
+      "sweetfemdom"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "sweetfemdom"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for sweetfemdom (adopted from the community SweetFemdom scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "Teen Dreams",
+    "id": "teendreams",
+    "filename": "teendreams/teendreams.yml",
+    "sites": [
+      "teendreams.com/t4/trailers/",
+      "teen-depot.com/t4/trailers/",
+      "teendreams.com/t4/scenes/",
+      "teen-depot.com/t4/scenes/",
+      "teendreams.com/"
+    ],
+    "scrapes": [
+      "Teen Dreams"
+    ],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "TeenDreams",
+      "Teen Dreams"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Teen Dreams (adopted from the community TeenDreams scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "Teen21",
     "id": "teen21",
     "filename": "teen21/teen21.yml",
@@ -9304,6 +11202,108 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).",
+    "disabled": false
+  },
+  {
+    "name": "TheMovieDB",
+    "id": "tmdb",
+    "filename": "tmdb/tmdb.yml",
+    "sites": [
+      "themoviedb.org",
+      "themoviedb.org/"
+    ],
+    "scrapes": [
+      "TheMovieDB"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TheMovieDB",
+      "The Movie DB"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for TheMovieDB (adopted from the community TMDB scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
+    "name": "ThisVid",
+    "id": "thisvid",
+    "filename": "thisvid/thisvid.yml",
+    "sites": [
+      "thisvid.com",
+      "thisvid.com/"
+    ],
+    "scrapes": [
+      "ThisVid"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ThisVid",
+      "This Vid"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for ThisVid (adopted from the community ThisVid scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -10046,6 +12046,57 @@
     "disabled": false
   },
   {
+    "name": "vTubie",
+    "id": "vtubie",
+    "filename": "vtubie/vtubie.yml",
+    "sites": [
+      "vtubie.com",
+      "vtubie.com/"
+    ],
+    "scrapes": [
+      "vTubie"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "vTubie",
+      "v Tubie"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for vTubie (adopted from the community vTubie scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "VXXX",
     "id": "vxxx",
     "filename": "vxxx/vxxx.yml",
@@ -10195,6 +12246,56 @@
     "disabled": false
   },
   {
+    "name": "WhoresHub",
+    "id": "whoreshub",
+    "filename": "whoreshub/whoreshub.yml",
+    "sites": [
+      "whoreshub.com/"
+    ],
+    "scrapes": [
+      "WhoresHub"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "WhoresHub",
+      "Whores Hub"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for WhoresHub (adopted from the community WhoresHub scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "Why Not Bi",
     "id": "whynotbi",
     "filename": "whynotbi/whynotbi.yml",
@@ -10246,6 +12347,56 @@
     "disabled": false
   },
   {
+    "name": "Wikidata",
+    "id": "wikidata",
+    "filename": "wikidata/wikidata.yml",
+    "sites": [
+      "wikidata.org/wiki/Q",
+      "wikidata.org/"
+    ],
+    "scrapes": [
+      "Wikidata"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Wikidata"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for Wikidata (adopted from the community WikiData scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "WorldPHQ",
     "id": "worldphq",
     "filename": "worldphq/worldphq.yml",
@@ -10291,6 +12442,58 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
+    "disabled": false
+  },
+  {
+    "name": "X-Art",
+    "id": "x-artcom",
+    "filename": "x-artcom/x-artcom.yml",
+    "sites": [
+      "x-art.com/videos/",
+      "x-art.com/members/videos/",
+      "x-art.com/galleries/",
+      "x-art.com/"
+    ],
+    "scrapes": [
+      "X-Art"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "X-Art"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for X-Art (adopted from the community X-artcom scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {
@@ -10800,6 +13003,56 @@
     "disabled": false
   },
   {
+    "name": "XXXBios",
+    "id": "xxxbios",
+    "filename": "xxxbios/xxxbios.yml",
+    "sites": [
+      "xxxbios.com",
+      "xxxbios.com/"
+    ],
+    "scrapes": [
+      "XXXBios"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XXXBios"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": false,
+        "name": false,
+        "fragment": false,
+        "queryFragment": false
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "none",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for XXXBios (adopted from the community XXXBios scraper); no local yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "XXXBunker",
     "id": "xxxbunker",
     "filename": "xxxbunker/xxxbunker.yml",
@@ -11052,6 +13305,58 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region.",
+    "disabled": false
+  },
+  {
+    "name": "YourVids",
+    "id": "yourvids",
+    "filename": "yourvids/yourvids.yml",
+    "sites": [
+      "yourvids.com/vids/",
+      "yourvids.com/",
+      "yourvids.com/creators/"
+    ],
+    "scrapes": [
+      "YourVids"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "YourVids",
+      "Your Vids"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "notes": "Metadata-only Stash scraper for YourVids (adopted from the community YourVids scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
   {

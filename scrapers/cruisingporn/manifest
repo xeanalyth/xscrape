@@ -1,0 +1,25 @@
+id: cruisingporn
+name: "CruisingPorn (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for CruisingPorn (adopted from the community CruisingPorn scraper); no local yt-dlp extractor is shipped."
+  index_url: https://cruisingporn.com/
+  performer_urls:
+  - cruisingporn.com/tour/models/
+  scrapes:
+  - CruisingPorn
+  category: aggregator
+  trigger_words:
+  - CruisingPorn
+  - Cruising Porn
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: cd6a1de22bc02b7833781a6f391fecdf41e212d93565c1995ff17eb97d9664a5
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - CruisingPorn
+files:
+- cruisingporn.yml
+- cruisingporn_scraper.py

@@ -1,0 +1,48 @@
+name: "YourVids (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - yourvids.com/vids/
+    script:
+      - python3
+      - yourvids_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - yourvids_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - yourvids_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - yourvids.com/
+      - yourvids.com/creators/
+    script:
+      - python3
+      - yourvids_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - yourvids_scraper.py
+    - --stash
+    - performerByFragment

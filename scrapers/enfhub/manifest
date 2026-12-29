@@ -1,0 +1,24 @@
+id: enfhub
+name: "ENFHub (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for ENFHub (adopted from the community ENFHub scraper); no local yt-dlp extractor is shipped."
+  index_url: https://enfhub.com/
+  scene_urls:
+  - enfhub.com/20
+  scrapes:
+  - ENFHub
+  category: aggregator
+  trigger_words:
+  - ENFHub
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: eab4a49d4f90d6a7ee5d83369d8e72d9fc680deada78641976a486b4d9a7d904
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - ENFHub
+files:
+- enfhub.yml
+- enfhub_scraper.py

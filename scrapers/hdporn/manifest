@@ -1,0 +1,25 @@
+id: hdporn
+name: "HDPorn (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for HDPorn (adopted from the community HDPorn scraper); no local yt-dlp extractor is shipped."
+  index_url: https://hdporn.com/
+  scene_urls:
+  - /hdporn.com
+  - .hdporn.com
+  scrapes:
+  - HDPorn
+  category: aggregator
+  trigger_words:
+  - HDPorn
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 5bfdb53620967b9a3c05aaef076ee6b4e7472b6f23b979f2436a544640111221
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - HDPorn
+files:
+- hdporn.yml
+- hdporn_scraper.py

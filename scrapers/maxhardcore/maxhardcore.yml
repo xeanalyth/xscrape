@@ -1,0 +1,29 @@
+name: "Max-Hardcore (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - max-hardcore.com/video/
+    script:
+      - python3
+      - maxhardcore_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - maxhardcore_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - maxhardcore_scraper.py
+    - --stash
+    - sceneByQueryFragment

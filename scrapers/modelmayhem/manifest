@@ -1,0 +1,25 @@
+id: modelmayhem
+name: "ModelMayhem (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for ModelMayhem (adopted from the community ModelMayhem scraper); no local yt-dlp extractor is shipped."
+  index_url: https://modelmayhem.com/
+  performer_urls:
+  - www.modelmayhem.com
+  scrapes:
+  - ModelMayhem
+  category: aggregator
+  trigger_words:
+  - ModelMayhem
+  - Model Mayhem
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: a550d59f61c9285ba856f984e5e47b713ffd9875f08d4b5a0d18d1ac195ac2fd
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - ModelMayhem
+files:
+- modelmayhem.yml
+- modelmayhem_scraper.py

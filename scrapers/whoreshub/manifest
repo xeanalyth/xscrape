@@ -1,0 +1,25 @@
+id: whoreshub
+name: "WhoresHub (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for WhoresHub (adopted from the community WhoresHub scraper); no local yt-dlp extractor is shipped."
+  index_url: https://whoreshub.com/
+  scene_urls:
+  - https://www.whoreshub.com/
+  scrapes:
+  - WhoresHub
+  category: aggregator
+  trigger_words:
+  - WhoresHub
+  - Whores Hub
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 1cc2f367351d290a8c41b6a388c5bcd3cf491f471a1055f8eca59f657f3b7cea
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - WhoresHub
+files:
+- whoreshub.yml
+- whoreshub_scraper.py

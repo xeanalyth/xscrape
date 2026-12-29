@@ -1,0 +1,25 @@
+id: borntobebound
+name: "BornToBeBound (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for BornToBeBound (adopted from the community BornToBeBound scraper); no local yt-dlp extractor is shipped."
+  index_url: https://borntobebound.com/
+  scene_urls:
+  - https://borntobebound.com/updates/
+  scrapes:
+  - BornToBeBound
+  category: studio
+  trigger_words:
+  - BornToBeBound
+  - Born To Be Bound
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 90f41d2c0a61ff9c2430c9edba92263518a8ce989bf02018fa5d15698b5be314
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BornToBeBound
+files:
+- borntobebound.yml
+- borntobebound_scraper.py

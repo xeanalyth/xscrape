@@ -1,0 +1,48 @@
+name: "X-Art (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - x-art.com/videos/
+      - x-art.com/members/videos/
+    script:
+      - python3
+      - x-artcom_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - x-artcom_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - x-artcom_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - x-art.com/galleries/
+    script:
+      - python3
+      - x-artcom_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - x-artcom_scraper.py
+    - --stash
+    - galleryByFragment

@@ -1,0 +1,29 @@
+id: adultprime
+name: "AdultPrime (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for AdultPrime (adopted from the community AdultPrime scraper); no local yt-dlp extractor is shipped."
+  index_url: https://adultprime.com/
+  scene_urls:
+  - adultprime.com/studios/video
+  - adult-prime.com/video.php
+  - adult-prime.com/video/
+  - adult-prime.com/de/video/
+  - adult-prime.com/nl/video/
+  scrapes:
+  - AdultPrime
+  category: studio
+  trigger_words:
+  - AdultPrime
+  - Adult Prime
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 3be5c0c394e74d55a7564c4fbc7148327d84e15b569751dbae756b047a90192a
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - AdultPrime
+files:
+- adultprime.yml
+- adultprime_scraper.py

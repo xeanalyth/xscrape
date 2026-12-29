@@ -1,0 +1,27 @@
+id: x-artcom
+name: "X-Art (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for X-Art (adopted from the community X-artcom scraper); no local yt-dlp extractor is shipped."
+  index_url: https://x-art.com/
+  scene_urls:
+  - x-art.com/videos/
+  - x-art.com/members/videos/
+  gallery_urls:
+  - x-art.com/galleries/
+  scrapes:
+  - X-Art
+  category: studio
+  trigger_words:
+  - X-Art
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 5b2eb4869996dc253328563419e7c9fae2b6deea7d64efb9294cadcbc5892cbc
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - X-artcom
+files:
+- x-artcom.yml
+- x-artcom_scraper.py

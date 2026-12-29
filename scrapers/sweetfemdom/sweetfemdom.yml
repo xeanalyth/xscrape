@@ -1,0 +1,30 @@
+name: "sweetfemdom (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - sweetfemdom.com/detail/
+      - sweetfemdom.com/videos/
+    script:
+      - python3
+      - sweetfemdom_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - sweetfemdom_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - sweetfemdom_scraper.py
+    - --stash
+    - sceneByQueryFragment

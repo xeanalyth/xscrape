@@ -1,0 +1,52 @@
+name: "GayAdultEmpire (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - gaydvdempire.com/clip/
+      - gayempire.com/clip/
+      - gaydvdempire.com
+      - gayempire.com
+    script:
+      - python3
+      - gayadultempire_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - gayadultempire_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - gayadultempire_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - gayadultempire_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+groupByURL:
+  - action: script
+    url:
+      - gaydvdempire.com
+      - gayempire.com
+    script:
+      - python3
+      - gayadultempire_scraper.py
+      - --stash
+      - groupByURL

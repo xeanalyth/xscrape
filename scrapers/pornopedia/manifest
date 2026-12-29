@@ -1,0 +1,24 @@
+id: pornopedia
+name: "Pornopedia (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Pornopedia (adopted from the community Pornopedia scraper); no local yt-dlp extractor is shipped."
+  index_url: https://pornopedia.com/
+  performer_urls:
+  - pornopedia.com
+  scrapes:
+  - Pornopedia
+  category: aggregator
+  trigger_words:
+  - Pornopedia
+  preferred_phase: 3
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 4457064e8d4d5dcba20001d753fdaddaffbf0d22ea180a26d731483e0fb3321c
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Pornopedia
+files:
+- pornopedia.yml
+- pornopedia_scraper.py

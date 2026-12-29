@@ -1,0 +1,26 @@
+id: femjoy
+name: "Femjoy (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for Femjoy (adopted from the community Femjoy scraper); no local yt-dlp extractor is shipped."
+  index_url: https://femjoy.com/
+  scene_urls:
+  - femjoy.com/post/
+  gallery_urls:
+  - femjoy.com/post/
+  scrapes:
+  - Femjoy
+  category: studio
+  trigger_words:
+  - Femjoy
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: e2c3c7cc7cf14237fba3b43e7357624d9c80bce532570535fb4c5b1b2801ac54
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Femjoy
+files:
+- femjoy.yml
+- femjoy_scraper.py

@@ -1,0 +1,13 @@
+name: "AdultFilmDatabase (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+groupByURL:
+  - action: script
+    url:
+      - adultfilmdatabase.com/video/
+    script:
+      - python3
+      - adultfilmdatabase_scraper.py
+      - --stash
+      - groupByURL

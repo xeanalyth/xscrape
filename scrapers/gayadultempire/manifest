@@ -1,0 +1,31 @@
+id: gayadultempire
+name: "GayAdultEmpire (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for GayAdultEmpire (adopted from the community GayAdultEmpire scraper); no local yt-dlp extractor is shipped."
+  index_url: https://gaydvdempire.com/
+  scene_urls:
+  - gaydvdempire.com/clip/
+  - gayempire.com/clip/
+  - gaydvdempire.com
+  - gayempire.com
+  group_urls:
+  - gaydvdempire.com
+  - gayempire.com
+  scrapes:
+  - GayAdultEmpire
+  category: network
+  trigger_words:
+  - GayAdultEmpire
+  - Gay Adult Empire
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: 0851474473cd99402c0f9fddb8ad3fb6bec63027d94de7d1afc40576cdbaae41
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - GayAdultEmpire
+files:
+- gayadultempire.yml
+- gayadultempire_scraper.py

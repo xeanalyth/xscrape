@@ -1,0 +1,106 @@
+id: gaynetwork
+name: "GayNetwork (XS)"
+metadata:
+  description: "Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped."
+  index_url: https://alphamales.com/
+  scene_urls:
+  - alphamales.com/en/videos/detail/
+  - andolinixxl.com/en/videos/detail/
+  - attackboys.com/en/videos/detail/
+  - berryboys.fr/en/videos/detail/
+  - bolatino.com/en/videos/detail/
+  - bravofucker.com/en/videos/detail/
+  - brett-tyler.com/en/videos/detail/
+  - bulldogxxx.com/en/videos/detail/
+  - cadinot.fr/en/videos/detail/
+  - cazzofilm.com/en/videos/detail/
+  - citebeur.com/en/videos/detail/
+  - clairprod.com/en/videos/detail/
+  - cocksuckerprod.com/en/videos/detail/
+  - crunchboy.com/en/videos/detail/
+  - darkcruising.com/en/videos/detail/
+  - enzorimenez.com/en/videos/detail/
+  - eurocreme.com/en/videos/detail/
+  - frenchporn.fr/en/videos/detail/
+  - gayarabclub.com/en/videos/detail/
+  - gayfrenchkiss.fr/en/videos/detail/
+  - gaynetwork.com/en/videos/detail/
+  - hardkinks.com/en/videos/detail/
+  - harlemsex.com/en/videos/detail/
+  - hotcast.fr/en/videos/detail/
+  - jessroyan.com/en/videos/detail/
+  - jnrc.fr/en/videos/detail/
+  - kinkytwink.com/en/videos/detail/
+  - mackstudio.com/en/videos/detail/
+  - maxence-angel.com/en/videos/detail/
+  - menoboy.com/en/videos/detail/
+  - mika-ayden.com/en/videos/detail/
+  - militarygayxxx.com/en/videos/detail/
+  - mistermale.com/en/videos/detail/
+  - philippwants.com/en/videos/detail/
+  - rawfuck.com/en/videos/detail/
+  - sketboy.com/en/videos/detail/
+  - universblack.com/en/videos/detail/
+  - viktor-rom.com/en/videos/detail/
+  - vintagegaymovies.com/en/videos/detail/
+  - wantonboy.com/en/videos/detail/
+  - wurstfilm.com/en/videos/detail/
+  group_urls:
+  - alphamales.com/en/dvd/detail/
+  - andolinixxl.com/en/dvd/detail/
+  - attackboys.com/en/dvd/detail/
+  - berryboys.fr/en/dvd/detail/
+  - bolatino.com/en/dvd/detail/
+  - bravofucker.com/en/dvd/detail/
+  - brett-tyler.com/en/dvd/detail/
+  - bulldogxxx.com/en/dvd/detail/
+  - cadinot.fr/en/dvd/detail/
+  - cazzofilm.com/en/dvd/detail/
+  - citebeur.com/en/dvd/detail/
+  - clairprod.com/en/dvd/detail/
+  - cocksuckerprod.com/en/dvd/detail/
+  - crunchboy.com/en/dvd/detail/
+  - darkcruising.com/en/dvd/detail/
+  - enzorimenez.com/en/dvd/detail/
+  - eurocreme.com/en/dvd/detail/
+  - frenchporn.fr/en/dvd/detail/
+  - gayarabclub.com/en/dvd/detail/
+  - gayfrenchkiss.fr/en/dvd/detail/
+  - gaynetwork.com/en/dvd/detail/
+  - hardkinks.com/en/dvd/detail/
+  - harlemsex.com/en/dvd/detail/
+  - hotcast.fr/en/dvd/detail/
+  - jessroyan.com/en/dvd/detail/
+  - jnrc.fr/en/dvd/detail/
+  - kinkytwink.com/en/dvd/detail/
+  - mackstudio.com/en/dvd/detail/
+  - maxence-angel.com/en/dvd/detail/
+  - menoboy.com/en/dvd/detail/
+  - mika-ayden.com/en/dvd/detail/
+  - militarygayxxx.com/en/dvd/detail/
+  - mistermale.com/en/dvd/detail/
+  - philippwants.com/en/dvd/detail/
+  - rawfuck.com/en/dvd/detail/
+  - sketboy.com/en/dvd/detail/
+  - universblack.com/en/dvd/detail/
+  - viktor-rom.com/en/dvd/detail/
+  - vintagegaymovies.com/en/dvd/detail/
+  - wurstfilm.com/en/dvd/detail/
+  scrapes:
+  - GayNetwork
+  category: network
+  trigger_words:
+  - GayNetwork
+  - Gay Network
+  preferred_phase: 2
+version: "20261229.115755"
+date: "2026-12-29 11:57:55"
+content_hash: d5fb451e427fb55efc06e39ea8812ee956aa21b21d0b0450bec9eb38a8dc8e9a
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - GayNetwork
+files:
+- gaynetwork.yml
+- gaynetwork_scraper.py

@@ -1,0 +1,21 @@
+name: "PornBaseData (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+performerByURL:
+  - action: script
+    url:
+      - https://pornbasedata.com/wiki/Q
+    script:
+      - python3
+      - pornbasedata_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - pornbasedata_scraper.py
+    - --stash
+    - performerByFragment

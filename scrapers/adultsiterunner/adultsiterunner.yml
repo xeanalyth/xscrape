@@ -1,0 +1,75 @@
+name: "AdultSiteRunner (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+
+sceneByURL:
+  - action: script
+    url:
+      - daddycarl.com/scene/
+      - blackboyaddictionz.com/scene/
+      - blacksondaddies.com/scene/
+      - boundjocks.com/scene/
+      - boyshalfwayhouse.com/scene/
+      - coltstudiogroup.com/scene/
+      - daddyluiggi.com/scene/
+      - daddyraw.com/scene/
+      - hotoldermale.com/scene/
+      - monstercub.com/scene/
+      - myfirstdaddy.com/scene/
+      - mystepfucker.com/scene/
+      - older4me.com/scene/
+      - playdaddy.com/scene/
+      - raunchybastards.com/scene/
+      - stockydudes.com/scene/
+      - toplatindaddies.com/scene/
+    script:
+      - python3
+      - adultsiterunner_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - adultsiterunner_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - adultsiterunner_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - blackboyaddictionz.com/profile/
+      - blacksondaddies.com/profile/
+      - boundjocks.com/profile/
+      - boyshalfwayhouse.com/profile/
+      - coltstudiogroup.com/profile/
+      - hotoldermale.com/profile/
+      - monstercub.com/profile/
+      - myfirstdaddy.com/profile/
+      - older4me.com/profile/
+      - playdaddy.com/profile/
+      - raunchybastards.com/profile/
+      - stockydudes.com/profile/
+      - toplatindaddies.com/profile/
+    script:
+      - python3
+      - adultsiterunner_scraper.py
+      - --stash
+      - performerByURL
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - adultsiterunner_scraper.py
+    - --stash
+    - performerByFragment
