@@ -140,7 +140,11 @@ manifest metadata current:
   `--trigger-words` CLI flag.
 - `metadata.category`: `studio` for a specific studio or brand, `network` for
   a scraper covering more than two studios, `marketplace` for a storefront or
-  clip marketplace, or `aggregator` for a multi-studio tube or index.
+  clip marketplace, or `aggregator` for a multi-studio tube or index. A shared
+  runtime, CMS or catalogue family is not a network: KVS is a content management
+  system powering many independent sites, and Aylo is a shared catalogue-API
+  runtime. Keep such sites as separate packages unless they belong to the same
+  named multi-studio network or brand family.
 - `metadata.preferred_phase`: the preferred Scrape Orchestrator phase, `2` for
   `studio` and `network` scrapers and `3` for `marketplace` and `aggregator`
   scrapers.
@@ -252,11 +256,14 @@ process:
    a network that already has a master package, extend that package with the
    brand's URL patterns, host/studio mapping and tests instead of creating a
    new package. When a network has no master package yet, create one package
-   covering its brands and set `metadata.category: network`. Use an existing
-   family package (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network
-   runtime) when the site is a member of that platform; otherwise create a
+   covering its brands and set `metadata.category: network`. A shared runtime
+   family (`scrapers/_xscrape_kvs`, `scrapers/_xscrape_aylo`, shared network
+   runtime) is not a network: KVS is a content management system, not a
+   network, and Aylo is a shared catalogue-API runtime, so packages using those
+   runtimes stay separate per site or per actual brand family. Use an existing
+   family package when the site runs on that shared runtime; otherwise create a
    standalone package under `scrapers/<id>/` only for an independent site or
-   brand outside a shared network. The package id is the lowercase
+   brand outside a shared runtime. The package id is the lowercase
    directory/manifest id, the Stash YAML name is the site display name plus
    ` (XS)`, the YAML filename is lowercase and the site script is
    `<id>_scraper.py`. Prefer shared helpers (`xscrape_common`) over
