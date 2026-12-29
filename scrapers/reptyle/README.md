@@ -1,12 +1,12 @@
 # Reptyle network scraper
 
 Stash metadata scraper, yt-dlp extractor and standalone CLI for the
-**Reptyle / TeamSkeet / Gamma** network: `teamskeet.com`,
-`familystrokes.com`, `mylf.com`, `freeuse.com`, `swappz.com`,
-`badmilfs.com`, `dadcrush.com` and the other public tour sites in the network.
-The members-only `app.reptyle.com` area is not scraped because it requires an
-authenticated session. The merged package replaces the earlier separate TeamSkeet and
-FamilyStrokes packages and covers the full Reptyle domain list.
+**Reptyle / Gamma** network: `familystrokes.com`, `mylf.com`, `freeuse.com`,
+`swappz.com`, `badmilfs.com`, `dadcrush.com` and the other public tour sites in
+the network. The members-only `app.reptyle.com` area is not scraped because it
+requires an authenticated session. `teamskeet.com` has its own metadata-only
+`teamskeet` package. The merged package replaces the earlier separate
+FamilyStrokes package and covers the rest of the Reptyle domain list.
 
 ## Files
 
@@ -20,8 +20,8 @@ FamilyStrokes packages and covers the full Reptyle domain list.
 
 ## Stash actions
 
-- `sceneByURL` — `/movies/<slug>` or `/movies/<numeric-id>` on any supported
-  Reptyle network domain.
+- `sceneByURL` — `/movies/<slug>` or `/movies/<numeric-id>` on the supported
+  Reptyle network domains (not `teamskeet.com`).
 - `sceneByName` — `/search?filter=<query>` video cards.
 - `sceneByQueryFragment`, `sceneByFragment`.
 - `performerByURL` — `/models/<slug>` profile pages where the site publishes

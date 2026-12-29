@@ -48,7 +48,6 @@ sceneByURL:
       - stayhomepov.com/movies/
       - stepsiblings.com/movies/
       - swappz.com/movies/
-      - teamskeet.com/movies/
       - teencurves.com/movies/
       - teenpies.com/movies/
       - teensloveanal.com/movies/
@@ -132,7 +131,6 @@ performerByURL:
       - stayhomepov.com/models/
       - stepsiblings.com/models/
       - swappz.com/models/
-      - teamskeet.com/models/
       - teencurves.com/models/
       - teenpies.com/models/
       - teensloveanal.com/models/
@@ -207,7 +205,6 @@ groupByURL:
       - stayhomepov.com/series/
       - stepsiblings.com/series/
       - swappz.com/series/
-      - teamskeet.com/series/
       - teencurves.com/series/
       - teenpies.com/series/
       - teensloveanal.com/series/
@@ -220,10 +217,3 @@ groupByURL:
       - reptyle_scraper.py
       - --stash
       - groupByURL
-
-driver:
-  headers:
-    - Key: User-Agent
-      Value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-    - Key: Referer
-      Value: 'https://www.teamskeet.com/'

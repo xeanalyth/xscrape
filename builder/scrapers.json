@@ -297,6 +297,107 @@
     "disabled": false
   },
   {
+    "name": "Abby Winters",
+    "id": "abbywinters",
+    "filename": "abbywinters/abbywinters.yml",
+    "sites": [
+      "abbywinters.com/"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AbbyWinters",
+      "Abby Winters"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for abbywinters.com amateur shoots. Metadata-only studio package; full videos require a membership.",
+    "disabled": false
+  },
+  {
+    "name": "Adult Empire",
+    "id": "adultempire",
+    "filename": "adultempire/adultempire.yml",
+    "sites": [
+      "adultdvdempire.com",
+      "adultdvdempire.com/clip",
+      "adultempire.com",
+      "adultempire.com/clip"
+    ],
+    "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AdultEmpire",
+      "Adult Empire",
+      "AdultDVDXEmpire",
+      "Adult DVD Empire"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene, movie group and performer metadata for adultempire.com and adultdvdempire.com VOD titles and clips. Metadata-only marketplace package; media availability depends on the customer account/trailer.",
+    "disabled": false
+  },
+  {
     "name": "Adult Time",
     "id": "adulttime",
     "filename": "adulttime/adulttime.yml",
@@ -854,6 +955,53 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.",
+    "disabled": false
+  },
+  {
+    "name": "Assylum",
+    "id": "assylum",
+    "filename": "assylum/assylum.yml",
+    "sites": [
+      "assylum.com/session/"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Assylum"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for assylum.com BDSM session pages. Metadata-only studio package; full scenes require a membership.",
     "disabled": false
   },
   {
@@ -1758,6 +1906,125 @@
     "disabled": false
   },
   {
+    "name": "Club Seventeen",
+    "id": "clubseventeen",
+    "filename": "clubseventeen/clubseventeen.yml",
+    "sites": [
+      "clubseventeen.com/video.php",
+      "clubsweethearts.com/video.php",
+      "clubsweethearts.com/video-page.php?slug=",
+      "clubsweethearts.com/video-page.php",
+      "clubseventeen.com/photo.php",
+      "clubsweethearts.com/photo.php",
+      "clubsweethearts.com/photo-page.php?slug="
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "ClubSeventeen",
+      "Club Seventeen",
+      "ClubSweethearts",
+      "Club Sweethearts"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene and gallery metadata for clubseventeen.com and clubsweethearts.com. Metadata-only studio package; full videos and photosets require a membership.",
+    "disabled": false
+  },
+  {
+    "name": "Corbin Fisher",
+    "id": "corbinfisher",
+    "filename": "corbinfisher/corbinfisher.yml",
+    "sites": [
+      "bicollegefucks.com",
+      "corbinfisher.com/sfw/trailers",
+      "corbinfisher.com/tour/trailers",
+      "hotcollegefucks.com",
+      "bicollegefucks.com/tour/models",
+      "corbinfisher.com/sfw/models",
+      "corbinfisher.com/tour/models",
+      "hotcollegefucks.com/tour/models"
+    ],
+    "scrapes": [
+      "Bi College Fucks",
+      "Corbin Fisher",
+      "Hot College Fucks"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "CorbinFisher",
+      "Corbin Fisher",
+      "BiCollegeFucks",
+      "Bi College Fucks",
+      "HotCollegeFucks",
+      "Hot College Fucks"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only studio package; full scenes require a membership.",
+    "disabled": false
+  },
+  {
     "name": "CrazyPorn",
     "id": "crazyporn",
     "filename": "crazyporn/crazyporn.yml",
@@ -1916,6 +2183,162 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API.",
+    "disabled": false
+  },
+  {
+    "name": "CzechAV",
+    "id": "czechav",
+    "filename": "czechav/czechav.yml",
+    "sites": [
+      "annalovesshemale.com/",
+      "creativeporn.com/",
+      "czechamateurs.com/",
+      "czechbangbus.com/",
+      "czechbitch.com/",
+      "czechcabins.com/",
+      "czechcasting.com/",
+      "czechcouples.com/",
+      "czechestrogenolit.com/",
+      "czechexperiment.com/",
+      "czechfantasy.com/",
+      "czechfirstvideo.com/",
+      "czechgangbang.com/",
+      "czechgardenparty.com/",
+      "czechgayamateurs.com/",
+      "czechgaycasting.com/",
+      "czechgaycouples.com/",
+      "czechgayfantasy.com/",
+      "czechgaymassage.com/",
+      "czechgaysolarium.com/",
+      "czechharem.com/",
+      "czechhomeorgy.com/",
+      "czechlesbians.com/",
+      "czechmassage.com/",
+      "czechmegaswingers.com/",
+      "czechorgasm.com/",
+      "czechparties.com/",
+      "czechpawnshop.com/",
+      "czechpool.com/",
+      "czechsauna.com/",
+      "czechsnooper.com/",
+      "czechsolarium.com/",
+      "czechspy.com/",
+      "czechstreets.com/",
+      "czechsupermodels.com/",
+      "czechtaxi.com/",
+      "czechwifeswap.com/",
+      "gayhorrorporn.com/",
+      "horrorporn.com/",
+      "lifepornstories.com/",
+      "monstercockgang.com/",
+      "movieporn.com/",
+      "perversefamily.com/",
+      "powerfetish.com/",
+      "r51.com/",
+      "redneckjohn.com/",
+      "unrealporn.com/",
+      "unusualpeople.com/",
+      "xvirtual.com/",
+      "selfiefetish.com/video/"
+    ],
+    "scrapes": [
+      "Anna Loves Shemale",
+      "Creative Porn",
+      "Czech Amateurs",
+      "Czech Bang Bus",
+      "Czech Bitch",
+      "Czech Cabins",
+      "Czech Casting",
+      "Czech Couples",
+      "Czech Estrogenolit",
+      "Czech Experiment",
+      "Czech Fantasy",
+      "Czech First Video",
+      "Czech Gang Bang",
+      "Czech Garden Party",
+      "Czech Gay Amateurs",
+      "Czech Gay Casting",
+      "Czech Gay Couples",
+      "Czech Gay Fantasy",
+      "Czech Gay Massage",
+      "Czech Gay Solarium",
+      "Czech Harem",
+      "Czech Home Orgy",
+      "Czech Lesbians",
+      "Czech Massage",
+      "Czech Mega Swingers",
+      "Czech Orgasm",
+      "Czech Parties",
+      "Czech Pawn Shop",
+      "Czech Pool",
+      "Czech Sauna",
+      "Czech Snooper",
+      "Czech Solarium",
+      "Czech Spy",
+      "Czech Streets",
+      "Czech Supermodels",
+      "Czech Taxi",
+      "Czech Wife Swap",
+      "Gay Horror Porn",
+      "Horror Porn",
+      "Life Porn Stories",
+      "Monster Cock Gang",
+      "Movie Porn",
+      "Perverse Family",
+      "R51.com",
+      "Redneck John",
+      "Unreal Porn",
+      "Unusual People",
+      "X Virtual"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "CzechAV",
+      "Czech AV",
+      "CzechCasting",
+      "Czech Casting",
+      "CzechAmateurs",
+      "Czech Amateurs",
+      "CzechStreets",
+      "Czech Streets",
+      "CzechMassage",
+      "Czech Massage",
+      "PerverseFamily",
+      "Perverse Family"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only studio package; public pages expose previews/trailers.",
     "disabled": false
   },
   {
@@ -2267,6 +2690,54 @@
     "disabled": false
   },
   {
+    "name": "Exploited Teens",
+    "id": "exploitedteens",
+    "filename": "exploitedteens/exploitedteens.yml",
+    "sites": [
+      "members.exploitedteens.com/video/"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "ExploitedTeens",
+      "Exploited Teens"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for exploitedteens.com public preview pages and members.exploitedteens.com scene pages (members pages use optional EXPLOITEDTEENS_COOKIES). Metadata-only studio package; full videos require a membership.",
+    "disabled": false
+  },
+  {
     "name": "FAKings",
     "id": "fakings",
     "filename": "fakings/fakings.yml",
@@ -2319,6 +2790,63 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages).",
+    "disabled": false
+  },
+  {
+    "name": "Family Therapy XXX",
+    "id": "familytherapyxxx",
+    "filename": "familytherapyxxx/familytherapyxxx.yml",
+    "sites": [
+      "analtherapyxxx.com",
+      "familytherapyxxx.com",
+      "momcomesfirst.com",
+      "perfectgirlfriend.com"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "FamilyTherapyXXX",
+      "Family Therapy XXX",
+      "Anal Therapy XXX",
+      "AnalTherapyXXX",
+      "Mom Comes First",
+      "MomComesFirst",
+      "Perfect Girlfriend",
+      "PerfectGirlfriend"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for the Family Therapy XXX WordPress network (familytherapyxxx.com, analtherapyxxx.com, momcomesfirst.com and perfectgirlfriend.com). Metadata-only studio package; free pages are trailers/previews.",
     "disabled": false
   },
   {
@@ -4104,6 +4632,66 @@
     "disabled": false
   },
   {
+    "name": "Little Caprice Dreams",
+    "id": "littlecapricedreams",
+    "filename": "littlecapricedreams/littlecapricedreams.yml",
+    "sites": [
+      "littlecaprice-dreams.com/project"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "LittleCapriceDreams",
+      "Little Caprice Dreams",
+      "LittleCaprice",
+      "Little Caprice",
+      "POVdreams",
+      "POV Dreams",
+      "NASSTYx",
+      "Buttmuse",
+      "Caprice Divas",
+      "Pornlifestyle",
+      "STREETFUCK",
+      "SuperprivateX",
+      "Wecumtoyou",
+      "Xpervo"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only studio package; full videos require a membership.",
+    "disabled": false
+  },
+  {
     "name": "Love4Porn",
     "id": "love4porn",
     "filename": "love4porn/love4porn.yml",
@@ -4473,6 +5061,55 @@
     "disabled": false
   },
   {
+    "name": "MyDirtyHobby",
+    "id": "mydirtyhobby",
+    "filename": "mydirtyhobby/mydirtyhobby.yml",
+    "sites": [
+      "mydirtyhobby.com/profil/",
+      "mydirtyhobby.de/profil/"
+    ],
+    "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "MyDirtyHobby",
+      "My Dirty Hobby"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for mydirtyhobby.com and mydirtyhobby.de amateur profiles and videos. Metadata-only marketplace package; full videos require a membership.",
+    "disabled": false
+  },
+  {
     "name": "MyPervyFamily",
     "id": "mypervyfamily",
     "filename": "mypervyfamily/mypervyfamily.yml",
@@ -4737,6 +5374,253 @@
     "disabled": false
   },
   {
+    "name": "Nubiles",
+    "id": "nubiles",
+    "filename": "nubiles/nubiles.yml",
+    "sites": [
+      "anilos.com/video/watch/",
+      "badteenspunished.com/video/watch/",
+      "bountyhunterporn.com/video/watch/",
+      "brattymilf.com/video/watch/",
+      "brattysis.com/video/watch/",
+      "caughtmycoach.com/video/watch/",
+      "cheatingmommy.com/video/watch/",
+      "cheatingsis.com/video/watch/",
+      "cumswappingsis.com/video/watch/",
+      "daddyslilangel.com/video/watch/",
+      "datingmystepson.com/video/watch/",
+      "deeplush.com/video/watch/",
+      "detentiongirls.com/video/watch/",
+      "driverxxx.com/video/watch/",
+      "familyswap.xxx/video/watch/",
+      "girlsonlyporn.com/video/watch/",
+      "glowingdesire.com/video/stream/",
+      "hotcrazymess.com/video/watch/",
+      "imnotyourmommy.com/video/watch/",
+      "lilsis.com/video/watch/",
+      "momlover.com/video/watch/",
+      "momsboytoy.com/video/watch/",
+      "momsfamilysecrets.com/video/watch/",
+      "momsteachsex.com/video/watch/",
+      "momstight.com/video/watch/",
+      "momswapped.com/video/watch/",
+      "momwantscreampie.com/video/watch/",
+      "momwantstobreed.com/video/watch/",
+      "myfamilypies.com/video/watch/",
+      "nfbusty.com/video/watch/",
+      "nubilefilms.com/video/watch/",
+      "nubiles-casting.com/video/watch/",
+      "nubiles-porn.com/video/watch/",
+      "nubiles.net/video/watch/",
+      "nubileset.com/video/watch/",
+      "nubilesporn.com/video/watch/",
+      "nubilesunscripted.com/video/watch/",
+      "petiteballerinasfucked.com/video/watch/",
+      "petitehdporn.com/video/watch/",
+      "princesscum.com/video/watch/",
+      "realitysis.com/video/watch/",
+      "shesbreedingmaterial.com/video/watch/",
+      "shesinmybed.com/video/watch/",
+      "smashed.xxx/video/watch/",
+      "stepsiblingscaught.com/video/watch/",
+      "teacherfucksteens.com/video/watch/",
+      "thatsitcomshow.com/video/watch/",
+      "thepovgod.com/video/watch/",
+      "youngermommy.com/video/watch",
+      "anilos.com/model/profile/",
+      "badteenspunished.com/model/profile/",
+      "bountyhunterporn.com/model/profile/",
+      "brattymilf.com/model/profile/",
+      "brattysis.com/model/profile/",
+      "caughtmycoach.com/model/profile/",
+      "cheatingmommy.com/model/profile/",
+      "cheatingsis.com/model/profile/",
+      "cumswappingsis.com/model/profile/",
+      "daddyslilangel.com/model/profile/",
+      "datingmystepson.com/model/profile/",
+      "deeplush.com/model/profile/",
+      "detentiongirls.com/model/profile/",
+      "driverxxx.com/model/profile/",
+      "familyswap.xxx/model/profile/",
+      "girlsonlyporn.com/model/profile/",
+      "glowingdesire.com/model/profile/",
+      "hotcrazymess.com/model/profile/",
+      "imnotyourmommy.com/model/profile/",
+      "lilsis.com/model/profile/",
+      "momlover.com/model/profile/",
+      "momsboytoy.com/model/profile/",
+      "momsfamilysecrets.com/model/profile/",
+      "momsteachsex.com/model/profile/",
+      "momstight.com/model/profile/",
+      "momswapped.com/model/profile/",
+      "momwantscreampie.com/model/profile/",
+      "momwantstobreed.com/model/profile/",
+      "myfamilypies.com/model/profile/",
+      "nfbusty.com/model/profile/",
+      "nubilefilms.com/model/profile/",
+      "nubiles-casting.com/model/profile/",
+      "nubiles-porn.com/model/profile/",
+      "nubiles.net/model/profile/",
+      "nubileset.com/model/profile/",
+      "nubilesporn.com/model/profile/",
+      "nubilesunscripted.com/model/profile/",
+      "petiteballerinasfucked.com/model/profile/",
+      "petitehdporn.com/model/profile/",
+      "princesscum.com/model/profile/",
+      "realitysis.com/model/profile/",
+      "shesbreedingmaterial.com/model/profile/",
+      "shesinmybed.com/model/profile/",
+      "smashed.xxx/model/profile/",
+      "stepsiblingscaught.com/model/profile/",
+      "teacherfucksteens.com/model/profile/",
+      "thatsitcomshow.com/model/profile/",
+      "thepovgod.com/model/profile/",
+      "youngermommy.com/model/profile/",
+      "anilos.com/photo/gallery/",
+      "badteenspunished.com/photo/gallery/",
+      "bountyhunterporn.com/photo/gallery/",
+      "brattymilf.com/photo/gallery/",
+      "brattysis.com/photo/gallery/",
+      "cheatingmommy.com/photo/gallery/",
+      "daddyslilangel.com/photo/gallery/",
+      "deeplush.com/photo/gallery/",
+      "detentiongirls.com/photo/gallery/",
+      "driverxxx.com/photo/gallery/",
+      "familyswap.xxx/photo/gallery/",
+      "girlsonlyporn.com/photo/gallery/",
+      "glowingdesire.com/photo/gallery/",
+      "imnotyourmommy.com/photo/gallery/",
+      "momlover.com/photo/gallery/",
+      "momsboytoy.com/photo/gallery/",
+      "momsfamilysecrets.com/photo/gallery/",
+      "momsteachsex.com/photo/gallery/",
+      "momstight.com/photo/gallery/",
+      "momswapped.com/photo/gallery/",
+      "momwantscreampie.com/photo/gallery/",
+      "momwantstobreed.com/photo/gallery/",
+      "myfamilypies.com/photo/gallery/",
+      "nfbusty.com/photo/gallery/",
+      "nubilefilms.com/photo/gallery/",
+      "nubiles-casting.com/photo/gallery/",
+      "nubiles-porn.com/photo/gallery/",
+      "nubiles.net/photo/gallery/",
+      "nubileset.com/photo/gallery/",
+      "nubilesporn.com/photo/gallery/",
+      "nubilesunscripted.com/photo/gallery/",
+      "petiteballerinasfucked.com/photo/gallery/",
+      "petitehdporn.com/photo/gallery/",
+      "princesscum.com/photo/gallery/",
+      "realitysis.com/photo/gallery/",
+      "shesbreedingmaterial.com/photo/gallery/",
+      "shesinmybed.com/photo/gallery/",
+      "smashed.xxx/photo/gallery/",
+      "stepsiblingscaught.com/photo/gallery/",
+      "teacherfucksteens.com/photo/gallery/",
+      "thatsitcomshow.com/photo/gallery/",
+      "youngermommy.com/photo/gallery/"
+    ],
+    "scrapes": [
+      "Anilos",
+      "Bad Teens Punished",
+      "Bounty Hunter Porn",
+      "Bratty Milf",
+      "Bratty Sis",
+      "Caught My Coach",
+      "Cheating Mommy",
+      "Cheating Sis",
+      "Cum Swapping Sis",
+      "Daddy's Lil Angel",
+      "Dating My Stepson",
+      "Deep Lush",
+      "Detention Girls",
+      "Driver XXX",
+      "Family Swap",
+      "Girls Only Porn",
+      "Glowing Desire",
+      "Hot Crazy Mess",
+      "I'm Not Your Mommy",
+      "Mom Swapped",
+      "Mom Wants Creampie",
+      "Mom Wants To Breed",
+      "Mom's Boy Toy",
+      "Mom's Family Secrets",
+      "Mom's Tight",
+      "Moms Teach Sex",
+      "My Family Pies",
+      "NF Busty",
+      "Nubile Films",
+      "Nubiles Casting",
+      "Nubiles Unscripted",
+      "Nubiles.net",
+      "Petite Ballerinas Fucked",
+      "Petite HD Porn",
+      "Princess Cum",
+      "Reality Sis",
+      "She's Breeding Material",
+      "She's in My Bed",
+      "Smashed",
+      "Step Siblings Caught",
+      "Teacher Fucks Teens",
+      "That Sitcom Show",
+      "The POV GOD",
+      "Younger Mommy"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Nubiles",
+      "Nubile Films",
+      "Nubiles Porn",
+      "Nubiles Net",
+      "Anilos",
+      "Bad Teens Punished",
+      "Bratty Sis",
+      "Daddy's Lil Angel",
+      "Deep Lush",
+      "NF Busty",
+      "Petite HD Porn",
+      "Princess Cum",
+      "Reality Sis",
+      "Smashed",
+      "Step Siblings Caught",
+      "Teacher Fucks Teens",
+      "Younger Mommy"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": false,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": false,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only studio package; full scenes require a membership.",
+    "disabled": false
+  },
+  {
     "name": "Nuvid",
     "id": "nuvid",
     "filename": "nuvid/nuvid.yml",
@@ -4833,6 +5717,55 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).",
+    "disabled": false
+  },
+  {
+    "name": "Oops Family",
+    "id": "oopsfamily",
+    "filename": "oopsfamily/oopsfamily.yml",
+    "sites": [
+      "oopsfamily.com/video",
+      "oopsfamily.com/model"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "OopsFamily",
+      "Oops Family"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene, gallery and performer metadata for oopsfamily.com stepfamily scenes. Metadata-only studio package; the free site exposes previews/trailers.",
     "disabled": false
   },
   {
@@ -6622,7 +7555,6 @@
       "stayhomepov.com/movies/",
       "stepsiblings.com/movies/",
       "swappz.com/movies/",
-      "teamskeet.com/movies/",
       "teencurves.com/movies/",
       "teenpies.com/movies/",
       "teensloveanal.com/movies/",
@@ -6672,7 +7604,6 @@
       "stayhomepov.com/models/",
       "stepsiblings.com/models/",
       "swappz.com/models/",
-      "teamskeet.com/models/",
       "teencurves.com/models/",
       "teenpies.com/models/",
       "teensloveanal.com/models/",
@@ -6722,7 +7653,6 @@
       "stayhomepov.com/series/",
       "stepsiblings.com/series/",
       "swappz.com/series/",
-      "teamskeet.com/series/",
       "teencurves.com/series/",
       "teenpies.com/series/",
       "teensloveanal.com/series/",
@@ -6767,8 +7697,8 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
-    "notes": "Scene, performer and series metadata for the Reptyle/TeamSkeet/Gamma network (JSON-LD, model profiles and site search).",
+    "lastUpdate": "2026-12-29T05:44:03.000Z",
+    "notes": "Scene, performer and series metadata for the Reptyle/Gamma network sites (JSON-LD, model profiles and site search); teamskeet.com is handled by the dedicated teamskeet package.",
     "disabled": false
   },
   {
@@ -7433,6 +8363,54 @@
     "disabled": false
   },
   {
+    "name": "Subspaceland",
+    "id": "subspaceland",
+    "filename": "subspaceland/subspaceland.yml",
+    "sites": [
+      "subspaceland.com/video"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Subspaceland",
+      "Subspace Land"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": false,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:37:53.000Z",
+    "notes": "Scene metadata for subspaceland.com BDSM sessions. Metadata-only studio package; full scenes require a membership.",
+    "disabled": false
+  },
+  {
     "name": "SugarDaddyPorn",
     "id": "sugardaddyporn",
     "filename": "sugardaddyporn/sugardaddyporn.yml",
@@ -7480,6 +8458,194 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network).",
+    "disabled": false
+  },
+  {
+    "name": "TeamSkeet",
+    "id": "teamskeet",
+    "filename": "teamskeet/teamskeet.yml",
+    "sites": [
+      "teamskeet.com/movies/",
+      "teamskeet.com/models/",
+      "teamskeet.com/series/"
+    ],
+    "scrapes": [
+      "Exxxtra Small",
+      "BFFS",
+      "Teen Pies",
+      "My BabySitters Club",
+      "Breeding Material",
+      "Hijab Hookup",
+      "Innocent High",
+      "StepSiblings",
+      "She's New",
+      "BadMilfs",
+      "Tomboyz",
+      "Teen Curves",
+      "Brat Tamer",
+      "TeamSkeet Singles",
+      "My First",
+      "Teens Love Anal",
+      "Oye Loca",
+      "Teens Love Black Cocks",
+      "Titty Attack",
+      "Dyked",
+      "Little Asians",
+      "Mormon Girlz",
+      "This Girl Sucks",
+      "My Dirty Uncle",
+      "TeamSkeet AllStars",
+      "The Real Workout",
+      "POV Life",
+      "I Made Porn",
+      "Thickumz",
+      "Black Valley Girls",
+      "GingerPatch",
+      "Brace Faced",
+      "StayHomePOV",
+      "She Seduced Me",
+      "After Dark",
+      "Messy Jessy",
+      "The Loft",
+      "Daddy Pounds",
+      "Our Little Secret",
+      "Glowupz",
+      "Passport Bros",
+      "Ciao Bella",
+      "Under the Table",
+      "Hussie Pass",
+      "TeamSkeet",
+      "FamilyStrokes",
+      "MYLF",
+      "Swappz",
+      "FreeUse",
+      "Pervz"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "TeamSkeet",
+      "Team Skeet",
+      "FamilyStrokes",
+      "Family Strokes",
+      "MYLF",
+      "Swappz",
+      "FreeUse",
+      "Free Use",
+      "Pervz",
+      "Exxxtra Small",
+      "ExxxtraSmall",
+      "BFFS",
+      "Teen Pies",
+      "TeenPies",
+      "My BabySitters Club",
+      "MyBabySittersClub",
+      "Breeding Material",
+      "BreedingMaterial",
+      "Hijab Hookup",
+      "HijabHookup",
+      "Innocent High",
+      "InnocentHigh",
+      "StepSiblings",
+      "She's New",
+      "She'sNew",
+      "BadMilfs",
+      "Tomboyz",
+      "Teen Curves",
+      "TeenCurves",
+      "Brat Tamer",
+      "BratTamer",
+      "TeamSkeet Singles",
+      "TeamSkeetSingles",
+      "My First",
+      "MyFirst",
+      "Teens Love Anal",
+      "TeensLoveAnal",
+      "Oye Loca",
+      "OyeLoca",
+      "Teens Love Black Cocks",
+      "TeensLoveBlackCocks",
+      "Titty Attack",
+      "TittyAttack",
+      "Dyked",
+      "Little Asians",
+      "LittleAsians",
+      "Mormon Girlz",
+      "MormonGirlz",
+      "This Girl Sucks",
+      "ThisGirlSucks",
+      "My Dirty Uncle",
+      "MyDirtyUncle",
+      "TeamSkeet AllStars",
+      "TeamSkeetAllStars",
+      "The Real Workout",
+      "TheRealWorkout",
+      "POV Life",
+      "POVLife",
+      "I Made Porn",
+      "IMadePorn",
+      "Thickumz",
+      "Black Valley Girls",
+      "BlackValleyGirls",
+      "GingerPatch",
+      "Brace Faced",
+      "BraceFaced",
+      "StayHomePOV",
+      "She Seduced Me",
+      "SheSeducedMe",
+      "After Dark",
+      "AfterDark",
+      "Messy Jessy",
+      "MessyJessy",
+      "The Loft",
+      "TheLoft",
+      "Daddy Pounds",
+      "DaddyPounds",
+      "Our Little Secret",
+      "OurLittleSecret",
+      "Glowupz",
+      "Passport Bros",
+      "PassportBros",
+      "Ciao Bella",
+      "CiaoBella",
+      "Under the Table",
+      "UndertheTable",
+      "Hussie Pass",
+      "HussiePass",
+      "TeamSkeet Extras"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": true
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T05:44:03.000Z",
+    "notes": "Scene, performer and series metadata for TeamSkeet (teamskeet.com) and its substudios, plus the six studio sites under the TeamSkeet/Reptyle umbrella (metadata-only; full media is membership-gated).",
     "disabled": false
   },
   {

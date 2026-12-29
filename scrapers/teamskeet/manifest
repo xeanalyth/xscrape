@@ -1,0 +1,162 @@
+id: teamskeet
+name: "TeamSkeet (XS)"
+metadata:
+  description: Scene, performer and series metadata for TeamSkeet (teamskeet.com) and its substudios, plus the six studio sites under the TeamSkeet/Reptyle umbrella (metadata-only; full media is membership-gated).
+  index_url: https://www.teamskeet.com/movies/
+  performer_urls:
+  - teamskeet.com/models/
+  scene_urls:
+  - teamskeet.com/movies/
+  group_urls:
+  - teamskeet.com/series/
+  scrapes:
+  - Exxxtra Small
+  - BFFS
+  - Teen Pies
+  - My BabySitters Club
+  - Breeding Material
+  - Hijab Hookup
+  - Innocent High
+  - StepSiblings
+  - She's New
+  - BadMilfs
+  - Tomboyz
+  - Teen Curves
+  - Brat Tamer
+  - TeamSkeet Singles
+  - My First
+  - Teens Love Anal
+  - Oye Loca
+  - Teens Love Black Cocks
+  - Titty Attack
+  - Dyked
+  - Little Asians
+  - Mormon Girlz
+  - This Girl Sucks
+  - My Dirty Uncle
+  - TeamSkeet AllStars
+  - The Real Workout
+  - POV Life
+  - I Made Porn
+  - Thickumz
+  - Black Valley Girls
+  - GingerPatch
+  - Brace Faced
+  - StayHomePOV
+  - She Seduced Me
+  - After Dark
+  - Messy Jessy
+  - The Loft
+  - Daddy Pounds
+  - Our Little Secret
+  - Glowupz
+  - Passport Bros
+  - Ciao Bella
+  - Under the Table
+  - Hussie Pass
+  - TeamSkeet
+  - FamilyStrokes
+  - MYLF
+  - Swappz
+  - FreeUse
+  - Pervz
+  category: studio
+  trigger_words:
+  - TeamSkeet
+  - Team Skeet
+  - FamilyStrokes
+  - Family Strokes
+  - MYLF
+  - Swappz
+  - FreeUse
+  - Free Use
+  - Pervz
+  - Exxxtra Small
+  - ExxxtraSmall
+  - BFFS
+  - Teen Pies
+  - TeenPies
+  - My BabySitters Club
+  - MyBabySittersClub
+  - Breeding Material
+  - BreedingMaterial
+  - Hijab Hookup
+  - HijabHookup
+  - Innocent High
+  - InnocentHigh
+  - StepSiblings
+  - She's New
+  - She'sNew
+  - BadMilfs
+  - Tomboyz
+  - Teen Curves
+  - TeenCurves
+  - Brat Tamer
+  - BratTamer
+  - TeamSkeet Singles
+  - TeamSkeetSingles
+  - My First
+  - MyFirst
+  - Teens Love Anal
+  - TeensLoveAnal
+  - Oye Loca
+  - OyeLoca
+  - Teens Love Black Cocks
+  - TeensLoveBlackCocks
+  - Titty Attack
+  - TittyAttack
+  - Dyked
+  - Little Asians
+  - LittleAsians
+  - Mormon Girlz
+  - MormonGirlz
+  - This Girl Sucks
+  - ThisGirlSucks
+  - My Dirty Uncle
+  - MyDirtyUncle
+  - TeamSkeet AllStars
+  - TeamSkeetAllStars
+  - The Real Workout
+  - TheRealWorkout
+  - POV Life
+  - POVLife
+  - I Made Porn
+  - IMadePorn
+  - Thickumz
+  - Black Valley Girls
+  - BlackValleyGirls
+  - GingerPatch
+  - Brace Faced
+  - BraceFaced
+  - StayHomePOV
+  - She Seduced Me
+  - SheSeducedMe
+  - After Dark
+  - AfterDark
+  - Messy Jessy
+  - MessyJessy
+  - The Loft
+  - TheLoft
+  - Daddy Pounds
+  - DaddyPounds
+  - Our Little Secret
+  - OurLittleSecret
+  - Glowupz
+  - Passport Bros
+  - PassportBros
+  - Ciao Bella
+  - CiaoBella
+  - Under the Table
+  - UndertheTable
+  - Hussie Pass
+  - HussiePass
+  - TeamSkeet Extras
+  preferred_phase: 2
+version: "20261229.054403"
+date: "2026-12-29 05:44:03"
+content_hash: d806ead2ecea8f168b4937884a9830fb5a7fa2d58e228411ee3ba71a08390a71
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- teamskeet.yml
+- teamskeet_scraper.py

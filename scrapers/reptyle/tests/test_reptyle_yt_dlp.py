@@ -17,8 +17,8 @@ SPEC.loader.exec_module(plugin)
 
 def test_valid_urls():
     for url in (
-        "https://www.teamskeet.com/movies/extreme-makeover-stepbro-edition",
-        "https://teamskeet.com/movies/some-scene/",
+        "https://www.mylf.com/movies/doctor",
+        "https://www.familystrokes.com/movies/some-scene/",
         "https://www.mylf.com/movies/doctor",
         "https://www.familystrokes.com/movies/testing-limits",
     ):

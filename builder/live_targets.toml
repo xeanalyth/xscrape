@@ -713,10 +713,19 @@ search_query = "busty blonde Alexa bold In A lovely bisexual 3some"
 
 [packages.reptyle]
 scene_url = "https://www.mylf.com/movies/doctor"
+performer_url = "https://www.mylf.com/models/summer-hart"
+performer_name = "Summer Hart"
+group_url = "https://www.mylf.com/series/anal-mom-ts"
+search_query = "Extreme Makeover Stepbro Edition"
+
+[packages.teamskeet]
+scene_url = "https://www.teamskeet.com/movies/anti-horny-spray-goes-wrong-they-cant-stop-fucking"
 performer_url = "https://www.teamskeet.com/models/riley-reid"
 performer_name = "Riley Reid"
 group_url = "https://www.teamskeet.com/series/exxxtrasmall"
-search_query = "Extreme Makeover Stepbro Edition"
+search_query = "Anti-Horny Spray Goes Wrong"
+# Full scenes are members-only; this package is metadata-only.
+skip_ytdlp = true
 
 [packages.jizzbunker]
 scene_url = "https://jizzbunker.com/2014445/bisexual-orgy-with-victoria-pure-and-nicole-sweet.html"

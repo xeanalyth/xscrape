@@ -1,7 +1,7 @@
 id: reptyle
 name: "Reptyle (XS)"
 metadata:
-  description: Scene, performer and series metadata for the Reptyle/TeamSkeet/Gamma network (JSON-LD, model profiles and site search).
+  description: Scene, performer and series metadata for the Reptyle/Gamma network sites (JSON-LD, model profiles and site search); teamskeet.com is handled by the dedicated teamskeet package.
   scene_urls:
   - analmom.com/movies/
   - badmilfs.com/movies/
@@ -45,7 +45,6 @@ metadata:
   - stayhomepov.com/movies/
   - stepsiblings.com/movies/
   - swappz.com/movies/
-  - teamskeet.com/movies/
   - teencurves.com/movies/
   - teenpies.com/movies/
   - teensloveanal.com/movies/
@@ -96,7 +95,6 @@ metadata:
   - stayhomepov.com/models/
   - stepsiblings.com/models/
   - swappz.com/models/
-  - teamskeet.com/models/
   - teencurves.com/models/
   - teenpies.com/models/
   - teensloveanal.com/models/
@@ -147,7 +145,6 @@ metadata:
   - stayhomepov.com/series/
   - stepsiblings.com/series/
   - swappz.com/series/
-  - teamskeet.com/series/
   - teencurves.com/series/
   - teenpies.com/series/
   - teensloveanal.com/series/
@@ -159,9 +156,9 @@ metadata:
   trigger_words:
   - Reptyle
   preferred_phase: 2
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 3ed863a0e3c224fb53cc36fa60e96bcb0e8cdd6305216161cdc1e0970f833abe
+version: "20261229.054403"
+date: "2026-12-29 05:44:03"
+content_hash: 725e0443df6122953dbbce474a5c6cd0d19ac3b13fbbfefe6f3c9c3831ffb2ba
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
