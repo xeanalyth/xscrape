@@ -46,6 +46,51 @@ requirements, and last update.
 After changing a packaged file, update manifest versions and hashes with
 `builder/bump_manifest_versions.py` (or `--check` to verify without writing).
 
+## New and adopted scraper workflow
+
+Three scripts cover the repetitive parts of building or adopting a package:
+
+```sh
+# 1. Community check: search active community trees and .community-backup
+python3 builder/community_check.py --package <id>
+python3 builder/community_check.py --name "Site Name" --host site.com --root /path/to/community
+# Move a matching community scraper out of the scrapers tree
+python3 builder/community_check.py --package <id> --disable
+
+# 2. Scaffold a new/adopted package (manifest, YAML, script, README, tests,
+#    live target and optional family mapping; it does not copy community code)
+python3 builder/scaffold_package.py --id <id> --name "Site Name" --host site.com \
+  [--adopt-from /path/to/community/scraper] [--family kvs] [--metadata-only] \
+  [--live-scene-url https://site.com/scene/1/slug] [--live-search-query "Title"]
+
+# 3. Validate the completed package before deployment
+python3 builder/check_package.py <id>
+```
+
+`community_check.py` matches by filename stem, directory/display name and URL
+domains, according to the ecosystem rules. It scans the roots in
+`XSCRAPE_COMMUNITY_SCRAPERS` (loaded from `.env.dev` too) plus
+`.community-backup` by default. `--disable` moves a single-YAML package
+directory, or only the matched YAML files in a multi-YAML package, into
+`.community-backup`; `--dry-run` previews the moves and `--fail-on-match`
+turns a match into a non-zero exit for scripted preflight checks.
+
+`scaffold_package.py` generates the script-only YAML, the `--stash` CLI with
+`trigger_words()` / `--trigger-words` and `--index`, a manifest with a valid
+content hash, README and offline tests. Parser functions are left as clearly
+marked TODO stubs. With `--adopt-from` the README records the inspected
+community source and the required quarantine step. It can append or replace a
+`builder/live_targets.toml` section and add the package to the
+`[site_family]` table.
+
+`check_package.py` is the pre-deployment gate for one or more packages. It
+checks the manifest id/name/files/hash/version, script-only YAML actions and
+`--stash` operation names, README, tests, `--trigger-words` output, `--index`
+wiring, absence of community module imports, yt-dlp coverage (including
+family-provided extractors), `skip_ytdlp` for metadata-only packages, live
+target coverage, family mapping and CHANGELOG/feature-matrix reminders. It
+exits non-zero on errors and does not touch the network.
+
 ## Tests
 
 `builder/test.sh` runs the offline suite with whichever Python has the test

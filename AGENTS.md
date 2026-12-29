@@ -199,9 +199,11 @@ An adoption is a rewrite into the xscrape fold, not a copy:
 - Disable the community copy as part of deploying the xscrape package on every
   target: move the matching community directory or YAML out of the scrapers
   tree (for example to `.community-backup/` or `scrapers-disabled/`) and reload
-  the scraper index, so only one scraper answers for the site. Do not leave a
-  covering community scraper active after deployment; verify the reload and
-  live-test summary report no duplicate community scraper.
+  the scraper index, so only one scraper answers for the site.
+  `python3 builder/community_check.py --package <id> --disable` performs the
+  move safely (use `--dry-run` to preview). Do not leave a covering community
+  scraper active after deployment; verify the reload and live-test summary
+  report no duplicate community scraper.
 
 For media, add a dedicated yt-dlp plugin when the content is free rather than
 paid or behind a paywall, unless a bundled yt-dlp extractor already covers the
@@ -223,8 +225,10 @@ process:
 
 1. **Community check first.** Search the installed community scraper tree and
    the upstream Stash community collection for the site's filename stem,
-   display name and URL domains or patterns. If a community scraper covers the
-   site, treat the work as an adoption (see
+   display name and URL domains or patterns. `builder/community_check.py`
+   automates this check and can quarantine a matching community scraper with
+   `--disable`. If a community scraper covers the site, treat the work as an
+   adoption (see
    [Community scraper adoption](#community-scraper-adoption)) rather than an
    independent rewrite, and disable the community copy when deploying.
 2. **Investigate the live site through the proxy.** Fetch representative pages
@@ -234,7 +238,9 @@ process:
    visible rows), pagination, media renditions, proxy/solver/age/Cloudflare
    behaviour and any fields the site cannot provide. Use the configured proxy
    environment variables; do not hard-code hosts or credentials.
-3. **Choose the package shape.** Use an existing family package
+3. **Choose the package shape.** `builder/scaffold_package.py` generates the
+   standard manifest, script-only YAML, script/trigger-word hooks, README and
+   offline tests for a new or adopted site. Use an existing family package
    (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network runtime) when the
    site is a member of that platform; otherwise create a standalone package
    under `scrapers/<id>/`. The package id is the lowercase directory/manifest
@@ -271,7 +277,9 @@ process:
    version/date/content_hash with `python3 builder/bump_manifest_versions.py`,
    and verify with `python3 builder/build_release.py --check`,
    `python3 builder/build_feature_matrix.py --check` and
-   `python3 builder/bump_manifest_versions.py --check`.
+   `python3 builder/bump_manifest_versions.py --check`. Run
+   `python3 builder/check_package.py <id>` to validate the package's manifest,
+   script CLI, trigger words, yt-dlp status, live target and family wiring.
 8. **Test the new content only.** Run the new package's tests (plus tests for
    any shared or family code you changed) and the targeted live CLI/extractor
    checks. Do not run the entire suite while building; see
