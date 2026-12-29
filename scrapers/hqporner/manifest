@@ -13,14 +13,17 @@ metadata:
   preferred_phase: 3
 # First 8 characters of SHA-256(hqporner.yml + hqporner_scraper.py), so script
 # changes also bump the package version.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: cbbe22caf3ce97c8c110dd070fe420e43c6aef6f116087b5c64921971c56796b
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - HQPorner
 files:
 - hqporner.yml
 - hqporner_scraper.py

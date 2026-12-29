@@ -42,14 +42,17 @@ metadata:
   preferred_phase: 3
 # First 8 characters of SHA-256(faphouse.yml + faphouse_scraper.py), so
 # script changes also bump the package version.
-version: "20261229.064024"
-date: "2026-12-29 06:40:24"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 3edeb41c531a1ee1367b8e190f5c7d27325bb511ed275f651ef93713e43eb131
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - FapHouse
 files:
 - faphouse.yml
 - faphouse_scraper.py

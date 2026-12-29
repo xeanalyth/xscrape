@@ -18,11 +18,14 @@ metadata:
   - Perfect Girlfriend
   - PerfectGirlfriend
   preferred_phase: 2
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: e8a7586d04660e59f1969ca64a3836c7b9314a9899859b69a8a14f725eea58ee
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - FamilyTherapyXXX
 files:
 - familytherapyxxx.yml
 - familytherapyxxx_scraper.py

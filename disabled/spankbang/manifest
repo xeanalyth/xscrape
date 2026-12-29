@@ -22,8 +22,8 @@ metadata:
   - spankbang.site/
   - spankbang.porn/
 # First 8 characters of SHA-256(spankbang.yml + spankbang_scraper.py).
-version: ac2c4919
-date: "2026-12-08 02:40:38"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 # SpankBang needs curl_cffi in the Python environment Stash runs
 # (pip install curl_cffi). It is not a Stash package dependency.
 requires: []
@@ -31,6 +31,9 @@ requires: []
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: ""
+supersedes:
+  community:
+    - SpankBang
 files:
 - spankbang.yml
 - spankbang_scraper.py

@@ -30,11 +30,22 @@ metadata:
   - HotGuysHouse
   - Hot Guys House
   preferred_phase: 2
-version: "20261229.082115"
-date: "2026-12-29 08:21:15"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: ddf3b99fed769e546825e560e5c7c811b0b861998a2f4948a0831e747983e3c1
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  xscrape:
+    - biguysfuck
+    - gayhoopla
+    - hotguysfuck
+    - hotguyshouse
+    - sugardaddyporn
+  community:
+    - BiGuysFuck
+    - HotGuysFuck
+    - SugarDaddyPorn
 files:
 - blurredmedia.yml
 - blurredmedia_scraper.py

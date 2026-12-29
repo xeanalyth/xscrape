@@ -85,7 +85,8 @@ community source and the required quarantine step. It can append or replace a
 
 `check_package.py` is the pre-deployment gate for one or more packages. It
 checks the manifest id/name/files/hash/version, manifest metadata (`category`,
-`preferred_phase` and `trigger_words`), script-only YAML actions and `--stash`
+`preferred_phase` and `trigger_words`), optional `supersedes.xscrape` /
+`supersedes.community` lists, script-only YAML actions and `--stash`
 operation names, README, tests, `--index` wiring, absence of community module
 imports, yt-dlp coverage (including family-provided extractors), `skip_ytdlp`
 for metadata-only packages, live target coverage, family mapping and

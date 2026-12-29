@@ -211,6 +211,21 @@ An adoption is a rewrite into the xscrape fold, not a copy:
   `tests/`, shared `xscrape_common` helpers (including
   `normalise_tag_list`), server-specific tolerances (proxy, FlareSolverr,
   impersonation) where needed, and `builder/live_targets.toml` coverage.
+- Record every replaced community scraper in the package manifest under
+  `supersedes.community`:
+  ```yaml
+  supersedes:
+    xscrape:
+    - old-package-id
+    community:
+    - CommunityScraperName
+  ```
+  The installer reads this list, moves matching installed community packages
+  or YAMLs alongside any listed superseded old xscrape packages out of the
+  scrapers tree into `<target>/scrapers-disabled/`, and reloads Stash. Use
+  `tools/disable_scrapers.py` for the same operation without installing.
+  When a standalone package is merged into a network package, list its old id
+  under `supersedes.xscrape` on the network package so deployments remove it.
 - Disable the community copy as part of deploying the xscrape package on every
   target: move the matching community directory or YAML out of the scrapers
   tree (for example to `.community-backup/` or `scrapers-disabled/`) and reload

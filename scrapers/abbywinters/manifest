@@ -9,11 +9,14 @@ metadata:
   - AbbyWinters
   - Abby Winters
   preferred_phase: 2
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 99506e989c665856cab623b470d0d43998f4789737bfdf77a7fdc865ad8b13aa
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - AbbyWinters
 files:
 - abbywinters.yml
 - abbywinters_scraper.py

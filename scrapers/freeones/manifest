@@ -16,11 +16,14 @@ metadata:
   - Freeones
   - Free Ones
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 48697cc9c56a643a8f66598a922cdc8da6c4e1238a7088e814a831a60efccf11
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - FreeonesCommunity
 files:
 - freeones.yml
 - freeones_scraper.py

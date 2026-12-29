@@ -25,11 +25,14 @@ metadata:
   - HotCollegeFucks
   - Hot College Fucks
   preferred_phase: 2
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: eab8bff3b7f3e9707bec7ec20a3914a58acd32fb7ad13ffb4deae2314a437d18
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - CorbinFisher
 files:
 - corbinfisher.yml
 - corbinfisher_scraper.py

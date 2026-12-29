@@ -39,14 +39,17 @@ metadata:
   - Bang Bros
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: ce1b9ee3397e5145dfdc3941473b139622bb774bbdaca8e25adb221b43f57a4d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - BangBros
 files:
 - bangbros.yml
 - bangbros_scraper.py

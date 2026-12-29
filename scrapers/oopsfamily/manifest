@@ -13,11 +13,14 @@ metadata:
   - OopsFamily
   - Oops Family
   preferred_phase: 2
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 213dc4711b1ea3409a74e7f27e22582ad2ce11f6c3d364b0ec0c70368feed966
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - OopsFamily
 files:
 - oopsfamily.yml
 - oopsfamily_scraper.py

@@ -82,6 +82,49 @@ def manifest_files(directory: Path) -> List[str]:
     return files
 
 
+def manifest_supersedes(directory: Path) -> Dict[str, List[str]]:
+    """Return ``supersedes`` entries grouped by ``xscrape``/``community``."""
+    result: Dict[str, List[str]] = {"xscrape": [], "community": []}
+    path = directory / "manifest"
+    if not path.is_file():
+        return result
+    lines = path.read_text(encoding="utf-8").splitlines()
+    in_supersedes = False
+    list_key: Optional[str] = None
+    for raw in lines:
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indented = raw[:1].isspace()
+        if not indented:
+            in_supersedes = stripped == "supersedes:"
+            list_key = None
+            continue
+        if not in_supersedes:
+            continue
+        indent = len(raw) - len(raw.lstrip())
+        if stripped.startswith("- "):
+            if list_key is not None:
+                value = stripped[2:].strip().strip("\"'")
+                if value:
+                    result[list_key].append(value)
+            continue
+        if indent <= 2 and ":" in stripped:
+            key, value = stripped.split(":", 1)
+            key = key.strip().strip("\"'")
+            if key not in result:
+                list_key = None
+                continue
+            list_key = key
+            value = value.strip()
+            if value.startswith("[") and value.endswith("]"):
+                for item in value[1:-1].split(","):
+                    item = item.strip().strip("\"'")
+                    if item:
+                        result[list_key].append(item)
+    return result
+
+
 def family_map(path: Path = PACKAGES_TOML) -> Dict[str, str]:
     """Parse the ``[site_family]`` table without requiring tomllib (3.11+)."""
     if not path.is_file():
@@ -171,6 +214,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="print the manifest file list for one package")
     parser.add_argument("--id", metavar="PACKAGE",
                         help="print the manifest id for one package")
+    parser.add_argument("--disable-targets", metavar="PACKAGE",
+                        help="print supersedes entries for one package as "
+                             "<kind>\\t<name> lines")
     parser.add_argument("--list", action="store_true",
                         help="list every package and whether it has "
                              "yt-dlp extractors")
@@ -182,8 +228,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"{entry.name}\t{flag}")
         return 0
 
-    if args.files or args.id:
-        requested = args.files or args.id
+    if args.files or args.id or args.disable_targets:
+        requested = args.files or args.id or args.disable_targets
         entry = (PACKAGES / requested)
         if not entry.is_dir():
             matches = [p for p in package_directories()
@@ -195,6 +241,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             entry = matches[0]
         if args.id:
             print(manifest_id(entry))
+            return 0
+        if args.disable_targets:
+            supersedes = manifest_supersedes(entry)
+            for kind in ("xscrape", "community"):
+                for name in supersedes.get(kind, []):
+                    print(f"{kind}\t{name}")
             return 0
         for path in manifest_files(entry):
             print(path)

@@ -293,6 +293,48 @@ def test_check_package_validates_manifest_metadata(tmp_path):
     assert "duplicate keywords" in joined
 
 
+def test_check_package_validates_supersedes_manifest(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Site",
+        "--host", "example.com",
+        "--metadata-only",
+        "--live-scene-url", "https://example.com/scene/1/example",
+    ]) == 0
+    manifest_path = repo / "scrapers" / "example" / "manifest"
+    text = manifest_path.read_text(encoding="utf-8")
+    valid = text.replace(
+        "files:\n",
+        "supersedes:\n"
+        "  xscrape:\n"
+        "    - old-example\n"
+        "  community:\n"
+        "    - ExampleCommunity\n"
+        "files:\n",
+        1)
+    manifest_path.write_text(valid, encoding="utf-8")
+    report = check_package.check_package(
+        repo / "scrapers" / "example", repo_root=repo)
+    assert report.ok, report.errors
+
+    invalid = text.replace(
+        "files:\n",
+        "supersedes:\n"
+        "  other:\n"
+        "    - ExampleCommunity\n"
+        "  community: []\n"
+        "files:\n",
+        1)
+    manifest_path.write_text(invalid, encoding="utf-8")
+    report = check_package.check_package(
+        repo / "scrapers" / "example", repo_root=repo)
+    joined = "\n".join(report.errors)
+    assert "unknown key 'other'" in joined
+    assert "supersedes.community must be a non-empty list" in joined
+
+
 def test_scaffold_rejects_inconsistent_preferred_phase(tmp_path):
     repo = _make_scaffold_repo(tmp_path)
     result = scaffold_package.main([

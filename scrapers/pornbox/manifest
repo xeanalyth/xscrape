@@ -14,11 +14,14 @@ metadata:
   - Pornbox
   - Porn Box
   preferred_phase: 3
-version: "20261229.081339"
-date: "2026-12-29 08:13:39"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 0f6f393f872d10718a5ec5f49e6de09e4b1b4e8d98eb0d477353cf66bcddf894
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Pornbox
 files:
 - pornbox.yml
 - pornbox_scraper.py

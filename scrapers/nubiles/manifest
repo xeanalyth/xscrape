@@ -210,11 +210,14 @@ metadata:
   - Teacher Fucks Teens
   - Younger Mommy
   preferred_phase: 2
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 116827c3b9ea5296d61d0a55510b93d8363f0efdb3ed03e618ed9ec12a0a4492
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Nubiles
 files:
 - nubiles.yml
 - nubiles_scraper.py

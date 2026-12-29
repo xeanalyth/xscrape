@@ -57,6 +57,10 @@ Scrapers:
   --list                  List every scraper package and whether it ships
                           yt-dlp extractors, then exit
 
+When a package manifest lists superseded community scrapers or older xscrape
+packages, the installer moves matching installed scrapers out of the scrapers
+tree into <target>/scrapers-disabled/ before reloading Stash.
+
 yt-dlp extractors:
   --ytdlp                 Install the merged yt-dlp extractor package (default)
   --no-ytdlp              Skip yt-dlp extractors
@@ -413,6 +417,8 @@ install_container_deps() {
 # ---------------------------------------------------------------------------
 
 SELECTED=()
+DISABLE_COMMUNITY=()
+DISABLE_XSCRAPE=()
 if [ "$SCRAPERS_REQUEST" != "none" ]; then
   selection=""
   if [ "$SCRAPERS_REQUEST" = "all" ]; then
@@ -539,6 +545,32 @@ install_package() { # directory name
 }
 
 # ---------------------------------------------------------------------------
+# Disable superseded community and xscrape scrapers
+# ---------------------------------------------------------------------------
+
+disable_superseded() {
+  [ ${#DISABLE_COMMUNITY[@]} -gt 0 ] || [ ${#DISABLE_XSCRAPE[@]} -gt 0 ] \
+    || return 0
+  local scrapers_root disabled_dir arg
+  scrapers_root="$(dirname "$SCRAPERS_DIR")"
+  disabled_dir="${XSCRAPE_DISABLED_DIR:-$(dirname "$scrapers_root")/scrapers-disabled}"
+  local -a args=(--scrapers-root "$scrapers_root" --disabled-dir "$disabled_dir")
+  for arg in "${DISABLE_COMMUNITY[@]}"; do
+    args+=(--community "$arg")
+  done
+  for arg in "${DISABLE_XSCRAPE[@]}"; do
+    args+=(--xscrape "$arg")
+  done
+  [ "$DRY_RUN" -eq 1 ] && args+=(--dry-run)
+  if is_container; then
+    docker exec -i "$CONTAINER" python3 - "${args[@]}" \
+      < "$ROOT/tools/disable_scrapers.py"
+  else
+    python3 "$ROOT/tools/disable_scrapers.py" "${args[@]}"
+  fi
+}
+
+# ---------------------------------------------------------------------------
 # Reload
 # ---------------------------------------------------------------------------
 
@@ -575,8 +607,17 @@ check_deps || {
 if [ ${#SELECTED[@]} -gt 0 ]; then
   echo "Installing ${#SELECTED[@]} package(s) into $SCRAPERS_DIR"
   for site in "${SELECTED[@]}"; do
+    while IFS=$'\t' read -r kind name; do
+      [ -n "$kind" ] && [ -n "$name" ] || continue
+      case "$kind" in
+        community) DISABLE_COMMUNITY+=("$name") ;;
+        xscrape) DISABLE_XSCRAPE+=("$name") ;;
+      esac
+    done < <(python3 "$ROOT/tools/select_packages.py" \
+      --disable-targets "$site") || exit 2
     install_package "$site"
   done
+  disable_superseded
   reload_stash reloadScrapers
 fi
 

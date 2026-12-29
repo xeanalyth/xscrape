@@ -429,14 +429,20 @@ metadata:
   - "Use POV"
   - "UsePOV"
   preferred_phase: 2
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 660e7c343d8fae5b93da198ac322ae952eaba77205b35c6f15c33a726b22b508
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  xscrape:
+    - familystrokes
+    - teamskeet
+  community:
+    - Reptyle
 files:
 - reptyle.yml
 - reptyle_scraper.py

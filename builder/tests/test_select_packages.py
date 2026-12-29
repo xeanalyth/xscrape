@@ -75,6 +75,39 @@ def test_manifest_id_cli_resolves_directory_or_id():
         assert result.stdout.strip() == "pornhub"
 
 
+def test_manifest_supersedes_reads_nested_lists(tmp_path):
+    package = tmp_path / "example"
+    package.mkdir()
+    (package / "manifest").write_text(
+        "id: example\n"
+        "supersedes:\n"
+        "  xscrape:\n"
+        "    - old-one\n"
+        "  community:\n"
+        "    - OldCommunity\n"
+        "files:\n"
+        "- example.yml\n",
+        encoding="utf-8")
+
+    assert select_packages.manifest_supersedes(package) == {
+        "xscrape": ["old-one"],
+        "community": ["OldCommunity"],
+    }
+
+
+def test_disable_targets_cli_prints_kind_and_name():
+    import subprocess
+
+    tool = ROOT / "tools" / "select_packages.py"
+    result = subprocess.run(
+        [sys.executable, str(tool), "--disable-targets", "blurredmedia"],
+        capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stderr
+    lines = set(result.stdout.splitlines())
+    assert "xscrape\thotguysfuck" in lines
+    assert "community\tHotGuysFuck" in lines
+
+
 def test_family_map_reads_site_mappings():
     mapping = select_packages.family_map()
 

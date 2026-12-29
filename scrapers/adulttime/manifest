@@ -350,14 +350,25 @@ metadata:
   - Taboo Heat
   - TabooHeat
   preferred_phase: 2
-version: "20261229.084527"
-date: "2026-12-29 08:45:27"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 35c22f7a8bb0b38d43ce1024c114c072f1351e3982e052777edb62d72e8cfc46
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  xscrape:
+    - 21sextury
+    - burningangel
+    - femalesubmission
+  community:
+    - AdultTime
+    - Biphoria
+    - EvilAngel
+    - GenderXFilms
+    - TabooHeat
 files:
 - adulttime.yml
 - adulttime_scraper.py

@@ -17,11 +17,14 @@ metadata:
   trigger_words:
   - PornHub
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 1613c077790369b9a06a8449ee2f21b6593c8093606998b83a42cd74670e5793
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Pornhub
 files:
 - pornhub.yml
 - pornhub_scraper.py

@@ -111,6 +111,73 @@ def test_local_install_removes_renamed_id_directory(tmp_path):
     assert (tmp_path / "scrapers" / "xscrape" / "yousex" / "yousex.yml").is_file()
 
 
+def test_local_install_disables_superseded_community_scraper(tmp_path):
+    community = tmp_path / "scrapers" / "community" / "FreeonesCommunity"
+    community.mkdir(parents=True)
+    (community / "FreeonesCommunity.yml").write_text(
+        "name: FreeonesCommunity\n", encoding="utf-8")
+    (community / "manifest").write_text(
+        "id: FreeonesCommunity\nname: FreeonesCommunity\n", encoding="utf-8")
+    unrelated = tmp_path / "scrapers" / "community" / "Unrelated"
+    unrelated.mkdir(parents=True)
+    (unrelated / "Unrelated.yml").write_text(
+        "name: Unrelated\n", encoding="utf-8")
+
+    result = run(
+        "--stash-local", str(tmp_path), "--scrapers", "freeones",
+        "--no-ytdlp", "--no-reload", "--skip-deps",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert not community.exists()
+    assert (tmp_path / "scrapers-disabled" / "community" /
+            "FreeonesCommunity" / "FreeonesCommunity.yml").is_file()
+    assert unrelated.is_dir()
+    assert (tmp_path / "scrapers" / "xscrape" / "freeones" /
+            "manifest").is_file()
+
+
+def test_local_install_disables_superseded_xscrape_package(tmp_path):
+    old = tmp_path / "scrapers" / "xscrape" / "hotguysfuck"
+    old.mkdir(parents=True)
+    (old / "hotguysfuck.yml").write_text(
+        "name: old\n", encoding="utf-8")
+    (old / "manifest").write_text(
+        "id: hotguysfuck\nname: \"HotGuysFuck (XS)\"\n", encoding="utf-8")
+    keep = tmp_path / "scrapers" / "xscrape" / "pornhub"
+    keep.mkdir(parents=True)
+    (keep / "pornhub.yml").write_text("name: keep\n", encoding="utf-8")
+
+    result = run(
+        "--stash-local", str(tmp_path), "--scrapers", "blurredmedia",
+        "--no-ytdlp", "--no-reload", "--skip-deps",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert not old.exists()
+    assert (tmp_path / "scrapers-disabled" / "xscrape" / "hotguysfuck" /
+            "manifest").is_file()
+    assert keep.is_dir()
+    assert (tmp_path / "scrapers" / "xscrape" / "blurredmedia" /
+            "manifest").is_file()
+
+
+def test_local_install_dry_run_reports_superseded_moves(tmp_path):
+    community = tmp_path / "scrapers" / "community" / "Pornbox"
+    community.mkdir(parents=True)
+    (community / "Pornbox.yml").write_text("name: Pornbox\n", encoding="utf-8")
+
+    result = run(
+        "--stash-local", str(tmp_path), "--scrapers", "pornbox",
+        "--no-ytdlp", "--no-reload", "--skip-deps", "--dry-run",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert "would disable community scraper" in result.stdout
+    assert community.is_dir()
+    assert not (tmp_path / "scrapers-disabled").exists()
+
+
 def test_unknown_package_fails_before_writing(tmp_path):
     result = run(
         "--stash-local", str(tmp_path), "--scrapers", "not-a-site",

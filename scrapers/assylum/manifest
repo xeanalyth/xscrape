@@ -8,11 +8,14 @@ metadata:
   trigger_words:
   - Assylum
   preferred_phase: 2
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: f3a1eebbdb6a56746a04a9bdf6cf0d2a68b75e352882dae8c85611a143dc7fd6
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - Assylum
 files:
 - assylum.yml
 - assylum_scraper.py

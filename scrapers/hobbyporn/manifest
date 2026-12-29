@@ -11,14 +11,17 @@ metadata:
   - HobbyPorn
   - Hobby Porn
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: c343396afc3c3f0cf53d69786f912a5fedc92cf51ccae7814fa9cc3b69f23342
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
 # managed directly on disk.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - HobbyPorn
 files:
 - hobbyporn.yml
 - hobbyporn_scraper.py

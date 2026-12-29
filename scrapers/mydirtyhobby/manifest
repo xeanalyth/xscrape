@@ -10,11 +10,14 @@ metadata:
   - MyDirtyHobby
   - My Dirty Hobby
   preferred_phase: 3
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 4e01ec6f824a7b0940b3f6c1cb666982a786defeb381dd60e957d25847fe03db
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - MyDirtyHobby
 files:
 - mydirtyhobby.yml
 - mydirtyhobby_scraper.py

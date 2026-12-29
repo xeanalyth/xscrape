@@ -160,6 +160,21 @@ needs narrower patterns than Stash URL routing. JavaScript-only sites such as
 01tube supply their own index provider. The option honours the standard proxy
 environment variables and never reads Stash stdin.
 
+A package manifest can also declare scrapers it replaces so deployments do not
+leave duplicate entries behind:
+
+```yaml
+supersedes:
+  xscrape:
+  - old-package-id
+  community:
+  - CommunityScraperName
+```
+
+`install.sh` reads these lists from the selected manifests and moves matching
+installed community packages/YAMLs and older xscrape package directories out of
+the scrapers tree into `<target>/scrapers-disabled/` before reloading Stash.
+
 ### Default trigger words and manifest metadata
 
 Packages advertise their default filename keywords in the manifest
@@ -216,8 +231,10 @@ instance — nothing is built or versioned first. Choose the target explicitly:
 ```
 
 The installer checks runtime dependencies, installs the selected scrapers (all
-by default) with the shared and family packages they need, installs the merged
-yt-dlp extractors, then reloads the scraper index. Useful options:
+by default) with the shared and family packages they need, moves superseded
+community scraper packages/YAMLs and older xscrape packages listed in the
+manifests to `<target>/scrapers-disabled/`, installs the merged yt-dlp
+extractors, then reloads the scraper index. Useful options:
 
 - `--scrapers pornhub,kvs` (or `none`) instead of the whole collection
 - `--no-ytdlp` to skip extractors; `--ytdlp-dir PATH` to choose their target

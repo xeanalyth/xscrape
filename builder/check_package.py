@@ -57,6 +57,7 @@ TARGET_KEYS = (
     "scene_url", "performer_url", "group_url", "gallery_url", "image_url",
     "ytdlp_url",
 )
+SUPERSEDES_KEYS = ("xscrape", "community")
 
 
 @dataclass
@@ -283,6 +284,33 @@ def _check_manifest(directory: Path, report: Report,
         if len(folded) != len(set(folded)):
             report.error(
                 "manifest metadata.trigger_words contains duplicate keywords")
+    supersedes = _manifest_yaml(text).get("supersedes")
+    if supersedes is not None:
+        if not isinstance(supersedes, dict):
+            report.error("manifest supersedes must be a mapping")
+        else:
+            for key, value in supersedes.items():
+                if key not in SUPERSEDES_KEYS:
+                    report.error(
+                        "manifest supersedes has unknown key {!r}; expected "
+                        "{}".format(key, " or ".join(SUPERSEDES_KEYS)))
+                    continue
+                if not isinstance(value, list) or not value:
+                    report.error(
+                        "manifest supersedes.{} must be a non-empty list"
+                        .format(key))
+                    continue
+                if not all(isinstance(name, str) and name.strip()
+                           for name in value):
+                    report.error(
+                        "manifest supersedes.{} entries must be non-empty "
+                        "strings".format(key))
+                    continue
+                folded = [name.strip().casefold() for name in value]
+                if len(folded) != len(set(folded)):
+                    report.error(
+                        "manifest supersedes.{} contains duplicates".format(
+                            key))
     return {"manifest_text": text, "metadata": metadata,
             "files": files, "name": raw_name.strip('"\'')}, files
 

@@ -23,11 +23,14 @@ metadata:
   - NastyClub
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
+version: "20261229.084802"
+date: "2026-12-29 08:48:02"
 content_hash: 5f504db130a09db9e58320a45ff24acd987ff7aa603a37d875287c375ad1ae7d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  community:
+    - NastyClub
 files:
 - nastyclub.yml
 - nastyclub_scraper.py
