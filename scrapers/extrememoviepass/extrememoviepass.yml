@@ -1,0 +1,260 @@
+name: "ExtremeMoviePass (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol. The network
+# shares one Next.js application across its brand tours and umbrella sites.
+# Both fragment actions are declared because Stash's scrapeSingleScene calls
+# sceneByQueryFragment while the scene Scrape button calls sceneByFragment.
+
+sceneByURL:
+  - action: script
+    url:
+      - allthoseboobs.com/videos
+      - allthosegirlfriends.com/videos
+      - allthosegirls.com/videos
+      - allthosemoms.com/videos
+      - amateur18.tv/videos
+      - asianhotbunnies.com/videos
+      - bangmyboobies.com/videos
+      - bigbreast.tv/videos
+      - bigmacky.com/videos
+      - bizarix.com/videos
+      - bosslesson.com/videos
+      - boundmybitch.com/videos
+      - brasilextreme.com/videos
+      - brazilianerotic.com/videos
+      - brazilpartyorgy.com/videos
+      - bukkakeorgy.com/videos
+      - candidcrush.com/videos
+      - castingbunnies.com/videos
+      - chubbyworlds.com/videos
+      - crazybeauties.com/videos
+      - crazyfetishpass.com/videos
+      - crazymonstercock.com/videos
+      - crazymouthmeat.com/videos
+      - crazyoldmoms.com/videos
+      - crazypeegirls.com/videos
+      - crazypregnant.com/videos
+      - crazyspandexgirls.com/videos
+      - cumrotic.com/videos
+      - czechsuperstars.com/videos
+      - deep-throat.tv/videos
+      - dildopenetrations.com/videos
+      - dirtyclinic.com/videos
+      - dporgasm.com/videos
+      - exgfsexxx.com/videos
+      - extremetranny.com/videos
+      - firstanalteens.com/videos
+      - fistingfiles.com/videos
+      - flexiangels.com/videos
+      - flexidolls.com/videos
+      - flexifetishgirls.com/videos
+      - flexigirls.com/videos
+      - fuckonstreet.com/videos
+      - fuckthosechicks.com/videos
+      - fuckthosemoms.com/videos
+      - glamourinfetish.com/videos
+      - goldwinpass.com/videos
+      - grandpalove.com/videos
+      - grannyguide.com/videos
+      - herfirstkisses.com/videos
+      - hotpartysex.com/videos
+      - hotrubberbabes.com/videos
+      - ilikefetish.com/videos
+      - ilikehandjobs.com/videos
+      - juicynudists.com/videos
+      - latinlesbea.com/videos
+      - latinwildparties.com/videos
+      - lederhosengangbang.com/videos
+      - lookiamhairy.com/videos
+      - maturepickup.com/videos
+      - milfpower.com/videos
+      - mountainfuckfest.com/videos
+      - mybangvan.com/videos
+      - naughtybi.com/videos
+      - nylonworlds.com/videos
+      - onlybreast.com/videos
+      - onlytaboo.com/videos
+      - pervertclips.com/videos
+      - povmovies.com/videos
+      - preggolovers.com/videos
+      - publiccrush.com/videos
+      - purekisses.com/videos
+      - purepee.com/videos
+      - purolatinas.com/videos
+      - realgangbangs.com/videos
+      - realitytaboo.com/videos
+      - realteendolls.com/videos
+      - rioanal.com/videos
+      - riobang.com/videos
+      - safarisex.com/videos
+      - sapphiclovers.com/videos
+      - schoolgirllust.com/videos
+      - sexflexvideo.com/videos
+      - sexycuckold.com/videos
+      - slipperymassage.com/videos
+      - smoke-city.com/videos
+      - spandexporn.com/videos
+      - sweetpartychicks.com/videos
+      - thiswife.com/videos
+      - virtualxporn.com/videos
+      - voyeurpapy.com/videos
+      - whoresinpublic.com/videos
+      - wildgangbangs.com/videos
+      - wildgroupsex.com/videos
+      - youngbondageteens.com/videos
+      - extrememoviepass.com/t7/scenes/
+      - extrememoviepass.com/videos
+      - realporn.xxx/videos
+      - vidzflix.com/videos
+    script:
+      - python3
+      - extrememoviepass_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - extrememoviepass_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - extrememoviepass_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - extrememoviepass_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - allthoseboobs.com/models
+      - allthosegirlfriends.com/models
+      - allthosegirls.com/models
+      - allthosemoms.com/models
+      - amateur18.tv/models
+      - asianhotbunnies.com/models
+      - bangmyboobies.com/models
+      - bigbreast.tv/models
+      - bigmacky.com/models
+      - bizarix.com/models
+      - bosslesson.com/models
+      - boundmybitch.com/models
+      - brasilextreme.com/models
+      - brazilianerotic.com/models
+      - brazilpartyorgy.com/models
+      - bukkakeorgy.com/models
+      - candidcrush.com/models
+      - castingbunnies.com/models
+      - chubbyworlds.com/models
+      - crazybeauties.com/models
+      - crazyfetishpass.com/models
+      - crazymonstercock.com/models
+      - crazymouthmeat.com/models
+      - crazyoldmoms.com/models
+      - crazypeegirls.com/models
+      - crazypregnant.com/models
+      - crazyspandexgirls.com/models
+      - cumrotic.com/models
+      - czechsuperstars.com/models
+      - deep-throat.tv/models
+      - dildopenetrations.com/models
+      - dirtyclinic.com/models
+      - dporgasm.com/models
+      - exgfsexxx.com/models
+      - extremetranny.com/models
+      - firstanalteens.com/models
+      - fistingfiles.com/models
+      - flexiangels.com/models
+      - flexidolls.com/models
+      - flexifetishgirls.com/models
+      - flexigirls.com/models
+      - fuckonstreet.com/models
+      - fuckthosechicks.com/models
+      - fuckthosemoms.com/models
+      - glamourinfetish.com/models
+      - goldwinpass.com/models
+      - grandpalove.com/models
+      - grannyguide.com/models
+      - herfirstkisses.com/models
+      - hotpartysex.com/models
+      - hotrubberbabes.com/models
+      - ilikefetish.com/models
+      - ilikehandjobs.com/models
+      - juicynudists.com/models
+      - latinlesbea.com/models
+      - latinwildparties.com/models
+      - lederhosengangbang.com/models
+      - lookiamhairy.com/models
+      - maturepickup.com/models
+      - milfpower.com/models
+      - mountainfuckfest.com/models
+      - mybangvan.com/models
+      - naughtybi.com/models
+      - nylonworlds.com/models
+      - onlybreast.com/models
+      - onlytaboo.com/models
+      - pervertclips.com/models
+      - povmovies.com/models
+      - preggolovers.com/models
+      - publiccrush.com/models
+      - purekisses.com/models
+      - purepee.com/models
+      - purolatinas.com/models
+      - realgangbangs.com/models
+      - realitytaboo.com/models
+      - realteendolls.com/models
+      - rioanal.com/models
+      - riobang.com/models
+      - safarisex.com/models
+      - sapphiclovers.com/models
+      - schoolgirllust.com/models
+      - sexflexvideo.com/models
+      - sexycuckold.com/models
+      - slipperymassage.com/models
+      - smoke-city.com/models
+      - spandexporn.com/models
+      - sweetpartychicks.com/models
+      - thiswife.com/models
+      - virtualxporn.com/models
+      - voyeurpapy.com/models
+      - whoresinpublic.com/models
+      - wildgangbangs.com/models
+      - wildgroupsex.com/models
+      - youngbondageteens.com/models
+      - extrememoviepass.com/models
+      - realporn.xxx/models
+      - vidzflix.com/models
+    script:
+      - python3
+      - extrememoviepass_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - extrememoviepass_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - extrememoviepass_scraper.py
+    - --stash
+    - performerByFragment
