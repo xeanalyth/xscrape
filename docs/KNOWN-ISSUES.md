@@ -13,26 +13,16 @@ Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SCRAPER-FEATURES.md](SCRAPER-FEATURES.md), not here.
 
-Last verified: 2026-12-13 15:29 (targeted recheck of all flagged packages;
-results in `logs/live-tests/known-issues-recheck-2026-12-13/2026-12-13T15-29-01`).
+Last verified: 2026-12-29 15:27 (targeted recheck of all flagged packages;
+results in `logs/live-tests/known-issues-recheck-2026-12-29/2026-12-29T15-27-32`).
 
-## 12milf — HTTP 429 under repeated runs
-
-`12milf` rate-limits repeated live-test runs with HTTP 429 on both the Stash and
-yt-dlp paths. A single daily run usually passes; back-to-back full runs can hit
-the limit on the search action, and the local downloader can hit it for the
-same scene.
-
-Rechecked 2026-12-12 01:56: both the Stash performer path and the yt-dlp
-extractor passed (16.4 s and 4.5 s), so the limit did not trigger on that run.
-The rate limit remains possible on back-to-back runs.
-
-Rechecked 2026-12-13 15:29 after a day of repeated targeted runs: the Stash
-scene search returned no result and the yt-dlp extractor got HTTP 429 on the
-same scene, so both flags are still accurate. A single daily run usually
-recovers the next day.
-
-Priority: low (site rate limit).
+Rechecked 2026-12-29 15:27: CrazyPorn (Stash+yt-dlp), HQPorner (Stash+yt-dlp),
+Love4Porn (Stash+yt-dlp), xRedWap (Stash+yt-dlp), GayHDPorno Stash, Indexxx
+Stash and PornoTubeguru (Stash+yt-dlp) reproduce their known failures.
+BoyFriendTV Stash passed in 77.9 s while yt-dlp still timed out at 120 s;
+StepRoleplay Stash passed while its HLS manifest still returned HTTP 404.
+12MILF and WorldPHQ passed both halves (12MILF also passed two immediate
+back-to-back retests), so both known flags were removed.
 
 ## xRedWap — egress returns HTTP 503
 
@@ -85,20 +75,6 @@ across recent full runs (2026-12-22 through 2026-12-28), sometimes surfacing as
 `Scene page has no title` when the block page returns 200-style HTML. This is a
 site/egress block rather than a parser regression; rotate the route or wait for
 the site edge to clear, then retest before removing the Stash known flag.
-
-Priority: medium (environment-dependent).
-
-## WorldPHQ — Cloudflare/IP block returns HTTP 403
-
-Both the Stash scraper and the yt-dlp extractor get HTTP 403 from the site's
-edge on the configured proxy and on direct egress. FlareSolverr reports
-`Cloudflare has blocked this request. Probably your IP is banned for this
-site`. The scene URL and title search both fail, while the site had passed
-intermittently on other days. This is an egress/IP block rather than a parser
-change; rotate the proxy/direct route before clearing the known flags.
-
-Rechecked 2026-12-22: the scene URL returned HTTP 403 on both proxy and direct
-routes, and a Byparr solve also returned the blocked page.
 
 Priority: medium (environment-dependent).
 

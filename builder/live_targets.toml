@@ -26,8 +26,6 @@ search_query = "College Slut's First Time Swinger Party - Facialized by Multiple
 
 [packages.12milf]
 scene_url = "https://www.12milf.com/my-wife-gets-a-taste-of-black-cock-in-our-car-onyx-reign/"
-known_issue_stash = "12milf rate-limits repeated live test runs with HTTP 429"
-known_issue_ytdlp = "12milf rate-limits repeated live test runs with HTTP 429"
 
 [packages.alohatube]
 # The redirect target (txxx.me) is blocked through the shared proxy but works
@@ -490,8 +488,6 @@ performer_url = "https://www.subbyhubby.com/tour/models/NadiaWhite.html"
 [packages.worldphq]
 scene_url = "https://www.worldphq.com/?video=jozwkgN4bvz&category=hardcore"
 search_query = "Skyla Novea In Hot Doggy-style"
-known_issue_stash = "Cloudflare/IP block: direct and proxy egress get HTTP 403 and the solver also gets the blocked page"
-known_issue_ytdlp = "Cloudflare/IP block: direct and proxy egress get HTTP 403; the extractor does not use the solver"
 
 [packages.justsextube]
 scene_url = "https://www.justsextube.com/?video=pYEQLRpJFzo&c=bisexual"
