@@ -143,7 +143,10 @@ def test_url_normalisation_rejects_wrong_shapes():
             "https://www.hotmovies.com/porn-star/search?q=Katy")
 
 
-def test_stash_result_stringifies_duration_and_height():
-    result = hotmovies._stash_result({"duration": 7380, "height": 163})
-    assert result["duration"] == "7380"
-    assert result["height"] == "163"
+def test_stash_result_normalises_scene_group_and_performer_fields():
+    scene = hotmovies._stash_result({"title": "Clip", "duration": 2336})
+    assert scene["duration"] == 2336
+    group = hotmovies._stash_result({"name": "Movie", "duration": 7380})
+    assert group["duration"] == "7380"
+    performer = hotmovies._stash_result({"name": "Performer", "height": 163})
+    assert performer["height"] == "163"

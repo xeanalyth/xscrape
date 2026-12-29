@@ -226,7 +226,7 @@ def test_stash_result_normalises_tags_urls_and_duration():
 
     assert result["urls"] == [VIDEO_URL]
     assert "url" not in result
-    assert result["duration"] == "3650"
+    assert result["duration"] == 3650
     assert result["tags"] == [{"name": "Real Couple"}]
     assert result["performers"][0]["urls"] == [PERFORMER_URL]
 
@@ -258,4 +258,4 @@ def test_cli_stdout_is_json(monkeypatch, capsys):
     assert xhamstertv.main(["--stash", "sceneByURL"]) == 0
     output = json.loads(capsys.readouterr().out)
     assert output["urls"] == [VIDEO_URL]
-    assert output["duration"] == "3650"
+    assert output["duration"] == 3650

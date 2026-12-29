@@ -772,7 +772,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-29T10:30:45.000Z",
     "notes": "Group and performer metadata for adultfilmindex.com (Stash JSON API).",
     "disabled": false
   },
@@ -3075,7 +3075,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-29T10:30:45.000Z",
     "notes": "Scene and performer metadata for the ExtremeMoviePass network of studio brands (public Next.js page data and search API).",
     "disabled": false
   },
@@ -4125,7 +4125,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-29T10:30:45.000Z",
     "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },

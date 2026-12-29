@@ -388,6 +388,6 @@ def test_stash_result_stringifies_fields():
             "circumcised": True,
         }],
     })
-    assert result["duration"] == "486"
+    assert result["duration"] == 486
     assert result["performers"][0]["height"] == "178"
     assert result["performers"][0]["circumcised"] == "Cut"

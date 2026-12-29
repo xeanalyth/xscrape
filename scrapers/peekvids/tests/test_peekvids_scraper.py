@@ -267,12 +267,12 @@ def test_stash_result_renames_urls():
     assert fragment["tags"] == [{"name": "Teen"}]
 
 
-def test_stash_result_maps_description_and_stringifies_duration():
+def test_stash_result_maps_description_and_keeps_scene_duration_integer():
     fragment = pv._stash_result({
         "description": "Scene details",
         "duration": 497,
     })
-    assert fragment == {"details": "Scene details", "duration": "497"}
+    assert fragment == {"details": "Scene details", "duration": 497}
 
 
 def test_proxy_env_priority(monkeypatch):

@@ -82,7 +82,7 @@ def test_scene_actions_on_brand_host(monkeypatch):
     assert scene["date"] == "2026-09-15"
     assert scene["details"] == "Atb Carmen-01"
     assert scene["code"] == "158"
-    assert scene["duration"] == "944"
+    assert scene["duration"] == 944
     assert scene["urls"] == [SCENE_BRAND_URL]
     assert scene["image"] == (
         "https://thumbs.vidzflix.yppcdn.com/6/a/3/d/c/"

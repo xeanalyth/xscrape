@@ -339,7 +339,7 @@ def test_stash_result_normalises_urls_tags_and_coerces_duration():
     })
     assert result["urls"] == [SCENE_URL]
     assert "url" not in result
-    assert result["duration"] == "480"
+    assert result["duration"] == 480
     assert result["studio"]["urls"] == ["https://pornlux.com/channel/x"]
     assert result["performers"][0]["urls"] == [
         "https://pornlux.com/pornstar/one"]

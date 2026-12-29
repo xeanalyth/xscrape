@@ -549,7 +549,8 @@ def _stash_result(value):
             if key == "tags" and isinstance(item, list):
                 result[key] = _normalise_tag_list(item)
                 continue
-            result[key] = _coerce_stash_field(key, _stash_result(item))
+            result[key] = _coerce_stash_field(
+                key, _stash_result(item), movie=True)
         return result
     if isinstance(value, list):
         return [_stash_result(item) for item in value]

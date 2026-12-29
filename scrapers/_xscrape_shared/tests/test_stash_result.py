@@ -10,11 +10,17 @@ coerce_stash_field = stash.coerce_stash_field
 
 
 
-def test_numeric_fields_become_strings():
-    assert coerce_stash_field("duration", 5105) == "5105"
+def test_scene_duration_stays_integer():
+    assert coerce_stash_field("duration", 5105) == 5105
+    assert coerce_stash_field("duration", "5105") == 5105
+    assert coerce_stash_field("duration", 5105.0) == 5105
+    assert coerce_stash_field("duration", "5105", movie=True) == "5105"
+    assert coerce_stash_field("duration", 5105, movie=True) == "5105"
+
+
+def test_performer_numeric_fields_become_strings():
     assert coerce_stash_field("height", 178) == "178"
     assert coerce_stash_field("weight", 53.0) == "53"
-    assert coerce_stash_field("duration", "5105") == "5105"
 
 
 def test_circumcised_bool_becomes_label():
@@ -26,6 +32,25 @@ def test_circumcised_bool_becomes_label():
 def test_other_fields_unchanged():
     assert coerce_stash_field("title", 42) == 42
     assert coerce_stash_field("duration", None) is None
+
+
+def test_normalise_stash_result_keeps_scene_duration_integer():
+    scene = stash.normalise_stash_result({
+        "title": "Example",
+        "duration": "5105",
+        "performers": [{"name": "One", "height": 178, "weight": 53.0}],
+    })
+    assert scene["duration"] == 5105
+    assert scene["performers"][0]["height"] == "178"
+    assert scene["performers"][0]["weight"] == "53"
+
+
+def test_normalise_stash_result_stringifies_movie_duration():
+    group = stash.normalise_stash_result({
+        "name": "Example Movie",
+        "duration": 7380,
+    })
+    assert group["duration"] == "7380"
 
 
 def test_field_aliases():

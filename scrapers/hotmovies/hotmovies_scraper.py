@@ -1517,6 +1517,7 @@ def _stash_result(value: Any) -> Any:
     """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
     if isinstance(value, dict):
         result = {}
+        movie = "name" in value and "title" not in value
         for key, item in value.items():
             if key == "url":
                 if "urls" not in value and item not in (None, "", [], {}):
@@ -1525,7 +1526,8 @@ def _stash_result(value: Any) -> Any:
             if key == "tags" and isinstance(item, list):
                 result[key] = _normalise_tag_list(item)
                 continue
-            result[key] = _coerce_stash_field(key, _stash_result(item))
+            result[key] = _coerce_stash_field(
+                key, _stash_result(item), movie=movie)
         return result
     if isinstance(value, list):
         return [_stash_result(item) for item in value]

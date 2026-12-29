@@ -453,7 +453,7 @@ def to_scraped_scene(raw_scene: Dict[str, Any], page_url: str, host: str,
     duration = (to_seconds(raw_scene.get("seconds_duration"))
                 or to_seconds(raw_scene.get("videos_duration")))
     if duration:
-        scene["duration"] = str(duration)
+        scene["duration"] = duration
 
     performers: List[Dict[str, Any]] = []
     models = raw_scene.get("models_thumbs") or raw_scene.get("models_slugs") or []

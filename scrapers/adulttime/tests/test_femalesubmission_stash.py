@@ -122,7 +122,7 @@ def test_missing_searches_return_empty_lists(monkeypatch):
 
 def test_stash_result_coerces_fields_and_renames_urls():
     out = at._stash_result(at.parse_scene(SCENE))
-    assert out["duration"] == "2585"
+    assert out["duration"] == 2585
     assert out["urls"] == [
         "https://www.femalesubmission.com/en/video/femalesubmission/"
         "Coming-Home/144430"]
