@@ -1,8 +1,8 @@
 name: "Adult Time (XS)"
 
 # Adult Time network sites share the Gamma/Algolia catalogue. 21sextury.com
-# keeps its own dedicated package, so its URLs are intentionally omitted here.
-# Keep adulttime_scraper.py next to this file.
+# and femalesubmission.com keep their own dedicated packages, so their URLs are
+# intentionally omitted here. Keep adulttime_scraper.py next to this file.
 
 sceneByURL:
   - action: script
@@ -38,7 +38,6 @@ sceneByURL:
       - famedigital.com/en/video/
       - familysexmassage.com/en/video
       - fantasymassage.com/en/video/
-      - femalesubmission.com/en/video/
       - femboyish.com/en/video/
       - footsiebabes.com/en/video/
       - forbvr.com/en/video/

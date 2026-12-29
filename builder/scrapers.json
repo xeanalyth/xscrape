@@ -436,7 +436,6 @@
       "famedigital.com/en/video/",
       "familysexmassage.com/en/video",
       "fantasymassage.com/en/video/",
-      "femalesubmission.com/en/video/",
       "femboyish.com/en/video/",
       "footsiebabes.com/en/video/",
       "forbiddenseductions.com/en/video/",
@@ -655,7 +654,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-29T06:55:30.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API).",
     "disabled": false
   },
@@ -3027,6 +3026,57 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel).",
+    "disabled": false
+  },
+  {
+    "name": "Female Submission",
+    "id": "femalesubmission",
+    "filename": "femalesubmission/femalesubmission.yml",
+    "sites": [
+      "femalesubmission.com/en/video/",
+      "femalesubmission.com/en/pornstar/"
+    ],
+    "scrapes": [
+      "Female Submission"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "FemaleSubmission",
+      "Female Submission"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T06:55:46.000Z",
+    "notes": "Scene and performer metadata for femalesubmission.com (Algolia freetour API and public trailer URLs).",
     "disabled": false
   },
   {

@@ -6,8 +6,9 @@ Stash metadata scraper for the **Adult Time** network
 freetour sites share the same Gamma/Algolia catalogue; this package uses that
 public search API and needs no browser.
 
-`21sextury.com` keeps its own dedicated `21sextury` package, so its URLs are
-handled there rather than duplicated here.
+`21sextury.com` and `femalesubmission.com` keep their own dedicated
+`21sextury` and `femalesubmission` packages, so their URLs are handled there
+rather than duplicated here.
 
 ## Files
 

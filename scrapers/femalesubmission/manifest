@@ -1,0 +1,23 @@
+id: femalesubmission
+name: "Female Submission (XS)"
+metadata:
+  description: Scene and performer metadata for femalesubmission.com (Algolia freetour API and public trailer URLs).
+  performer_urls:
+  - femalesubmission.com/en/pornstar/
+  scene_urls:
+  - femalesubmission.com/en/video/
+  scrapes:
+  - Female Submission
+  category: studio
+  trigger_words:
+  - FemaleSubmission
+  - Female Submission
+  preferred_phase: 2
+version: "20261229.065546"
+date: "2026-12-29 06:55:46"
+content_hash: 868468560871fdf82b35c35f8d87141525f09e0a3dcd591b75dc3cee9035ecd6
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- femalesubmission.yml
+- femalesubmission_scraper.py
