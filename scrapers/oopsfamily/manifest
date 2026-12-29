@@ -13,9 +13,9 @@ metadata:
   - OopsFamily
   - Oops Family
   preferred_phase: 2
-version: "20261229.060447"
-date: "2026-12-29 06:04:47"
-content_hash: 620c6913734b573cdd593d9f4451f60b32230be747f62db1d258420896a7ea31
+version: "20261229.060716"
+date: "2026-12-29 06:07:16"
+content_hash: 213dc4711b1ea3409a74e7f27e22582ad2ce11f6c3d364b0ec0c70368feed966
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

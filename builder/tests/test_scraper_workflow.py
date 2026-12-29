@@ -302,3 +302,27 @@ def test_scaffold_rejects_inconsistent_preferred_phase(tmp_path):
         "--preferred-phase", "3",
     ])
     assert result == 2
+
+
+def test_check_package_rejects_wrong_action_shapes(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Site",
+        "--host", "example.com",
+        "--metadata-only",
+        "--live-scene-url", "https://example.com/scene/1/example",
+    ]) == 0
+    package = repo / "scrapers" / "example"
+    yaml_path = package / "example.yml"
+    text = yaml_path.read_text(encoding="utf-8")
+    text = text.replace("sceneByName:\n  action: script\n  script:\n",
+                        "sceneByName:\n  - action: script\n    script:\n")
+    text = text.replace("  - action: script\n    url:\n      - example.com/",
+                        "  - action: script\n    script:\n      - python3\n      - x\n    unused_url:\n      - example.com/", 1)
+    yaml_path.write_text(text, encoding="utf-8")
+    report = check_package.check_package(package, repo_root=repo)
+    joined = "\n".join(report.errors)
+    assert "sceneByName must be a single mapping, not a sequence" in joined
+    assert "sceneByURL must declare a url filter" in joined

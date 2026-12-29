@@ -1,57 +1,61 @@
-name: "Little Caprice Dreams (XS)"
+name: Little Caprice Dreams (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - littlecaprice-dreams.com/project
+    script:
+      - python3
+      - littlecapricedreams_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - littlecapricedreams_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - littlecapricedreams_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - littlecapricedreams_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 performerByURL:
-- action: script
-  script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - performerByURL
+  - action: script
+    url:
+      - littlecaprice-dreams.com/model
+    script:
+      - python3
+      - littlecapricedreams_scraper.py
+      - --stash
+      - performerByURL
 
 performerByName:
-- action: script
+  action: script
   script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - performerByName
+    - python3
+    - littlecapricedreams_scraper.py
+    - --stash
+    - performerByName
 
 performerByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - littlecapricedreams_scraper.py
-  - --stash
-  - performerByFragment
+    - python3
+    - littlecapricedreams_scraper.py
+    - --stash
+    - performerByFragment

@@ -18,9 +18,9 @@ metadata:
   - ClubSweethearts
   - Club Sweethearts
   preferred_phase: 2
-version: "20261229.060447"
-date: "2026-12-29 06:04:47"
-content_hash: 908c7bf60945ce6221214bd71f9eede1f29d7161f289ce931e41a10a9873c56f
+version: "20261229.060716"
+date: "2026-12-29 06:07:16"
+content_hash: 6ea010617b0b8782dcee62d7502ddf7520497ce88a87be63322b4b7a60b6aee3
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

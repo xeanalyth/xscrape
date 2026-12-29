@@ -1,41 +1,51 @@
-name: "Corbin Fisher (XS)"
+name: Corbin Fisher (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - corbinfisher_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - bicollegefucks.com
+      - corbinfisher.com/sfw/trailers
+      - corbinfisher.com/tour/trailers
+      - hotcollegefucks.com
+    script:
+      - python3
+      - corbinfisher_scraper.py
+      - --stash
+      - sceneByURL
 
 performerByURL:
-- action: script
-  script:
-  - python3
-  - corbinfisher_scraper.py
-  - --stash
-  - performerByURL
+  - action: script
+    url:
+      - bicollegefucks.com/tour/models
+      - corbinfisher.com/sfw/models
+      - corbinfisher.com/tour/models
+      - hotcollegefucks.com/tour/models
+    script:
+      - python3
+      - corbinfisher_scraper.py
+      - --stash
+      - performerByURL
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - corbinfisher_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - corbinfisher_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - corbinfisher_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - corbinfisher_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 performerByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - corbinfisher_scraper.py
-  - --stash
-  - performerByFragment
+    - python3
+    - corbinfisher_scraper.py
+    - --stash
+    - performerByFragment

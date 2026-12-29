@@ -1,33 +1,84 @@
-name: "CzechAV (XS)"
+name: CzechAV (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - czechav_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - annalovesshemale.com/
+      - creativeporn.com/
+      - czechamateurs.com/
+      - czechbangbus.com/
+      - czechbitch.com/
+      - czechcabins.com/
+      - czechcasting.com/
+      - czechcouples.com/
+      - czechestrogenolit.com/
+      - czechexperiment.com/
+      - czechfantasy.com/
+      - czechfirstvideo.com/
+      - czechgangbang.com/
+      - czechgardenparty.com/
+      - czechgayamateurs.com/
+      - czechgaycasting.com/
+      - czechgaycouples.com/
+      - czechgayfantasy.com/
+      - czechgaymassage.com/
+      - czechgaysolarium.com/
+      - czechharem.com/
+      - czechhomeorgy.com/
+      - czechlesbians.com/
+      - czechmassage.com/
+      - czechmegaswingers.com/
+      - czechorgasm.com/
+      - czechparties.com/
+      - czechpawnshop.com/
+      - czechpool.com/
+      - czechsauna.com/
+      - czechsnooper.com/
+      - czechsolarium.com/
+      - czechspy.com/
+      - czechstreets.com/
+      - czechsupermodels.com/
+      - czechtaxi.com/
+      - czechwifeswap.com/
+      - gayhorrorporn.com/
+      - horrorporn.com/
+      - lifepornstories.com/
+      - monstercockgang.com/
+      - movieporn.com/
+      - perversefamily.com/
+      - powerfetish.com/
+      - r51.com/
+      - redneckjohn.com/
+      - unrealporn.com/
+      - unusualpeople.com/
+      - xvirtual.com/
+      - selfiefetish.com/video/
+    script:
+      - python3
+      - czechav_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - czechav_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - czechav_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - czechav_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - czechav_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - czechav_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - czechav_scraper.py
+    - --stash
+    - sceneByQueryFragment

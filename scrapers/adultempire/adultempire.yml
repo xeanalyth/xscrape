@@ -1,65 +1,76 @@
-name: "Adult Empire (XS)"
+name: Adult Empire (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - adultdvdempire.com
+      - adultdvdempire.com/clip
+      - adultempire.com
+      - adultempire.com/clip
+    script:
+      - python3
+      - adultempire_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - adultempire_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - adultempire_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - adultempire_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 groupByURL:
-- action: script
-  script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - groupByURL
+  - action: script
+    url:
+      - adultdvdempire.com
+      - adultempire.com
+    script:
+      - python3
+      - adultempire_scraper.py
+      - --stash
+      - groupByURL
 
 performerByURL:
-- action: script
-  script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - performerByURL
+  - action: script
+    url:
+      - adultdvdempire.com
+      - adultempire.com
+    script:
+      - python3
+      - adultempire_scraper.py
+      - --stash
+      - performerByURL
 
 performerByName:
-- action: script
+  action: script
   script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - performerByName
+    - python3
+    - adultempire_scraper.py
+    - --stash
+    - performerByName
 
 performerByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - adultempire_scraper.py
-  - --stash
-  - performerByFragment
+    - python3
+    - adultempire_scraper.py
+    - --stash
+    - performerByFragment

@@ -1,65 +1,71 @@
-name: "Oops Family (XS)"
+name: Oops Family (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - oopsfamily.com/video
+    script:
+      - python3
+      - oopsfamily_scraper.py
+      - --stash
+      - sceneByURL
 
 galleryByURL:
-- action: script
-  script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - galleryByURL
+  - action: script
+    url:
+      - oopsfamily.com/video
+    script:
+      - python3
+      - oopsfamily_scraper.py
+      - --stash
+      - galleryByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - oopsfamily_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - oopsfamily_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - oopsfamily_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 performerByURL:
-- action: script
-  script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - performerByURL
+  - action: script
+    url:
+      - oopsfamily.com/model
+    script:
+      - python3
+      - oopsfamily_scraper.py
+      - --stash
+      - performerByURL
 
 performerByName:
-- action: script
+  action: script
   script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - performerByName
+    - python3
+    - oopsfamily_scraper.py
+    - --stash
+    - performerByName
 
 performerByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - oopsfamily_scraper.py
-  - --stash
-  - performerByFragment
+    - python3
+    - oopsfamily_scraper.py
+    - --stash
+    - performerByFragment

@@ -1,33 +1,42 @@
-name: "Club Seventeen (XS)"
+name: Club Seventeen (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - clubseventeen_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - clubseventeen.com/video.php
+      - clubsweethearts.com/video.php
+      - clubsweethearts.com/video-page.php?slug=
+      - clubsweethearts.com/video-page.php
+    script:
+      - python3
+      - clubseventeen_scraper.py
+      - --stash
+      - sceneByURL
 
 galleryByURL:
-- action: script
-  script:
-  - python3
-  - clubseventeen_scraper.py
-  - --stash
-  - galleryByURL
+  - action: script
+    url:
+      - clubseventeen.com/photo.php
+      - clubsweethearts.com/photo.php
+      - clubsweethearts.com/photo-page.php?slug=
+    script:
+      - python3
+      - clubseventeen_scraper.py
+      - --stash
+      - galleryByURL
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - clubseventeen_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - clubseventeen_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - clubseventeen_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - clubseventeen_scraper.py
+    - --stash
+    - sceneByQueryFragment

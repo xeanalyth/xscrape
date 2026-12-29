@@ -1,33 +1,36 @@
-name: "MyDirtyHobby (XS)"
+name: MyDirtyHobby (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - mydirtyhobby_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - mydirtyhobby.com/profil/
+      - mydirtyhobby.de/profil/
+    script:
+      - python3
+      - mydirtyhobby_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - mydirtyhobby_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - mydirtyhobby_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - mydirtyhobby_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - mydirtyhobby_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - mydirtyhobby_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - mydirtyhobby_scraper.py
+    - --stash
+    - sceneByQueryFragment

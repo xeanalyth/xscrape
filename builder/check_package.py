@@ -42,6 +42,15 @@ OPERATIONS = {
     "sceneByFragment", "sceneByQueryFragment", "galleryByURL",
     "galleryByFragment", "imageByURL", "imageByFragment",
 }
+URL_ACTIONS = {
+    "sceneByURL", "performerByURL", "groupByURL", "galleryByURL",
+    "imageByURL", "movieByURL",
+}
+SINGLE_DEFINITION_ACTIONS = {
+    "sceneByName", "sceneByFragment", "sceneByQueryFragment",
+    "performerByName", "performerByFragment", "galleryByFragment",
+    "imageByFragment",
+}
 TARGET_KEYS = (
     "scene_url", "performer_url", "group_url", "gallery_url", "image_url",
     "ytdlp_url",
@@ -307,6 +316,19 @@ def _check_yaml(directory: Path, package_id: str, manifest_name: str,
                     "{}: unknown top-level action {!r}".format(
                         yml.name, top_key))
                 continue
+            if top_key in SINGLE_DEFINITION_ACTIONS \
+                    and not isinstance(value, dict):
+                report.error(
+                    "{}: {} must be a single mapping, not a sequence".format(
+                        yml.name, top_key))
+                continue
+            if top_key in URL_ACTIONS:
+                entries = value if isinstance(value, list) else [value]
+                if not all(isinstance(entry, dict) and entry.get("url")
+                           for entry in entries):
+                    report.error(
+                        "{}: {} must declare a url filter".format(
+                            yml.name, top_key))
             blocks = list(_script_blocks(value, top_key))
             if not blocks:
                 report.error(

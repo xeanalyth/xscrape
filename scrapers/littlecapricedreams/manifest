@@ -23,9 +23,9 @@ metadata:
   - Wecumtoyou
   - Xpervo
   preferred_phase: 2
-version: "20261229.060447"
-date: "2026-12-29 06:04:47"
-content_hash: dd227949e1770b7b55379aae1ce525ca4cd53e55cf4d4b65b22420d4f1192c34
+version: "20261229.060716"
+date: "2026-12-29 06:07:16"
+content_hash: 9114b2ff7a4ba21517dc28df928dcbaafc11e5423d8004c612c760d98765f9fd
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

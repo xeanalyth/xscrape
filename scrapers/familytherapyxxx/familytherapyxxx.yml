@@ -1,33 +1,38 @@
-name: "Family Therapy XXX (XS)"
+name: Family Therapy XXX (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - familytherapyxxx_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - analtherapyxxx.com
+      - familytherapyxxx.com
+      - momcomesfirst.com
+      - perfectgirlfriend.com
+    script:
+      - python3
+      - familytherapyxxx_scraper.py
+      - --stash
+      - sceneByURL
 
 sceneByName:
-- action: script
+  action: script
   script:
-  - python3
-  - familytherapyxxx_scraper.py
-  - --stash
-  - sceneByName
+    - python3
+    - familytherapyxxx_scraper.py
+    - --stash
+    - sceneByName
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - familytherapyxxx_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - familytherapyxxx_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - familytherapyxxx_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - familytherapyxxx_scraper.py
+    - --stash
+    - sceneByQueryFragment

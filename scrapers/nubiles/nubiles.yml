@@ -1,49 +1,192 @@
-name: "Nubiles (XS)"
+name: Nubiles (XS)
 
 sceneByURL:
-- action: script
-  script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - sceneByURL
+  - action: script
+    url:
+      - anilos.com/video/watch/
+      - badteenspunished.com/video/watch/
+      - bountyhunterporn.com/video/watch/
+      - brattymilf.com/video/watch/
+      - brattysis.com/video/watch/
+      - caughtmycoach.com/video/watch/
+      - cheatingmommy.com/video/watch/
+      - cheatingsis.com/video/watch/
+      - cumswappingsis.com/video/watch/
+      - daddyslilangel.com/video/watch/
+      - datingmystepson.com/video/watch/
+      - deeplush.com/video/watch/
+      - detentiongirls.com/video/watch/
+      - driverxxx.com/video/watch/
+      - familyswap.xxx/video/watch/
+      - girlsonlyporn.com/video/watch/
+      - glowingdesire.com/video/stream/
+      - hotcrazymess.com/video/watch/
+      - imnotyourmommy.com/video/watch/
+      - lilsis.com/video/watch/
+      - momlover.com/video/watch/
+      - momsboytoy.com/video/watch/
+      - momsfamilysecrets.com/video/watch/
+      - momsteachsex.com/video/watch/
+      - momstight.com/video/watch/
+      - momswapped.com/video/watch/
+      - momwantscreampie.com/video/watch/
+      - momwantstobreed.com/video/watch/
+      - myfamilypies.com/video/watch/
+      - nfbusty.com/video/watch/
+      - nubilefilms.com/video/watch/
+      - nubiles-casting.com/video/watch/
+      - nubiles-porn.com/video/watch/
+      - nubiles.net/video/watch/
+      - nubileset.com/video/watch/
+      - nubilesporn.com/video/watch/
+      - nubilesunscripted.com/video/watch/
+      - petiteballerinasfucked.com/video/watch/
+      - petitehdporn.com/video/watch/
+      - princesscum.com/video/watch/
+      - realitysis.com/video/watch/
+      - shesbreedingmaterial.com/video/watch/
+      - shesinmybed.com/video/watch/
+      - smashed.xxx/video/watch/
+      - stepsiblingscaught.com/video/watch/
+      - teacherfucksteens.com/video/watch/
+      - thatsitcomshow.com/video/watch/
+      - thepovgod.com/video/watch/
+      - youngermommy.com/video/watch
+    script:
+      - python3
+      - nubiles_scraper.py
+      - --stash
+      - sceneByURL
 
 galleryByURL:
-- action: script
-  script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - galleryByURL
+  - action: script
+    url:
+      - anilos.com/photo/gallery/
+      - badteenspunished.com/photo/gallery/
+      - bountyhunterporn.com/photo/gallery/
+      - brattymilf.com/photo/gallery/
+      - brattysis.com/photo/gallery/
+      - cheatingmommy.com/photo/gallery/
+      - daddyslilangel.com/photo/gallery/
+      - deeplush.com/photo/gallery/
+      - detentiongirls.com/photo/gallery/
+      - driverxxx.com/photo/gallery/
+      - familyswap.xxx/photo/gallery/
+      - girlsonlyporn.com/photo/gallery/
+      - glowingdesire.com/photo/gallery/
+      - imnotyourmommy.com/photo/gallery/
+      - momlover.com/photo/gallery/
+      - momsboytoy.com/photo/gallery/
+      - momsfamilysecrets.com/photo/gallery/
+      - momsteachsex.com/photo/gallery/
+      - momstight.com/photo/gallery/
+      - momswapped.com/photo/gallery/
+      - momwantscreampie.com/photo/gallery/
+      - momwantstobreed.com/photo/gallery/
+      - myfamilypies.com/photo/gallery/
+      - nfbusty.com/photo/gallery/
+      - nubilefilms.com/photo/gallery/
+      - nubiles-casting.com/photo/gallery/
+      - nubiles-porn.com/photo/gallery/
+      - nubiles.net/photo/gallery/
+      - nubileset.com/photo/gallery/
+      - nubilesporn.com/photo/gallery/
+      - nubilesunscripted.com/photo/gallery/
+      - petiteballerinasfucked.com/photo/gallery/
+      - petitehdporn.com/photo/gallery/
+      - princesscum.com/photo/gallery/
+      - realitysis.com/photo/gallery/
+      - shesbreedingmaterial.com/photo/gallery/
+      - shesinmybed.com/photo/gallery/
+      - smashed.xxx/photo/gallery/
+      - stepsiblingscaught.com/photo/gallery/
+      - teacherfucksteens.com/photo/gallery/
+      - thatsitcomshow.com/photo/gallery/
+      - youngermommy.com/photo/gallery/
+    script:
+      - python3
+      - nubiles_scraper.py
+      - --stash
+      - galleryByURL
 
 performerByURL:
-- action: script
-  script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - performerByURL
+  - action: script
+    url:
+      - anilos.com/model/profile/
+      - badteenspunished.com/model/profile/
+      - bountyhunterporn.com/model/profile/
+      - brattymilf.com/model/profile/
+      - brattysis.com/model/profile/
+      - caughtmycoach.com/model/profile/
+      - cheatingmommy.com/model/profile/
+      - cheatingsis.com/model/profile/
+      - cumswappingsis.com/model/profile/
+      - daddyslilangel.com/model/profile/
+      - datingmystepson.com/model/profile/
+      - deeplush.com/model/profile/
+      - detentiongirls.com/model/profile/
+      - driverxxx.com/model/profile/
+      - familyswap.xxx/model/profile/
+      - girlsonlyporn.com/model/profile/
+      - glowingdesire.com/model/profile/
+      - hotcrazymess.com/model/profile/
+      - imnotyourmommy.com/model/profile/
+      - lilsis.com/model/profile/
+      - momlover.com/model/profile/
+      - momsboytoy.com/model/profile/
+      - momsfamilysecrets.com/model/profile/
+      - momsteachsex.com/model/profile/
+      - momstight.com/model/profile/
+      - momswapped.com/model/profile/
+      - momwantscreampie.com/model/profile/
+      - momwantstobreed.com/model/profile/
+      - myfamilypies.com/model/profile/
+      - nfbusty.com/model/profile/
+      - nubilefilms.com/model/profile/
+      - nubiles-casting.com/model/profile/
+      - nubiles-porn.com/model/profile/
+      - nubiles.net/model/profile/
+      - nubileset.com/model/profile/
+      - nubilesporn.com/model/profile/
+      - nubilesunscripted.com/model/profile/
+      - petiteballerinasfucked.com/model/profile/
+      - petitehdporn.com/model/profile/
+      - princesscum.com/model/profile/
+      - realitysis.com/model/profile/
+      - shesbreedingmaterial.com/model/profile/
+      - shesinmybed.com/model/profile/
+      - smashed.xxx/model/profile/
+      - stepsiblingscaught.com/model/profile/
+      - teacherfucksteens.com/model/profile/
+      - thatsitcomshow.com/model/profile/
+      - thepovgod.com/model/profile/
+      - youngermommy.com/model/profile/
+    script:
+      - python3
+      - nubiles_scraper.py
+      - --stash
+      - performerByURL
 
 sceneByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - sceneByFragment
+    - python3
+    - nubiles_scraper.py
+    - --stash
+    - sceneByFragment
 
 sceneByQueryFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - sceneByQueryFragment
+    - python3
+    - nubiles_scraper.py
+    - --stash
+    - sceneByQueryFragment
 
 performerByFragment:
-- action: script
+  action: script
   script:
-  - python3
-  - nubiles_scraper.py
-  - --stash
-  - performerByFragment
+    - python3
+    - nubiles_scraper.py
+    - --stash
+    - performerByFragment
