@@ -1,0 +1,33 @@
+name: "Club Seventeen (XS)"
+
+sceneByURL:
+- action: script
+  script:
+  - python3
+  - clubseventeen_scraper.py
+  - --stash
+  - sceneByURL
+
+galleryByURL:
+- action: script
+  script:
+  - python3
+  - clubseventeen_scraper.py
+  - --stash
+  - galleryByURL
+
+sceneByFragment:
+- action: script
+  script:
+  - python3
+  - clubseventeen_scraper.py
+  - --stash
+  - sceneByFragment
+
+sceneByQueryFragment:
+- action: script
+  script:
+  - python3
+  - clubseventeen_scraper.py
+  - --stash
+  - sceneByQueryFragment

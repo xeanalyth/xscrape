@@ -1,0 +1,33 @@
+name: "Assylum (XS)"
+
+sceneByURL:
+- action: script
+  script:
+  - python3
+  - assylum_scraper.py
+  - --stash
+  - sceneByURL
+
+sceneByName:
+- action: script
+  script:
+  - python3
+  - assylum_scraper.py
+  - --stash
+  - sceneByName
+
+sceneByFragment:
+- action: script
+  script:
+  - python3
+  - assylum_scraper.py
+  - --stash
+  - sceneByFragment
+
+sceneByQueryFragment:
+- action: script
+  script:
+  - python3
+  - assylum_scraper.py
+  - --stash
+  - sceneByQueryFragment

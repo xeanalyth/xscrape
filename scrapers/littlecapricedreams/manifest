@@ -1,0 +1,33 @@
+id: littlecapricedreams
+name: "Little Caprice Dreams (XS)"
+metadata:
+  description: Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only studio package; full videos require a membership.
+  scene_urls:
+  - littlecaprice-dreams.com/project
+  performer_urls:
+  - littlecaprice-dreams.com/model
+  category: studio
+  trigger_words:
+  - LittleCapriceDreams
+  - Little Caprice Dreams
+  - LittleCaprice
+  - Little Caprice
+  - POVdreams
+  - POV Dreams
+  - NASSTYx
+  - Buttmuse
+  - Caprice Divas
+  - Pornlifestyle
+  - STREETFUCK
+  - SuperprivateX
+  - Wecumtoyou
+  - Xpervo
+  preferred_phase: 2
+version: "20261229.055424"
+date: "2026-12-29 05:54:24"
+content_hash: a1607633682c72dbf09b35e685c2262bb3a32a46c92e914546a3d9decc120aa3
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- littlecapricedreams.yml
+- littlecapricedreams_scraper.py

@@ -1,0 +1,57 @@
+name: "Little Caprice Dreams (XS)"
+
+sceneByURL:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - sceneByURL
+
+sceneByName:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - sceneByName
+
+sceneByFragment:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - sceneByFragment
+
+sceneByQueryFragment:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - sceneByQueryFragment
+
+performerByURL:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - performerByURL
+
+performerByName:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - performerByName
+
+performerByFragment:
+- action: script
+  script:
+  - python3
+  - littlecapricedreams_scraper.py
+  - --stash
+  - performerByFragment

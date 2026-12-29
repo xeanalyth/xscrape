@@ -766,3 +766,74 @@ scene_url = "https://max.porn/videos/621030/glamorous-monika-may-hot-milf-movie-
 performer_url = "https://max.porn/models/monika-may/"
 performer_name = "Monika May"
 search_query = "Intense Orgasm film with gorgeous Monika May from MetArt X"
+
+[packages.familytherapyxxx]
+scene_url = "https://familytherapyxxx.com/pick-me/"
+search_query = "Pick Me"
+skip_ytdlp = true
+
+[packages.littlecapricedreams]
+scene_url = "https://www.littlecaprice-dreams.com/project/povdreams-france-fantasy-jade-jadore/"
+performer_url = "https://www.littlecaprice-dreams.com/model/jade-jadoree/"
+performer_name = "Jade Jadoree"
+search_query = "POVdreams France Fantasy Jade Jadore"
+skip_ytdlp = true
+
+[packages.subspaceland]
+scene_url = "https://www.subspaceland.com/video/maya-luz/in-the-dark"
+search_query = "In The Dark"
+skip_ytdlp = true
+
+[packages.oopsfamily]
+scene_url = "https://oopsfamily.com/video/stepmoms-anal-holiday-ofi3"
+performer_url = "https://oopsfamily.com/model/jewelz-blu"
+performer_name = "Jewelz Blu"
+search_query = "Stepmom’s Anal Holiday"
+skip_ytdlp = true
+
+[packages.mydirtyhobby]
+scene_url = "https://www.mydirtyhobby.com/profil/128395501-Alice-black/videos/13543381-kneading-breasts"
+search_query = "kneading breasts"
+skip_ytdlp = true
+
+[packages.corbinfisher]
+scene_url = "https://www.corbinfisher.com/sfw/trailers/Seasons-Breedings.html"
+performer_url = "https://www.corbinfisher.com/sfw/models/beau.html"
+performer_name = "Beau"
+skip_ytdlp = true
+
+[packages.czechav]
+scene_url = "https://czechcasting.com/video/czech-casting-radka-2742/"
+search_query = "Radka"
+skip_ytdlp = true
+
+[packages.clubseventeen]
+scene_url = "https://clubsweethearts.com/video-page.php?slug=find_me_at_the_pool_with_amelia_ost"
+skip_ytdlp = true
+known_issue_stash = "public scene pages redirect to the member landing /verify/"
+
+[packages.nubiles]
+scene_url = "https://nubiles-porn.com/video/watch/249784/july-2026-flavor-of-the-month-della-cate-s6e12"
+skip_ytdlp = true
+known_issue_stash = "public scene pages return a Cloudflare Turnstile challenge without NUBILES_COOKIES"
+
+[packages.abbywinters]
+scene_url = "https://www.abbywinters.com/video_masturbation/eye_contact/sandra_s_2"
+skip_ytdlp = true
+
+[packages.assylum]
+scene_url = "https://www.assylum.com/session/Lily-Thot/Fleshmap/hard-anal-BDSM-with-spanking-facefucking-and-rimjobs-at-the-Assylum/781"
+search_query = "Fleshmap"
+skip_ytdlp = true
+
+[packages.exploitedteens]
+scene_url = "https://www.exploitedteens.com/latest/tabce987a3e.html"
+skip_ytdlp = true
+
+[packages.adultempire]
+scene_url = "https://www.adultempire.com/5154400/busty-arab-client-test-the-house-by-fucking-her-real-estate-agent-porn-videos.html"
+group_url = "https://www.adultempire.com/5154400/busty-arab-client-test-the-house-by-fucking-her-real-estate-agent-porn-videos.html"
+performer_url = "https://www.adultempire.com/318493/angela-white-pornstars.html"
+performer_name = "Angela White"
+search_query = "test"
+skip_ytdlp = true

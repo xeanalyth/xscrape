@@ -1,0 +1,127 @@
+id: czechav
+name: "CzechAV (XS)"
+metadata:
+  description: Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only studio package; public pages expose previews/trailers.
+  scene_urls:
+  - annalovesshemale.com/
+  - creativeporn.com/
+  - czechamateurs.com/
+  - czechbangbus.com/
+  - czechbitch.com/
+  - czechcabins.com/
+  - czechcasting.com/
+  - czechcouples.com/
+  - czechestrogenolit.com/
+  - czechexperiment.com/
+  - czechfantasy.com/
+  - czechfirstvideo.com/
+  - czechgangbang.com/
+  - czechgardenparty.com/
+  - czechgayamateurs.com/
+  - czechgaycasting.com/
+  - czechgaycouples.com/
+  - czechgayfantasy.com/
+  - czechgaymassage.com/
+  - czechgaysolarium.com/
+  - czechharem.com/
+  - czechhomeorgy.com/
+  - czechlesbians.com/
+  - czechmassage.com/
+  - czechmegaswingers.com/
+  - czechorgasm.com/
+  - czechparties.com/
+  - czechpawnshop.com/
+  - czechpool.com/
+  - czechsauna.com/
+  - czechsnooper.com/
+  - czechsolarium.com/
+  - czechspy.com/
+  - czechstreets.com/
+  - czechsupermodels.com/
+  - czechtaxi.com/
+  - czechwifeswap.com/
+  - gayhorrorporn.com/
+  - horrorporn.com/
+  - lifepornstories.com/
+  - monstercockgang.com/
+  - movieporn.com/
+  - perversefamily.com/
+  - powerfetish.com/
+  - r51.com/
+  - redneckjohn.com/
+  - unrealporn.com/
+  - unusualpeople.com/
+  - xvirtual.com/
+  - selfiefetish.com/video/
+  scrapes:
+  - Anna Loves Shemale
+  - Creative Porn
+  - Czech Amateurs
+  - Czech Bang Bus
+  - Czech Bitch
+  - Czech Cabins
+  - Czech Casting
+  - Czech Couples
+  - Czech Estrogenolit
+  - Czech Experiment
+  - Czech Fantasy
+  - Czech First Video
+  - Czech Gang Bang
+  - Czech Garden Party
+  - Czech Gay Amateurs
+  - Czech Gay Casting
+  - Czech Gay Couples
+  - Czech Gay Fantasy
+  - Czech Gay Massage
+  - Czech Gay Solarium
+  - Czech Harem
+  - Czech Home Orgy
+  - Czech Lesbians
+  - Czech Massage
+  - Czech Mega Swingers
+  - Czech Orgasm
+  - Czech Parties
+  - Czech Pawn Shop
+  - Czech Pool
+  - Czech Sauna
+  - Czech Snooper
+  - Czech Solarium
+  - Czech Spy
+  - Czech Streets
+  - Czech Supermodels
+  - Czech Taxi
+  - Czech Wife Swap
+  - Gay Horror Porn
+  - Horror Porn
+  - Life Porn Stories
+  - Monster Cock Gang
+  - Movie Porn
+  - Perverse Family
+  - R51.com
+  - Redneck John
+  - Unreal Porn
+  - Unusual People
+  - X Virtual
+  category: studio
+  trigger_words:
+  - CzechAV
+  - Czech AV
+  - CzechCasting
+  - Czech Casting
+  - CzechAmateurs
+  - Czech Amateurs
+  - CzechStreets
+  - Czech Streets
+  - CzechMassage
+  - Czech Massage
+  - PerverseFamily
+  - Perverse Family
+  preferred_phase: 2
+version: "20261229.055424"
+date: "2026-12-29 05:54:24"
+content_hash: 6283e3272a68ef39f0e08d789255be65a0b16b4455b18cfc9be3cba926c65b4b
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- czechav.yml
+- czechav_scraper.py

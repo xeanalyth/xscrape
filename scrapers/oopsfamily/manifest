@@ -1,0 +1,23 @@
+id: oopsfamily
+name: "Oops Family (XS)"
+metadata:
+  description: Scene, gallery and performer metadata for oopsfamily.com stepfamily scenes. Metadata-only studio package; the free site exposes previews/trailers.
+  scene_urls:
+  - oopsfamily.com/video
+  performer_urls:
+  - oopsfamily.com/model
+  gallery_urls:
+  - oopsfamily.com/video
+  category: studio
+  trigger_words:
+  - OopsFamily
+  - Oops Family
+  preferred_phase: 2
+version: "20261229.055424"
+date: "2026-12-29 05:54:24"
+content_hash: b93de5b46ebf3ba67d50915ff7a9c4376e9c973a4231f57dd9e9b8d761eae01d
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- oopsfamily.yml
+- oopsfamily_scraper.py

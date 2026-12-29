@@ -1,0 +1,25 @@
+name: "Abby Winters (XS)"
+
+sceneByURL:
+- action: script
+  script:
+  - python3
+  - abbywinters_scraper.py
+  - --stash
+  - sceneByURL
+
+sceneByFragment:
+- action: script
+  script:
+  - python3
+  - abbywinters_scraper.py
+  - --stash
+  - sceneByFragment
+
+sceneByQueryFragment:
+- action: script
+  script:
+  - python3
+  - abbywinters_scraper.py
+  - --stash
+  - sceneByQueryFragment

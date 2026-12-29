@@ -1,0 +1,28 @@
+id: clubseventeen
+name: "Club Seventeen (XS)"
+metadata:
+  description: Scene and gallery metadata for clubseventeen.com and clubsweethearts.com. Metadata-only studio package; full videos and photosets require a membership; public scene URLs redirect to the /verify/ landing until a member session is supplied through CLUBSEVENTEEN_COOKIES.
+  scene_urls:
+  - clubseventeen.com/video.php
+  - clubsweethearts.com/video.php
+  - clubsweethearts.com/video-page.php?slug=
+  - clubsweethearts.com/video-page.php
+  gallery_urls:
+  - clubseventeen.com/photo.php
+  - clubsweethearts.com/photo.php
+  - clubsweethearts.com/photo-page.php?slug=
+  category: studio
+  trigger_words:
+  - ClubSeventeen
+  - Club Seventeen
+  - ClubSweethearts
+  - Club Sweethearts
+  preferred_phase: 2
+version: "20261229.055424"
+date: "2026-12-29 05:54:24"
+content_hash: 4037004432bce3ef4bb3f3517fa729733f031fab51bdce1c0b5ee1ed4f07e5eb
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- clubseventeen.yml
+- clubseventeen_scraper.py
