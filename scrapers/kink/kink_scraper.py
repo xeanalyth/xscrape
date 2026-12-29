@@ -44,6 +44,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
+from xscrape_common.triggers import run_trigger_words_cli
 
 BASE = "https://www.kink.com"
 USER_AGENT = (
@@ -64,6 +65,13 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
+TRIGGER_WORDS = (
+    "Kink",
+    "KinkMen",
+    "Kink Men",
+    "KinkTrans",
+    "Kink Trans",
+)
 SHOOT_PATH_RE = re.compile(r"/shoot/(\d{1,6})(?:[/?#]|$)", re.I)
 EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -513,17 +521,124 @@ def _attr(tag: str, name: str) -> Optional[str]:
     return html.unescape(match.group(2)).strip() if match else None
 
 
+def _json_ld_objects(data: Any) -> Iterable[Dict[str, Any]]:
+    stack = list(data) if isinstance(data, list) else [data]
+    while stack:
+        item = stack.pop()
+        if not isinstance(item, dict):
+            continue
+        yield item
+        graph = item.get("@graph")
+        if isinstance(graph, list):
+            stack.extend(graph)
+
+
 def _json_ld_video(markup: str) -> Dict[str, Any]:
     for match in LD_VIDEO_RE.finditer(markup):
         try:
             data = json.loads(match.group(1))
         except (TypeError, ValueError):
             continue
-        items = data if isinstance(data, list) else [data]
-        for item in items:
-            if isinstance(item, dict) and item.get("@type") == "VideoObject":
+        for item in _json_ld_objects(data):
+            if str(item.get("@type") or "").casefold() == "videoobject":
                 return item
     return {}
+
+
+def _json_after_marker(markup: str, marker: str) -> Any:
+    """Return the JSON object following *marker* in an inline script."""
+    index = markup.find(marker)
+    while index != -1:
+        start = markup.find("{", index + len(marker))
+        if start == -1:
+            return None
+        depth = 0
+        in_string = False
+        escaped = False
+        for position in range(start, len(markup)):
+            char = markup[position]
+            if in_string:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    in_string = False
+                continue
+            if char == '"':
+                in_string = True
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(markup[start:position + 1])
+                    except (TypeError, ValueError):
+                        break
+        index = markup.find(marker, index + 1)
+    return None
+
+
+def _tracking_properties(markup: str) -> Dict[str, Any]:
+    """Extract the shoot event payload from Kink's tracking bootstrap."""
+    for marker in ("window.KinkyTracking,", "window.KinkyTracking:"):
+        data = _json_after_marker(markup, marker)
+        if not isinstance(data, dict):
+            continue
+        stack: List[Any] = [data]
+        while stack:
+            item = stack.pop()
+            if isinstance(item, list):
+                stack.extend(item)
+                continue
+            if not isinstance(item, dict):
+                continue
+            if item.get("objectId") and item.get("objectName") and any(
+                    key in item for key in (
+                        "tagIds", "modelNames", "publishedDate", "channelName")):
+                return item
+            for value in item.values():
+                if isinstance(value, (dict, list)):
+                    stack.append(value)
+    return {}
+
+
+def _meta_description_title(markup: str) -> Optional[str]:
+    for tag in re.findall(r"<meta\b[^>]*>", markup, re.I):
+        if (_attr(tag, "name") or "").casefold() != "description":
+            continue
+        content = html.unescape(_attr(tag, "content") or "")
+        match = re.search(
+            r".*\bwatch\s+(.+?)\s+online\b", content, re.I | re.S)
+        if match:
+            return _clean_text(match.group(1))
+    return None
+
+
+def _rsc_title(markup: str) -> Optional[str]:
+    match = re.search(
+        r'\\"objectName\\",\\"((?:[^"\\]|\\.)*)\\"', markup)
+    if not match:
+        return None
+    try:
+        return json.loads(f'"{match.group(1)}"')
+    except (TypeError, ValueError):
+        return match.group(1)
+
+
+def _dom_description(doc) -> Optional[str]:
+    for span in doc.xpath(
+            '//span[starts-with(normalize-space(.), "Description:")]'):
+        parent = span.getparent()
+        if parent is None:
+            continue
+        text = " ".join("".join(parent.itertext()).split())
+        text = re.sub(r"^.*?Description:\s*", "", text, flags=re.I)
+        text = re.split(r"Categories", text, maxsplit=1)[0].strip()
+        if text:
+            return text
+    return None
 
 
 def _parse_duration(value: Any) -> Optional[int]:
@@ -569,67 +684,168 @@ def parse_scene(markup: str, url: Optional[str] = None) -> Dict[str, Any]:
     if not markup or "<html" not in markup.casefold():
         raise ScraperError("Kink scene page is empty or not HTML")
 
+    from lxml import html as lxml_html
+
+    try:
+        doc = lxml_html.fromstring(markup)
+    except Exception:
+        doc = None
+
     ld = _json_ld_video(markup)
+    tracking = _tracking_properties(markup)
     title = _clean_text(ld.get("name"))
     if not title:
         title = _clean_text(_match(
             r'<div[^>]+id=["\']shootPage["\'].*?<h1[^>]*>(.*?)</h1>',
             markup))
     if not title:
+        title = _meta_description_title(markup)
+    if not title:
+        title = _clean_text(_rsc_title(markup))
+    if not title:
+        title = _clean_text(tracking.get("objectName"))
+    if not title and doc is not None:
+        headings = doc.xpath("//h1")
+        if headings:
+            title = _clean_text("".join(headings[0].itertext()))
+    if not title:
         raise ScraperError("Kink scene has no title")
 
     code = _match(r'data-shootid=["\'](\d+)["\']', markup)
     canonical = _match(
         r'(<link[^>]+rel=["\']canonical["\'][^>]*>)', markup)
-    page_url = _attr(canonical, "href") if canonical else url
+    canonical_url = _attr(canonical, "href") if canonical else None
+    if not code:
+        for candidate in (canonical_url, url):
+            match = SHOOT_PATH_RE.search(str(candidate or ""))
+            if match:
+                code = match.group(1)
+                break
+    if not code and tracking.get("objectId"):
+        code = str(tracking.get("objectId"))
+    page_url = canonical_url or url
     if not page_url and code:
         page_url = f"{BASE}/shoot/{code}"
 
-    # Keep everything from the shoot container to the end of the page. The
-    # tag list sits after nested <section> elements, so stopping at the first
-    # section would drop all tags.
-    shoot_block = _match(
-        r'(<div[^>]+id=["\']shootPage["\'].*)', markup) or markup
-    studio_name = _attr(shoot_block, "data-channelname")
-    channel_href = _match(
-        r'(<a\b[^>]*data-testid=["\']'
-        r'shoots-maindata-link-channel-name["\'][^>]*>)', shoot_block)
-    channel_url = _attr(channel_href, "href") if channel_href else None
+    studio_name = None
+    channel_url = None
+    if doc is not None:
+        shoot_nodes = doc.xpath('//*[@id="shootPage"]')
+        if shoot_nodes:
+            studio_name = shoot_nodes[0].get("data-channelname")
+        channel_links = doc.xpath(
+            '//a[@data-testid="shoots-maindata-link-channel-name"]')
+        if channel_links:
+            link = channel_links[0]
+            link_text = _clean_text("".join(link.itertext()))
+            href = link.get("href")
+            if link_text and "*" not in link_text:
+                studio_name = link_text
+            elif href:
+                slug = urllib.parse.urlsplit(href).path.rstrip("/").rsplit(
+                    "/", 1)[-1]
+                humanised = " ".join(
+                    part.capitalize()
+                    for part in re.split(r"[-_]+", slug) if part)
+                studio_name = humanised or studio_name
+            if href:
+                channel_url = urllib.parse.urljoin(BASE + "/", href)
+    if not studio_name and tracking.get("channelName"):
+        slug = str(tracking.get("channelName"))
+        studio_name = " ".join(
+            part.capitalize() for part in re.split(r"[-_]+", slug) if part)
+
+    performer_names: Dict[str, str] = {}
+    model_ids = tracking.get("modelIds")
+    model_names = tracking.get("modelNames")
+    if isinstance(model_ids, list) and isinstance(model_names, list):
+        for model_id, model_name in zip(model_ids, model_names):
+            cleaned = _clean_text(model_name)
+            if cleaned:
+                performer_names[str(model_id)] = cleaned
 
     performers: List[Dict[str, str]] = []
-    for tag in re.finditer(
-            r'<a\b[^>]*data-testid=["\']shoots-performers-link[^>]*>'
-            r'(.*?)</a>', markup, re.S | re.I):
-        attrs = tag.group(0)
-        name = _clean_text(re.sub(r"<[^>]+>", " ", tag.group(1)))
-        name = re.sub(r",\s*$", "", name).strip()
-        href = _attr(attrs, "href")
-        if not name:
-            continue
-        performer = {"name": name}
-        if href:
-            performer["url"] = urllib.parse.urljoin(BASE + "/", href)
-        performers.append(performer)
+    if doc is not None:
+        anchors = doc.xpath(
+            '//a[contains(@data-testid, "shoots-performers-link")]')
+        for anchor in anchors:
+            name = _clean_text("".join(anchor.itertext()))
+            name = re.sub(r",\s*$", "", name).strip()
+            href = anchor.get("href")
+            match = re.search(r"/model/(\d+)/", href or "")
+            if match and match.group(1) in performer_names:
+                name = performer_names[match.group(1)]
+            if not name:
+                continue
+            performer = {"name": name}
+            if href:
+                performer["url"] = urllib.parse.urljoin(BASE + "/", href)
+            performers.append(performer)
+    if not performers:
+        for tag in re.finditer(
+                r'<a\b[^>]*data-testid=["\']shoots-performers-link[^>]*>'
+                r'(.*?)</a>', markup, re.S | re.I):
+            attrs = tag.group(0)
+            name = _clean_text(re.sub(r"<[^>]+>", " ", tag.group(1)))
+            name = re.sub(r",\s*$", "", name).strip()
+            href = _attr(attrs, "href")
+            if not name:
+                continue
+            performer = {"name": name}
+            if href:
+                performer["url"] = urllib.parse.urljoin(BASE + "/", href)
+            performers.append(performer)
 
-    tags: List[str] = []
-    for href in re.findall(
-            r'<a\b[^>]*href=["\']([^"\']*/tag/[^"\']+)["\']',
-            shoot_block, re.I):
-        path = urllib.parse.urlsplit(html.unescape(href)).path
-        slug = path.rstrip("/").rsplit("/", 1)[-1]
-        slug = urllib.parse.unquote(slug)
-        if slug:
-            tags.append(_tag_name(slug))
+    tag_slugs: List[str] = []
+    if doc is not None:
+        for anchor in doc.xpath(
+                '//a[contains(@href, "/tag/") and '
+                'starts-with(@data-testid, "index-macros-link")]'):
+            href = anchor.get("href") or ""
+            path = urllib.parse.urlsplit(html.unescape(href)).path
+            slug = urllib.parse.unquote(path.rstrip("/").rsplit("/", 1)[-1])
+            if slug:
+                tag_slugs.append(slug)
+    if not tag_slugs:
+        shoot_block = _match(
+            r'(<div[^>]+id=["\']shootPage["\'].*)', markup)
+        if shoot_block:
+            for href in re.findall(
+                    r'<a\b[^>]*href=["\']([^"\']*/tag/[^"\']+)["\']',
+                    shoot_block, re.I):
+                path = urllib.parse.urlsplit(html.unescape(href)).path
+                slug = urllib.parse.unquote(
+                    path.rstrip("/").rsplit("/", 1)[-1])
+                if slug:
+                    tag_slugs.append(slug)
+    if not tag_slugs and isinstance(tracking.get("tagIds"), list):
+        tag_slugs = [str(slug) for slug in tracking["tagIds"] if slug]
+    tags = [_tag_name(slug) for slug in tag_slugs]
 
-    date = str(ld.get("uploadDate") or "")[:10] or None
+    duration = None
+    if doc is not None:
+        clocks = doc.xpath('//*[contains(@class, "clock")]')
+        if clocks:
+            duration = _parse_duration(
+                _clean_text("".join(clocks[0].itertext())))
+    if duration is None:
+        duration = _parse_duration(ld.get("duration"))
+
+    details = str(ld.get("description") or "").strip() or None
+    if not details and doc is not None:
+        details = _dom_description(doc)
+
+    date = str(
+        ld.get("uploadDate") or tracking.get("publishedDate") or ""
+    )[:10] or None
     scene: Dict[str, Any] = {
         "title": title,
         "code": code,
         "date": date,
-        "details": str(ld.get("description") or "").strip() or None,
+        "details": details,
         "image": str(ld.get("thumbnailUrl") or "").strip() or None,
         "url": page_url,
-        "duration": _parse_duration(ld.get("duration")),
+        "duration": duration,
         "performers": performers,
         "tags": [{"name": name} for name in _unique(tags)],
     }
@@ -787,13 +1003,25 @@ def parse_performer_search(markup: str) -> List[Dict[str, Any]]:
         href = anchor.get("href")
         if not href:
             continue
+        testid = anchor.get("data-testid") or ""
+        # The site renders a global "featured models" rail and the navbar
+        # ahead of the actual result cards on /models?q=; skip those.
+        if "components-thumbnailmacros-link" in testid:
+            continue
+        if anchor.xpath("ancestor::nav or ancestor::header or ancestor::footer"):
+            continue
         name = ""
         images = anchor.xpath(".//img/@alt")
         if images:
             name = images[0]
         if not name:
             name = " ".join("".join(anchor.itertext()).split())
-        name = re.sub(r"\s+BDSM\b.*$", "", name, flags=re.I).strip()
+        if not name:
+            name = " ".join(
+                anchor.xpath("following-sibling::*[1]//span//text()"))
+        name = re.sub(
+            r"\s+(?:BDSM|B\*\*\*)(?:\s|-|$).*$", "", name,
+            flags=re.I).strip()
         if not name:
             continue
         url = urllib.parse.urljoin(BASE + "/", href)
@@ -995,6 +1223,11 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 # ---------------------------------------------------------------------------
 
 
+def trigger_words() -> List[str]:
+    """Return default filename trigger words for Scrape Orchestrator."""
+    return list(TRIGGER_WORDS)
+
+
 def _cmd_scene(args: argparse.Namespace) -> int:
     print(json.dumps(fetch_scene(args.target), indent=2, ensure_ascii=False))
     return 0
@@ -1040,6 +1273,10 @@ def _index_entries(_index_url, _timeout, limit, kind):
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    _trigger_result = run_trigger_words_cli(arguments, trigger_words)
+    if _trigger_result is not None:
+        return _trigger_result
     _index_result = run_index_cli(
         argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:

@@ -3563,7 +3563,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:02:35.000Z",
     "notes": "Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: script scraper with optional curl_cffi impersonation fallback.",
     "disabled": false
   },

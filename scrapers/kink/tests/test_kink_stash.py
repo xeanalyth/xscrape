@@ -2,6 +2,8 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -35,6 +37,64 @@ PERFORMER_SEARCH = """
 <a href="/model/123/Jane-Doe"><img alt="Jane Doe BDSM"></a>
 <a href="/model/456/Sam-Roe"><img alt="Sam Roe"></a>
 </body></html>
+"""
+
+CURRENT_PERFORMER_SEARCH = """
+<html><body>
+<a data-testid="components-thumbnailmacros-link-ratio"
+   href="/model/62161/Luna-Lovely">
+  <img alt="Luna Lovely BDSM - Brunette">
+</a>
+<a data-testid="components-presentedthumbnailmacros-link-ratio-2"
+   href="/model/56157/Abella-Danger">
+  <img alt="Abella Danger BDSM - Bottom">
+</a>
+<a data-testid="components-presentedthumbnailmacros-link-ratio-2"
+   href="/model/62005/Brick-Danger">
+  <img alt="Brick Danger B*** - Bottom">
+</a>
+</body></html>
+"""
+
+CURRENT_SCENE = """
+<!doctype html>
+<html>
+<head>
+  <title>C*** F****** | Kink.com</title>
+  <meta name="description"
+        content="Watch top-notch BDSM at Kink.com. Join today &amp; watch Current Test Scene online!">
+  <link rel="canonical" href="https://www.kink.com/shoot/98765" />
+</head>
+<body>
+  <nav><a href="/tag/wrong-bdsm" data-testid="layouts-navbar-tag">Wrong</a></nav>
+  <div>
+    <a data-testid="shoots-maindata-link-channel-name"
+       href="/channel/whipped-ass">Whipped A**</a>
+    <span class="tw:text-text-muted"><span class="tw:clock">58:17</span></span>
+    <h1>C*** F******</h1>
+    <span>
+      <a data-testid="shoots-performers-link-1-1"
+         href="/model/61202/Victoria-Voxxx">Victoria V****, </a>
+      <a data-testid="shoots-performers-link-1-2"
+         href="/model/101774/Ophelia-Fae">Ophelia Fae</a>
+    </span>
+    <a href="/tag/anal-bdsm" data-testid="index-macros-link-1-1">A***</a>
+    <a href="/tag/big-tits-bdsm" data-testid="index-macros-link-1-2">Big T***</a>
+    <div>
+      <span>Description:</span> Current scene description. Categories
+      <span>Ignored category list</span>
+    </div>
+  </div>
+  <script>
+  (function (kt, b) {})(window.KinkyTracking,
+    {"responseEvents":[{"eventName":"view shoot","properties":{
+      "objectId":98765,"objectName":"current test scene",
+      "publishedDate":"2026-12-09","channelName":"whippedass",
+      "tagIds":["anal"],"modelIds":[61202,101774],
+      "modelNames":["Victoria Voxxx","Ophelia Fae"]}}]});
+  </script>
+</body>
+</html>
 """
 
 
@@ -126,6 +186,44 @@ def test_script_parses_performer_search():
         {"name": "Jane Doe", "url": "https://www.kink.com/model/123/Jane-Doe"},
         {"name": "Sam Roe", "url": "https://www.kink.com/model/456/Sam-Roe"},
     ]
+
+
+def test_performer_search_skips_sidebar_rail_and_censor_suffixes():
+    results = kink.parse_performer_search(CURRENT_PERFORMER_SEARCH)
+    assert results == [
+        {"name": "Abella Danger",
+         "url": "https://www.kink.com/model/56157/Abella-Danger"},
+        {"name": "Brick Danger",
+         "url": "https://www.kink.com/model/62005/Brick-Danger"},
+    ]
+
+
+def test_script_parses_current_scene_markup():
+    scene = kink.parse_scene(CURRENT_SCENE)
+
+    assert scene["title"] == "Current Test Scene"
+    assert scene["code"] == "98765"
+    assert scene["date"] == "2026-12-09"
+    assert scene["duration"] == 3497
+    assert scene["details"] == "Current scene description."
+    assert scene["studio"] == {
+        "name": "Whipped Ass",
+        "url": "https://www.kink.com/channel/whipped-ass",
+    }
+    assert [p["name"] for p in scene["performers"]] == [
+        "Victoria Voxxx",
+        "Ophelia Fae",
+    ]
+    assert [tag["name"] for tag in scene["tags"]] == ["Anal", "Big Tits"]
+
+
+def test_trigger_words_contract():
+    words = kink.trigger_words()
+    assert words == ["Kink", "KinkMen", "Kink Men", "KinkTrans", "Kink Trans"]
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "kink_scraper.py"), "--trigger-words"],
+        capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == words
 
 
 def test_script_fragment_with_id_fetches_scene(monkeypatch):

@@ -24,11 +24,18 @@ scraper operation not supported
 This package defines both actions. It also updates the scene selectors for the
 current site:
 
-* title and date come from the page / `VideoObject` JSON-LD rather than the
-  removed `data-setup` attribute;
-* performers come from the `shoots-performers-link` anchors;
+* title and date come from the page / `VideoObject` JSON-LD, the current
+  markup fall back to the shoot page metadata and embedded tracking payload;
+* the scene code comes from the canonical shoot URL when the old `data-shootid`
+  attribute is absent;
+* performers come from the `shoots-performers-link` anchors, preferring the
+  uncensored names in the tracking payload when present;
 * studio name and URL come from the channel link;
-* tags still use the `/tag/<slug>` links and the old slug→label map.
+* the full scene runtime comes from the page clock rather than the trailer
+  `VideoObject` duration;
+* tags come from the scene's `index-macros-link` category row (or the tracking
+  payload fallback) and the slug→label map, so navigation/footer tag links are
+  not attached to the scene.
 
 `sceneByName` searches `/shoots?q=`. The scene actions use `kink_scraper.py`,
 which accepts a selected scene URL, a shoot id, a title, or a downloader
@@ -37,7 +44,13 @@ filename. If the filename contains an id (for example `Title (12345).mp4` or
 `/shoots?q=`, picks the best title match and fetches the full scene.
 
 `performerByURL`, `performerByName` and `performerByFragment` use the same
-script against `/model/` pages and `/models?q=` search results.
+script against `/model/` pages and `/models?q=` search results. The model search
+parser skips the global featured-model rail and navigation links so results
+match the query.
+
+The script exposes default filename trigger words (`Kink`, `KinkMen`,
+`KinkTrans` and their spaced forms) through `trigger_words()` and
+`--trigger-words`.
 
 ## Proxy / age gate
 
