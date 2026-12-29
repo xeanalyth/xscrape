@@ -8,7 +8,23 @@ public search API and needs no browser.
 
 `21sextury.com` and `femalesubmission.com` keep their own dedicated
 `21sextury` and `femalesubmission` packages, so their URLs are handled there
-rather than duplicated here.
+rather than duplicated here. Evil Angel, GenderXFilms and Taboo Heat are
+already handled by their existing scrapers, so their brand sites are not
+claimed here either; their Adult Time channel entries remain in the network
+search results.
+
+## Brand coverage
+
+The manifest declares scene, gallery and performer URL patterns for the
+network's public Gamma brand tour sites, including the newer Addicted2Girls,
+AllBlackX, Biphoria, Blowpass, Chaos Men, DFXtra, Diabolic, Disruptive Films,
+Filthy Kings, Gangbang Creampie, Girlfriends Films, HardX, InterracialVision,
+LesbianX, Lethal Hardcore, Lethal Hardcore VR, Mommy Blows Best, Only Teen
+Blowjobs, Pride Studios, Throated, Wicked and Zero Tolerance Films sites.
+Channels without a separate Gamma tour site — internal Adult Time channels and
+non-Gamma partner channels such as Vixen, Tushy, Blacked and Deeper — are
+scraped through their `adulttime.com` URLs, and search results for them fall
+back to canonical `adulttime.com` links instead of guessing a `.com` host.
 
 ## Files
 

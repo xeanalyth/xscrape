@@ -490,6 +490,35 @@ SITE_MAP = {
     "SuperHornyFunTime": "Super Horny Fun Time",
 }
 
+# Brand studio names for sites whose photoset/group records omit mainChannel.
+SITE_STUDIO_MAP = {
+    "addicted2girls": "Addicted 2 Girls",
+    "allblackx": "AllBlackX",
+    "biphoria": "Biphoria",
+    "blowpass": "Blowpass",
+    "chaosmen": "ChaosMen",
+    "dfxtra": "DFXtra",
+    "diabolic": "Diabolic",
+    "disruptivefilms": "Disruptive Films",
+    "evilangel": "Evil Angel",
+    "filthykings": "Filthy Kings",
+    "gangbangcreampie": "Gangbang Creampie",
+    "genderxfilms": "GenderXFilms",
+    "girlfriendsfilms": "Girlfriends Films",
+    "hardx": "HardX",
+    "interracialvision": "InterracialVision",
+    "lesbianx": "Adult Time x LesbianX",
+    "lethalhardcore": "Lethal Hardcore",
+    "lethalhardcorevr": "Lethal Hardcore VR",
+    "mommyblowsbest": "Mommy Blows Best",
+    "onlyteenblowjobs": "Only Teen Blowjobs",
+    "pridestudios": "Pride Studios",
+    "tabooheat": "Adult Time x Taboo Heat",
+    "throated": "Throated",
+    "wicked": "Wicked",
+    "zerotolerancefilms": "Zero Tolerance Films",
+}
+
 SITENAME_PRETTY_MAP = {"Devilstgirls": "Devil's Tgirls"}
 
 SERIE_STUDIOS = {
@@ -523,42 +552,116 @@ NETWORK_PARENTS = {
     "Vivid": "Vivid",
 }
 
-SITE_ALIASES = {"futaworld-at": "futaworld"}
+SITE_ALIASES = {
+    "atladdicted2girls": "addicted2girls",
+    "atladdicted2girls-channel": "addicted2girls",
+    "ataddicted2girls": "addicted2girls",
+    "allblackx-channel": "allblackx",
+    "atallblackx": "allblackx",
+    "atlbiphoria-channel": "biphoria",
+    "atbiphoria": "biphoria",
+    "blowpass-channel": "blowpass",
+    "atblowpass": "blowpass",
+    "atlchaosmen": "chaosmen",
+    "atlchaosmen-channel": "chaosmen",
+    "atchaosmen": "chaosmen",
+    "dfxtra-channel": "dfxtra",
+    "atdfxtra": "dfxtra",
+    "atldiabolic": "diabolic",
+    "atldiabolic-channel": "diabolic",
+    "atdiabolic": "diabolic",
+    "atldisruptivefilms": "disruptivefilms",
+    "atldisruptivefilms-channel": "disruptivefilms",
+    "atdisruptivefilms": "disruptivefilms",
+    "atlevilangel": "evilangel",
+    "atlevilangel-channel": "evilangel",
+    "atevilangel": "evilangel",
+    "atlfilthykings": "filthykings",
+    "atlfilthykings-channel": "filthykings",
+    "atfilthykings": "filthykings",
+    "futaworld-at": "futaworld",
+    "gangbangcreampie-channel": "gangbangcreampie",
+    "atlgenderx": "genderxfilms",
+    "atlgenderx-channel": "genderxfilms",
+    "atgenderxfilms": "genderxfilms",
+    "atlgirlfriendsfilms": "girlfriendsfilms",
+    "atlgirlfriendsfilms-channel": "girlfriendsfilms",
+    "atgirlfriendsfilms": "girlfriendsfilms",
+    "atlhardx": "hardx",
+    "atlhardx-channel": "hardx",
+    "athardx": "hardx",
+    "atlinterracialvision": "interracialvision",
+    "atlinterracialvision-channel": "interracialvision",
+    "interracialvision": "interracialvision",
+    "atllesbianx": "lesbianx",
+    "atllesbianx-channel": "lesbianx",
+    "lesbianxat": "lesbianx",
+    "atllethalhardcore": "lethalhardcore",
+    "atllethalhardcore-channel": "lethalhardcore",
+    "atlethalhardcore": "lethalhardcore",
+    "atllethalhardcorevr": "lethalhardcorevr",
+    "atllethalhardcorevr-channel": "lethalhardcorevr",
+    "atlethalhardcorevr": "lethalhardcorevr",
+    "atlmommyblowsbest": "mommyblowsbest",
+    "atlmommyblowsbest-channel": "mommyblowsbest",
+    "atmommyblowsbest": "mommyblowsbest",
+    "atlonlyteenblowjobs": "onlyteenblowjobs",
+    "atlonlyteenblowjobs-channel": "onlyteenblowjobs",
+    "atonlyteenblowjobs": "onlyteenblowjobs",
+    "atlpridestudios": "pridestudios",
+    "atlpridestudios-channel": "pridestudios",
+    "atpridestudios": "pridestudios",
+    "atltabooheat": "tabooheat",
+    "atltabooheat-channel": "tabooheat",
+    "attabooheat": "tabooheat",
+    "atlthroated": "throated",
+    "atlthroated-channel": "throated",
+    "atthroated": "throated",
+    "atlwicked": "wicked",
+    "atlwicked-channel": "wicked",
+    "atwicked": "wicked",
+    "atlzerotolerance": "zerotolerancefilms",
+    "atlzerotolerance-channel": "zerotolerancefilms",
+    "atzerotolerancefilms": "zerotolerancefilms",
+}
 
 PUBLIC_DOMAINS = {
-    "21naturals", "21sextreme", "21sextury", "3dgspot",
-    "accidentalgangbang", "adulttime", "adulttimepilots",
+    "21naturals", "21sextreme", "21sextury", "3dgspot", "65inchhugeasses",
+    "accidentalgangbang", "addicted2girls", "adulttime", "adulttimepilots",
     "ageandbeauty", "agentredgirl", "alettaoceanempire",
-    "allgirlmassage", "analteenangels", "asmrfantasy",
-    "assholefever", "bethecuck", "bigfatcreampie",
-    "blackwhitefuckfest", "blowmepov", "brandnewfaces", "bushybushy",
-    "caughtfapping", "clubfantasymassage", "coupleswapping",
-    "cumshotoasis", "currycreampie", "devilsfilm",
-    "devilsfilmparodies", "devilsgangbangs", "devilstgirls",
-    "dpfanatics", "extremepickups", "famedigital",
-    "familysexmassage", "fantasymassage", "femalesubmission",
-    "femboyish", "footsiebabes", "forbvr", "forbiddenseductions",
-    "futasentaisquad", "futaworld", "getupclose", "girlcore",
-    "girlstryanal", "girlsunderarrest", "girlsway",
+    "allblackx", "allgirlmassage", "analteenangels", "asmrfantasy",
+    "assholefever", "bethecuck", "bigfatcreampie", "biphoria",
+    "blackwhitefuckfest", "blowmepov", "blowpass", "brandnewfaces",
+    "bushybushy", "caughtfapping", "chaosmen", "clubfantasymassage",
+    "coupleswapping", "cumshotoasis", "currycreampie", "devilsfilm",
+    "devilsfilmparodies", "devilsgangbangs", "devilstgirls", "dfxtra",
+    "diabolic", "disruptivefilms", "dpfanatics", "evilangel",
+    "extremepickups", "famedigital", "familysexmassage", "fantasymassage",
+    "femalesubmission", "femboyish", "filthykings", "footsiebabes",
+    "forbvr", "forbiddenseductions", "futasentaisquad", "futaworld",
+    "gangbangcreampie", "genderxfilms", "getupclose", "girlcore",
+    "girlfriendsfilms", "girlstryanal", "girlsunderarrest", "girlsway",
     "girlswhofuckgirls", "givemeteens", "gostuckyourself",
-    "grannyghetto", "hairyundies", "hentaisexschool",
-    "heteroflexible", "howmenorgasm", "howwomenorgasm", "isthisreal",
-    "jerk-buddies", "joimom", "joymii", "kissmefuckme", "ladygonzo",
-    "lezbebad", "lezcuties", "lowartfilms", "massage-parlor",
-    "milkingtable", "mixedx", "modeltime", "moderndaysins",
-    "momisamilf", "mommysboy", "mommysgirl", "motherfuckerxxx",
-    "muses", "myteenoasis", "nastystepfamily", "nudefightclub",
-    "nurumassage", "oopsie", "oopsieanimated", "orgytrain",
-    "outofthefamily", "peternorth", "petited", "povmassage",
-    "povthis", "prettydirty", "puretaboo", "sabiendemonia",
-    "sextapelesbians", "shapeofbeauty", "shewantshim",
-    "silverstonedvd", "silviasaint", "sistertrick", "soapymassage",
-    "squirtalicious", "squirtinglesbian", "superhornyfuntime",
-    "taboovrporn", "teensneaks", "thebrats", "toywithme",
-    "transfixed", "transgressivefilms", "transsexualroadtrip",
-    "trickyspa", "truelesbian", "upclosevr", "vivid", "vividclassic",
-    "webyoung", "welikegirls", "wheretheboysarent", "whiteghetto",
-    "wolfwagner",
+    "grannyghetto", "hairyundies", "hardx", "hentaisexschool",
+    "heteroflexible", "howmenorgasm", "howwomenorgasm",
+    "interracialvision", "isthisreal", "jerk-buddies", "joimom", "joymii",
+    "kissmefuckme", "ladygonzo", "lesbianx", "lethalhardcore",
+    "lethalhardcorevr", "lezbebad", "lezcuties", "lowartfilms",
+    "massage-parlor", "milkingtable", "mixedx", "modeltime",
+    "moderndaysins", "momisamilf", "mommyblowsbest", "mommysboy",
+    "mommysgirl", "motherfuckerxxx", "muses", "myteenoasis",
+    "nastystepfamily", "nudefightclub", "nurumassage", "onlyteenblowjobs",
+    "oopsie", "oopsieanimated", "orgytrain", "outofthefamily", "peternorth",
+    "petited", "povmassage", "povthis", "prettydirty", "pridestudios",
+    "puretaboo", "sabiendemonia", "sextapelesbians", "shapeofbeauty",
+    "shewantshim", "silverstonedvd", "silviasaint", "sistertrick",
+    "soapymassage", "squirtalicious", "squirtinglesbian",
+    "superhornyfuntime", "tabooheat", "taboovrporn", "teensneaks",
+    "thebrats", "throated", "toywithme", "transfixed",
+    "transgressivefilms", "transsexualroadtrip", "trickyspa",
+    "truelesbian", "upclosevr", "vivid", "vividclassic", "webyoung",
+    "welikegirls", "wheretheboysarent", "whiteghetto", "wicked",
+    "wolfwagner", "zerotolerancefilms",
 }
 
 
@@ -591,11 +694,11 @@ def _domain_for(hit: Dict[str, Any], preferred: Optional[str] = None) -> str:
     for site in available:
         if site in PUBLIC_DOMAINS:
             return site
-    for site in available:
-        if site:
-            return site
     if preferred:
         return _normalised_site(preferred)
+    # Channels without a separate public freetour site (including partner
+    # channels such as Vixen and internal Adult Time channels) are canonically
+    # browsable on adulttime.com.
     return "adulttime"
 
 
@@ -610,6 +713,10 @@ def determine_studio(hit: Dict[str, Any]) -> Optional[str]:
     for site in available_on:
         if site in SITE_MAP:
             return SITE_MAP[site]
+    for site in available_on:
+        mapped = SITE_STUDIO_MAP.get(_normalised_site(site))
+        if mapped:
+            return mapped
     if network_name in ("Adult Time Films",):
         return network_name
     if sitename_pretty in SITENAME_PRETTY_MAP or sitename_pretty in (

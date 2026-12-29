@@ -206,3 +206,112 @@ def test_manifest_content_hash_matches_files():
     for name in files:
         digest.update((ROOT / name).read_bytes())
     assert f"content_hash: {digest.hexdigest()}" in manifest
+
+
+NEW_BRAND_DOMAINS = (
+    "addicted2girls", "allblackx", "biphoria", "blowpass", "chaosmen",
+    "dfxtra", "diabolic", "disruptivefilms", "filthykings",
+    "gangbangcreampie", "girlfriendsfilms", "hardx", "interracialvision",
+    "lesbianx", "lethalhardcore", "lethalhardcorevr", "mommyblowsbest",
+    "onlyteenblowjobs", "pridestudios", "throated", "wicked",
+    "zerotolerancefilms",
+)
+
+
+def _brand_scene(available_on_site, sitename, studio, network_name,
+                 url_title="Brand-Scene", clip_id="123456"):
+    return {
+        **SCENE,
+        "clip_id": clip_id,
+        "title": "Brand Scene",
+        "sitename": sitename,
+        "sitename_pretty": sitename,
+        "studio_name": "Adult Time",
+        "availableOnSite": [available_on_site],
+        "mainChannel": {"id": sitename.lower(), "name": studio,
+                        "type": "network"},
+        "network_name": network_name,
+        "url_title": url_title,
+    }
+
+
+def test_new_brand_scene_urls_use_their_public_domains():
+    scene = at.parse_scene(_brand_scene(
+        "ATLTabooHeat", "ATLTabooHeat", "Taboo Heat", "Taboo Heat",
+        "Free-Family-Use-Vol-4---Backpedaling", "195500"))
+    assert scene["url"] == (
+        "https://www.tabooheat.com/en/video/ATLTabooHeat/"
+        "Free-Family-Use-Vol-4---Backpedaling/195500")
+    assert scene["studio"] == {"name": "Adult Time x Taboo Heat"}
+
+    scene = at.parse_scene(_brand_scene(
+        "allblackx-channel", "allblackx-channel", "AllBlackX", "AllBlackX"))
+    assert scene["url"] == (
+        "https://www.allblackx.com/en/video/allblackx-channel/"
+        "Brand-Scene/123456")
+    assert scene["studio"] == {"name": "AllBlackX"}
+
+
+def test_unmapped_brands_fall_back_to_adulttime_urls():
+    scene = at.parse_scene(_brand_scene(
+        "Vixen", "Vixen", "Vixen", "Vixen",
+        "Nympho-Doesnt-Play-Games-Just-Fucks", "194559"))
+    assert scene["url"] == (
+        "https://www.adulttime.com/en/video/Vixen/"
+        "Nympho-Doesnt-Play-Games-Just-Fucks/194559")
+    assert scene["studio"] == {"name": "Adult Time x Vixen"}
+
+    performer = at.parse_performer({
+        **PERFORMER,
+        "availableOnSite": ["Vixen"],
+    })
+    assert performer["url"] == (
+        "https://www.adulttime.com/en/pornstar/view/"
+        "Matty-Mila-Perez/124952")
+
+
+def test_new_brand_performer_urls_use_public_domains():
+    performer = at.parse_performer({
+        **PERFORMER,
+        "availableOnSite": ["atlmommyblowsbest"],
+    })
+    assert performer["url"] == (
+        "https://www.mommyblowsbest.com/en/pornstar/view/"
+        "Matty-Mila-Perez/124952")
+
+
+def test_new_brand_photosets_infer_studio_without_main_channel():
+    hit = {
+        **PHOTOSET,
+        "title": "Lesbian Cheerleader Scene 2",
+        "sitename": "ATLAddicted2Girls",
+        "studio_name": "Adult Time",
+        "network_name": "Addicted2Girls",
+        "availableOnSite": ["ATLAddicted2Girls"],
+        "url_title": "Lesbian-Cheerleader-Scene-2",
+        "set_id": 88894,
+    }
+    hit.pop("mainChannel", None)
+    hit.pop("serie_name", None)
+    gallery = at.parse_gallery(hit)
+    assert gallery["studio"] == {"name": "Addicted 2 Girls"}
+    assert gallery["url"] == (
+        "https://www.addicted2girls.com/en/photo/"
+        "Lesbian-Cheerleader-Scene-2/88894")
+
+
+def test_brand_domains_are_declared_in_manifest():
+    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
+    actions = (ROOT / "adulttime.yml").read_text(encoding="utf-8")
+    for domain in NEW_BRAND_DOMAINS:
+        assert domain in at.PUBLIC_DOMAINS
+        assert f"{domain}.com/en/video/" in manifest
+        assert f"{domain}.com/en/video/" in actions
+        assert f"{domain}.com/en/pornstar/" in manifest
+        assert f"{domain}.com/en/photo/" in manifest
+    # Community scrapers already cover these brand sites; do not duplicate
+    # their URL routing inside the Adult Time package.
+    for domain in ("evilangel", "genderxfilms", "tabooheat"):
+        assert f"{domain}.com/en/video/" not in manifest
+        assert f"{domain}.com/en/video/" not in actions
+        assert domain in at.PUBLIC_DOMAINS
