@@ -161,11 +161,31 @@ def test_to_scraped_performer_rejects_a_non_performer():
         aylo_api.to_scraped_performer({"brand": "brazzers", "type": "scene"})
 
 
+def test_to_scraped_scene_reads_dict_keyed_poster(monkeypatch):
+    monkeypatch.setattr(aylo_api, "full_size", lambda url, **kwargs: url)
+    payload = scene_api()
+    payload["images"] = {"poster": {"0": {
+        "sm": {"url": "https://img.test/dict-sm.jpg"},
+        "xs": {"url": "https://img.test/dict-xs.jpg"},
+    }}}
+    scene = aylo_api.to_scraped_scene(payload, site_key="brazzers")
+    assert scene["image"] == "https://img.test/dict-sm.jpg"
+
+
 def test_to_scraped_group_uses_cover_then_poster(monkeypatch):
     monkeypatch.setattr(aylo_api, "full_size", lambda url, **kwargs: url)
     group = aylo_api.to_scraped_group(scene_api()["parent"])
     assert group["name"] == "A Movie"
     assert group["front_image"] == "https://img.test/cover.jpg"
+
+
+def test_to_scraped_group_reads_dict_keyed_cover(monkeypatch):
+    monkeypatch.setattr(aylo_api, "full_size", lambda url, **kwargs: url)
+    payload = scene_api()["parent"]
+    payload["images"] = {"cover": {"0": {
+        "xx": {"url": "https://img.test/dict-cover.jpg"}}}}
+    group = aylo_api.to_scraped_group(payload)
+    assert group["front_image"] == "https://img.test/dict-cover.jpg"
     assert group["date"] == "2024-01-01"
     assert group["urls"] == ["https://www.brazzers.com/movie/99/a-movie"]
 

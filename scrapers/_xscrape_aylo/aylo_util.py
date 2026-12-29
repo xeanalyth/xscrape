@@ -27,11 +27,15 @@ def dig(obj: Any, *keys: Any, default: Any = None) -> Any:
     for key in keys:
         candidates = key if isinstance(key, tuple) else (key,)
         if isinstance(current, Mapping):
-            current = next(
-                (current[candidate] for candidate in candidates
-                 if candidate in current),
-                _MISSING,
-            )
+            found = _MISSING
+            for candidate in candidates:
+                if candidate in current:
+                    found = current[candidate]
+                    break
+                if isinstance(candidate, int) and str(candidate) in current:
+                    found = current[str(candidate)]
+                    break
+            current = found
         elif (isinstance(current, Sequence)
               and not isinstance(current, (str, bytes))):
             current = next(
