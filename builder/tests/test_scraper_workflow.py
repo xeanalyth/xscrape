@@ -1,6 +1,8 @@
 """Tests for the new/adopted scraper workflow tools."""
 
+import hashlib
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -302,6 +304,39 @@ def test_scaffold_rejects_inconsistent_preferred_phase(tmp_path):
         "--preferred-phase", "3",
     ])
     assert result == 2
+
+
+def test_check_package_accepts_driver_yaml_metadata(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Site",
+        "--host", "example.com",
+        "--metadata-only",
+        "--live-scene-url", "https://example.com/scene/1/example",
+    ]) == 0
+    package = repo / "scrapers" / "example"
+    yaml_path = package / "example.yml"
+    yaml_path.write_text(
+        yaml_path.read_text(encoding="utf-8")
+        + "driver:\n"
+        "  headers:\n"
+        "    - Key: User-Agent\n"
+        "      Value: test\n",
+        encoding="utf-8")
+    manifest_path = package / "manifest"
+    manifest_text = manifest_path.read_text(encoding="utf-8")
+    digest = hashlib.sha256()
+    for name in re.findall(r"^- (\S+)$", manifest_text, re.M):
+        digest.update((package / name).read_bytes())
+    manifest_path.write_text(
+        re.sub(r"^content_hash: .*$",
+               f"content_hash: {digest.hexdigest()}",
+               manifest_text, count=1, flags=re.M),
+        encoding="utf-8")
+    report = check_package.check_package(package, repo_root=repo)
+    assert report.ok, report.errors
 
 
 def test_check_package_rejects_wrong_action_shapes(tmp_path):

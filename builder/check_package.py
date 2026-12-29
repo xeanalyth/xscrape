@@ -311,6 +311,11 @@ def _check_yaml(directory: Path, package_id: str, manifest_name: str,
         for top_key, value in data.items():
             if top_key == "name":
                 continue
+            if top_key == "driver":
+                if not isinstance(value, dict):
+                    report.error(
+                        "{}: driver must be a mapping".format(yml.name))
+                continue
             if not isinstance(top_key, str) or top_key not in OPERATIONS:
                 report.error(
                     "{}: unknown top-level action {!r}".format(
