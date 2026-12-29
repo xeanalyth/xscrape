@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT))
 
-import femalesubmission_scraper as fs  # noqa: E402
+import adulttime_scraper as at  # noqa: E402
 
 
 def _fixture(name):
@@ -18,19 +18,19 @@ PERFORMER = _fixture("performer_58088.json")
 
 
 def test_scene_and_performer_ids_from_urls():
-    assert fs.scene_id_from(
+    assert at.scene_id_from(
         "https://www.femalesubmission.com/en/video/femalesubmission/"
         "Coming-Home/144430") == "144430"
-    assert fs.scene_id_from(
+    assert at.scene_id_from(
         "https://www.femalesubmission.com/en/video/144430") == "144430"
-    assert fs.scene_id_from("144430") == "144430"
-    assert fs.performer_id_from(
+    assert at.scene_id_from("144430") == "144430"
+    assert at.performer_id_from(
         "https://www.femalesubmission.com/en/pornstar/view/Avi-Love/58088"
     ) == "58088"
 
 
 def test_parse_scene_uses_female_submission_studio_and_cast():
-    scene = fs.parse_scene(SCENE)
+    scene = at.parse_scene(SCENE)
     assert scene["title"] == "Coming Home"
     assert scene["code"] == "144430"
     assert scene["url"] == (
@@ -55,7 +55,7 @@ def test_parse_scene_uses_female_submission_studio_and_cast():
 
 
 def test_parse_performer_from_recorded_profile():
-    performer = fs.parse_performer(PERFORMER)
+    performer = at.parse_performer(PERFORMER)
     assert performer["name"] == "Avi Love"
     assert performer["url"] == (
         "https://www.femalesubmission.com/en/pornstar/view/Avi-Love/58088")
@@ -65,7 +65,7 @@ def test_parse_performer_from_recorded_profile():
 
 
 def test_parse_performer_attributes():
-    performer = fs.parse_performer({
+    performer = at.parse_performer({
         "actor_id": 58088,
         "name": "Avi Love",
         "gender": "female",
@@ -90,46 +90,38 @@ def test_parse_performer_attributes():
 
 
 def test_clean_title_strips_site_and_resolution():
-    assert fs.clean_title(
+    assert at.clean_title(
         "Coming Home - Female Submission - 1080p.mp4") == "Coming Home"
-    assert fs.clean_title(
+    assert at.clean_title(
         "The Secretary - FemaleSubmission.com.mp4") == "The Secretary"
 
 
-def test_algolia_queries_are_limited_to_female_submission(monkeypatch):
+def test_search_queries_cover_each_catalogue(monkeypatch):
     calls = []
 
-    def fake_search(index, payload):
-        calls.append((index, payload))
+    def fake_search(index, payload, source="adulttime"):
+        calls.append((index, payload, source))
+        if index == "all_scenes" and source == "adulttime":
+            return {"hits": [SCENE]}
         return {"hits": []}
 
-    monkeypatch.setattr(fs, "algolia_search", fake_search)
-    fs.scene_search("Coming Home")
-    fs.scene_by_id("144430")
-    fs.performer_search("Avi Love")
-    fs.performer_by_id("58088")
-
-    assert calls[0][0] == "all_scenes"
-    assert calls[0][1]["filters"] == "sitename:femalesubmission"
-    assert calls[1][1]["filters"] == (
-        "clip_id:144430 AND sitename:femalesubmission")
-    assert calls[2][0] == "all_actors_latest_desc"
-    assert calls[2][1]["filters"] == "sitename:femalesubmission"
-    assert calls[3][1]["filters"] == (
-        "actor_id:58088 AND sitename:femalesubmission")
+    monkeypatch.setattr(at, "algolia_search", fake_search)
+    results = at.scene_search("Coming Home")
+    assert results and results[0]["clip_id"] == 144430
+    assert {call[2] for call in calls} == set(at.CATALOGUES)
 
 
 def test_missing_searches_return_empty_lists(monkeypatch):
     def fail(*args, **kwargs):
-        raise fs.ScraperError("boom", status=503)
+        raise at.ScraperError("boom", status=503)
 
-    monkeypatch.setattr(fs, "algolia_search", fail)
-    assert fs.search_scenes("Coming Home") == []
-    assert fs.search_performers("Avi Love") == []
+    monkeypatch.setattr(at, "algolia_search", fail)
+    assert at.search_scenes("Coming Home") == []
+    assert at.search_performers("Avi Love") == []
 
 
 def test_stash_result_coerces_fields_and_renames_urls():
-    out = fs._stash_result(fs.parse_scene(SCENE))
+    out = at._stash_result(at.parse_scene(SCENE))
     assert out["duration"] == "2585"
     assert out["urls"] == [
         "https://www.femalesubmission.com/en/video/femalesubmission/"
@@ -141,13 +133,13 @@ def test_stash_result_coerces_fields_and_renames_urls():
 
 
 def test_fragment_miss_returns_empty_object():
-    assert fs.stash_action("sceneByFragment", {"title": ""}) == {}
-    assert fs.stash_action("performerByFragment", {"name": ""}) == {}
+    assert at.stash_action("sceneByFragment", {"title": ""}) == {}
+    assert at.stash_action("performerByFragment", {"name": ""}) == {}
 
 
 def test_index_entries_use_female_submission_scenes(monkeypatch):
-    monkeypatch.setattr(fs, "scene_search", lambda *a, **k: [SCENE])
-    entries = fs._index_entries(None, 10, 20, "scene")
+    monkeypatch.setattr(at, "scene_search", lambda *a, **k: [SCENE])
+    entries = at._index_entries(None, 10, 20, "scene")
     assert entries == [{
         "url": (
             "https://www.femalesubmission.com/en/video/femalesubmission/"
@@ -156,10 +148,8 @@ def test_index_entries_use_female_submission_scenes(monkeypatch):
     }]
 
 
-def test_manifest_metadata_fields():
+def test_adulttime_manifest_declares_female_submission_urls():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     assert "  category: studio" in manifest
-    assert "  preferred_phase: 2" in manifest
-    assert "  trigger_words:\n  - FemaleSubmission\n  - Female Submission" in manifest
     assert "  - femalesubmission.com/en/video/" in manifest
     assert "  - femalesubmission.com/en/pornstar/" in manifest

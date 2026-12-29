@@ -1,7 +1,7 @@
 id: adulttime
 name: "Adult Time (XS)"
 metadata:
-  description: Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API).
+  description: Scene, gallery, group and performer metadata for the Adult Time network, including Evil Angel, GenderXFilms, Taboo Heat and Female Submission (Algolia freetour API).
   gallery_urls:
   - accidentalgangbang.com/en/photo/
   - addicted2girls.com/en/photo/
@@ -19,14 +19,19 @@ metadata:
   - dfxtra.com/en/photo/
   - diabolic.com/en/photo/
   - disruptivefilms.com/en/photo/
+  - evilangel.com/en/photo/
+  - evilangel.com/en/video/
   - fantasymassage.com/en/photo/
   - filthykings.com/en/photo/
   - gangbangcreampie.com/en/photo/
+  - genderxfilms.com/en/photo/
+  - genderxfilms.com/en/video/
   - girlfriendsfilms.com/en/photo/
   - girlsway.com/en/photo/
   - hardx.com/en/photo/
   - interracialvision.com/en/photo/
   - joymii.com/en/photo/
+  - latexplaytime.com/en/photo/
   - lesbianx.com/en/photo/
   - lethalhardcore.com/en/photo/
   - lethalhardcorevr.com/en/photo/
@@ -37,13 +42,18 @@ metadata:
   - onlyteenblowjobs.com/en/photo/
   - oopsie.com/en/photo/
   - oopsie.com/en/video/
+  - pansexualx.com/en/photo/
   - peternorth.com/en/photo/
   - prettydirty.com/en/photo/
   - pridestudios.com/en/photo/
   - puretaboo.com/en/photo/
+  - tabooheat.com/en/photo/
+  - tabooheat.com/en/video/
   - throated.com/en/photo/
   - transfixed.com/en/photo/
   - transfixed.com/en/video/
+  - transgressivexxx.com/en/photo/
+  - tsfactor.com/en/photo/
   - webyoung.com/en/photo/
   - wicked.com/en/photo/
   - zerotolerancefilms.com/en/photo/
@@ -51,8 +61,13 @@ metadata:
   - adulttime.com/en/dvd/
   - devilsfilm.com/en/dvd/
   - devilstgirls.com/en/dvd/
+  - evilangel.com/en/movie/
+  - genderxfilms.com/en/movie/
   - members.adulttime.com/en/movie/
   - outofthefamily.com/en/dvd/
+  - pansexualx.com/en/movie/
+  - transgressivexxx.com/en/movie/
+  - tsfactor.com/en/movie/
   performer_urls:
   - 3dgspot.com/en/pornstar/
   - 65inchhugeasses.com/en/pornstar/
@@ -81,8 +96,10 @@ metadata:
   - diabolic.com/en/pornstar/
   - disruptivefilms.com/en/pornstar/
   - dpfanatics.com/en/pornstar/
+  - evilangel.com/en/pornstar/
   - extremepickups.com/en/pornstar/
   - famedigital.com/en/pornstar/
+  - femalesubmission.com/en/pornstar/
   - femboyish.com/en/pornstar/
   - filthykings.com/en/pornstar/
   - footsiebabes.com/en/pornstar/
@@ -90,6 +107,7 @@ metadata:
   - forbvr.com/en/pornstar/
   - futasentaisquad.com/en/pornstar/
   - gangbangcreampie.com/en/pornstar/
+  - genderxfilms.com/en/pornstar/
   - getupclose.com/en/pornstar/
   - girlcore.com/en/pornstar/
   - girlfriendsfilms.com/en/pornstar/
@@ -136,6 +154,7 @@ metadata:
   - sextapelesbians.com/en/pornstar/
   - shapeofbeauty.com/en/pornstar/
   - soapymassage.com/en/pornstar/
+  - tabooheat.com/en/pornstar/
   - taboovrporn.com/en/pornstar/
   - teensneaks.com/en/pornstar/
   - throated.com/en/pornstar/
@@ -165,7 +184,9 @@ metadata:
   - alettaoceanempire.com/en/video/
   - allblackx.com/en/video/
   - allgirlmassage.com/en/video/
+  - analacrobats.com/en/video/
   - analteenangels.com/en/video/
+  - analtrixxx.com/en/video/
   - asmrfantasy.com/en/video/
   - assholefever.com/en/video/
   - bethecuck.com/en/video/
@@ -176,9 +197,11 @@ metadata:
   - blowpass.com/en/video/
   - brandnewfaces.com/en/video/
   - bushybushy.com/en/video/
+  - buttman.com/en/video/
   - caughtfapping.com/en/video/
   - chaosmen.com/en/video/
   - clubfantasymassage.com/en/video/
+  - cockchokingsluts.com/en/video/
   - coupleswapping.com/en/video/
   - cumshotoasis.com/en/video/
   - currycreampie.com/en/video/
@@ -190,10 +213,12 @@ metadata:
   - diabolic.com/en/video/
   - disruptivefilms.com/en/video/
   - dpfanatics.com/en/video/
+  - evilangel.com/en/video/
   - extremepickups.com/en/video/
   - famedigital.com/en/video/
   - familysexmassage.com/en/video
   - fantasymassage.com/en/video/
+  - femalesubmission.com/en/video/
   - femboyish.com/en/video/
   - filthykings.com/en/video/
   - footsiebabes.com/en/video/
@@ -202,6 +227,8 @@ metadata:
   - futasentaisquad.com/en/video/
   - futaworld.com/en/video/
   - gangbangcreampie.com/en/video/
+  - gapingangels.com/en/video/
+  - genderxfilms.com/en/video/
   - getupclose.com/en/video/
   - girlcore.com/en/video/
   - girlfriendsfilms.com/en/video/
@@ -220,11 +247,14 @@ metadata:
   - howwomenorgasm.com/en/video/
   - interracialvision.com/en/video/
   - isthisreal.com/en/video/
+  - jakemalone.com/en/video/
   - jerk-buddies.com/en/video/
   - joimom.com/en/video/
+  - jonnidarkkoxxx.com/en/video/
   - joymii.com/en/video/
   - kissmefuckme.com/en/video/
   - ladygonzo.com/en/video/
+  - latexplaytime.com/en/video/
   - lesbianx.com/en/video/
   - lethalhardcore.com/en/video/
   - lethalhardcorevr.com/en/video/
@@ -252,8 +282,11 @@ metadata:
   - oopsieanimated.com/en/video/
   - orgytrain.com/en/video/
   - outofthefamily.com/en/video/
+  - pansexualx.com/en/video/
+  - pantypops.com/en/video/
   - peternorth.com/en/video/
   - petited.com/en/video/
+  - povblowjobs.com/en/video/
   - povmassage.com/en/video/
   - povthis.com/en/video/
   - prettydirty.com/en/video/
@@ -269,17 +302,23 @@ metadata:
   - soapymassage.com/en/video/
   - squirtalicious.com/en/video/
   - squirtinglesbian.com/en/video/
+  - strapattackers.com/en/video/
   - superhornyfuntime.com/en/video/
+  - tabooheat.com/en/video/
   - taboovrporn.com/en/video/
   - teensneaks.com/en/video/
   - thebrats.com/en/video/
   - throated.com/en/video/
+  - tittycreampies.com/en/video/
   - toywithme.com/en/video/
   - transfixed.com/en/video/
   - transgressivefilms.com/en/video/
+  - transgressivexxx.com/en/video/
+  - transsexualangel.com/en/video/
   - transsexualroadtrip.com/en/video/
   - trickyspa.com/en/video/
   - truelesbian.com/en/video/
+  - tsfactor.com/en/video/
   - upclosevr.com/en/video/
   - vivid.com/en/video/
   - vividclassic.com/en/video/
@@ -294,10 +333,18 @@ metadata:
   trigger_words:
   - Adult Time
   - AdultTime
+  - Evil Angel
+  - EvilAngel
+  - Female Submission
+  - FemaleSubmission
+  - Gender X Films
+  - GenderXFilms
+  - Taboo Heat
+  - TabooHeat
   preferred_phase: 2
-version: "20261229.072233"
-date: "2026-12-29 07:22:33"
-content_hash: c1255c0cb283906db35c3e63c05188a42093d684f30e1b4d296685002b8c89a5
+version: "20261229.074047"
+date: "2026-12-29 07:40:47"
+content_hash: afec5ca52f39f347277c08de745c75ead2029313d2add0d52b283dc6c51e1b42
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

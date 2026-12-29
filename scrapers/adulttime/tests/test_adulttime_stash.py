@@ -147,7 +147,8 @@ def test_parse_gallery_and_group():
     assert gallery["studio"]["parent"] == {"name": "Girlsway (Network)"}
 
     original = at.movie_scenes
-    at.movie_scenes = lambda movie_id: [{"release_date": "2027-01-29"}]
+    at.movie_scenes = lambda movie_id, *args, **kwargs: [
+        {"release_date": "2027-01-29"}]
     try:
         group = at.parse_group(MOVIE)
     finally:
@@ -166,11 +167,11 @@ def test_clean_title_strips_site_and_resolution():
         "A Roommates Duty")
 
 
-def test_algolia_searches_are_network_wide(monkeypatch):
+def test_algolia_searches_cover_all_catalogues(monkeypatch):
     calls = []
 
-    def fake_search(index, payload):
-        calls.append((index, payload))
+    def fake_search(index, payload, source="adulttime"):
+        calls.append((source, index, payload))
         return {"hits": []}
 
     monkeypatch.setattr(at, "algolia_search", fake_search)
@@ -181,13 +182,21 @@ def test_algolia_searches_are_network_wide(monkeypatch):
     at.photoset_by_id("164479")
     at.movie_by_id("165959")
 
-    assert calls[0][0] == "all_scenes"
-    assert "filters" not in calls[0][1]
-    assert calls[1][1]["filters"] == "clip_id:289773"
-    assert calls[2][0] == "all_actors_latest_desc"
-    assert calls[3][1]["filters"] == "actor_id:124952"
-    assert calls[4][0] == "all_photosets"
-    assert calls[5][0] == "all_movies"
+    assert {source for source, _, _ in calls} == set(at.CATALOGUES)
+    assert any(index == "all_scenes" and "filters" not in payload
+               for _, index, payload in calls)
+    assert any(index == "all_scenes"
+               and payload.get("filters") == "clip_id:289773"
+               for _, index, payload in calls)
+    assert any(index == "all_actors_latest_desc"
+               and payload.get("filters") == "actor_id:124952"
+               for _, index, payload in calls)
+    assert any(index == "all_photosets"
+               and payload.get("filters") == "set_id:164479"
+               for _, index, payload in calls)
+    assert any(index == "all_movies"
+               and payload.get("filters") == "movie_id:165959"
+               for _, index, payload in calls)
 
 
 def test_missing_searches_return_empty_lists(monkeypatch):
@@ -309,9 +318,102 @@ def test_brand_domains_are_declared_in_manifest():
         assert f"{domain}.com/en/video/" in actions
         assert f"{domain}.com/en/pornstar/" in manifest
         assert f"{domain}.com/en/photo/" in manifest
-    # Community scrapers already cover these brand sites; do not duplicate
-    # their URL routing inside the Adult Time package.
-    for domain in ("evilangel", "genderxfilms", "tabooheat"):
-        assert f"{domain}.com/en/video/" not in manifest
-        assert f"{domain}.com/en/video/" not in actions
+    for domain in ("evilangel", "genderxfilms", "tabooheat",
+                   "femalesubmission"):
         assert domain in at.PUBLIC_DOMAINS
+        assert f"{domain}.com/en/video/" in manifest
+        assert f"{domain}.com/en/video/" in actions
+        assert f"{domain}.com/en/pornstar/" in manifest
+    for domain in at.EVILANGEL_DOMAINS:
+        assert f"{domain}.com/en/video/" in manifest
+        assert f"{domain}.com/en/video/" in actions
+    for pattern in (
+        "evilangel.com/en/photo/", "evilangel.com/en/video/",
+        "genderxfilms.com/en/photo/", "genderxfilms.com/en/video/",
+        "tabooheat.com/en/photo/", "tabooheat.com/en/video/",
+    ):
+        assert pattern in manifest
+        assert pattern in actions
+    for pattern in (
+        "evilangel.com/en/movie/", "pansexualx.com/en/movie/",
+        "transgressivexxx.com/en/movie/", "tsfactor.com/en/movie/",
+        "genderxfilms.com/en/movie/",
+    ):
+        assert pattern in manifest
+        assert pattern in actions
+
+
+def test_source_routing_for_merged_brands():
+    assert at._source_for_url(
+        "https://www.analacrobats.com/en/video/evilangel/Scene/199401"
+    ) == "evilangel"
+    assert at._source_for_url(
+        "https://www.evilangel.com/en/video/evilangel/Scene/292020"
+    ) == "evilangel"
+    assert at._source_for_url(
+        "https://www.genderxfilms.com/en/video/genderxfilms/Scene/293403"
+    ) == "genderxfilms"
+    assert at._source_for_url(
+        "https://www.tabooheat.com/en/video/tabooheat/Scene/293771"
+    ) == "tabooheat"
+    assert at._source_for_url(
+        "https://www.femalesubmission.com/en/video/femalesubmission/"
+        "Coming-Home/144430"
+    ) == "adulttime"
+
+
+def test_evilangel_studio_and_parent_mapping():
+    hit = _brand_scene(
+        "evilangel", "evilangel", "AnalPlaytime", "Evilangel",
+        "Natasha-RiosPolly-Petrova-Set-2", "199401")
+    hit["network_id"] = "8"
+    scene = at.parse_scene(hit)
+    assert scene["url"] == (
+        "https://www.evilangel.com/en/video/evilangel/"
+        "Natasha-RiosPolly-Petrova-Set-2/199401")
+    assert scene["studio"] == {
+        "name": "Anal Acrobats",
+        "parent": {"name": "Evil Angel"},
+    }
+
+    hit = _brand_scene(
+        "tsfactor", "evilangel", "Transsexual Angel", "Evilangel",
+        "Scene", "123456")
+    hit["network_id"] = "8"
+    scene = at.parse_scene(hit)
+    assert scene["studio"] == {
+        "name": "TS Factor",
+        "parent": {"name": "Evil Angel"},
+    }
+
+    hit = _brand_scene(
+        "evilangel", "evilangel", "Evil Angel ", "Evilangel",
+        "Scene", "123456")
+    hit["network_id"] = "8"
+    scene = at.parse_scene(hit)
+    assert scene["studio"] == {"name": "Evil Angel"}
+
+
+def test_genderx_and_tabooheat_studio_mapping():
+    hit = _brand_scene(
+        "genderxfilms", "genderxfilms", "GenderXFilms", "genderx",
+        "Trans-Ladies-In-Lingerie---Scene-2", "293403")
+    scene = at.parse_scene(hit)
+    assert scene["url"] == (
+        "https://www.genderxfilms.com/en/video/genderxfilms/"
+        "Trans-Ladies-In-Lingerie---Scene-2/293403")
+    assert scene["studio"] == {"name": "GenderXFilms"}
+
+    hit["channels"] = [
+        {"name": "3rdDegreeFilms", "type": "Partner Channel"},
+    ]
+    assert at.parse_scene(hit)["studio"] == {"name": "3rd Degree"}
+
+    hit = _brand_scene(
+        "tabooheat", "tabooheat", "Taboo Heat", None,
+        "Cory-Chase---My-Cheating-Step-Mom", "293771")
+    scene = at.parse_scene(hit)
+    assert scene["url"] == (
+        "https://www.tabooheat.com/en/video/tabooheat/"
+        "Cory-Chase---My-Cheating-Step-Mom/293771")
+    assert scene["studio"] == {"name": "Adult Time x Taboo Heat"}

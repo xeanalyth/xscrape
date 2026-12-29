@@ -42,7 +42,7 @@ _XSCRAPE_SHARED = os.path.join(
     os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "_xscrape_shared")
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
-from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.stash import normalise_stash_result as _normalise_stash_result
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
 
@@ -52,6 +52,40 @@ AUTH_URLS = (
     "https://www.21sextury.com/en/videos/",
     "https://www.adulttime.com/en/videos/",
 )
+EVILANGEL_DOMAINS = (
+    "analacrobats", "analtrixxx", "buttman", "cockchokingsluts",
+    "evilangel", "gapingangels", "jakemalone", "jonnidarkkoxxx",
+    "latexplaytime", "pansexualx", "pantypops", "povblowjobs",
+    "strapattackers", "tittycreampies", "transgressivexxx",
+    "transsexualangel", "tsfactor",
+)
+SOURCE_DOMAINS = {
+    "adulttime": "adulttime",
+    "evilangel": "evilangel",
+    "genderxfilms": "genderxfilms",
+    "tabooheat": "tabooheat",
+}
+SOURCE_AUTH_URLS = {
+    "adulttime": AUTH_URLS,
+    "evilangel": (
+        "https://www.evilangel.com/en/videos/",
+        "https://www.evilangel.com/",
+    ),
+    "genderxfilms": (
+        "https://www.genderxfilms.com/en/videos/",
+        "https://www.genderxfilms.com/",
+    ),
+    "tabooheat": (
+        "https://www.tabooheat.com/en/videos/",
+        "https://www.tabooheat.com/",
+    ),
+}
+CATALOGUES = tuple(SOURCE_DOMAINS)
+HOST_CATALOGUE = {domain: "evilangel" for domain in EVILANGEL_DOMAINS}
+HOST_CATALOGUE.update({
+    "genderxfilms": "genderxfilms",
+    "tabooheat": "tabooheat",
+})
 IMAGE_CDN = "https://images03-fame.gammacdn.com"
 TRANSFORM_IMAGE_CDN = "https://transform.gammacdn.com"
 USER_AGENT = (
@@ -87,7 +121,9 @@ EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
 SITE_NOISE_RE = re.compile(
     r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\b(?:adult\s*time|adulttime|"
-    r"21\s*sextury|pure\s*taboo|girlsway|devils?\s*film|joymii)\b\s*"
+    r"21\s*sextury|pure\s*taboo|girlsway|devils?\s*film|joymii|"
+    r"female\s*submission|femalesubmission|evil\s*angel|evilangel|"
+    r"gender\s*x\s*films?|genderxfilms|taboo\s*heat|tabooheat)\b\s*"
     r"(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*",
     re.I,
 )
@@ -105,7 +141,7 @@ class ScraperError(RuntimeError):
 
 
 _proxy_override: Optional[str] = None
-_algolia_auth: Optional[Dict[str, str]] = None
+_algolia_auths: Dict[str, Dict[str, str]] = {}
 
 
 def _normalize_proxy(value: Any) -> str:
@@ -255,24 +291,35 @@ def _extract_auth(markup: str) -> Dict[str, str]:
     raise ScraperError("Could not find Algolia credentials on the page")
 
 
-def algolia_auth() -> Dict[str, str]:
-    global _algolia_auth  # noqa: PLW0603
-    if _algolia_auth is None:
-        last_error: Optional[Exception] = None
-        for url in AUTH_URLS:
-            try:
-                _algolia_auth = _extract_auth(http_text(url))
-                break
-            except ScraperError as exc:
-                last_error = exc
-        if _algolia_auth is None:
-            raise ScraperError(
-                f"Could not find Algolia credentials: {last_error}")
-    return _algolia_auth
+def _source_for_url(value: Any) -> str:
+    host = _host_name(value)
+    return HOST_CATALOGUE.get(host or "", "adulttime")
 
 
-def algolia_search(index: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-    auth = algolia_auth()
+def algolia_auth(source: str = "adulttime") -> Dict[str, str]:
+    cached = _algolia_auths.get(source)
+    if cached is not None:
+        return cached
+    urls = SOURCE_AUTH_URLS.get(source)
+    if not urls:
+        raise ScraperError(f"Unknown catalogue source: {source}")
+    last_error: Optional[Exception] = None
+    for url in urls:
+        try:
+            auth = _extract_auth(http_text(url))
+            _algolia_auths[source] = auth
+            return auth
+        except ScraperError as exc:
+            last_error = exc
+    raise ScraperError(
+        f"Could not find Algolia credentials for {source}: {last_error}")
+
+
+def algolia_search(index: str, payload: Dict[str, Any],
+                   source: str = "adulttime") -> Dict[str, Any]:
+    auth = algolia_auth(source)
+    domain = SOURCE_DOMAINS.get(source, "adulttime")
+    origin = f"https://www.{domain}.com"
     url = (
         f"https://{auth['app_id']}-dsn.algolia.net/1/indexes/"
         f"{urllib.parse.quote(index, safe='')}/query"
@@ -281,8 +328,8 @@ def algolia_search(index: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         "Content-Type": "application/json",
         "X-Algolia-Application-Id": auth["app_id"],
         "X-Algolia-API-Key": auth["api_key"],
-        "Referer": f"{BASE}/",
-        "Origin": BASE,
+        "Referer": f"{origin}/",
+        "Origin": origin,
         "User-Agent": USER_AGENT,
     }
     body = json.dumps(payload).encode("utf-8")
@@ -292,71 +339,136 @@ def algolia_search(index: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     return result
 
 
+def _match_score(value: Any, query: str) -> int:
+    query_text = normalize_title(str(query or ""))
+    text = normalize_title(str(value or ""))
+    if not query_text:
+        return 0
+    if text == query_text:
+        return 0
+    if text.startswith(query_text):
+        return 1
+    if query_text in text:
+        return 2
+    query_words = set(query_text.split())
+    words = set(text.split())
+    if query_words and query_words <= words:
+        return 3
+    return 10 - min(len(query_words & words), 9)
+
+
+def _dedupe_hits(hits: Iterable[Dict[str, Any]],
+                 key: str) -> List[Dict[str, Any]]:
+    seen = set()
+    result = []
+    for hit in hits:
+        value = hit.get(key)
+        if value not in (None, ""):
+            if value in seen:
+                continue
+            seen.add(value)
+        result.append(hit)
+    return result
+
+
+def _search_all_hits(index: str, payload: Dict[str, Any]
+                     ) -> List[Dict[str, Any]]:
+    hits: List[Dict[str, Any]] = []
+    for source in CATALOGUES:
+        try:
+            result = algolia_search(index, payload, source=source)
+        except ScraperError:
+            if source == "adulttime":
+                raise
+            continue
+        hits.extend(hit for hit in result.get("hits") or []
+                    if isinstance(hit, dict))
+    return hits
+
+
+def _lookup_by_id(index: str, payload: Dict[str, Any],
+                  source: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    sources = [source] if source else list(CATALOGUES)
+    for current in sources:
+        try:
+            result = algolia_search(index, payload, source=current)
+        except ScraperError:
+            if current == "adulttime":
+                raise
+            continue
+        hits = [hit for hit in result.get("hits") or []
+                if isinstance(hit, dict)]
+        if hits:
+            hit = dict(hits[0])
+            hit["_catalogue"] = current
+            return hit
+    return None
+
+
 def scene_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
-    result = algolia_search("all_scenes", {
+    hits = _search_all_hits("all_scenes", {
         "query": query,
         "hitsPerPage": max(1, min(limit * 3, 100)),
         "attributesToHighlight": [],
     })
-    return [hit for hit in result.get("hits") or []
-            if isinstance(hit, dict)][:limit]
+    hits = _dedupe_hits(hits, "clip_id")
+    hits.sort(key=lambda hit: _match_score(hit.get("title"), query))
+    return hits[:limit]
 
 
-def scene_by_id(clip_id: str) -> Optional[Dict[str, Any]]:
-    result = algolia_search("all_scenes", {
+def scene_by_id(clip_id: str, source: Optional[str] = None
+                ) -> Optional[Dict[str, Any]]:
+    return _lookup_by_id("all_scenes", {
         "query": "",
         "filters": f"clip_id:{clip_id}",
         "hitsPerPage": 1,
         "attributesToHighlight": [],
-    })
-    hits = [hit for hit in result.get("hits") or [] if isinstance(hit, dict)]
-    return hits[0] if hits else None
+    }, source=source)
 
 
 def performer_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
-    result = algolia_search("all_actors_latest_desc", {
+    hits = _search_all_hits("all_actors_latest_desc", {
         "query": query,
         "hitsPerPage": max(1, min(limit * 3, 100)),
         "attributesToHighlight": [],
     })
-    return [hit for hit in result.get("hits") or []
-            if isinstance(hit, dict)][:limit]
+    hits = _dedupe_hits(hits, "actor_id")
+    hits.sort(key=lambda hit: _match_score(hit.get("name"), query))
+    return hits[:limit]
 
 
-def performer_by_id(actor_id: str) -> Optional[Dict[str, Any]]:
-    result = algolia_search("all_actors_latest_desc", {
+def performer_by_id(actor_id: str, source: Optional[str] = None
+                    ) -> Optional[Dict[str, Any]]:
+    return _lookup_by_id("all_actors_latest_desc", {
         "query": "",
         "filters": f"actor_id:{actor_id}",
         "hitsPerPage": 1,
         "attributesToHighlight": [],
-    })
-    hits = [hit for hit in result.get("hits") or [] if isinstance(hit, dict)]
-    return hits[0] if hits else None
+    }, source=source)
 
 
-def photoset_by_id(set_id: str) -> Optional[Dict[str, Any]]:
-    result = algolia_search("all_photosets", {
+def photoset_by_id(set_id: str, source: Optional[str] = None
+                   ) -> Optional[Dict[str, Any]]:
+    return _lookup_by_id("all_photosets", {
         "query": "",
         "filters": f"set_id:{set_id}",
         "hitsPerPage": 1,
         "attributesToHighlight": [],
-    })
-    hits = [hit for hit in result.get("hits") or [] if isinstance(hit, dict)]
-    return hits[0] if hits else None
+    }, source=source)
 
 
-def movie_by_id(movie_id: str) -> Optional[Dict[str, Any]]:
-    result = algolia_search("all_movies", {
+def movie_by_id(movie_id: str, source: Optional[str] = None
+                ) -> Optional[Dict[str, Any]]:
+    return _lookup_by_id("all_movies", {
         "query": "",
         "filters": f"movie_id:{movie_id}",
         "hitsPerPage": 1,
         "attributesToHighlight": [],
-    })
-    hits = [hit for hit in result.get("hits") or [] if isinstance(hit, dict)]
-    return hits[0] if hits else None
+    }, source=source)
 
 
-def movie_scenes(movie_id: str) -> List[Dict[str, Any]]:
+def movie_scenes(movie_id: str, source: str = "adulttime"
+                 ) -> List[Dict[str, Any]]:
     try:
         result = algolia_search("all_scenes", {
             "query": "",
@@ -364,7 +476,7 @@ def movie_scenes(movie_id: str) -> List[Dict[str, Any]]:
             "hitsPerPage": 100,
             "attributesToHighlight": [],
             "attributesToRetrieve": ["release_date"],
-        })
+        }, source=source)
     except ScraperError:
         return []
     return [hit for hit in result.get("hits") or [] if isinstance(hit, dict)]
@@ -576,6 +688,7 @@ SITE_ALIASES = {
     "atlevilangel": "evilangel",
     "atlevilangel-channel": "evilangel",
     "atevilangel": "evilangel",
+    "evilangelfilms-channel": "evilangel",
     "atlfilthykings": "filthykings",
     "atlfilthykings-channel": "filthykings",
     "atfilthykings": "filthykings",
@@ -584,6 +697,9 @@ SITE_ALIASES = {
     "atlgenderx": "genderxfilms",
     "atlgenderx-channel": "genderxfilms",
     "atgenderxfilms": "genderxfilms",
+    "genderxpartners": "genderxfilms",
+    "genderxpartners-channel": "genderxfilms",
+    "genderxfilms-channel": "genderxfilms",
     "atlgirlfriendsfilms": "girlfriendsfilms",
     "atlgirlfriendsfilms-channel": "girlfriendsfilms",
     "atgirlfriendsfilms": "girlfriendsfilms",
@@ -629,37 +745,40 @@ PUBLIC_DOMAINS = {
     "21naturals", "21sextreme", "21sextury", "3dgspot", "65inchhugeasses",
     "accidentalgangbang", "addicted2girls", "adulttime", "adulttimepilots",
     "ageandbeauty", "agentredgirl", "alettaoceanempire",
-    "allblackx", "allgirlmassage", "analteenangels", "asmrfantasy",
-    "assholefever", "bethecuck", "bigfatcreampie", "biphoria",
-    "blackwhitefuckfest", "blowmepov", "blowpass", "brandnewfaces",
-    "bushybushy", "caughtfapping", "chaosmen", "clubfantasymassage",
-    "coupleswapping", "cumshotoasis", "currycreampie", "devilsfilm",
-    "devilsfilmparodies", "devilsgangbangs", "devilstgirls", "dfxtra",
-    "diabolic", "disruptivefilms", "dpfanatics", "evilangel",
+    "allblackx", "allgirlmassage", "analacrobats", "analteenangels",
+    "analtrixxx", "asmrfantasy", "assholefever", "bethecuck",
+    "bigfatcreampie", "biphoria", "blackwhitefuckfest", "blowmepov",
+    "blowpass", "brandnewfaces", "bushybushy", "buttman",
+    "caughtfapping", "chaosmen", "clubfantasymassage",
+    "cockchokingsluts", "coupleswapping", "cumshotoasis", "currycreampie",
+    "devilsfilm", "devilsfilmparodies", "devilsgangbangs", "devilstgirls",
+    "dfxtra", "diabolic", "disruptivefilms", "dpfanatics", "evilangel",
     "extremepickups", "famedigital", "familysexmassage", "fantasymassage",
     "femalesubmission", "femboyish", "filthykings", "footsiebabes",
     "forbvr", "forbiddenseductions", "futasentaisquad", "futaworld",
-    "gangbangcreampie", "genderxfilms", "getupclose", "girlcore",
-    "girlfriendsfilms", "girlstryanal", "girlsunderarrest", "girlsway",
-    "girlswhofuckgirls", "givemeteens", "gostuckyourself",
+    "gangbangcreampie", "gapingangels", "genderxfilms", "getupclose",
+    "girlcore", "girlfriendsfilms", "girlstryanal", "girlsunderarrest",
+    "girlsway", "girlswhofuckgirls", "givemeteens", "gostuckyourself",
     "grannyghetto", "hairyundies", "hardx", "hentaisexschool",
     "heteroflexible", "howmenorgasm", "howwomenorgasm",
-    "interracialvision", "isthisreal", "jerk-buddies", "joimom", "joymii",
-    "kissmefuckme", "ladygonzo", "lesbianx", "lethalhardcore",
-    "lethalhardcorevr", "lezbebad", "lezcuties", "lowartfilms",
-    "massage-parlor", "milkingtable", "mixedx", "modeltime",
-    "moderndaysins", "momisamilf", "mommyblowsbest", "mommysboy",
-    "mommysgirl", "motherfuckerxxx", "muses", "myteenoasis",
-    "nastystepfamily", "nudefightclub", "nurumassage", "onlyteenblowjobs",
-    "oopsie", "oopsieanimated", "orgytrain", "outofthefamily", "peternorth",
-    "petited", "povmassage", "povthis", "prettydirty", "pridestudios",
-    "puretaboo", "sabiendemonia", "sextapelesbians", "shapeofbeauty",
-    "shewantshim", "silverstonedvd", "silviasaint", "sistertrick",
-    "soapymassage", "squirtalicious", "squirtinglesbian",
-    "superhornyfuntime", "tabooheat", "taboovrporn", "teensneaks",
-    "thebrats", "throated", "toywithme", "transfixed",
-    "transgressivefilms", "transsexualroadtrip", "trickyspa",
-    "truelesbian", "upclosevr", "vivid", "vividclassic", "webyoung",
+    "interracialvision", "isthisreal", "jakemalone", "jerk-buddies",
+    "joimom", "jonnidarkkoxxx", "joymii", "kissmefuckme", "ladygonzo",
+    "latexplaytime", "lesbianx", "lethalhardcore", "lethalhardcorevr",
+    "lezbebad", "lezcuties", "lowartfilms", "massage-parlor",
+    "milkingtable", "mixedx", "modeltime", "moderndaysins", "momisamilf",
+    "mommyblowsbest", "mommysboy", "mommysgirl", "motherfuckerxxx",
+    "muses", "myteenoasis", "nastystepfamily", "nudefightclub",
+    "nurumassage", "onlyteenblowjobs", "oopsie", "oopsieanimated",
+    "orgytrain", "outofthefamily", "pansexualx", "pantypops", "peternorth",
+    "petited", "povblowjobs", "povmassage", "povthis", "prettydirty",
+    "pridestudios", "puretaboo", "sabiendemonia", "sextapelesbians",
+    "shapeofbeauty", "shewantshim", "silverstonedvd", "silviasaint",
+    "sistertrick", "soapymassage", "squirtalicious", "squirtinglesbian",
+    "strapattackers", "superhornyfuntime", "tabooheat", "taboovrporn",
+    "teensneaks", "thebrats", "throated", "tittycreampies", "toywithme",
+    "transfixed", "transgressivefilms", "transgressivexxx",
+    "transsexualangel", "transsexualroadtrip", "trickyspa", "truelesbian",
+    "tsfactor", "upclosevr", "vivid", "vividclassic", "webyoung",
     "welikegirls", "wheretheboysarent", "whiteghetto", "wicked",
     "wolfwagner", "zerotolerancefilms",
 }
@@ -702,12 +821,142 @@ def _domain_for(hit: Dict[str, Any], preferred: Optional[str] = None) -> str:
     return "adulttime"
 
 
+EVILANGEL_NOT_CHILDREN = {"Evil Angel", "LeWood"}
+EVILANGEL_CHANNEL_NAME_MAP = {
+    "AnalPlaytime": "Anal Acrobats",
+    "Anal Trixxx": "AnalTriXXX",
+    "Belladonna": "Belladonna Entertainment",
+    "Christoph Clark": "Christoph Clark Online",
+    "Jonni Darkko": "Jonni Darkko XXX",
+    "LatexPlaytime": "Latex Playtime",
+    "Le Wood": "LeWood",
+    "Secret Crush": "Secret Crush",
+    "Evil Angel": "Evil Angel",
+    "Evil Angel Films": "Evil Angel",
+}
+EVILANGEL_SERIE_NAME_MAP = {
+    "TransPlaytime": "TS Playground",
+    "XXXmailed": "Blackmailed",
+    "Anal.Oil.Latex.": "Latex Playtime",
+}
+EVILANGEL_SITE_MAP = {
+    "iloveblackshemales": "I Love Black Shemales",
+    "johnleslie": "John Leslie",
+    "lexingtonsteele": "Lexington Steele",
+    "nachovidalhardcore": "Nacho Vidal Hardcore",
+    "pansexualx": "PansexualX",
+    "pantypops": "Panty Pops",
+    "povblowjobs": "POV Blowjobs",
+    "roccosiffredi": "Rocco Siffredi",
+    "shemaleidol": "Shemale Idol",
+    "sheplayswithhercock": "She Plays With Her Cock",
+    "strapattackers": "Strap Attackers",
+    "tittycreampies": "Titty Creampies",
+    "transgressivexxx": "TransgressiveXXX",
+    "tsfactor": "TS Factor",
+}
+EVILANGEL_MAIN_CHANNELS = {
+    "Aiden Riley", "Buttman", "Christoph's Big Natural Tits",
+    "Cock Choking Sluts", "Euro Angels", "Gaping Angels", "Jake Malone",
+    "Kevin Moore", "Transsexual Angel", "TransgressiveXXX",
+}
+PARTNER_STUDIOS = {
+    "3rdDegreeFilms": "3rd Degree",
+    "Addicted2Girls": "Addicted 2 Girls",
+    "AdultTime": "Adult Time",
+    "Adulttime": "Adult Time",
+    "ASGmax": "ASGmax Originals",
+    "Chaos Men": "ChaosMen",
+    "Chaosmen": "ChaosMen",
+    "Gloryhole": "GloryHole",
+    "Hardx": "HardX",
+    "ZeroToleranceFilms": "Zero Tolerance Films",
+}
+
+
+def _is_evilangel_hit(hit: Dict[str, Any]) -> bool:
+    if str(hit.get("network_id") or "") == "8":
+        return True
+    network = "".join(str(hit.get("network_name") or "").split()).lower()
+    if network == "evilangel":
+        return True
+    sites = {str(site or "").strip().lower()
+             for site in hit.get("availableOnSite") or []}
+    return bool(sites & set(EVILANGEL_DOMAINS))
+
+
+def _is_genderx_hit(hit: Dict[str, Any]) -> bool:
+    sites = {str(site or "").strip().lower()
+             for site in hit.get("availableOnSite") or []}
+    if sites & {"genderxfilms", "genderxpartners", "genderxfilms-channel",
+                "genderxpartners-channel", "atlgenderx-channel",
+                "atlgenderx"}:
+        return True
+    if str(hit.get("sitename") or "").strip().lower() in (
+            "genderxfilms", "genderxpartners"):
+        return True
+    network = "".join(str(hit.get("network_name") or "").split()).lower()
+    return network in ("genderx", "genderxfilms")
+
+
+def _evilangel_studio(hit: Dict[str, Any]) -> Optional[str]:
+    available_on = [str(site) for site in hit.get("availableOnSite") or []]
+    main_channel = (hit.get("mainChannel") or {}).get("name")
+    serie_name = hit.get("serie_name")
+    if serie_name == "She-Male Idol":
+        return "Shemale Idol"
+    site_match = next(
+        (site for site in EVILANGEL_SITE_MAP if site in available_on), None)
+    if site_match:
+        return EVILANGEL_SITE_MAP[site_match]
+    if serie_name in EVILANGEL_SERIE_NAME_MAP or serie_name in (
+            "PansexualX", "Panty Pops"):
+        return EVILANGEL_SERIE_NAME_MAP.get(serie_name, serie_name)
+    main_name = main_channel.strip() if isinstance(main_channel, str) else None
+    if main_name in EVILANGEL_CHANNEL_NAME_MAP:
+        return EVILANGEL_CHANNEL_NAME_MAP[main_name]
+    if main_name in EVILANGEL_MAIN_CHANNELS:
+        return main_name
+    channel_names = {
+        str(item.get("name") or "")
+        for item in hit.get("channels") or [] if isinstance(item, dict)
+    }
+    for director in ("Joey Silvera", "Mike Adriano"):
+        if director in channel_names:
+            return director
+    movie_desc = hit.get("movie_desc") or hit.get("description")
+    if movie_desc and "BAM Visions" in str(movie_desc):
+        return "BAM Visions"
+    return None
+
+
+def _partner_studio(hit: Dict[str, Any]) -> Optional[str]:
+    for channel in hit.get("channels") or []:
+        if not isinstance(channel, dict):
+            continue
+        if channel.get("type") == "Partner Channel":
+            name = (channel.get("name") or "").strip()
+            if name and name != "Bonus Content":
+                return PARTNER_STUDIOS.get(name, name)
+    return None
+
+
+def _fix_evilangel_text(text: Any) -> Any:
+    if not isinstance(text, str):
+        return text
+    return re.sub(r"(?<=[a-z])Trans", "ts", text)
+
+
 def determine_studio(hit: Dict[str, Any]) -> Optional[str]:
     available_on = hit.get("availableOnSite") or []
     main_channel = (hit.get("mainChannel") or {}).get("name")
     network_name = hit.get("network_name")
     serie_name = hit.get("serie_name")
     sitename_pretty = hit.get("sitename_pretty")
+    if _is_evilangel_hit(hit):
+        return _evilangel_studio(hit)
+    if _is_genderx_hit(hit):
+        return _partner_studio(hit) or "GenderXFilms"
     if serie_name in SERIE_NAME_MAP or serie_name in SERIE_STUDIOS:
         return SERIE_NAME_MAP.get(serie_name, serie_name)
     for site in available_on:
@@ -728,6 +977,10 @@ def determine_studio(hit: Dict[str, Any]) -> Optional[str]:
 
 
 def determine_parent(hit: Dict[str, Any], studio_name: Optional[str]) -> Optional[str]:
+    if _is_evilangel_hit(hit):
+        if not studio_name or studio_name in EVILANGEL_NOT_CHILDREN:
+            return None
+        return "Evil Angel"
     parent = NETWORK_PARENTS.get(hit.get("network_name") or "")
     if not parent or parent == studio_name:
         return None
@@ -872,14 +1125,17 @@ def parse_scene(hit: Dict[str, Any],
         raise ScraperError("Scene payload has no id or title")
 
     preferred = _host_name(source_url)
+    performer_domain = preferred or _domain_for(hit)
     details = _clean_text(hit.get("description")) or None
+    if details and _is_evilangel_hit(hit):
+        details = _fix_evilangel_text(details)
     if details and normalize_title(details) == normalize_title(title):
         details = None
 
     performers = []
     for actor in hit.get("actors") or []:
         if isinstance(actor, dict):
-            ref = _performer_ref(actor, preferred)
+            ref = _performer_ref(actor, performer_domain)
             if ref:
                 performers.append(ref)
 
@@ -1001,9 +1257,13 @@ def parse_gallery(hit: Dict[str, Any],
     if not title:
         raise ScraperError("Gallery payload has no title")
     preferred = _host_name(source_url)
+    performer_domain = preferred or _domain_for(hit)
+    details = _clean_text(hit.get("description")) or None
+    if details and _is_evilangel_hit(hit):
+        details = _fix_evilangel_text(details)
     gallery: Dict[str, Any] = {
         "title": title,
-        "details": _clean_text(hit.get("description")) or None,
+        "details": details,
         "url": source_url or _gallery_url(hit, preferred),
         "date": hit.get("date_online") or hit.get("release_date"),
         "studio": _studio_for_hit(hit),
@@ -1025,7 +1285,7 @@ def parse_gallery(hit: Dict[str, Any],
     performers = []
     for actor in actors:
         if isinstance(actor, dict):
-            ref = _performer_ref(actor, preferred)
+            ref = _performer_ref(actor, performer_domain)
             if ref:
                 performers.append(ref)
     if performers:
@@ -1038,7 +1298,8 @@ def parse_gallery(hit: Dict[str, Any],
 
 
 def parse_group(hit: Dict[str, Any],
-                source_url: Optional[str] = None) -> Dict[str, Any]:
+                source_url: Optional[str] = None,
+                catalogue: str = "adulttime") -> Dict[str, Any]:
     if not isinstance(hit, dict):
         raise ScraperError("Unexpected group payload")
     title = _clean_text(hit.get("title"))
@@ -1047,12 +1308,16 @@ def parse_group(hit: Dict[str, Any],
     preferred = _host_name(source_url)
     movie_id = str(hit.get("movie_id") or "")
     dates = [str(scene.get("release_date"))
-             for scene in movie_scenes(movie_id) if scene.get("release_date")]
+             for scene in movie_scenes(movie_id, catalogue)
+             if scene.get("release_date")]
+    synopsis = _clean_text(hit.get("description")) or None
+    if synopsis and _is_evilangel_hit(hit):
+        synopsis = _fix_evilangel_text(synopsis)
     group: Dict[str, Any] = {
         "name": title,
         "url": source_url or _group_url(hit, preferred),
         "date": max(dates) if dates else hit.get("date_created"),
-        "synopsis": _clean_text(hit.get("description")) or None,
+        "synopsis": synopsis,
         "studio": _studio_for_hit(hit),
     }
     length = hit.get("length")
@@ -1091,33 +1356,62 @@ def parse_group(hit: Dict[str, Any],
 # ---------------------------------------------------------------------------
 
 
+def _lookup_scene(value: Any, clip_id: str) -> Optional[Dict[str, Any]]:
+    text = str(value or "").strip()
+    source = _source_for_url(text) if text.startswith("http") else None
+    if source and source != "adulttime":
+        try:
+            hit = scene_by_id(clip_id, source=source)
+        except ScraperError:
+            hit = None
+        if hit:
+            return hit
+        return scene_by_id(clip_id, source="adulttime")
+    if source == "adulttime":
+        return scene_by_id(clip_id, source="adulttime")
+    return scene_by_id(clip_id)
+
+
 def fetch_scene(value: Any) -> Dict[str, Any]:
     clip_id = scene_id_from(value)
-    hit = scene_by_id(clip_id)
+    hit = _lookup_scene(value, clip_id)
     if not hit:
         raise ScraperError(f"Scene {clip_id} was not found")
     source = str(value).strip() if str(value or "").startswith("http") else None
     return parse_scene(hit, source)
 
 
+def _lookup_photoset(set_id: str, source: Optional[str]) -> Optional[Dict[str, Any]]:
+    if source and source != "adulttime":
+        try:
+            hit = photoset_by_id(set_id, source=source)
+        except ScraperError:
+            hit = None
+        if hit:
+            return hit
+        return photoset_by_id(set_id)
+    return photoset_by_id(set_id, source=source)
+
+
 def fetch_gallery(value: Any) -> Dict[str, Any]:
     text = str(value or "").strip()
     gallery_id = gallery_id_from(text)
+    source = _source_for_url(text) if text.startswith("http") else None
     if "/video/" in text:
-        scene = scene_by_id(gallery_id)
+        scene = _lookup_scene(text, gallery_id)
         if not scene:
             raise ScraperError(f"Scene {gallery_id} was not found")
         set_id = scene.get("photoset_id")
         if set_id:
-            hit = photoset_by_id(str(set_id))
+            hit = _lookup_photoset(str(set_id), source)
             if hit:
                 return parse_gallery(hit, text)
         return parse_gallery(scene, text)
-    hit = photoset_by_id(gallery_id)
+    hit = _lookup_photoset(gallery_id, source)
     if not hit:
         raise ScraperError(f"Gallery {gallery_id} was not found")
-    source = text if text.startswith("http") else None
-    return parse_gallery(hit, source)
+    source_url = text if text.startswith("http") else None
+    return parse_gallery(hit, source_url)
 
 
 def fetch_gallery_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -1142,13 +1436,28 @@ def fetch_gallery_from_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     return {}
 
 
+def _lookup_movie(movie_id: str, source: Optional[str]) -> Optional[Dict[str, Any]]:
+    if source and source != "adulttime":
+        try:
+            hit = movie_by_id(movie_id, source=source)
+        except ScraperError:
+            hit = None
+        if hit:
+            return hit
+        return movie_by_id(movie_id)
+    return movie_by_id(movie_id, source=source)
+
+
 def fetch_group(value: Any) -> Dict[str, Any]:
-    movie_id = group_id_from(value)
-    hit = movie_by_id(movie_id)
+    text = str(value or "").strip()
+    movie_id = group_id_from(text)
+    source = _source_for_url(text) if text.startswith("http") else None
+    hit = _lookup_movie(movie_id, source)
     if not hit:
         raise ScraperError(f"Group {movie_id} was not found")
-    source = str(value).strip() if str(value or "").startswith("http") else None
-    return parse_group(hit, source)
+    source_url = text if text.startswith("http") else None
+    catalogue = hit.get("_catalogue") or source or "adulttime"
+    return parse_group(hit, source_url, catalogue)
 
 
 def search_scenes(title: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
@@ -1192,12 +1501,24 @@ def _rank_performer(hit: Dict[str, Any], name: str) -> tuple:
 
 
 def fetch_performer(value: Any) -> Dict[str, Any]:
-    actor_id = performer_id_from(value)
-    hit = performer_by_id(actor_id)
+    text = str(value or "").strip()
+    actor_id = performer_id_from(text)
+    source = _source_for_url(text) if text.startswith("http") else None
+    if source and source != "adulttime":
+        try:
+            hit = performer_by_id(actor_id, source=source)
+        except ScraperError:
+            hit = None
+        if not hit:
+            hit = performer_by_id(actor_id, source="adulttime")
+    elif source == "adulttime":
+        hit = performer_by_id(actor_id, source="adulttime")
+    else:
+        hit = performer_by_id(actor_id)
     if not hit:
         raise ScraperError(f"Performer {actor_id} was not found")
-    source = str(value).strip() if str(value or "").startswith("http") else None
-    return parse_performer(hit, source)
+    source_url = text if text.startswith("http") else None
+    return parse_performer(hit, source_url)
 
 
 def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
@@ -1391,22 +1712,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 def _stash_result(value):
-    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
-    if isinstance(value, dict):
-        result = {}
-        for key, item in value.items():
-            if key == "url":
-                if "urls" not in value and item not in (None, "", [], {}):
-                    result["urls"] = [item] if isinstance(item, str) else item
-                continue
-            if key == "tags" and isinstance(item, list):
-                result[key] = _normalise_tag_list(item)
-                continue
-            result[key] = _stash_result(item)
-        return result
-    if isinstance(value, list):
-        return [_stash_result(item) for item in value]
-    return value
+    """Return the Stash JSON shape for a scraper result."""
+    return _normalise_stash_result(value)
 
 
 if __name__ == "__main__":
