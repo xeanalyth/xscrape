@@ -1,7 +1,8 @@
 id: reptyle
 name: "Reptyle (XS)"
 metadata:
-  description: Scene, performer and series metadata for the Reptyle/Gamma network sites (JSON-LD, model profiles and site search); teamskeet.com is handled by the dedicated teamskeet package.
+  index_url: https://www.teamskeet.com/movies/
+  description: Scene, performer and series metadata for the TeamSkeet/Reptyle/Gamma network sites including teamskeet.com, its substudios and the umbrella studio sites (JSON-LD, model profiles, substudio/umbrella catalogs and site search), with free public trailers via the bundled yt-dlp extractor.
   scene_urls:
   - analmom.com/movies/
   - badmilfs.com/movies/
@@ -45,6 +46,7 @@ metadata:
   - stayhomepov.com/movies/
   - stepsiblings.com/movies/
   - swappz.com/movies/
+  - teamskeet.com/movies/
   - teencurves.com/movies/
   - teenpies.com/movies/
   - teensloveanal.com/movies/
@@ -95,6 +97,7 @@ metadata:
   - stayhomepov.com/models/
   - stepsiblings.com/models/
   - swappz.com/models/
+  - teamskeet.com/models/
   - teencurves.com/models/
   - teenpies.com/models/
   - teensloveanal.com/models/
@@ -145,6 +148,7 @@ metadata:
   - stayhomepov.com/series/
   - stepsiblings.com/series/
   - swappz.com/series/
+  - teamskeet.com/series/
   - teencurves.com/series/
   - teenpies.com/series/
   - teensloveanal.com/series/
@@ -152,13 +156,282 @@ metadata:
   - thickumz.com/series/
   - tinysis.com/series/
   - usepov.com/series/
+  scrapes:
+  - Exxxtra Small
+  - BFFS
+  - Teen Pies
+  - My BabySitters Club
+  - Breeding Material
+  - Hijab Hookup
+  - Innocent High
+  - StepSiblings
+  - She's New
+  - BadMilfs
+  - Tomboyz
+  - Teen Curves
+  - Brat Tamer
+  - TeamSkeet Singles
+  - My First
+  - Teens Love Anal
+  - Oye Loca
+  - Teens Love Black Cocks
+  - Titty Attack
+  - Dyked
+  - Little Asians
+  - Mormon Girlz
+  - This Girl Sucks
+  - My Dirty Uncle
+  - TeamSkeet AllStars
+  - The Real Workout
+  - POV Life
+  - I Made Porn
+  - Thickumz
+  - Black Valley Girls
+  - GingerPatch
+  - Brace Faced
+  - StayHomePOV
+  - She Seduced Me
+  - After Dark
+  - Messy Jessy
+  - The Loft
+  - Daddy Pounds
+  - Our Little Secret
+  - Glowupz
+  - Passport Bros
+  - Ciao Bella
+  - Under the Table
+  - Hussie Pass
+  - TeamSkeet
+  - FamilyStrokes
+  - MYLF
+  - Swappz
+  - FreeUse
+  - Pervz
   category: studio
   trigger_words:
-  - Reptyle
+  - "Reptyle"
+  - "TeamSkeet"
+  - "Team Skeet"
+  - "TeamSkeet Extras"
+  - "TeamSkeetExtras"
+  - "FamilyStrokes"
+  - "Family Strokes"
+  - "MYLF"
+  - "Swappz"
+  - "FreeUse"
+  - "Free Use"
+  - "Pervz"
+  - "After Dark"
+  - "AfterDark"
+  - "Anal Mom"
+  - "AnalMom"
+  - "Ask Your Mother"
+  - "AskYourMother"
+  - "BadMilfs"
+  - "Bad Milfs"
+  - "BBC Paradise"
+  - "BBCParadise"
+  - "BFFS"
+  - "Black Step Dad"
+  - "BlackStepDad"
+  - "Black Valley Girls"
+  - "BlackValleyGirls"
+  - "Blue Collar Babes"
+  - "BlueCollarBabes"
+  - "Brace Faced"
+  - "BraceFaced"
+  - "Brat Tamer"
+  - "BratTamer"
+  - "Breeding Material"
+  - "BreedingMaterial"
+  - "Charmed"
+  - "Ciao Bella"
+  - "CiaoBella"
+  - "Dad Crush"
+  - "DadCrush"
+  - "Daddy Pounds"
+  - "DaddyPounds"
+  - "Daughter Swap"
+  - "DaughterSwap"
+  - "Dyked"
+  - "Exxxtra Small"
+  - "ExxxtraSmall"
+  - "Family Strokes Features"
+  - "FamilyStrokesFeatures"
+  - "Family Strokes: The Series"
+  - "Family Strokes The Series"
+  - "FamilyStrokes:TheSeries"
+  - "Foster Tapes"
+  - "FosterTapes"
+  - "Freaky Fembots"
+  - "FreakyFembots"
+  - "Freeuse Fantasy"
+  - "FreeuseFantasy"
+  - "Freeuse MILF"
+  - "FreeuseMILF"
+  - "Freeuse Singles"
+  - "FreeuseSingles"
+  - "Full Of JOI"
+  - "FullOfJOI"
+  - "GingerPatch"
+  - "Ginger Patch"
+  - "Glowupz"
+  - "Got MYLF"
+  - "GotMYLF"
+  - "Hijab Hookup"
+  - "HijabHookup"
+  - "Hijab Mylfs"
+  - "HijabMylfs"
+  - "Hookup Pad"
+  - "HookupPad"
+  - "Hussie Pass"
+  - "HussiePass"
+  - "I Made Porn"
+  - "IMadePorn"
+  - "Innocent High"
+  - "InnocentHigh"
+  - "Little Asians"
+  - "LittleAsians"
+  - "Lone MILF"
+  - "LoneMILF"
+  - "Lust HD"
+  - "LustHD"
+  - "Magic Mirror"
+  - "MagicMirror"
+  - "Messy Jessy"
+  - "MessyJessy"
+  - "MILF Body"
+  - "MILFBody"
+  - "Milf Taxi"
+  - "MilfTaxi"
+  - "Milfty"
+  - "Mom Drips"
+  - "MomDrips"
+  - "Mom Shoot"
+  - "MomShoot"
+  - "Mom Swap"
+  - "MomSwap"
+  - "Mommy’s Little Man"
+  - "Mommy's Little Man"
+  - "Mommy'sLittleMan"
+  - "Mormon Girlz"
+  - "MormonGirlz"
+  - "Motherfucker"
+  - "My BabySitters Club"
+  - "MyBabySittersClub"
+  - "My Dirty Uncle"
+  - "MyDirtyUncle"
+  - "My First"
+  - "MyFirst"
+  - "Mylf After Dark"
+  - "MylfAfterDark"
+  - "MYLF Blows"
+  - "MYLFBlows"
+  - "MYLF Boss"
+  - "MYLFBoss"
+  - "MYLF Features"
+  - "MYLFFeatures"
+  - "Mylf Of The Month"
+  - "MylfOfTheMonth"
+  - "MYLF Singles"
+  - "MYLFSingles"
+  - "MylfDom"
+  - "Mylf Dom"
+  - "Mylfed"
+  - "Mylfwood"
+  - "New Mylfs"
+  - "NewMylfs"
+  - "Not My Grandpa"
+  - "NotMyGrandpa"
+  - "Not My Grandpa!"
+  - "Our Little Secret"
+  - "OurLittleSecret"
+  - "Oye Loca"
+  - "OyeLoca"
+  - "Oye Mami"
+  - "OyeMami"
+  - "Passport Bros"
+  - "PassportBros"
+  - "PervDoctor"
+  - "Perv Doctor"
+  - "PervDriver"
+  - "Perv Driver"
+  - "PervMassage"
+  - "Perv Massage"
+  - "PervMom"
+  - "Perv Mom"
+  - "PervNana"
+  - "Perv Nana"
+  - "PervPrincipal"
+  - "Perv Principal"
+  - "PervTherapy"
+  - "Perv Therapy"
+  - "Pervz Features"
+  - "PervzFeatures"
+  - "Pervz Singles"
+  - "PervzSingles"
+  - "POV Life"
+  - "POVLife"
+  - "Secrets"
+  - "Shag Street"
+  - "ShagStreet"
+  - "She Seduced Me"
+  - "SheSeducedMe"
+  - "She's New"
+  - "She'sNew"
+  - "Shoplyfter"
+  - "Shoplyfter Mylf"
+  - "ShoplyfterMylf"
+  - "Sis Loves Me"
+  - "SisLovesMe"
+  - "Sis Swap"
+  - "SisSwap"
+  - "Stay Home MILF"
+  - "StayHomeMILF"
+  - "StayHomePOV"
+  - "Stay Home POV"
+  - "StepSiblings"
+  - "Step Siblings"
+  - "Swappz Features"
+  - "SwappzFeatures"
+  - "Swappz Singles"
+  - "SwappzSingles"
+  - "TeamSkeet AllStars"
+  - "TeamSkeetAllStars"
+  - "TeamSkeet Singles"
+  - "TeamSkeetSingles"
+  - "Teen Curves"
+  - "TeenCurves"
+  - "Teen Pies"
+  - "TeenPies"
+  - "Teens Love Anal"
+  - "TeensLoveAnal"
+  - "Teens Love Black Cocks"
+  - "TeensLoveBlackCocks"
+  - "The Loft"
+  - "TheLoft"
+  - "The Pickup Van"
+  - "ThePickupVan"
+  - "The Real Workout"
+  - "TheRealWorkout"
+  - "Thickumz"
+  - "This Girl Sucks"
+  - "ThisGirlSucks"
+  - "Tiger Moms"
+  - "TigerMoms"
+  - "Tiny Sis"
+  - "TinySis"
+  - "Titty Attack"
+  - "TittyAttack"
+  - "Tomboyz"
+  - "Under the Table"
+  - "UndertheTable"
+  - "Use POV"
+  - "UsePOV"
   preferred_phase: 2
-version: "20261229.054403"
-date: "2026-12-29 05:44:03"
-content_hash: 725e0443df6122953dbbce474a5c6cd0d19ac3b13fbbfefe6f3c9c3831ffb2ba
+version: "20261229.055424"
+date: "2026-12-29 05:54:24"
+content_hash: 660e7c343d8fae5b93da198ac322ae952eaba77205b35c6f15c33a726b22b508
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

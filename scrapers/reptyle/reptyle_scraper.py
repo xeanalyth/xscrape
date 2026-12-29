@@ -3,26 +3,31 @@
 
 The TeamSkeet/Reptyle/Gamma tour sites (teamskeet.com, familystrokes.com,
 mylf.com, freeuse.com, swappz.com, badmilfs.com, ...) are server-rendered
-Astro sites with a shared template:
+Astro sites with a shared template. They are metadata-only tour scrapers: the
+full scenes are members-only and only the free public trailer is available.
 
 * ``/movies/<slug>`` movie pages carry schema.org ``VideoObject`` JSON-LD
   (title, description, thumbnail, upload date, performers, tags) plus the
-  series/studio link and a Cloudflare Stream embed id.
+  series/substudio link and a Cloudflare Stream embed id.
 * ``/models/<slug>`` profile pages carry ``ProfilePage``/``Person`` JSON-LD
   and a row of physical facts (hair, ethnicity, nationality, measurements).
 * ``/search?filter=<query>`` returns video cards, including hidden cards that
   the "Load More" button reveals.
-* ``/series/<slug>`` collection pages carry ``CollectionPage`` JSON-LD.
+* ``/series`` lists every TeamSkeet substudio/series with its poster and scene
+  count, and ``/series/<slug>`` collection pages carry ``CollectionPage``
+  JSON-LD.
+* ``/series/premium`` lists the studio sites under the wider TeamSkeet /
+  Reptyle umbrella (TeamSkeet, FamilyStrokes, MYLF, Swappz, FreeUse, Pervz).
 
 The sites redirect traffic outside their allowed regions to a ``/verify``
 funnel, so proxy support follows the environment Stash runs in:
-``REPTYLE_PROXY`` (or ``--proxy``) overrides, then the standard
-``HTTPS_PROXY``/``HTTP_PROXY``/``ALL_PROXY`` variables.
+``REPTYLE_PROXY`` or ``TEAMSKEET_PROXY`` (or ``--proxy``) overrides, then the
+standard ``HTTPS_PROXY``/``HTTP_PROXY``/``ALL_PROXY`` variables.
 
 Two ways to use it:
 
 * Standalone CLI (``scene``, ``search``, ``performer``, ``performers``,
-  ``group``).
+  ``group``, ``series``, ``studios``).
 * Stash script scraper mode (``--stash <action>``) which reads a JSON fragment
   from stdin and writes a JSON fragment (or an array of fragments) to stdout.
 """
@@ -72,12 +77,79 @@ SITE_DOMAINS = (
     "teensloveanal.com", "teensloveblackcocks.com", "thickumz.com",
     "tinysis.com", "usepov.com",
 )
+# Studios and sites under the wider TeamSkeet/Reptyle umbrella, read from the
+# TeamSkeet /series/premium page. TeamSkeet is one of the six studio sites.
+UMBRELLA_STUDIOS = {
+    "TeamSkeet": "teamskeet.com",
+    "FamilyStrokes": "familystrokes.com",
+    "MYLF": "mylf.com",
+    "Swappz": "swappz.com",
+    "FreeUse": "freeuse.com",
+    "Pervz": "pervz.com",
+}
+UMBRELLA_SITES = {
+    "teamskeet.com": "TeamSkeet",
+    "familystrokes.com": "FamilyStrokes",
+    "mylf.com": "MYLF",
+    "swappz.com": "Swappz",
+    "freeuse.com": "FreeUse",
+    "pervz.com": "Pervz",
+}
+# Substudios/series listed on https://www.teamskeet.com/series. The slug maps
+# to the display name shown on the series page and scene cards.
+TEAMSKEET_SERIES = {
+    "exxxtrasmall": "Exxxtra Small",
+    "bffs": "BFFS",
+    "teenpies": "Teen Pies",
+    "my-babysitters-club": "My BabySitters Club",
+    "breeding-material": "Breeding Material",
+    "hijab-hookup": "Hijab Hookup",
+    "innocenthigh": "Innocent High",
+    "stepsiblings": "StepSiblings",
+    "shesnew": "She's New",
+    "bad-milfs": "BadMilfs",
+    "tomboyz": "Tomboyz",
+    "teen-curves": "Teen Curves",
+    "brat-tamer": "Brat Tamer",
+    "teamskeet-singles": "TeamSkeet Singles",
+    "my-first": "My First",
+    "teens-love-anal": "Teens Love Anal",
+    "oyeloca": "Oye Loca",
+    "teens-love-black-cocks": "Teens Love Black Cocks",
+    "titty-attack": "Titty Attack",
+    "dyked": "Dyked",
+    "little-asians": "Little Asians",
+    "mormon-girlz": "Mormon Girlz",
+    "this-girl-sucks": "This Girl Sucks",
+    "my-dirty-uncle": "My Dirty Uncle",
+    "all-stars": "TeamSkeet AllStars",
+    "therealworkout": "The Real Workout",
+    "povlife": "POV Life",
+    "i-made-porn": "I Made Porn",
+    "thickumz": "Thickumz",
+    "black-valley-girls": "Black Valley Girls",
+    "gingerpatch": "GingerPatch",
+    "bracefaced": "Brace Faced",
+    "stay-home-pov": "StayHomePOV",
+    "she-seduced-me": "She Seduced Me",
+    "after-dark": "After Dark",
+    "messy-jessy": "Messy Jessy",
+    "the-loft": "The Loft",
+    "daddy-pounds": "Daddy Pounds",
+    "our-little-secret": "Our Little Secret",
+    "glowupz": "Glowupz",
+    "passport-bros": "Passport Bros",
+    "ciao-bella": "Ciao Bella",
+    "under-the-table": "Under the Table",
+    "hussie-pass": "Hussie Pass",
+}
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 )
 PROXY_ENV_VARS = (
     "REPTYLE_PROXY",
+    "TEAMSKEET_PROXY",
     "HTTPS_PROXY",
     "https_proxy",
     "HTTP_PROXY",
@@ -112,7 +184,7 @@ STUDIO_MAP = {
     "DadCrush": "Dad Crush",
     "Extras": "TeamSkeet Extras",
     "GingerPatch": "Ginger Patch",
-    "Hussie Pass": "Hussie Pass (Reptyle)",
+    "Hussie Pass": "Hussie Pass",
     "StayHomePOV": "Stay Home POV",
     "StepSiblings": "Step Siblings",
     "TeenJoi": "Teen JOI",
@@ -141,6 +213,24 @@ STUDIO_MAP = {
     "MylfSelects": "MYLF Selects",
     "StayHomeMilf": "Stay Home MILF",
 }
+SERIES_NAME_BY_CASE = {
+    name.casefold(): name for name in TEAMSKEET_SERIES.values()
+}
+
+
+def canonical_series_name(name: Any, slug: Optional[str] = None) -> str:
+    """Return the canonical TeamSkeet substudio name for a series card."""
+    key = str(slug or "").strip().casefold()
+    if key and key in TEAMSKEET_SERIES:
+        return TEAMSKEET_SERIES[key]
+    text = _clean_text(name)
+    if not text:
+        return ""
+    if text.casefold() in SERIES_NAME_BY_CASE:
+        return SERIES_NAME_BY_CASE[text.casefold()]
+    return STUDIO_MAP.get(text, text)
+
+
 DEFAULT_TAGS = {
     "TeamSkeet Classics": ["Re-release"],
     "TeamSkeet Selects": ["Compilation"],
@@ -346,8 +436,9 @@ def _is_verify_url(url: str) -> bool:
 
 def _verify_error(url: str) -> ScraperError:
     return ScraperError(
-        "Reptyle site redirected %s to its region/age verification funnel; "
-        "configure REPTYLE_PROXY or HTTPS_PROXY for the site" % url,
+        "Reptyle/TeamSkeet redirected %s to its region/age verification "
+        "funnel; configure REPTYLE_PROXY, TEAMSKEET_PROXY or HTTPS_PROXY "
+        "for the site" % url,
         status=403,
     )
 
@@ -370,7 +461,8 @@ def _curl_text(url: str, proxy: str, referer: Optional[str] = None) -> str:
     except FileNotFoundError as exc:  # pragma: no cover
         raise ScraperError(
             "curl is required when a proxy is configured; install curl or "
-            "unset REPTYLE_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+            "unset REPTYLE_PROXY/TEAMSKEET_PROXY/HTTPS_PROXY/HTTP_PROXY/"
+            "ALL_PROXY"
         ) from exc
     if proc.returncode != 0:
         detail = proc.stderr.decode("utf-8", "replace").strip() or (
@@ -417,7 +509,8 @@ def _urllib_text(url: str, proxy: Optional[str],
     except urllib.error.URLError as exc:
         raise ScraperError(
             f"Request failed for {url}: {exc.reason}. Set REPTYLE_PROXY, "
-            "HTTPS_PROXY or HTTP_PROXY if the site is blocked."
+            "TEAMSKEET_PROXY, HTTPS_PROXY or HTTP_PROXY if the site is "
+            "blocked."
         ) from exc
     return body.decode(charset, "replace")
 
@@ -823,7 +916,12 @@ def parse_scene(markup: str, url: str) -> Dict[str, Any]:
         studio_name = _clean_text(anchor.group(2))
         href = _attr(attrs, "href")
         if studio_name:
-            studio_name = STUDIO_MAP.get(studio_name, studio_name)
+            series_slug = None
+            if href:
+                slug_match = re.search(r"/series/([^/?#]+)", href, re.I)
+                if slug_match:
+                    series_slug = slug_match.group(1).casefold()
+            studio_name = canonical_series_name(studio_name, series_slug)
             studio = {"name": studio_name}
             studio_url = _absolute(href, url)
             if studio_url:
@@ -898,8 +996,7 @@ def parse_scene_list(markup: str,
             body,
             r'<span\b[^>]*class=["\'][^"\']*vcard-series[^"\']*["\'][^>]*>'
             r'(.*?)</span>')
-        series_name = _clean_text(series)
-        series_name = STUDIO_MAP.get(series_name, series_name)
+        series_name = canonical_series_name(series)
         names = _match(
             body,
             r'<span\b[^>]*class=["\'][^"\']*vcard-views[^"\']*["\'][^>]*>'
@@ -1228,6 +1325,7 @@ def parse_group(markup: str, url: str) -> Dict[str, Any]:
         name = _clean_text(_match(markup, r"<h1\b[^>]*>(.*?)</h1>"))
     if not name:
         raise ScraperError("Series page has no name")
+    name = canonical_series_name(name, series_slug_from(url))
     synopsis = _clean_text(
         page.get("description") if isinstance(page, dict) else "")
     image = page.get("image") if isinstance(page, dict) else None
@@ -1259,6 +1357,127 @@ def fetch_group(value: Any) -> Dict[str, Any]:
         else:
             fragment.pop("front_image", None)
     return fragment
+
+
+# ---------------------------------------------------------------------------
+# TeamSkeet substudios and umbrella studio sites
+# ---------------------------------------------------------------------------
+
+
+def parse_series_list(markup: str,
+                      base_url: str = BASE + "/") -> List[Dict[str, Any]]:
+    """Parse the substudio/series cards from ``/series``."""
+    series: List[Dict[str, Any]] = []
+    seen = set()
+    scard_re = re.compile(
+        r'<a\b[^>]*href=["\']/series/(?P<slug>[^"\'#?]+)["\'][^>]*'
+        r'class=["\'][^"\']*\bscard\b[^"\']*["\'][^>]*>(?P<body>.*?)</a>',
+        re.S | re.I,
+    )
+    for match in scard_re.finditer(markup):
+        slug = html.unescape(match.group("slug")).strip("/").casefold()
+        if not slug or slug == "premium" or slug in seen:
+            continue
+        body = match.group("body")
+        name = _clean_text(
+            _match(body, r'class=["\'][^"\']*\bscard-name\b[^"\']*["\'][^>]*>(.*?)</div>')
+        )
+        name = canonical_series_name(name, slug)
+        if not name:
+            name = _clean_text(_match(
+                body, r'<img\b[^>]*\balt=["\']([^"\']+)["\']'))
+        count_match = re.search(
+            r'class=["\'][^"\']*\bscard-count\b[^"\']*["\'][^>]*>'
+            r'(\d+)', body, re.I)
+        image = _match(body, r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']')
+        seen.add(slug)
+        entry: Dict[str, Any] = {
+            "name": name,
+            "slug": slug,
+            "url": _absolute(f"/series/{slug}", base_url),
+            "image": _absolute(image, base_url),
+        }
+        if count_match:
+            entry["scene_count"] = int(count_match.group(1))
+        series.append(_without_empty(entry))
+    return series
+
+
+def parse_umbrella_studios(markup: str) -> List[Dict[str, Any]]:
+    """Parse the studio sites listed on the TeamSkeet /series/premium page."""
+    found: Dict[str, Dict[str, Any]] = {}
+    # The premium page renders the umbrella studios as poster cards and logo
+    # chips with /studios/ or /networkposters/ artwork and alt text naming the
+    # studio.
+    for match in re.finditer(
+            r'<img\b[^>]*\bsrc=["\']([^"\']*/(?:studios|networkposters)/[^"\']+)'
+            r'["\'][^>]*\balt=["\']([^"\']+)["\']'
+            r'|<img\b[^>]*\balt=["\']([^"\']+)["\'][^>]*\bsrc=["\']'
+            r'([^"\']*/(?:studios|networkposters)/[^"\']+)["\']',
+            markup, re.I):
+        image = match.group(1) or match.group(4)
+        alt = _clean_text(match.group(2) or match.group(3))
+        if not alt:
+            continue
+        canonical = next(
+            (studio for studio in UMBRELLA_STUDIOS
+             if studio.casefold() == alt.casefold()
+             or studio.casefold().replace(" ", "") == alt.casefold().replace(" ", "")),
+            alt,
+        )
+        key = canonical.casefold()
+        if key in found:
+            continue
+        found[key] = _without_empty({
+            "name": canonical,
+            "domain": UMBRELLA_STUDIOS.get(canonical) or UMBRELLA_SITES.get(
+                canonical.casefold()),
+            "logo": _absolute(image),
+        })
+    if not found:
+        # Fallback to the plain text labels in the network-poster row.
+        for match in re.finditer(
+                r'class=["\'][^"\']*pw-item\b[^"\']*["\'][^>]*>(.*?)</div>\s*</div>',
+                markup, re.S | re.I):
+            text = " ".join(
+                re.sub(r"<[^>]+>", " ", match.group(1)).split())
+            for name in UMBRELLA_STUDIOS:
+                if name.casefold() in text.casefold():
+                    key = name.casefold()
+                    found.setdefault(key, {
+                        "name": name,
+                        "domain": UMBRELLA_STUDIOS[name],
+                    })
+    ordered: List[Dict[str, Any]] = []
+    for name in UMBRELLA_STUDIOS:
+        entry = found.get(name.casefold())
+        if entry:
+            ordered.append(entry)
+    for key, entry in found.items():
+        if entry not in ordered:
+            ordered.append(entry)
+    return ordered
+
+def fetch_substudios(base: str = BASE) -> List[Dict[str, Any]]:
+    try:
+        markup = http_text(f"{base}/series")
+    except ScraperError:
+        return [
+            {"name": name, "slug": slug, "url": f"{base}/series/{slug}"}
+            for slug, name in TEAMSKEET_SERIES.items()
+        ]
+    return parse_series_list(markup, f"{base}/")
+
+
+def fetch_umbrella_studios(base: str = BASE) -> List[Dict[str, Any]]:
+    try:
+        markup = http_text(f"{base}/series/premium")
+    except ScraperError:
+        return [
+            {"name": name, "domain": domain}
+            for name, domain in UMBRELLA_STUDIOS.items()
+        ]
+    return parse_umbrella_studios(markup)
 
 
 # ---------------------------------------------------------------------------
@@ -1349,10 +1568,29 @@ def _cmd_group(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_series(args: argparse.Namespace) -> int:
+    results = fetch_substudios()
+    if not results:
+        print("No series found.", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_studios(args: argparse.Namespace) -> int:
+    results = fetch_umbrella_studios()
+    if not results:
+        print("No umbrella studios found.", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Scrape Reptyle network metadata (Stash-compatible fragments)."
+            "Scrape Reptyle/TeamSkeet network metadata "
+            "(Stash-compatible fragments)."
         ))
     parser.add_argument("--proxy", help="Proxy URL (overrides environment)")
     parser.add_argument(
@@ -1380,6 +1618,10 @@ def build_parser() -> argparse.ArgumentParser:
     group = sub.add_parser("group")
     group.add_argument("target")
     group.set_defaults(func=_cmd_group)
+    series = sub.add_parser("series")
+    series.set_defaults(func=_cmd_series)
+    studios = sub.add_parser("studios")
+    studios.set_defaults(func=_cmd_studios)
     return parser
 
 

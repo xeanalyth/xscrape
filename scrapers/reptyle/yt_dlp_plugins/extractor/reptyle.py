@@ -74,15 +74,29 @@ def _stream_id(webpage, video):
 
 class ReptyleIE(InfoExtractor):
     _VALID_URL = (
-        r"https?://(?:www\.)?(?:analmom|app\.reptyle|badmilfs|bbcparadise|bffs|blackvalleygirls|dadcrush|daughterswap|dyked|exxxtrasmall|familystrokes|fostertapes|freakyfembots|freeuse|freeusefantasy|freeusemilf|gingerpatch|hijabhookup|hijabmylfs|innocenthigh|latinateam|littleasians|lusthd|momswap|mormongirlz|mybabysittersclub|mylf|mylfdom|notmygrandpa|pervdoctor|pervmom|pervnana|pervprincipal|pervtherapy|pervz|povlife|shoplyfter|shoplyftermylf|sislovesme|sisswap|stayhomepov|stepsiblings|swappz|teencurves|teenpies|teensloveanal|teensloveblackcocks|thickumz|tinysis|usepov)\.com/movies/(?P<id>[^/?#]+)"
+        r"https?://(?:www\.)?(?:analmom|app\.reptyle|badmilfs|bbcparadise|bffs|blackvalleygirls|dadcrush|daughterswap|dyked|exxxtrasmall|familystrokes|fostertapes|freakyfembots|freeuse|freeusefantasy|freeusemilf|gingerpatch|hijabhookup|hijabmylfs|innocenthigh|latinateam|littleasians|lusthd|momswap|mormongirlz|mybabysittersclub|mylf|mylfdom|notmygrandpa|pervdoctor|pervmom|pervnana|pervprincipal|pervtherapy|pervz|povlife|shoplyfter|shoplyftermylf|sislovesme|sisswap|stayhomepov|stepsiblings|swappz|teamskeet|teencurves|teenpies|teensloveanal|teensloveblackcocks|thickumz|tinysis|usepov)\.com/movies/(?P<id>[^/?#]+)"
     )
     _TESTS = [
+        {
+            "url": (
+                "https://www.teamskeet.com/movies/"
+                "extreme-makeover-stepbro-edition"
+            ),
+            "info_dict": {
+                "id": "extreme-makeover-stepbro-edition",
+                "title": "Extreme Makeover Stepbro Edition",
+                "ext": "mp4",
+                "upload_date": "20180324",
+                "age_limit": 18,
+            },
+            "params": {"skip_download": True},
+        },
         {
             "url": "https://www.mylf.com/movies/doctor",
             "only_matching": True,
         },
         {
-            "url": "https://www.familystrokes.com/movies/some-other-scene",
+            "url": "https://www.teamskeet.com/movies/some-other-scene",
             "only_matching": True,
         },
     ]

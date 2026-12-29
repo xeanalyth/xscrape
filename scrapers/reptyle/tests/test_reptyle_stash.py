@@ -301,3 +301,112 @@ def test_manifest_content_hash_matches_files():
     for name in files:
         digest.update((ROOT / name).read_bytes())
     assert f"content_hash: {digest.hexdigest()}" in manifest
+
+
+def test_parse_series_list_catalog():
+    markup = (Path(__file__).parent / "fixtures" / "series_index.html").read_text(
+        encoding="utf-8")
+    series = ts.parse_series_list(markup)
+    assert [item["slug"] for item in series] == [
+        "exxxtrasmall", "bad-milfs", "bffs", "teamskeet-singles"]
+    assert series[0]["name"] == "Exxxtra Small"
+    assert series[0]["scene_count"] == 596
+    assert series[0]["url"] == "https://www.teamskeet.com/series/exxxtrasmall"
+    assert series[0]["image"].startswith("https://imgt.psmcdn.net/")
+    assert series[1]["name"] == "BadMilfs"
+    assert series[3]["name"] == "TeamSkeet Singles"
+
+
+def test_parse_umbrella_studios():
+    markup = (Path(__file__).parent / "fixtures" / "series_premium.html").read_text(
+        encoding="utf-8")
+    studios = ts.parse_umbrella_studios(markup)
+    assert [item["name"] for item in studios] == [
+        "TeamSkeet", "FamilyStrokes", "MYLF", "Swappz", "FreeUse", "Pervz"]
+    assert studios[2]["domain"] == "mylf.com"
+    assert all(item.get("logo") for item in studios)
+
+
+def test_fetch_substudios_parses_series_page(monkeypatch):
+    requested = []
+
+    def fake_http(url, proxy=None, referer=None):
+        requested.append(url)
+        return (Path(__file__).parent / "fixtures" /
+                "series_index.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(ts, "http_text", fake_http)
+    results = ts.fetch_substudios()
+    assert requested == ["https://www.teamskeet.com/series"]
+    assert results[0]["name"] == "Exxxtra Small"
+
+
+def test_fetch_umbrella_studios_parses_premium_page(monkeypatch):
+    requested = []
+
+    def fake_http(url, proxy=None, referer=None):
+        requested.append(url)
+        return (Path(__file__).parent / "fixtures" /
+                "series_premium.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(ts, "http_text", fake_http)
+    results = ts.fetch_umbrella_studios()
+    assert requested == ["https://www.teamskeet.com/series/premium"]
+    assert [item["name"] for item in results] == [
+        "TeamSkeet", "FamilyStrokes", "MYLF", "Swappz", "FreeUse", "Pervz"]
+
+
+def test_scene_studio_uses_series_catalog_canonical_name():
+    html = SCENE_HTML.replace(
+        '<a class="series-link" href="/series/exxxtrasmall">Exxxtra Small</a>',
+        '<a class="series-link" href="/series/bad-milfs">BadMilfs</a>')
+    scene = ts.parse_scene(html, SCENE_URL)
+    assert scene["studio"] == {
+        "name": "BadMilfs",
+        "url": "https://www.teamskeet.com/series/bad-milfs",
+    }
+
+
+def test_fixture_scene_parser():
+    markup = (Path(__file__).parent / "fixtures" / "scene.html").read_text(
+        encoding="utf-8")
+    scene = ts.parse_scene(
+        markup,
+        "https://www.teamskeet.com/movies/"
+        "anti-horny-spray-goes-wrong-they-cant-stop-fucking")
+    assert scene["title"] == "Anti-Horny Spray Goes Wrong: They Can’t Stop Fucking"
+    assert scene["studio"] == {
+        "name": "MYLF Singles",
+        "url": "https://www.teamskeet.com/series/mylf-singles-ts",
+    }
+    assert [p["name"] for p in scene["performers"]] == [
+        "Kayla Summers", "Serena Hill"]
+    assert "Blowjob" in [tag["name"] for tag in scene["tags"]]
+    assert scene["date"] == "2026-12-27"
+
+
+def test_fixture_performer_parser():
+    markup = (Path(__file__).parent / "fixtures" / "performer.html").read_text(
+        encoding="utf-8")
+    performer = ts.parse_performer(markup, PERFORMER_URL)
+    assert performer["name"] == "Riley Reid"
+    assert performer["country"] == "US"
+    assert performer["measurements"] == "34B-25-36"
+    assert performer["details"].startswith("What can be said")
+
+
+def test_manifest_metadata_and_series_trigger_words():
+    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
+    assert "  category: studio" in manifest
+    assert "  preferred_phase: 2" in manifest
+    assert "  trigger_words:" in manifest
+    for word in ("Reptyle", "TeamSkeet", "Team Skeet", "ExxxtraSmall",
+                 "Exxxtra Small", "FamilyStrokes", "Family Strokes",
+                 "AnalMom", "Anal Mom", "PervMom", "Perv Mom",
+                 "Shoplyfter", "Shoplyfter Mylf", "StepSiblings",
+                 "Step Siblings"):
+        assert f'  - "{word}"\n' in manifest, word
+    lower = manifest.casefold()
+    for name in ts.TEAMSKEET_SERIES.values():
+        assert name.casefold() in lower, name
+    assert (ROOT / "yt_dlp_plugins" / "extractor" / "reptyle.py").is_file()
