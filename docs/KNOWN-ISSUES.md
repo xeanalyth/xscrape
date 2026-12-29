@@ -244,34 +244,47 @@ Priority: medium (anti-bot timing).
 
 ## Partial-title scene searches — site search limits
 
-Audited 2026-12-13 against all 115 installed scene scrapers with a title
-action. For each package a real scene URL was scraped through that scraper to
-get its canonical title, then head, middle, tail and short-head fragments were
-submitted through Stash's scene-name scrape and compared with the expected
-scene. The `Partial title` column in
+Audited 2026-12-29 against all 181 installed scene scrapers with a scene name
+or fragment action. For each package the audit picked one split-friendly scene
+title (a library scene, curated live target or scraper search result), scraped
+its canonical title by URL where reachable, then submitted head, middle, tail
+and short-head fragments through Stash's scene-name scrape (or the fragment
+title input for fragment-only packages) and compared with the expected scene.
+The `Partial title` column in
 [SCRAPER-FEATURES.md](SCRAPER-FEATURES.md) marks each package, and the raw
-data is under `logs/partial-titles/20261213-175036/`.
+data is under `logs/partial-titles/20261229-225350/`.
 
-The packages below return the full-title match but did not resolve at least one
-partial fragment to the expected scene. This is a search limitation, not a
-parser regression; a full title or filename still scrapes correctly.
+Result: **92 pass, 46 partial, 26 wrong, 8 no results, 3 too short to split and
+6 no target**. The packages below return the full-title match but did not
+resolve every tested partial fragment to the expected scene. This is a search
+limitation, not a parser regression; a full title or filename still scrapes
+correctly.
 
-**Site search does not return the scene for partial phrases (24):** 12MILF,
-Beeg (tag search only), BiGuysFuck, FetishShrine, avexxx, bdsmhole,
-pornicom, sleazyneasy, trahkino, KinkyTom, ManyVids, MyVidster,
-Nuvid, PimpBunny, PornMegaload, RoccoSiffrediFilms, StepRoleplay, TheFantazy,
-XXXBunker, Xfeed, YouPorn, YouSexMe, ZenPorn, xHamster.
+**Partial matches — some fragments resolve, others miss or pick another scene
+(46):** 3movs, 4kporn, avexxx, aznude, babestube, bangbros, definebabe,
+eastboys, eros, faphouse, fapnado, gaybingo, gayxnow, hotmovies, inporn, kink,
+maxporn, megatube, mypervyfamily, noaporn, okxxx, peekvids, playvids,
+pornbaker, pornbimbo, porndoe, porngem, pornhat, pornkut, porntrex, pornzog,
+privatehomeclips, realitykings, realitylovers, sinx, subbyhubby, teentuber,
+tporn, tuboff, uanal, upornia, vxxx, wapbold, xcavy, xhamster, youjizz.
 
-**Result selection needs the same word-coverage matcher used by RedTube (22):**
-01Tube, Aznude, DefineBabe, EastBoys, Eporner, FapHouse, Fuxxx,
-GayHDPorno, HotGuysFuck, 3movs, analdin, babestube, porngem,
-xozilla, Kink, MyPervyFamily, PornHat, PornZog, TeenTuber, WapBold, XVideos,
-YouJizz. In these cases the expected scene is in the site's search results but
-the scraper's exact/prefix matcher falls back to a different hit. Applying the
-RedTube word-coverage score selects the right scene for 42 of the 50 affected
-fragments; the rest are ambiguous two- or three-word fragments that also match
-shorter titles.
+**Wrong scene or no results — no fragment resolved (34):** 12milf, anyporn,
+assylum, bdsmhole, beeg, blurredmedia, czechav, gosexpod, heavyfetish,
+jizzbunker, kinkytom, manyvids, myvidster, pornbox, pornicom, pornmegaload,
+sleazyneasy, someporn, thefantazy, waybig, xfeed, xhamstertv, xxxbunker,
+youporn, yousex, zenporn, abbywinters, crazyporn, exploitedteens, love4porn,
+pimpbunny, pornoreino, pornotubeguru, steproleplay. This includes site search
+limits, noisy result ordering, and blocked/solver-dependent sites
+(`crazyporn`, `love4porn`, `pimpbunny`, `pornotubeguru`, `steproleplay`) whose
+searches returned errors during the run. `abbywinters` is fragment-only and
+does not implement title search.
 
-Priority: medium for the matcher group (wrong scene can be attached to a file),
-low for the rest (the lookup returns a miss or another result rather than a
-parse failure).
+**Not assessed (9):** `corbinfisher`, `czechhunter` and `pornolab` have titles
+too short to split (fragment-only scrapers or numbered-series titles);
+`clubseventeen`, `loyalfans` and `nubiles` are fragment-only or blocked on
+public pages; `gayhdporno`, `hqporner` and `xredwap` had no reachable target
+from the configured egress.
+
+Priority: medium for the wrong-scene group (a wrong scene can be attached to a
+file), low for the rest (the lookup returns a miss or another result rather
+than a parse failure).

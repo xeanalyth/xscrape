@@ -82,54 +82,71 @@ MARKDOWN_COLUMNS = [
 ]
 
 # Notes that cannot be inferred from the manifest.
-# Partial-title search results from the 2026-12-13 audit of all 115 installed
-# scene scrapers. True means every tested head/middle/tail fragment resolved to
-# the expected scene; False means at least one fragment returned another scene
-# or no result; None means the title was too short to split, no target was
-# available, or the package was added after the audit. Refresh the raw data with
-# the partial-title audit described in docs/BACKLOG.md.
+# Partial-title search results from the 2026-12-29 audit of all 181 installed
+# scene scrapers with a scene name or fragment action. True means every tested
+# head/middle/tail/short-head fragment resolved to the expected scene; False
+# means at least one fragment returned another scene or no result; None means
+# the title was too short to split, no target was available, or the package was
+# not assessable. Refresh the raw data with builder/partial_title_audit.py.
 PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     # Supported: every tested partial resolved to the expected scene.
-    "alohatube": True, "analvids": True, "bigvideo": True,
-    "darknessporn": True, "drtuber": True, "fakings": True,
-    "familystrokes": True, "faplane": True, "fapnado": True,
-    "gaywire": True, "iafd": True, "iceporn": True, "inporn": True,
-    "iporntv": True, "ixxx": True, "keporn": True, "letsdoeit": True,
-    "mofos": True, "nastyclub": True, "pornbaker": True, "porndoe": True,
-    "pornflip": True, "pornhub": True, "pornone": True, "pornslash": True,
-    "porntry": True, "privatehomeclips": True, "prnvids": True,
-    "punishworld": True, "redtube": True, "sexyhub": True, "someporn": True,
-    "stiefmutter": True, "teen21": True,
-    "thumbzilla": True, "touchmywife": True, "tporn": True,
-    "tubebdsm": True, "uanal": True, "vidzx": True, "vip4k": True,
-    "vxxx": True, "whynotbi": True, "worldphq": True, "xnxx": True,
+    "01tube": True, "2beeg": True, "adultempire": True, "adulttime": True,
+    "alohatube": True, "analdin": True, "analvids": True, "apornvideo": True,
+    "bang": True, "bdsmx": True, "bigfuck": True, "bigvideo": True,
+    "boyfriendtv": True, "brazzers": True, "camsoda": True,
+    "classicretrosex": True, "darknessporn": True, "drtuber": True,
+    "eporner": True, "extrememoviepass": True, "fakings": True,
+    "familytherapyxxx": True, "faplane": True, "fetishshrine": True,
+    "freeones": True, "fuxxx": True, "gay0day": True, "gaywire": True,
+    "hdtube": True, "hdzog": True, "hegre": True, "hobbyporn": True,
+    "hotntubes": True, "iafd": True, "iceporn": True, "inxxx": True,
+    "iporntv": True, "ixxx": True, "justsextube": True, "keporn": True,
+    "kingtwinks": True, "letsdoeit": True, "littlecapricedreams": True,
+    "manporn": True, "mofos": True, "mydirtyhobby": True, "nastyclub": True,
+    "niceporn": True, "nuvid": True, "oopsfamily": True, "pornflip": True,
+    "pornhub": True, "pornid": True, "pornlux": True, "pornone": True,
+    "pornslash": True, "porntry": True, "prnvids": True, "punishworld": True,
+    "qorno": True, "ratxxx": True, "redtube": True, "reptyle": True,
+    "roccosiffredifilms": True, "rule34video": True, "sexcom": True,
+    "sexvid": True, "sexyhub": True, "stiefmutter": True,
+    "subspaceland": True, "teen21": True, "teenporn24": True,
+    "thegay": True, "thumbzilla": True, "touchmywife": True,
+    "trahkino": True, "tubebdsm": True, "tubeon": True, "txxx": True,
+    "ukdevilz": True, "vidzx": True, "vikiporn": True, "vip4k": True,
+    "whynotbi": True, "worldphq": True, "xcafe": True, "xgroovy": True,
+    "xnxx": True, "xozilla": True, "xvideos": True, "xxxi": True,
+    "youngtek": True,
     # Not reliable: the expected scene was in the results but another scene was
     # selected, or the site's own search did not return it for partial phrases.
-    "01tube": False, "12milf": False, "aznude": False, "beeg": False,
-    "definebabe": False,
-    "eastboys": False, "eporner": False, "faphouse": False,
-    "fetishshrine": False, "fuxxx": False, "gayhdporno": False,
-    "kink": False, "kinkytom": False,
-    "manyvids": False, "mypervyfamily": False, "myvidster": False,
-    "nuvid": False, "pimpbunny": False, "pornhat": False,
-    "pornmegaload": False, "pornzog": False, "roccosiffredifilms": False,
-    "steproleplay": False, "teentuber": False, "thefantazy": False,
-    "wapbold": False, "xfeed": False, "xhamster": False, "xvideos": False,
-    "xxxbunker": False, "youjizz": False, "youporn": False, "yousex": False,
-    "zenporn": False,
-    # Not assessed: title too short to split, no target, or added later.
-    "bang": None,
-    "bangbros": None, "bdsmx": None, "blurredmedia": None,
-    "boyfriendtv": None, "brazzers": None,
-    "classicretrosex": None, "czechhunter": None, "gay0day": None,
-    "gayxnow": None,
-    "hdzog": None, "hqporner": None, "justsextube": None, "loyalfans": None,
-    "manporn": None, "pornolab": None, "pornotubeguru": None,
-    "qorno": None, "realitykings": None,
-    "realitylovers": None, "rule34video": None, "subbyhubby": None,
-    "txxx": None,
-    "xcavy": None, "xcafe": None, "xredwap": None,
-    "okxxx": None, "youngtek": None,
+    "12milf": False, "3movs": False, "4kporn": False, "abbywinters": False,
+    "anyporn": False, "assylum": False, "avexxx": False, "aznude": False,
+    "babestube": False, "bangbros": False, "bdsmhole": False, "beeg": False,
+    "blurredmedia": False, "crazyporn": False, "czechav": False,
+    "definebabe": False, "eastboys": False, "eros": False,
+    "exploitedteens": False, "faphouse": False, "fapnado": False,
+    "gaybingo": False, "gayxnow": False, "gosexpod": False,
+    "heavyfetish": False, "hotmovies": False, "inporn": False,
+    "jizzbunker": False, "kink": False, "kinkytom": False,
+    "love4porn": False, "manyvids": False, "maxporn": False,
+    "megatube": False, "mypervyfamily": False, "myvidster": False,
+    "noaporn": False, "okxxx": False, "peekvids": False,
+    "pimpbunny": False, "playvids": False, "pornbaker": False,
+    "pornbimbo": False, "pornbox": False, "porndoe": False,
+    "porngem": False, "pornhat": False, "pornicom": False,
+    "pornkut": False, "pornmegaload": False, "pornoreino": False,
+    "pornotubeguru": False, "porntrex": False, "pornzog": False,
+    "privatehomeclips": False, "realitykings": False,
+    "realitylovers": False, "sinx": False, "sleazyneasy": False,
+    "someporn": False, "steproleplay": False, "subbyhubby": False,
+    "teentuber": False, "thefantazy": False, "tporn": False,
+    "tuboff": False, "uanal": False, "upornia": False, "vxxx": False,
+    "wapbold": False, "waybig": False, "xcavy": False, "xfeed": False,
+    "xhamster": False, "xhamstertv": False, "xxxbunker": False,
+    "youjizz": False, "youporn": False, "yousex": False, "zenporn": False,
+    # Not assessed: title too short to split, no target, or blocked target.
+    "clubseventeen": None, "corbinfisher": None, "czechhunter": None,
+    "gayhdporno": None, "hqporner": None, "loyalfans": None,
+    "nubiles": None, "pornolab": None, "xredwap": None,
 }
 TITLE_ACTIONS = ("sceneByName", "sceneByFragment", "sceneByQueryFragment")
 
@@ -504,11 +521,11 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
         "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for marketplaces and aggregators.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
-        "- **Partial title** — `✓` head/middle/tail fragments of a known scene"
-        " title resolved to that scene in the 2026-12-13 audit; `✗` at least one"
-        " tested fragment returned another scene or no result; `?` not assessed"
-        " (title too short to split, no target, or package added later); `—` no"
-        " scene title action.",
+        "- **Partial title** — `✓` head/middle/tail/short-head fragments of a"
+        " known scene title resolved to that scene in the 2026-12-29 audit;"
+        " `✗` at least one tested fragment returned another scene or no result;"
+        " `?` not assessed (title too short to split, no target, or package"
+        " added later); `—` no scene title action.",
         "",
         "## Network requirements",
         "",

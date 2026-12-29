@@ -146,6 +146,12 @@ When a daily test fails, classify it before changing code:
   python builder/build_release.py --all --dry-run --output /tmp/xscrape-dist
   ```
 
+- Refresh the `Partial title` column with
+  `python3 builder/partial_title_audit.py`. The read-only audit picks one
+  split-friendly scene title per scraper, runs head/middle/tail/short-head
+  searches through Stash, writes `logs/partial-titles/<timestamp>/`, and emits
+  `matrix.json` for `PARTIAL_TITLE_AUDIT` in
+  `builder/build_feature_matrix.py`.
 - Review `logs/live-tests/latest/summary.md` weekly and turn repeated failures
   into scraper fixes or explicit limitations.
 - **Triage the installed copy.** The harness drives the scrapers installed
