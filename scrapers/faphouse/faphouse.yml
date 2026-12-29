@@ -15,6 +15,7 @@ sceneByURL:
     url:
       - faphouse.com/videos/
       - fhchannel.com/videos/
+      - fhgte.com/videos/
     script:
       - python3
       - faphouse_scraper.py

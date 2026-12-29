@@ -37,11 +37,34 @@ Install the extractor with the repository installer:
 - Scene on the twin domain: `https://fhchannel.com/videos/<slug>-<shortid>`
   (and the same `/videos/<shortid>` form)
 - Short redirect host used by aggregator outbound links:
-  `https://fhgte.com/videos/<shortid>` (redirects to `fhchannel.com`)
+  `https://fhgte.com/videos/<shortid>` (canonicalised to `fhchannel.com`)
 - Performer: `https://faphouse.com/pornstars/<slug>` or
   `https://faphouse.com/models/<slug>` (also on `fhchannel.com`)
 - Performer search: `https://faphouse.com/pornstars?q=<name>`
 - Scene search: `https://faphouse.com/search/videos?q=<title>`
+- Studio catalogue: `https://faphouse.com/studios/<slug>` (also on
+  `fhchannel.com`, and the target of `fhgte.com/studios/<slug>` outbound
+  links).  Stash has no studio scraper action, so this URL is not a scraper
+  target; the studio name and URL are still returned as scene metadata.
+
+## Network coverage
+
+FapHouse/FHChannel carries the Discreet Access / Serious-Cash catalogue that
+also powers 18Videoz and its sister tours (Teeny Lovers, Casual Teen Sex,
+Sell Your GF, Young Sex Parties, Teens Analyzed, Young Libertines, Young
+Courtesans, Porn Films 3D, First Anal Date, Bang My Teen Ass and related
+brands).  Their studio pages are public catalogue indexes, so a scene's
+FapHouse page normally has the original title, description, date, studio,
+performers and categories even when the network's own tour sites only expose a
+signup redirect.
+
+Local filenames often begin with the network or tour name, sometimes followed
+by a performer segment, for example
+`18Videoz - <performer> - <title>.mp4`.  `sceneByFragment` strips the network
+site prefix and, when the first search has no confident match, retries with
+leading ` - ` segments removed.  Studio-only catalogue entries list the studio
+itself in FapHouse's `pornstarNames`; those `/studios/` profiles are not
+emitted as performers.
 
 `faphouse.com/pornstars/<slug>` is used for pornstars and can redirect to
 `/models/<slug>` for creator accounts.  Both path forms are accepted.

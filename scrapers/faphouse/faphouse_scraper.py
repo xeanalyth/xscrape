@@ -57,6 +57,7 @@ except Exception:  # pragma: no cover - optional dependency
 BASE = "https://faphouse.com"
 ALT_BASE = "https://fhchannel.com"
 SITE_DOMAINS = ("faphouse.com", "fhchannel.com")
+SHORT_DOMAINS = ("fhgte.com",)
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -85,6 +86,38 @@ SITE_NOISE_RE = re.compile(
     r"(?:\s*[.\-]?\s*com)?\b\s*[\)\]\}]*\s*")
 XXX_NOISE_RE = re.compile(
     r"(?i)\s*[\(\[\{]*\s*xxx\s+videos?\b\s*[\)\]\}]*\s*")
+# Discreet Access / Serious-Cash network sites whose scenes are also carried
+# by FapHouse/FHChannel (including 18Videoz and its sister tours).  Local
+# filenames often start with the site name before the scene title.
+NETWORK_SITE_NAMES = (
+    "18videoz", "18 videoz",
+    "teenylovers", "teeny lovers",
+    "casualteensex", "casual teen sex",
+    "younglibertines", "young libertines",
+    "youngsexparties", "young sex parties",
+    "teensanalyzed", "teens analyzed",
+    "sellyourgf", "sell your gf", "sellyourgirlfriend",
+    "sell your girlfriend",
+    "pornfilms3d", "porn films 3d",
+    "firstanaldate", "first anal date",
+    "bangmyteenass", "bang my teen ass",
+    "youngcourtesans", "young courtesans",
+    "18flesh", "18 flesh",
+    "18pussyclub", "18 pussy club",
+    "girlsnextdoorabused", "girls next door abused",
+    "homepornotapes", "home pornotapes",
+    "ishootmygirl", "i shoot my girl",
+    "mydirtygf", "my dirty gf",
+    "nasty-angels", "nasty angels",
+    "olddicksyoungchix", "old dicks young chix",
+    "teen-teacher", "teen teacher",
+)
+_NETWORK_ALT = "|".join(
+    re.escape(name).replace(r"\ ", r"\s+")
+    for name in sorted(NETWORK_SITE_NAMES, key=len, reverse=True))
+NETWORK_NOISE_RE = re.compile(
+    r"(?i)^\s*[\(\[\{]*\s*(?:" + _NETWORK_ALT + r")"
+    r"(?:\s*[.\-]?\s*com)?\s*[\)\]\}]*\s*(?:[-–—_|:/]+\s*)?")
 EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:/]+|[\s\-–—_|:/]+$")
 TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
 
@@ -405,6 +438,9 @@ def normalize_name(value: str) -> str:
 
 def _site_host(host: str) -> Optional[str]:
     host = (host or "").casefold().rstrip(".")
+    for short_domain in SHORT_DOMAINS:
+        if host == short_domain or host.endswith("." + short_domain):
+            return "fhchannel.com"
     for domain in SITE_DOMAINS:
         if host == domain:
             return domain
@@ -670,6 +706,12 @@ def _tag_links(html_text: str) -> List[Dict[str, str]]:
     return _unique_named(entries)
 
 
+def _is_studio_profile_url(url: Optional[str]) -> bool:
+    if not url:
+        return False
+    return urllib.parse.urlsplit(url).path.startswith("/studios/")
+
+
 def _find_performer_url(
         name: str,
         links: Iterable[Dict[str, str]],
@@ -754,8 +796,12 @@ def parse_scene(
     names = _string_list(video.get("pornstarNames"))
     performers = []
     for name in names:
-        entry = {"name": name}
         performer_url = _find_performer_url(name, performer_links, studio)
+        # Studio-only catalogue entries put the studio name in pornstarNames;
+        # a /studios/ profile is not a performer.
+        if _is_studio_profile_url(performer_url):
+            continue
+        entry = {"name": name}
         if performer_url:
             entry["url"] = performer_url
         performers.append(entry)
@@ -889,6 +935,7 @@ def clean_title(value: str) -> str:
     """Strip FapHouse/FHChannel and downloader suffix noise from a title."""
     text = html.unescape((value or "").strip())
     text = EXTENSION_RE.sub("", text)
+    text = NETWORK_NOISE_RE.sub("", text)
     text = SITE_NOISE_RE.sub(" ", text)
     text = XXX_NOISE_RE.sub(" ", text)
     text = re.sub(r"[._]+", " ", text)
@@ -933,18 +980,36 @@ def search_scenes(
     return results[:limit] if limit else results
 
 
+def _title_query_variants(title: str) -> List[str]:
+    """Return search queries, dropping leading site/performer segments."""
+    cleaned = clean_title(title) or (title or "").strip()
+    variants: List[str] = []
+    if cleaned:
+        variants.append(cleaned)
+
+    parts = [part.strip() for part in re.split(
+        r"\s+[-–—_|]\s+", cleaned) if part.strip()]
+    for index in range(1, min(len(parts), 3)):
+        variant = " - ".join(parts[index:]).strip()
+        if variant and variant not in variants:
+            variants.append(variant)
+    return variants
+
+
 def scene_for_title(title: str) -> Optional[Dict[str, Any]]:
-    results = search_scenes(title, limit=20)
-    best = pick_best_scene(results, clean_title(title) or title)
-    if not best:
-        return None
-    url = best.get("url")
-    if url:
-        try:
-            return fetch_scene(url)
-        except ScraperError:
-            pass
-    return best
+    for query in _title_query_variants(title):
+        results = search_scenes(query, limit=20)
+        best = pick_best_scene(results, query)
+        if not best:
+            continue
+        url = best.get("url")
+        if url:
+            try:
+                return fetch_scene(url)
+            except ScraperError:
+                pass
+        return best
+    return None
 
 
 # ---------------------------------------------------------------------------

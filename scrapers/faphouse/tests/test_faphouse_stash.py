@@ -190,9 +190,67 @@ def test_parse_scene_list():
     ("Title (FHChannel) - XXX Videos.mp4", "Title"),
     ("Scene.Name.XXX.1080p.mp4", "Scene Name XXX 1080p"),
     ("Some Scene [FapHouse]", "Some Scene"),
+    ("18videoz - Dania - Girlfriend-fucking contract.mp4",
+     "Dania - Girlfriend-fucking contract"),
+    ("[18videoz.com] Title", "Title"),
+    ("Sell Your GF - Girlfriend-fucking contract",
+     "Girlfriend-fucking contract"),
+    ("Teeny Lovers - Scene", "Scene"),
 ])
 def test_clean_title(raw, expected):
     assert faphouse.clean_title(raw) == expected
+
+
+def test_parse_scene_studio_only_does_not_add_studio_as_performer():
+    markup = """
+    <html><head>
+      <link rel="canonical" href="https://faphouse.com/videos/Girlfriend-8XQrOG">
+      <script id="view-state-data" type="application/json">{
+        "video": {
+          "title": "Girlfriend-fucking contract",
+          "studioName": "Sell Your GF",
+          "studioUrl": "/studios/sell-your-girlfriend",
+          "pornstarNames": ["Sell Your GF"],
+          "duration": 1319
+        }
+      }</script>
+    </head><body></body></html>
+    """
+    scene = faphouse.parse_scene(
+        markup, "https://faphouse.com/videos/8XQrOG")
+
+    assert scene["studio"] == {
+        "name": "Sell Your GF",
+        "url": "https://faphouse.com/studios/sell-your-girlfriend",
+    }
+    assert "performers" not in scene
+
+
+def test_scene_for_title_falls_back_to_suffix_segments(monkeypatch):
+    queries = []
+
+    def fake_search(title, limit=20):
+        queries.append(title)
+        if title != "Girlfriend-fucking contract":
+            return []
+        return [{
+            "title": "Girlfriend-fucking contract",
+            "url": "https://faphouse.com/videos/8XQrOG",
+        }]
+
+    monkeypatch.setattr(faphouse, "search_scenes", fake_search)
+    monkeypatch.setattr(
+        faphouse, "fetch_scene", lambda url: {"title": "Full", "url": url})
+
+    result = faphouse.scene_for_title(
+        "18videoz - Dania - Girlfriend-fucking contract")
+
+    assert result == {
+        "title": "Full", "url": "https://faphouse.com/videos/8XQrOG"}
+    assert queries == [
+        "Dania - Girlfriend-fucking contract",
+        "Girlfriend-fucking contract",
+    ]
 
 
 def test_pick_best_scene_and_scene_for_title(monkeypatch):
@@ -298,6 +356,10 @@ def test_scene_url_helpers():
     assert faphouse.video_id_from(
         "https://fhchannel.com/videos/wrong-cum-stepsister-jWz804") == (
             "jWz804")
+    assert faphouse.scene_url_from(
+        "https://fhgte.com/videos/XiC11G") == (
+            "https://fhchannel.com/videos/XiC11G")
+    assert faphouse.is_site_url("https://fhgte.com/videos/XiC11G")
 
     with pytest.raises(faphouse.ScraperError):
         faphouse.scene_url_from("https://example.com/videos/x-abc123")

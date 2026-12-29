@@ -1,7 +1,7 @@
 id: faphouse
 name: "FapHouse (XS)"
 metadata:
-  description: Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search).
+  description: Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search), including the 18Videoz/Discreet Access studio catalogue.
   performer_urls:
   - faphouse.com/pornstars/
   - faphouse.com/models/
@@ -10,18 +10,41 @@ metadata:
   scene_urls:
   - faphouse.com/videos/
   - fhchannel.com/videos/
+  - fhgte.com/videos/
   category: marketplace
   trigger_words:
   - FapHouse
   - Fap House
   - FHChannel
   - FH Channel
+  - 18Videoz
+  - 18 Videoz
+  - TeenyLovers
+  - Teeny Lovers
+  - CasualTeenSex
+  - Casual Teen Sex
+  - YoungLibertines
+  - Young Libertines
+  - YoungSexParties
+  - Young Sex Parties
+  - TeensAnalyzed
+  - Teens Analyzed
+  - SellYourGF
+  - Sell Your GF
+  - PornFilms3D
+  - Porn Films 3D
+  - FirstAnalDate
+  - First Anal Date
+  - BangMyTeenAss
+  - Bang My Teen Ass
+  - YoungCourtesans
+  - Young Courtesans
   preferred_phase: 3
 # First 8 characters of SHA-256(faphouse.yml + faphouse_scraper.py), so
 # script changes also bump the package version.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 03398754f2fbc222ce177df37086de2b06651eb9e931a0be67ea2532eb67e4b2
+version: "20261229.064024"
+date: "2026-12-29 06:40:24"
+content_hash: 3edeb41c531a1ee1367b8e190f5c7d27325bb511ed275f651ef93713e43eb131
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
