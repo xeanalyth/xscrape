@@ -108,6 +108,12 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert "scraper-data" not in page
     assert "https://cdn.jsdelivr.net" not in page
     assert "createElement('details')" in page
+    assert "<th>Phase</th>" not in page
+    assert "preferredPhase" not in page
+    assert "aggregator: 'tube'" in page
+    assert "marketplace: 'market'" in page
+    assert "Tube</strong> — a multi-studio tube site" in page
+    assert "Market</strong> — a storefront or clip marketplace" in page
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries

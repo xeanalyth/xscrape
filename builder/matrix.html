@@ -82,7 +82,7 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 <div class="table-scroll">
 <table>
 <thead><tr>
-  <th>Name</th><th>Category</th><th>Phase</th><th>Sites</th><th>Python</th><th>Scene</th><th>Performer</th>
+  <th>Name</th><th>Category</th><th>Sites</th><th>Python</th><th>Scene</th><th>Performer</th>
   <th>Images</th><th>Gallery</th><th>Groups</th><th>Partial title</th>
   <th>yt-dlp</th><th>Last update</th><th>Notes</th>
 </tr></thead>
@@ -90,11 +90,14 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
 </table>
 </div>
 <footer>
-  <p>✅ supported · — not provided. Category (studio, marketplace or
-  aggregator) and preferred Scrape Orchestrator phase come from each package
-  manifest. Hover a capability cell for its search types (🔗 URL, 🔍 name,
-  🧠 fragment, 🔎 query fragment). Partial title reflects the 2026-12-13
-  head/middle/tail audit; ? means not assessed.</p>
+  <p>✅ supported · — not provided. <strong>Categories:</strong>
+  <strong>Studio</strong> — a single studio or brand;
+  <strong>Network</strong> — multiple studios in one network or brand family;
+  <strong>Market</strong> — a storefront or clip marketplace;
+  <strong>Tube</strong> — a multi-studio tube site or general index. Hover a
+  capability cell for its search types (🔗 URL, 🔍 name, 🧠 fragment, 🔎 query
+  fragment). Partial title reflects the 2026-12-13 head/middle/tail audit;
+  ? means not assessed.</p>
 </footer>
 </main>
 <button id="top-btn" title="Back to top">↑</button>
@@ -115,6 +118,7 @@ const GROUP_LABELS = {
   scene: 'Scene', performer: 'Performer', image: 'Images', gallery: 'Gallery',
   group: 'Groups',
 };
+const CATEGORY_LABELS = { aggregator: 'tube', marketplace: 'market' };
 const anyTrue = (obj) => Object.values(obj || {}).some(Boolean);
 
 function details(summaryText, values) {
@@ -183,14 +187,8 @@ function buildRow(item) {
 
   const category = tr.insertCell();
   category.className = 'category';
-  category.textContent = item.category || '—';
-
-  const phase = tr.insertCell();
-  phase.className = 'num';
-  phase.textContent = item.preferredPhase == null ? '—' : String(item.preferredPhase);
-  if (item.preferredPhase != null) {
-    phase.title = `Preferred Scrape Orchestrator phase: ${item.preferredPhase}`;
-  }
+  const categoryLabel = CATEGORY_LABELS[item.category] || item.category || '—';
+  category.textContent = categoryLabel;
 
   const sites = tr.insertCell();
   sites.className = 'sites';
@@ -236,10 +234,9 @@ function buildRow(item) {
   notes.textContent = item.notes || '';
 
   tr.dataset.search = [
-    item.name, item.id, item.filename, item.notes, item.category || '',
-    item.preferredPhase == null ? '' : `phase ${item.preferredPhase}`,
-    ...(item.triggerWords || []),
-    ...(item.sites || []), ...(item.scrapes || []),
+    item.name, item.id, item.filename, item.notes, categoryLabel,
+    item.category || '', ...
+    (item.triggerWords || []), ...(item.sites || []), ...(item.scrapes || []),
   ].join(' ').toLowerCase();
   return tr;
 }

@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-29
 
+- **Feature matrix page labels and footer.** The published searchable feature list now displays `tube` for `aggregator` packages and `market` for `marketplace` packages, omits the Scrape Orchestrator phase column, and explains the studio, network, market and tube categories in the footer.
 - **UPDATED SCRAPER: Aylo network (BangBros, Brazzers, Czech Hunter, Gay Wire, LetsDoeIt, Mofos, MyPervyFamily, Reality Kings, SexyHub, TouchMyWife, Why Not Bi and other Aylo titles).** Scene image extraction now accepts the catalogue API's dictionary-keyed poster objects as well as lists, so scene search results and group covers carry their artwork again. Title-search candidates in the Scrape Orchestrator show thumbnails for Mofos, MyPervyFamily, Brazzers, SexyHub, LetsDoeIt and the other Aylo packages instead of blank placeholders.
 - **UPDATED SCRAPER: Oops Family.** `sceneByName` search results now include each scene card's poster thumbnail, so title-search candidates in the Scrape Orchestrator show their artwork instead of blank thumbnails.
 - **UPDATED SCRAPER: CzechAV.** `sceneByName` search results now include each card's poster thumbnail for Czech Casting, so title-search candidates in the Scrape Orchestrator show their artwork instead of blank thumbnails.
