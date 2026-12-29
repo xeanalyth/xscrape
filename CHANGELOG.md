@@ -5,6 +5,7 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-30
 
+- **Feature matrix category labels.** The Markdown feature matrix now uses the same `studio`, `network`, `market` and `tube` category labels as the searchable web page.
 - **Feature matrix wrapper indicator.** The Python and Wrapper columns are merged into one Python column: pure Python script scrapers keep the snake icon (🐍), while adopted community scrapers wrapping the shared XPath/JSON parser runtime show a puzzle-piece icon (🧩). The wrapper bridge is temporary so those scrapers can run through Scrape Orchestrator's external script-scraper queue.
 
 ## 2026-12-29

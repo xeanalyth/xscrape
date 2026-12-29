@@ -462,6 +462,14 @@ def tick(value: bool) -> str:
     return "✓" if value else "—"
 
 
+CATEGORY_LABELS = {"aggregator": "tube", "marketplace": "market"}
+
+
+def category_label(value: Any) -> str:
+    text = str(value or "")
+    return CATEGORY_LABELS.get(text, text)
+
+
 def python_tick(data: Dict[str, Any]) -> str:
     """Pure Python script icon or wrapper-runtime icon."""
     if data.get("wrapper"):
@@ -483,7 +491,7 @@ def partial_title_tick(data: Dict[str, Any]) -> str:
 
 def row(name: str, data: Dict[str, Any]) -> str:
     phase = data.get("preferredPhase")
-    fields = [name, data.get("category") or "—",
+    fields = [name, category_label(data.get("category")) or "—",
               str(phase) if phase is not None else "—",
               python_tick(data), tick(data["stash"])]
     fields.extend(tick(data["actions"][key]) for key, _ in MARKDOWN_COLUMNS)
@@ -540,8 +548,8 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
     for key, label in MARKDOWN_COLUMNS:
         lines.append(f"- **{label}** — `{key}`")
     lines.extend([
-        "- **Category** — `studio` for a specific studio or brand, `network` for a scraper covering more than two studios, `marketplace` for a storefront/clip marketplace, or `aggregator` for a multi-studio tube or index.",
-        "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for marketplaces and aggregators.",
+        "- **Category** — `studio` for a specific studio or brand, `network` for a scraper covering more than two studios, `market` for a storefront/clip marketplace, or `tube` for a multi-studio tube or index.",
+        "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for market and tube scrapers.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
         "- **Python** — `🐍` pure Python script scraper; `🧩` wrapper around the shared community XPath/JSON parser runtime for now so it can run through Scrape Orchestrator's external script-scraper queue; `—` no script scraper.",

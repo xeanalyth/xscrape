@@ -144,8 +144,11 @@ def test_markdown_uses_the_flat_supported_features_layout():
             "Partial title | YT-DLP | Notes |" in markdown)
     assert "🧩" in markdown
     assert "🐍" in markdown
-    assert "| WhoresHub | aggregator | 3 | 🧩 | ✓ |" in markdown
-    assert "| Pornhub | aggregator | 3 | 🐍 | ✓ |" in markdown
+    assert "| WhoresHub | tube | 3 | 🧩 | ✓ |" in markdown
+    assert "| Pornhub | tube | 3 | 🐍 | ✓ |" in markdown
+    assert "| Adult Empire | market | 3 | 🐍 | ✓ |" in markdown
+    assert "`marketplace`" not in markdown
+    assert "`aggregator`" not in markdown
     header = next(line for line in markdown.splitlines()
                   if line.startswith("| Platform"))
     width = header.count("|")
