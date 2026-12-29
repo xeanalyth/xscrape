@@ -1,7 +1,7 @@
 id: adulttime
 name: "Adult Time (XS)"
 metadata:
-  description: Scene, gallery, group and performer metadata for the Adult Time network, including Evil Angel, GenderXFilms, Taboo Heat and Female Submission (Algolia freetour API).
+  description: Scene, gallery, group and performer metadata for the Adult Time network, including Evil Angel, GenderXFilms, Taboo Heat, Female Submission, 21Sextury and Burning Angel (Algolia freetour API).
   gallery_urls:
   - accidentalgangbang.com/en/photo/
   - addicted2girls.com/en/photo/
@@ -69,6 +69,7 @@ metadata:
   - transgressivexxx.com/en/movie/
   - tsfactor.com/en/movie/
   performer_urls:
+  - 21sextury.com/en/pornstar/
   - 3dgspot.com/en/pornstar/
   - 65inchhugeasses.com/en/pornstar/
   - accidentalgangbang.com/en/pornstar/
@@ -87,6 +88,7 @@ metadata:
   - blowmepov.com/en/pornstar/
   - blowpass.com/en/pornstar/
   - brandnewfaces.com/en/pornstar/
+  - burningangel.com/en/pornstar/
   - caughtfapping.com/en/pornstar/
   - chaosmen.com/en/pornstar/
   - clubfantasymassage.com/en/pornstar/
@@ -173,6 +175,7 @@ metadata:
   scene_urls:
   - 21naturals.com/en/video/
   - 21sextreme.com/en/video/
+  - 21sextury.com/en/video/
   - 3dgspot.com/en/video/
   - 65inchhugeasses.com/en/video/
   - accidentalgangbang.com/en/video/
@@ -196,6 +199,7 @@ metadata:
   - blowmepov.com/en/video/
   - blowpass.com/en/video/
   - brandnewfaces.com/en/video/
+  - burningangel.com/en/video/
   - bushybushy.com/en/video/
   - buttman.com/en/video/
   - caughtfapping.com/en/video/
@@ -331,8 +335,12 @@ metadata:
   - zerotolerancefilms.com/en/video/
   category: network
   trigger_words:
+  - 21Sextury
+  - 21 Sextury
   - Adult Time
   - AdultTime
+  - Burning Angel
+  - BurningAngel
   - Evil Angel
   - EvilAngel
   - Female Submission
@@ -342,9 +350,9 @@ metadata:
   - Taboo Heat
   - TabooHeat
   preferred_phase: 2
-version: "20261229.081600"
-date: "2026-12-29 08:16:00"
-content_hash: afec5ca52f39f347277c08de745c75ead2029313d2add0d52b283dc6c51e1b42
+version: "20261229.084527"
+date: "2026-12-29 08:45:27"
+content_hash: 35c22f7a8bb0b38d43ce1024c114c072f1351e3982e052777edb62d72e8cfc46
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

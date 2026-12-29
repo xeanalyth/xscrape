@@ -191,7 +191,7 @@ New sites:
 | `zenporn/` | `ZenPornIE` | partner-player API, homoglyph base64 file URLs, scene/performer metadata |
 | `privatehomeclips/` | `PrivateHomeClipsIE` | KVS JSON API for scenes and search (client-rendered shell) |
 | `bigvideo/` | `BigVideoIE` | resolves the original tube URL and delegates to its extractor |
-| `burningangel/` | `BurningAngelIE` | Gamma/Adult Time Algolia metadata; free public trailers |
+| `adulttime/` | `BurningAngelIE`, `Sextury21IE` | Gamma/Adult Time Algolia metadata; free public trailers |
 | `_xscrape_kvs/` | `PornGemIE` | classic KVS flashvars; canonical `/videos/<slug>-<id>/` URLs |
 | `pornone/` | `PornOneIE` | canonical `/category/slug/id/` URLs; 480p + 1080p player sources |
 | `txxx/` | `TxxxIE` | KVS JSON API for txxx.com and txxx.tube scenes/search |

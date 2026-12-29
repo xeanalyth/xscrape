@@ -1,13 +1,10 @@
-import hashlib
-import importlib
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-tz = importlib.import_module("21sextury_scraper")
+import adulttime_scraper as at  # noqa: E402
 
 SCENE = {
     "clip_id": 291521,
@@ -81,28 +78,28 @@ PERFORMER = {
     },
 }
 
+SCENE_URL = (
+    "https://www.21sextury.com/en/video/assholefever/"
+    "A-Roommates-Duty/291521"
+)
+PERFORMER_URL = (
+    "https://www.21sextury.com/en/pornstar/view/Matty-Mila-Perez/124952"
+)
+
 
 def test_scene_and_performer_ids_from_urls():
-    assert tz.scene_id_from(
-        "https://www.21sextury.com/en/video/assholefever/"
-        "A-Roommates-Duty/291521"
-    ) == "291521"
-    assert tz.scene_id_from(
+    assert at.scene_id_from(SCENE_URL) == "291521"
+    assert at.scene_id_from(
         "https://www.21sextury.com/en/video/291521") == "291521"
-    assert tz.scene_id_from("291521") == "291521"
-    assert tz.performer_id_from(
-        "https://www.21sextury.com/en/pornstar/view/Matty-Mila-Perez/124952"
-    ) == "124952"
+    assert at.scene_id_from("291521") == "291521"
+    assert at.performer_id_from(PERFORMER_URL) == "124952"
 
 
-def test_parse_scene():
-    scene = tz.parse_scene(SCENE)
+def test_parse_scene_uses_21sextury_source_url():
+    scene = at.parse_scene(SCENE, SCENE_URL)
     assert scene["title"] == "A Roommate's Duty"
     assert scene["code"] == "291521"
-    assert scene["url"] == (
-        "https://www.21sextury.com/en/video/assholefever/"
-        "A-Roommates-Duty/291521"
-    )
+    assert scene["url"] == SCENE_URL
     assert scene["date"] == "2026-10-11"
     assert scene["duration"] == 1968
     assert scene["studio"] == {"name": "Asshole fever"}
@@ -112,21 +109,35 @@ def test_parse_scene():
     )
     performers = {item["name"]: item for item in scene["performers"]}
     assert {"Lorenzo Viota", "Matty Mila Perez"} <= set(performers)
-    assert performers["Matty Mila Perez"]["url"] == (
-        "https://www.21sextury.com/en/pornstar/view/"
-        "Matty-Mila-Perez/124952"
-    )
+    assert performers["Matty Mila Perez"]["url"] == PERFORMER_URL
     assert {"name": "Deepthroat"} in scene["tags"]
     assert "ring" in scene["details"]
 
 
-def test_parse_performer():
-    performer = tz.parse_performer(PERFORMER)
-    assert performer["name"] == "Matty Mila Perez"
-    assert performer["url"] == (
-        "https://www.21sextury.com/en/pornstar/view/"
-        "Matty-Mila-Perez/124952"
+def test_parse_scene_maps_21sextury_network_studio():
+    hit = {
+        **SCENE,
+        "availableOnSite": ["assholefever"],
+        "network_id": "7",
+        "network_name": "21 Sextury",
+        "mainChannel": {
+            "id": "assholefever", "name": "Asshole Fever", "type": "channel"},
+    }
+    scene = at.parse_scene(hit)
+    assert scene["url"] == (
+        "https://www.assholefever.com/en/video/assholefever/"
+        "A-Roommates-Duty/291521"
     )
+    assert scene["studio"] == {
+        "name": "Asshole Fever",
+        "parent": {"name": "21 Sextury (Network)"},
+    }
+
+
+def test_parse_performer():
+    performer = at.parse_performer(PERFORMER, PERFORMER_URL)
+    assert performer["name"] == "Matty Mila Perez"
+    assert performer["url"] == PERFORMER_URL
     assert performer["image"] == (
         "https://images03-fame.gammacdn.com/actors/124952/124952_500x750.jpg"
     )
@@ -137,42 +148,22 @@ def test_parse_performer():
 
 
 def test_clean_title_strips_site_and_resolution():
-    assert tz.clean_title(
+    assert at.clean_title(
         "A Roommates Duty - 21Sextury - 1080p.mp4"
     ) == "A Roommates Duty"
-    assert tz.clean_title(
+    assert at.clean_title(
         "A Roommates Duty - 21 Sextury.com.mp4"
     ) == "A Roommates Duty"
 
 
-def test_algolia_queries_are_limited_to_21sextury(monkeypatch):
-    calls = []
-
-    def fake_search(index, payload):
-        calls.append((index, payload))
-        return {"hits": []}
-
-    monkeypatch.setattr(tz, "algolia_search", fake_search)
-    tz.scene_search("Roommates Duty")
-    tz.scene_by_id("291521")
-    tz.performer_search("Matty Mila Perez")
-    tz.performer_by_id("124952")
-
-    assert calls[0][0] == "all_scenes"
-    assert calls[0][1]["filters"] == "network_id:7"
-    assert calls[1][0] == "all_scenes"
-    assert calls[1][1]["filters"] == "clip_id:291521"
-    assert calls[2][0] == "all_actors_latest_desc"
-    assert calls[2][1]["filters"] == "network_id:7"
-    assert calls[3][0] == "all_actors_latest_desc"
-    assert calls[3][1]["filters"] == (
-        "actor_id:124952 AND network_id:7")
-
-
-def test_manifest_content_hash_matches_files():
+def test_21sextury_routes_through_adulttime_catalogue():
+    assert at._source_for_url(SCENE_URL) == "adulttime"
+    assert "21sextury" in at.PUBLIC_DOMAINS
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+    actions = (ROOT / "adulttime.yml").read_text(encoding="utf-8")
+    for pattern in (
+        "21sextury.com/en/video/",
+        "21sextury.com/en/pornstar/",
+    ):
+        assert pattern in manifest
+        assert pattern in actions

@@ -1,12 +1,10 @@
-import hashlib
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import burningangel_scraper as ba  # noqa: E402
+import adulttime_scraper as at  # noqa: E402
 
 SCENE = {
     "clip_id": 197448,
@@ -18,6 +16,9 @@ SCENE = {
     "sitename": "burningangel",
     "sitename_pretty": "Burning Angel",
     "studio_name": "Burning Angel",
+    "network_name": "Burning Angel",
+    "network_id": "5",
+    "availableOnSite": ["burningangel"],
     "url_title": "Shadowbanned-Part-3",
     "pictures": {
         "960x544": "/56637/56637_03/previews/2/174/top_1_960x544/56637_03_01.jpg",
@@ -58,6 +59,7 @@ PERFORMER = {
     "gender": "female",
     "url_name": "Rocky-Emerson",
     "description": "Rocky Emerson is a performer.",
+    "availableOnSite": ["burningangel"],
     "pictures": {
         "150x225": "/52116/52116_150x225.jpg",
         "500x750": "/52116/52116_500x750.jpg",
@@ -73,25 +75,26 @@ PERFORMER = {
     },
 }
 
+SCENE_URL = (
+    "https://www.burningangel.com/en/video/burningangel/"
+    "Shadowbanned-Part-3/197448"
+)
+PERFORMER_URL = (
+    "https://www.burningangel.com/en/pornstar/view/Rocky-Emerson/52116"
+)
+
 
 def test_scene_ids_and_urls():
-    assert ba.scene_id_from(
-        "https://www.burningangel.com/en/video/burningangel/"
-        "Shadowbanned-Part-3/197448") == "197448"
-    assert ba.scene_id_from("197448") == "197448"
-    assert ba.performer_id_from(
-        "https://www.burningangel.com/en/pornstar/view/Rocky-Emerson/52116"
-    ) == "52116"
+    assert at.scene_id_from(SCENE_URL) == "197448"
+    assert at.scene_id_from("197448") == "197448"
+    assert at.performer_id_from(PERFORMER_URL) == "52116"
 
 
 def test_parse_scene():
-    scene = ba.parse_scene(SCENE)
+    scene = at.parse_scene(SCENE)
     assert scene["title"] == "Shadowbanned: Part 3"
     assert scene["code"] == "197448"
-    assert scene["url"] == (
-        "https://www.burningangel.com/en/video/burningangel/"
-        "Shadowbanned-Part-3/197448"
-    )
+    assert scene["url"] == SCENE_URL
     assert scene["date"] == "2021-11-14"
     assert scene["duration"] == 1932
     assert scene["studio"] == {"name": "Burning Angel"}
@@ -104,12 +107,9 @@ def test_parse_scene():
 
 
 def test_parse_performer():
-    performer = ba.parse_performer(PERFORMER)
+    performer = at.parse_performer(PERFORMER)
     assert performer["name"] == "Rocky Emerson"
-    assert performer["url"] == (
-        "https://www.burningangel.com/en/pornstar/view/"
-        "Rocky-Emerson/52116"
-    )
+    assert performer["url"] == PERFORMER_URL
     assert performer["image"] == (
         "https://images03-fame.gammacdn.com/actors/52116/52116_500x750.jpg")
     assert performer["gender"] == "FEMALE"
@@ -119,15 +119,23 @@ def test_parse_performer():
 
 
 def test_clean_title_strips_site_and_resolution():
-    assert ba.clean_title(
+    assert at.clean_title(
         "Shadowbanned Part 3 - Burning Angel - 1080p.mp4"
+    ) == "Shadowbanned Part 3"
+    assert at.clean_title(
+        "Shadowbanned Part 3 - BurningAngel.com.mp4"
     ) == "Shadowbanned Part 3"
 
 
-def test_manifest_content_hash_matches_files():
+def test_burningangel_routes_through_adulttime_catalogue():
+    assert at._source_for_url(SCENE_URL) == "adulttime"
+    assert "burningangel" in at.PUBLIC_DOMAINS
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+    actions = (ROOT / "adulttime.yml").read_text(encoding="utf-8")
+    for pattern in (
+        "burningangel.com/en/video/",
+        "burningangel.com/en/pornstar/",
+    ):
+        assert pattern in manifest
+        assert pattern in actions
+    assert "burningangel" in at.SITE_STUDIO_MAP

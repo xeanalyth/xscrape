@@ -2,9 +2,9 @@
 """Scrape scene, gallery, group and performer metadata from the Adult Time network.
 
 The Adult Time network sites (adulttime.com, puretaboo.com, girlsway.com,
-devilsfilm.com, joymii.com and many more) share the Gamma/Algolia freetour
-catalogue. Each site embeds the same short-lived Algolia search key in
-``window.env``:
+devilsfilm.com, joymii.com, 21sextury.com, burningangel.com and many more)
+share the Gamma/Algolia freetour catalogue. Each site embeds the same
+short-lived Algolia search key in ``window.env``:
 
     window.env = {"api":{"algolia":{"applicationID":"...","apiKey":"..."}}}
 
@@ -43,6 +43,7 @@ _XSCRAPE_SHARED = os.path.join(
 if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.stash import normalise_stash_result as _normalise_stash_result
+from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
 
@@ -121,9 +122,10 @@ EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
 SITE_NOISE_RE = re.compile(
     r"\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\b(?:adult\s*time|adulttime|"
-    r"21\s*sextury|pure\s*taboo|girlsway|devils?\s*film|joymii|"
-    r"female\s*submission|femalesubmission|evil\s*angel|evilangel|"
-    r"gender\s*x\s*films?|genderxfilms|taboo\s*heat|tabooheat)\b\s*"
+    r"21\s*sextury|burning\s*angel|burningangel|pure\s*taboo|girlsway|"
+    r"devils?\s*film|joymii|female\s*submission|femalesubmission|"
+    r"evil\s*angel|evilangel|gender\s*x\s*films?|genderxfilms|"
+    r"taboo\s*heat|tabooheat)\b\s*"
     r"(?:[.\-]?\s*(?:com|dot\s*com))?\s*[\)\]\}]*\s*",
     re.I,
 )
@@ -608,6 +610,7 @@ SITE_STUDIO_MAP = {
     "allblackx": "AllBlackX",
     "biphoria": "Biphoria",
     "blowpass": "Blowpass",
+    "burningangel": "Burning Angel",
     "chaosmen": "ChaosMen",
     "dfxtra": "DFXtra",
     "diabolic": "Diabolic",
@@ -748,7 +751,7 @@ PUBLIC_DOMAINS = {
     "allblackx", "allgirlmassage", "analacrobats", "analteenangels",
     "analtrixxx", "asmrfantasy", "assholefever", "bethecuck",
     "bigfatcreampie", "biphoria", "blackwhitefuckfest", "blowmepov",
-    "blowpass", "brandnewfaces", "bushybushy", "buttman",
+    "blowpass", "brandnewfaces", "burningangel", "bushybushy", "buttman",
     "caughtfapping", "chaosmen", "clubfantasymassage",
     "cockchokingsluts", "coupleswapping", "cumshotoasis", "currycreampie",
     "devilsfilm", "devilsfilmparodies", "devilsgangbangs", "devilstgirls",
@@ -1162,7 +1165,7 @@ def parse_scene(hit: Dict[str, Any],
         "duration": duration if duration and duration >= 10 else None,
         "studio": _studio_for_hit(hit),
         "performers": performers,
-        "tags": [{"name": name} for name in tag_names],
+        "tags": _normalise_tag_list(tag_names),
     })
 
 
@@ -1280,7 +1283,7 @@ def parse_gallery(hit: Dict[str, Any],
     tags.extend(str(value) for value in hit.get("content_tags") or [])
     tag_names = _dedupe(tags)
     if tag_names:
-        gallery["tags"] = [{"name": name} for name in tag_names]
+        gallery["tags"] = _normalise_tag_list(tag_names)
     actors = hit.get("actors") or []
     performers = []
     for actor in actors:
@@ -1347,7 +1350,7 @@ def parse_group(hit: Dict[str, Any],
     tags.extend(str(value) for value in hit.get("content_tags") or [])
     tag_names = _dedupe(tags)
     if tag_names:
-        group["tags"] = [{"name": name} for name in tag_names]
+        group["tags"] = _normalise_tag_list(tag_names)
     return _without_empty(group)
 
 

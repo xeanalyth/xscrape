@@ -6,9 +6,8 @@ Stash metadata scraper for the **Adult Time** network
 freetour sites share the same Gamma/Algolia catalogue; this package uses that
 public search API and needs no browser.
 
-`21sextury.com` keeps its own dedicated `21sextury` package, so its URLs are
-handled there rather than duplicated here. Female Submission, Evil Angel,
-GenderXFilms and Taboo Heat are all part of this package.
+Female Submission, Evil Angel, GenderXFilms, Taboo Heat, 21Sextury and Burning
+Angel are all part of this package.
 
 ## Brand coverage
 
@@ -19,10 +18,11 @@ Filthy Kings, Gangbang Creampie, Girlfriends Films, HardX, InterracialVision,
 LesbianX, Lethal Hardcore, Lethal Hardcore VR, Mommy Blows Best, Only Teen
 Blowjobs, Pride Studios, Throated, Wicked and Zero Tolerance Films sites.
 It also covers the full Evil Angel network (including its sub-brand domains),
-GenderXFilms, Taboo Heat and Female Submission, using each brand site's own
-Algolia credentials where its catalogue differs from Adult Time's main index.
-Evil Angel studio overrides, parent studio mapping and GenderXFilms partner
-channels are preserved.
+GenderXFilms, Taboo Heat, Female Submission, 21Sextury and Burning Angel,
+using each brand site's own Algolia credentials where its catalogue differs
+from Adult Time's main index. Evil Angel studio overrides, parent studio
+mapping, GenderXFilms partner channels and the 21Sextury network parent are
+preserved.
 
 Name and fragment searches query all merged catalogues, then rank the combined
 results by title/name match. Channels without a separate Gamma tour site —
@@ -39,6 +39,8 @@ guessing a `.com` host.
 | `adulttime_scraper.py` | Algolia client, parsers, CLI and Stash protocol. |
 | `manifest` | Stash package manifest. |
 | `yt_dlp_plugins/extractor/femalesubmission.py` | yt-dlp extractor for Female Submission free public trailers. |
+| `yt_dlp_plugins/extractor/21sextury.py` | yt-dlp extractor for 21Sextury free public trailers. |
+| `yt_dlp_plugins/extractor/burningangel.py` | yt-dlp extractor for Burning Angel free public trailers. |
 | `tests/` | Offline parser and manifest tests. |
 
 ## Stash actions
@@ -60,12 +62,15 @@ photoset/movie records to Stash galleries and groups.
 
 ## yt-dlp
 
-Female Submission full scenes are members-only. The packaged
-`FemaleSubmissionIE` plugin returns the free public trailer qualities (160p
-through 4k) and labels each format `Free public trailer`.
+Female Submission, 21Sextury and Burning Angel full scenes are members-only.
+The packaged `FemaleSubmissionIE`, `Sextury21IE` and `BurningAngelIE` plugins
+return the free public trailer qualities and label each format
+`Free public trailer`.
 
 ```sh
 yt-dlp 'https://www.femalesubmission.com/en/video/<site>/<slug>/<id>'
+yt-dlp 'https://www.21sextury.com/en/video/<site>/<slug>/<id>'
+yt-dlp 'https://www.burningangel.com/en/video/<site>/<slug>/<id>'
 ```
 
 ## Proxy

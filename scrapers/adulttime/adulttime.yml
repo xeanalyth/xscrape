@@ -1,14 +1,15 @@
 name: "Adult Time (XS)"
 
-# Adult Time network sites share the Gamma/Algolia catalogue. 21sextury.com
-# and femalesubmission.com keep their own dedicated packages, so their URLs are
-# intentionally omitted here. Keep adulttime_scraper.py next to this file.
+# Adult Time network sites share the Gamma/Algolia catalogue, including the
+# merged Evil Angel, GenderXFilms, Taboo Heat, Female Submission, 21Sextury and
+# Burning Angel sites. Keep adulttime_scraper.py next to this file.
 
 sceneByURL:
   - action: script
     url:
       - 21naturals.com/en/video/
       - 21sextreme.com/en/video/
+      - 21sextury.com/en/video/
       - 3dgspot.com/en/video/
       - 65inchhugeasses.com/en/video/
       - accidentalgangbang.com/en/video/
@@ -32,6 +33,7 @@ sceneByURL:
       - blowmepov.com/en/video/
       - blowpass.com/en/video/
       - brandnewfaces.com/en/video/
+      - burningangel.com/en/video/
       - bushybushy.com/en/video/
       - buttman.com/en/video/
       - caughtfapping.com/en/video/
@@ -289,6 +291,7 @@ groupByURL:
 performerByURL:
   - action: script
     url:
+      - 21sextury.com/en/pornstar/
       - 3dgspot.com/en/pornstar/
       - 65inchhugeasses.com/en/pornstar/
       - accidentalgangbang.com/en/pornstar/
@@ -307,6 +310,7 @@ performerByURL:
       - blowmepov.com/en/pornstar/
       - blowpass.com/en/pornstar/
       - brandnewfaces.com/en/pornstar/
+      - burningangel.com/en/pornstar/
       - caughtfapping.com/en/pornstar/
       - chaosmen.com/en/pornstar/
       - clubfantasymassage.com/en/pornstar/

@@ -262,8 +262,8 @@ pornicom, sleazyneasy, trahkino, KinkyTom, ManyVids, MyVidster,
 Nuvid, PimpBunny, PornMegaload, RoccoSiffrediFilms, StepRoleplay, TheFantazy,
 XXXBunker, Xfeed, YouPorn, YouSexMe, ZenPorn, xHamster.
 
-**Result selection needs the same word-coverage matcher used by RedTube (23):**
-01Tube, Aznude, BurningAngel, DefineBabe, EastBoys, Eporner, FapHouse, Fuxxx,
+**Result selection needs the same word-coverage matcher used by RedTube (22):**
+01Tube, Aznude, DefineBabe, EastBoys, Eporner, FapHouse, Fuxxx,
 GayHDPorno, HotGuysFuck, 3movs, analdin, babestube, porngem,
 xozilla, Kink, MyPervyFamily, PornHat, PornZog, TeenTuber, WapBold, XVideos,
 YouJizz. In these cases the expected scene is in the site's search results but
