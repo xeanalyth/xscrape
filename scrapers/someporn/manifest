@@ -9,10 +9,16 @@ metadata:
   scene_urls:
   - some.porn/video/
   - some.porn/embed/
+  category: aggregator
+  trigger_words:
+  - Some.Porn
+  - Some Porn
+  - SomePorn
+  preferred_phase: 3
 # First 8 characters of SHA-256(someporn.yml + someporn_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d732ed0e41c8a64fd59ed764df1704b58c6d349d0e1594e91cafd7c36d85cd08
 requires: []
 # URL of the source index.yml this package is published from. Set this when

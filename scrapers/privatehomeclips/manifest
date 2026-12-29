@@ -7,8 +7,13 @@ metadata:
   - privatehomeclips.com/embed/
   performer_urls:
   - privatehomeclips.com/models/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - PrivateHomeClips
+  - Private Home Clips
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 824bbe9a980cfeb02f65f8b376ccb476cc65499c0d0bacb4728e192925b64b68
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

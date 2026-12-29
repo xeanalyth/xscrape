@@ -7,8 +7,13 @@ metadata:
   - tubebdsm.com/pornstar/
   scene_urls:
   - tubebdsm.com/out/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Tube BDSM
+  - TubeBDSM
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c1d649637d1951d3be77df910f7c35783256e520991dd2391eca37c0486eefc0
 requires: []
 # URL of the source index.yml this package is published from. Set this when

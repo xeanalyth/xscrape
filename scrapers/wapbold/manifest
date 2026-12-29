@@ -6,8 +6,13 @@ metadata:
   scene_urls:
   - wapbold.com/download-sex-videos/
   - wapbold.net/download-sex-videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - WapBold
+  - Wap Bold
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: a642903309b4f07a02a14feac0e9374d8968a09323192badb8a124777e01dea7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

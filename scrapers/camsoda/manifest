@@ -6,8 +6,13 @@ metadata:
   - camsoda.com/
   scene_urls:
   - camsoda.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: marketplace
+  trigger_words:
+  - CamSoda
+  - Cam Soda
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 3a0b0c12e131249f579e9f3caa2a8e6ca81633cd980d46c1c5672a2d29ca0de6
 requires: []
 # URL of the source index.yml this package is published from. Set this when

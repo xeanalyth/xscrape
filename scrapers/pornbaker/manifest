@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - pornbaker.com/
   - pornbaker.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - PornBaker
+  - Porn Baker
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: f9f526e3e14a3761f0623072a9057b3c2829608e46e4bb88f0a8cf799ccc30a6
 requires: []
 # URL of the source index.yml this package is published from. Set this when

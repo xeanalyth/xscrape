@@ -6,8 +6,12 @@ metadata:
   - faplane.com/video/
   performer_urls:
   - faplane.com/model/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Faplane
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: f1f1689df1a329cbf397b587e72617b93f7bcbd59c27a649d9bf75b3422917e6
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

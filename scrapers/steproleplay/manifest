@@ -6,8 +6,13 @@ metadata:
   - steproleplay.com/models/
   scene_urls:
   - steproleplay.com/videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - StepRoleplay
+  - Step Roleplay
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c84b58d45b59ba7e272877d4b14890e297ae4cfca4cd87e7ac2b5402db175769
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

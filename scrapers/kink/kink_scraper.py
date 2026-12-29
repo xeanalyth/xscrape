@@ -34,7 +34,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional
 
 # Local packages sit beside the shared helper tree; import it explicitly.
 _XSCRAPE_SHARED = os.path.join(
@@ -44,7 +44,6 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
-from xscrape_common.triggers import run_trigger_words_cli
 
 BASE = "https://www.kink.com"
 USER_AGENT = (
@@ -65,13 +64,6 @@ PROXY_ENV_VARS = (
     "all_proxy",
 )
 TIMEOUT = 30
-TRIGGER_WORDS = (
-    "Kink",
-    "KinkMen",
-    "Kink Men",
-    "KinkTrans",
-    "Kink Trans",
-)
 SHOOT_PATH_RE = re.compile(r"/shoot/(\d{1,6})(?:[/?#]|$)", re.I)
 EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
@@ -1033,7 +1025,6 @@ def parse_performer_search(markup: str) -> List[Dict[str, Any]]:
     return results
 
 
-
 def extract_shoot_id(value: Any) -> Optional[str]:
     text = str(value or "").strip()
     if not text:
@@ -1095,7 +1086,6 @@ def search_performers(name: str, limit: int = 20) -> List[Dict[str, Any]]:
         return []
     url = f"{BASE}/models?" + urllib.parse.urlencode({"q": query})
     return parse_performer_search(http_text(url))[:limit]
-
 
 
 SEARCH_STOPWORDS = {
@@ -1223,11 +1213,6 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 # ---------------------------------------------------------------------------
 
 
-def trigger_words() -> List[str]:
-    """Return default filename trigger words for Scrape Orchestrator."""
-    return list(TRIGGER_WORDS)
-
-
 def _cmd_scene(args: argparse.Namespace) -> int:
     print(json.dumps(fetch_scene(args.target), indent=2, ensure_ascii=False))
     return 0
@@ -1274,9 +1259,6 @@ def _index_entries(_index_url, _timeout, limit, kind):
 
 def main(argv: Optional[List[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    _trigger_result = run_trigger_words_cli(arguments, trigger_words)
-    if _trigger_result is not None:
-        return _trigger_result
     _index_result = run_index_cli(
         argv, __file__, entries_provider=_index_entries)
     if _index_result is not None:

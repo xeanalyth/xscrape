@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - pornoreino.com/videos/
   - pornoreino.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - PornoReino
+  - Porno Reino
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 87bcc68a61649e9d84a6659691420d2e8ccb37f24e263036ed10ae18bded277a
 requires:
 - _xscrape_kvs

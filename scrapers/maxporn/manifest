@@ -8,8 +8,14 @@ metadata:
   scene_urls:
   - max.porn/videos/
   - max.porn/embed/
-version: "20261228.164138"
-date: "2026-12-28 16:41:38"
+  category: aggregator
+  trigger_words:
+  - MAX.PORN
+  - MAX PORN
+  - MAXPORN
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 5862dddbf1e4bd8521c258d91bb25df80c6834af7479eb3bc32060254558b7e2
 requires: []
 # URL of the source index.yml this package is published from. Set this when

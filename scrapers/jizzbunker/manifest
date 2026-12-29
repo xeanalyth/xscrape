@@ -7,8 +7,13 @@ metadata:
   - jizzbunker.com/embed/
   - jizzbunker2.com/
   - jizzbunker2.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - JizzBunker
+  - Jizz Bunker
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c25b58ca064671addadb2928a1aafd5e7ca6778d92b1912598ae7d14c590bff3
 requires: []
 # URL of the source index.yml this package is published from. Set this when

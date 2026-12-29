@@ -6,8 +6,13 @@ metadata:
   - pornlux.com/pornstar/
   scene_urls:
   - pornlux.com/video/
-version: "20261227.170945"
-date: "2026-12-27 17:09:45"
+  category: aggregator
+  trigger_words:
+  - PornLUX
+  - Porn LUX
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d407a2c1b83b6d2a510827c1be5ecda38dd15e82095e15b4ca0f1a58b56cddfc
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

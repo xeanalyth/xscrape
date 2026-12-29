@@ -6,9 +6,14 @@ metadata:
   scene_urls:
   - pornotubeguru.com/?v=
   - pornotubeguru.com/c/?
-version: "20261228.174736"
-date: "2026-12-28 17:47:36"
-content_hash: 79b98772b3f97885e8e45a2ab9018f2cda353142aa5f2c280463254af6767a83
+  category: aggregator
+  trigger_words:
+  - PornoTubeguru
+  - Porn Tubeguru
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: acf99c434fbe1b673f64229435bae06103e21583b7c4828bc029098b1905d6fd
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -155,8 +155,12 @@ metadata:
   - thickumz.com/series/
   - tinysis.com/series/
   - usepov.com/series/
-version: "20261225.000002"
-date: "2026-12-25 00:00:02"
+  category: studio
+  trigger_words:
+  - Reptyle
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 3ed863a0e3c224fb53cc36fa60e96bcb0e8cdd6305216161cdc1e0970f833abe
 requires: []
 # URL of the source index.yml this package is published from. Set this when

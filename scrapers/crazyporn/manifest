@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - crazyporn.xxx/videos/
   - crazyporn.xxx/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - CrazyPorn
+  - Crazy Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ce390f59ad10556f05063450f67fd3144c96d5b03fbf3387ce3d69f2ce37f4e6
 requires:
 - _xscrape_kvs

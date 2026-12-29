@@ -6,9 +6,14 @@ metadata:
   - youjizz.com/videos/
   scrapes:
   - YouJizz
+  category: aggregator
+  trigger_words:
+  - YouJizz
+  - You Jizz
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 28105fa52cc881e2fb131161b206e990ea6a12a860af474f13991d9f71310190
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -8,8 +8,14 @@ metadata:
   - gay.bingo/embed/
   performer_urls:
   - gay.bingo/model/
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: aggregator
+  trigger_words:
+  - Gay.Bingo
+  - Gay Bingo
+  - GayBingo
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 74198cec165bea251ec6ad81d162506ce69542c6ea9ecd48fbb0e783182c720d
 requires: []
 # URL of the source index.yml this package is published from. Set this when

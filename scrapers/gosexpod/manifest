@@ -6,8 +6,12 @@ metadata:
   - gosexpod.com/pornstars/indexpornstars.php?pornstar=
   scene_urls:
   - gosexpod.com/videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Gosexpod
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 60c8caa36976520408ecc782464809d08d7fd12b1d70579c3c0bbfc6b170082f
 requires: []
 # URL of the source index.yml this package is published from. Set this when

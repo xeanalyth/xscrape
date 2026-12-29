@@ -9,6 +9,11 @@
       "01tube.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "01Tube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -39,7 +44,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for 01tube.com (JSON API based).",
     "disabled": false
   },
@@ -52,6 +57,12 @@
       "12milf.com/actor/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "12MILF",
+      "12 MILF"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -82,7 +93,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for 12milf.com (schema.org VideoObject, Clean Tube Player base64 sources and WordPress actors taxonomy). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -95,6 +106,12 @@
       "21sextury.com/en/pornstar/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "21Sextury",
+      "21 Sextury"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -125,7 +142,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for 21sextury.com (Algolia freetour API and public trailer URLs).",
     "disabled": false
   },
@@ -138,6 +155,11 @@
       "2beeg.mobi/video/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "2beeg"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -168,7 +190,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search).",
     "disabled": false
   },
@@ -182,6 +204,12 @@
       "3movs.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "3Movs",
+      "3 Movs"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -212,7 +240,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for 3movs.com (KVS flashvars).",
     "disabled": false
   },
@@ -226,6 +254,14 @@
       "4kporn.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "4kPorn.XXX",
+      "4k Porn.XXX",
+      "4kPorn XXX",
+      "4kPornXXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -256,7 +292,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T16:07:01.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr).",
     "disabled": false
   },
@@ -482,6 +518,12 @@
       "outofthefamily.com/en/dvd/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Adult Time",
+      "AdultTime"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -512,7 +554,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Adult Time network (Algolia freetour API).",
     "disabled": false
   },
@@ -525,6 +567,12 @@
       "adultfilmindex.com/movie/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AdultFilmIndex",
+      "Adult Film Index"
+    ],
     "searchTypes": {
       "scene": {
         "url": false,
@@ -555,7 +603,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Group and performer metadata for adultfilmindex.com (Stash JSON API).",
     "disabled": false
   },
@@ -568,6 +616,12 @@
       "alohatube.com/latest-updates"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Aloha Tube",
+      "AlohaTube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -598,7 +652,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).",
     "disabled": false
   },
@@ -611,6 +665,11 @@
       "analdin.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Analdin"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -641,7 +700,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for analdin.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -658,6 +717,12 @@
       "bustyworld.com/model/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "AnalVids",
+      "Anal Vids"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -688,7 +753,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages.",
     "disabled": false
   },
@@ -701,6 +766,12 @@
       "anyporn.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AnyPorn",
+      "Any Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -731,7 +802,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for anyporn.com (JSON-LD, HTML info block and site search, plus MP4 sources).",
     "disabled": false
   },
@@ -745,6 +816,12 @@
       "apornvideo.com/porn/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "APornVideo",
+      "A Porn Video"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -775,7 +852,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.",
     "disabled": false
   },
@@ -788,6 +865,12 @@
       "avexxx.com/members/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AveXXX",
+      "Ave XXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -818,7 +901,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and uploader metadata for avexxx.com (gtube layout; no performer search).",
     "disabled": false
   },
@@ -832,6 +915,12 @@
       "aznude.com/view/celeb/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "AZNude",
+      "AZ Nude"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -862,7 +951,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search).",
     "disabled": false
   },
@@ -876,6 +965,12 @@
       "babestube.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BabesTube",
+      "Babes Tube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -906,7 +1001,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for babestube.com (KVS flashvars).",
     "disabled": false
   },
@@ -929,6 +1024,11 @@
       "yngr.com/dvd"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Bang"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -959,7 +1059,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only).",
     "disabled": false
   },
@@ -990,6 +1090,12 @@
       "Public Bang",
       "Tugjobs"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BangBros",
+      "Bang Bros"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1020,7 +1126,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API, with a BangUSA HTML fallback for promotional scene and performer pages that are not in the catalogue (title, studio, cast, description, image; no date or tags; full videos are membership-only).",
     "disabled": false
   },
@@ -1034,6 +1140,12 @@
       "bdsmhole.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BDSMhole",
+      "BDS Mhole"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1064,7 +1176,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for bdsmhole.com (KVS flashvars).",
     "disabled": false
   },
@@ -1079,6 +1191,11 @@
       "bdsmx-porn.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BDSMX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1109,7 +1226,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for bdsmx-porn.com (JSON API based).",
     "disabled": false
   },
@@ -1122,6 +1239,11 @@
       "beeg.com/tag/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Beeg"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1152,7 +1274,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for beeg.com (Externulls fact API).",
     "disabled": false
   },
@@ -1166,6 +1288,12 @@
       "bigfuck.tv/stars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BigFuck",
+      "Big Fuck"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1196,7 +1324,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards).",
     "disabled": false
   },
@@ -1210,6 +1338,12 @@
       "biguysfuck.com/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BiGuysFuck",
+      "Bi Guys Fuck"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1240,7 +1374,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-28T17:29:30.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for biguysfuck.com (HotGuysFuck network). Metadata only; full scenes are members-only and the public preview is a short trailer.",
     "disabled": false
   },
@@ -1255,6 +1389,12 @@
       "bigvideo.net/best"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BigVideo",
+      "Big Video"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1285,7 +1425,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).",
     "disabled": false
   },
@@ -1368,6 +1508,12 @@
       "boyfriendfan.com/creators/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BoyFriendTV",
+      "Boy Friend TV"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1398,7 +1544,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).",
     "disabled": false
   },
@@ -1427,6 +1573,11 @@
       "Real Wife Stories",
       "ZZ Series"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Brazzers"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1457,7 +1608,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API.",
     "disabled": false
   },
@@ -1470,6 +1621,12 @@
       "burningangel.com/en/pornstar/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BurningAngel",
+      "Burning Angel"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1500,7 +1657,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for burningangel.com (Algolia freetour API and trailer URLs).",
     "disabled": false
   },
@@ -1512,6 +1669,12 @@
       "camsoda.com/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "CamSoda",
+      "Cam Soda"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1542,7 +1705,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for camsoda.com (recorded model clips, free exclusive videos and live model profiles; embedded JSON state, free HLS/MP4 media).",
     "disabled": false
   },
@@ -1554,6 +1717,12 @@
       "classicretrosex.com/?v="
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Classic Retro Sex",
+      "ClassicRetroSex"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1584,7 +1753,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for classicretrosex.com (free tube aggregator with query scene URLs; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -1598,6 +1767,12 @@
       "crazyporn.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "CrazyPorn",
+      "Crazy Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1628,7 +1803,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).",
     "disabled": false
   },
@@ -1643,6 +1818,12 @@
       "cumeatingcuckolds.com/tour/models/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Cum Eating Cuckolds",
+      "CumEatingCuckolds"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1673,7 +1854,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for cumeatingcuckolds.com (OpenGraph/JSON-LD tour pages and model profiles; no title search, full scenes are members-only).",
     "disabled": false
   },
@@ -1697,6 +1878,12 @@
       "Debt Dandy",
       "Dirty Scout"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Czech Hunter",
+      "CzechHunter"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1727,7 +1914,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API.",
     "disabled": false
   },
@@ -1741,6 +1928,12 @@
       "darknessporn.com/actor/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Darkness Porn",
+      "DarknessPorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1771,7 +1964,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for darknessporn.com (JSON-LD).",
     "disabled": false
   },
@@ -1784,6 +1977,12 @@
       "definebabe.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "DefineBabe",
+      "Define Babe"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1814,7 +2013,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for definebabe.com (script based).",
     "disabled": false
   },
@@ -1828,6 +2027,12 @@
       "drtuber.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "DrTuber",
+      "Dr Tuber"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1858,7 +2063,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for drtuber.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -1872,6 +2077,12 @@
       "eastboys.com/tour/actor-from-eastboys/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "EastBoys",
+      "East Boys"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1902,7 +2113,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for eastboys.com (JSON-LD).",
     "disabled": false
   },
@@ -1915,6 +2126,12 @@
       "empflix.com/profile/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "EMPFlix",
+      "EMP Flix"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1945,7 +2162,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for empflix.com (TNAFlix network; schema.org VideoObject, scene tags, profile pages and a local yt-dlp extractor for the signed MP4 sources).",
     "disabled": false
   },
@@ -1960,6 +2177,11 @@
       "eporner.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Eporner"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -1990,7 +2212,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for eporner.com via the public Eporner API v2.",
     "disabled": false
   },
@@ -2003,6 +2225,13 @@
       "eros.ws/model/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "eros.ws",
+      "eros ws",
+      "erosws"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2033,7 +2262,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores.",
     "disabled": false
   },
@@ -2053,6 +2282,11 @@
       "fakings.com/es/actores-porno/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "FAKings"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2083,7 +2317,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages).",
     "disabled": false
   },
@@ -2100,6 +2334,14 @@
       "fhchannel.com/models/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "FapHouse",
+      "Fap House",
+      "FHChannel",
+      "FH Channel"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2130,7 +2372,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T03:24:27.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -2143,6 +2385,11 @@
       "faplane.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Faplane"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2173,7 +2420,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4).",
     "disabled": false
   },
@@ -2190,6 +2437,12 @@
       "fapnado.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "FapNado",
+      "Fap Nado"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2220,7 +2473,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel).",
     "disabled": false
   },
@@ -2234,6 +2487,12 @@
       "fetishshrine.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Fetish Shrine",
+      "FetishShrine"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2264,7 +2523,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search).",
     "disabled": false
   },
@@ -2279,6 +2538,12 @@
       "freeones.com/movies/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Freeones",
+      "Free Ones"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2309,7 +2574,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T00:00:03.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, group and performer metadata for freeones.com (metadata-only; full media is paid or external). Rewritten from the community FreeonesCommunity scraper.",
     "disabled": false
   },
@@ -2323,6 +2588,11 @@
       "fuxxx.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Fuxxx"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2353,7 +2623,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-27T17:22:20.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for fuxxx.com (JSON API based).",
     "disabled": false
   },
@@ -2365,6 +2635,12 @@
       "gayhdporno.com/videos/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Gay HD Porno",
+      "GayHDPorno"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2395,7 +2671,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata).",
     "disabled": false
   },
@@ -2419,6 +2695,12 @@
       "Haze Him",
       "Thug Hunter"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Gay Wire",
+      "GayWire"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2449,7 +2731,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API.",
     "disabled": false
   },
@@ -2464,6 +2746,13 @@
       "gay.bingo/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Gay.Bingo",
+      "Gay Bingo",
+      "GayBingo"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2494,7 +2783,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for gay.bingo (microdata, videoInfo JSON, linked models, tags, model profiles and title search).",
     "disabled": false
   },
@@ -2507,6 +2796,12 @@
       "gay0day.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Gay0Day",
+      "Gay0 Day"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2537,7 +2832,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for gay0day.com (KVS JSON-LD, info rows, model pages and title search).",
     "disabled": false
   },
@@ -2550,6 +2845,12 @@
       "gayxnow.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "GayXNow",
+      "Gay X Now"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2580,7 +2881,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme).",
     "disabled": false
   },
@@ -2593,6 +2894,11 @@
       "gosexpod.com/pornstars/indexpornstars.php?pornstar="
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Gosexpod"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2623,7 +2929,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor).",
     "disabled": false
   },
@@ -2636,6 +2942,12 @@
       "hdtube.porn/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HDTube",
+      "HD Tube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2666,7 +2978,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hdtube.porn (KVS flashvars).",
     "disabled": false
   },
@@ -2683,6 +2995,12 @@
       "hdzog.tube/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HDZog",
+      "HD Zog"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2713,7 +3031,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hdzog.com and hdzog.tube (JSON API based).",
     "disabled": false
   },
@@ -2727,6 +3045,12 @@
       "heavyfetish.com/fetish-models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HeavyFetish",
+      "Heavy Fetish"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2757,7 +3081,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for heavyfetish.com (KVS flashvars, BunnyShield-aware, site search and fetish-model pages). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "disabled": false
   },
@@ -2775,6 +3099,11 @@
       "hegre.com/galleries"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Hegre"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2805,7 +3134,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).",
     "disabled": false
   },
@@ -2818,6 +3147,12 @@
       "hobby.porn/model"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HobbyPorn",
+      "Hobby Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2848,7 +3183,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).",
     "disabled": false
   },
@@ -2861,6 +3196,12 @@
       "hotguysfuck.com/model/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "HotGuysFuck",
+      "Hot Guys Fuck"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2891,7 +3232,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search).",
     "disabled": false
   },
@@ -2904,6 +3245,12 @@
       "hotmovies.com/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HotMovies",
+      "Hot Movies"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2934,7 +3281,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },
@@ -2947,6 +3294,12 @@
       "hotntubes.com/too/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HotNtubes",
+      "Hot Ntubes"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -2977,7 +3330,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4).",
     "disabled": false
   },
@@ -2990,6 +3343,12 @@
       "hqporner.com/actress/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "HQPorner",
+      "HQ Porner"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3020,7 +3379,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hqporner.com (HTML pages and partner players).",
     "disabled": false
   },
@@ -3033,6 +3392,11 @@
       "iafd.com/person.rme/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "IAFD"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3063,7 +3427,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Group, scene and performer metadata for iafd.com.",
     "disabled": false
   },
@@ -3079,6 +3443,11 @@
       "iceporn.tv/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "IcePorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3109,7 +3478,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -3121,6 +3490,11 @@
       "indexxx.com/m/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Indexxx"
+    ],
     "searchTypes": {
       "scene": {
         "url": false,
@@ -3151,7 +3525,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Performer metadata for indexxx.com (model profiles, physical facts and name search).",
     "disabled": false
   },
@@ -3166,6 +3540,11 @@
       "inporn.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "InPorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3196,7 +3575,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for inporn.com (JSON API based).",
     "disabled": false
   },
@@ -3210,6 +3589,12 @@
       "inxxx.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "inXXX",
+      "in XXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3240,7 +3625,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages).",
     "disabled": false
   },
@@ -3257,6 +3642,12 @@
       "iporntv.tv/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "iPornTV",
+      "i Porn TV"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3287,7 +3678,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search). Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS.",
     "disabled": false
   },
@@ -3308,6 +3699,12 @@
       "ixxx.com/new"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "iXXX",
+      "i XXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3338,7 +3735,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -3353,6 +3750,12 @@
       "jizzbunker2.com/embed/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "JizzBunker",
+      "Jizz Bunker"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3383,7 +3786,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for jizzbunker.com and jizzbunker2.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).",
     "disabled": false
   },
@@ -3396,6 +3799,12 @@
       "justsextube.com/c/?"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "JustSexTube",
+      "Just Sex Tube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3426,7 +3835,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T00:00:01.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for justsextube.com (free phono-theme tube aggregator; tags, HLS stream and browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -3443,6 +3852,12 @@
       "f1.keporn.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "KePorn",
+      "Ke Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3473,7 +3888,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for keporn.com (JSON API based).",
     "disabled": false
   },
@@ -3486,6 +3901,12 @@
       "kingtwinks.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "King Twinks",
+      "KingTwinks"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3516,7 +3937,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for kingtwinks.com (gallery pages, tags/categories, linked pornstars, channel studio and title search).",
     "disabled": false
   },
@@ -3533,6 +3954,15 @@
       "kinktrans.com/model"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Kink",
+      "KinkMen",
+      "Kink Men",
+      "KinkTrans",
+      "Kink Trans"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3563,7 +3993,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:02:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: script scraper with optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -3576,6 +4006,12 @@
       "kinkytom.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Kinky Tom",
+      "KinkyTom"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3606,7 +4042,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for kinkytom.com (JSON-LD and page metadata).",
     "disabled": false
   },
@@ -3626,6 +4062,12 @@
     "scrapes": [
       "LetsDoeIt",
       "DoeGirls"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "LetsDoeIt",
+      "Lets Doe It"
     ],
     "searchTypes": {
       "scene": {
@@ -3657,7 +4099,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API.",
     "disabled": false
   },
@@ -3670,6 +4112,12 @@
       "love4porn.com/embed/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Love4Porn",
+      "Love4 Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3700,7 +4148,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived \"performers\" ignored).",
     "disabled": false
   },
@@ -3712,6 +4160,12 @@
       "loyalfans.com/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "LoyalFans",
+      "Loyal Fans"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3742,7 +4196,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only).",
     "disabled": false
   },
@@ -3755,6 +4209,12 @@
       "manporn.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ManPorn",
+      "Man Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3785,7 +4245,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for manporn.xxx (JSON-LD, KVS player).",
     "disabled": false
   },
@@ -3799,6 +4259,12 @@
       "manyvids.com/Profile"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ManyVids",
+      "Many Vids"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3829,7 +4295,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, post and performer metadata for manyvids.com (BFF search API and store/feed APIs).",
     "disabled": false
   },
@@ -3844,6 +4310,13 @@
       "max.porn/search/?q=hd"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "MAX.PORN",
+      "MAX PORN",
+      "MAXPORN"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3874,7 +4347,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T16:41:38.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor).",
     "disabled": false
   },
@@ -3887,6 +4360,12 @@
       "megatube.xxx/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "MegaTube",
+      "Mega Tube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3917,7 +4396,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search).",
     "disabled": false
   },
@@ -3954,6 +4433,11 @@
       "Real Slut Party",
       "She's A Freak"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Mofos"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -3984,7 +4468,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API.",
     "disabled": false
   },
@@ -3998,6 +4482,11 @@
       "mypervyfamily.com/model/"
     ],
     "scrapes": [
+      "MyPervyFamily"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
       "MyPervyFamily"
     ],
     "searchTypes": {
@@ -4030,7 +4519,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -4044,6 +4533,12 @@
       "myvidster.com/mobile/video/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "MyVidster",
+      "My Vidster"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4074,7 +4569,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions.",
     "disabled": false
   },
@@ -4099,6 +4594,12 @@
       "Nasty Club",
       "Pickup Club"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Nasty Club",
+      "NastyClub"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4129,7 +4630,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses.",
     "disabled": false
   },
@@ -4144,6 +4645,14 @@
       "niceporn.tv/embedx/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "NicePorn.Tv",
+      "Nice Porn.Tv",
+      "NicePorn Tv",
+      "NicePornTv"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4174,7 +4683,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for niceporn.tv (VideoObject JSON-LD, video_data object, source tube, categories and AJAX search; no performer pages).",
     "disabled": false
   },
@@ -4187,6 +4696,12 @@
       "noaporn.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Noa Porn",
+      "NoaPorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4217,7 +4732,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T00:00:02.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for noaporn.com (public JSON API index of Pornhub and XVideos videos) plus a yt-dlp extractor delegating to the source tube.",
     "disabled": false
   },
@@ -4230,6 +4745,11 @@
       "nuvid.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Nuvid"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4260,7 +4780,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for nuvid.com (player config JSON and site search).",
     "disabled": false
   },
@@ -4274,6 +4794,13 @@
       "ok.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "OK.XXX",
+      "OK XXX",
+      "OKXXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4304,7 +4831,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).",
     "disabled": false
   },
@@ -4318,6 +4845,12 @@
       "peekvids.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PeekVids",
+      "Peek Vids"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4348,7 +4881,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:04:47.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).",
     "disabled": false
   },
@@ -4364,6 +4897,12 @@
       "pimpbunny.com/male-models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PimpBunny",
+      "Pimp Bunny"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4394,7 +4933,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-28T17:47:36.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "disabled": false
   },
@@ -4406,6 +4945,12 @@
       "playvids.com/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PlayVids",
+      "Play Vids"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4436,7 +4981,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T15:11:12.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources).",
     "disabled": false
   },
@@ -4461,6 +5006,12 @@
       "xlgirls.com"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Porn Mega Load",
+      "PornMegaLoad"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4491,7 +5042,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for Porn Mega Load and the Score Group network.",
     "disabled": false
   },
@@ -4505,6 +5056,12 @@
       "pornbaker.com/actor/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornBaker",
+      "Porn Baker"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4535,7 +5092,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornbaker.com (JSON-LD).",
     "disabled": false
   },
@@ -4549,6 +5106,12 @@
       "pornbimbo.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornBimbo",
+      "Porn Bimbo"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4579,7 +5142,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages).",
     "disabled": false
   },
@@ -4593,6 +5156,12 @@
       "pornstars-profile/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornDoe",
+      "Porn Doe"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4623,7 +5192,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for porndoe.com (JSON-LD, player API and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -4636,6 +5205,12 @@
       "pornflip.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornFlip",
+      "Porn Flip"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4666,7 +5241,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornflip.com (HTML pages, JSON-LD, HLS/DASH players). Stash: optional curl_cffi challenge fallback.",
     "disabled": false
   },
@@ -4680,6 +5255,12 @@
       "porngem.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornGem",
+      "Porn Gem"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4710,7 +5291,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for porngem.com (KVS flashvars).",
     "disabled": false
   },
@@ -4724,6 +5305,12 @@
       "pornhat.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornHat",
+      "Porn Hat"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4754,7 +5341,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornhat.com (schema.org JSON-LD).",
     "disabled": false
   },
@@ -4775,6 +5362,11 @@
       "pornhub.org/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornHub"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4805,7 +5397,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Local Stash scraper for Pornhub.",
     "disabled": false
   },
@@ -4819,6 +5411,11 @@
       "pornicom.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Pornicom"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4849,7 +5446,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornicom.com (KVS flashvars).",
     "disabled": false
   },
@@ -4864,6 +5461,12 @@
       "pornid.tv/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornID",
+      "Porn ID"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4894,7 +5497,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search).",
     "disabled": false
   },
@@ -4908,6 +5511,11 @@
       "pornkut.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PORNKUT"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4938,7 +5546,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T16:41:02.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search).",
     "disabled": false
   },
@@ -4951,6 +5559,12 @@
       "pornlux.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornLUX",
+      "Porn LUX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -4981,7 +5595,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-27T17:09:45.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornlux.com (index of Pornhub and xHamster videos; scene pages, title search and performer JSON search, plus a local yt-dlp extractor that delegates embeds to the source extractors).",
     "disabled": false
   },
@@ -4995,6 +5609,12 @@
     ],
     "scrapes": [
       "PornoLab"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornoLab",
+      "Porno Lab"
     ],
     "searchTypes": {
       "scene": {
@@ -5026,7 +5646,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).",
     "disabled": false
   },
@@ -5039,6 +5659,11 @@
       "-porn-videos-"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornOne"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5069,7 +5694,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornone.com (JSON-LD, HTML and site search).",
     "disabled": false
   },
@@ -5083,6 +5708,12 @@
       "pornoreino.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornoReino",
+      "Porno Reino"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5113,7 +5744,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts).",
     "disabled": false
   },
@@ -5126,6 +5757,12 @@
       "pornotubeguru.com/c/?"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornoTubeguru",
+      "Porn Tubeguru"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5156,7 +5793,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T17:47:36.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for pornotubeguru.com (free phono-theme tube aggregator; tags, HLS stream, Cloudflare solver fallback). No performer pages.",
     "disabled": false
   },
@@ -5169,6 +5806,12 @@
       "pornoxo.com/embed/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornoXO",
+      "Porno XO"
+    ],
     "searchTypes": {
       "scene": {
         "url": false,
@@ -5199,7 +5842,7 @@
     },
     "ytdlp": true,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T19:04:17.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata and HLS/MP4 sources for pornoxo.com video and embed pages (yt-dlp extractor only; no Stash scraper actions).",
     "disabled": false
   },
@@ -5213,6 +5856,12 @@
       "pornslash.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornSlash",
+      "Porn Slash"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5243,7 +5892,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornslash.com (JSON-LD, HLS).",
     "disabled": false
   },
@@ -5257,6 +5906,12 @@
       "porntrex.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornTrex",
+      "Porn Trex"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5287,7 +5942,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for porntrex.com (KVS flashvars).",
     "disabled": false
   },
@@ -5301,6 +5956,12 @@
       "porntry.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornTry",
+      "Porn Try"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5331,7 +5992,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards).",
     "disabled": false
   },
@@ -5345,6 +6006,12 @@
       "pornzog.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PornZog",
+      "Porn Zog"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5375,7 +6042,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for pornzog.com (HTML pages and partner players).",
     "disabled": false
   },
@@ -5389,6 +6056,12 @@
       "privatehomeclips.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PrivateHomeClips",
+      "Private Home Clips"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5419,7 +6092,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for privatehomeclips.com (KVS JSON API and search).",
     "disabled": false
   },
@@ -5432,6 +6105,11 @@
       "prnvids.com/actor/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "PRNVIDS"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5462,7 +6140,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-27T15:12:45.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).",
     "disabled": false
   },
@@ -5476,6 +6154,11 @@
       "punishworld.com/actor/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Punishworld"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5506,7 +6189,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for punishworld.com (JSON-LD).",
     "disabled": false
   },
@@ -5520,6 +6203,11 @@
       "qorno.com/new"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Qorno"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5550,7 +6238,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware). Stash: curl_cffi impersonation required behind Cloudflare.",
     "disabled": false
   },
@@ -5563,6 +6251,13 @@
       "rat.xxx/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "RAT.XXX",
+      "RAT XXX",
+      "RATXXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5593,7 +6288,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for rat.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -5685,6 +6380,59 @@
       "Captain Stabbin",
       "First Time Auditions"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "RealityKings",
+      "Reality Kings",
+      "RK Prime",
+      "RKPrime",
+      "We Live Together",
+      "WeLiveTogether",
+      "Cum Fiesta",
+      "CumFiesta",
+      "Crazy College GFs",
+      "CrazyCollegeGFs",
+      "Look At Her Now",
+      "LookAtHerNow",
+      "Dare Dorm",
+      "DareDorm",
+      "Money Talks",
+      "MoneyTalks",
+      "Moms Lick Teens",
+      "MomsLickTeens",
+      "Moms Bang Teens",
+      "MomsBangTeens",
+      "Teens Love Huge Cocks",
+      "TeensLoveHugeCocks",
+      "Lil Humpers",
+      "LilHumpers",
+      "Reckless in Miami",
+      "RecklessInMiami",
+      "Sneaky Sex",
+      "SneakySex",
+      "In the VIP",
+      "InTheVIP",
+      "Work Me Harder",
+      "WorkMeHarder",
+      "Hot Girls Game",
+      "HotGirlsGame",
+      "Milf Hunter",
+      "MilfHunter",
+      "Big Naturals",
+      "BigNaturals",
+      "Monster Curves",
+      "MonsterCurves",
+      "rks",
+      "GF Leaks",
+      "GFLeaks",
+      "Bad Tow Truck",
+      "BadTowTruck",
+      "Captain Stabbin",
+      "CaptainStabbin",
+      "First Time Auditions",
+      "FirstTimeAuditions"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5715,7 +6463,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T03:31:15.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Metadata-only scene, gallery and performer scraping for the Reality Kings network via the Aylo catalogue API; no yt-dlp extractor because full media requires a membership.",
     "disabled": false
   },
@@ -5739,6 +6487,12 @@
       "TS Virtual Lovers",
       "We Are Crazy"
     ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "RealityLovers",
+      "Reality Lovers"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5769,7 +6523,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API.",
     "disabled": false
   },
@@ -5782,6 +6536,11 @@
       "redtube.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "RedTube"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -5812,7 +6571,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for redtube.com (JSON-LD).",
     "disabled": false
   },
@@ -5973,6 +6732,11 @@
       "usepov.com/series/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Reptyle"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6003,7 +6767,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-25T00:00:02.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, performer and series metadata for the Reptyle/TeamSkeet/Gamma network (JSON-LD, model profiles and site search).",
     "disabled": false
   },
@@ -6023,6 +6787,12 @@
       "roccosiffredi.com/en/movie/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "RoccoSiffredi",
+      "Rocco Siffredi"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6053,7 +6823,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T22:06:20.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery, group and performer metadata for roccosiffredifilms.com (Next.js RSC/JSON-LD) and legacy roccosiffredi.com (Gamma Algolia API).",
     "disabled": false
   },
@@ -6067,6 +6837,12 @@
       "rule34video.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Rule34Video",
+      "Rule34 Video"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6097,7 +6873,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.",
     "disabled": false
   },
@@ -6110,6 +6886,13 @@
       "sex.com/en/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Sex.com",
+      "Sex com",
+      "Sexcom"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6140,7 +6923,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup).",
     "disabled": false
   },
@@ -6153,6 +6936,12 @@
       "sexvid.xxx/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "SexVid",
+      "Sex Vid"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6183,7 +6972,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sexvid.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -6207,6 +6996,13 @@
       "Lesbea",
       "Massage Rooms",
       "Mom XXX"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Lesbea",
+      "DaneJones",
+      "Dane Jones"
     ],
     "searchTypes": {
       "scene": {
@@ -6238,7 +7034,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only.",
     "disabled": false
   },
@@ -6250,6 +7046,12 @@
       "sxyprn.com/post/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "SexyPorn",
+      "Sexy Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": false,
@@ -6280,7 +7082,7 @@
     },
     "ytdlp": true,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T18:48:01.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Direct MP4 video metadata for sxyprn.com (SexyPorn) post pages (yt-dlp extractor only; no Stash scraper actions).",
     "disabled": false
   },
@@ -6293,6 +7095,11 @@
       "sinx.com/girls/"
     ],
     "scrapes": [],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Sinx"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6323,7 +7130,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sinx.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },
@@ -6337,6 +7144,12 @@
       "sleazyneasy.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Sleazy N Easy",
+      "SleazyNEasy"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6367,7 +7180,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sleazyneasy.com (KVS flashvars).",
     "disabled": false
   },
@@ -6383,6 +7196,13 @@
       "some.porn/shemale/pornmodels/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Some.Porn",
+      "Some Porn",
+      "SomePorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6413,7 +7233,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for some.porn (JSON-LD, HTML and site search).",
     "disabled": false
   },
@@ -6426,6 +7246,12 @@
       "steproleplay.com/models/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "StepRoleplay",
+      "Step Roleplay"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6456,7 +7282,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for steproleplay.com (VideoObject JSON-LD).",
     "disabled": false
   },
@@ -6470,6 +7296,11 @@
       "stiefmutter.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Stiefmutter"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6500,7 +7331,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for stiefmutter.com (Aylo/YouPorn watch pages, player mediaDefinitions and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -6512,6 +7343,12 @@
       "straightnakedthugs.com/models/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Straight Naked Thugs",
+      "StraightNakedThugs"
+    ],
     "searchTypes": {
       "scene": {
         "url": false,
@@ -6542,7 +7379,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Performer metadata for straightnakedthugs.com (model profiles and physical details).",
     "disabled": false
   },
@@ -6555,6 +7392,12 @@
       "subbyhubby.com/tour/models/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "Subby Hubby",
+      "SubbyHubby"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6585,7 +7428,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream).",
     "disabled": false
   },
@@ -6599,6 +7442,12 @@
       "sugardaddyporn.com/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "SugarDaddyPorn",
+      "Sugar Daddy Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6629,7 +7478,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network).",
     "disabled": false
   },
@@ -6644,6 +7493,11 @@
       "teen21.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Teen21"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6674,7 +7528,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for teen21.com (JSON API based).",
     "disabled": false
   },
@@ -6688,6 +7542,12 @@
       "teenporn24.net/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TeenPorn24",
+      "Teen Porn24"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6718,7 +7578,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search).",
     "disabled": false
   },
@@ -6732,6 +7592,12 @@
       "teentuber.xxx/embed/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TeenTuber",
+      "Teen Tuber"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6762,7 +7628,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards).",
     "disabled": false
   },
@@ -6775,6 +7641,12 @@
       "thefantazy.com/latest"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TheFantazy",
+      "The Fantazy"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6805,7 +7677,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for thefantazy.com (Next.js JSON-LD + media API).",
     "disabled": false
   },
@@ -6825,6 +7697,12 @@
       "thegay.cc/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TheGay",
+      "The Gay"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6855,7 +7733,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).",
     "disabled": false
   },
@@ -6870,6 +7748,11 @@
       "thumbzilla.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Thumbzilla"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6900,7 +7783,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T03:56:56.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML).",
     "disabled": false
   },
@@ -6913,6 +7796,12 @@
       "tnaflix.com/profile/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TNAFlix",
+      "TNA Flix"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -6943,7 +7832,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-27T15:02:26.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for tnaflix.com (schema.org VideoObject, description and tagged performer badges).",
     "disabled": false
   },
@@ -6958,6 +7847,12 @@
     ],
     "scrapes": [
       "TouchMyWife"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "TouchMyWife",
+      "Touch My Wife"
     ],
     "searchTypes": {
       "scene": {
@@ -6989,7 +7884,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery and performer metadata for touchmywife.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -7008,6 +7903,12 @@
       "tporn.xxx//pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TPorn",
+      "T Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7038,7 +7939,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for tporn.xxx (video pages, search cards, model pages).",
     "disabled": false
   },
@@ -7053,6 +7954,12 @@
       "trahkino.net/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "TrahKino",
+      "Trah Kino"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7083,7 +7990,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for trahkino.cc and trahkino.net (KVS flashvars).",
     "disabled": false
   },
@@ -7097,6 +8004,12 @@
       "tubebdsm.com/new"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Tube BDSM",
+      "TubeBDSM"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7127,7 +8040,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for the tubebdsm.com aggregator.",
     "disabled": false
   },
@@ -7140,6 +8053,11 @@
       "tubeon.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Tubeon"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7170,7 +8088,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for tubeon.com (player tags, paysite, relative date and search cards).",
     "disabled": false
   },
@@ -7183,6 +8101,11 @@
       "tuboff.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Tuboff"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7213,7 +8136,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for tuboff.com (title, description, artwork, date, duration, cast, tags, studio; pornstar pages). Direct MP4s are handled by yt-dlp's bundled generic extractor.",
     "disabled": false
   },
@@ -7236,6 +8159,11 @@
       "txxx.me/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Txxx"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7266,7 +8194,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search).",
     "disabled": false
   },
@@ -7281,6 +8209,12 @@
       "uanal.com/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "UAnal",
+      "U Anal"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7311,7 +8245,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for uanal.com (JSON API based).",
     "disabled": false
   },
@@ -7323,6 +8257,12 @@
       "ukdevilz.com/watch/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "UkDevilz",
+      "Uk Devilz"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7353,7 +8293,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for ukdevilz.com (title, artwork, date, duration, tags, direct MP4).",
     "disabled": false
   },
@@ -7372,6 +8312,11 @@
       "upornia.tube/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Upornia"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7402,7 +8347,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for upornia.com and upornia.tube (JSON API based).",
     "disabled": false
   },
@@ -7415,6 +8360,12 @@
       "vidzx.org/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "VidZX",
+      "Vid ZX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7445,7 +8396,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for vidzx.org and performer profiles from the public model API (JSON, direct MP4). Scene-to-performer attachment is best effort only; VidZX titles and descriptions are anonymised, so it rarely resolves a model.",
     "disabled": false
   },
@@ -7459,6 +8410,11 @@
       "vikiporn.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "VikiPorn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7489,7 +8445,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for vikiporn.com (KVS flashvars).",
     "disabled": false
   },
@@ -7525,6 +8481,16 @@
       "tutor4k.com/en/videos/"
     ],
     "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "VIP4K",
+      "DEBT4K",
+      "DADDY4K",
+      "BLACK4K",
+      "OLD4K",
+      "BRIDE4K"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7555,7 +8521,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata and free trailer extraction for the VIP4K network (A-Z model index).",
     "disabled": false
   },
@@ -7570,6 +8536,11 @@
       "vxxx.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "VXXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7600,7 +8571,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for vxxx.com (JSON API based).",
     "disabled": false
   },
@@ -7613,6 +8584,12 @@
       "wapbold.net/download-sex-videos/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "WapBold",
+      "Wap Bold"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7643,7 +8620,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds.",
     "disabled": false
   },
@@ -7658,6 +8635,11 @@
       "waybig.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "WAYBIG"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7688,7 +8670,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback).",
     "disabled": false
   },
@@ -7701,6 +8683,12 @@
       "whynotbi.com/model/"
     ],
     "scrapes": [
+      "Why Not Bi"
+    ],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "WhyNotBi",
       "Why Not Bi"
     ],
     "searchTypes": {
@@ -7733,7 +8721,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -7745,6 +8733,12 @@
       "worldphq.com/?video="
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "WorldPHQ",
+      "World PHQ"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7775,7 +8769,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -7789,6 +8783,12 @@
       "xcafe.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "xCafe",
+      "x Cafe"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7819,7 +8819,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search).",
     "disabled": false
   },
@@ -7833,6 +8833,12 @@
       "xcavy.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XCavy",
+      "X Cavy"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7863,7 +8869,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xcavy.com (KVS HTML).",
     "disabled": false
   },
@@ -7875,6 +8881,11 @@
       "xfeed.com/video/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Xfeed"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7905,7 +8916,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for xfeed.com (VIDEO_INFO globals and site search).",
     "disabled": false
   },
@@ -7918,6 +8929,12 @@
       "xgroovy.com/pornstars/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XGroovy",
+      "X Groovy"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7948,7 +8965,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xgroovy.com (KVS flashvars).",
     "disabled": false
   },
@@ -7967,6 +8984,11 @@
       "xhamster.com/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "xHamster"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -7997,7 +9019,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback). YT-DLP: impersonation via curl_cffi.",
     "disabled": false
   },
@@ -8009,6 +9031,13 @@
       "xhamster.tv/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "xHamster TV",
+      "xHamsterTV",
+      "xHamster.tv"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8039,7 +9068,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-28T17:50:01.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xhamster.tv (server-rendered video pages, model profiles and search, plus a local yt-dlp extractor delegating to xHamster).",
     "disabled": false
   },
@@ -8058,6 +9087,11 @@
       "xnxx.com/best"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XNXX"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8088,7 +9122,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based).",
     "disabled": false
   },
@@ -8102,6 +9136,11 @@
       "xozilla.com/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Xozilla"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8132,7 +9171,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xozilla.com (KVS flashvars).",
     "disabled": false
   },
@@ -8144,6 +9183,12 @@
       "xredwap.com/xvid/video/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "xRedWap",
+      "x Red Wap"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8174,7 +9219,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN).",
     "disabled": false
   },
@@ -8195,6 +9240,11 @@
       "xvideos.red/models/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XVideos"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8225,7 +9275,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based).",
     "disabled": false
   },
@@ -8237,6 +9287,12 @@
       "xxxbunker.com/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XXXBunker",
+      "XXX Bunker"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8267,7 +9323,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index).",
     "disabled": false
   },
@@ -8281,6 +9337,14 @@
       "xxxi.porn/model/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "XXXi.PORN",
+      "XX Xi.PORN",
+      "XXXi PORN",
+      "XXXiPORN"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8311,7 +9375,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for xxxi.porn (KVS flashvars, categories, tags and model pages).",
     "disabled": false
   },
@@ -8324,6 +9388,12 @@
     ],
     "scrapes": [
       "YouJizz"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "YouJizz",
+      "You Jizz"
     ],
     "searchTypes": {
       "scene": {
@@ -8355,7 +9425,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs.",
     "disabled": false
   },
@@ -8368,6 +9438,11 @@
       "youporn.com/pornstar/"
     ],
     "scrapes": [
+      "YouPorn"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
       "YouPorn"
     ],
     "searchTypes": {
@@ -8400,7 +9475,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region.",
     "disabled": false
   },
@@ -8413,6 +9488,12 @@
       "yousex.me/best"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "YouSexMe",
+      "YouSex"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8443,7 +9524,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T03:56:56.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene metadata for yousex.me (Article JSON-LD and page metadata).",
     "disabled": false
   },
@@ -8457,6 +9538,12 @@
       "zenporn.com/videos"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "ZenPorn",
+      "Zen Porn"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8487,7 +9574,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search).",
     "disabled": false
   },
@@ -8500,6 +9587,11 @@
       "porn300.com/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Porn300"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,
@@ -8553,6 +9645,12 @@
       "spankbang.porn/pornstar/"
     ],
     "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "SpankBang",
+      "Spank Bang"
+    ],
     "searchTypes": {
       "scene": {
         "url": true,

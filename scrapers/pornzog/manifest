@@ -7,10 +7,15 @@ metadata:
   scene_urls:
   - pornzog.com/video/
   - pornzog.com/embed.php
+  category: aggregator
+  trigger_words:
+  - PornZog
+  - Porn Zog
+  preferred_phase: 3
 # First 8 characters of SHA-256(pornzog.yml + pornzog_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 075c90f11a12260a2de47eecba7adf16484cebf9230c0908ad1432820915cfc9
 requires: []
 # URL of the source index.yml this package is published from. Set this when

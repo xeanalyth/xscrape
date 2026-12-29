@@ -12,9 +12,13 @@ metadata:
   - mypervyfamily.com/en/video/
   scrapes:
   - MyPervyFamily
+  category: studio
+  trigger_words:
+  - MyPervyFamily
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 0ae5ee524654b6353dbd36051990ac645001cd420a285fa7d6945daccf6beb2c
 requires: []
 # URL of the source index.yml this package is published from. Set this when

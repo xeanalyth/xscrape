@@ -6,8 +6,13 @@ metadata:
   scene_urls:
   - justsextube.com/?video=
   - justsextube.com/c/?
-version: "20261228.000001"
-date: "2026-12-28 00:00:01"
+  category: aggregator
+  trigger_words:
+  - JustSexTube
+  - Just Sex Tube
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e818c2adecb846937b93192680ce888bc9bf26e500cdbb41d3e4b28436833351
 requires: []
 # URL of the source index.yml this package is published from. Set this when

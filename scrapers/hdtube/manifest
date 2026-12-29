@@ -6,9 +6,14 @@ metadata:
   - hdtube.porn/pornstars/
   scene_urls:
   - hdtube.porn/videos/
+  category: aggregator
+  trigger_words:
+  - HDTube
+  - HD Tube
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 0fdf6eb41d87ef99c09ea3330fe400130c0a8881fc536c576cb9eb3cfc207930
 requires:
 - _xscrape_kvs

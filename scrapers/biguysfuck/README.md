@@ -23,15 +23,10 @@ python3 biguysfuck_scraper.py --index 'https://www.biguysfuck.com/'
 
 ## Trigger words
 
-`trigger_words()` returns `["BiGuysFuck", "Bi Guys Fuck"]` as the default
-filename keywords for Scrape Orchestrator's Keyword Triggers. The same list is
-available without importing the module:
-
-```sh
-python3 biguysfuck_scraper.py --trigger-words
-```
-
-See `docs/TRIGGER-WORDS.md` for the discovery contract used by Orchestrator.
+The manifest `metadata.trigger_words` list contains `["BiGuysFuck",
+"Bi Guys Fuck"]` as the default filename keywords for Scrape Orchestrator's
+Keyword Triggers. See `docs/TRIGGER-WORDS.md` for the manifest contract used by
+Orchestrator.
 
 ## Media
 

@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - rule34video.com/videos/
   - rule34video.com/video/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Rule34Video
+  - Rule34 Video
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 84f00477fa872683aee298b23e3c88163c47fc27ce414a9116980f43ab3f5352
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

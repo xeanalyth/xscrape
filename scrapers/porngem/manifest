@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - porngem.com/videos/
   - porngem.com/embed/
+  category: aggregator
+  trigger_words:
+  - PornGem
+  - Porn Gem
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 84a256e2da0b75c178d153d2c0241e4386527b9055886302ab1d6683da5a1a06
 requires:
 - _xscrape_kvs

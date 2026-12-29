@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - bigfuck.tv/video/
   - bigfuck.tv/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - BigFuck
+  - Big Fuck
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 7626d979eb8e31b0686bfb473e1808be2053079a6b7b535bc66d4bf1ec2ccd70
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -13,8 +13,12 @@ metadata:
   - fakings.com/video/
   - fakings.com/en/video/
   - fakings.com/es/video/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - FAKings
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 71d443d6cd54dd647dac6b98bf76bba9640ae7c8a99a382b62b3420b99e40cc8
 requires: []
 # URL of the source index.yml this package is published from. Set this when

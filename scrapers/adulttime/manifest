@@ -225,8 +225,13 @@ metadata:
   - wheretheboysarent.com/en/video/
   - whiteghetto.com/en/video/
   - wolfwagner.com/en/video/
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: studio
+  trigger_words:
+  - Adult Time
+  - AdultTime
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 4ce88ad0697a8b488fcaaf9b6e4d5f955981447fbb26c51b0389babc48d7ed79
 requires: []
 # URL of the source index.yml this package is published from. Set this when

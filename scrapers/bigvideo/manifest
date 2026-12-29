@@ -8,8 +8,13 @@ metadata:
   - bigvideo.net/embed/
   performer_urls:
   - bigvideo.net/star/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - BigVideo
+  - Big Video
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: eebc8c9dcbf2f11556e1338ea50aebcc457cce24fca22c1ee010f7dafb682f62
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

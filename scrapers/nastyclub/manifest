@@ -17,9 +17,14 @@ metadata:
   - Mature Club
   - Nasty Club
   - Pickup Club
+  category: studio
+  trigger_words:
+  - Nasty Club
+  - NastyClub
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 5f504db130a09db9e58320a45ff24acd987ff7aa603a37d875287c375ad1ae7d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

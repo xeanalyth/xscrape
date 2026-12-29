@@ -8,8 +8,12 @@ metadata:
   - waybig.com/blog/20
   performer_urls:
   - waybig.com/pornstars/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - WAYBIG
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ad99d877eaf6a03607bd6dbd02980eeb3f7f17852065e10b44007ee0c3ba95e5
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -1,9 +1,6 @@
 import hashlib
 import importlib.util
-import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -215,15 +212,6 @@ def test_script_parses_current_scene_markup():
         "Ophelia Fae",
     ]
     assert [tag["name"] for tag in scene["tags"]] == ["Anal", "Big Tits"]
-
-
-def test_trigger_words_contract():
-    words = kink.trigger_words()
-    assert words == ["Kink", "KinkMen", "Kink Men", "KinkTrans", "Kink Trans"]
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "kink_scraper.py"), "--trigger-words"],
-        capture_output=True, text=True, check=True)
-    assert json.loads(result.stdout) == words
 
 
 def test_script_fragment_with_id_fetches_scene(monkeypatch):

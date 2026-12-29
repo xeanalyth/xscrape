@@ -6,9 +6,13 @@ metadata:
   - '-porn-videos-'
   scene_urls:
   - pornone.com/
+  category: aggregator
+  trigger_words:
+  - PornOne
+  preferred_phase: 3
 # First 8 characters of SHA-256(pornone.yml + pornone_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e8d695398b80753853d67c044d0507f4c6f842e23a0b61526b1ed9984dedea17
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -6,8 +6,13 @@ metadata:
   - hobby.porn/model
   scene_urls:
   - hobby.porn/video
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: aggregator
+  trigger_words:
+  - HobbyPorn
+  - Hobby Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c343396afc3c3f0cf53d69786f912a5fedc92cf51ccae7814fa9cc3b69f23342
 requires: []
 # URL of the source index.yml this package is published from. Set this when

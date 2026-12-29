@@ -6,10 +6,15 @@ metadata:
   - definebabe.com/models/
   scene_urls:
   - definebabe.com/video/
+  category: aggregator
+  trigger_words:
+  - DefineBabe
+  - Define Babe
+  preferred_phase: 3
 # First 8 characters of SHA-256(definebabe.yml + definebabe_scraper.py).
 # The script is included for the Stash script scraper.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 49071774a938c6ce5bf69e230db3068b14433dde8dbced84da7a4c187596c1bd
 requires: []
 # URL of the source index.yml this package is published from. Set this when

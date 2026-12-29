@@ -8,9 +8,13 @@ metadata:
   - thumbzilla.com/video/
   performer_urls:
   - thumbzilla.com/pornstar/
-version: "20261229.035656"
-date: "2026-12-29 03:56:56"
-content_hash: 5578790ad1b308789fa8ae4e342a375cdc269843b36895d612792e161a64b4c3
+  category: aggregator
+  trigger_words:
+  - Thumbzilla
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: fae8d422bac97be1f4c084f5fd7730bed08fd25513e11a49f8c1145e1392baec
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -7,8 +7,14 @@ metadata:
   scene_urls:
   - ok.xxx/video/
   - ok.xxx/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - OK.XXX
+  - OK XXX
+  - OKXXX
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 5ebe3bc430b6f31616887a526042ada0b633c34ad7ba6d2d3e362dc42ce400b2
 requires:
 - _xscrape_kvs

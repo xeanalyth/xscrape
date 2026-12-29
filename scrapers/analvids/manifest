@@ -10,9 +10,14 @@ metadata:
   - analvids.com/watch/
   - pissvids.com/watch/
   - bustyworld.com/watch/
+  category: studio
+  trigger_words:
+  - AnalVids
+  - Anal Vids
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 121ee00653eefa9e4f94a631936c73dcb1e16b8ecf302ebfbf61ae9105b1b046
 requires: []
 # URL of the source index.yml this package is published from. Set this when

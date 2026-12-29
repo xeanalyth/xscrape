@@ -2,6 +2,10 @@ id: porn300
 name: "Porn300 (XS)"
 metadata:
   description: Scene and performer metadata for porn300.com (schema.org microdata).
+  category: aggregator
+  trigger_words:
+  - Porn300
+  preferred_phase: 3
   performer_urls:
   - porn300.com/pornstar/
   scene_urls:

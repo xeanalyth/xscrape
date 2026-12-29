@@ -6,8 +6,13 @@ metadata:
   - gay0day.com/models/
   scene_urls:
   - gay0day.com/videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Gay0Day
+  - Gay0 Day
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: dcceba9e91e5c567fdf0b1d0a60ca3e01e87f3af90d03f88ac2d5b921c7e00a1
 requires:
 - _xscrape_kvs

@@ -4,8 +4,13 @@ metadata:
   description: Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata).
   scene_urls:
   - gayhdporno.com/videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Gay HD Porno
+  - GayHDPorno
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 237c3ad11e9c5c1bc5213f59467062abfd6f7a54d71815832bc2c8073108feeb
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

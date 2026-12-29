@@ -5,8 +5,13 @@ metadata:
   performer_urls: []
   scene_urls:
   - xxxbunker.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - XXXBunker
+  - XXX Bunker
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 7ca289c4e44977b31098ce57e11a2021b692fddab886e4f544abcaef58b9e90a
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

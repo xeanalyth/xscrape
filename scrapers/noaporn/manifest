@@ -6,8 +6,13 @@ metadata:
   - noaporn.com/pornstar/
   scene_urls:
   - noaporn.com/video/
-version: "20261228.000002"
-date: "2026-12-28 00:00:02"
+  category: aggregator
+  trigger_words:
+  - Noa Porn
+  - NoaPorn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ba80321647af5ef8a746957c59f7203596e9886ed4f171fd073f0c33a6ffef9e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

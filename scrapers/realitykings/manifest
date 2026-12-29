@@ -113,10 +113,62 @@ metadata:
   - Bad Tow Truck
   - Captain Stabbin
   - First Time Auditions
+  category: studio
+  trigger_words:
+  - RealityKings
+  - Reality Kings
+  - RK Prime
+  - RKPrime
+  - We Live Together
+  - WeLiveTogether
+  - Cum Fiesta
+  - CumFiesta
+  - Crazy College GFs
+  - CrazyCollegeGFs
+  - Look At Her Now
+  - LookAtHerNow
+  - Dare Dorm
+  - DareDorm
+  - Money Talks
+  - MoneyTalks
+  - Moms Lick Teens
+  - MomsLickTeens
+  - Moms Bang Teens
+  - MomsBangTeens
+  - Teens Love Huge Cocks
+  - TeensLoveHugeCocks
+  - Lil Humpers
+  - LilHumpers
+  - Reckless in Miami
+  - RecklessInMiami
+  - Sneaky Sex
+  - SneakySex
+  - In the VIP
+  - InTheVIP
+  - Work Me Harder
+  - WorkMeHarder
+  - Hot Girls Game
+  - HotGirlsGame
+  - Milf Hunter
+  - MilfHunter
+  - Big Naturals
+  - BigNaturals
+  - Monster Curves
+  - MonsterCurves
+  - rks
+  - GF Leaks
+  - GFLeaks
+  - Bad Tow Truck
+  - BadTowTruck
+  - Captain Stabbin
+  - CaptainStabbin
+  - First Time Auditions
+  - FirstTimeAuditions
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.033115"
-date: "2026-12-29 03:31:15"
-content_hash: 2338b6bfe2e551e9a3c1da5889ea23ae7e761c03bc3873c9bfd030ddb6ab4f2c
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: 1916adbb23947aad10d95ec9f01bd44ef4416891b6809d0bdab2ecddb3a258bf
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

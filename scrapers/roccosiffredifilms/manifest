@@ -16,8 +16,13 @@ metadata:
   - roccosiffredifilms.com/watch/
   - roccosiffredi.fr/watch/
   - roccosiffredi.com/en/video/
-version: "20261224.220620"
-date: "2026-12-24 22:06:20"
+  category: studio
+  trigger_words:
+  - RoccoSiffredi
+  - Rocco Siffredi
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 644006be6869fbe5b736ac80eba5905be7140b2782a7a0e4a98d5209ec29a89f
 requires: []
 # URL of the source index.yml this package is published from. Set this when

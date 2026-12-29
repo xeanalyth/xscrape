@@ -486,15 +486,6 @@ def test_stash_cli_reads_json(monkeypatch, capsys):
         "Its Not Wrong if You Dont Cum Inside Your Stepsister")
 
 
-def test_trigger_words(capsys):
-    assert faphouse.trigger_words() == [
-        "FapHouse", "Fap House", "FHChannel", "FH Channel"]
-
-    assert faphouse.main(["--trigger-words"]) == 0
-    assert json.loads(capsys.readouterr().out) == [
-        "FapHouse", "Fap House", "FHChannel", "FH Channel"]
-
-
 def test_proxy_normalization():
     assert faphouse._normalize_proxy("socks5://127.0.0.1:1080") == (
         "socks5h://127.0.0.1:1080")

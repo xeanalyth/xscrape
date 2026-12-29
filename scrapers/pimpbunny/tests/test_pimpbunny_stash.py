@@ -200,18 +200,6 @@ def test_performer_url_helpers():
         "https://pimpbunny.com/onlyfans-creators/aria-taylor/")
 
 
-def test_trigger_words_function_and_cli(tmp_path):
-    import json
-    import subprocess
-    import sys
-
-    assert pimpbunny.trigger_words() == ["PimpBunny", "Pimp Bunny"]
-    result = subprocess.run(
-        [sys.executable, str(SCRAPER), "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == ["PimpBunny", "Pimp Bunny"]
-
-
 def test_proxy_normalization():
     assert pimpbunny._normalize_proxy(
         "socks5://user:pass@host:1080") == (

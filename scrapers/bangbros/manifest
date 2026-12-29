@@ -33,9 +33,14 @@ metadata:
   - Pawg
   - Public Bang
   - Tugjobs
+  category: studio
+  trigger_words:
+  - BangBros
+  - Bang Bros
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ce1b9ee3397e5145dfdc3941473b139622bb774bbdaca8e25adb221b43f57a4d
 requires: []
 # URL of the source index.yml this package is published from. Set this when

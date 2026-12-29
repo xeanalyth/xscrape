@@ -6,9 +6,15 @@ metadata:
   - rat.xxx/models/
   scene_urls:
   - rat.xxx/videos/
+  category: aggregator
+  trigger_words:
+  - RAT.XXX
+  - RAT XXX
+  - RATXXX
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c6de6353da3fe5b0710c39466e1f3c51c52a4f6f02a8e00cf8680ae302ccd728
 requires:
 - _xscrape_kvs

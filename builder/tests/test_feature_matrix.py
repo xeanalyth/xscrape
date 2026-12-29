@@ -24,6 +24,11 @@ def test_parse_manifest_reads_metadata_lists(tmp_path):
         "  - example.com/model/\n"
         "  scrapes:\n"
         "  - Example Network\n"
+        "  category: studio\n"
+        "  trigger_words:\n"
+        "  - ExampleSite\n"
+        "  - Example Site\n"
+        "  preferred_phase: 2\n"
         'version: "20260101.000000"\n'
         'date: "2026-01-01 00:00:00"\n',
         encoding="utf-8")
@@ -40,10 +45,16 @@ def test_parse_manifest_reads_metadata_lists(tmp_path):
     manifest = build_feature_matrix.parse_manifest(package)
     assert manifest["metadata"]["scene_urls"] == ["example.com/video/"]
     assert manifest["metadata"]["scrapes"] == ["Example Network"]
+    assert manifest["metadata"]["category"] == "studio"
+    assert manifest["metadata"]["trigger_words"] == ["ExampleSite", "Example Site"]
+    assert manifest["metadata"]["preferred_phase"] == "2"
 
     name, data = build_feature_matrix.package_rows(package)
     assert name == "Example"
     assert data["sites"] == ["example.com/video/", "example.com/model/"]
+    assert data["category"] == "studio"
+    assert data["preferredPhase"] == 2
+    assert data["triggerWords"] == ["ExampleSite", "Example Site"]
     assert data["actions"]["sceneByURL"] is True
     assert data["actions"]["performerByName"] is True
     assert data["python"] is True
@@ -84,6 +95,11 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert by_id["adultfilmindex"]["searchTypes"]["group"]["url"] is True
     assert by_id["adultfilmindex"]["searchTypes"]["scene"]["url"] is False
     assert by_id["pornhub"]["partialTitle"] == "yes"
+    assert by_id["pornhub"]["category"] == "aggregator"
+    assert by_id["pornhub"]["preferredPhase"] == 3
+    assert by_id["kink"]["category"] == "studio"
+    assert by_id["kink"]["preferredPhase"] == 2
+    assert "KinkMen" in by_id["kink"]["triggerWords"]
     assert by_id["adultfilmindex"]["partialTitle"] == "none"
 
     page = build_feature_matrix.HTML_PAGE.read_text()
@@ -110,8 +126,8 @@ def test_shared_libraries_are_not_listed():
 def test_markdown_uses_the_flat_supported_features_layout():
     rows, disabled = build_feature_matrix.collect()
     markdown = build_feature_matrix.render_markdown(rows, disabled)
-    assert ("| Platform | Python | Stash | Scene URL | Scene name | "
-            "Scene fragment | Scene query fragment | Performer URL | "
+    assert ("| Platform | Category | Phase | Python | Stash | Scene URL | "
+            "Scene name | Scene fragment | Scene query fragment | Performer URL | "
             "Performer name | Performer fragment | Images URL | "
             "Images fragment | Gallery URL | Gallery fragment | Groups URL | "
             "Partial title | YT-DLP | Notes |" in markdown)

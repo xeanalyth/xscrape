@@ -7,9 +7,14 @@ metadata:
   - biguysfuck.com/video/
   performer_urls:
   - biguysfuck.com/model/
-version: "20261228.172930"
-date: "2026-12-28 17:29:30"
-content_hash: b6ef1a71eaa2e3e982a05243368b265a23cbcc18a0d1092b8d789145e168a5f3
+  category: studio
+  trigger_words:
+  - BiGuysFuck
+  - Bi Guys Fuck
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: a148cfec6a84ec7b85a038a068b93ade876fb7ba3a3dadc0ad4400aa34d94a4c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -25,9 +25,14 @@ metadata:
   - Czech Hunter
   - Debt Dandy
   - Dirty Scout
+  category: studio
+  trigger_words:
+  - Czech Hunter
+  - CzechHunter
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c2d083b388f38ea9604f181eae1dfc48c3f321c3662304fc98f36a3c748f9a79
 requires: []
 # URL of the source index.yml this package is published from. Set this when

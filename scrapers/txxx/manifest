@@ -16,8 +16,12 @@ metadata:
   - txxx.com/models/
   - txxx.tube/models/
   - txxx.me/models/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Txxx
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d1deddeb5a565931233473974c96afa79cc38496f329b7524fd7531ab3c744db
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

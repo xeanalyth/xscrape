@@ -5,8 +5,13 @@ metadata:
   performer_urls: []
   scene_urls:
   - worldphq.com/?video=
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - WorldPHQ
+  - World PHQ
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e1858c576dcba8e9163ffa8a023e20505c148442200f34507d258b036b46c6f9
 requires: []
 # URL of the source index.yml this package is published from. Set this when

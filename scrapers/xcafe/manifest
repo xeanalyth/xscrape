@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - xcafe.com/
   - xcafe.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - xCafe
+  - x Cafe
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e325e790d1710df5c90d77e16334b2d29bd4a97164783dd7ec996e15adcb320a
 requires:
 - _xscrape_kvs

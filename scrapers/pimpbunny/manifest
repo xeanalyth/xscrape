@@ -9,11 +9,16 @@ metadata:
   - pimpbunny.com/male-models/
   scene_urls:
   - pimpbunny.com/videos/
+  category: aggregator
+  trigger_words:
+  - PimpBunny
+  - Pimp Bunny
+  preferred_phase: 3
 # First 8 characters of SHA-256(pimpbunny.yml + pimpbunny_scraper.py), so
 # changes to the shared script also bump the package version.
-version: "20261228.174736"
-date: "2026-12-28 17:47:36"
-content_hash: c3969fd0d10e0c9b88b385a2d6de9c3c72702083f4ac9a93847988c9ad532910
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: 7c2f481bcda898d78da539e0bc22e4cec08fc1a534cfe7599c7d7ab9a2154b48
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

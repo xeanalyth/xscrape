@@ -160,13 +160,15 @@ needs narrower patterns than Stash URL routing. JavaScript-only sites such as
 01tube supply their own index provider. The option honours the standard proxy
 environment variables and never reads Stash stdin.
 
-### Default trigger words
+### Default trigger words and manifest metadata
 
-New packages also expose a `trigger_words()` function and a `--trigger-words`
-flag that returns the scraper's default filename keywords as a JSON array for
-Scrape Orchestrator's Keyword Triggers. Adoption is progressive; see
-[`docs/TRIGGER-WORDS.md`](docs/TRIGGER-WORDS.md) for the contract and how
-Orchestrator can discover the list from installed packages.
+Packages advertise their default filename keywords in the manifest
+`metadata.trigger_words` list for Scrape Orchestrator's Keyword Triggers. The
+same metadata records `metadata.category` (`studio`, `marketplace` or
+`aggregator`) and `metadata.preferred_phase` (`2` for studio scrapers, `3` for
+marketplaces and aggregators); both are shown on the generated feature matrix.
+See [`docs/TRIGGER-WORDS.md`](docs/TRIGGER-WORDS.md) for the contract and how
+Orchestrator can discover the list from installed package manifests.
 
 ### Package and documentation checks
 

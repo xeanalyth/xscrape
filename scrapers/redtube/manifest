@@ -6,8 +6,12 @@ metadata:
   - redtube.com/pornstar/
   scene_urls:
   - redtube.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - RedTube
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: cb317ff21573d04c00def1da1b809ccbdf54f617640e2d2da0f375631f6f15c4
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

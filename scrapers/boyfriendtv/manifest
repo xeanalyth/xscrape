@@ -76,8 +76,13 @@ metadata:
   - boyfriendstar.com/embed/
   - boyfriendfan.com/videos/
   - boyfriendfan.com/embed/
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: aggregator
+  trigger_words:
+  - BoyFriendTV
+  - Boy Friend TV
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 69c2166775ada953b3d3c0645461eccf1372ad3d6016f4dedab7544fdf9ac7c7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

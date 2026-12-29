@@ -10,11 +10,18 @@ metadata:
   scene_urls:
   - faphouse.com/videos/
   - fhchannel.com/videos/
+  category: marketplace
+  trigger_words:
+  - FapHouse
+  - Fap House
+  - FHChannel
+  - FH Channel
+  preferred_phase: 3
 # First 8 characters of SHA-256(faphouse.yml + faphouse_scraper.py), so
 # script changes also bump the package version.
-version: "20261229.032427"
-date: "2026-12-29 03:24:27"
-content_hash: 872792ece70092d8b45a97387a0f82f28c9a49c20d8dc35b3a5a7f8b86d5a5f4
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: 03398754f2fbc222ce177df37086de2b06651eb9e931a0be67ea2532eb67e4b2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

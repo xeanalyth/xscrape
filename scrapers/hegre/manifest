@@ -12,8 +12,12 @@ metadata:
   - hegre.com/films
   - hegre.com/massage
   - hegre.com/sexed
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: studio
+  trigger_words:
+  - Hegre
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: da4265a2f13cc8a8ceb3b08e18da1be6a2c6693dfc686ee9a290f0eadcdd0989
 requires: []
 # URL of the source index.yml this package is published from. Set this when

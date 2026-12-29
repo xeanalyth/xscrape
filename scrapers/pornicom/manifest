@@ -7,9 +7,13 @@ metadata:
   scene_urls:
   - pornicom.com/videos/
   - pornicom.com/embed/
+  category: aggregator
+  trigger_words:
+  - Pornicom
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: fa9b8394544313688f40e7c5f2a1cb0590cefb42584e279e77cf9a26385e1a81
 requires:
 - _xscrape_kvs

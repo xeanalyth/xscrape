@@ -8,8 +8,12 @@ metadata:
   - bdsmx-porn.com/video/
   - bdsmx-porn.com/videos/
   - bdsmx-porn.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - BDSMX
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: cd5f34e80d707ed58ea70e73c722dd366adde14f10a65b2499a0e7c0954fe8f7
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -44,9 +44,13 @@ metadata:
   - Public Pickups
   - Real Slut Party
   - She's A Freak
+  category: studio
+  trigger_words:
+  - Mofos
+  preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 73e24ac7d0c124d04fd685fa742e3e5e7b47a42f64e8c76218045dace9f3ba43
 requires: []
 # URL of the source index.yml this package is published from. Set this when

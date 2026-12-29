@@ -6,9 +6,14 @@ metadata:
   - gayxnow.com/pornstars/
   scene_urls:
   - gayxnow.com/video/
+  category: aggregator
+  trigger_words:
+  - GayXNow
+  - Gay X Now
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 5dc710d14aea7e3c1c4570ca71baf134c6956babb805c30f16f1614dc6acf177
 requires:
 - _xscrape_kvs

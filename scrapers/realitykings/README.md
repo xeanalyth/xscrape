@@ -13,14 +13,14 @@ the community `AyloAPI` helper. This xscrape package adopts its studio renaming
 (`rks` to `RK Shorts`) and the Look At Her Now domain rewrite, then moves the
 work onto the xscrape-owned Aylo runtime: explicit `--stash <operation>` CLI,
 no `py_common` or community helper dependency, offline tests, `--index`
-discovery and the `trigger_words()` / `--trigger-words` contract.
+discovery and manifest trigger-word metadata.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `realitykings.yml` | Stash script scraper definition for every supported action. |
-| `realitykings_scraper.py` | Site entry point, default trigger words and Stash protocol. |
+| `realitykings_scraper.py` | Site entry point and Stash protocol. |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline package wiring tests. |
 
@@ -44,7 +44,7 @@ manifest and YAML; Look At Her Now scenes are written back to
 
 ## Trigger words
 
-`trigger_words()` and `--trigger-words` advertise the official RealityKings
+The manifest `metadata.trigger_words` list advertises the official RealityKings
 brand plus every network site listed on the Reality Kings sites page (RK Prime,
 We Live Together, Cum Fiesta, Crazy College GFs, Look At Her Now, Dare Dorm,
 Money Talks, Moms Lick Teens, Moms Bang Teens, Teens Love Huge Cocks, Lil
@@ -52,7 +52,9 @@ Humpers, Reckless in Miami, Sneaky Sex, In the VIP, Work Me Harder, Hot Girls
 Game, Milf Hunter, Big Naturals, Monster Curves, rks, GF Leaks, Bad Tow Truck,
 Captain Stabbin and First Time Auditions). Multi-word names include both the
 spaced and joined forms because Orchestrator's matcher does not split
-CamelCase. The `rks` studio is renamed to `RK Shorts` in scraped metadata.
+CamelCase. The manifest also sets `metadata.category: studio` and
+`metadata.preferred_phase: 2`. The `rks` studio is renamed to `RK Shorts` in
+scraped metadata.
 
 ## yt-dlp
 

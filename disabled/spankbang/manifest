@@ -2,6 +2,11 @@ id: spankbang
 name: "SpankBang (XS)"
 metadata:
   description: Scene, performer and channel metadata for spankbang.com (Cloudflare-safe curl_cffi script).
+  category: aggregator
+  trigger_words:
+  - SpankBang
+  - Spank Bang
+  preferred_phase: 3
   performer_urls:
   - spankbang.com/pornstar/
   - spankbang.com/channel/

@@ -4,9 +4,13 @@ metadata:
   description: Scene metadata for xfeed.com (VIDEO_INFO globals and site search).
   scene_urls:
   - xfeed.com/video/
+  category: aggregator
+  trigger_words:
+  - Xfeed
+  preferred_phase: 3
 # First 8 characters of SHA-256(xfeed.yml + xfeed_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 471e29f7b80f5be7f2474276bee218a3138f3cd582a6d9b8a7e8e6fb2d87ed82
 requires: []
 # URL of the source index.yml this package is published from.

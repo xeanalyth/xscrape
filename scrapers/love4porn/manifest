@@ -5,8 +5,13 @@ metadata:
   scene_urls:
   - love4porn.com/videos/
   - love4porn.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Love4Porn
+  - Love4 Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 7c785cea53005f7650533ff36667108e6a25a88f1e0331753a00ebad32195727
 requires:
 - _xscrape_kvs

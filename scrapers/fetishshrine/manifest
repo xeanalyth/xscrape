@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - fetishshrine.com/videos/
   - fetishshrine.com/embed/
+  category: aggregator
+  trigger_words:
+  - Fetish Shrine
+  - FetishShrine
+  preferred_phase: 3
 # First 8 characters of SHA-256(fetishshrine.yml + fetishshrine_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: dab13957e7a6e1a4e15ff0ef626da28d86cccb15f140a5c92f0c5361568b9662
 requires: []
 # URL of the source index.yml this package is published from.

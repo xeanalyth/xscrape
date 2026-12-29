@@ -8,8 +8,13 @@ metadata:
   - uanal.com/videos/
   - uanal.com/video/
   - uanal.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - UAnal
+  - U Anal
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 8730caacbc9143324a0e1774a297d045cb8f15040786129cf0d3e6e19d1a17d5
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -7,8 +7,12 @@ metadata:
   scene_urls:
   - punishworld.com/
   - punishworld.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Punishworld
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d8f8652b9e39a3e54e63f0d001063c1dddfd6aff44ce33f2e0dc7e8bcd1d3bb8
 requires: []
 # URL of the source index.yml this package is published from. Set this when

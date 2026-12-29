@@ -6,9 +6,13 @@ metadata:
   - analdin.xxx/models/
   scene_urls:
   - analdin.xxx/videos/
+  category: aggregator
+  trigger_words:
+  - Analdin
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 8f838042180670a22e9de00fdba1bddff660eae968db0dc800b5518a91dbaf5d
 requires:
 - _xscrape_kvs

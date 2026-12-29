@@ -6,8 +6,12 @@ metadata:
   - nuvid.com/pornstar/
   scene_urls:
   - nuvid.com/video/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Nuvid
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: b73405a3915700040338cb9c6bc8f0c0a2d180e8d79d25914817f35e33c15ab1
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

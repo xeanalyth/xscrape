@@ -9,9 +9,13 @@ metadata:
   - iceporn.com/video/
   - iceporn.com/embed/
   - iceporn.tv/video/
+  category: aggregator
+  trigger_words:
+  - IcePorn
+  preferred_phase: 3
 # First 8 characters of SHA-256(iceporn.yml + iceporn_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 6a354f31c73da3516adbd456417c685dc888e4a827b3d157616a7def5b27f7eb
 requires: []
 # URL of the source index.yml this package is published from. Set this when

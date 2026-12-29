@@ -14,9 +14,14 @@ metadata:
   - ixxx.com/v/
   - ixxx.com/watch/
   - ixxx.com/embed/
+  category: aggregator
+  trigger_words:
+  - iXXX
+  - i XXX
+  preferred_phase: 3
 # First 8 characters of SHA-256(ixxx.yml + ixxx_scraper.py).
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 07571ae8a4c792852a370a42f0c26b3155a1dedefea341c65e481ab40c0a4166
 requires: []
 # URL of the source index.yml this package is published from. Set this when

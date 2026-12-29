@@ -45,7 +45,6 @@ from xscrape_common.images import get_image_data_url
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.titles import pick_best as _pick_best_title
-from xscrape_common.triggers import run_trigger_words_cli
 
 BASE = "https://www.freeones.com"
 HOSTS = (
@@ -68,11 +67,6 @@ PROXY_ENV_VARS = (
 )
 TIMEOUT = 40
 IMAGE_MAX_BYTES = 4 * 1024 * 1024
-TRIGGER_WORDS = (
-    "Freeones",
-    "Free Ones",
-)
-
 SCENE_PATH_RE = re.compile(
     r"^/(?:[a-z]{2}/)?(?:movie|vod)/(?P<slug>[^/?#]+)/?", re.I)
 PERFORMER_PATH_RE = re.compile(
@@ -1031,11 +1025,6 @@ def stash_action(action: str, payload: Dict[str, Any]) -> Any:
 # ---------------------------------------------------------------------------
 
 
-def trigger_words() -> List[str]:
-    """Return default filename trigger words for Scrape Orchestrator."""
-    return list(TRIGGER_WORDS)
-
-
 def _cmd_scene(args: argparse.Namespace) -> int:
     print(json.dumps(fetch_scene(args.target), indent=2, ensure_ascii=False))
     return 0
@@ -1138,9 +1127,6 @@ def _index_entries(_index_url, _timeout, limit, kind):
 
 def main(argv: Optional[List[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    trigger_result = run_trigger_words_cli(arguments, trigger_words)
-    if trigger_result is not None:
-        return trigger_result
     _index_result = run_index_cli(
         arguments, __file__, entries_provider=_index_entries)
     if _index_result is not None:

@@ -3,9 +3,10 @@
 
 This is the pre-deployment gate for a new or adopted package. It checks the
 manifest, script-only YAML actions, the ``--stash <camelCaseOperation>``
-calling convention, README, tests, trigger-word CLI contract, yt-dlp status,
-``builder/live_targets.toml`` coverage, family wiring and documentation
-reminders without touching the network.
+calling convention, README, tests, manifest metadata (category, preferred
+phase and trigger words), yt-dlp status, ``builder/live_targets.toml``
+coverage, family wiring and documentation reminders without touching the
+network.
 
 Usage::
 
@@ -18,15 +19,11 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
-import importlib.util
-import json
 import re
-import subprocess
-import sys
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 try:
     import yaml
@@ -37,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION_PATTERN = re.compile(r"^\d{8}\.\d{6}$")
 DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 VERSION_FORMAT = "%Y%m%d.%H%M%S"
+CATEGORIES = ("studio", "marketplace", "aggregator")
+CATEGORY_PHASES = {"studio": 2, "marketplace": 3, "aggregator": 3}
 OPERATIONS = {
     "performerByURL", "performerByName", "performerByFragment",
     "movieByURL", "groupByURL", "sceneByURL", "sceneByName",
@@ -243,6 +242,36 @@ def _check_manifest(directory: Path, report: Report,
     description = str(metadata.get("description") or "").strip()
     if not description:
         report.error("manifest metadata.description is empty")
+    category = str(metadata.get("category") or "").strip()
+    if category not in CATEGORIES:
+        report.error(
+            "manifest metadata.category must be one of {}: {!r}".format(
+                ", ".join(CATEGORIES), category))
+    preferred_raw = str(metadata.get("preferred_phase") or "").strip()
+    try:
+        preferred_phase = int(preferred_raw)
+    except ValueError:
+        preferred_phase = None
+    if preferred_phase not in (2, 3):
+        report.error(
+            "manifest metadata.preferred_phase must be 2 or 3: {!r}".format(
+                preferred_raw))
+    elif category in CATEGORY_PHASES \
+            and preferred_phase != CATEGORY_PHASES[category]:
+        report.error(
+            "manifest metadata.preferred_phase for category {} must be {}".format(
+                category, CATEGORY_PHASES[category]))
+    words = metadata.get("trigger_words")
+    if not isinstance(words, list) or not words:
+        report.error("manifest metadata.trigger_words must be a non-empty list")
+    else:
+        if not all(isinstance(word, str) and word.strip() for word in words):
+            report.error(
+                "manifest metadata.trigger_words entries must be non-empty strings")
+        folded = [str(word).strip().casefold() for word in words]
+        if len(folded) != len(set(folded)):
+            report.error(
+                "manifest metadata.trigger_words contains duplicate keywords")
     return {"manifest_text": text, "metadata": metadata,
             "files": files, "name": raw_name.strip('"\'')}, files
 
@@ -318,13 +347,6 @@ def _check_site_files(directory: Path, package_id: str, report: Report
         report.error("missing site script {}.py".format(package_id))
         return
     text = script.read_text(encoding="utf-8")
-    if not re.search(r"^def trigger_words\s*\(", text, re.M):
-        report.error(
-            "{} does not define a module-level trigger_words() function".format(
-                script.name))
-    if "--trigger-words" not in text and "run_trigger_words_cli" not in text:
-        report.error(
-            "{} does not handle --trigger-words".format(script.name))
     if ("run_index_cli" not in text and "--index" not in text
             and "main_for(" not in text):
         report.warn(
@@ -336,31 +358,6 @@ def _check_site_files(directory: Path, package_id: str, report: Report
                 script.name))
     if not script.stat().st_mode & 0o111:
         report.warn("{} is not executable".format(script.name))
-
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script), "--trigger-words"],
-            stdin=subprocess.DEVNULL, capture_output=True, text=True,
-            timeout=10, check=False, cwd=str(directory))
-    except (OSError, subprocess.SubprocessError) as exc:
-        report.error("--trigger-words could not run: {}".format(exc))
-        return
-    if result.returncode != 0:
-        report.error("--trigger-words exited {}: {}".format(
-            result.returncode, result.stderr.strip()))
-        return
-    try:
-        words = json.loads(result.stdout.strip())
-    except ValueError as exc:
-        report.error("--trigger-words did not print JSON: {}".format(exc))
-        return
-    if not isinstance(words, list) or not words \
-            or not all(isinstance(word, str) and word.strip() for word in words):
-        report.error("--trigger-words must print a non-empty JSON string list")
-        return
-    folded = [word.casefold() for word in words]
-    if len(folded) != len(set(folded)):
-        report.error("--trigger-words contains duplicate keywords")
 
 
 def _check_live_and_family(directory: Path, package_id: str, report: Report,

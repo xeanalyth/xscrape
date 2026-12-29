@@ -10,8 +10,13 @@ metadata:
   - keporn.com/video/
   - f1.keporn.com/videos/
   - keporn.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - KePorn
+  - Ke Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d7022a4db2fa8a2e908d71f5bd3fd90388238c902d3eba8aa8834d49773f200f
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -6,10 +6,15 @@ metadata:
   - 12milf.com/actor/
   scene_urls:
   - 12milf.com/
+  category: aggregator
+  trigger_words:
+  - 12MILF
+  - 12 MILF
+  preferred_phase: 3
 # First 8 characters of SHA-256(12milf.yml + 12milf_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: fd2329743d2f65098b57c0055ec4131f1cda5abe73c87e10673386f7c4c4d55d
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -3,9 +3,9 @@
 
 The generated package follows the repository conventions: lowercase package
 id, ``<name> (XS)`` display name, script-only Stash YAML using
-``--stash <camelCaseOperation>``, a site script with ``trigger_words()`` /
-``--trigger-words`` and ``--index`` support, README, tests and a valid manifest
-with its content hash already populated.  It never copies community scraper
+``--stash <camelCaseOperation>`` and ``--index`` support, README, tests and a
+valid manifest with its metadata (category, preferred phase and trigger words)
+and content hash already populated.  It never copies community scraper
 code: ``--adopt-from`` only records which community package was inspected so
 the README can document the rewrite.
 
@@ -160,15 +160,14 @@ def _render_yaml(package_id: str, display: str, actions: Sequence[str],
 
 
 def _render_script(package_id: str, display: str, host: str,
-                   actions: Sequence[str], trigger_words: Sequence[str]) -> str:
-    words_literal = ",\n".join("    {!r}".format(word) for word in trigger_words)
+                   actions: Sequence[str]) -> str:
     actions_literal = ",\n".join("    {!r}".format(action) for action in actions)
     base = "https://www.{}".format(host) if host else "https://example.com"
     return f'''#!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Stash script scraper for {display} ({host or 'site host'}).
 
-This scaffold implements the Stash protocol, trigger words and index CLI.
+This scaffold implements the Stash protocol and index CLI.
 Replace the TODO functions with the site-specific requests and parsers.
 """
 
@@ -190,23 +189,13 @@ for _base in (Path(__file__).resolve().parent,
 
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list
-from xscrape_common.triggers import run_trigger_words_cli
 
 BASE = {base!r}
-
-TRIGGER_WORDS = (
-{words_literal},
-)
 
 STASH_ACTIONS = (
 {actions_literal},
 )
 SEARCH_ACTIONS = ("sceneByName", "performerByName")
-
-
-def trigger_words() -> List[str]:
-    """Return default filename trigger words for Scrape Orchestrator."""
-    return list(TRIGGER_WORDS)
 
 
 def _scene_from_url(url: str) -> Dict[str, Any]:
@@ -325,9 +314,6 @@ def run_action(action: str, payload: Dict[str, Any]) -> Any:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    trigger_result = run_trigger_words_cli(arguments, trigger_words)
-    if trigger_result is not None:
-        return trigger_result
     index_result = run_index_cli(arguments, __file__)
     if index_result is not None:
         return index_result
@@ -427,7 +413,7 @@ def _render_readme(package_id: str, display: str, host: str,
         "",
         "## Trigger words",
         "",
-        f"`{package_id}_scraper.py --trigger-words` advertises the default "
+        "The manifest `metadata.trigger_words` list advertises the default "
         "filename keywords for Scrape Orchestrator. Keep joined and spaced "
         "forms of multi-word brands in the list.",
         "",
@@ -471,21 +457,16 @@ def _render_readme(package_id: str, display: str, host: str,
     return "\n".join(lines)
 
 
-def _render_tests(package_id: str, display: str, actions: Sequence[str],
-                  trigger_words: Sequence[str], metadata_only: bool) -> str:
+def _render_tests(package_id: str, actions: Sequence[str], category: str,
+                  preferred_phase: int, metadata_only: bool) -> str:
     expected_actions = ", ".join(repr(action) for action in actions)
-    expected_words = ", ".join(repr(word) for word in trigger_words)
     no_ytdlp = (
         "\n\ndef test_package_ships_no_ytdlp_extractor():\n"
         "    assert not (ROOT / \"yt_dlp_plugins\").exists()\n"
         if metadata_only else ""
     )
     return f'''import hashlib
-import importlib.util
-import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -500,6 +481,13 @@ def test_manifest_content_hash_matches_files():
     assert f"content_hash: {{digest.hexdigest()}}" in manifest
 
 
+def test_manifest_metadata_fields():
+    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
+    assert "  category: {category}" in manifest
+    assert "  preferred_phase: {preferred_phase}" in manifest
+    assert "  trigger_words:" in manifest
+
+
 def test_yaml_declares_expected_stash_actions():
     text = (ROOT / "{package_id}.yml").read_text(encoding="utf-8")
     for action in ({expected_actions},):
@@ -510,23 +498,6 @@ def test_yaml_declares_expected_stash_actions():
 def test_wrapper_selects_the_site_config():
     text = (ROOT / "{package_id}_scraper.py").read_text(encoding="utf-8")
     assert 'main_for("{package_id}")' in text or "def main(" in text
-
-
-def test_trigger_words_function_and_cli(tmp_path):
-    shared = ROOT.parent / "_xscrape_shared"
-    if str(shared) not in sys.path:
-        sys.path.insert(0, str(shared))
-    spec = importlib.util.spec_from_file_location(
-        "{package_id}_scraper_test", ROOT / "{package_id}_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    expected = [{expected_words}]
-    assert module.trigger_words() == expected
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "{package_id}_scraper.py"),
-         "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == expected
 {no_ytdlp}'''
 
 
@@ -557,7 +528,9 @@ class {package_id.capitalize()}IE(InfoExtractor):
 def _update_manifest(package_dir: Path, package_id: str, display: str,
                      host: str, patterns: Dict[str, List[str]],
                      metadata_only: bool, description: Optional[str],
-                     index_url: Optional[str], files: List[str]) -> None:
+                     index_url: Optional[str], files: List[str],
+                     trigger_words: Sequence[str], category: str,
+                     preferred_phase: int) -> None:
     name = "{} (XS)".format(display)
     if description:
         desc = " ".join(description.split())
@@ -581,6 +554,11 @@ def _update_manifest(package_dir: Path, package_id: str, display: str,
                 metadata_lines.append("  - {}".format(value))
     metadata_lines.append("  scrapes:")
     metadata_lines.append("  - {}".format(display))
+    metadata_lines.append("  category: {}".format(category))
+    metadata_lines.append("  trigger_words:")
+    for word in trigger_words:
+        metadata_lines.append("  - {}".format(word))
+    metadata_lines.append("  preferred_phase: {}".format(preferred_phase))
 
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None, microsecond=0)
     stamp = now.strftime("%Y%m%d.%H%M%S")
@@ -726,7 +704,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--image-url", action="append", default=[])
     parser.add_argument("--actions", help="comma-separated Stash actions to declare")
     parser.add_argument("--trigger-word", action="append", default=[],
-                        help="explicit trigger word (repeatable)")
+                        help="explicit manifest trigger word (repeatable)")
+    parser.add_argument("--category", choices=("studio", "marketplace",
+                                               "aggregator"),
+                        default="aggregator",
+                        help="manifest metadata.category (default: aggregator)")
+    parser.add_argument("--preferred-phase", type=int, choices=(2, 3),
+                        help="manifest metadata.preferred_phase "
+                             "(default: 2 for studio, 3 otherwise)")
     parser.add_argument("--family", help="site family key from builder/packages.toml")
     parser.add_argument("--metadata-only", action="store_true",
                         help="document the package as metadata-only with no extractor")
@@ -835,6 +820,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 2
     package_dir.mkdir(parents=True, exist_ok=True)
 
+    expected_phase = 2 if args.category == "studio" else 3
+    if args.preferred_phase is not None \
+            and args.preferred_phase != expected_phase:
+        print("error: category {} requires --preferred-phase {}".format(
+            args.category, expected_phase), file=sys.stderr)
+        return 2
+    preferred_phase = (args.preferred_phase if args.preferred_phase is not None
+                       else expected_phase)
     explicit_words = normalize_trigger_words(args.trigger_word)
     trigger_words = explicit_words or derive_trigger_words(display)
 
@@ -847,9 +840,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     files = [f"{package_id}.yml", f"{package_id}_scraper.py"]
     yaml_text = _render_yaml(package_id, display, actions, patterns)
     script_text = _render_script(package_id, display, hosts[0] if hosts else "",
-                                 actions, trigger_words)
-    tests_text = _render_tests(package_id, display, actions, trigger_words,
-                               args.metadata_only)
+                                 actions)
+    tests_text = _render_tests(package_id, actions, args.category,
+                               preferred_phase, args.metadata_only)
     readme_text = _render_readme(
         package_id, display, hosts[0] if hosts else "", actions,
         metadata_only=args.metadata_only, adopt_from=args.adopt_from,
@@ -880,7 +873,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         index_url = "https://{}/".format(hosts[0])
     _update_manifest(package_dir, package_id, display,
                      hosts[0] if hosts else "", patterns, args.metadata_only,
-                     args.description, index_url, files)
+                     args.description, index_url, files, trigger_words,
+                     args.category, preferred_phase)
 
     target: Dict[str, Any] = {
         "scene_url": args.live_scene_url,

@@ -5,8 +5,13 @@ metadata:
   performer_urls:
   - straightnakedthugs.com/models/
   scene_urls: []
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - Straight Naked Thugs
+  - StraightNakedThugs
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 21883ed91c3946b63e5ff8aced86f1fd28d200101de1439fbddfbd5e6aee5fba
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

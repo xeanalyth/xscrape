@@ -6,8 +6,13 @@ metadata:
   - anyporn.com/models/
   scene_urls:
   - anyporn.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - AnyPorn
+  - Any Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 6a8adf6aaea85f8067d2a26ee87896abfd8dbd8566b1634be6b94568080f628a
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -128,19 +128,25 @@ Do not use py_common's kebab-case `scraper_args()` operations such as
 `--stash sceneByURL`; `scrapers/_xscrape_shared/tests/test_stash_cli_conventions.py`
 enforces both rules across every installed package.
 
-### Default trigger words
+### Default trigger words and scraper metadata
 
-Whenever you add a new scraper package or modify an existing one, add the
-default trigger words feature to that scraper's site script: expose a
-module-level `trigger_words()` function returning a list of default filename
-keywords for Scrape Orchestrator's Keyword Triggers, and handle
-`--trigger-words` by calling
-`xscrape_common.triggers.run_trigger_words_cli()` before the regular parser so
-it prints the same list as a JSON array. Keep the words specific to the site
-and include joined and spaced forms of multi-word brands. The feature is being
-rolled out across existing packages progressively, but any scraper you touch
-should adopt it in the same change. See `docs/TRIGGER-WORDS.md` for the full
-contract and how Orchestrator discovers the list.
+Whenever you add a new scraper package or modify an existing one, keep its
+manifest metadata current:
+
+- `metadata.trigger_words`: a non-empty list of default filename keywords for
+  Scrape Orchestrator's Keyword Triggers. Keep the words specific to the site
+  and include joined and spaced forms of multi-word brands. Trigger words live
+  only in the manifest; do not add a script `trigger_words()` function or a
+  `--trigger-words` CLI flag.
+- `metadata.category`: `studio` for a specific studio, brand or network,
+  `marketplace` for a storefront or clip marketplace, or `aggregator` for a
+  multi-studio tube or index.
+- `metadata.preferred_phase`: the preferred Scrape Orchestrator phase, `2` for
+  `studio` scrapers and `3` for `marketplace` and `aggregator` scrapers.
+
+The feature matrix publishes these fields on its searchable page. See
+`docs/TRIGGER-WORDS.md` for the full contract and how Orchestrator discovers
+the list from installed package manifests.
 
 Package manifests drive builds and installs. Publishing exclusions, family
 packages and site-to-family mappings are configured in `builder/packages.toml`.
@@ -239,8 +245,9 @@ process:
    behaviour and any fields the site cannot provide. Use the configured proxy
    environment variables; do not hard-code hosts or credentials.
 3. **Choose the package shape.** `builder/scaffold_package.py` generates the
-   standard manifest, script-only YAML, script/trigger-word hooks, README and
-   offline tests for a new or adopted site. Use an existing family package
+   standard manifest metadata (category, preferred phase and trigger words),
+   script-only YAML, README and offline tests for a new or adopted site. Use
+   an existing family package
    (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network runtime) when the
    site is a member of that platform; otherwise create a standalone package
    under `scrapers/<id>/`. The package id is the lowercase directory/manifest
@@ -251,9 +258,10 @@ process:
    `--stash <camelCaseOperation>` protocol; support every Stash action the
    site can provide (scene by URL/name/fragment/query-fragment, performer by
    URL/name/fragment, studio/tag/group/gallery where exposed). Return `{}` on
-   a fragment miss. Honour proxy/solver/impersonation needs, add the
-   `trigger_words()` / `--trigger-words` hook, and support `--index` discovery
-   (manifest `metadata.index_url` / `index_urls` or a custom provider).
+   a fragment miss. Honour proxy/solver/impersonation needs, keep the manifest
+   trigger words, category and preferred phase current, and support `--index`
+   discovery (manifest `metadata.index_url` / `index_urls` or a custom
+   provider).
 5. **Add the yt-dlp extractor when the content is free.** Check whether a
    bundled yt-dlp extractor covers the site and test it against a real URL
    first. If a bundled extractor works, rely on it; if it fails or none
@@ -278,8 +286,8 @@ process:
    and verify with `python3 builder/build_release.py --check`,
    `python3 builder/build_feature_matrix.py --check` and
    `python3 builder/bump_manifest_versions.py --check`. Run
-   `python3 builder/check_package.py <id>` to validate the package's manifest,
-   script CLI, trigger words, yt-dlp status, live target and family wiring.
+   `python3 builder/check_package.py <id>` to validate the package's manifest
+   metadata, script CLI, yt-dlp status, live target and family wiring.
 8. **Test the new content only.** Run the new package's tests (plus tests for
    any shared or family code you changed) and the targeted live CLI/extractor
    checks. Do not run the entire suite while building; see

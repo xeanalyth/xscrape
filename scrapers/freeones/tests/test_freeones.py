@@ -24,17 +24,6 @@ def _no_image_fetch(monkeypatch):
     monkeypatch.setattr(freeones, "_curl_cffi_available", lambda: False)
 
 
-def test_trigger_words_function_and_cli(tmp_path):
-    assert freeones.trigger_words() == ["Freeones", "Free Ones"]
-    import subprocess
-    import sys
-
-    result = subprocess.run(
-        [sys.executable, str(SCRAPER), "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == ["Freeones", "Free Ones"]
-
-
 def test_parse_scene():
     scene = freeones.parse_scene(MOVIE_HTML, SCENE_URL)
     assert scene["title"] == "ATK Virtual Date With Riley Reid"

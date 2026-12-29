@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - pornslash.com/watch/
   - pornslash.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - PornSlash
+  - Porn Slash
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e2097442732703bff32c1f6e56d20b8c88799804ac2b275b6037ec8d7b03fdf9
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -48,7 +48,6 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
-from xscrape_common.triggers import run_trigger_words_cli
 from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
@@ -59,10 +58,6 @@ from xscrape_common.flaresolverr import (
 
 BASE = "https://www.pornotubeguru.com"
 HOSTS = ("pornotubeguru.com", "www.pornotubeguru.com")
-TRIGGER_WORDS = (
-    "PornoTubeguru",
-    "Porn Tubeguru",
-)
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -799,16 +794,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def trigger_words() -> List[str]:
-    """Return default filename trigger words for Scrape Orchestrator."""
-    return list(TRIGGER_WORDS)
-
-
 def main(argv: Optional[List[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    trigger_result = run_trigger_words_cli(arguments, trigger_words)
-    if trigger_result is not None:
-        return trigger_result
     _index_result = run_index_cli(arguments, __file__)
     if _index_result is not None:
         return _index_result

@@ -5,8 +5,13 @@ metadata:
   performer_urls: []
   scene_urls:
   - xredwap.com/xvid/video/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - xRedWap
+  - x Red Wap
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: b90a2976b4b7508c1230a2e9344ab25a89fb7a0bba6bf54cde17c8dd26659867
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

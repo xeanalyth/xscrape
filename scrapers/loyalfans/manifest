@@ -6,8 +6,13 @@ metadata:
   - loyalfans.com/
   performer_urls:
   - loyalfans.com/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: marketplace
+  trigger_words:
+  - LoyalFans
+  - Loyal Fans
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d5bd1223aa887fe0d96a8082a62be74eb795d2c8655904156be981f5d7804a93
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

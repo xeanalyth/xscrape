@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - babestube.com/videos/
   - babestube.com/embed/
+  category: aggregator
+  trigger_words:
+  - BabesTube
+  - Babes Tube
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 050dcaa92964a402ced3c1d921e5b0f808996cdf401126dfd557a1644f0ad135
 requires:
 - _xscrape_kvs

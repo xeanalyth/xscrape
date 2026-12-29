@@ -9,9 +9,14 @@ metadata:
   - pornolab.net/forum/viewtopic.php?t=
   scrapes:
   - PornoLab
+  category: aggregator
+  trigger_words:
+  - PornoLab
+  - Porno Lab
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: fc008f446b601dca3a354e091c525e8bdf072cb4e18737caaee4fb6eaa943cef
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

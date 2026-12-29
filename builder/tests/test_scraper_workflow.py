@@ -1,7 +1,6 @@
 """Tests for the new/adopted scraper workflow tools."""
 
 import json
-import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -154,6 +153,11 @@ def test_scaffold_creates_valid_package_and_check_passes(tmp_path, capsys):
     manifest = (package / "manifest").read_text(encoding="utf-8")
     assert 'name: "Example Site (XS)"' in manifest
     assert "Metadata-only" in manifest
+    assert "  category: aggregator" in manifest
+    assert "  preferred_phase: 3" in manifest
+    assert "  trigger_words:" in manifest
+    assert "  - ExampleSite" in manifest
+    assert "  - Example Site" in manifest
     yaml_text = (package / "example.yml").read_text(encoding="utf-8")
     for action in ("sceneByURL", "sceneByName", "sceneByFragment",
                    "sceneByQueryFragment", "galleryByURL",
@@ -173,12 +177,6 @@ def test_scaffold_creates_valid_package_and_check_passes(tmp_path, capsys):
 
     report = check_package.check_package(package, repo_root=repo)
     assert report.ok, report.errors + report.warnings
-
-    script = package / "example_scraper.py"
-    word_result = subprocess.run(
-        [sys.executable, str(script), "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(word_result.stdout) == ["ExampleSite", "Example Site"]
 
 
 def test_scaffold_records_community_match_and_adoption(tmp_path, capsys):
@@ -216,6 +214,7 @@ def test_scaffold_updates_family_mapping_and_ytdlp_stub(tmp_path):
         "--name", "Example",
         "--host", "example.com",
         "--family", "kvs",
+        "--category", "studio",
         "--ytdlp",
         "--live-scene-url", "https://example.com/scene/1/x",
     ])
@@ -229,6 +228,8 @@ def test_scaffold_updates_family_mapping_and_ytdlp_stub(tmp_path):
     manifest = (repo / "scrapers" / "example" / "manifest").read_text(
         encoding="utf-8")
     assert "yt_dlp_plugins" not in manifest
+    assert "  category: studio" in manifest
+    assert "  preferred_phase: 2" in manifest
     report = check_package.check_package(
         repo / "scrapers" / "example", repo_root=repo)
     assert report.ok, report.errors
@@ -265,3 +266,39 @@ def test_check_package_reports_missing_readme_and_bad_stash_operation(tmp_path):
     joined = "\n".join(report.errors)
     assert "README.md" in joined
     assert "expected sceneByURL" in joined
+
+
+def test_check_package_validates_manifest_metadata(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Site",
+        "--host", "example.com",
+        "--metadata-only",
+        "--live-scene-url", "https://example.com/scene/1/example",
+    ]) == 0
+    package = repo / "scrapers" / "example"
+    manifest_path = package / "manifest"
+    text = manifest_path.read_text(encoding="utf-8")
+    text = text.replace("  category: aggregator", "  category: aggregator")
+    text = text.replace("  preferred_phase: 3", "  preferred_phase: 2")
+    text = text.replace("  - Example Site", "  - ExampleSite")
+    manifest_path.write_text(text, encoding="utf-8")
+    report = check_package.check_package(package, repo_root=repo)
+    joined = "\n".join(report.errors)
+    assert "preferred_phase for category aggregator must be 3" in joined
+    assert "duplicate keywords" in joined
+
+
+def test_scaffold_rejects_inconsistent_preferred_phase(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    result = scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Site",
+        "--host", "example.com",
+        "--category", "studio",
+        "--preferred-phase", "3",
+    ])
+    assert result == 2

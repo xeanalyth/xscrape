@@ -7,9 +7,14 @@ metadata:
   - porntry.com/embed/
   performer_urls:
   - porntry.com/models/
+  category: aggregator
+  trigger_words:
+  - PornTry
+  - Porn Try
+  preferred_phase: 3
 # First 8 characters of SHA-256(porntry.yml + porntry_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 17b2f9fcad34d73def8936a0bef992d01a70365e54de250367e107ad49fa1749
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

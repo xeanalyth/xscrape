@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - xcavy.com/videos/
   - xcavy.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - XCavy
+  - X Cavy
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: efe38843d206991a9beb1390fa051c53099a3b74b0daa6da6f2f8680dc6311ef
 requires: []
 # URL of the source index.yml this package is published from. Set this when

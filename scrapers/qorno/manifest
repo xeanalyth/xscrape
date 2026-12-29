@@ -7,10 +7,14 @@ metadata:
   - qorno.com/pornstar/
   scene_urls:
   - qorno.com/out/
+  category: aggregator
+  trigger_words:
+  - Qorno
+  preferred_phase: 3
 # First 8 characters of SHA-256(qorno.yml + qorno_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 832130ca42017a7724faef1d1bdeb563ee81134570d31af21059a719fb50de81
 # Qorno needs curl_cffi in the Python environment Stash runs
 # (pip install curl_cffi). It is not a Stash package dependency.

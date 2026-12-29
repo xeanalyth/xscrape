@@ -5,9 +5,14 @@ metadata:
   index_url: https://alohatube.com/latest-updates
   scene_urls:
   - alohatube.com/ktm/view.cgi
+  category: aggregator
+  trigger_words:
+  - Aloha Tube
+  - AlohaTube
+  preferred_phase: 3
 # First 8 characters of SHA-256(alohatube.yml + alohatube_scraper.py).
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 8694849af8265cf7ecb474ff4632b1fb2fb43b72397f4f6856e64ceecad35f63
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

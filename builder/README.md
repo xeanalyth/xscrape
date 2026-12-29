@@ -76,19 +76,20 @@ directory, or only the matched YAML files in a multi-YAML package, into
 turns a match into a non-zero exit for scripted preflight checks.
 
 `scaffold_package.py` generates the script-only YAML, the `--stash` CLI with
-`trigger_words()` / `--trigger-words` and `--index`, a manifest with a valid
-content hash, README and offline tests. Parser functions are left as clearly
-marked TODO stubs. With `--adopt-from` the README records the inspected
+`--index`, a manifest with category, preferred phase, trigger words and a
+valid content hash, README and offline tests. Parser functions are left as
+clearly marked TODO stubs. With `--adopt-from` the README records the inspected
 community source and the required quarantine step. It can append or replace a
 `builder/live_targets.toml` section and add the package to the
 `[site_family]` table.
 
 `check_package.py` is the pre-deployment gate for one or more packages. It
-checks the manifest id/name/files/hash/version, script-only YAML actions and
-`--stash` operation names, README, tests, `--trigger-words` output, `--index`
-wiring, absence of community module imports, yt-dlp coverage (including
-family-provided extractors), `skip_ytdlp` for metadata-only packages, live
-target coverage, family mapping and CHANGELOG/feature-matrix reminders. It
+checks the manifest id/name/files/hash/version, manifest metadata (`category`,
+`preferred_phase` and `trigger_words`), script-only YAML actions and `--stash`
+operation names, README, tests, `--index` wiring, absence of community module
+imports, yt-dlp coverage (including family-provided extractors), `skip_ytdlp`
+for metadata-only packages, live target coverage, family mapping and
+CHANGELOG/feature-matrix reminders. It
 exits non-zero on errors and does not touch the network.
 
 ## Tests

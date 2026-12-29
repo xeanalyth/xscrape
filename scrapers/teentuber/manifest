@@ -6,8 +6,13 @@ metadata:
   - teentuber.xxx/v-nook/
   - teentuber.xxx/v/
   - teentuber.xxx/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - TeenTuber
+  - Teen Tuber
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 750c91c5934c87b0b6bf1d030fe9c218fc3af8f272b6280da9f27508ec4ae6f3
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -5,8 +5,13 @@ metadata:
   scene_urls:
   - pornoxo.com/videos/
   - pornoxo.com/embed/
-version: "20261224.190417"
-date: "2026-12-24 19:04:17"
+  category: aggregator
+  trigger_words:
+  - PornoXO
+  - Porno XO
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 68ec9888fe6e2d8e491ae8133e79539a7d57d54ce2e23f2c4001a1e0f511f658
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

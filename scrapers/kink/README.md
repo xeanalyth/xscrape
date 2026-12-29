@@ -48,9 +48,10 @@ script against `/model/` pages and `/models?q=` search results. The model search
 parser skips the global featured-model rail and navigation links so results
 match the query.
 
-The script exposes default filename trigger words (`Kink`, `KinkMen`,
-`KinkTrans` and their spaced forms) through `trigger_words()` and
-`--trigger-words`.
+The package manifest advertises default filename trigger words (`Kink`,
+`KinkMen`, `KinkTrans` and their spaced forms) through
+`metadata.trigger_words`, with `metadata.category: studio` and
+`metadata.preferred_phase: 2`.
 
 ## Proxy / age gate
 

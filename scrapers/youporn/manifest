@@ -8,9 +8,13 @@ metadata:
   - youporn.com/pornstar/
   scrapes:
   - YouPorn
+  category: aggregator
+  trigger_words:
+  - YouPorn
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 467de2d15cf5f508568b250636e3f0767bd1817cd9e76593ea5432e9f658353b
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

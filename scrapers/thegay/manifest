@@ -13,8 +13,13 @@ metadata:
   - thegay.tube/embed/
   - thegay.cc/videos/
   - thegay.cc/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - TheGay
+  - The Gay
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d644f2f44b3bca323b5014e3cabb54e551297d65b108218bc930a23d9012b039
 requires: []
 # URL of the source index.yml this package is published from. Set this when

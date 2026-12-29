@@ -8,8 +8,12 @@ metadata:
   - iafd.com/title.rme/
   group_urls:
   - iafd.com/title.rme/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - IAFD
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 83a7934897fc5f7c92b28fca62b987a01c28f2e2fd016871703eb4c38cd7cd32
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

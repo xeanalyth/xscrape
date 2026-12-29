@@ -166,14 +166,3 @@ def test_search_scenes_falls_back_to_shorter_query(monkeypatch):
     results = yx.search_scenes("Insane guy anal fucks three slaves")
     assert len(results) == 1
     assert calls[0] == ("Insane guy anal fucks three", True)
-
-
-def test_trigger_words_function_and_cli(tmp_path):
-    import subprocess
-    import sys
-
-    assert yx.trigger_words() == ["YouSexMe", "YouSex"]
-    result = subprocess.run(
-        [sys.executable, str(SCRAPER), "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == ["YouSexMe", "YouSex"]

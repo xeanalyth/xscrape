@@ -12,9 +12,14 @@ metadata:
   - tporn.xxx//en/video/
   - tporn.xxx/video/
   - tporn.xxx//video/
+  category: aggregator
+  trigger_words:
+  - TPorn
+  - T Porn
+  preferred_phase: 3
 # First 8 characters of SHA-256(tporn.yml + tporn_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 00fe32fd20e67f60480295bcc199f406b82abca4cf73c26d8676681fa81779b0
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

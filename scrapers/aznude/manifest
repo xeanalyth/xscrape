@@ -7,9 +7,14 @@ metadata:
   - aznude.com/embed/
   performer_urls:
   - aznude.com/view/celeb/
+  category: aggregator
+  trigger_words:
+  - AZNude
+  - AZ Nude
+  preferred_phase: 3
 # First 8 characters of SHA-256(aznude.yml + aznude_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 052d15f77f2cb902b6aa0b664e860d4b05c79d49d3ac0c78a094e363b382f16d
 requires: []
 # URL of the source index.yml this package is published from. Set this when

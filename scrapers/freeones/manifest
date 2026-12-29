@@ -11,9 +11,14 @@ metadata:
   scene_urls:
   - freeones.com/movie/
   - freeones.com/vod/
-version: "20261229.000003"
-date: "2026-12-29 00:00:03"
-content_hash: 817e5bc5d277f181bf7a8e9b5adadf4e7d3f07f78d815e9b1fe35914d7c697d1
+  category: aggregator
+  trigger_words:
+  - Freeones
+  - Free Ones
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: 48697cc9c56a643a8f66598a922cdc8da6c4e1238a7088e814a831a60efccf11
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

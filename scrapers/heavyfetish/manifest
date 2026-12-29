@@ -7,8 +7,13 @@ metadata:
   scene_urls:
   - heavyfetish.com/videos/
   - heavyfetish.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - HeavyFetish
+  - Heavy Fetish
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 16a89fb7535414371953415a0f7beb91bba51b7e7b475b4a1549c8244a7bd01e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

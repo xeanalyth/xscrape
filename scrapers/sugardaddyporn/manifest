@@ -7,8 +7,13 @@ metadata:
   - sugardaddyporn.com/video/
   performer_urls:
   - sugardaddyporn.com/model/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - SugarDaddyPorn
+  - Sugar Daddy Porn
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ff4294effff8f0fa369d27582fbfdde62114aba7ffae38eb6af228463adea804
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

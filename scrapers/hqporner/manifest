@@ -6,10 +6,15 @@ metadata:
   - hqporner.com/actress/
   scene_urls:
   - hqporner.com/hdporn/
+  category: aggregator
+  trigger_words:
+  - HQPorner
+  - HQ Porner
+  preferred_phase: 3
 # First 8 characters of SHA-256(hqporner.yml + hqporner_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: cbbe22caf3ce97c8c110dd070fe420e43c6aef6f116087b5c64921971c56796b
 requires: []
 # URL of the source index.yml this package is published from. Set this when

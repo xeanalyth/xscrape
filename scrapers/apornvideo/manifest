@@ -7,8 +7,13 @@ metadata:
   - apornvideo.com/embed/
   performer_urls:
   - apornvideo.com/porn/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - APornVideo
+  - A Porn Video
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: c2af482a3e97a5195d8ab1ecff3218a8637075686b08442b7dec3c991ce57ef6
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - sleazyneasy.com/videos/
   - sleazyneasy.com/embed/
+  category: aggregator
+  trigger_words:
+  - Sleazy N Easy
+  - SleazyNEasy
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: b3d119290dff4434b6b26cd420808bdad124032247af0a160a4b8924e435e896
 requires:
 - _xscrape_kvs

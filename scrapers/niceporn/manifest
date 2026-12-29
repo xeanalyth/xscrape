@@ -7,8 +7,15 @@ metadata:
   - niceporn.tv/xid/
   - niceporn.tv/embed/
   - niceporn.tv/embedx/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - NicePorn.Tv
+  - Nice Porn.Tv
+  - NicePorn Tv
+  - NicePornTv
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: aa8e0321548e5a21af39624ddc970574324c13b44a7eaaae88ae21f7ce39a338
 requires: []
 # URL of the source index.yml this package is published from. Set this when

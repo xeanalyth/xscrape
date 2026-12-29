@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - bdsmhole.com/video/
   - bdsmhole.com/embed/
+  category: aggregator
+  trigger_words:
+  - BDSMhole
+  - BDS Mhole
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 5deee2f2693099d18beb0902df766c1789f7c13eb0ac40556e8a5d4f2cfe0825
 requires:
 - _xscrape_kvs

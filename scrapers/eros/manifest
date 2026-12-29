@@ -6,8 +6,14 @@ metadata:
   - eros.ws/model/
   scene_urls:
   - eros.ws/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: marketplace
+  trigger_words:
+  - eros.ws
+  - eros ws
+  - erosws
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: adceae158ddf0d593b42cc475977b8a5263eb030eae00912c618d6a09179b09c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

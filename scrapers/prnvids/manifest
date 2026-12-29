@@ -6,8 +6,12 @@ metadata:
   - prnvids.com/
   performer_urls:
   - prnvids.com/actor/
-version: "20261227.151245"
-date: "2026-12-27 15:12:45"
+  category: aggregator
+  trigger_words:
+  - PRNVIDS
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: d589ebf51a79ee1d717ceac12e84d062bf5b17abbc8e83f5f88f5c12f399e385
 requires: []
 # URL of the source index.yml this package is published from. Set this when

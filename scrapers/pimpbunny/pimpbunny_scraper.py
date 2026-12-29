@@ -46,12 +46,6 @@ from xscrape_common.images import get_image_data_url
 from xscrape_common.flaresolverr import persist_solution as _persist_solution
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
-from xscrape_common.triggers import run_trigger_words_cli
-
-TRIGGER_WORDS = (
-    "PimpBunny",
-    "Pimp Bunny",
-)
 
 BASE = "https://pimpbunny.com"
 USER_AGENT = (
@@ -1508,16 +1502,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def trigger_words() -> List[str]:
-    """Return default filename trigger words for Scrape Orchestrator."""
-    return list(TRIGGER_WORDS)
-
-
 def main(argv: Optional[List[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    trigger_result = run_trigger_words_cli(arguments, trigger_words)
-    if trigger_result is not None:
-        return trigger_result
     _index_result = run_index_cli(arguments, __file__)
     if _index_result is not None:
         return _index_result

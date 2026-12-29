@@ -127,19 +127,6 @@ def test_search_performers(monkeypatch):
     assert "query=Abella+Danger" in seen["url"]
 
 
-def test_trigger_words_function_and_cli(tmp_path):
-    import json
-    import subprocess
-    import sys
-
-    assert tz.trigger_words() == ["Thumbzilla"]
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "thumbzilla_scraper.py"),
-         "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == ["Thumbzilla"]
-
-
 def test_manifest_content_hash_matches_files():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     files = re.findall(r"^- (\S+)$", manifest, re.M)

@@ -5,8 +5,12 @@ metadata:
   performer_urls:
   - indexxx.com/m/
   scene_urls: []
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - Indexxx
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 2dbedd9f3749ea764b8492281e155719979b303a51a8b372cedf45249281010a
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -321,6 +321,27 @@ def package_scrapes(manifest: Dict[str, Any]) -> List[str]:
     return [str(value)]
 
 
+def package_category(manifest: Dict[str, Any]) -> str:
+    value = str((manifest.get("metadata") or {}).get("category") or "").strip()
+    return value if value in ("studio", "marketplace", "aggregator") else ""
+
+
+def package_preferred_phase(manifest: Dict[str, Any]) -> Optional[int]:
+    raw = (manifest.get("metadata") or {}).get("preferred_phase")
+    try:
+        value = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+    return value if value in (2, 3) else None
+
+
+def package_trigger_words(manifest: Dict[str, Any]) -> List[str]:
+    value = (manifest.get("metadata") or {}).get("trigger_words") or []
+    if isinstance(value, list):
+        return [str(item) for item in value if item]
+    return [str(value)]
+
+
 def last_update(manifest: Dict[str, Any]) -> str:
     text = str(manifest.get("date") or "").strip()
     if not text:
@@ -365,6 +386,9 @@ def package_rows(directory: Path, disabled: bool = False) -> Tuple[str, Dict[str
         "filename": filename,
         "sites": package_sites(manifest, directory),
         "scrapes": package_scrapes(manifest),
+        "category": package_category(manifest),
+        "preferredPhase": package_preferred_phase(manifest),
+        "triggerWords": package_trigger_words(manifest),
         "ytdlp": ytdlp,
         "stash": any(actions.values()),
         "python": uses_script(directory),
@@ -416,7 +440,10 @@ def partial_title_tick(data: Dict[str, Any]) -> str:
 
 
 def row(name: str, data: Dict[str, Any]) -> str:
-    fields = [name, tick(data["python"]), tick(data["stash"])]
+    phase = data.get("preferredPhase")
+    fields = [name, data.get("category") or "—",
+              str(phase) if phase is not None else "—",
+              tick(data["python"]), tick(data["stash"])]
     fields.extend(tick(data["actions"][key]) for key, _ in MARKDOWN_COLUMNS)
     fields.append(partial_title_tick(data))
     fields.append(tick(data["ytdlp"]))
@@ -425,10 +452,10 @@ def row(name: str, data: Dict[str, Any]) -> str:
 
 
 def table_header() -> List[str]:
-    columns = ["Platform", "Python", "Stash"]
+    columns = ["Platform", "Category", "Phase", "Python", "Stash"]
     columns.extend(label for _, label in MARKDOWN_COLUMNS)
     columns.extend(["Partial title", "YT-DLP", "Notes"])
-    aligns = ["---", ":---:", ":---:"]
+    aligns = ["---", ":---:", ":---:", ":---:", ":---:"]
     aligns.extend(":---:" for _ in MARKDOWN_COLUMNS)
     aligns.extend([":---:", ":---:", "---"])
     return [
@@ -471,6 +498,8 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
     for key, label in MARKDOWN_COLUMNS:
         lines.append(f"- **{label}** — `{key}`")
     lines.extend([
+        "- **Category** — `studio` for a specific studio/network package, `marketplace` for a storefront/clip marketplace, or `aggregator` for a multi-studio tube or index.",
+        "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for specific studio scrapers, `3` for marketplaces and aggregators.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
         "- **Partial title** — `✓` head/middle/tail fragments of a known scene"
@@ -516,6 +545,9 @@ def page_entry(name: str, data: Dict[str, Any]) -> Dict[str, Any]:
         "filename": data["filename"],
         "sites": data["sites"],
         "scrapes": data["scrapes"],
+        "category": data["category"],
+        "preferredPhase": data["preferredPhase"],
+        "triggerWords": data["triggerWords"],
         "searchTypes": search_types(data),
         "requires": {
             "python": bool(data["python"]),

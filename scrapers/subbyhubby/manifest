@@ -6,8 +6,13 @@ metadata:
   - subbyhubby.com/tour/models/
   scene_urls:
   - subbyhubby.com/tour/trailers/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - Subby Hubby
+  - SubbyHubby
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 544ac43ac6321fd0535e86579e1ccdec545dfa94e3881eca6b0da2821fab4652
 requires: []
 # URL of the source index.yml this package is published from. Set this when

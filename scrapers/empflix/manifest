@@ -6,8 +6,13 @@ metadata:
   - empflix.com/profile/
   scene_urls:
   - empflix.com/
-version: "20261228.000001"
-date: "2026-12-28 00:00:01"
+  category: aggregator
+  trigger_words:
+  - EMPFlix
+  - EMP Flix
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: b616b72075578aebf1a8488e5a9d12c4beafba59669a53cebb9d4bec8d7f46b6
 requires: []
 # URL of the source index.yml this package is published from. Set this when

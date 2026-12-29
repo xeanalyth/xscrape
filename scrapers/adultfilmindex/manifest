@@ -7,8 +7,13 @@ metadata:
   scene_urls: []
   group_urls:
   - adultfilmindex.com/movie/
-version: "20261227.150447"
-date: "2026-12-27 15:04:47"
+  category: aggregator
+  trigger_words:
+  - AdultFilmIndex
+  - Adult Film Index
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 673f54af94de39f370c54616cfd1257803f3c60d4548975f9572001695bb9b94
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -6,8 +6,13 @@ metadata:
   - tnaflix.com/profile/
   scene_urls:
   - tnaflix.com/
-version: "20261227.150226"
-date: "2026-12-27 15:02:26"
+  category: aggregator
+  trigger_words:
+  - TNAFlix
+  - TNA Flix
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: fdb53d3cafcca207989bbb6f97fe610fd23d0eae1b080c5431e9555d72475986
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

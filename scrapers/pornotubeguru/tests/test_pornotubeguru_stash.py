@@ -24,17 +24,6 @@ def fixture(name):
     return (FIXTURES / name).read_text(encoding="utf-8")
 
 
-def test_trigger_words_function_and_cli(tmp_path):
-    import subprocess
-    import sys
-
-    assert pg.trigger_words() == ["PornoTubeguru", "Porn Tubeguru"]
-    result = subprocess.run(
-        [sys.executable, str(SCRAPER), "--trigger-words"],
-        capture_output=True, text=True, check=True, cwd=tmp_path)
-    assert json.loads(result.stdout) == ["PornoTubeguru", "Porn Tubeguru"]
-
-
 def test_parse_scene():
     scene = pg.parse_scene(fixture("scene.html"), SCENE_URL)
     assert scene["title"] == (

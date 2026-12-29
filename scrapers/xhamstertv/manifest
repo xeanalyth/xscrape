@@ -9,9 +9,15 @@ metadata:
   - xhamster.tv/
   scene_urls:
   - xhamster.tv/
-version: "20261228.175001"
-date: "2026-12-28 17:50:01"
-content_hash: c36ade5df07b8bbfa043cb565f3fa4f993bf07d66e1baa585c225af2ef9dbf6f
+  category: aggregator
+  trigger_words:
+  - xHamster TV
+  - xHamsterTV
+  - xHamster.tv
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: b52a1ae826df2faed497e146292fd7359f43bd91fd5d4d5dcf386695600fef15
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

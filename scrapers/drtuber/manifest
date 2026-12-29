@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - drtuber.com/video/
   - drtuber.com/embed/
+  category: aggregator
+  trigger_words:
+  - DrTuber
+  - Dr Tuber
+  preferred_phase: 3
 # First 8 characters of SHA-256(drtuber.yml + drtuber_scraper.py).
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: f6a1c1df4905fc8e67e630993f8f70e1a6c12e1fbdd541dc1b36ba43fde6db62
 requires: []
 # URL of the source index.yml this package is published from. Set this when

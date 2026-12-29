@@ -6,9 +6,14 @@ metadata:
   - sexvid.xxx/pornstars/
   scene_urls:
   - sexvid.xxx/
+  category: aggregator
+  trigger_words:
+  - SexVid
+  - Sex Vid
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 2320510a20e7cd54aabeb11c4c33bd644906dc887f1a4418fbe0226df11388f0
 requires:
 - _xscrape_kvs

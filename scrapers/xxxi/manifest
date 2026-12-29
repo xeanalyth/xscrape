@@ -7,8 +7,15 @@ metadata:
   scene_urls:
   - xxxi.porn/video/
   - xxxi.porn/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - XXXi.PORN
+  - XX Xi.PORN
+  - XXXi PORN
+  - XXXiPORN
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 0e41fbf64c7ec2bd4773de5e98991516a196146a8e8fa1782f38cf3ede552f3b
 requires:
 - _xscrape_kvs

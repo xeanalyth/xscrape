@@ -7,8 +7,13 @@ metadata:
   - eastboys.com/tour/actor-from-eastboys/
   scene_urls:
   - eastboys.com/tour/eastboys-trailer/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: studio
+  trigger_words:
+  - EastBoys
+  - East Boys
+  preferred_phase: 2
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 352e9d7d0596f25fb42c850bf1eb5c9a4ac5198727dda938f33614854d8cb302
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

@@ -6,8 +6,13 @@ metadata:
   - manporn.xxx/models/
   scene_urls:
   - manporn.xxx/videos/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - ManPorn
+  - Man Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: f64fba710a78d2226c55b515804893b1f61b77a21bc4e8c477eadbcedd3d2c03
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

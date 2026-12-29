@@ -8,8 +8,12 @@ metadata:
   - vxxx.com/video-
   - vxxx.com/videos/
   - vxxx.com/embed/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - VXXX
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 4cf46020ba4ed00fa45141ee1ed6e69dc7cee9f54c3ca11af822afbb855a27e1
 requires: []
 # URL of the source index.yml this package is published from. Set this when

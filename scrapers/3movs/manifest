@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - 3movs.com/videos/
   - 3movs.com/embed/
+  category: aggregator
+  trigger_words:
+  - 3Movs
+  - 3 Movs
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: be0877e25339166ee425af0df17962144c4eb12f9dea40a2afbfb11e65b36f7d
 requires:
 - _xscrape_kvs

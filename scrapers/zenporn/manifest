@@ -7,8 +7,13 @@ metadata:
   - zenporn.com/pornstar/
   scene_urls:
   - zenporn.com/video/
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+  category: aggregator
+  trigger_words:
+  - ZenPorn
+  - Zen Porn
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 0282bebd5fec89445dfc36db25bb38679802be1e499739f1ed88dc089ea260bb
 requires: []
 source_repository: ""

@@ -7,10 +7,15 @@ metadata:
   scene_urls:
   - porndoe.com/watch/
   - porndoe.com/embed/
+  category: aggregator
+  trigger_words:
+  - PornDoe
+  - Porn Doe
+  preferred_phase: 3
 # First 8 characters of SHA-256(porndoe.yml + porndoe_scraper.py), so script
 # changes also bump the package version.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: e1288dfe8d3a937e15473fcdb071af81cc839909c10bdd5bf2ccc3d931480c85
 requires: []
 # URL of the source index.yml this package is published from. Set this when

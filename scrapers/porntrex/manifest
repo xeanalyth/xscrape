@@ -7,9 +7,14 @@ metadata:
   scene_urls:
   - porntrex.com/video/
   - porntrex.com/embed/
+  category: aggregator
+  trigger_words:
+  - PornTrex
+  - Porn Trex
+  preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261224.211135"
-date: "2026-12-24 21:11:35"
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: 04c93a4865f098f00514822b43f48af0f2c27c643e7d3f55c6745e3d69ad30ef
 requires:
 - _xscrape_kvs

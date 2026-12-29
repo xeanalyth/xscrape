@@ -5,9 +5,14 @@ metadata:
   index_url: https://yousex.me/best
   scene_urls:
   - yousex.me/id-
-version: "20261229.035656"
-date: "2026-12-29 03:56:56"
-content_hash: 878e6398f3573fa303d7ce2edb1e715eb93effaee035710fb58c2b987af87d5c
+  category: aggregator
+  trigger_words:
+  - YouSexMe
+  - YouSex
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
+content_hash: d512b667fb7bed53e5ae02b30586a162aaa3eb8ff01aff4593b849ffa3b12da9
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

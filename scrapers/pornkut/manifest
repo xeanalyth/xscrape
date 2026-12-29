@@ -7,8 +7,12 @@ metadata:
   scene_urls:
   - pornkut.com/videos/
   - pornkut.com/embed/
-version: "20261228.164102"
-date: "2026-12-28 16:41:02"
+  category: aggregator
+  trigger_words:
+  - PORNKUT
+  preferred_phase: 3
+version: "20261229.042709"
+date: "2026-12-29 04:27:09"
 content_hash: ed67b89c250a6cdcd72db7cd97615a8683684b38e449d98859c722a8df6144e8
 requires:
 - _xscrape_kvs
