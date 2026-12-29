@@ -117,9 +117,9 @@ metadata:
   - PerverseFamily
   - Perverse Family
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: a27e7834eae84622a21b72c83caf381c6d8b1ea2dfacac6c3e3ec3d65364a057
+version: "20261229.093620"
+date: "2026-12-29 09:36:20"
+content_hash: 1f75a585ac56d14a6376a1afb03df0c08ab1866c22c502ae1b6c9d73e0a8c9e1
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

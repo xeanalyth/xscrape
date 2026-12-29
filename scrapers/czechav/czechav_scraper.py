@@ -148,7 +148,7 @@ def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     tree = parse_html(markup)
     if tree is None:
         return []
-    grouped: Dict[str, List[str]] = {}
+    grouped: Dict[str, Dict[str, Any]] = {}
     order: List[str] = []
     for anchor in tree.xpath('//a[contains(@href,"/video/")]'):
         href = absolute_url(BASE, anchor.get("href"))
@@ -159,22 +159,38 @@ def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
             host = host[4:]
         if host != "czechcasting.com":
             continue
-        if href not in grouped:
-            grouped[href] = []
+        entry = grouped.get(href)
+        if entry is None:
+            entry = {"labels": [], "images": []}
+            grouped[href] = entry
             order.append(href)
         label = clean_text(anchor.text_content())
         if label:
-            grouped[href].append(label)
+            entry["labels"].append(label)
+        for value in anchor.xpath(
+                ".//img/@src | .//img/@data-src | .//img/@data-original | "
+                ".//video/@poster"):
+            image = absolute_url(BASE, value)
+            if (image.startswith(("http://", "https://"))
+                    and image not in entry["images"]):
+                entry["images"].append(image)
     results: List[Dict[str, Any]] = []
     for href in order:
+        entry = grouped[href]
         labels = []
-        for label in grouped[href]:
+        for label in entry["labels"]:
             label = re.sub(r"^(?:HOT\s+)?(?:4K|FHD|HD)\s+", "", label).strip()
             label = re.sub(r"\s+\d{1,2}:\d{2}(?::\d{2})?$", "", label).strip()
             if label and label not in labels:
                 labels.append(label)
         title = " - ".join(labels)
-        results.append({"title": title, "urls": [href]})
+        item: Dict[str, Any] = {"title": title, "urls": [href]}
+        images = entry["images"]
+        if images:
+            item["image"] = next(
+                (image for image in images if "poster" in image.casefold()),
+                images[0])
+        results.append(item)
         if len(results) >= limit:
             break
     return results

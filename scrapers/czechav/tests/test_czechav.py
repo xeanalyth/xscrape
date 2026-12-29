@@ -32,6 +32,8 @@ def test_search_and_fragment(monkeypatch):
     monkeypatch.setattr(module, "get_text", lambda *a, **k: markup)
     results = module.search_scenes("Radka")
     assert results and any("Radka" in item["title"] for item in results)
+    assert results[0]["image"].startswith(
+        "https://thumbs.hqmediago.com/") and "poster" in results[0]["image"]
     assert module.scene_fragment({"url": "https://example.com/x"}) == {}
 
 

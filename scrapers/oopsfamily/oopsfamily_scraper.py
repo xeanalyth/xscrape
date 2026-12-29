@@ -215,32 +215,46 @@ def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     tree = parse_html(_search_markup(text))
     if tree is None:
         return []
-    grouped: Dict[str, List[str]] = {}
+    grouped: Dict[str, Dict[str, Any]] = {}
     order: List[str] = []
     for anchor in tree.xpath('//a[contains(@href,"/video/")]'):
         link = absolute_url(BASE, anchor.get("href"))
         if not is_scene_url(link):
             continue
-        if link not in grouped:
-            grouped[link] = []
+        entry = grouped.get(link)
+        if entry is None:
+            entry = {"labels": [], "images": []}
+            grouped[link] = entry
             order.append(link)
         label = clean_text(anchor.text_content())
         if not label:
             img = anchor.xpath(".//img/@alt")
             label = clean_text(img[0]) if img else ""
         if label:
-            grouped[link].append(label)
+            entry["labels"].append(label)
+        for value in anchor.xpath(
+                ".//img/@src | .//img/@data-src | .//video/@poster"):
+            image = absolute_url(BASE, value)
+            if (image.startswith(("http://", "https://"))
+                    and image not in entry["images"]):
+                entry["images"].append(image)
     results: List[Dict[str, Any]] = []
     for link in order:
+        entry = grouped[link]
         labels = []
-        for label in grouped[link]:
+        for label in entry["labels"]:
             if re.match(r"^\d{1,2}:\d{2}(?::\d{2})?$", label):
                 continue
             if label not in labels:
                 labels.append(label)
         title = max(labels, key=len) if labels else _title_from_slug(
             SCENE_RE.match(urllib.parse.urlsplit(link).path).group("slug"))
-        results.append({"title": title, "urls": [link]})
+        item: Dict[str, Any] = {"title": title, "urls": [link]}
+        images = entry["images"]
+        if images:
+            item["image"] = next(
+                (image for image in images if "/poster/" in image), images[0])
+        results.append(item)
         if len(results) >= limit:
             break
     return results

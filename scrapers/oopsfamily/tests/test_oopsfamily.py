@@ -48,5 +48,7 @@ def test_search_and_fragment(monkeypatch):
     monkeypatch.setattr(module, "get_text", lambda *a, **k: markup)
     results = module.search_scenes("stepmom")
     assert results[0]["urls"][0].startswith("https://oopsfamily.com/video/")
+    assert results[0]["image"].startswith(
+        "https://static.oopsfamily.com/poster/")
     assert module.scene_fragment({"url": "https://example.com/video/x"}) == {}
     assert module.is_gallery_url if hasattr(module, "is_gallery_url") else True
