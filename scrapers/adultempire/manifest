@@ -20,9 +20,9 @@ metadata:
   - AdultDVDXEmpire
   - Adult DVD Empire
   preferred_phase: 3
-version: "20261229.055424"
-date: "2026-12-29 05:54:24"
-content_hash: 9a47aa2dee27aa28e915256489ea14e955cce7a42ba701216f205ff27b62c1b2
+version: "20261229.060447"
+date: "2026-12-29 06:04:47"
+content_hash: 97423e1c8f3b509c18fa8f23d293e98eff9094665bb2a20988784d6948603f56
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

@@ -3,6 +3,7 @@
 
 from typing import Any, Dict, Optional
 
+
 # Stash unmarshals these ScrapedMovie / ScrapedPerformer fields as strings.
 STRING_NUMERIC_FIELDS = frozenset({
     "duration",
@@ -42,3 +43,37 @@ def apply_field_aliases(
             return None, None
         return mapped, value
     return key, value
+
+
+def normalise_stash_result(value: Any) -> Any:
+    """Recursively normalise a script-scraper result for Stash JSON output."""
+    if isinstance(value, dict):
+        result: Dict[str, Any] = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                try:
+                    from .tags import normalise_tag_list
+                except Exception:
+                    try:
+                        from xscrape_common.tags import normalise_tag_list
+                    except Exception:
+                        normalise_tag_list = None
+                if normalise_tag_list is not None:
+                    result[key] = normalise_tag_list(item)
+                else:
+                    result[key] = [
+                        {k: v for k, v in tag.items()
+                         if k not in ("url", "urls")}
+                        if isinstance(tag, dict) else {"name": str(tag)}
+                        for tag in item
+                    ]
+                continue
+            result[key] = coerce_stash_field(key, normalise_stash_result(item))
+        return result
+    if isinstance(value, list):
+        return [normalise_stash_result(item) for item in value]
+    return value

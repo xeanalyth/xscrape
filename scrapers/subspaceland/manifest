@@ -9,9 +9,9 @@ metadata:
   - Subspaceland
   - Subspace Land
   preferred_phase: 2
-version: "20261229.055424"
-date: "2026-12-29 05:54:24"
-content_hash: 1ff005c99d0ab239cad7a6a72975fdb486fae87966f02021873deee08049b415
+version: "20261229.060447"
+date: "2026-12-29 06:04:47"
+content_hash: 1fa064d7d277dd9a1d5cf33ef9de4ecd315bbba624c72a121655ef4454360577
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

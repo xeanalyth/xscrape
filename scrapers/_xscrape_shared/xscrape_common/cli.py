@@ -14,6 +14,7 @@ from .index import run_index_cli
 def run_stash_cli(handlers: Dict[str, Callable[[Dict[str, Any]], Any]],
                   *, script_file: str,
                   search_actions: Sequence[str] = (),
+                  normaliser: Optional[Callable[[Any], Any]] = None,
                   argv: Optional[Sequence[str]] = None) -> int:
     """Run ``--stash <operation>`` protocol or ``--index`` discovery."""
     arguments = list(sys.argv[1:] if argv is None else argv)
@@ -42,5 +43,7 @@ def run_stash_cli(handlers: Dict[str, Callable[[Dict[str, Any]], Any]],
         result = None
     if result is None:
         result = [] if is_search else {}
+    if normaliser is not None:
+        result = normaliser(result)
     print(json.dumps(result, ensure_ascii=False))
     return 0

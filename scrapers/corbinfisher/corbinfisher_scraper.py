@@ -20,6 +20,7 @@ for _base in (Path(__file__).resolve().parent,
         break
 
 from xscrape_common.cli import run_stash_cli
+from xscrape_common.stash import normalise_stash_result as _normalise_stash_result
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list
 from xscrape_common.web import (
@@ -255,6 +256,10 @@ def performer_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
     return {}
 
 
+def _stash_result(value):
+    return _normalise_stash_result(value)
+
+
 def main(argv=None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
     index_result = run_index_cli(arguments, __file__)
@@ -267,7 +272,7 @@ def main(argv=None) -> int:
         "sceneByQueryFragment": scene_fragment,
         "performerByFragment": performer_fragment,
     }
-    return run_stash_cli(handlers, script_file=__file__, argv=arguments)
+    return run_stash_cli(handlers, script_file=__file__, normaliser=_stash_result, argv=arguments)
 
 
 if __name__ == "__main__":

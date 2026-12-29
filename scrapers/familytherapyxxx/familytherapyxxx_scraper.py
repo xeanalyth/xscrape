@@ -22,6 +22,7 @@ for _base in (Path(__file__).resolve().parent,
         break
 
 from xscrape_common.cli import run_stash_cli
+from xscrape_common.stash import normalise_stash_result as _normalise_stash_result
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list
 from xscrape_common.titles import pick_best
@@ -279,6 +280,10 @@ def _index_file():
     return entries
 
 
+def _stash_result(value):
+    return _normalise_stash_result(value)
+
+
 def main(argv=None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
     _index_result = run_index_cli(arguments, __file__)
@@ -291,7 +296,7 @@ def main(argv=None) -> int:
         "sceneByFragment": scene_from_fragment,
         "sceneByQueryFragment": scene_from_fragment,
     }
-    return run_stash_cli(handlers, script_file=__file__,
+    return run_stash_cli(handlers, script_file=__file__, normaliser=_stash_result,
                          search_actions=("sceneByName",), argv=arguments)
 
 
