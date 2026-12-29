@@ -2,8 +2,9 @@
 
 Committed tools need a few host-specific values: where a local yt-dlp plugin
 daemon keeps its plugin directory, how to ask that daemon to reload, and where
-its downloader log lives. Those values must not appear in the repository, so
-they live in ``.env.dev`` at the repository root, which is gitignored.
+local downloader and Orchestrator logs live. Those values must not appear in
+the repository, so they live in ``.env.dev`` at the repository root, which is
+gitignored.
 
 The file is optional. A public checkout without it runs on the generic
 defaults, and environment variables set by the caller always take precedence.
