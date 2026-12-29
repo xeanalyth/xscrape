@@ -1,6 +1,6 @@
 # Nubiles scraper
 
-Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only studio package; full scenes require a membership.
+Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only network package; full scenes require a membership.
 
 ## Community check
 

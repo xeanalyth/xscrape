@@ -1,6 +1,6 @@
 # Little Caprice Dreams scraper
 
-Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only studio package; full videos require a membership.
+Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only network package; full videos require a membership.
 
 ## Community check
 

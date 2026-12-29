@@ -1,7 +1,7 @@
 id: nubiles
 name: "Nubiles (XS)"
 metadata:
-  description: Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only studio package; full scenes require a membership and public pages may present a Cloudflare Turnstile challenge (set NUBILES_COOKIES to a verified browser Cookie header when available).
+  description: Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only network package; full scenes require a membership and public pages may present a Cloudflare Turnstile challenge (set NUBILES_COOKIES to a verified browser Cookie header when available).
   scene_urls:
   - anilos.com/video/watch/
   - badteenspunished.com/video/watch/
@@ -190,7 +190,7 @@ metadata:
   - That Sitcom Show
   - The POV GOD
   - Younger Mommy
-  category: studio
+  category: network
   trigger_words:
   - Nubiles
   - Nubile Films
@@ -210,8 +210,8 @@ metadata:
   - Teacher Fucks Teens
   - Younger Mommy
   preferred_phase: 2
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: 116827c3b9ea5296d61d0a55510b93d8363f0efdb3ed03e618ed9ec12a0a4492
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

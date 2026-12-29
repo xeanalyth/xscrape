@@ -1,6 +1,6 @@
 # CzechAV scraper
 
-Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only studio package; public pages expose previews/trailers.
+Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only network package; public pages expose previews/trailers.
 
 ## Community check
 

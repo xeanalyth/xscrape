@@ -45,7 +45,7 @@ def test_manifest_content_hash_matches_files():
 
 def test_manifest_metadata_fields():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: studio" in manifest
+    assert "  category: network" in manifest
     assert "  preferred_phase: 2" in manifest
     assert "  trigger_words:" in manifest
     assert "  index_url: https://extrememoviepass.com/videos" in manifest

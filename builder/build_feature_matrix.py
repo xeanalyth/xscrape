@@ -323,7 +323,8 @@ def package_scrapes(manifest: Dict[str, Any]) -> List[str]:
 
 def package_category(manifest: Dict[str, Any]) -> str:
     value = str((manifest.get("metadata") or {}).get("category") or "").strip()
-    return value if value in ("studio", "marketplace", "aggregator") else ""
+    return value if value in ("studio", "network", "marketplace",
+                              "aggregator") else ""
 
 
 def package_preferred_phase(manifest: Dict[str, Any]) -> Optional[int]:
@@ -498,8 +499,8 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
     for key, label in MARKDOWN_COLUMNS:
         lines.append(f"- **{label}** — `{key}`")
     lines.extend([
-        "- **Category** — `studio` for a specific studio/network package, `marketplace` for a storefront/clip marketplace, or `aggregator` for a multi-studio tube or index.",
-        "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for specific studio scrapers, `3` for marketplaces and aggregators.",
+        "- **Category** — `studio` for a specific studio or brand, `network` for a scraper covering more than two studios, `marketplace` for a storefront/clip marketplace, or `aggregator` for a multi-studio tube or index.",
+        "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for marketplaces and aggregators.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
         "- **Partial title** — `✓` head/middle/tail fragments of a known scene"

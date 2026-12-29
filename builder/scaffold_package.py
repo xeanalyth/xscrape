@@ -705,13 +705,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--actions", help="comma-separated Stash actions to declare")
     parser.add_argument("--trigger-word", action="append", default=[],
                         help="explicit manifest trigger word (repeatable)")
-    parser.add_argument("--category", choices=("studio", "marketplace",
-                                               "aggregator"),
+    parser.add_argument("--category", choices=("studio", "network",
+                                               "marketplace", "aggregator"),
                         default="aggregator",
                         help="manifest metadata.category (default: aggregator)")
     parser.add_argument("--preferred-phase", type=int, choices=(2, 3),
                         help="manifest metadata.preferred_phase "
-                             "(default: 2 for studio, 3 otherwise)")
+                             "(default: 2 for studio/network, 3 otherwise)")
     parser.add_argument("--family", help="site family key from builder/packages.toml")
     parser.add_argument("--metadata-only", action="store_true",
                         help="document the package as metadata-only with no extractor")
@@ -820,7 +820,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 2
     package_dir.mkdir(parents=True, exist_ok=True)
 
-    expected_phase = 2 if args.category == "studio" else 3
+    expected_phase = 2 if args.category in ("studio", "network") else 3
     if args.preferred_phase is not None \
             and args.preferred_phase != expected_phase:
         print("error: category {} requires --preferred-phase {}".format(

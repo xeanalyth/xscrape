@@ -150,6 +150,6 @@ def test_index_entries_use_female_submission_scenes(monkeypatch):
 
 def test_adulttime_manifest_declares_female_submission_urls():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: studio" in manifest
+    assert "  category: network" in manifest
     assert "  - femalesubmission.com/en/video/" in manifest
     assert "  - femalesubmission.com/en/pornstar/" in manifest

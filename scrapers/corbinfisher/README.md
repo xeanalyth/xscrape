@@ -1,6 +1,6 @@
 # Corbin Fisher scraper
 
-Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only studio package; full scenes require a membership.
+Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only network package; full scenes require a membership.
 
 ## Community check
 

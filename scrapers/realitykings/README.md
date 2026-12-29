@@ -52,7 +52,7 @@ Humpers, Reckless in Miami, Sneaky Sex, In the VIP, Work Me Harder, Hot Girls
 Game, Milf Hunter, Big Naturals, Monster Curves, rks, GF Leaks, Bad Tow Truck,
 Captain Stabbin and First Time Auditions). Multi-word names include both the
 spaced and joined forms because Orchestrator's matcher does not split
-CamelCase. The manifest also sets `metadata.category: studio` and
+CamelCase. The manifest also sets `metadata.category: network` and
 `metadata.preferred_phase: 2`. The `rks` studio is renamed to `RK Shorts` in
 scraped metadata.
 

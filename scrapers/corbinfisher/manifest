@@ -1,7 +1,7 @@
 id: corbinfisher
 name: "Corbin Fisher (XS)"
 metadata:
-  description: Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only studio package; full scenes require a membership.
+  description: Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only network package; full scenes require a membership.
   scene_urls:
   - bicollegefucks.com
   - corbinfisher.com/sfw/trailers
@@ -16,7 +16,7 @@ metadata:
   - Bi College Fucks
   - Corbin Fisher
   - Hot College Fucks
-  category: studio
+  category: network
   trigger_words:
   - CorbinFisher
   - Corbin Fisher
@@ -25,8 +25,8 @@ metadata:
   - HotCollegeFucks
   - Hot College Fucks
   preferred_phase: 2
-version: "20261229.060716"
-date: "2026-12-29 06:07:16"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: eab8bff3b7f3e9707bec7ec20a3914a58acd32fb7ad13ffb4deae2314a437d18
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

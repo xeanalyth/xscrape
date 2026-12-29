@@ -17,14 +17,14 @@ metadata:
   - Reality Lovers
   - TS Virtual Lovers
   - We Are Crazy
-  category: studio
+  category: network
   trigger_words:
   - RealityLovers
   - Reality Lovers
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: b0685ff74f2c998a559cb95d8361fbb749a99c03a1755e2a1d18768694955496
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

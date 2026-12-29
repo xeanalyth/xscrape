@@ -207,7 +207,7 @@ metadata:
   - Swappz
   - FreeUse
   - Pervz
-  category: studio
+  category: network
   trigger_words:
   - "Reptyle"
   - "TeamSkeet"
@@ -429,8 +429,8 @@ metadata:
   - "Use POV"
   - "UsePOV"
   preferred_phase: 2
-version: "20261229.055424"
-date: "2026-12-29 05:54:24"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: 660e7c343d8fae5b93da198ac322ae952eaba77205b35c6f15c33a726b22b508
 requires: []
 # URL of the source index.yml this package is published from. Set this when

@@ -18,12 +18,12 @@ metadata:
   - bang.com/video
   - bangpremium.com/video
   - yngr.com/video
-  category: studio
+  category: network
   trigger_words:
   - Bang
   preferred_phase: 2
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: c85d166b6949b44a73c3cb0c46decda2e1e8ef75e838fa003571eb1a2751cb6e
 requires: []
 # URL of the source index.yml this package is published from. Set this when

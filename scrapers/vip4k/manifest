@@ -29,7 +29,7 @@ metadata:
   - stuck4k.com/en/videos/
   - swap4k.com/en/videos/
   - tutor4k.com/en/videos/
-  category: studio
+  category: network
   trigger_words:
   - VIP4K
   - DEBT4K
@@ -40,8 +40,8 @@ metadata:
   preferred_phase: 2
 # First 8 characters of SHA-256(vip4k.yml + vip4k_scraper.py), so script
 # changes also bump the package version.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: 118108a994612083cc745ec22588df742b99176090e17da69d2b175d985ced87
 requires: []
 # URL of the source index.yml this package is published from. Set this when

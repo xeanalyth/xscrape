@@ -113,7 +113,7 @@ metadata:
   - Bad Tow Truck
   - Captain Stabbin
   - First Time Auditions
-  category: studio
+  category: network
   trigger_words:
   - RealityKings
   - Reality Kings
@@ -166,8 +166,8 @@ metadata:
   - FirstTimeAuditions
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: 1916adbb23947aad10d95ec9f01bd44ef4416891b6809d0bdab2ecddb3a258bf
 requires: []
 # URL of the source index.yml this package is published from. Set this when

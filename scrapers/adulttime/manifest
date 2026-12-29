@@ -329,7 +329,7 @@ metadata:
   - wicked.com/en/video/
   - wolfwagner.com/en/video/
   - zerotolerancefilms.com/en/video/
-  category: studio
+  category: network
   trigger_words:
   - Adult Time
   - AdultTime
@@ -342,8 +342,8 @@ metadata:
   - Taboo Heat
   - TabooHeat
   preferred_phase: 2
-version: "20261229.074047"
-date: "2026-12-29 07:40:47"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: afec5ca52f39f347277c08de745c75ead2029313d2add0d52b283dc6c51e1b42
 requires: []
 # URL of the source index.yml this package is published from. Set this when

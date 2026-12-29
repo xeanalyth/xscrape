@@ -397,7 +397,7 @@ def test_fixture_performer_parser():
 
 def test_manifest_metadata_and_series_trigger_words():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: studio" in manifest
+    assert "  category: network" in manifest
     assert "  preferred_phase: 2" in manifest
     assert "  trigger_words:" in manifest
     for word in ("Reptyle", "TeamSkeet", "Team Skeet", "ExxxtraSmall",

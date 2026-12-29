@@ -1,6 +1,6 @@
 # Family Therapy XXX scraper
 
-Scene metadata for the Family Therapy XXX WordPress network (familytherapyxxx.com, analtherapyxxx.com, momcomesfirst.com and perfectgirlfriend.com). Metadata-only studio package; free pages are trailers/previews.
+Scene metadata for the Family Therapy XXX WordPress network (familytherapyxxx.com, analtherapyxxx.com, momcomesfirst.com and perfectgirlfriend.com). Metadata-only network package; free pages are trailers/previews.
 
 ## Community check
 

@@ -306,6 +306,34 @@ def test_scaffold_rejects_inconsistent_preferred_phase(tmp_path):
     assert result == 2
 
 
+def test_scaffold_accepts_network_category_in_phase_two(tmp_path):
+    repo = _make_scaffold_repo(tmp_path)
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Network",
+        "--host", "example.com",
+        "--category", "network",
+        "--metadata-only",
+        "--live-scene-url", "https://example.com/scene/1/example",
+    ]) == 0
+    package = repo / "scrapers" / "example"
+    manifest = (package / "manifest").read_text(encoding="utf-8")
+    assert "  category: network" in manifest
+    assert "  preferred_phase: 2" in manifest
+    report = check_package.check_package(package, repo_root=repo)
+    assert report.ok, report.errors
+    assert scaffold_package.main([
+        "--repo-root", str(repo),
+        "--id", "example",
+        "--name", "Example Network",
+        "--host", "example.com",
+        "--category", "network",
+        "--preferred-phase", "3",
+        "--force",
+    ]) == 2
+
+
 def test_check_package_accepts_driver_yaml_metadata(tmp_path):
     repo = _make_scaffold_repo(tmp_path)
     assert scaffold_package.main([

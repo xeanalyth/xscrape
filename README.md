@@ -164,9 +164,10 @@ environment variables and never reads Stash stdin.
 
 Packages advertise their default filename keywords in the manifest
 `metadata.trigger_words` list for Scrape Orchestrator's Keyword Triggers. The
-same metadata records `metadata.category` (`studio`, `marketplace` or
-`aggregator`) and `metadata.preferred_phase` (`2` for studio scrapers, `3` for
-marketplaces and aggregators); both are shown on the generated feature matrix.
+same metadata records `metadata.category` (`studio`, `network`, `marketplace`
+or `aggregator`) and `metadata.preferred_phase` (`2` for studio and network
+scrapers, `3` for marketplaces and aggregators); both are shown on the
+generated feature matrix.
 See [`docs/TRIGGER-WORDS.md`](docs/TRIGGER-WORDS.md) for the contract and how
 Orchestrator can discover the list from installed package manifests.
 

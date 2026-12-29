@@ -25,14 +25,14 @@ metadata:
   - Guy Selector
   - Haze Him
   - Thug Hunter
-  category: studio
+  category: network
   trigger_words:
   - Gay Wire
   - GayWire
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
+version: "20261229.081600"
+date: "2026-12-29 08:16:00"
 content_hash: 22a72707da3eaeb80ffb6df9a29cd73a8705497312c990ac39aa4e26d2f95f4e
 requires: []
 # URL of the source index.yml this package is published from. Set this when

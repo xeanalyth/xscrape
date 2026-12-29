@@ -37,11 +37,12 @@ flag: the manifest is the single source of truth for the installed package.
 The same metadata block also records the scraper's role for the feature matrix
 and Orchestrator priority:
 
-- `metadata.category`: `studio` for a specific studio, brand or network;
-  `marketplace` for a storefront or clip marketplace; or `aggregator` for a
-  multi-studio tube or index.
+- `metadata.category`: `studio` for a specific studio or brand; `network` for
+  a scraper covering more than two studios; `marketplace` for a storefront or
+  clip marketplace; or `aggregator` for a multi-studio tube or index.
 - `metadata.preferred_phase`: the preferred Scrape Orchestrator phase. Use `2`
-  for `studio` packages and `3` for `marketplace` or `aggregator` packages.
+  for `studio` and `network` packages and `3` for `marketplace` or `aggregator`
+  packages.
 
 ## How Orchestrator discovers the list
 

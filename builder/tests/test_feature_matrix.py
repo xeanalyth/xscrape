@@ -97,7 +97,7 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert by_id["pornhub"]["partialTitle"] == "yes"
     assert by_id["pornhub"]["category"] == "aggregator"
     assert by_id["pornhub"]["preferredPhase"] == 3
-    assert by_id["kink"]["category"] == "studio"
+    assert by_id["kink"]["category"] == "network"
     assert by_id["kink"]["preferredPhase"] == 2
     assert "KinkMen" in by_id["kink"]["triggerWords"]
     assert by_id["adultfilmindex"]["partialTitle"] == "none"

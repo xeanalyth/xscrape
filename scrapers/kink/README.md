@@ -50,7 +50,7 @@ match the query.
 
 The package manifest advertises default filename trigger words (`Kink`,
 `KinkMen`, `KinkTrans` and their spaced forms) through
-`metadata.trigger_words`, with `metadata.category: studio` and
+`metadata.trigger_words`, with `metadata.category: network` and
 `metadata.preferred_phase: 2`.
 
 ## Proxy / age gate

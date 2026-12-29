@@ -138,11 +138,12 @@ manifest metadata current:
   and include joined and spaced forms of multi-word brands. Trigger words live
   only in the manifest; do not add a script `trigger_words()` function or a
   `--trigger-words` CLI flag.
-- `metadata.category`: `studio` for a specific studio, brand or network,
-  `marketplace` for a storefront or clip marketplace, or `aggregator` for a
-  multi-studio tube or index.
+- `metadata.category`: `studio` for a specific studio or brand, `network` for
+  a scraper covering more than two studios, `marketplace` for a storefront or
+  clip marketplace, or `aggregator` for a multi-studio tube or index.
 - `metadata.preferred_phase`: the preferred Scrape Orchestrator phase, `2` for
-  `studio` scrapers and `3` for `marketplace` and `aggregator` scrapers.
+  `studio` and `network` scrapers and `3` for `marketplace` and `aggregator`
+  scrapers.
 
 The feature matrix publishes these fields on its searchable page. See
 `docs/TRIGGER-WORDS.md` for the full contract and how Orchestrator discovers

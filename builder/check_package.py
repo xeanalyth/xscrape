@@ -34,8 +34,10 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION_PATTERN = re.compile(r"^\d{8}\.\d{6}$")
 DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 VERSION_FORMAT = "%Y%m%d.%H%M%S"
-CATEGORIES = ("studio", "marketplace", "aggregator")
-CATEGORY_PHASES = {"studio": 2, "marketplace": 3, "aggregator": 3}
+CATEGORIES = ("studio", "network", "marketplace", "aggregator")
+CATEGORY_PHASES = {
+    "studio": 2, "network": 2, "marketplace": 3, "aggregator": 3,
+}
 OPERATIONS = {
     "performerByURL", "performerByName", "performerByFragment",
     "movieByURL", "groupByURL", "sceneByURL", "sceneByName",
