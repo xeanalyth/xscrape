@@ -6667,6 +6667,58 @@
     "disabled": false
   },
   {
+    "name": "Pornbox",
+    "id": "pornbox",
+    "filename": "pornbox/pornbox.yml",
+    "sites": [
+      "pornbox.com/application/watch-page/",
+      "pornbox.com/application/model/",
+      "pornbox.com/store/trending"
+    ],
+    "scrapes": [
+      "Pornbox"
+    ],
+    "category": "marketplace",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Pornbox",
+      "Porn Box"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T08:13:39.000Z",
+    "notes": "Metadata-only scene and performer scraper for pornbox.com via its public GTFlix JSON API (scenes, performers, normalized tags and search); full media is paid/member-only, so no yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "PornDoe",
     "id": "porndoe",
     "filename": "porndoe/porndoe.yml",

@@ -1,0 +1,24 @@
+id: pornbox
+name: "Pornbox (XS)"
+metadata:
+  description: Metadata-only scene and performer scraper for pornbox.com via its public GTFlix JSON API (scenes, performers, normalized tags and search); full media is paid/member-only, so no yt-dlp extractor is shipped.
+  index_url: https://pornbox.com/store/trending
+  scene_urls:
+  - pornbox.com/application/watch-page/
+  performer_urls:
+  - pornbox.com/application/model/
+  scrapes:
+  - Pornbox
+  category: marketplace
+  trigger_words:
+  - Pornbox
+  - Porn Box
+  preferred_phase: 3
+version: "20261229.081339"
+date: "2026-12-29 08:13:39"
+content_hash: 0f6f393f872d10718a5ec5f49e6de09e4b1b4e8d98eb0d477353cf66bcddf894
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- pornbox.yml
+- pornbox_scraper.py

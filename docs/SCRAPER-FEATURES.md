@@ -116,6 +116,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Porn Mega Load | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for Porn Mega Load and the Score Group network. |
 | PornBaker | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornbaker.com (JSON-LD). |
 | PornBimbo | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages). |
+| Pornbox | marketplace | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Metadata-only scene and performer scraper for pornbox.com via its public GTFlix JSON API (scenes, performers, normalized tags and search); full media is paid/member-only, so no yt-dlp extractor is shipped. |
 | PornDoe | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for porndoe.com (JSON-LD, player API and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used. |
 | PornFlip | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for pornflip.com (HTML pages, JSON-LD, HLS/DASH players). Stash: optional curl_cffi challenge fallback. |
 | PornGem | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for porngem.com (KVS flashvars). |
