@@ -1,19 +1,19 @@
-name: "EMPFlix (XS)"
+name: "Youngtek (XS)"
 
-# EMPFlix is part of the TNAFlix network. Scene URLs are
-# /<category>/<slug>/video<id> with an optional locale prefix (/fr/...),
-# short /video/<id> links and legacy /videos/<slug>-<id>.html links.
-# Scene pages publish schema.org VideoObject JSON-LD, a #video-data tag list
-# and a plain <video><source> player with signed MP4 qualities. Performer
-# profiles live at /profile/<slug> (with optional locale prefix).
+# Youngtek operates two tube sites sharing the same scene template and
+# profile markup: EMPFlix (empflix.com) and TNAFlix (tnaflix.com). Scene pages
+# publish schema.org VideoObject JSON-LD, a #video-data tag list and a plain
+# <video><source> player with signed MP4 qualities. Performer profiles live at
+# /profile/<slug>.
 
 sceneByURL:
   - action: script
     url:
       - empflix.com/
+      - tnaflix.com/
     script:
       - python3
-      - empflix_scraper.py
+      - youngtek_scraper.py
       - --stash
       - sceneByURL
 
@@ -22,7 +22,7 @@ sceneByName:
   script:
     - python3
     - ../_xscrape_shared/search_images_scraper.py
-    - empflix_scraper.py
+    - youngtek_scraper.py
     - --stash
     - sceneByName
 
@@ -30,7 +30,7 @@ sceneByQueryFragment:
   action: script
   script:
     - python3
-    - empflix_scraper.py
+    - youngtek_scraper.py
     - --stash
     - sceneByQueryFragment
 
@@ -38,7 +38,7 @@ sceneByFragment:
   action: script
   script:
     - python3
-    - empflix_scraper.py
+    - youngtek_scraper.py
     - --stash
     - sceneByFragment
 
@@ -57,9 +57,10 @@ performerByURL:
       - empflix.com/he/profile/
       - empflix.com/jp/profile/
       - empflix.com/th/profile/
+      - tnaflix.com/profile/
     script:
       - python3
-      - empflix_scraper.py
+      - youngtek_scraper.py
       - --stash
       - performerByURL
 
@@ -67,7 +68,7 @@ performerByName:
   action: script
   script:
     - python3
-    - empflix_scraper.py
+    - youngtek_scraper.py
     - --stash
     - performerByName
 
@@ -75,7 +76,7 @@ performerByFragment:
   action: script
   script:
     - python3
-    - empflix_scraper.py
+    - youngtek_scraper.py
     - --stash
     - performerByFragment
 

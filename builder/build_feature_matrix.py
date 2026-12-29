@@ -100,13 +100,13 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "porntry": True, "privatehomeclips": True, "prnvids": True,
     "punishworld": True, "redtube": True, "sexyhub": True, "someporn": True,
     "stiefmutter": True, "teen21": True,
-    "thumbzilla": True, "tnaflix": True, "touchmywife": True, "tporn": True,
+    "thumbzilla": True, "touchmywife": True, "tporn": True,
     "tubebdsm": True, "uanal": True, "vidzx": True, "vip4k": True,
     "vxxx": True, "whynotbi": True, "worldphq": True, "xnxx": True,
     # Not reliable: the expected scene was in the results but another scene was
     # selected, or the site's own search did not return it for partial phrases.
     "01tube": False, "12milf": False, "aznude": False, "beeg": False,
-    "burningangel": False, "definebabe": False,
+    "definebabe": False,
     "eastboys": False, "eporner": False, "faphouse": False,
     "fetishshrine": False, "fuxxx": False, "gayhdporno": False,
     "kink": False, "kinkytom": False,
@@ -129,7 +129,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "realitylovers": None, "rule34video": None, "subbyhubby": None,
     "txxx": None,
     "xcavy": None, "xcafe": None, "xredwap": None,
-    "okxxx": None,
+    "okxxx": None, "youngtek": None,
 }
 TITLE_ACTIONS = ("sceneByName", "sceneByFragment", "sceneByQueryFragment")
 

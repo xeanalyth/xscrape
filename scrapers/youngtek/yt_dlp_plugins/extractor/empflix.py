@@ -1,6 +1,6 @@
 """yt-dlp extractor plugin for empflix.com.
 
-EMPFlix scene pages (part of the TNAFlix network) expose the signed MP4
+EMPFlix scene pages (part of the Youngtek tube aggregator) expose the signed MP4
 qualities directly in an HTML5 ``<video id="video-player">`` element with one
 ``<source>`` per resolution, alongside a schema.org ``VideoObject`` block.
 Older pages only return the player markup from

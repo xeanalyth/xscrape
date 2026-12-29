@@ -1,4 +1,4 @@
-"""yt-dlp extractor plugin for tnaflix.com.
+"""yt-dlp extractor plugin for tnaflix.com (Youngtek tube aggregator).
 
 TNAFlix scene pages carry their player metadata in a signed ``.fid`` XML
 document. Older pages link that file directly in ``flashvars.config`` or a
