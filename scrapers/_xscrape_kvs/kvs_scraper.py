@@ -267,7 +267,8 @@ SITES: Dict[str, Dict[str, Any]] = {
         "name": "TrahKino",
         "base": "https://trahkino.cc",
         "scene_url": re.compile(
-            r"^https?://(?:www\.)?trahkino\.(?:cc|net)/video/(?P<id>\d+)",
+            r"^https?://(?:www\.)?trahkino\.(?:cc|net)/video/"
+            r"(?:[A-Za-z0-9]+/)?(?P<id>\d+)",
             re.I,
         ),
         "model_url": re.compile(
@@ -3494,6 +3495,7 @@ def _parse_xxxi_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
 
 
 def _parse_trahkino_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
+    base = SITES["trahkino"]["base"]
     scenes: List[Dict[str, Any]] = []
     chunks = re.split(r'(?=<div class="item\s*")', html_text)
     for chunk in chunks:
@@ -3501,14 +3503,18 @@ def _parse_trahkino_list(html_text: str, limit: int) -> List[Dict[str, Any]]:
             continue
         href = _match(
             chunk,
-            r'href="(https?://(?:www\.)?trahkino\.cc/video/\d+/[^"]*)"',
+            r'href="((?:https?://(?:www\.)?trahkino\.(?:cc|net))?'
+            r'/video/(?:[A-Za-z0-9]+/)?\d+/[^"]*)"',
         )
+        if not href:
+            continue
+        href = _absolute_url(base, href)
         if not href:
             continue
         title = _clean_text(_match(chunk, r'<strong class="title">(.*?)</strong>'))
         if not title:
             title = _clean_text(_attr(
-                _match(chunk, r'(<a\b[^>]*href="https?://(?:www\.)?trahkino\.cc/video/\d+/[^"]*"[^>]*>)')
+                _match(chunk, r'(<a\b[^>]*href="[^"]*/video/[^"]*"[^>]*>)')
                 or "", "title"))
         if not title:
             continue
@@ -4322,10 +4328,18 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
     if site == "pornoreino":
         name = _match(
             html_text, r'<div class="headline">\s*<h1>(.*?)</h1>')
+        if not name:
+            name = _match(html_text, r"<h1\b[^>]*>(.*?)</h1>")
         if name:
+            name = _clean_text(name)
             name = re.sub(
-                r"(?i)(?:'s|&#0?39;s|\u2019s)\s+New Videos\s*$",
-                "", _clean_text(name) or "")
+                r"(?i)(?:'s|&#0?39;s|\u2019s)\s+New Videos\s*$", "", name)
+            name = re.sub(
+                r"(?i)(?:\s+\d{4})?:\s*Free\s+Porn\s+Videos.*$", "", name)
+            name = re.sub(
+                r"(?i)\s+(?:Free\s+)?(?:Porn\s+)?Videos(?:\s+XXX)?\s*$",
+                "", name)
+            name = _clean_text(name)
             if name:
                 return name
     if site == "gayxnow":
@@ -4419,6 +4433,12 @@ def _performer_name(site: str, html_text: str) -> Optional[str]:
     if site == "4kporn":
         name = re.sub(
             r"(?:'s)?\s+(?:Trending\s+)?Videos\s*$", "", name, flags=re.I)
+    if site == "pornoreino":
+        name = re.sub(
+            r"(?i)(?:\s+\d{4})?:\s*Free\s+Porn\s+Videos.*$", "", name)
+        name = re.sub(
+            r"(?i)\s+(?:Free\s+)?(?:Porn\s+)?Videos(?:\s+XXX)?\s*$",
+            "", name)
     if site == "pornkut":
         name = re.sub(
             r"\s+(?:Free\s+)?(?:New\s+)?(?:porn\s+)?videos\s*$", "",

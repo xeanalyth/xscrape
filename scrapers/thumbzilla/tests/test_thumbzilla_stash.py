@@ -113,11 +113,31 @@ def test_fetch_performer(monkeypatch):
 
 def test_search_performers(monkeypatch):
     markup = '<a href="/pornstar/abella-danger/">Abella Danger</a>'
-    monkeypatch.setattr(tz, "http_text", lambda url, proxy=None: markup)
+    seen = {}
+
+    def fake_http(url, proxy=None):
+        seen["url"] = url
+        return markup
+
+    monkeypatch.setattr(tz, "http_text", fake_http)
     assert tz.search_performers("Abella Danger") == [{
         "name": "Abella Danger",
         "urls": ["https://www.thumbzilla.com/pornstar/abella-danger/"],
     }]
+    assert "query=Abella+Danger" in seen["url"]
+
+
+def test_trigger_words_function_and_cli(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    assert tz.trigger_words() == ["Thumbzilla"]
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "thumbzilla_scraper.py"),
+         "--trigger-words"],
+        capture_output=True, text=True, check=True, cwd=tmp_path)
+    assert json.loads(result.stdout) == ["Thumbzilla"]
 
 
 def test_manifest_content_hash_matches_files():

@@ -62,6 +62,19 @@ and yt-dlp reported `Tunnel connection failed: 503 Service Unavailable`.
 
 Priority: medium (environment-dependent).
 
+## PornoTubeguru — Cloudflare challenge not cleared by solver
+
+Both the Stash script and the yt-dlp extractor receive Cloudflare's managed
+`Just a moment...` challenge (HTTP 403) for scene pages and search through both
+the configured proxy and direct/curl_cffi requests; `chrome`, `safari17_0`,
+`chrome124` and `firefox133` impersonation all get the challenge. The script
+and extractor both retry through the configured FlareSolverr/Byparr solver,
+but the current solver does not clear the challenge for this site within its
+budget. This is an anti-bot/solver limitation rather than a parser change;
+retest after a solver or egress change before clearing the known flags.
+
+Priority: medium (solver/anti-bot).
+
 ## GayHDPorno — Stash edge returns HTTP 403
 
 The Stash path gets HTTP 403 from the site edge on both the search route and

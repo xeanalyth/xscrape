@@ -223,6 +223,11 @@ performer_url = "https://www.porntrex.com/models/bianca-mendoza/"
 [packages.ratxxx]
 scene_url = "https://www.rat.xxx/videos/52557/this-recording-of-indian-couple-fucking-spreads-online/"
 performer_url = "https://www.rat.xxx/models/angela-white/"
+performer_name = "Angela White"
+
+[packages.xnxx]
+scene_url = "https://www.xnxx.com/video-1j3kx7c2/alone_time_with_friends_mom"
+search_query = "Alone Time With Friends Mom"
 
 [packages.trahkino]
 scene_url = "https://trahkino.cc/video/340598/"
@@ -433,6 +438,9 @@ known_issue_ytdlp = "xRedWap proxy CONNECT 503 and direct timeout; egress unavai
 
 [packages.yousex]
 scene_url = "https://yousex.me/id-92804131/real-cheating-friends-fuck-my-wife-in-the-ass/"
+# Search goes through the shared solver queue; allow a queued solve behind
+# concurrent solver-backed packages.
+stash_timeout = 180
 
 [packages.zenporn]
 scene_url = "https://zenporn.com/video/31291175/riley-reid/"
@@ -496,6 +504,8 @@ search_query = "Xxxteenworld - Free Teen Pornography Movie 27"
 [packages.pornotubeguru]
 scene_url = "https://www.pornotubeguru.com/?v=OxNG97jD7Ns&c=bisexual"
 search_query = "young amateur teenage bisex threesome - boy boy girl"
+known_issue_stash = "Cloudflare managed challenge is not cleared by the configured solver; direct/curl_cffi requests get HTTP 403"
+known_issue_ytdlp = "Cloudflare managed challenge is not cleared by the configured solver; direct/curl_cffi requests get HTTP 403"
 
 [packages.sleazyneasy]
 scene_url = "https://www.sleazyneasy.com/videos/3300345/a-love-triangle-scene-2-playtime/"

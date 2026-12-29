@@ -44,6 +44,7 @@ if _XSCRAPE_SHARED not in sys.path:
     sys.path.insert(0, _XSCRAPE_SHARED)
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
+from xscrape_common.triggers import run_trigger_words_cli
 from xscrape_common.flaresolverr import note_response as _note_response
 from xscrape_common.flaresolverr import request_with_session
 from xscrape_common.flaresolverr import solver_default_url as _solver_default_url
@@ -53,6 +54,7 @@ from xscrape_common.flaresolverr import (
 )
 
 BASE = "https://yousex.me"
+TRIGGER_WORDS = ("YouSexMe", "YouSex")
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -72,7 +74,8 @@ FLARESOLVERR_URL = (
     or os.environ.get("FLARESOLVERR_URL")
     or _solver_default_url()
 )
-FLARESOLVERR_TIMEOUT = 60000
+FLARESOLVERR_TIMEOUT = int(
+    os.environ.get("YOUSEX_FLARESOLVERR_TIMEOUT_MS") or 30000)
 FLARESOLVERR_SESSION = (
     os.environ.get("YOUSEX_FLARESOLVERR_SESSION") or "yousex")
 
@@ -524,7 +527,9 @@ def parse_scene_list(html_text: str, limit: int = 20) -> List[Dict[str, Any]]:
     return scenes
 
 
-def _search_once(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+def _search_once(
+        query: str, limit: int = 20,
+        allow_solver: bool = True) -> List[Dict[str, Any]]:
     url = f"{BASE}/find/?s={urllib.parse.quote_plus(query)}"
     try:
         scenes = parse_scene_list(http_text(url), limit=limit)
@@ -532,6 +537,8 @@ def _search_once(query: str, limit: int = 20) -> List[Dict[str, Any]]:
         scenes = []
     if scenes:
         return scenes
+    if not allow_solver:
+        return []
     solved = _flaresolverr_text(url)
     if solved:
         return parse_scene_list(solved, limit=limit)
@@ -539,27 +546,32 @@ def _search_once(query: str, limit: int = 20) -> List[Dict[str, Any]]:
 
 
 def search_queries(title: str) -> List[str]:
-    """Return search queries to try, longest first.
+    """Return search queries to try, longest useful prefix first.
 
-    The site returns an empty page for long queries, so fall back to shorter
-    leading-word prefixes while there are enough words to stay specific.
+    The site returns an empty page for long queries, so cap queries at five
+    words and fall back to shorter leading-word prefixes while there are enough
+    words to stay specific.
     """
     query = clean_title(title) or _clean_text(title)
     if not query:
         return []
     words = query.split()
-    queries = [query]
-    if len(words) > 5:
-        for count in range(min(5, len(words) - 1), 1, -1):
-            candidate = " ".join(words[:count])
-            if candidate not in queries:
-                queries.append(candidate)
-    return queries
+    top = min(len(words), 5)
+    queries: List[str] = []
+    for count in range(top, 1, -1):
+        candidate = " ".join(words[:count])
+        if candidate not in queries:
+            queries.append(candidate)
+    return queries or [query]
 
 
 def search_scenes(title: str, limit: int = 20) -> List[Dict[str, Any]]:
-    for query in search_queries(title):
-        scenes = _search_once(query, limit=limit)
+    for index, query in enumerate(search_queries(title)):
+        # The solver solve is expensive; only attempt it on the primary query
+        # so an unavailable solver cannot stack multiple timeouts past Stash's
+        # scraper limit.
+        scenes = _search_once(
+            query, limit=limit, allow_solver=index == 0)
         if scenes:
             return scenes
     return []
@@ -709,13 +721,22 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def trigger_words() -> List[str]:
+    """Return default filename trigger words for Scrape Orchestrator."""
+    return list(TRIGGER_WORDS)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    trigger_result = run_trigger_words_cli(arguments, trigger_words)
+    if trigger_result is not None:
+        return trigger_result
+    _index_result = run_index_cli(arguments, __file__)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(arguments)
     _proxy_override = args.proxy
     try:
         if args.stash:

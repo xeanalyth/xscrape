@@ -33,6 +33,28 @@ def test_parse_scene_list():
     assert scenes[0]["duration"] == 1117
 
 
+def test_tokenized_scene_url_and_search_cards():
+    tokenized = "https://trahkino.cc/video/TF3tApeZ/128316/"
+    assert kvs.is_scene_url("trahkino", tokenized)
+    markup = """
+    <div class="item ">
+      <a href="https://trahkino.cc/video/TF3tApeZ/128316/"
+         title="Tokenized Example">
+        <div class="img"><img data-original="https://cdn.example/1.jpg"></div>
+        <strong class="title">Tokenized Example</strong>
+        <div class="duration">12:34</div>
+      </a>
+    </div>
+    """
+    scenes = kvs.parse_scene_list(markup, "trahkino")
+    assert scenes == [{
+        "title": "Tokenized Example",
+        "url": tokenized,
+        "image": "https://cdn.example/1.jpg",
+        "duration": 754,
+    }]
+
+
 def test_parse_performer():
     performer = kvs.parse_performer(fixture("trahkino_model.html"), MODEL_URL)
     assert performer["name"] == "Vanessa Teen"
@@ -53,6 +75,11 @@ def test_yt_dlp_extractor():
     spec = importlib.util.spec_from_file_location("kvs_trahkino_yt", plugin_path)
     plugin = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(plugin)
+
+    assert plugin.TrahKinoIE.suitable(
+        "https://trahkino.cc/video/TF3tApeZ/128316/")
+    assert plugin.TrahKinoIE.suitable(
+        "https://trahkino.cc/video/469406/")
 
     ie = plugin.TrahKinoIE(YoutubeDL({"quiet": True, "no_warnings": True}))
     ie._download_webpage = lambda *args, **kwargs: fixture(

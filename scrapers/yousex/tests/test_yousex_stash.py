@@ -146,7 +146,6 @@ def test_search_queries_shorten_long_titles():
     queries = yx.search_queries(
         "Insane guy anal fucks three slaves")
     assert queries == [
-        "Insane guy anal fucks three slaves",
         "Insane guy anal fucks three",
         "Insane guy anal fucks",
         "Insane guy anal",
@@ -157,8 +156,8 @@ def test_search_queries_shorten_long_titles():
 def test_search_scenes_falls_back_to_shorter_query(monkeypatch):
     calls = []
 
-    def fake_search_once(query, limit=20):
-        calls.append(query)
+    def fake_search_once(query, limit=20, allow_solver=True):
+        calls.append((query, allow_solver))
         if query == "Insane guy anal fucks three":
             return yx.parse_scene_list(fixture("search.html"), limit=1)
         return []
@@ -166,7 +165,15 @@ def test_search_scenes_falls_back_to_shorter_query(monkeypatch):
     monkeypatch.setattr(yx, "_search_once", fake_search_once)
     results = yx.search_scenes("Insane guy anal fucks three slaves")
     assert len(results) == 1
-    assert calls[:2] == [
-        "Insane guy anal fucks three slaves",
-        "Insane guy anal fucks three",
-    ]
+    assert calls[0] == ("Insane guy anal fucks three", True)
+
+
+def test_trigger_words_function_and_cli(tmp_path):
+    import subprocess
+    import sys
+
+    assert yx.trigger_words() == ["YouSexMe", "YouSex"]
+    result = subprocess.run(
+        [sys.executable, str(SCRAPER), "--trigger-words"],
+        capture_output=True, text=True, check=True, cwd=tmp_path)
+    assert json.loads(result.stdout) == ["YouSexMe", "YouSex"]

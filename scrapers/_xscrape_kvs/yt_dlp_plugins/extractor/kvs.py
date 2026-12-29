@@ -1702,7 +1702,8 @@ class BDSMholeIE(_KvsTubeIE):
 class TrahKinoIE(_KvsTubeIE):
     _SITE = "trahkino.cc"
     _VALID_URL = (
-        r"https?://(?:www\.)?trahkino\.(?:cc|net)/video/(?P<id>\d+)"
+        r"https?://(?:www\.)?trahkino\.(?:cc|net)/video/"
+        r"(?:[A-Za-z0-9]+/)?(?P<id>\d+)"
     )
     _TESTS = [
         {

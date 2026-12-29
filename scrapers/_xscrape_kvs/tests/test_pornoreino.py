@@ -228,6 +228,15 @@ def test_parse_performer():
     assert performer["weight"] == "50"
 
 
+def test_parse_performer_current_h1_markup():
+    markup = """
+    <html><head><title>Alina Li 2026: Free Porn Videos XXX</title></head>
+    <body><h1>Alina Li Porn Videos</h1></body></html>
+    """
+    performer = kvs.parse_performer(markup, MODEL_URL, "pornoreino")
+    assert performer["name"] == "Alina Li"
+
+
 def test_parse_search_list():
     scenes = kvs.parse_scene_list(SEARCH_HTML, "pornoreino", limit=10)
 
