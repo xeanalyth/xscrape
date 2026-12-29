@@ -32,8 +32,10 @@ Install the extractor with the repository installer:
 
 ## URL forms
 
-- Scene: `https://faphouse.com/videos/<slug>-<shortid>`
+- Scene: `https://faphouse.com/videos/<slug>-<shortid>` or the canonical
+  `https://faphouse.com/videos/<shortid>` form
 - Scene on the twin domain: `https://fhchannel.com/videos/<slug>-<shortid>`
+  (and the same `/videos/<shortid>` form)
 - Short redirect host used by aggregator outbound links:
   `https://fhgte.com/videos/<shortid>` (redirects to `fhchannel.com`)
 - Performer: `https://faphouse.com/pornstars/<slug>` or

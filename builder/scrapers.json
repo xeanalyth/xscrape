@@ -2130,7 +2130,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-24T21:11:35.000Z",
+    "lastUpdate": "2026-12-29T03:24:27.000Z",
     "notes": "Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },

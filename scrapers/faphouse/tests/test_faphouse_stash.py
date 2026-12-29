@@ -19,6 +19,7 @@ PERFORMER_HTML = (FIXTURES / "performer.html").read_text(encoding="utf-8")
 PERFORMERS_HTML = (FIXTURES / "performers.html").read_text(encoding="utf-8")
 
 SCENE_URL = "https://faphouse.com/videos/wrong-cum-stepsister-jWz804"
+ID_ONLY_URL = "https://faphouse.com/videos/GqWNMY"
 FHCHANNEL_URL = "https://fhchannel.com/videos/wrong-cum-stepsister-jWz804"
 PERFORMER_URL = "https://faphouse.com/pornstars/brianna-beach"
 
@@ -66,6 +67,39 @@ def test_fetch_scene_requests_the_given_domain(monkeypatch):
 
     assert requested == [FHCHANNEL_URL]
     assert scene["url"] == SCENE_URL
+
+
+def test_fetch_scene_accepts_id_only_url(monkeypatch):
+    requested = []
+
+    def fake_http(url, *args, **kwargs):
+        requested.append(url)
+        return SCENE_HTML
+
+    monkeypatch.setattr(faphouse, "http_text", fake_http)
+
+    scene = faphouse.fetch_scene(ID_ONLY_URL)
+
+    assert requested == [ID_ONLY_URL]
+    assert scene["tags"]
+
+
+def test_parse_scene_id_only_canonical_url_keeps_tags():
+    markup = """
+    <html><head>
+      <link rel="canonical" href="https://faphouse.com/videos/GqWNMY">
+    </head><body>
+      <h1>Surprise her with a double fuck</h1>
+      <div class="video-info-details__categories related-tags-container">
+        <a class="vid-c" href="/c/amateur/videos">Amateur</a>
+        <a class="vid-c" href="/c/teen/videos">Teen (18+)</a>
+      </div>
+    </body></html>
+    """
+    scene = faphouse.parse_scene(markup, ID_ONLY_URL)
+
+    assert scene["url"] == ID_ONLY_URL
+    assert scene["tags"] == [{"name": "Amateur"}, {"name": "Teen (18+)"}]
 
 
 def test_extract_signed_trailer_url():
@@ -253,8 +287,14 @@ def test_scene_url_helpers():
             SCENE_URL)
     assert faphouse.scene_url_from(
         "/videos/wrong-cum-stepsister-jWz804") == SCENE_URL
+    assert faphouse.scene_url_from(ID_ONLY_URL) == ID_ONLY_URL
+    assert faphouse.scene_url_from("/videos/GqWNMY") == ID_ONLY_URL
+    assert faphouse.scene_url_from(
+        "https://fhchannel.com/videos/GqWNMY/") == (
+            "https://fhchannel.com/videos/GqWNMY")
     assert faphouse.video_id_from(SCENE_URL) == "jWz804"
     assert faphouse.video_id_from("jWz804") == "jWz804"
+    assert faphouse.video_id_from(ID_ONLY_URL) == "GqWNMY"
     assert faphouse.video_id_from(
         "https://fhchannel.com/videos/wrong-cum-stepsister-jWz804") == (
             "jWz804")
@@ -347,6 +387,15 @@ def test_stash_scene_by_url(monkeypatch):
     assert scene["performers"][0]["name"] == "Xev Bellringer"
 
 
+def test_stash_scene_by_id_only_url_returns_tags(monkeypatch):
+    monkeypatch.setattr(faphouse, "http_text", lambda *a, **k: SCENE_HTML)
+
+    scene = faphouse.stash_action("sceneByURL", {"url": ID_ONLY_URL})
+
+    assert scene["url"] == SCENE_URL
+    assert {"Babe", "POV"} <= {tag["name"] for tag in scene["tags"]}
+
+
 def test_stash_scene_by_fragment_uses_file_path(monkeypatch):
     calls = []
 
@@ -435,6 +484,15 @@ def test_stash_cli_reads_json(monkeypatch, capsys):
     output = json.loads(capsys.readouterr().out)
     assert output["title"] == (
         "Its Not Wrong if You Dont Cum Inside Your Stepsister")
+
+
+def test_trigger_words(capsys):
+    assert faphouse.trigger_words() == [
+        "FapHouse", "Fap House", "FHChannel", "FH Channel"]
+
+    assert faphouse.main(["--trigger-words"]) == 0
+    assert json.loads(capsys.readouterr().out) == [
+        "FapHouse", "Fap House", "FHChannel", "FH Channel"]
 
 
 def test_proxy_normalization():

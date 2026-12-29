@@ -48,6 +48,7 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 from xscrape_common.titles import pick_best as _pick_best_title
+from xscrape_common.triggers import run_trigger_words_cli
 
 try:  # pragma: no cover - exercised implicitly when the host has curl_cffi
     from curl_cffi import requests as _curl_requests
@@ -73,7 +74,7 @@ PROXY_ENV_VARS = (
 TIMEOUT = 40
 
 SCENE_PATH_RE = re.compile(
-    r"/videos/(?P<slug>[^/?#]+?)-(?P<id>[A-Za-z0-9]{4,12})(?:/)?$",
+    r"/videos/(?:(?P<slug>[^/?#]+)-)?(?P<id>[A-Za-z0-9]{4,12})(?:/)?$",
     re.IGNORECASE)
 PERFORMER_PATH_RE = re.compile(
     r"/(?P<kind>pornstars|models)/(?P<slug>[^/?#]+)(?:/)?$",
@@ -87,6 +88,18 @@ XXX_NOISE_RE = re.compile(
     r"(?i)\s*[\(\[\{]*\s*xxx\s+videos?\b\s*[\)\]\}]*\s*")
 EDGE_SEPARATORS_RE = re.compile(r"^[\s\-–—_|:/]+|[\s\-–—_|:/]+$")
 TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
+
+TRIGGER_WORDS = (
+    "FapHouse",
+    "Fap House",
+    "FHChannel",
+    "FH Channel",
+)
+
+
+def trigger_words() -> List[str]:
+    """Return default filename trigger words for Scrape Orchestrator."""
+    return list(TRIGGER_WORDS)
 
 
 class ScraperError(RuntimeError):
@@ -444,9 +457,11 @@ def scene_url_from(value: Any) -> str:
     match = SCENE_PATH_RE.search(parsed.path)
     if not match:
         raise ScraperError(f"Could not find a video id in {value!r}")
-    return (
-        f"https://{domain}/videos/"
-        f"{match.group('slug')}-{match.group('id')}")
+    slug = match.group("slug")
+    video_id = match.group("id")
+    if slug:
+        return f"https://{domain}/videos/{slug}-{video_id}"
+    return f"https://{domain}/videos/{video_id}"
 
 
 def video_id_from(value: Any) -> Optional[str]:
@@ -1316,12 +1331,16 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    _index_result = run_index_cli(argv, __file__)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    trigger_result = run_trigger_words_cli(arguments, trigger_words)
+    if trigger_result is not None:
+        return trigger_result
+    _index_result = run_index_cli(arguments, __file__)
     if _index_result is not None:
         return _index_result
     global _proxy_override  # noqa: PLW0603 - simple module-level option
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(arguments)
     _proxy_override = args.proxy
 
     try:
