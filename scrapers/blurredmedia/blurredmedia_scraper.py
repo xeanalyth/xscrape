@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Performer and scene actions for the Blurred Media network.
+"""Stash script scraper and CLI for the Blurred Media network.
 
 HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse share
-``api.hotguysfuck.com`` and the same Next.js scene/model pages.  The site is
-selected with ``--site``; page URLs also identify the site directly.
+``api.hotguysfuck.com`` and the same Next.js scene/model pages.  The network
+``SITE`` header selects the brand catalogue; page URLs identify the brand
+directly.  Scenes and performers use the public JSON API and model page data.
 
 Stash mode:
 
-    hgf_network_scraper.py --site biguysfuck --stash sceneByURL
+    blurredmedia_scraper.py --stash sceneByURL
+
+Standalone mode:
+
+    blurredmedia_scraper.py scene <url-or-slug>
+    blurredmedia_scraper.py search '<title>'
 """
 
 from __future__ import annotations
@@ -24,14 +30,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-_XSCRAPE_SHARED = os.path.dirname(os.path.realpath(__file__))
-# Shared helpers live beside this script in the _xscrape_shared tree.
-if _XSCRAPE_SHARED not in sys.path:
-    sys.path.insert(0, _XSCRAPE_SHARED)
+_XSCRAPE_SHARED = Path(__file__).resolve().parents[1] / "_xscrape_shared"
+if str(_XSCRAPE_SHARED) not in sys.path:
+    sys.path.insert(0, str(_XSCRAPE_SHARED))
 from xscrape_common.index import run_index_cli
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
+from xscrape_common.titles import pick_best as _pick_best_title
 
 API = "https://api.hotguysfuck.com"
 TIMEOUT = 30
@@ -46,6 +52,21 @@ SITES = {
     "biguysfuck": ("https://www.biguysfuck.com", "5"),
     "hotguyshouse": ("https://www.hotguyshouse.com", "9"),
 }
+STUDIO_NAMES = {
+    "hotguysfuck": "Hot Guys Fuck",
+    "gayhoopla": "Gay Hoopla",
+    "sugardaddyporn": "Sugar Daddy Porn",
+    "biguysfuck": "Bi Guys Fuck",
+    "hotguyshouse": "Hot Guys House",
+}
+INDEX_URLS = {
+    "hotguysfuck": "https://www.hotguysfuck.com/",
+    "gayhoopla": "https://www.gayhoopla.com/",
+    "sugardaddyporn": "https://www.sugardaddyporn.com/",
+    "biguysfuck": "https://www.biguysfuck.com/",
+    "hotguyshouse": "https://www.hotguyshouse.com/videos",
+}
+DEFAULT_SITE = "hotguysfuck"
 MODEL_PATH_RE = re.compile(r"/model/([^/?#]+)", re.I)
 SCENE_PATH_RE = re.compile(r"/video/([^/?#]+)", re.I)
 EXTENSION_RE = re.compile(
@@ -55,15 +76,16 @@ SITE_NOISE_RE = re.compile(
     r"(?:hot\s*guys\s*fuck|bi\s*guys\s*fuck|gay\s*hoopla|"
     r"sugar\s*daddy\s*porn|hot\s*guys\s*house)"
     r"(?:\s*[.\-]?\s*com)?\s*[\)\]\}]*\s*")
+BRAND_HINTS = {
+    "hotguysfuck": re.compile(r"(?i)\bhot\s*guys\s*fuck\b"),
+    "gayhoopla": re.compile(r"(?i)\bgay\s*hoopla\b"),
+    "sugardaddyporn": re.compile(r"(?i)\bsugar\s*daddy\s*porn\b"),
+    "biguysfuck": re.compile(r"(?i)\bbi\s*guys\s*fuck\b"),
+    "hotguyshouse": re.compile(r"(?i)\bhot\s*guys\s*house\b"),
+}
 EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:/]+|[\s\-\u2013\u2014_|:/]+$")
-STUDIO_NAMES = {
-    "hotguysfuck": "Hot Guys Fuck",
-    "gayhoopla": "Gay Hoopla",
-    "sugardaddyporn": "Sugar Daddy Porn",
-    "biguysfuck": "Bi Guys Fuck",
-    "hotguyshouse": "Hot Guys House",
-}
+TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
 PROXY_ENV_VARS = (
     "HOTGUYSFUCK_PROXY", "BIGUYSFUCK_PROXY", "GAYHOOPLA_PROXY",
     "SUGARDADDYPORN_PROXY", "HOTGUYSHOUSE_PROXY",
@@ -97,8 +119,10 @@ def _normalize_proxy(value: Any) -> Optional[str]:
     text = str(value or "").strip()
     if not text:
         return None
-    if text.lower().startswith("socks5://"):
+    if text.casefold().startswith("socks5://"):
         return "socks5h://" + text[len("socks5://"):]
+    if text.casefold().startswith("socks4://"):
+        return "socks4a://" + text[len("socks4://"):]
     return text
 
 
@@ -113,7 +137,8 @@ def _proxy() -> Optional[str]:
 
 
 def _headers(site: str, accept: str = "application/json") -> Dict[str, str]:
-    base, site_id = SITES.get(site, SITES["hotguysfuck"])
+    base = SITES.get(site, SITES[DEFAULT_SITE])[0]
+    site_id = SITES.get(site, SITES[DEFAULT_SITE])[1]
     return {
         "User-Agent": USER_AGENT,
         "Accept": accept,
@@ -127,14 +152,14 @@ def _curl_text(url: str, proxy: str, site: str,
                accept: str) -> str:
     if not shutil.which("curl"):
         raise ScraperError("curl is required when a proxy is configured")
-    base, site_id = SITES.get(site, SITES["hotguysfuck"])
+    headers = _headers(site, accept)
     command = [
         "curl", "-sSL", "--compressed", "--max-time", str(TIMEOUT),
         "--proxy", proxy, "-A", USER_AGENT,
-        "-H", f"Accept: {accept}",
-        "-H", "Accept-Language: en-US,en;q=0.9",
-        "-H", f"Referer: {base}/",
-        "-H", f"SITE: {site_id}",
+        "-H", f"Accept: {headers['Accept']}",
+        "-H", f"Accept-Language: {headers['Accept-Language']}",
+        "-H", f"Referer: {headers['Referer']}",
+        "-H", f"SITE: {headers['SITE']}",
         "-w", "\n__HTTP_STATUS__%{http_code}",
         url,
     ]
@@ -220,7 +245,7 @@ def _model_slug(value: Any) -> Optional[str]:
     return slug if slug and " " not in slug else None
 
 
-def _site_for_url(url: str, fallback: str) -> str:
+def _site_for_url(url: str, fallback: str = DEFAULT_SITE) -> str:
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
     if host.startswith("www."):
         host = host[4:]
@@ -231,6 +256,14 @@ def _site_for_url(url: str, fallback: str) -> str:
         if base_host == host:
             return site
     return fallback
+
+
+def _site_hint_from_text(value: Any) -> Optional[str]:
+    text = str(value or "")
+    for site, pattern in BRAND_HINTS.items():
+        if pattern.search(text):
+            return site
+    return None
 
 
 def _performer_from_model(data: Dict[str, Any], url: str) -> Dict[str, Any]:
@@ -264,13 +297,14 @@ def _performer_from_model(data: Dict[str, Any], url: str) -> Dict[str, Any]:
     return _without_empty(performer)
 
 
-def fetch_performer(value: Any, site: str) -> Dict[str, Any]:
+def fetch_performer(value: Any, site: str = DEFAULT_SITE) -> Dict[str, Any]:
     slug = _model_slug(value)
     if not slug:
         raise ScraperError("Not a model URL")
     text = str(value or "").strip()
-    site = _site_for_url(text, site) if text.startswith("http") else site
-    base = SITES.get(site, SITES["hotguysfuck"])[0]
+    if text.startswith("http"):
+        site = _site_for_url(text, site)
+    base = SITES.get(site, SITES[DEFAULT_SITE])[0]
     url = f"{base}/model/{slug}"
     webpage = http_text(url, site, accept="text/html")
     match = re.search(
@@ -287,17 +321,14 @@ def fetch_performer(value: Any, site: str) -> Dict[str, Any]:
     return _performer_from_model(data, url)
 
 
-def search_performers(query: str, site: str,
-                      limit: int = 20) -> List[Dict[str, Any]]:
-    query = _clean(query)
-    if not query:
-        return []
+def _search_performers_site(query: str, site: str,
+                            limit: int) -> List[Dict[str, Any]]:
     payload = http_json(
         f"{API}/api/search-all?" + urllib.parse.urlencode({
             "searchType": "models",
             "s": query,
         }), site)
-    base = SITES.get(site, SITES["hotguysfuck"])[0]
+    base = SITES.get(site, SITES[DEFAULT_SITE])[0]
     results = []
     for model in ((payload.get("videos") or {}).get("data") or []):
         if not isinstance(model, dict):
@@ -317,18 +348,81 @@ def search_performers(query: str, site: str,
     return results
 
 
-def performer_from_fragment(payload: Dict[str, Any], site: str) -> Dict[str, Any]:
-    url = str(payload.get("url") or "").strip()
+def _interleave(groups: Iterable[List[Dict[str, Any]]],
+                limit: int) -> List[Dict[str, Any]]:
+    group_list = list(groups)
+    if not group_list:
+        return []
+    result: List[Dict[str, Any]] = []
+    seen = set()
+    length = max((len(group) for group in group_list), default=0)
+    for index in range(length):
+        for group in group_list:
+            if index >= len(group):
+                continue
+            item = group[index]
+            key = str(item.get("url") or item.get("name") or "").casefold()
+            if key and key in seen:
+                continue
+            if key:
+                seen.add(key)
+            result.append(item)
+            if limit and len(result) >= limit:
+                return result
+    return result
+
+
+def search_performers(query: str, site: Optional[str] = None,
+                      limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean(query)
+    if not query:
+        return []
+    sites = [site] if site in SITES else list(SITES)
+    groups = [_search_performers_site(query, current, limit)
+              for current in sites]
+    if len(groups) == 1:
+        return groups[0]
+    return _interleave(groups, limit)
+
+
+def _fragment_title(payload: Dict[str, Any]) -> str:
+    title = str(payload.get("title") or payload.get("name") or "").strip()
+    if title:
+        return title
+    files = payload.get("files")
+    if isinstance(files, list) and files and isinstance(files[0], dict):
+        return os.path.basename(str(files[0].get("path") or ""))
+    return ""
+
+
+def _fragment_url(payload: Dict[str, Any]) -> Optional[str]:
+    for key in ("url", "urls"):
+        value = payload.get(key)
+        if isinstance(value, list) and value:
+            value = value[0]
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def performer_from_fragment(payload: Dict[str, Any],
+                            site: Optional[str] = None) -> Dict[str, Any]:
+    url = _fragment_url(payload)
     if url and MODEL_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
         try:
-            return fetch_performer(url, site)
+            return fetch_performer(url, site or DEFAULT_SITE)
         except ScraperError:
             pass
     name = str(payload.get("name") or "").strip()
     if name:
-        results = search_performers(name, site, limit=1)
+        target_site = site or _site_hint_from_text(name)
+        results = search_performers(name, site=target_site, limit=20)
         if results:
-            return fetch_performer(results[0]["url"], site)
+            best = _pick_best_title(
+                results, name, normalise=normalize_title, keys=("name",))
+            chosen = best or results[0]
+            return fetch_performer(
+                chosen.get("url", ""), target_site or DEFAULT_SITE)
     return {}
 
 
@@ -391,7 +485,7 @@ def _scene_from_video(video: Dict[str, Any], site: str,
     title = _clean(video.get("title"))
     if not title:
         raise ScraperError("Scene has no title")
-    base, _ = SITES.get(site, SITES["hotguysfuck"])
+    base = SITES.get(site, SITES[DEFAULT_SITE])[0]
     slug = str(video.get("slug") or "").strip()
     scene: Dict[str, Any] = {
         "title": title,
@@ -436,7 +530,7 @@ def _scene_from_video(video: Dict[str, Any], site: str,
     return _without_empty(scene)
 
 
-def fetch_scene(value: Any, site: str) -> Dict[str, Any]:
+def fetch_scene(value: Any, site: str = DEFAULT_SITE) -> Dict[str, Any]:
     slug = _scene_slug(value)
     if not slug:
         raise ScraperError(f"Could not find a scene slug in {value!r}")
@@ -457,7 +551,7 @@ def _search_result(model: Dict[str, Any], site: str) -> Optional[Dict[str, Any]]
     slug = str(model.get("slug") or "").strip()
     if not title or not slug:
         return None
-    base, _ = SITES.get(site, SITES["hotguysfuck"])
+    base = SITES.get(site, SITES[DEFAULT_SITE])[0]
     result: Dict[str, Any] = {"title": title, "url": f"{base}/video/{slug}"}
     image = str(model.get("mainPhoto") or "").strip()
     if image:
@@ -465,10 +559,8 @@ def _search_result(model: Dict[str, Any], site: str) -> Optional[Dict[str, Any]]
     return result
 
 
-def search_scenes(query: str, site: str, limit: int = 20) -> List[Dict[str, Any]]:
-    query = _clean(query)
-    if not query:
-        return []
+def _search_scenes_site(query: str, site: str,
+                        limit: int) -> List[Dict[str, Any]]:
     payload = http_json(
         f"{API}/api/search-all?" + urllib.parse.urlencode({
             "searchType": "videos",
@@ -486,6 +578,19 @@ def search_scenes(query: str, site: str, limit: int = 20) -> List[Dict[str, Any]
     return results
 
 
+def search_scenes(query: str, site: Optional[str] = None,
+                  limit: int = 20) -> List[Dict[str, Any]]:
+    query = _clean(query)
+    if not query:
+        return []
+    sites = [site] if site in SITES else list(SITES)
+    groups = [_search_scenes_site(query, current, limit)
+              for current in sites]
+    if len(groups) == 1:
+        return groups[0]
+    return _interleave(groups, limit)
+
+
 def clean_title(value: Any) -> str:
     text = str(value or "").strip()
     text = EXTENSION_RE.sub("", text)
@@ -495,59 +600,137 @@ def clean_title(value: Any) -> str:
     return " ".join(text.split()).strip()
 
 
-def _fragment_title(payload: Dict[str, Any]) -> str:
-    title = str(payload.get("title") or payload.get("name") or "").strip()
-    if title:
-        return title
-    files = payload.get("files")
-    if isinstance(files, list) and files and isinstance(files[0], dict):
-        return os.path.basename(str(files[0].get("path") or ""))
-    return ""
+def normalize_title(value: Any) -> str:
+    cleaned = str(value or "").casefold().replace("&", " and ")
+    return " ".join(TITLE_NOISE_RE.sub(" ", cleaned).split())
 
 
-def _fragment_url(payload: Dict[str, Any]) -> Optional[str]:
-    for key in ("url", "urls"):
-        value = payload.get(key)
-        if isinstance(value, list) and value:
-            value = value[0]
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    return None
+def pick_best_scene(
+        scenes: Iterable[Dict[str, Any]],
+        title: str) -> Optional[Dict[str, Any]]:
+    """Pick the closest title match, or ``None`` below the confidence floor."""
+    return _pick_best_title(
+        scenes, title, normalise=normalize_title, keys=("title",))
 
 
-def scene_from_fragment(payload: Dict[str, Any], site: str) -> Dict[str, Any]:
+def scene_for_title(title: Any, site: Optional[str] = None,
+                    limit: int = 20) -> Optional[Dict[str, Any]]:
+    raw = str(title or "").strip()
+    cleaned = clean_title(raw) or raw
+    if not cleaned:
+        return None
+    target_site = site if site in SITES else _site_hint_from_text(raw)
+    results = search_scenes(cleaned, site=target_site, limit=limit)
+    best = pick_best_scene(results, cleaned)
+    if not best:
+        return None
+    url = best.get("url")
+    if url:
+        try:
+            return fetch_scene(url, target_site or DEFAULT_SITE)
+        except ScraperError:
+            pass
+    return best
+
+
+def scene_from_fragment(payload: Dict[str, Any],
+                        site: Optional[str] = None) -> Dict[str, Any]:
     url = _fragment_url(payload)
     if url and SCENE_PATH_RE.search(urllib.parse.urlsplit(url).path or url):
-        return fetch_scene(url, site)
-    title = clean_title(_fragment_title(payload))
-    if not title:
+        return fetch_scene(url, site or DEFAULT_SITE)
+    raw_title = _fragment_title(payload)
+    if not clean_title(raw_title):
         return {}
-    results = search_scenes(title, site, limit=1)
-    if not results:
-        return {}
-    return fetch_scene(results[0]["url"], site)
+    return scene_for_title(raw_title, site=site, limit=20) or {}
 
 
-def stash_action(action: str, payload: Dict[str, Any], site: str) -> Any:
+def stash_action(action: str, payload: Dict[str, Any],
+                 site: Optional[str] = None) -> Any:
     if action == "performerByURL":
-        return fetch_performer(payload.get("url", ""), site)
+        return fetch_performer(payload.get("url", ""), site or DEFAULT_SITE)
     if action == "performerByName":
-        return search_performers(str(payload.get("name") or ""), site)
+        return search_performers(str(payload.get("name") or ""), site=site)
     if action == "performerByFragment":
-        return performer_from_fragment(payload, site)
+        return performer_from_fragment(payload, site=site)
     if action == "sceneByURL":
-        return fetch_scene(payload.get("url", ""), site)
+        return fetch_scene(payload.get("url", ""), site or DEFAULT_SITE)
     if action == "sceneByName":
-        return search_scenes(str(payload.get("name") or ""), site)
+        return search_scenes(
+            str(payload.get("name") or payload.get("title") or ""),
+            site=site, limit=20)
     if action in ("sceneByFragment", "sceneByQueryFragment"):
-        return scene_from_fragment(payload, site)
+        return scene_from_fragment(payload, site=site)
     raise ScraperError(f"Unsupported Stash action: {action}")
 
 
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def _cmd_scene(args: argparse.Namespace) -> int:
+    result = fetch_scene(args.target, args.site or DEFAULT_SITE)
+    print(json.dumps(_stash_result(result), indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    query = clean_title(args.title) or args.title
+    results = search_scenes(query, site=args.site, limit=args.limit)
+    if not results:
+        print("No matches.", file=sys.stderr)
+        return 1
+    best = pick_best_scene(results, query)
+    rows = [
+        {
+            "title": scene.get("title"),
+            "url": scene.get("url"),
+            "image": scene.get("image"),
+            "best_match": scene is best,
+        }
+        for scene in results
+    ]
+    print(json.dumps(rows, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _site_option(arguments: Sequence[str]) -> Optional[str]:
+    for index, argument in enumerate(arguments):
+        if argument == "--site" and index + 1 < len(arguments):
+            return arguments[index + 1]
+        if argument.startswith("--site="):
+            return argument.split("=", 1)[1]
+    return None
+
+
+def _index_arguments(arguments: List[str]) -> List[str]:
+    """Insert a brand listing URL for ``--site <key> --index`` when omitted."""
+    site = _site_option(arguments)
+    if site not in INDEX_URLS:
+        return arguments
+    if not any(argument == "--index" or argument.startswith("--index=")
+               for argument in arguments):
+        return arguments
+    for index, argument in enumerate(arguments):
+        if argument.startswith("--index="):
+            return arguments
+        if argument == "--index":
+            if (index + 1 < len(arguments)
+                    and arguments[index + 1]
+                    and not arguments[index + 1].startswith("-")):
+                return arguments
+            return (arguments[:index + 1] + [INDEX_URLS[site]]
+                    + arguments[index + 1:])
+    return arguments
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--site", choices=sorted(SITES), default="hotguysfuck")
+    parser = argparse.ArgumentParser(
+        description="Scrape Blurred Media network metadata.")
     parser.add_argument("--proxy", help="Proxy URL (overrides environment)")
+    parser.add_argument(
+        "--site", choices=sorted(SITES),
+        help="Limit name lookups or index discovery to one brand")
     parser.add_argument(
         "--stash",
         choices=[
@@ -556,52 +739,72 @@ def build_parser() -> argparse.ArgumentParser:
             "performerByFragment",
         ],
         help="Run as a Stash script scraper")
+    sub = parser.add_subparsers(dest="command")
+
+    scene = sub.add_parser("scene", help="Fetch one scene")
+    scene.add_argument("target", help="Video URL or slug")
+    scene.set_defaults(func=_cmd_scene)
+
+    search = sub.add_parser("search", help="Search by title")
+    search.add_argument("title")
+    search.add_argument("--limit", type=int, default=20)
+    search.set_defaults(func=_cmd_search)
     return parser
 
 
-def _selected_site(argv: List[str]) -> str:
-    for index, argument in enumerate(argv[:-1]):
-        if argument == "--site":
-            return argv[index + 1]
-        if argument.startswith("--site="):
-            return argument.split("=", 1)[1]
-    return "hotguysfuck"
+def _stash_result(value: Any) -> Any:
+    """Recursively rename the deprecated Stash ``url`` key to ``urls``."""
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "url":
+                if "urls" not in value and item not in (None, "", [], {}):
+                    result["urls"] = [item] if isinstance(item, str) else item
+                continue
+            if key == "tags" and isinstance(item, list):
+                result[key] = _normalise_tag_list(item)
+                continue
+            result[key] = _stash_result(item)
+        return result
+    if isinstance(value, list):
+        return [_stash_result(item) for item in value]
+    return value
 
 
-def _package_dir_for_site(site: str) -> Optional[Path]:
-    candidate = Path(__file__).resolve().parent.parent / site
-    return candidate if candidate.is_dir() else None
-
-
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: Optional[Sequence[str]] = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    package_dir = _package_dir_for_site(_selected_site(arguments))
-    index_result = run_index_cli(
-        arguments, __file__, package_dir=package_dir)
+    index_result = run_index_cli(_index_arguments(arguments), __file__)
     if index_result is not None:
         return index_result
 
     global _proxy_override
-    args = build_parser().parse_args(arguments)
+    parser = build_parser()
+    args = parser.parse_args(arguments)
     _proxy_override = args.proxy
-    if not args.stash:
-        print("Use --stash performerByURL|performerByName|performerByFragment",
-              file=sys.stderr)
-        return 2
+
     try:
-        payload = json.load(sys.stdin)
-        if not isinstance(payload, dict):
-            raise ScraperError("Stash input must be a JSON object")
-        search_action = args.stash.endswith("ByName")
-        try:
-            result = stash_action(args.stash, payload, args.site)
-        except Exception as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            result = [] if search_action else {}
-        if result is None:
-            result = [] if search_action else {}
-        print(json.dumps(result, ensure_ascii=False))
-        return 0
+        if args.stash:
+            payload = json.load(sys.stdin)
+            if not isinstance(payload, dict):
+                raise ScraperError("Stash input must be a JSON object")
+            search_action = args.stash.endswith("ByName")
+            try:
+                result = stash_action(args.stash, payload, site=args.site)
+            except Exception as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                result = [] if search_action else {}
+            if result is None:
+                result = [] if search_action else {}
+            print(json.dumps(_stash_result(result), ensure_ascii=False))
+            return 0
+
+        if not getattr(args, "func", None):
+            parser.print_help()
+            return 2
+        return args.func(args)
+    except ScraperError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     except json.JSONDecodeError as exc:
         print(f"error: invalid JSON input: {exc}", file=sys.stderr)
         return 1

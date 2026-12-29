@@ -1,0 +1,75 @@
+name: "Blurred Media (XS)"
+
+# The Blurred Media network sites share api.hotguysfuck.com and one Next.js
+# template. The local blurredmedia_scraper.py selects the brand catalogue from
+# the page host/URL; name lookups search all five brands when no brand hint is
+# present. Scene search results intentionally omit the yearless dateRelease
+# field.
+
+sceneByURL:
+  - action: script
+    url:
+      - hotguysfuck.com/video/
+      - gayhoopla.com/video/
+      - sugardaddyporn.com/video/
+      - biguysfuck.com/video/
+      - hotguyshouse.com/video/
+    script:
+      - python3
+      - blurredmedia_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - blurredmedia_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - blurredmedia_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - blurredmedia_scraper.py
+    - --stash
+    - sceneByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - hotguysfuck.com/model/
+      - gayhoopla.com/model/
+      - sugardaddyporn.com/model/
+      - biguysfuck.com/model/
+      - hotguyshouse.com/model/
+    script:
+      - python3
+      - blurredmedia_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - blurredmedia_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - blurredmedia_scraper.py
+    - --stash
+    - performerByFragment

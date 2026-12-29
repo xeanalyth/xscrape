@@ -247,14 +247,20 @@ process:
    environment variables; do not hard-code hosts or credentials.
 3. **Choose the package shape.** `builder/scaffold_package.py` generates the
    standard manifest metadata (category, preferred phase and trigger words),
-   script-only YAML, README and offline tests for a new or adopted site. Use
-   an existing family package
-   (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network runtime) when the
-   site is a member of that platform; otherwise create a standalone package
-   under `scrapers/<id>/`. The package id is the lowercase directory/manifest
-   id, the Stash YAML name is the site display name plus ` (XS)`, the YAML
-   filename is lowercase and the site script is `<id>_scraper.py`. Prefer
-   shared helpers (`xscrape_common`) over site-specific copies.
+   script-only YAML, README and offline tests for a new or adopted site. Prefer
+   one network scraper over separate per-site packages: when a site belongs to
+   a network that already has a master package, extend that package with the
+   brand's URL patterns, host/studio mapping and tests instead of creating a
+   new package. When a network has no master package yet, create one package
+   covering its brands and set `metadata.category: network`. Use an existing
+   family package (`scrapers/_xscrape_kvs`, `_xscrape_aylo`, shared network
+   runtime) when the site is a member of that platform; otherwise create a
+   standalone package under `scrapers/<id>/` only for an independent site or
+   brand outside a shared network. The package id is the lowercase
+   directory/manifest id, the Stash YAML name is the site display name plus
+   ` (XS)`, the YAML filename is lowercase and the site script is
+   `<id>_scraper.py`. Prefer shared helpers (`xscrape_common`) over
+   site-specific copies.
 4. **Implement the scraper.** Include a standalone CLI and the
    `--stash <camelCaseOperation>` protocol; support every Stash action the
    site can provide (scene by URL/name/fragment/query-fragment, performer by

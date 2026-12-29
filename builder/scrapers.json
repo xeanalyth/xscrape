@@ -1586,56 +1586,6 @@
     "disabled": false
   },
   {
-    "name": "BiGuysFuck",
-    "id": "biguysfuck",
-    "filename": "biguysfuck/biguysfuck.yml",
-    "sites": [
-      "biguysfuck.com/video/",
-      "biguysfuck.com/model/",
-      "biguysfuck.com/"
-    ],
-    "scrapes": [],
-    "category": "studio",
-    "preferredPhase": 2,
-    "triggerWords": [
-      "BiGuysFuck",
-      "Bi Guys Fuck"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": false,
-    "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
-    "notes": "Scene and performer metadata for biguysfuck.com (HotGuysFuck network). Metadata only; full scenes are members-only and the public preview is a short trailer.",
-    "disabled": false
-  },
-  {
     "name": "BigVideo",
     "id": "bigvideo",
     "filename": "bigvideo/bigvideo.yml",
@@ -1684,6 +1634,74 @@
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).",
+    "disabled": false
+  },
+  {
+    "name": "Blurred Media",
+    "id": "blurredmedia",
+    "filename": "blurredmedia/blurredmedia.yml",
+    "sites": [
+      "hotguysfuck.com/video/",
+      "gayhoopla.com/video/",
+      "sugardaddyporn.com/video/",
+      "biguysfuck.com/video/",
+      "hotguyshouse.com/video/",
+      "hotguysfuck.com/model/",
+      "gayhoopla.com/model/",
+      "sugardaddyporn.com/model/",
+      "biguysfuck.com/model/",
+      "hotguyshouse.com/model/",
+      "hotguysfuck.com/"
+    ],
+    "scrapes": [],
+    "category": "network",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "BlurredMedia",
+      "Blurred Media",
+      "HotGuysFuck",
+      "Hot Guys Fuck",
+      "GayHoopla",
+      "Gay Hoopla",
+      "SugarDaddyPorn",
+      "Sugar Daddy Porn",
+      "BiGuysFuck",
+      "Bi Guys Fuck",
+      "HotGuysHouse",
+      "Hot Guys House"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T08:21:15.000Z",
+    "notes": "Scene and performer metadata for the Blurred Media network (HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
     "disabled": false
   },
   {
@@ -3851,56 +3869,6 @@
     "disabled": false
   },
   {
-    "name": "GayHoopla",
-    "id": "gayhoopla",
-    "filename": "gayhoopla/gayhoopla.yml",
-    "sites": [
-      "gayhoopla.com/video/",
-      "gayhoopla.com/model/",
-      "gayhoopla.com/"
-    ],
-    "scrapes": [],
-    "category": "studio",
-    "preferredPhase": 2,
-    "triggerWords": [
-      "GayHoopla",
-      "Gay Hoopla"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": false,
-    "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:08:00.000Z",
-    "notes": "Scene and performer metadata for gayhoopla.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
-    "disabled": false
-  },
-  {
     "name": "GayXNow",
     "id": "gayxnow",
     "filename": "gayxnow/gayxnow.yml",
@@ -4249,105 +4217,6 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).",
-    "disabled": false
-  },
-  {
-    "name": "Hot Guys Fuck",
-    "id": "hotguysfuck",
-    "filename": "hotguysfuck/hotguysfuck.yml",
-    "sites": [
-      "hotguysfuck.com/video/",
-      "hotguysfuck.com/model/"
-    ],
-    "scrapes": [],
-    "category": "studio",
-    "preferredPhase": 2,
-    "triggerWords": [
-      "HotGuysFuck",
-      "Hot Guys Fuck"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": true,
-    "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
-    "notes": "Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search).",
-    "disabled": false
-  },
-  {
-    "name": "HotGuysHouse",
-    "id": "hotguyshouse",
-    "filename": "hotguyshouse/hotguyshouse.yml",
-    "sites": [
-      "hotguyshouse.com/video/",
-      "hotguyshouse.com/model/",
-      "hotguyshouse.com/videos"
-    ],
-    "scrapes": [],
-    "category": "studio",
-    "preferredPhase": 2,
-    "triggerWords": [
-      "HotGuysHouse",
-      "Hot Guys House"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": false,
-    "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:08:00.000Z",
-    "notes": "Scene and performer metadata for hotguyshouse.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
     "disabled": false
   },
   {
@@ -9319,56 +9188,6 @@
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T06:07:16.000Z",
     "notes": "Scene metadata for subspaceland.com BDSM sessions. Metadata-only studio package; full scenes require a membership.",
-    "disabled": false
-  },
-  {
-    "name": "SugarDaddyPorn",
-    "id": "sugardaddyporn",
-    "filename": "sugardaddyporn/sugardaddyporn.yml",
-    "sites": [
-      "sugardaddyporn.com/video/",
-      "sugardaddyporn.com/model/",
-      "sugardaddyporn.com/"
-    ],
-    "scrapes": [],
-    "category": "studio",
-    "preferredPhase": 2,
-    "triggerWords": [
-      "SugarDaddyPorn",
-      "Sugar Daddy Porn"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": true,
-        "name": true,
-        "fragment": true
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": true,
-    "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
-    "notes": "Scene and performer metadata for sugardaddyporn.com (HotGuysFuck network).",
     "disabled": false
   },
   {

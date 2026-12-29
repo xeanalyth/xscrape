@@ -1,0 +1,40 @@
+id: blurredmedia
+name: "Blurred Media (XS)"
+metadata:
+  description: Scene and performer metadata for the Blurred Media network (HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse). Metadata-only; full scenes are members-only and the public preview is a short trailer.
+  index_url: https://www.hotguysfuck.com/
+  scene_urls:
+  - hotguysfuck.com/video/
+  - gayhoopla.com/video/
+  - sugardaddyporn.com/video/
+  - biguysfuck.com/video/
+  - hotguyshouse.com/video/
+  performer_urls:
+  - hotguysfuck.com/model/
+  - gayhoopla.com/model/
+  - sugardaddyporn.com/model/
+  - biguysfuck.com/model/
+  - hotguyshouse.com/model/
+  category: network
+  trigger_words:
+  - BlurredMedia
+  - Blurred Media
+  - HotGuysFuck
+  - Hot Guys Fuck
+  - GayHoopla
+  - Gay Hoopla
+  - SugarDaddyPorn
+  - Sugar Daddy Porn
+  - BiGuysFuck
+  - Bi Guys Fuck
+  - HotGuysHouse
+  - Hot Guys House
+  preferred_phase: 2
+version: "20261229.082115"
+date: "2026-12-29 08:21:15"
+content_hash: ddf3b99fed769e546825e560e5c7c811b0b861998a2f4948a0831e747983e3c1
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- blurredmedia.yml
+- blurredmedia_scraper.py

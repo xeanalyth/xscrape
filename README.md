@@ -137,8 +137,8 @@ script.
 # Infer the page from metadata.index_url, the script BASE or URL patterns
 python3 scrapers/<site>/<site>_scraper.py --index
 
-# Shared-runtime packages select the site the same way their YAML does
-python3 scrapers/_xscrape_shared/hgf_network_scraper.py --site <site-key> --index
+# Multi-brand network packages can select a brand for index discovery
+python3 scrapers/blurredmedia/blurredmedia_scraper.py --site <site-key> --index
 
 # Use a specific index page and limit the result
 python3 scrapers/<site>/<site>_scraper.py \
