@@ -4,10 +4,16 @@ Stash metadata scraper and yt-dlp extractor for **faphouse.com** and
 **fhchannel.com**.  The two domains serve the same catalogue and the same
 `/videos/<slug>-<shortid>` paths.
 
-The full videos are purchase-gated.  The scraper reads public HTML only; the
-yt-dlp extractor returns the public free trailer/preview when the page exposes
-one.  Neither part bypasses a paywall, DRM or authentication, and neither
-downloads media while scraping.
+**The full videos are purchase-gated.**  The scraper reads public HTML only;
+the yt-dlp extractor returns the public free trailer/preview when the page
+exposes one.  Neither part bypasses a paywall, DRM or authentication, and
+neither downloads media while scraping.
+
+This package is also the metadata path for the **18Videoz / Discreet Access
+catalogue**.  FapHouse/FHChannel carries the studio catalogue of 18Videoz and
+its sister tour sites; those tour sites themselves are signup walls with no
+search or scene pages.  See [Network coverage](#network-coverage) for what
+that means in practice.
 
 ## Files
 
@@ -44,27 +50,67 @@ Install the extractor with the repository installer:
 - Scene search: `https://faphouse.com/search/videos?q=<title>`
 - Studio catalogue: `https://faphouse.com/studios/<slug>` (also on
   `fhchannel.com`, and the target of `fhgte.com/studios/<slug>` outbound
-  links).  Stash has no studio scraper action, so this URL is not a scraper
-  target; the studio name and URL are still returned as scene metadata.
+  links).  Stash has no studio scraper action, so a studio URL is **not** a
+  scraper target; the studio name and URL are still returned as scene
+  metadata.
 
 ## Network coverage
 
 FapHouse/FHChannel carries the Discreet Access / Serious-Cash catalogue that
-also powers 18Videoz and its sister tours (Teeny Lovers, Casual Teen Sex,
-Sell Your GF, Young Sex Parties, Teens Analyzed, Young Libertines, Young
-Courtesans, Porn Films 3D, First Anal Date, Bang My Teen Ass and related
-brands).  Their studio pages are public catalogue indexes, so a scene's
-FapHouse page normally has the original title, description, date, studio,
-performers and categories even when the network's own tour sites only expose a
-signup redirect.
+also powers **18Videoz** and its sister tours, including:
 
-Local filenames often begin with the network or tour name, sometimes followed
-by a performer segment, for example
-`18Videoz - <performer> - <title>.mp4`.  `sceneByFragment` strips the network
-site prefix and, when the first search has no confident match, retries with
-leading ` - ` segments removed.  Studio-only catalogue entries list the studio
-itself in FapHouse's `pornstarNames`; those `/studios/` profiles are not
-emitted as performers.
+- Teeny Lovers
+- Casual Teen Sex
+- Sell Your GF
+- Young Sex Parties
+- Teens Analyzed
+- Young Libertines
+- Young Courtesans
+- Bang My Teen Ass
+- First Anal Date
+- Porn Films 3D
+- related brands such as 18Flesh, 18PussyClub, Girls Next Door Abused,
+  HomePornotapes, I Shoot My Girl, My Dirty GF, Nasty Angels, Old Dicks Young
+  Chix and Teen Teacher
+
+What this means:
+
+- **Use FapHouse/FHChannel to search for these scenes.**  The network's own
+  sites (18Videoz and the tour domains) have no search form or endpoint, no
+  per-scene detail pages, and route thumbnail clicks to a signup page.
+  FapHouse has real scene pages and public metadata.
+- **Studio pages are public catalogue indexes.**  A studio page such as
+  `faphouse.com/studios/<slug>` lists that studio's available works and is the
+  best public index of the network output.  FapHouse scene pages normally
+  carry the original title, description, date, studio, performers and
+  categories even when the tour site only shows a thumbnail and a signup
+  redirect.
+- **Coverage is not guaranteed to be literally every tour scene.**  FapHouse
+  is the largest public catalogue for this network, but not every tour domain
+  has its own studio page (for example, First Anal Date scenes can be filed
+  under Casual Teen Sex or Teens Analyzed, and Porn Films 3D has no separate
+  FapHouse studio page).  If a title is absent or different, the scraper
+  returns no match or `{}` rather than guessing.
+- **FapHouse titles are the search key.**  The headline shown on the 18Videoz
+  portal can differ from the original title used on FapHouse.  Search and
+  filename matching use FapHouse titles.
+- **Local network filenames are handled.**  Filenames commonly start with the
+  network or tour name, sometimes followed by a performer segment, for example
+  `18Videoz - <performer> - <title>.mp4`.  `sceneByFragment` strips the known
+  network site prefix and, when the first search has no confident match,
+  retries with leading ` - ` segments removed.
+- **Studio-only entries do not create fake performers.**  For studio-only
+  catalogue entries FapHouse puts the studio name itself in its
+  `pornstarNames` field.  Profiles whose URL is a `/studios/<slug>` page are
+  not emitted as performers.
+- **No studio scraping action.**  Stash does not support scraping a studio
+  from a URL, so `faphouse.com/studios/<slug>` and its `fhchannel.com` /
+  `fhgte.com` forms cannot be used with `sceneByURL`.  Use them to browse a
+  studio, then scrape the individual `/videos/<shortid>` scene URLs or search
+  by title.
+- **Metadata only.**  The network catalogue on FapHouse is purchase-gated;
+  there is no free full video to extract.  The yt-dlp plugin only returns the
+  public trailer when one is exposed.
 
 `faphouse.com/pornstars/<slug>` is used for pornstars and can redirect to
 `/models/<slug>` for creator accounts.  Both path forms are accepted.
@@ -73,7 +119,7 @@ emitted as performers.
 
 `faphouse.yml` provides all scene and performer actions:
 
-- `sceneByURL` (both domains and `/videos/` URLs)
+- `sceneByURL` (faphouse.com, fhchannel.com and fhgte.com `/videos/` URLs)
 - `sceneByQueryFragment`
 - `sceneByName`
 - `sceneByFragment`
@@ -83,8 +129,9 @@ emitted as performers.
 
 All actions use the standard script protocol: `--stash <action>` reads one
 JSON object on stdin and writes one JSON object (or array) on stdout.
-`sceneByFragment` strips FapHouse/FHChannel and downloader noise from the
-filename, searches `/search/videos?q=`, and fetches the best match.
+`sceneByFragment` strips FapHouse/FHChannel, network-site and downloader noise
+from the filename, searches `/search/videos?q=`, and fetches the best
+confidence match.
 `performerByName` searches `/pornstars?q=`; Stash then calls
 `performerByFragment`/`performerByURL` for the chosen profile.
 
@@ -162,6 +209,7 @@ python3 -m pytest faphouse/tests -q
 ```
 
 The tests never touch the network.  They exercise the scene/performer parsers,
-Stash actions, CLI protocol, URL normalisation, proxy normalisation, yt-dlp
-format/metadata extraction and the manifest hash using trimmed fixtures
-captured from live pages.
+Stash actions, CLI protocol, URL normalisation, proxy normalisation, network
+filename cleaning, studio-only scene parsing, yt-dlp format/metadata
+extraction and the manifest hash using trimmed fixtures captured from live
+pages.
