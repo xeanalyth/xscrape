@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "hgf_network_scraper", ROOT / "hgf_network_scraper.py")
@@ -144,5 +146,60 @@ def test_index_cli_resolves_the_selected_package():
     package = hgf._package_dir_for_site("biguysfuck")
     assert package is not None and package.name == "biguysfuck"
     assert (package / "manifest").is_file()
+
+
+@pytest.mark.parametrize("site,site_id,host,studio", [
+    ("hotguysfuck", "2", "www.hotguysfuck.com", "Hot Guys Fuck"),
+    ("gayhoopla", "1", "www.gayhoopla.com", "Gay Hoopla"),
+    ("sugardaddyporn", "4", "www.sugardaddyporn.com", "Sugar Daddy Porn"),
+    ("biguysfuck", "5", "www.biguysfuck.com", "Bi Guys Fuck"),
+    ("hotguyshouse", "9", "www.hotguyshouse.com", "Hot Guys House"),
+])
+def test_blurred_media_brand_metadata(site, site_id, host, studio):
+    assert hgf.SITES[site] == (f"https://{host}", site_id)
+    assert hgf.STUDIO_NAMES[site] == studio
+    assert hgf._site_for_url(f"https://{host}/video/a-scene", "biguysfuck") == site
+    assert hgf._site_for_url(
+        f"https://{host.removeprefix('www.')}/model/a-model",
+        "biguysfuck") == site
+    assert hgf._headers(site)["SITE"] == site_id
+
+
+@pytest.mark.parametrize("site", [
+    "hotguysfuck", "gayhoopla", "sugardaddyporn", "biguysfuck",
+    "hotguyshouse",
+])
+def test_scene_from_video_uses_brand_site_and_studio(site):
+    scene = hgf._scene_from_video(SCENE, site, [])
+    host = hgf.SITES[site][0]
+    assert scene["url"] == f"{host}/video/a-scene-and-more"
+    assert scene["studio"] == {"name": hgf.STUDIO_NAMES[site]}
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("GayHoopla - A Scene", "A Scene"),
+    ("Hot Guys House - A Scene", "A Scene"),
+    ("HotGuysHouse - A Scene", "A Scene"),
+])
+def test_clean_title_strips_blurred_media_brand_names(name, expected):
+    assert hgf.clean_title(name) == expected
+
+
+def test_fetch_scene_selects_site_from_new_brand_url(monkeypatch):
+    seen = {}
+
+    def fake_json(url, site):
+        seen["url"] = url
+        seen["site"] = site
+        return {"video": SCENE, "tags": []}
+
+    monkeypatch.setattr(hgf, "http_json", fake_json)
+    scene = hgf.fetch_scene(
+        "https://www.hotguyshouse.com/video/a-scene-and-more",
+        "biguysfuck")
+    assert seen["site"] == "hotguyshouse"
+    assert seen["url"] == (
+        "https://api.hotguysfuck.com/api/video?slug=a-scene-and-more")
+    assert scene["studio"] == {"name": "Hot Guys House"}
 
 

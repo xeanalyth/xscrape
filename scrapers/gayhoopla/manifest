@@ -1,0 +1,22 @@
+id: gayhoopla
+name: "GayHoopla (XS)"
+metadata:
+  description: Scene and performer metadata for gayhoopla.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.
+  index_url: https://www.gayhoopla.com/
+  scene_urls:
+  - gayhoopla.com/video/
+  performer_urls:
+  - gayhoopla.com/model/
+  category: studio
+  trigger_words:
+  - GayHoopla
+  - Gay Hoopla
+  preferred_phase: 2
+version: "20261229.080800"
+date: "2026-12-29 08:08:00"
+content_hash: e9d2da4ea1fc38486d20ddfda6f2c462d5d2c3afc08426e0d0d9e9f13e453407
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- gayhoopla.yml
+- gayhoopla_scraper.py

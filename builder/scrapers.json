@@ -3851,6 +3851,56 @@
     "disabled": false
   },
   {
+    "name": "GayHoopla",
+    "id": "gayhoopla",
+    "filename": "gayhoopla/gayhoopla.yml",
+    "sites": [
+      "gayhoopla.com/video/",
+      "gayhoopla.com/model/",
+      "gayhoopla.com/"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "GayHoopla",
+      "Gay Hoopla"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T08:08:00.000Z",
+    "notes": "Scene and performer metadata for gayhoopla.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
+    "disabled": false
+  },
+  {
     "name": "GayXNow",
     "id": "gayxnow",
     "filename": "gayxnow/gayxnow.yml",
@@ -4248,6 +4298,56 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search).",
+    "disabled": false
+  },
+  {
+    "name": "HotGuysHouse",
+    "id": "hotguyshouse",
+    "filename": "hotguyshouse/hotguyshouse.yml",
+    "sites": [
+      "hotguyshouse.com/video/",
+      "hotguyshouse.com/model/",
+      "hotguyshouse.com/videos"
+    ],
+    "scrapes": [],
+    "category": "studio",
+    "preferredPhase": 2,
+    "triggerWords": [
+      "HotGuysHouse",
+      "Hot Guys House"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-29T08:08:00.000Z",
+    "notes": "Scene and performer metadata for hotguyshouse.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
     "disabled": false
   },
   {

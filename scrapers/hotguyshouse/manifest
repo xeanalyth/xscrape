@@ -1,0 +1,22 @@
+id: hotguyshouse
+name: "HotGuysHouse (XS)"
+metadata:
+  description: Scene and performer metadata for hotguyshouse.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer.
+  index_url: https://www.hotguyshouse.com/videos
+  scene_urls:
+  - hotguyshouse.com/video/
+  performer_urls:
+  - hotguyshouse.com/model/
+  category: studio
+  trigger_words:
+  - HotGuysHouse
+  - Hot Guys House
+  preferred_phase: 2
+version: "20261229.080800"
+date: "2026-12-29 08:08:00"
+content_hash: c723c6ab98ef628d056f541a080844884af3b091cea27ac70e58c6601ab67d6e
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hotguyshouse.yml
+- hotguyshouse_scraper.py

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Performer and scene actions for the HotGuysFuck network.
+"""Performer and scene actions for the Blurred Media network.
 
-HotGuysFuck, BiGuysFuck and SugarDaddyPorn share ``api.hotguysfuck.com`` and
-the same Next.js scene/model pages.  The site is selected with ``--site``; page
-URLs also identify the site directly.
+HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse share
+``api.hotguysfuck.com`` and the same Next.js scene/model pages.  The site is
+selected with ``--site``; page URLs also identify the site directly.
 
 Stash mode:
 
@@ -41,8 +41,10 @@ USER_AGENT = (
 )
 SITES = {
     "hotguysfuck": ("https://www.hotguysfuck.com", "2"),
-    "biguysfuck": ("https://www.biguysfuck.com", "5"),
+    "gayhoopla": ("https://www.gayhoopla.com", "1"),
     "sugardaddyporn": ("https://www.sugardaddyporn.com", "4"),
+    "biguysfuck": ("https://www.biguysfuck.com", "5"),
+    "hotguyshouse": ("https://www.hotguyshouse.com", "9"),
 }
 MODEL_PATH_RE = re.compile(r"/model/([^/?#]+)", re.I)
 SCENE_PATH_RE = re.compile(r"/video/([^/?#]+)", re.I)
@@ -50,17 +52,21 @@ EXTENSION_RE = re.compile(
     r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
 SITE_NOISE_RE = re.compile(
     r"(?i)\s*[\(\[\{]*\s*(?:www\s*[.\-]?\s*)?\b"
-    r"(?:hotguysfuck|biguysfuck|sugardaddyporn)"
+    r"(?:hot\s*guys\s*fuck|bi\s*guys\s*fuck|gay\s*hoopla|"
+    r"sugar\s*daddy\s*porn|hot\s*guys\s*house)"
     r"(?:\s*[.\-]?\s*com)?\s*[\)\]\}]*\s*")
 EDGE_SEPARATORS_RE = re.compile(
     r"^[\s\-\u2013\u2014_|:/]+|[\s\-\u2013\u2014_|:/]+$")
 STUDIO_NAMES = {
     "hotguysfuck": "Hot Guys Fuck",
-    "biguysfuck": "Bi Guys Fuck",
+    "gayhoopla": "Gay Hoopla",
     "sugardaddyporn": "Sugar Daddy Porn",
+    "biguysfuck": "Bi Guys Fuck",
+    "hotguyshouse": "Hot Guys House",
 }
 PROXY_ENV_VARS = (
-    "HOTGUYSFUCK_PROXY", "BIGUYSFUCK_PROXY", "SUGARDADDYPORN_PROXY",
+    "HOTGUYSFUCK_PROXY", "BIGUYSFUCK_PROXY", "GAYHOOPLA_PROXY",
+    "SUGARDADDYPORN_PROXY", "HOTGUYSHOUSE_PROXY",
     "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy",
     "ALL_PROXY", "all_proxy",
 )
@@ -216,8 +222,13 @@ def _model_slug(value: Any) -> Optional[str]:
 
 def _site_for_url(url: str, fallback: str) -> str:
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
     for site, (base, _) in SITES.items():
-        if urllib.parse.urlsplit(base).hostname == host:
+        base_host = (urllib.parse.urlsplit(base).hostname or "").lower()
+        if base_host.startswith("www."):
+            base_host = base_host[4:]
+        if base_host == host:
             return site
     return fallback
 

@@ -12,9 +12,12 @@ Local BiGuysFuck JSON scraper.
 ## Actions
 
 All scene and performer actions are handled by the local
-`biguysfuck_scraper.py`, which delegates to the shared HotGuysFuck-network runtime
-(`../_xscrape_shared/hgf_network_scraper.py`) and fixes the catalogue to
-Big Guys Fuck. It also exposes the shared `--index` CLI:
+`biguysfuck_scraper.py`, which delegates to the shared Blurred Media network
+runtime (`../_xscrape_shared/hgf_network_scraper.py`) and fixes the catalogue
+to Big Guys Fuck. The runtime covers all five Blurred Media brands
+(HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse), each
+with its own package and network `SITE` header. It also exposes the shared
+`--index` CLI:
 
 ```sh
 python3 biguysfuck_scraper.py --index

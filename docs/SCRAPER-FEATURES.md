@@ -65,6 +65,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Gay Wire | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | ✓ | ✓ | — | Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API. |
 | Gay.Bingo | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for gay.bingo (microdata, videoInfo JSON, linked models, tags, model profiles and title search). |
 | Gay0Day | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for gay0day.com (KVS JSON-LD, info rows, model pages and title search). |
+| GayHoopla | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for gayhoopla.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer. |
 | GayXNow | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme). |
 | Gosexpod | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor). |
 | HDTube | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for hdtube.porn (KVS flashvars). |
@@ -73,6 +74,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Hegre | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | — | Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only). |
 | HobbyPorn | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups). |
 | Hot Guys Fuck | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for hotguysfuck.com (JSON API, with complete date handling and filename search). |
+| HotGuysHouse | studio | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for hotguyshouse.com (Blurred Media network). Metadata-only; full scenes are members-only and the public preview is a short trailer. |
 | HotMovies | marketplace | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ? | — | Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor). |
 | HotNtubes | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | ✓ | Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4). |
 | HQPorner | aggregator | 3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for hqporner.com (HTML pages and partner players). |
