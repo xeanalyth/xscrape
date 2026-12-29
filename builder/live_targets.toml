@@ -140,6 +140,8 @@ search_query = "Shot It"
 [packages.realitykings]
 scene_url = "https://www.realitykings.com/scene/2957411/working-it"
 search_query = "Working It"
+# Metadata-only package; full scenes are members-only and no extractor is shipped.
+skip_ytdlp = true
 
 [packages.touchmywife]
 scene_url = "https://www.touchmywife.com/video/11309801/mature-wife-s-tight-pussy-clenches-the-deal"

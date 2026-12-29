@@ -124,7 +124,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Punishworld | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for punishworld.com (JSON-LD). |
 | Qorno | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware). Stash: curl_cffi impersonation required behind Cloudflare. |
 | RAT.XXX | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for rat.xxx (KVS flashvars). |
-| Reality Kings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | — | Scene, gallery and performer metadata for the Reality Kings network via the Aylo catalogue API. |
+| Reality Kings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | — | Metadata-only scene, gallery and performer scraping for the Reality Kings network via the Aylo catalogue API; no yt-dlp extractor because full media requires a membership. |
 | RealityLovers | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | — | Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API. |
 | RedTube | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for redtube.com (JSON-LD). |
 | Reptyle | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ✓ | ? | ✓ | Scene, performer and series metadata for the Reptyle/TeamSkeet/Gamma network (JSON-LD, model profiles and site search). |
