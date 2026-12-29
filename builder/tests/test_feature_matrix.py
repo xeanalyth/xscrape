@@ -114,6 +114,10 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert "marketplace: 'market'" in page
     assert "Tube</strong> — a multi-studio tube site" in page
     assert "Market</strong> — a storefront or clip marketplace" in page
+    assert "<th>Wrapper</th>" in page
+    assert "item.wrapper ?" in page
+    assert by_id["whoreshub"]["wrapper"] is True
+    assert by_id["pornhub"]["wrapper"] is False
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries
@@ -132,9 +136,9 @@ def test_shared_libraries_are_not_listed():
 def test_markdown_uses_the_flat_supported_features_layout():
     rows, disabled = build_feature_matrix.collect()
     markdown = build_feature_matrix.render_markdown(rows, disabled)
-    assert ("| Platform | Category | Phase | Python | Stash | Scene URL | "
-            "Scene name | Scene fragment | Scene query fragment | Performer URL | "
-            "Performer name | Performer fragment | Images URL | "
+    assert ("| Platform | Category | Phase | Python | Stash | Wrapper | "
+            "Scene URL | Scene name | Scene fragment | Scene query fragment | "
+            "Performer URL | Performer name | Performer fragment | Images URL | "
             "Images fragment | Gallery URL | Gallery fragment | Groups URL | "
             "Partial title | YT-DLP | Notes |" in markdown)
     header = next(line for line in markdown.splitlines()

@@ -3,6 +3,10 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-30
+
+- **Feature matrix wrapper indicator.** The feature table now marks adopted community scrapers that currently wrap the shared XPath/JSON parser runtime, so they can run through Scrape Orchestrator's external script-scraper queue.
+
 ## 2026-12-29
 
 - **NEW SCRAPER: AbuseMe.** Adopted the community `AbuseMe` YAML scraper as a script-only Stash package using the shared XPath/JSON runtime; no community YAML or `py_common` dependency remains.
