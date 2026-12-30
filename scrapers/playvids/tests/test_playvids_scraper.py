@@ -133,6 +133,17 @@ def test_search_scenes_uses_listing(monkeypatch):
 
     assert requested == ["https://www.playvids.com/videos?qry=Sample+Scene"]
     assert len(scenes) == 2
+    assert scenes[0]["image"] == (
+        "https://cdn-img1.playvids.com/thumbs/260/2608720/353_m.jpg")
+
+
+def test_stash_scene_by_name_exposes_thumbnail(monkeypatch):
+    monkeypatch.setattr(
+        pv, "http_text",
+        lambda url, proxy=None, referer=None: fixture("search.html"))
+    results = pv.stash_action("sceneByName", {"name": "Sample Scene"})
+    assert results[0]["image"] == (
+        "https://cdn-img1.playvids.com/thumbs/260/2608720/353_m.jpg")
 
 
 def test_scene_for_title_fetches_best_match_and_embeds_image(monkeypatch):

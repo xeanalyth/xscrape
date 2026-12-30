@@ -22,7 +22,6 @@ sceneByName:
   action: script
   script:
     - python3
-    - ../_xscrape_shared/search_images_scraper.py
     - playvids_scraper.py
     - --stash
     - sceneByName

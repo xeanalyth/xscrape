@@ -5,6 +5,10 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-30
 
+- **UPDATED SCRAPER: PlayVids.** `sceneByName` search results now return each
+  scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
+  artwork instead of blank thumbnails. The search action now runs the scraper
+  directly rather than through the image-stripping helper.
 - **Feature matrix category labels.** The Markdown feature matrix now uses the same `studio`, `network`, `market` and `tube` category labels as the searchable web page.
 - **UPDATED SCRAPER: AbuseMe, AdultEmpireCash, AdultFilmDatabase, AdultPrime, AdultSiteRunner, Aussie Fellatio Queens, AussieAss, Baberotica, BBW Highway, BondageCafe, BornToBeBound, Bound Heat, BoyCrush Network, BoyFun, CruisingPorn, CuckoldWish, ENFHub, EroProfile, ExploitedX, Femjoy, Fetishnetwork, GayAdultEmpire, GayNetwork, HDPorn, kinkyfamily, LetThemWatch, Max-Hardcore, ModelMayhem, MyNakedDolls, PornBaseData, Pornopedia, Slim4k, sweetfemdom, Teen Dreams, ThisVid, TheMovieDB, vTubie, WhoresHub, Wikidata, X-Art, XXXBios and YourVids.** All 42 recently adopted community packages are now standalone Python script scrapers with explicit site-specific parsing and shared `xscrape_common` helpers instead of the temporary shared XPath/JSON runtime. The rewrite adds canonical and source URLs across scene/performer/gallery results, fills the previously missing dates, tags, performers, studios, images and performer URLs, adds new search actions where the site exposes them (including HDPorn scene search and ModelMayhem performer search), fixes the Max-Hardcore scene title selector, and replaces generic JSON/JavaScript handling in PornBaseData, Pornopedia and Wikidata with direct API/entity parsing. Each package now has offline HTML/JSON fixtures and parser tests in place of the generated boilerplate tests. The temporary `community_scrape` runtime and the feature-matrix wrapper indicator were removed.
 - **Feature matrix Python indicator.** The feature matrix Python column now uses the snake icon (🐍) for pure Python script scrapers; the temporary puzzle-piece wrapper badge has been retired.

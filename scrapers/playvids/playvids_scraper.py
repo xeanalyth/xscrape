@@ -26,7 +26,8 @@ autocomplete endpoint ``/s/suggests-all``.
 
 Final scene and performer results embed artwork as a ``data:`` URI through the
 shared image helper, fetched with the same proxy and Referer as the page.
-Search results remain lightweight cards without embedded images.
+Search results return the scene card's thumbnail URL so Scrape Orchestrator
+can show candidate artwork.
 
 Proxy support follows the environment Stash runs in: ``PLAYVIDS_PROXY`` (or
 ``--proxy``) overrides, then the standard ``HTTPS_PROXY``/``HTTP_PROXY``/

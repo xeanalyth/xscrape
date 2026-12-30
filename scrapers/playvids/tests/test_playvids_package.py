@@ -42,7 +42,7 @@ def test_yml_declares_every_action():
         assert f"{action}:" in text
         assert f"- {action}" in text
     assert "playvids_scraper.py" in text
-    assert "../_xscrape_shared/search_images_scraper.py" in text
+    assert "../_xscrape_shared/search_images_scraper.py" not in text
     assert "playvids.com/" in text
 
 

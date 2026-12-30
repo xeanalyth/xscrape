@@ -31,7 +31,8 @@ date, duration, linked performers, related-channel studio and categories/tags.
 User uploads link to an uploader profile rather than a channel, so they do not
 set a studio. Performer profiles provide the name, canonical URL and artwork.
 Final scene and performer lookups embed artwork as a data URI through the
-scraper's own proxy-aware request path; search results stay lightweight.
+scraper's own proxy-aware request path. Search results return each scene
+card's thumbnail URL so Scrape Orchestrator can display candidate artwork.
 
 ## Install the yt-dlp plugin
 

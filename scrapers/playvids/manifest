@@ -11,9 +11,9 @@ metadata:
   - PlayVids
   - Play Vids
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 03dee35e378566d3b967e61f6cd477aac22da0615497e6875c0e86f784e0e375
+version: "20261230.124356"
+date: "2026-12-30 12:43:56"
+content_hash: b60a3558378eaeb410187645fced58fda38c6bac51e4dcdebd4106c0689ed6c2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package
