@@ -871,6 +871,7 @@ skip_ytdlp = true
 scene_url = "https://aussieass.com/updates/Lulu-takes-a-fat-cock-deep-inside.html"
 search_query = "261 Lulu takes a fat cock deep inside"
 skip_ytdlp = true
+known_issue_stash = "Configured proxy returns CONNECT 503 for the scene page"
 
 [packages.aussiefelatioqueens]
 scene_url = "https://aussiefellatioqueens.com/scene/9961292/peggy-sue-winters-bikini-blowjob"
@@ -880,6 +881,7 @@ skip_ytdlp = true
 scene_url = "https://bbwhighway.com/"
 search_query = "BBW Highway"
 skip_ytdlp = true
+known_issue_stash = "Public tour pages return an age-verification gate"
 
 [packages.baberotica]
 scene_url = "https://baberotica.com/alice-xo-03/"
@@ -898,6 +900,7 @@ skip_ytdlp = true
 scene_url = "https://boundheat.com/"
 search_query = "Bound Heat"
 skip_ytdlp = true
+known_issue_stash = "All paths redirect to a go.cam age-verification gate and the proxy returns CONNECT 503"
 
 [packages.boycrush]
 scene_url = "https://tour.boycrush.com/boy-crush-watch-gay-movies/bc290_andy_tyson/Andy--Tyson-Make-Love"
@@ -950,6 +953,7 @@ skip_ytdlp = true
 [packages.hdporn]
 scene_url = "https://hdporn.com/"
 skip_ytdlp = true
+known_issue_stash = "hdporn.com TLS handshake fails through the configured proxy"
 
 [packages.letthemwatch]
 scene_url = "https://letthemwatch.com/trailers/Pump-and-Dump-Denver-Dump.html"
@@ -962,6 +966,7 @@ skip_ytdlp = true
 [packages.modelmayhem]
 performer_url = "https://www.modelmayhem.com/4241355"
 skip_ytdlp = true
+known_issue_stash = "Site edge returns HTTP 403 to the configured egress"
 
 [packages.mynakeddolls]
 scene_url = "https://mndmag.com/updates/taisiya-in-curves-that-captivate-hearts/"
@@ -992,10 +997,12 @@ skip_ytdlp = true
 scene_url = "https://teendreams.com/t4/trailers/Olga-Simakova-takes-on-two-guys.html"
 search_query = "Olga Simakova Takes on Two Guys"
 skip_ytdlp = true
+known_issue_stash = "Public scene pages redirect to /verify/ (Elevated X CMS demo gate)"
 
 [packages.thisvid]
 scene_url = "https://thisvid.com/videos/big-cock-skater-bro/"
 skip_ytdlp = true
+known_issue_stash = "Site edge returns HTTP 403 to the configured egress"
 
 [packages.whoreshub]
 scene_url = "https://www.whoreshub.com/videos/426341/miss-driada-her-white-leggings-did-not-pass-the-test/"

@@ -13,8 +13,17 @@ Permanent limitations — paid or member-gated media, and features the site does
 not expose — are recorded in the package manifests and therefore in
 [SCRAPER-FEATURES.md](SCRAPER-FEATURES.md), not here.
 
-Last verified: 2026-12-29 15:27 (targeted recheck of all flagged packages;
-results in `logs/live-tests/known-issues-recheck-2026-12-29/2026-12-29T15-27-32`).
+Last verified: 2026-12-30 20:18 (targeted live run of the 42 first-class
+community-adoption packages; results in
+`logs/live-tests/adopted-firstclass-2026-12-30-r2/2026-12-30T20-18-30`). That
+run passed 41 and failed 7; all seven failures are site/egress limitations
+recorded below and flagged `known_issue_stash`. The 2026-12-29 15:27 recheck
+results below remain the most recent full known-issues recheck.
+
+2026-12-30 20:18: the converted AussieAss, BBW Highway, BoundHeat, HDPorn,
+ModelMayhem, TeenDreams and ThisVid packages still hit the site/egress
+limitations documented in the new sections below; the other 35 targeted
+packages passed their live checks.
 
 Rechecked 2026-12-29 15:27: CrazyPorn (Stash+yt-dlp), HQPorner (Stash+yt-dlp),
 Love4Porn (Stash+yt-dlp), xRedWap (Stash+yt-dlp), GayHDPorno Stash, Indexxx
@@ -241,6 +250,67 @@ BoyFriendTV domains (the original 9 plus `boyfriendtv.com`, `boyfriendtv3.com`,
 performer and creator URLs.
 
 Priority: medium (anti-bot timing).
+
+## AussieAss — proxy returns CONNECT 503
+
+The live scene target returns the configured proxy's
+`CONNECT tunnel failed, response 503` before any scrape runs. The parser and
+offline fixture are healthy; retest after an egress change before clearing the
+Stash known flag.
+
+Priority: low (environment-dependent).
+
+## BBW Highway — public pages return an age-verification gate
+
+The site root meta-refreshes to `/tour/`, which serves an adult
+age-verification gate instead of the tour or member markup. The scraper
+explicitly detects and rejects this gate; only a browser-verified session can
+reach the public tour pages from this egress.
+
+Priority: low (site gate).
+
+## BoundHeat — blocked by age-verification gate and proxy 503
+
+Every public path redirects to the mandatory go.cam AVS age gate, and the
+configured proxy also returns `CONNECT 503` for the host. The package remains
+metadata-only with a working offline parser, but there is no automatic path to
+a live scene or search page.
+
+Priority: low (site gate/egress).
+
+## HDPorn — TLS handshake fails through the proxy
+
+Requests to `https://hdporn.com/` fail with
+`curl: (35) TLS connect error: ... UNSUPPORTED_PROTOCOL` through the configured
+proxy, while the parser tests pass against the recorded markup. Treat as an
+egress/TLS limitation until a usable route is available.
+
+Priority: low (environment-dependent).
+
+## ModelMayhem — site edge returns HTTP 403
+
+The performer profile target returns HTTP 403 to the configured egress with
+the shared browser-impersonation helper. This is a site-edge block rather than
+a parser regression; retest from another route before clearing the known flag.
+
+Priority: medium (site edge).
+
+## TeenDreams — public scene pages redirect to /verify/
+
+Scene and gallery URLs redirect to the site's `/verify/` page (an Elevated X
+CMS demo/verify gate) and return its placeholder title instead of the scene.
+The scraper rejects the gate explicitly. Only a browser-verified session can
+reach the real page from this egress.
+
+Priority: low (site gate).
+
+## ThisVid — site edge returns HTTP 403
+
+The live scene target returns HTTP 403 to the configured egress. The package's
+offline scene and performer parser tests pass; retest from another route or
+with a cleared session before clearing the known flag.
+
+Priority: medium (site edge/egress).
 
 ## Partial-title scene searches — site search limits
 
