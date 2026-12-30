@@ -16,9 +16,9 @@ metadata:
   - BoyFun
   - Boy Fun
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 12e793d016c7e2c8474b60f74a31fe96755177611b3a64f77713651a2f996ee5
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: c769a64532ab9134a94ee4f31513184c797003d904b579656825dae6f1031a61
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

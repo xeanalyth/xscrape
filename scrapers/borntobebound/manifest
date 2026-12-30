@@ -12,9 +12,9 @@ metadata:
   - BornToBeBound
   - Born To Be Bound
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 90f41d2c0a61ff9c2430c9edba92263518a8ce989bf02018fa5d15698b5be314
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: a386a0144aebd4e6297517347af269080383693167779c8b53d9077ad473e84b
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

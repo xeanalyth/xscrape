@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Stash script scraper for AdultSiteRunner.
-
-Rewritten from the community YAML scraper as part of the xscrape collection.
-The embedded selector definitions drive the shared XPath/JSON runtime in
-``xscrape_common.community_scrape``.
-"""
+"""Stash script scraper for the AdultSiteRunner network."""
 
 from __future__ import annotations
 
-import argparse
-import json
+import datetime as dt
+import re
 import sys
+import urllib.parse
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List
 
 for _base in (Path(__file__).resolve().parent,
               Path(__file__).resolve().parents[1]):
@@ -23,308 +19,530 @@ for _base in (Path(__file__).resolve().parent,
             sys.path.insert(0, str(_shared))
         break
 
-from xscrape_common.community_scrape import run_site_cli
-from xscrape_common.stash import normalise_stash_result
+from xscrape_common.cli import run_stash_cli
+from xscrape_common.index import run_index_cli
+from xscrape_common.stash import normalise_stash_result as _normalise_stash_result
 from xscrape_common.tags import normalise_tag_list
+from xscrape_common.web import (
+    WebError, absolute_url, clean_text, first_attr, first_text, get_text,
+    parse_html,
+)
 
-# --index discovery uses run_index_cli() inside run_site_cli().
-SITE = 'adultsiterunner'
-SPEC = {'name': 'AdultSiteRunner',
- 'actions': {'sceneByURL': [{'action': 'scrapeXPath',
-                             'url': ['daddycarl.com/scene/'],
-                             'scraper': 'oldStyleSite'},
-                            {'action': 'scrapeXPath',
-                             'url': ['blackboyaddictionz.com/scene/',
-                                     'blacksondaddies.com/scene/',
-                                     'boundjocks.com/scene/',
-                                     'boyshalfwayhouse.com/scene/',
-                                     'coltstudiogroup.com/scene/',
-                                     'daddyluiggi.com/scene/',
-                                     'daddyraw.com/scene/',
-                                     'hotoldermale.com/scene/',
-                                     'monstercub.com/scene/',
-                                     'myfirstdaddy.com/scene/',
-                                     'mystepfucker.com/scene/',
-                                     'older4me.com/scene/',
-                                     'playdaddy.com/scene/',
-                                     'raunchybastards.com/scene/',
-                                     'stockydudes.com/scene/',
-                                     'toplatindaddies.com/scene/'],
-                             'scraper': 'newStyleSite'}],
-             'sceneByFragment': [],
-             'sceneByQueryFragment': [],
-             'performerByURL': [{'action': 'scrapeXPath',
-                                 'scraper': 'performerScraper',
-                                 'url': ['blackboyaddictionz.com/profile/',
-                                         'blacksondaddies.com/profile/',
-                                         'boundjocks.com/profile/',
-                                         'boyshalfwayhouse.com/profile/',
-                                         'coltstudiogroup.com/profile/',
-                                         'hotoldermale.com/profile/',
-                                         'monstercub.com/profile/',
-                                         'myfirstdaddy.com/profile/',
-                                         'older4me.com/profile/',
-                                         'playdaddy.com/profile/',
-                                         'raunchybastards.com/profile/',
-                                         'stockydudes.com/profile/',
-                                         'toplatindaddies.com/profile/']}],
-             'performerByFragment': []},
- 'xPathScrapers': {'oldStyleSite': {'common': {'$scene': '//div[contains(@class, '
-                                                         '"sceneContainer")]'},
-                                    'scene': {'Title': '$scene/div[@class="sceneTitle"]',
-                                              'Code': {'selector': '$scene//div[contains(@class, '
-                                                                   '"sceneImgBig")]/@id',
-                                                       'postProcess': [{'replace': [{'regex': '\\D*',
-                                                                                     'with': '$1'}]}]},
-                                              'Date': {'selector': '$scene//span[contains(@class, '
-                                                                   '"sceneDetails")]',
-                                                       'postProcess': [{'replace': [{'regex': '^Details:\\s*',
-                                                                                     'with': ''},
-                                                                                    {'regex': '^(\\w{3}\\s*\\d{1,2}),\\s*(\\d{4}).*?$',
-                                                                                     'with': '$1, '
-                                                                                             '$2'}]},
-                                                                       {'parseDate': 'Jan 2, '
-                                                                                     '2006'}]},
-                                              'Studio': {'Name': {'selector': '$scene//video/@poster '
-                                                                              '| '
-                                                                              '$scene//div[contains(@class, '
-                                                                              '"sceneImgBig")]/img/@src '
-                                                                              '| '
-                                                                              '//div[contains(@style, '
-                                                                              '"background-image")]/@style '
-                                                                              '| '
-                                                                              '//*[contains(@class, '
-                                                                              '"videoTrailer") or '
-                                                                              'contains(@class, '
-                                                                              '"bgScene")]//@srcset\n',
-                                                                  'postProcess': [{'replace': [{'regex': '^(?:https:\\/\\/[\\w\\.]*?)([^.]+)\\.com.*$',
-                                                                                                'with': '$1'}]},
-                                                                                  {'map': {'blackboyaddictionz': 'Black '
-                                                                                                                 'Boy '
-                                                                                                                 'Addictionz',
-                                                                                           'blacksondaddies': 'Blacks '
-                                                                                                              'on '
-                                                                                                              'Daddies',
-                                                                                           'boundjocks': 'Bound '
-                                                                                                         'Jocks',
-                                                                                           'boyshalfwayhouse': 'Boys '
-                                                                                                               'Halfway '
-                                                                                                               'House',
-                                                                                           'coltstudiogroup': 'Colt '
-                                                                                                              'Studio '
-                                                                                                              'Group',
-                                                                                           'daddycarl': 'Daddy '
-                                                                                                        'Carl',
-                                                                                           'daddyluiggi': 'Daddy '
-                                                                                                          'Luiggi',
-                                                                                           'daddyraw': 'Daddy '
-                                                                                                       'Raw',
-                                                                                           'hotoldermale': 'Hot '
-                                                                                                           'Older '
-                                                                                                           'Male',
-                                                                                           'monstercub': 'Monster '
-                                                                                                         'Cub',
-                                                                                           'myfirstdaddy': 'My '
-                                                                                                           'First '
-                                                                                                           'Daddy',
-                                                                                           'mystepfucker': 'My '
-                                                                                                           'Step '
-                                                                                                           'Fucker',
-                                                                                           'older4me': 'Older4Me',
-                                                                                           'playdaddy': 'Play '
-                                                                                                        'Daddy',
-                                                                                           'raunchybastards': 'Raunchy '
-                                                                                                              'Bastards',
-                                                                                           'stockydudes': 'Stocky '
-                                                                                                          'Dudes',
-                                                                                           'toplatindaddies': 'Top '
-                                                                                                              'Latin '
-                                                                                                              'Daddies'}}]},
-                                                         'URLs': {'selector': '$scene//video/@poster '
-                                                                              '| '
-                                                                              '$scene//div[contains(@class, '
-                                                                              '"sceneImgBig")]/img/@src '
-                                                                              '| '
-                                                                              '//div[contains(@style, '
-                                                                              '"background-image")]/@style '
-                                                                              '| '
-                                                                              '//*[contains(@class, '
-                                                                              '"videoTrailer") or '
-                                                                              'contains(@class, '
-                                                                              '"bgScene")]//@srcset\n',
-                                                                  'postProcess': [{'replace': [{'regex': '^(?:https:\\/\\/[\\w\\.]*?)([^.]+)\\.com.*$',
-                                                                                                'with': 'https://$1.com'}]}]}},
-                                              'Performers': {'Name': '$scene//div[contains(@class, '
-                                                                     '"scenePerformers")]/a | '
-                                                                     '$scene//div[@class="scenePerf"]/span[@class="perfName"]\n',
-                                                             'URLs': {'selector': '$scene//div[contains(@class, '
-                                                                                  '"scenePerformers")]/a/@href '
-                                                                                  '| '
-                                                                                  '$scene//div[@class="scenePerf"]/@data-href\n',
-                                                                      'postProcess': [{'replace': [{'regex': '^/',
-                                                                                                    'with': 'https://www.daddycarl.com/'}]}]}},
-                                              'Tags': {'Name': '$scene//a[@class="sceneTagsLnk"]/text()'},
-                                              'Details': {'selector': '$scene//div[contains(@class, '
-                                                                      '"sceneDescription")]/text()',
-                                                          'concat': '\n\n'},
-                                              'Image': {'selector': '$scene//video/@poster | '
-                                                                    '$scene//div[contains(@class, '
-                                                                    '"sceneImgBig")]/img/@src | '
-                                                                    '//div[contains(@style, '
-                                                                    '"background-image")]/@style | '
-                                                                    '//*[contains(@class, '
-                                                                    '"videoTrailer") or '
-                                                                    'contains(@class, '
-                                                                    '"bgScene")]//@srcset\n',
-                                                        'postProcess': [{'replace': [{'regex': '.*url\\("(.*)"\\).*',
-                                                                                      'with': '$1'},
-                                                                                     {'regex': '\\s*2x$',
-                                                                                      'with': None}]}]}}},
-                   'newStyleSite': {'common': {'$details': '//div[contains(@class, '
-                                                           '"container_styled_1")]'},
-                                    'scene': {'Title': '//h2[contains(@class, '
-                                                       '"sectionMainTitle")][$details]',
-                                              'Code': {'selector': '//link[@rel="canonical"][$details]/@href',
-                                                       'postProcess': [{'replace': [{'regex': '^.*/scene/(\\d+)-.*$',
-                                                                                     'with': '$1'}]}]},
-                                              'Studio': {'Name': {'selector': '//link[@rel="canonical"][$details]/@href',
-                                                                  'postProcess': [{'replace': [{'regex': '^(?:https:\\/\\/[\\w\\.]*?)([^.]+)\\.com.*$',
-                                                                                                'with': '$1'}]},
-                                                                                  {'map': {'blackboyaddictionz': 'Black '
-                                                                                                                 'Boy '
-                                                                                                                 'Addictionz',
-                                                                                           'blacksondaddies': 'Blacks '
-                                                                                                              'on '
-                                                                                                              'Daddies',
-                                                                                           'boundjocks': 'Bound '
-                                                                                                         'Jocks',
-                                                                                           'boyshalfwayhouse': 'Boys '
-                                                                                                               'Halfway '
-                                                                                                               'House',
-                                                                                           'coltstudiogroup': 'Colt '
-                                                                                                              'Studio '
-                                                                                                              'Group',
-                                                                                           'daddycarl': 'Daddy '
-                                                                                                        'Carl',
-                                                                                           'daddyluiggi': 'Daddy '
-                                                                                                          'Luiggi',
-                                                                                           'daddyraw': 'Daddy '
-                                                                                                       'Raw',
-                                                                                           'hotoldermale': 'Hot '
-                                                                                                           'Older '
-                                                                                                           'Male',
-                                                                                           'monstercub': 'Monster '
-                                                                                                         'Cub',
-                                                                                           'myfirstdaddy': 'My '
-                                                                                                           'First '
-                                                                                                           'Daddy',
-                                                                                           'mystepfucker': 'My '
-                                                                                                           'Step '
-                                                                                                           'Fucker',
-                                                                                           'older4me': 'Older4Me',
-                                                                                           'playdaddy': 'Play '
-                                                                                                        'Daddy',
-                                                                                           'raunchybastards': 'Raunchy '
-                                                                                                              'Bastards',
-                                                                                           'stockydudes': 'Stocky '
-                                                                                                          'Dudes',
-                                                                                           'toplatindaddies': 'Top '
-                                                                                                              'Latin '
-                                                                                                              'Daddies'}}]},
-                                                         'URLs': {'selector': '//link[@rel="canonical"][$details]/@href',
-                                                                  'postProcess': [{'replace': [{'regex': '^(?:https:\\/\\/[\\w\\.]*?)([^.]+)\\.com.*$',
-                                                                                                'with': 'https://$1.com'}]}]}},
-                                              'Performers': {'Name': '$details//span[contains(@class, '
-                                                                     '"perfImage")]/a',
-                                                             'URLs': {'selector': '//link[@rel="canonical"][$details]/@href '
-                                                                                  '| '
-                                                                                  '$details//span[contains(@class, '
-                                                                                  '"perfImage")]/a/@href',
-                                                                      'concat': '|',
-                                                                      'postProcess': [{'javascript': 'var '
-                                                                                                     'parts '
-                                                                                                     '= '
-                                                                                                     'value.split("|");\n'
-                                                                                                     'var '
-                                                                                                     'origin '
-                                                                                                     '= '
-                                                                                                     'parts[0].replace(/^(https?:\\/\\/[^\\/]+).*$/, '
-                                                                                                     '"$1");\n'
-                                                                                                     'return '
-                                                                                                     'parts\n'
-                                                                                                     '  '
-                                                                                                     '.slice(1)\n'
-                                                                                                     '  '
-                                                                                                     '.map(function '
-                                                                                                     '(p) '
-                                                                                                     '{\n'
-                                                                                                     '    '
-                                                                                                     'return '
-                                                                                                     'p.indexOf("http") '
-                                                                                                     '=== '
-                                                                                                     '0 '
-                                                                                                     '? '
-                                                                                                     'p '
-                                                                                                     ': '
-                                                                                                     'origin '
-                                                                                                     '+ '
-                                                                                                     'p;\n'
-                                                                                                     '  '
-                                                                                                     '})\n'
-                                                                                                     '  '
-                                                                                                     '.join("|");\n'}],
-                                                                      'split': '|'}},
-                                              'Details': {'selector': '$details//p/text()',
-                                                          'concat': '\n\n'},
-                                              'Date': {'selector': '($details//h5[contains(text(), '
-                                                                   '"Details")]/text())[1]',
-                                                       'postProcess': [{'replace': [{'regex': '^Details:\\s*',
-                                                                                     'with': ''},
-                                                                                    {'regex': '^(\\w{3}\\s*\\d{1,2}),\\s*(\\d{4}).*?$',
-                                                                                     'with': '$1, '
-                                                                                             '$2'}]},
-                                                                       {'parseDate': 'Jan 2, '
-                                                                                     '2006'}]},
-                                              'Image': '//meta[@property="og:image"][$details]/@content',
-                                              'Tags': {'Name': '$details//h5[contains(., '
-                                                               '"Categories")]/a/text()'}}},
-                   'performerScraper': {'common': {'$modelProfile': '//div[@class="modelProfileSidebar"]'},
-                                        'performer': {'Name': '//div[@class="main_title"]/h3/text()',
-                                                      'Gender': {'fixed': 'Male'},
-                                                      'Height': {'selector': '$modelProfile/div/ul/li[contains(text(),"Height")]/strong/text()',
-                                                                 'postProcess': [{'feetToCm': 'true'}]},
-                                                      'Weight': {'selector': '$modelProfile/div/ul/li[contains(text(),"Weight")]/strong/text()',
-                                                                 'postProcess': [{'replace': [{'regex': ' '
-                                                                                                        'pounds$',
-                                                                                               'with': ''}]},
-                                                                                 {'lbToKg': 'true'}]},
-                                                      'PenisLength': {'selector': '$modelProfile/div/ul/li[contains(text(),"Dick '
-                                                                                  'size")]/strong/text()',
-                                                                      'postProcess': [{'replace': [{'regex': '(\\d+)(\\.(\\d+) '
-                                                                                                             'inches)',
-                                                                                                    'with': '0.$1$2'}]},
-                                                                                      {'feetToCm': 'true'}]},
-                                                      'Circumcised': '$modelProfile/div/ul/li[contains(text(),"Cut")]/strong/text()',
-                                                      'Tags': {'Name': '$modelProfile/div/ul/li[5]/strong/text() '
-                                                                       '| '
-                                                                       '$modelProfile//a[@class="tagsRnd"]/text()'},
-                                                      'Images': '$modelProfile//div[@class="profile"]//img[contains(@class,"img-responsive")]/@src',
-                                                      'URLs': '$modelProfile//a[contains(@href,"twitter.com")]/@href',
-                                                      'Details': '$modelProfile//div[@class="main_title"]/p[not(@class)]/text()'}}},
- 'jsonScrapers': {},
- 'driver': {}}
+BASE = "https://daddycarl.com"
+STUDIO_MAP = {
+    "blackboyaddictionz": "Black Boy Addictionz",
+    "blacksondaddies": "Blacks on Daddies",
+    "boundjocks": "Bound Jocks",
+    "boyshalfwayhouse": "Boys Halfway House",
+    "coltstudiogroup": "Colt Studio Group",
+    "daddycarl": "Daddy Carl",
+    "daddyluiggi": "Daddy Luiggi",
+    "daddyraw": "Daddy Raw",
+    "hotoldermale": "Hot Older Male",
+    "monstercub": "Monster Cub",
+    "myfirstdaddy": "My First Daddy",
+    "mystepfucker": "My Step Fucker",
+    "older4me": "Older4Me",
+    "playdaddy": "Play Daddy",
+    "raunchybastards": "Raunchy Bastards",
+    "stockydudes": "Stocky Dudes",
+    "toplatindaddies": "Top Latin Daddies",
+}
+SITE_HOSTS = {f"{key}.com" for key in STUDIO_MAP} | {
+    f"www.{key}.com" for key in STUDIO_MAP}
 
 
-def _stash_result(value: Any) -> Any:
-    result = normalise_stash_result(value)
-    if isinstance(result, dict) and isinstance(result.get("tags"), list):
-        result["tags"] = normalise_tag_list(result["tags"])
+def _normalise(url: str) -> str:
+    text = str(url or "").strip()
+    if text and "://" not in text:
+        text = "https://" + text.lstrip("/")
+    return text
+
+
+def _host(url: str) -> str:
+    try:
+        return (urllib.parse.urlsplit(_normalise(url)).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def is_site_url(url: str) -> bool:
+    return _host(url) in SITE_HOSTS
+
+
+def is_scene_url(url: str) -> bool:
+    text = _normalise(url)
+    if not is_site_url(text):
+        return False
+    path = urllib.parse.urlsplit(text).path or ""
+    return bool(re.match(r"^/scene/\d+(?:-|/|$)", path))
+
+
+def is_performer_url(url: str) -> bool:
+    text = _normalise(url)
+    if not is_site_url(text):
+        return False
+    path = urllib.parse.urlsplit(text).path or ""
+    return bool(re.match(r"^/profile/\d+(?:-|/|$)", path))
+
+
+def _base_url(url: str) -> str:
+    text = _normalise(url)
+    if text:
+        parts = urllib.parse.urlsplit(text)
+        if parts.scheme and parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    return BASE
+
+
+def _domain_key(url: str) -> str:
+    host = _host(url)
+    if host.startswith("www."):
+        host = host[4:]
+    for key in STUDIO_MAP:
+        if host == f"{key}.com" or host.endswith(f".{key}.com"):
+            return key
+    return ""
+
+
+def _studio(url: str) -> Dict[str, Any]:
+    key = _domain_key(url)
+    if not key:
+        return {}
+    origin = f"https://{key}.com"
+    return {"name": STUDIO_MAP[key], "urls": [origin]}
+
+
+def _merge_urls(*values: str) -> List[str]:
+    result: List[str] = []
+    for value in values:
+        text = str(value or "").strip()
+        if text and text not in result:
+            result.append(text)
     return result
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
-    return run_site_cli(SPEC, __file__, normaliser=_stash_result,
-                        site=SITE, argv=argv)
+def _canonical_urls(tree: Any, url: str, base: str) -> List[str]:
+    canonical = first_attr(tree, [
+        '//link[@rel="canonical"]/@href',
+        '//meta[@property="og:url"]/@content',
+    ])
+    if canonical:
+        canonical = absolute_url(base, canonical)
+    source = _normalise(url) if url else ""
+    return _merge_urls(canonical, source)
+
+
+def _parse_date(value: str) -> str:
+    text = clean_text(value)
+    if not text:
+        return ""
+    iso = re.search(r"\b(\d{4}-\d{2}-\d{2})", text)
+    if iso:
+        return iso.group(1)
+    match = re.search(r"\b([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b", text)
+    if match:
+        for fmt in ("%b %d %Y", "%B %d %Y"):
+            try:
+                return dt.datetime.strptime(
+                    f"{match.group(1)} {match.group(2)} {match.group(3)}",
+                    fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+    return ""
+
+
+def _duration_seconds(value: str) -> int:
+    text = clean_text(value)
+    match = re.search(r"(\d+)\s*(?:hrs?|hours?)?\s*(?:(\d+)\s*)?min", text, re.I)
+    if not match:
+        return 0
+    hours = int(match.group(1)) if re.search(r"hrs?|hours?", text, re.I) else 0
+    minutes = int(match.group(2) if hours and match.group(2) else match.group(1))
+    return hours * 3600 + minutes * 60
+
+
+def _scene_date(tree: Any) -> str:
+    for node in tree.xpath(
+            '//h5[contains(normalize-space(.),"Details")] | '
+            '//span[contains(@class,"sceneDetails")]'):
+        text = clean_text(node.text_content())
+        text = re.sub(r"^Details\s*:\s*", "", text, flags=re.I)
+        date = _parse_date(text)
+        if date:
+            return date
+    for node in tree.xpath('//div[contains(@class,"sceneDetails")]'):
+        date = _parse_date(node.text_content())
+        if date:
+            return date
+    return ""
+
+
+def _new_scene_performers(tree: Any, details_nodes: List[Any],
+                          base_url: str) -> List[Dict[str, Any]]:
+    anchors = []
+    for node in details_nodes:
+        anchors.extend(node.xpath(
+            './/span[contains(@class,"perfImage")]/a'))
+    if not anchors:
+        anchors = tree.xpath('//span[contains(@class,"perfImage")]/a')
+    result: List[Dict[str, Any]] = []
+    seen = set()
+    for anchor in anchors:
+        name = clean_text(anchor.text_content())
+        if not name:
+            name = clean_text(anchor.get("title") or "")
+        if not name and anchor.xpath(".//img/@alt"):
+            name = re.sub(
+                r"^Photo of\s+", "", clean_text(anchor.xpath(".//img/@alt")[0]),
+                flags=re.I)
+        if not name or name.casefold() in seen:
+            continue
+        seen.add(name.casefold())
+        performer: Dict[str, Any] = {"name": name}
+        href = str(anchor.get("href") or "").strip()
+        if href:
+            performer["urls"] = [absolute_url(base_url, href)]
+        result.append(performer)
+    return result
+
+
+def _old_scene_performers(tree: Any, base_url: str) -> List[Dict[str, Any]]:
+    result: List[Dict[str, Any]] = []
+    seen = set()
+    anchors = tree.xpath(
+        '//div[contains(@class,"scenePerformers")]/a | '
+        '//div[contains(@class,"scenePerformers")]//a[@class="scenePerfLnk"]')
+    for anchor in anchors:
+        name = clean_text(anchor.text_content())
+        if not name or name.casefold() in seen:
+            continue
+        seen.add(name.casefold())
+        performer: Dict[str, Any] = {"name": name}
+        href = str(anchor.get("href") or "").strip()
+        if href:
+            performer["urls"] = [absolute_url(base_url, href)]
+        result.append(performer)
+    if result:
+        return result
+    for node in tree.xpath('//div[contains(@class,"scenePerf")]'):
+        spans = node.xpath('.//span[contains(@class,"perfName")]')
+        for span in spans:
+            name = clean_text(span.text_content())
+            if not name or name.casefold() in seen:
+                continue
+            seen.add(name.casefold())
+            performer = {"name": name}
+            href = (str(node.get("data-href") or "") or
+                    str(span.get("data-href") or "")).strip()
+            if href:
+                performer["urls"] = [absolute_url(base_url, href)]
+            result.append(performer)
+    return result
+
+
+def parse_scene(markup: str, url: str = "") -> Dict[str, Any]:
+    tree = parse_html(markup)
+    if tree is None:
+        return {}
+    source = _normalise(url)
+    base = _base_url(source)
+    new_details = tree.xpath('//div[contains(@class,"container_styled_1")]')
+    title = ""
+    if new_details:
+        title = first_text(tree, [
+            '//h2[contains(@class,"sectionMainTitle")]',
+        ])
+    if not title:
+        title = first_text(tree, [
+            '//div[contains(@class,"sceneTitle")]',
+        ])
+    if not title:
+        title = first_text(tree, ['//h1', '//h2'])
+    if not title:
+        return {}
+    result: Dict[str, Any] = {"title": title}
+    urls = _canonical_urls(tree, source, base)
+    if urls:
+        result["urls"] = urls
+    canonical = urls[0] if urls else source
+    base_for_links = _base_url(canonical or base)
+
+    studio = _studio(canonical) or _studio(source)
+    if studio:
+        result["studio"] = studio
+
+    code = ""
+    if new_details:
+        path = urllib.parse.urlsplit(canonical).path
+        match = re.match(r"^/scene/(\d+)-", path)
+        if match:
+            code = match.group(1)
+    if not code:
+        raw_code = first_attr(tree, [
+            '//div[contains(@class,"sceneImgBig")]/@id',
+        ])
+        digits = re.search(r"\d+", raw_code)
+        if digits:
+            code = digits.group(0)
+    if not code:
+        digits = re.search(r"/scene/(\d+)", urllib.parse.urlsplit(source).path)
+        if digits:
+            code = digits.group(1)
+    if code:
+        result["code"] = code
+
+    date = _scene_date(tree)
+    if date:
+        result["date"] = date
+
+    performers: List[Dict[str, Any]] = []
+    tags: List[str] = []
+    details = ""
+    image = ""
+    if new_details:
+        container = new_details[0]
+        performers = _new_scene_performers(tree, new_details, base_for_links)
+        tag_nodes = container.xpath(
+            './/h5[contains(normalize-space(.),"Categories")]//a')
+        tags = [clean_text(node.text_content()) for node in tag_nodes]
+        paragraphs = [clean_text(p.text_content())
+                      for p in container.xpath(".//p")]
+        details = "\n\n".join(p for p in paragraphs if p)
+        image = first_attr(tree, [
+            '//meta[@property="og:image"]/@content',
+            '//meta[@name="og:image"]/@content',
+        ]) or first_attr(container, ['.//img[contains(@class,"img-responsive")]/@src'])
+        for node in container.xpath(
+                './/h5[contains(normalize-space(.),"Details")]'):
+            duration = _duration_seconds(node.text_content())
+            if duration:
+                result["duration"] = duration
+                break
+    else:
+        performers = _old_scene_performers(tree, base_for_links)
+        tags = [clean_text(node.text_content())
+                for node in tree.xpath('//a[contains(@class,"sceneTagsLnk")]')]
+        details = first_text(tree, [
+            '//div[contains(@class,"sceneDescription")]',
+        ])
+        image = first_attr(tree, [
+            '//div[contains(@class,"sceneImgBig")]//img/@src',
+            '//video/@poster',
+            '//meta[@property="og:image"]/@content',
+        ])
+        if not image:
+            for style in tree.xpath(
+                    '//div[contains(@style,"background-image")]/@style'):
+                match = re.search(r'url\(["\']?([^"\')]+)', style)
+                if match:
+                    image = match.group(1)
+                    break
+    if performers:
+        result["performers"] = performers
+    if tags:
+        result["tags"] = normalise_tag_list([tag for tag in tags if tag])
+    if not details:
+        details = first_attr(tree, [
+            '//meta[@name="description"]/@content',
+            '//meta[@property="og:description"]/@content',
+        ])
+    if details:
+        result["details"] = details
+    if image:
+        result["image"] = absolute_url(base_for_links, image)
+    return result
+
+
+def parse_performer(markup: str, url: str = "") -> Dict[str, Any]:
+    tree = parse_html(markup)
+    if tree is None:
+        return {}
+    source = _normalise(url)
+    base = _base_url(source)
+    sidebars = tree.xpath('//div[contains(@class,"modelProfileSidebar")]')
+    sidebar = sidebars[0] if sidebars else None
+    name = first_text(tree, [
+        '//div[contains(@class,"modelProfileSidebar")]//div[contains(@class,"main_title")]/h3',
+        '//div[contains(@class,"main_title")]/h3',
+    ])
+    if not name:
+        name = first_attr(tree, ['//meta[@property="og:title"]/@content'])
+        name = re.sub(r"^Model\s*:\s*", "", name, flags=re.I)
+    if not name:
+        return {}
+    result: Dict[str, Any] = {"name": name}
+    urls = _canonical_urls(tree, source, base)
+    if sidebar is not None:
+        social = sidebar.xpath('.//a[contains(@href,"twitter.com")]/@href')
+        urls = _merge_urls(*(urls + [str(item) for item in social]))
+    if urls:
+        result["urls"] = urls
+    result["gender"] = "Male"
+
+    values: Dict[str, str] = {}
+    if sidebar is not None:
+        for item in sidebar.xpath('.//ul/li'):
+            label = clean_text(item.text_content())
+            strong = item.xpath(".//strong/text()")
+            value = clean_text(strong[-1] if strong else "")
+            lowered = label.casefold()
+            if lowered.startswith("height"):
+                values["height"] = value
+            elif lowered.startswith("weight"):
+                values["weight"] = value
+            elif "dick size" in lowered or "penis" in lowered:
+                values["penis"] = value
+            elif lowered.startswith("cut") or "circumcis" in lowered:
+                values["cut"] = value
+
+    height = values.get("height", "")
+    if height:
+        match = re.search(
+            r"(\d+)\s*(?:'|′|ft|feet)?\s*(\d+(?:\.\d+)?)?", height, re.I)
+        cm = None
+        if match and match.group(1):
+            if re.search(r"'|′|ft|feet", height, re.I):
+                feet = int(match.group(1))
+                inches = float(match.group(2) or 0)
+                cm = round((feet * 12 + inches) * 2.54)
+            elif "cm" in height.casefold():
+                cm = round(float(match.group(1)))
+            else:
+                try:
+                    cm = round(float(match.group(1)) * 2.54)
+                except ValueError:
+                    cm = None
+        if cm:
+            result["height"] = str(cm)
+
+    weight = values.get("weight", "")
+    if weight:
+        match = re.search(r"(\d+(?:\.\d+)?)", weight)
+        if match:
+            number = float(match.group(1))
+            if "kg" in weight.casefold():
+                result["weight"] = str(round(number))
+            else:
+                result["weight"] = str(round(number * 0.45359237))
+
+    penis = values.get("penis", "")
+    if penis:
+        match = re.search(r"(\d+(?:\.\d+)?)", penis)
+        if match:
+            number = float(match.group(1))
+            if "cm" in penis.casefold():
+                result["penis_length"] = str(round(number))
+            else:
+                result["penis_length"] = str(round(number * 2.54))
+
+    cut = values.get("cut", "")
+    if cut:
+        if "uncut" in cut.casefold():
+            result["circumcised"] = "Uncut"
+        elif "cut" in cut.casefold():
+            result["circumcised"] = "Cut"
+
+    tags: List[str] = []
+    if sidebar is not None:
+        for anchor in sidebar.xpath(
+                './/a[contains(@href,"/models/tag/") or '
+                'contains(@class,"tagsRnd")]'):
+            value = clean_text(anchor.text_content())
+            if value:
+                tags.append(value)
+    if tags:
+        result["tags"] = normalise_tag_list(tags)
+
+    images: List[str] = []
+    if sidebar is not None:
+        for src in sidebar.xpath(
+                './/div[contains(@class,"profile")]//img[contains(@class,"img-responsive")]/@src'):
+            url_value = absolute_url(base, str(src).strip())
+            if url_value and url_value not in images:
+                images.append(url_value)
+    if images:
+        result["images"] = images
+
+    details = ""
+    if sidebar is not None:
+        details = first_text(sidebar, [
+            './/div[contains(@class,"main_title")]/p[not(@class)]',
+        ])
+    if details:
+        result["details"] = details
+    return result
+
+
+def fetch_scene(url: str) -> Dict[str, Any]:
+    text = _normalise(url)
+    if not is_scene_url(text):
+        return {}
+    try:
+        markup = get_text(text, site="adultsiterunner")
+    except WebError:
+        return {}
+    return parse_scene(markup, text)
+
+
+def fetch_performer(url: str) -> Dict[str, Any]:
+    text = _normalise(url)
+    if not is_performer_url(text):
+        return {}
+    try:
+        markup = get_text(text, site="adultsiterunner")
+    except WebError:
+        return {}
+    return parse_performer(markup, text)
+
+
+def _urls(payload: Dict[str, Any]) -> List[str]:
+    values: List[str] = []
+    for key in ("url", "urls"):
+        value = payload.get(key)
+        if isinstance(value, str) and value.strip():
+            values.append(value.strip())
+        elif isinstance(value, list):
+            values.extend(str(item).strip() for item in value if str(item).strip())
+    return values
+
+
+def scene_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    for url in _urls(payload):
+        if is_scene_url(url):
+            scene = fetch_scene(url)
+            if scene:
+                return scene
+    return {}
+
+
+def performer_fragment(payload: Dict[str, Any]) -> Dict[str, Any]:
+    for url in _urls(payload):
+        if is_performer_url(url):
+            performer = fetch_performer(url)
+            if performer:
+                return performer
+    return {}
+
+
+def _stash_result(value: Any) -> Any:
+    return _normalise_stash_result(value)
+
+
+def main(argv=None) -> int:
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    index_result = run_index_cli(arguments, __file__)
+    if index_result is not None:
+        return index_result
+    handlers = {
+        "sceneByURL": lambda p: fetch_scene(str(p.get("url") or "")),
+        "sceneByFragment": scene_fragment,
+        "sceneByQueryFragment": scene_fragment,
+        "performerByURL": lambda p: fetch_performer(str(p.get("url") or "")),
+        "performerByFragment": performer_fragment,
+    }
+    return run_stash_cli(handlers, script_file=__file__,
+                         normaliser=_stash_result, argv=arguments)
 
 
 if __name__ == "__main__":

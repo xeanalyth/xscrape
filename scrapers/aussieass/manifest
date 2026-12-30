@@ -12,9 +12,9 @@ metadata:
   - AussieAss
   - Aussie Ass
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: e1e9027b3987180a13b2d45b3a46ec22094314eaeb3ed146459ec8c254ea9be9
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 3b231fc7d28b7cbd325c9878de94c36cf546081cae672c771ed54822c5b7cb14
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

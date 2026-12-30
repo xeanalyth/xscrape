@@ -115,10 +115,10 @@ def test_page_data_groups_actions_and_writes_data_file(tmp_path):
     assert "Tube</strong> — a multi-studio tube site" in page
     assert "Market</strong> — a storefront or clip marketplace" in page
     assert "<th>Wrapper</th>" not in page
-    assert "python.textContent = '🧩'" in page
+    assert "🧩" not in page
     assert "boolCell(python, item.requires.python, '🐍', '—')" in page
-    assert by_id["whoreshub"]["wrapper"] is True
-    assert by_id["pornhub"]["wrapper"] is False
+    assert "wrapper" not in by_id["whoreshub"]
+    assert "wrapper" not in by_id["pornhub"]
 
     build_feature_matrix.write_site(tmp_path, entries)
     assert json.loads((tmp_path / "scrapers.json").read_text()) == entries
@@ -142,9 +142,9 @@ def test_markdown_uses_the_flat_supported_features_layout():
             "Performer URL | Performer name | Performer fragment | Images URL | "
             "Images fragment | Gallery URL | Gallery fragment | Groups URL | "
             "Partial title | YT-DLP | Notes |" in markdown)
-    assert "🧩" in markdown
+    assert "🧩" not in markdown
     assert "🐍" in markdown
-    assert "| WhoresHub | tube | 3 | 🧩 | ✓ |" in markdown
+    assert "| WhoresHub | tube | 3 | 🐍 | ✓ |" in markdown
     assert "| Pornhub | tube | 3 | 🐍 | ✓ |" in markdown
     assert "| Adult Empire | market | 3 | 🐍 | ✓ |" in markdown
     assert "`marketplace`" not in markdown

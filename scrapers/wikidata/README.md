@@ -7,13 +7,13 @@ Stash metadata scraper for **wikidata.org** (metadata-only; no yt-dlp extractor)
 | Path | Purpose |
 | --- | --- |
 | `wikidata.yml` | Stash script scraper definition. |
-| `wikidata_scraper.py` | Embedded selectors and `--stash` CLI. |
+| `wikidata_scraper.py` | Site-specific parsers and `--stash` CLI. |
 | `manifest` | Stash package manifest. |
-| `tests/` | Offline package tests. |
+| `tests/` | Offline package tests and small HTML/JSON fixtures. |
 
 ## Community check
 
-Adopted from the community scraper `WikiData` as a script scraper rewrite. The original XPath/JSON mappings are compiled into the Python entry point and executed by the shared xscrape runtime; no community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
+Adopted from the community scraper `WikiData` as a script scraper rewrite. Implemented as a standalone Python script scraper with explicit site-specific parsing and the `--stash` protocol; no community YAML, generic selector interpreter or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
 
 ## Stash actions
 

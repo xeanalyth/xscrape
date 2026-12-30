@@ -1,70 +1,111 @@
-import hashlib
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+SPEC = importlib.util.spec_from_file_location(
+    "teendreams_scraper", ROOT / "teendreams_scraper.py")
+module = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://teendreams.com/t4/trailers/"
+    "Olga-Simakova-takes-on-two-guys.html")
+GALLERY_URL = (
+    "https://teendreams.com/t4/scenes/"
+    "Olga-Simakova-gallery.html")
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "teendreams_scraper", ROOT / "teendreams_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def test_parse_scene_fixture():
+    scene = module.parse_scene(
+        (FIXTURES / "scene.html").read_text(encoding="utf-8"), SCENE_URL)
+    assert scene["title"] == "Olga Simakova Takes on Two Guys"
+    assert scene["urls"] == [SCENE_URL]
+    assert scene["details"] == (
+        "Olga Simakova takes on two lucky guys in this scene.")
+    assert scene["date"] == "2024-01-12"
+    assert scene["image"] == (
+        "https://teendreams.com/t4/trailers/"
+        "Olga-Simakova-takes-on-two-guys-full.jpg")
+    assert scene["studio"] == {"name": "Teen Dreams"}
+    assert [p["name"] for p in scene["performers"]] == [
+        "Olga Simakova", "Guest Star"]
+    assert scene["tags"] == [
+        {"name": "Blonde"}, {"name": "Threesome"}]
 
 
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+def test_parse_gallery_fixture():
+    gallery = module.parse_gallery(
+        (FIXTURES / "gallery.html").read_text(encoding="utf-8"), GALLERY_URL)
+    assert gallery["title"] == "Olga Simakova Photo Gallery"
+    assert gallery["urls"] == [GALLERY_URL]
+    assert gallery["date"] == "2024-01-15"
+    assert gallery["details"] == "A photo gallery featuring Olga Simakova."
+    assert gallery["studio"] == {"name": "Teen Dreams"}
+    assert [p["name"] for p in gallery["performers"]] == ["Olga Simakova"]
+    assert gallery["tags"] == [{"name": "Blonde"}, {"name": "Solo"}]
+    assert "image" not in gallery
 
 
-def test_manifest_metadata_fields():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: network" in manifest
-    assert "  preferred_phase: 2" in manifest
-    assert "  trigger_words:" in manifest
-    assert "supersedes:" in manifest
-    assert "- " in manifest
+def test_scene_tags_fall_back_to_content_details():
+    markup = """
+    <html><head>
+    <link rel="canonical"
+      href="https://teendreams.com/t4/trailers/Olga-takes-on-two-guys.html" />
+    <meta property="og:title" content="Olga takes on two guys" />
+    </head><body>
+    <ul class="content-details">
+      <li>Location <b>European</b></li>
+      <li>Hair Color <b>Blonde</b></li>
+      <li>Tits Size <b>Medium</b></li>
+    </ul>
+    </body></html>
+    """
+    scene = module.parse_scene(
+        markup,
+        "https://teendreams.com/t4/trailers/Olga-takes-on-two-guys.html")
+    assert {tag["name"] for tag in scene["tags"]} == {
+        "European", "Blonde", "Medium Tits"}
 
 
-def test_yaml_declares_expected_script_actions():
-    text = (ROOT / "teendreams.yml").read_text(encoding="utf-8")
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'galleryByURL', 'galleryByFragment',):
-        assert f"{action}:" in text
-    assert "--stash" in text
-    assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
+def test_verify_page_is_ignored():
+    markup = """
+    <html><head><base href="https://teendreams.com/verify/" />
+    <link rel="canonical" href="https://teendreams.com/verify/" />
+    <meta property="og:title" content="Elevated X, Inc. CMS Demo" /></head>
+    <body></body></html>
+    """
+    assert module.parse_scene(markup, SCENE_URL) == {}
+    assert module.parse_gallery(markup, GALLERY_URL) == {}
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'Teen Dreams'
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'galleryByURL', 'galleryByFragment',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
+def test_routing_and_fragments(monkeypatch):
+    assert module.is_scene_url(SCENE_URL)
+    assert module.is_scene_url(
+        "https://teen-depot.com/t4/trailers/foo.html")
+    assert module.is_gallery_url(GALLERY_URL)
+    assert not module.is_scene_url("https://teendreams.com/t4/trailers/")
+    assert not module.is_scene_url("https://teendreams.com/verify/")
+    assert not module.is_gallery_url("https://example.com/t4/scenes/x")
+    assert module.scene_fragment({"url": "https://example.com/x"}) == {}
+    assert module.gallery_fragment({"url": "https://example.com/x"}) == {}
+    monkeypatch.setattr(module, "fetch_scene", lambda url: {"title": "S"})
+    monkeypatch.setattr(module, "fetch_gallery", lambda url: {"title": "G"})
+    assert module.scene_fragment({"url": SCENE_URL}) == {"title": "S"}
+    assert module.gallery_fragment({"url": GALLERY_URL}) == {"title": "G"}
 
 
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="teendreams") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="teendreams") == {}
-
-
-def test_package_ships_no_ytdlp_extractor():
-    assert not (ROOT / "yt_dlp_plugins").exists()
+def test_cli_gallery_by_url(monkeypatch, capsys):
+    markup = (FIXTURES / "gallery.html").read_text(encoding="utf-8")
+    monkeypatch.setattr(module, "get_text", lambda url, **kw: markup)
+    monkeypatch.setattr(
+        sys, "stdin", io.StringIO(json.dumps({"url": GALLERY_URL})))
+    assert module.main(["--stash", "galleryByURL"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["title"] == "Olga Simakova Photo Gallery"
+    assert result["urls"] == [GALLERY_URL]

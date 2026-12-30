@@ -1,0 +1,38 @@
+{
+  "status": true,
+  "response": {
+    "collection": [
+      {
+        "id": 9961292,
+        "title": "Peggy Sue Winters - Bikini Blowjob",
+        "description": "Is there anything better then watching a big racked Aussie porn star like Peggy Sue Winters in a very revealing bikini showing off her amazing blowjob and deep throat talents?",
+        "length": 921,
+        "rating": 0,
+        "format": 2,
+        "type": 1,
+        "contentType": 3,
+        "sites": {
+          "collection": {
+            "9961292": {
+              "publishDate": "2026-11-22 00:00:00",
+              "id": 9961292
+            }
+          },
+          "class": "Adultcentro\\Amc\\Object\\Content_Site"
+        },
+        "tags": {
+          "collection": {
+            "24315936": {"alias": "model - peggy sue winters"},
+            "24315940": {"alias": "big boobs"},
+            "24315944": {"alias": "deep throat"},
+            "24315948": {"alias": "titty fuck"},
+            "24315952": {"alias": "cum in mouth"},
+            "24315956": {"alias": "swallow"}
+          },
+          "class": "Adultcentro\\Cloud\\Object\\Content_Tag"
+        }
+      }
+    ],
+    "class": "Adultcentro\\Amc\\Object\\Content"
+  }
+}

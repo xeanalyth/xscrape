@@ -7,13 +7,13 @@ Stash metadata scraper for **pornopedia.com** (metadata-only; no yt-dlp extracto
 | Path | Purpose |
 | --- | --- |
 | `pornopedia.yml` | Stash script scraper definition. |
-| `pornopedia_scraper.py` | Embedded selectors and `--stash` CLI. |
+| `pornopedia_scraper.py` | Standalone Python parser and `--stash` CLI. |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline package tests. |
 
 ## Community check
 
-Adopted from the community scraper `Pornopedia` as a script scraper rewrite. The original XPath/JSON mappings are compiled into the Python entry point and executed by the shared xscrape runtime; no community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
+Adopted from the community scraper `Pornopedia` as a script scraper rewrite. Implemented as a standalone Python script scraper with explicit site-specific parsing and the `--stash` protocol; no community YAML, generic selector interpreter or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
 
 ## Stash actions
 

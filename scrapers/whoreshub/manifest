@@ -12,9 +12,9 @@ metadata:
   - WhoresHub
   - Whores Hub
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 1cc2f367351d290a8c41b6a388c5bcd3cf491f471a1055f8eca59f657f3b7cea
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 729cddd43b295deb0be9a1ae633aa835af6a8735991528188d4dbb3448c7f561
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

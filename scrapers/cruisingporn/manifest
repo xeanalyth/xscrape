@@ -5,6 +5,8 @@ metadata:
   index_url: https://cruisingporn.com/
   performer_urls:
   - cruisingporn.com/tour/models/
+  - cruisingporn.com/verify/models/
+  - cruisingporn.com/models/
   scrapes:
   - CruisingPorn
   category: aggregator
@@ -12,9 +14,9 @@ metadata:
   - CruisingPorn
   - Cruising Porn
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: cd6a1de22bc02b7833781a6f391fecdf41e212d93565c1995ff17eb97d9664a5
+version: "20261230.091604"
+date: "2026-12-30 09:16:04"
+content_hash: a1985a5b8453473696a91f04331104a47ce0615fc8692f0a90f262211018a80d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

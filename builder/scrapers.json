@@ -42,7 +42,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -92,7 +91,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -141,7 +139,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -192,7 +189,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -245,7 +241,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -294,7 +289,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -346,10 +340,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for AbuseMe (adopted from the community AbuseMe scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -400,7 +393,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -780,7 +772,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -863,10 +854,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:16:04.000Z",
     "notes": "Metadata-only Stash scraper for AdultEmpireCash (adopted from the community AdultEmpireCash scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -915,10 +905,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for AdultFilmDatabase (adopted from the community AdultFilmDatabase scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -965,7 +954,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T10:30:45.000Z",
@@ -1021,10 +1009,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for AdultPrime (adopted from the community AdultPrime scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1102,10 +1089,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for AdultSiteRunner (adopted from the community AdultSiteRunner scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1152,7 +1138,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1201,7 +1186,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1255,7 +1239,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -1305,7 +1288,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1356,7 +1338,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1404,7 +1385,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -1455,10 +1435,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Aussie Fellatio Queens (adopted from the community AussieFelatioQueens scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1507,10 +1486,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for AussieAss (adopted from the community AussieAss scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1557,7 +1535,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1608,7 +1585,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1666,10 +1642,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Baberotica (adopted from the community Baberotica scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1717,7 +1692,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1776,7 +1750,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -1844,7 +1817,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -1897,10 +1869,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for BBW Highway (adopted from the community BBWHighway scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1948,7 +1919,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -1999,7 +1969,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2048,7 +2017,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2099,7 +2067,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2151,7 +2118,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2220,7 +2186,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -2272,10 +2237,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for BondageCafe (adopted from the community BondageCafe scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2324,10 +2288,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for BornToBeBound (adopted from the community BornToBeBound scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2376,10 +2339,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Bound Heat (adopted from the community BoundHeat scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2428,10 +2390,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for BoyCrush Network (adopted from the community BoyCrush scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2548,7 +2509,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2603,10 +2563,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for BoyFun (adopted from the community BoyFun scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2668,7 +2627,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -2717,7 +2675,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2766,7 +2723,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2823,7 +2779,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -2887,7 +2842,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -2938,7 +2892,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -2951,6 +2904,8 @@
     "filename": "cruisingporn/cruisingporn.yml",
     "sites": [
       "cruisingporn.com/tour/models/",
+      "cruisingporn.com/verify/models/",
+      "cruisingporn.com/models/",
       "cruisingporn.com/"
     ],
     "scrapes": [
@@ -2990,10 +2945,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:16:04.000Z",
     "notes": "Metadata-only Stash scraper for CruisingPorn (adopted from the community CruisingPorn scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3042,10 +2996,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for CuckoldWish (adopted from the community CuckoldWish scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3094,7 +3047,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -3155,7 +3107,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -3312,7 +3263,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T09:36:20.000Z",
@@ -3363,7 +3313,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -3413,7 +3362,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -3464,7 +3412,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -3515,7 +3462,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -3566,10 +3512,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for ENFHub (adopted from the community ENFHub scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3617,7 +3562,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -3670,10 +3614,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for EroProfile (adopted from the community EroProfile scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3721,7 +3664,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -3771,7 +3713,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -3827,10 +3768,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for ExploitedX (adopted from the community ExploitedX scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4181,7 +4121,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T10:30:45.000Z",
@@ -4237,7 +4176,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4295,7 +4233,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -4374,7 +4311,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -4423,7 +4359,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4477,7 +4412,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4528,10 +4462,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Femjoy (adopted from the community Femjoy scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4579,10 +4512,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Fetishnetwork (adopted from the community FetishNetwork scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4630,7 +4562,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4682,7 +4613,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -4732,7 +4662,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4781,7 +4710,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4842,7 +4770,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -4895,7 +4822,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -4945,7 +4871,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5000,10 +4925,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:16:04.000Z",
     "notes": "Metadata-only Stash scraper for GayAdultEmpire (adopted from the community GayAdultEmpire scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5132,10 +5056,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5182,7 +5105,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5231,7 +5153,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5258,7 +5179,7 @@
     "searchTypes": {
       "scene": {
         "url": true,
-        "name": false,
+        "name": true,
         "fragment": true,
         "queryFragment": true
       },
@@ -5283,10 +5204,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for HDPorn (adopted from the community HDPorn scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5333,7 +5253,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5387,7 +5306,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5438,7 +5356,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5492,7 +5409,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -5542,7 +5458,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -5592,7 +5507,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T10:30:45.000Z",
@@ -5642,7 +5556,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5692,7 +5605,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -5741,7 +5653,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5793,7 +5704,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5841,7 +5751,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5892,7 +5801,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5943,7 +5851,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -5997,7 +5904,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6055,7 +5961,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6107,7 +6012,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6157,7 +6061,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6211,7 +6114,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6261,7 +6163,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6318,7 +6219,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -6368,7 +6268,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6419,10 +6318,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for kinkyfamily (adopted from the community kinkyfamily scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6477,7 +6375,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -6534,10 +6431,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for LetThemWatch (adopted from the community LetThemWatch scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6596,7 +6492,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -6646,7 +6541,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6695,7 +6589,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6745,7 +6638,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6796,7 +6688,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -6847,10 +6738,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Max-Hardcore (adopted from the community MaxHardcore scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6900,7 +6790,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6950,7 +6839,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -6994,7 +6882,7 @@
       },
       "performer": {
         "url": true,
-        "name": false,
+        "name": true,
         "fragment": true
       }
     },
@@ -7002,10 +6890,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for ModelMayhem (adopted from the community ModelMayhem scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -7075,7 +6962,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -7125,7 +7011,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -7178,10 +7063,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for MyNakedDolls (adopted from the community MyNakedDolls scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -7230,7 +7114,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -7281,7 +7164,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7343,7 +7225,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -7397,7 +7278,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7447,7 +7327,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7695,7 +7574,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -7744,7 +7622,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7796,7 +7673,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7846,7 +7722,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T09:36:20.000Z",
@@ -7897,7 +7772,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7950,7 +7824,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -7999,7 +7872,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8061,7 +7933,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:16:00.000Z",
@@ -8112,7 +7983,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8164,10 +8034,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for PornBaseData (adopted from the community PornBaseData scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -8215,7 +8084,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8268,7 +8136,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -8319,7 +8186,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8369,7 +8235,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8420,7 +8285,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8471,7 +8335,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8528,7 +8391,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -8578,7 +8440,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8630,7 +8491,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8680,7 +8540,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8730,7 +8589,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8782,7 +8640,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -8831,7 +8688,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8882,10 +8738,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Pornopedia (adopted from the community Pornopedia scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -8933,7 +8788,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -8983,7 +8837,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9033,7 +8886,6 @@
       "python": false,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9084,7 +8936,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9135,7 +8986,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9186,7 +9036,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9237,7 +9086,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9288,7 +9136,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9337,7 +9184,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9387,7 +9233,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9437,7 +9282,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9488,7 +9332,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -9664,7 +9507,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -9725,7 +9567,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -9774,7 +9615,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10240,7 +10080,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -10297,7 +10136,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -10348,7 +10186,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -10399,7 +10236,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10449,7 +10285,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10512,7 +10347,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -10561,7 +10395,6 @@
       "python": false,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10610,7 +10443,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10661,7 +10493,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10713,10 +10544,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Slim4k (adopted from the community Slim4k scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -10767,7 +10597,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10817,7 +10646,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10867,7 +10695,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10916,7 +10743,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "none",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -10966,7 +10792,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11015,7 +10840,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -11067,10 +10891,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for sweetfemdom (adopted from the community SweetFemdom scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11122,10 +10945,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Teen Dreams (adopted from the community TeenDreams scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11173,7 +10995,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11224,7 +11045,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11275,7 +11095,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11325,7 +11144,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11382,7 +11200,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11434,10 +11251,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for TheMovieDB (adopted from the community TMDB scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11486,10 +11302,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for ThisVid (adopted from the community ThisVid scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11537,7 +11352,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11590,7 +11404,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -11646,7 +11459,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11698,7 +11510,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11749,7 +11560,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11798,7 +11608,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11847,7 +11656,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11906,7 +11714,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -11958,7 +11765,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12007,7 +11813,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12062,7 +11867,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12112,7 +11916,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12162,7 +11965,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12239,7 +12041,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:16:00.000Z",
@@ -12291,10 +12092,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for vTubie (adopted from the community vTubie scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12342,7 +12142,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12392,7 +12191,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12443,7 +12241,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12494,10 +12291,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for WhoresHub (adopted from the community WhoresHub scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12546,7 +12342,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -12597,10 +12392,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for Wikidata (adopted from the community WikiData scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12646,7 +12440,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12699,10 +12492,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for X-Art (adopted from the community X-artcom scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12750,7 +12542,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12801,7 +12592,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12849,7 +12639,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12899,7 +12688,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -12954,7 +12742,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -13004,7 +12791,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13059,7 +12845,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13109,7 +12894,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13158,7 +12942,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13215,7 +12998,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -13266,10 +13048,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for XXXBios (adopted from the community XXXBios scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -13315,7 +13096,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13368,7 +13148,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13419,7 +13198,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13475,7 +13253,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "yes",
     "lastUpdate": "2026-12-29T08:48:02.000Z",
@@ -13526,7 +13303,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": false,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13579,10 +13355,9 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": true,
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T11:57:55.000Z",
+    "lastUpdate": "2026-12-30T09:05:24.000Z",
     "notes": "Metadata-only Stash scraper for YourVids (adopted from the community YourVids scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -13629,7 +13404,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13680,7 +13454,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
@@ -13729,7 +13502,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-08T02:40:38.000Z",
@@ -13789,7 +13561,6 @@
       "python": true,
       "cdp": false
     },
-    "wrapper": false,
     "ytdlp": true,
     "partialTitle": "unknown",
     "lastUpdate": "2026-12-29T08:48:02.000Z",

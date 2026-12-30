@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - Pornopedia
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 4457064e8d4d5dcba20001d753fdaddaffbf0d22ea180a26d731483e0fb3321c
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: f77ab0a32c5c07d275777f0782659b42b35fa01d2f21ec9c58cf2f595114936f
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

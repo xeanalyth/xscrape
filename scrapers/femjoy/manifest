@@ -13,9 +13,9 @@ metadata:
   trigger_words:
   - Femjoy
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: e2c3c7cc7cf14237fba3b43e7357624d9c80bce532570535fb4c5b1b2801ac54
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 5ee6a3b998c73c635f401e5a502e8ddc678c0b17ea796358b69ab1059a582e18
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

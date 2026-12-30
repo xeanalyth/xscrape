@@ -278,19 +278,6 @@ def uses_script(directory: Path) -> bool:
     return False
 
 
-def uses_community_wrapper(directory: Path) -> bool:
-    """True for packages wrapping the shared community XPath/JSON runtime."""
-    for path in sorted(directory.glob("*_scraper.py")):
-        try:
-            text = path.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        if ("xscrape_common.community_scrape" in text
-                or "run_site_cli" in text):
-            return True
-    return False
-
-
 def has_ytdlp(directory: Path) -> bool:
     root = directory / "yt_dlp_plugins"
     if not root.is_dir():
@@ -424,7 +411,6 @@ def package_rows(directory: Path, disabled: bool = False) -> Tuple[str, Dict[str
         "ytdlp": ytdlp,
         "stash": any(actions.values()),
         "python": uses_script(directory),
-        "wrapper": uses_community_wrapper(directory),
         "cdp": False,
         "actions": actions,
         "notes": notes,
@@ -471,12 +457,8 @@ def category_label(value: Any) -> str:
 
 
 def python_tick(data: Dict[str, Any]) -> str:
-    """Pure Python script icon or wrapper-runtime icon."""
-    if data.get("wrapper"):
-        return "🧩"
-    if data.get("python"):
-        return "🐍"
-    return "—"
+    """Return the pure Python script icon when the package has a script."""
+    return "🐍" if data.get("python") else "—"
 
 
 def partial_title_tick(data: Dict[str, Any]) -> str:
@@ -552,7 +534,7 @@ def render_markdown(rows: List[Tuple[str, Dict[str, Any]]],
         "- **Phase** — preferred Scrape Orchestrator phase from `metadata.preferred_phase`: `2` for studio and network scrapers, `3` for market and tube scrapers.",
         "- **YT-DLP** — a local extractor plugin exists in `yt_dlp_plugins/extractor/`.",
         "- **Stash** — at least one Stash YAML scraper action exists.",
-        "- **Python** — `🐍` pure Python script scraper; `🧩` wrapper around the shared community XPath/JSON parser runtime for now so it can run through Scrape Orchestrator's external script-scraper queue; `—` no script scraper.",
+        "- **Python** — `🐍` pure Python script scraper; `—` no script scraper.",
         "- **Partial title** — `✓` head/middle/tail/short-head fragments of a"
         " known scene title resolved to that scene in the 2026-12-29 audit;"
         " `✗` at least one tested fragment returned another scene or no result;"
@@ -604,7 +586,6 @@ def page_entry(name: str, data: Dict[str, Any]) -> Dict[str, Any]:
             "python": bool(data["python"]),
             "cdp": bool(data["cdp"]),
         },
-        "wrapper": bool(data["wrapper"]),
         "ytdlp": bool(data["ytdlp"]),
         "partialTitle": partial,
         "lastUpdate": data["lastUpdate"],

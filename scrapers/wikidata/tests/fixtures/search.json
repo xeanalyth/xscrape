@@ -1,0 +1,18 @@
+{
+  "head" : {
+    "vars" : [ "pornographic_actor", "pornographic_actorLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pornographic_actor" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2709"
+      },
+      "pornographic_actorLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sasha Grey"
+      }
+    } ]
+  }
+}

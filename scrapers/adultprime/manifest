@@ -16,9 +16,9 @@ metadata:
   - AdultPrime
   - Adult Prime
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 3be5c0c394e74d55a7564c4fbc7148327d84e15b569751dbae756b047a90192a
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: e7b41d01b3c7382d978fa3054d52fd87f6bfdbe2c80700c50e05907d7bf6e178
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

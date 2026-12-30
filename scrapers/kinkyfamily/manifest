@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - kinkyfamily
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 4031d4d94788ef67ddc35f2690458843b0ac2093ca812ea724a370c5c1e83694
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: db87aa792569ef87d094e221f777f4e143049157c2e35ad771e2c9d2c00e54d7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

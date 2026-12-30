@@ -98,9 +98,7 @@ footer{flex:0 0 auto;margin:1rem 0 0;color:var(--muted);font-size:.85rem}
   capability cell for its search types (🔗 URL, 🔍 name, 🧠 fragment, 🔎 query
   fragment). Partial title reflects the 2026-12-13 head/middle/tail audit;
   ? means not assessed.</p>
-  <p><strong>Python</strong>: 🐍 pure Python script scraper; 🧩 wraps the
-  shared community XPath/JSON parser runtime for now so Scrape Orchestrator's
-  external queue can run it.</p>
+  <p><strong>Python</strong>: 🐍 pure Python script scraper.</p>
 </footer>
 </main>
 <button id="top-btn" title="Back to top">↑</button>
@@ -199,12 +197,7 @@ function buildRow(item) {
 
   const python = tr.insertCell();
   python.className = 'num';
-  if (item.wrapper) {
-    python.textContent = '🧩';
-    python.title = "Wraps the shared community XPath/JSON parser runtime for Scrape Orchestrator's external queue";
-  } else {
-    boolCell(python, item.requires.python, '🐍', '—');
-  }
+  boolCell(python, item.requires.python, '🐍', '—');
 
   for (const key of Object.keys(GROUP_LABELS)) {
     const td = tr.insertCell();
@@ -243,7 +236,7 @@ function buildRow(item) {
 
   tr.dataset.search = [
     item.name, item.id, item.filename, item.notes, categoryLabel,
-    item.category || '', item.wrapper ? 'wrapper community parser' : '', ...
+    item.category || '', ...
     (item.triggerWords || []), ...(item.sites || []), ...(item.scrapes || []),
   ].join(' ').toLowerCase();
   return tr;

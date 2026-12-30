@@ -1,70 +1,105 @@
-import hashlib
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+SPEC = importlib.util.spec_from_file_location(
+    "pornopedia_scraper", ROOT / "pornopedia_scraper.py")
+module = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+PERFORMER_URL = "https://en.pornopedia.com/wiki/Mia_Khalifa"
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "pornopedia_scraper", ROOT / "pornopedia_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def test_parse_api_payload_fixture():
+    payload = json.loads(
+        (FIXTURES / "performer.json").read_text(encoding="utf-8"))
+    performer = module.parse_api_payload(payload, PERFORMER_URL)
+    assert performer["name"] == "Mia Khalifa"
+    assert performer["urls"] == [PERFORMER_URL]
+    assert performer["birthdate"] == "1993-02-10"
+    assert performer["country"] == "Lebanon"
+    assert performer["measurements"] == "86-66-102"
+    assert performer["height"] == "157"
+    assert performer["weight"] == "55"
+    assert performer["hair_color"] == "Black"
+    assert performer["ethnicity"] == "Lebanese"
+    assert performer["gender"] == "Female"
+    expected_image = (
+        "https://pool.pornopedia.com/w/images/d/d6/"
+        "Mia_Khalifa_%28film%29.jpg")
+    assert performer["image"] == expected_image
+    assert performer["images"] == [expected_image]
 
 
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+def test_parse_full_page_and_gender_inference():
+    markup = """
+    <html><head><link rel="canonical"
+      href="https://en.pornopedia.com/wiki/Rocco_Siffredi"></head>
+    <body><h1 id="firstHeading">Rocco Siffredi</h1>
+    <table class="infobox biography vcard"><tr><th>Date of birth:</th>
+    <td>May 4, 1964 (age: 62)</td></tr>
+    <tr><th>Nationality:</th><td>Italy</td></tr></table></body></html>
+    """
+    performer = module.parse_performer(
+        markup, "https://en.pornopedia.com/wiki/Rocco_Siffredi",
+        categories=["Men", "Porn_actors"])
+    assert performer["name"] == "Rocco Siffredi"
+    assert performer["birthdate"] == "1964-05-04"
+    assert performer["country"] == "Italy"
+    assert performer["gender"] == "Male"
+    assert module._infer_gender(["Women", "Porn_actresses"], {}) == "Female"
+    explicit = """
+    <h1 id="firstHeading">Test Performer</h1>
+    <table class="infobox"><tr><th>Gender:</th><td>Transgender Female</td>
+    </tr></table>
+    """
+    parsed = module.parse_performer(explicit)
+    assert parsed["gender"] == "Transgender Female"
 
 
-def test_manifest_metadata_fields():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: aggregator" in manifest
-    assert "  preferred_phase: 3" in manifest
-    assert "  trigger_words:" in manifest
-    assert "supersedes:" in manifest
-    assert "- " in manifest
+def test_url_routing_and_api_url():
+    assert module.is_performer_url(PERFORMER_URL)
+    assert module.is_performer_url(
+        "https://www.pornopedia.com/wiki/Mia_Khalifa")
+    assert module.canonical_url(
+        "https://www.pornopedia.com/wiki/Mia_Khalifa") == PERFORMER_URL
+    assert not module.is_performer_url("https://en.pornopedia.com/")
+    assert not module.is_performer_url(
+        "https://en.pornopedia.com/wiki/Special:Search")
+    assert not module.is_performer_url("https://example.com/wiki/Mia_Khalifa")
+    url = module.api_url(PERFORMER_URL)
+    assert "action=parse" in url
+    assert "page=Mia+Khalifa" in url
+    assert "prop=text%7Ccategories" in url
 
 
-def test_yaml_declares_expected_script_actions():
-    text = (ROOT / "pornopedia.yml").read_text(encoding="utf-8")
-    for action in ('performerByURL', 'performerByFragment',):
-        assert f"{action}:" in text
-    assert "--stash" in text
-    assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
+def test_fetch_performer_and_fragments(monkeypatch):
+    payload = json.loads(
+        (FIXTURES / "performer.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(module, "get_json", lambda url, **kw: payload)
+    performer = module.fetch_performer(PERFORMER_URL)
+    assert performer["name"] == "Mia Khalifa"
+    assert module.performer_fragment(
+        {"url": "https://en.pornopedia.com/blog/post"}) == {}
+    monkeypatch.setattr(
+        module, "fetch_performer", lambda url: {"name": "Mia Khalifa"})
+    assert module.performer_fragment({"url": PERFORMER_URL}) == {
+        "name": "Mia Khalifa"}
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'Pornopedia'
-    for action in ('performerByURL', 'performerByFragment',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
-
-
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="pornopedia") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="pornopedia") == {}
-
-
-def test_package_ships_no_ytdlp_extractor():
-    assert not (ROOT / "yt_dlp_plugins").exists()
+def test_cli_performer_by_url(monkeypatch, capsys):
+    payload = json.loads(
+        (FIXTURES / "performer.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(module, "get_json", lambda url, **kw: payload)
+    monkeypatch.setattr(
+        sys, "stdin", io.StringIO(json.dumps({"url": PERFORMER_URL})))
+    assert module.main(["--stash", "performerByURL"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["name"] == "Mia Khalifa"
+    assert result["gender"] == "Female"

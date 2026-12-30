@@ -12,9 +12,9 @@ metadata:
   - BoyCrushNetwork
   - Boy Crush Network
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: d8b342e558b5ee23bdd0b64e3dcad38396247b0ba8561a0dcb52344c497e0cca
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: a292a5d336c246dfa9696b06f0887958de2b73b79fea24130811999518cfc330
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

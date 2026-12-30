@@ -15,9 +15,9 @@ metadata:
   - YourVids
   - Your Vids
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 127fbaa8ed5fa5d3681e961fe6433817943c90628c9792e6237d930c68891eb5
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: a87fbee7561af0348d285ef2d19a3ac7ba97ff965c6c4f00d5fd12376eae0028
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

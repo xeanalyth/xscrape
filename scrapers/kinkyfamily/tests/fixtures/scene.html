@@ -1,0 +1,1307 @@
+<div style="display:none;">
+<img src="https://cdn2.kinkyfamily.com/images/animation/1.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/2.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/3.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/4.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/5.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/6.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/7.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/8.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/9.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/10.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/11.png">
+<img src="https://cdn2.kinkyfamily.com/images/animation/12.png">
+
+</div>
+
+	
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <meta content="telephone=no" name="format-detection">
+    <title>KinkyFamily</title>
+    <link rel="stylesheet" type="text/css" href="https://kinkyfamily.com/css/all.css" media="all">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js" type="text/javascript"></script>
+    <script src="https://kinkyfamily.com/js/main.js" type="text/javascript"></script>
+
+
+</head>
+
+
+
+
+
+
+<style type="text/css">
+
+    .radio_container .disabled:hover{
+        background:#d1d1d1;
+        cursor:default;
+    }
+
+    .disabled, .radio_container .disabled .element-group, .radio_container .disabled input{
+        cursor:default;
+    }
+
+    .disabled:hover, .radio_container .disabled:hover .element-group, .radio_container .disabled:hover  input{
+        cursor:default;
+    }
+
+    .radio_container .disabled:hover small,.radio_container .disabled:hover .element-group .title,.radio_container .disabled:hover .price, .radio_container .disabled:hover small{
+        color:#fff;
+        cursor:default;
+    }
+
+    .radio_container .disabled ,.radio_container .disabled .element-group .title,.radio_container .disabled .price, .radio_container .disabled  small{
+        color:#fff;
+        cursor:default;
+    }
+
+
+</style>
+
+<script type="text/javascript" src="https://cdn2.kinkyfamily.com/images/animation/anim_test.js"></script>
+
+
+<script src="https://dirtyflix.com/js/words.js"></script>
+<script type="text/javascript">
+    //<!--
+
+    function tourlink(){
+
+        var turl = window.location.href;
+        var params = turl.split('?');
+        params=params[1];
+        params = params.split('&');
+        params=params[0];
+
+
+        var toururl='https://kinkyfamily.com';
+
+        window.location = toururl + '?' + params;
+    }
+
+    var selected=1;
+
+
+    function validateEmail(email) {
+        var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
+        return re.test(email);
+    }
+
+		function checkForbiddenWords(email){
+			//var words=['porn','fuck'];
+			if(typeof words !== "undefined"){
+				for(var q in words){
+					if(email.toLowerCase().indexOf(words[q])!=-1){
+						return false;
+					}
+				}
+			}
+			return true;
+		}
+
+
+/*
+    function focus2(current){
+
+        if(document.getElementById("s4"))
+            if(current.id=='s11'&&document.getElementById("s4").disabled==true){
+                return 0;
+            }
+
+        if(document.getElementById("s3"))
+            if(current.id=='s12'&&document.getElementById("s3").disabled==true){
+                return 0;
+            }
+
+        if(document.getElementById("s2"))
+            if(current.id=='s13'&&document.getElementById("s2").disabled==true){
+                return 0;
+            }
+
+        if(document.getElementById("s1"))
+            if(current.id=='s14'&&document.getElementById("s1").disabled==true){
+                return 0;
+            }
+
+        if(document.getElementById("s4"))
+            document.getElementById("s4").checked=false;
+
+        if(document.getElementById("s3"))
+            document.getElementById("s3").checked=false;
+
+        if(document.getElementById("s2"))
+            document.getElementById("s2").checked=false;
+
+        if(document.getElementById("s1"))
+            document.getElementById("s1").checked=false;
+
+
+        if(document.getElementById("s4"))
+            if(current.id=='s11')document.getElementById("s4").checked=true;
+
+        if(document.getElementById("s3"))
+            if(current.id=='s12')document.getElementById("s3").checked=true;
+
+        if(document.getElementById("s2"))
+            if(current.id=='s13')document.getElementById("s2").checked=true;
+
+        if(document.getElementById("s1"))
+            if(current.id=='s14')document.getElementById("s1").checked=true;
+
+
+
+    }
+
+    function go(){
+
+
+        if(selected==3){
+
+            document.getElementById("p_field").name = document.getElementById("p_butt").name;
+            document.getElementById("p_field").value = document.getElementById("p_butt").value;
+
+            var mail=document.getElementById("mail");
+            var warn=document.getElementById("warn");
+
+
+            if(mail.value==''){
+                warn.style.display='block';
+                warn.innerHTML="Email is required!";
+
+            }else{
+                if(!validateEmail(mail.value)){
+                    warn.style.display='block';
+                    warn.innerHTML=mail.value+" does not appear to be a valid e-mail address!";
+                }else{
+                    document.getElementById("phone").submit();
+                }
+            }
+
+
+        }
+
+        if(selected==1){
+            var tObj=document.getElementById("pcheck");
+            if(tObj){
+                document.getElementById("pcheck").name='cascade[alt]';
+                document.getElementById("pcheck").value='Cryptocurrency';
+            }
+
+            var mail=document.getElementById("mail");
+            var warn=document.getElementById("warn");
+
+
+
+
+            if(mail.value==''){
+                warn.style.display='block';
+                warn.innerHTML="Email is required!";
+            }else{
+                if(!validateEmail(mail.value)){
+                    warn.style.display='block';
+                    warn.innerHTML=mail.value+" does not appear to be a valid e-mail address!";
+                }else{
+                    document.getElementById("form").submit();
+                }
+            }
+        }
+
+
+        if(selected==2){
+            var tObj=document.getElementById("pcard");
+            if(tObj){
+                document.getElementById("pcard").name='';
+                document.getElementById("pcard").value='';
+            }
+
+            var mail=document.getElementById("mail");
+            var warn=document.getElementById("warn");
+
+
+
+            if(mail.value==''){
+                warn.style.display='block';
+                warn.innerHTML="Email is required!";
+
+            }else{
+                if(!validateEmail(mail.value)){
+                    warn.style.display='block';
+                    warn.innerHTML=mail.value+" does not appear to be a valid e-mail address!";
+                }else{
+                    document.getElementById("form").submit();
+                }
+            }
+
+        }
+
+    }
+
+
+
+
+
+
+    function credit(){
+
+        if(document.getElementById("s11")){
+
+            document.getElementById("s11").className="radio radio-box";
+            document.getElementById("s4").disabled=false;
+        }
+
+        if(document.getElementById("s12")){
+            document.getElementById("s12").className="radio radio-box";
+            document.getElementById("s3").disabled=false;
+        }
+
+        if(document.getElementById("s13")){
+            document.getElementById("s13").className="radio radio-box";
+            document.getElementById("s2").disabled=false;
+        }
+
+        if(document.getElementById("s14")){
+            document.getElementById("s14").className="radio radio-box";
+            document.getElementById("s1").disabled=false;
+        }
+
+
+
+        selected=1;
+
+        setCookie('selected', '1');
+    }
+
+    function check(){
+
+
+        if(document.getElementById("s11")){
+            document.getElementById("s11").className="radio radio-box";
+            document.getElementById("s4").disabled=false;
+        }
+
+        if(document.getElementById("s12")){
+            document.getElementById("s12").className="radio radio-box";
+            document.getElementById("s3").disabled=false;
+        }
+
+        if(document.getElementById("s13")){
+            document.getElementById("s13").className="radio radio-box";
+            document.getElementById("s2").disabled=false;
+        }
+
+        if(document.getElementById("s14")){
+
+            document.getElementById("s14").className="radio radio-box";
+            document.getElementById("s1").disabled=false;
+        }
+
+
+        selected=2;
+
+        setCookie('selected', '2');
+    }
+
+    function phone(){
+
+        selected=3;
+
+        setCookie('selected', '3');
+
+        if(document.getElementById("s11")){
+
+            document.getElementById("s4").disabled=true;
+            document.getElementById("s4").checked=false;
+
+
+            document.getElementById("s11").className="radio radio-box disabled";
+        }
+
+        if(document.getElementById("s12")){
+            document.getElementById("s3").disabled=true;
+            document.getElementById("s3").checked=false;
+            document.getElementById("s12").className="radio radio-box disabled";
+        }
+
+        if(document.getElementById("s13")){
+            document.getElementById("s2").disabled=true;
+            document.getElementById("s2").checked=false;
+            document.getElementById("s13").className="radio radio-box disabled";
+        }
+
+        if(document.getElementById("s14")){
+            document.getElementById("s1").disabled=true;
+            document.getElementById("s1").checked=false;
+            document.getElementById("s14").className="radio radio-box disabled";
+        }
+
+
+    }
+
+    function mdefault(){
+
+        //alert("wlcome");
+
+
+        var now = new Date();
+        var formated_date = now.format("mmmm, dd yyyy");
+        document.getElementById("tdate").innerHTML=formated_date;
+
+        var c_selected = getCookie('selected');
+
+        if(c_selected =='1'){
+            document.getElementById("op1").checked=true;
+            document.getElementById("op2").checked=false;
+            //document.getElementById("op3").checked=false;
+
+            credit();
+        }
+
+        if(c_selected =='2'){
+            document.getElementById("op1").checked=false;
+            document.getElementById("op2").checked=true;
+            //document.getElementById("op3").checked=false;
+
+            check();
+        }
+
+        if(c_selected =='3'){
+            document.getElementById("op1").checked=false;
+            document.getElementById("op2").checked=true;
+            //document.getElementById("op3").checked=true;
+
+            phone();
+        }
+    }
+
+*/
+
+    function go(){
+
+        //document.getElementById("content_option_crypto").innerHTML='';
+        //document.getElementById("content_option_card").innerHTML='';
+
+        var mail=document.getElementById("mail");
+        var warn=document.getElementById("warn");
+
+			warn.style.display='block';
+			warn.innerHTML="";
+
+
+        if(mail.value==''){
+            warn.style.display='block';
+            warn.innerHTML="Email is required!";
+
+        }else{
+            if(!validateEmail(mail.value)){
+                warn.style.display='block';
+                warn.innerHTML=mail.value+" does not appear to be a valid e-mail address!";
+					}else if(!checkForbiddenWords(mail.value)){
+                        warn.style.display='block';
+                        warn.innerHTML="Please choose another email address!";
+
+            }else{
+                document.getElementById("form").submit();
+            }
+        }
+
+    }
+
+
+    function add_radio_event(){return;
+        $('.radio-box')
+            .on('change', 'input', function(){
+                var $input = $(this);
+                radioBox($input);
+            })
+            .on('click', function(){
+                var $input = $(this).find('input');
+
+                //console.log($input);
+
+                if($input.is(':enabled')){
+                    $input.prop('checked', true)
+                    radioBox($input)
+                }
+
+            })
+            .each(function(){
+                var $input = $(this).find('input');
+                if ($input.prop('checked')) {
+                    radioBox($input);
+                }
+            });
+
+        //headerHeight();
+        setTimeout(function() {
+            //headerHeight();
+        }, 100);
+        $(window).on('resize', function(){
+            //headerHeight();
+        })
+
+    }
+
+
+
+    function credit(){
+        document.getElementById("content_option").innerHTML=content_option_card
+        add_radio_event();
+
+		$('#content_option .radio.radio-box:last').trigger('click');
+
+        selected=1;
+        setCookie('selected', '1');
+    }
+
+    function focus2(el){
+      $('input',el).prop('checked',true);
+    }
+	function radioBox(el){
+		
+	}
+
+
+    function check(){
+
+
+
+        selected=2;
+
+        setCookie('selected', '2');
+    }
+
+    function crypto(){
+
+        if(content_option_crypto==undefined) {
+            content_option_card=document.getElementById("content_option").innerHTML;
+
+            document.getElementById("content_option").innerHTML = document.getElementById("content_option_crypto").innerHTML
+            content_option_crypto=document.getElementById("content_option_crypto").innerHTML
+            document.getElementById("content_option_crypto").innerHTML="";
+
+        }else {
+            document.getElementById("content_option").innerHTML = content_option_crypto
+        }
+
+        add_radio_event();
+		$('#content_option .radio.radio-box:last').trigger('click');
+
+        selected=3;
+
+        setCookie('selected', '3');
+    }
+
+    function mdefault(){
+
+        content_option_card=document.getElementById("content_option").innerHTML;
+
+        content_option_crypto=document.getElementById("content_option_crypto").innerHTML;
+        document.getElementById("content_option_crypto").innerHTML="";
+
+
+        //console.log("content_option_card = ",content_option_card);
+        //console.log("content_option_crypto = ",content_option_crypto);
+
+        //document.getElementById("content_option").innerHTML=content_option_card;
+        add_radio_event();
+
+    }
+
+    function setCookie (name, value, expires, path, domain, secure) {
+        document.cookie = name + "=" + escape(value) +
+            ((expires) ? "; expires=" + expires : "") +
+            ((path) ? "; path=" + path : "") +
+            ((domain) ? "; domain=" + domain : "") +
+            ((secure) ? "; secure" : "");
+    }
+
+
+    function getCookie(name) {
+        var cookie = " " + document.cookie;
+        var search = " " + name + "=";
+        var setStr = null;
+        var offset = 0;
+        var end = 0;
+        if (cookie.length > 0) {
+            offset = cookie.indexOf(search);
+            if (offset != -1) {
+                offset += search.length;
+                end = cookie.indexOf(";", offset)
+                if (end == -1) {
+                    end = cookie.length;
+                }
+                setStr = unescape(cookie.substring(offset, end));
+            }
+        }
+        return(setStr);
+    }
+
+
+    // -->
+</script>
+
+</head>
+
+
+<body onload="mdefault();">
+<div class="wrapper">
+    <div class="header">
+        <div class="container">
+            <div class="cols">
+                <div class="col">
+                    <div class="logo">
+                        <a href="https://kinkyfamily.com/">
+                            <span>Kinky</span>Family
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="slogan">
+                        <p><span>WARNING:</span> INSANE STEP SIBLINGS PORN</p>
+                    </div>
+                </div>
+                <div class="col second">
+                    <ul class="nav">
+                        <li class="item"><a href="https://members.kinkyfamily.com/en/" class="item_link">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="form_box">
+            <div class="container inner">
+
+
+                <div class="heading">
+                    <h2 class="title_heading">Daddy-stepdaughter shenanigans</h2>
+                </div>
+                <div class="player">
+                    <div class="wrap_image_player">
+
+                        <img style="opacity:0.03;" id="tmpimage" src="https://cdn2.kinkyfamily.com/content/thumbs/version1/twkf047-5b.jpg" alt="">
+
+                        <div id="pre" style="display:none; position:absolute; top:50%; left:50%; z-index:5000;margin-left:-26px;margin-top:-26px;"><img style="width:52px; height:52px;" id="pre_image" src="https://cdn2.kinkyfamily.com/images/animation/pixel.gif" /></div>
+
+
+                        <div id="modal" style="display:none;" class="text_modal"><strong>18+</strong>PLEASE REGISTER BELOW <em>TO WATCH THIS VIDEO</em></div></div>
+
+
+
+
+                    <div class="form" id="theform" style="display:none;margin-top:2%;">
+
+                        <form role="form" id="form"  action="https://billing.kinkyfamily.com/index.php/main/nats_post" method="GET" target="_parent">
+                            <fieldset>
+
+
+
+                                <legend>
+                                    <div class="row_text first">
+                                        <strong>18+ REGISTRATION REQUIRED</strong>
+                                    </div>
+                                    <div class="row_text">
+                                        <span><em>100% SAFE</em>, SECURE AND DISCREET TO JOIN</span>
+                                    </div>
+                                </legend>
+
+
+                                <div class="form-group">
+
+                                    <input type="hidden" name="tpl" value="join3"/>
+                                    <input type="hidden" name="site" value="43"/>
+                                    <input type="hidden" name="program" value=""/>
+                                    <input type="hidden" name="campaign" value=""/>
+                                    <input type="hidden" name="nats" value="MDowOjQz"/>
+                                    <input type="hidden" name="signup[random_userpass]" value="9:1:6"/>
+                                    <input type="hidden" name="step" value="2"/>
+                                    <input type="hidden" name="username" value=""/>
+                                    <input type="hidden" name="cascade[alt]" value="alt"/>
+
+                                    <span class="title"><span>1.</span> Create Your Account</span>
+
+                                    <span style="font-size:12pt; margin-left:-5px; padding:4px; display:none; color:red;" id="warn" >Enter your E-Mail:</span>
+                                    <input id="mail" type="text" name="signup[email:1:1:128:::email_check]" class="form-control" placeholder="Type your e-mail here...">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <span class="title"><span>2.</span> Choose Payment Type</span>
+
+                                    <div class="radio">
+										<input id="radio446" type="radio"  onclick="credit();" name="radio"  value="paytech" checked/>
+                                        <label for="radio446">
+                                            Card * / <small>Visa, Mastercard and others</small>
+                                        </label>
+                                    </div>
+
+                                    <div class="radio">
+										<input id="radio445" type="radio"  onclick="credit();" name="radio"  value="fluxipay">
+                                        <label for="radio445">
+                                            Card / Google/Apple Pay / Paypal / Eneba / Paysafe 
+ <small>and many others</small>
+                                        </label>
+                                    </div>
+
+
+                                    
+                                   
+
+
+                                    <div class="radio"  onclick="javascript:credit();">
+
+	                                        <input id="radio1" type="radio" name="radio"  value="kassify">
+	                                        <label for="radio1">
+                                            Card / Google Pay / Apple Pay / Direct payment to our wallet
+                                        </label>
+
+                                    </div>
+
+
+
+
+
+<!-- add start-->
+                                    <!-- <div class="radio">
+										<input id="radio3" type="radio"  onclick="credit();" name="radio"  value="payou1">
+                                        <label for="radio3">
+                                            Zelle / <small>USA bank accounts holders only </small>
+                                        </label>
+                                    </div> -->
+
+
+                                    <!-- <div class="radio">
+										<input id="radio444" type="radio"  onclick="credit();" name="radio"  value="payou">
+                                        <label for="radio444">
+SEPA / <small>Instant bank transfer through EU</small>
+                                            
+                                        </label>
+                                    </div> -->
+
+
+                                    <div class="radio">
+                                        <input  id="radio2" onclick="javascript:crypto();"  type="radio" name="radio" value="option2">
+                                        <label for="radio2">
+                                            Cryptocurrency /
+                                            <small>15% Discount! BTC, USDT and others</small>
+                                        </label>
+</div>
+<div class="radio">
+*You can cancel your subscription at any time.<br> 
+<a style="color:#CC0066;font-weight:bold" href="https://billing.privatecasting-x.com/getcrypto.html">F.A.Q. HOW TO GET CRYPTO FAST AND CHEAP?</a>
+                                    </div>
+<!-- add end-->
+
+                                    
+
+                                    
+
+
+                                                                                                            
+                                </div>
+
+
+
+
+
+
+                                <div class="form-group">
+                                    <span class="title"><span>3.</span> Choose Your Membership Plan.</span>
+									<div id="content_option" class="radio_container">
+
+        			
+			
+			
+	        <div class="radio radio-box"  id="s11" onclick="focus2(this);">
+    	    <input type="radio" id="s4"   name="signup[optionid]" value="638" >
+    	    <label for="radio4">
+    	        <span class="element-group element-group-justified">
+    	        	<span class="element-group">
+    	       <span class="title">12 Month Membership <small>Recurring every 12 months at $119.95*</small></span>
+    	        	</span>
+    	        	<span class="element-group">
+					<span class="price">$119.95</span>
+    	        	</span>
+    	        	<span class="element-group text-right">
+    	        	<span class="badge-tag badge-tag-danger">Best Value <br> You Save 70%</span>
+    	        	</span>
+    	        </span>
+    	    </label>
+    	</div>
+			
+			
+
+
+
+
+		
+	
+
+		
+	
+
+	     	<div class="radio radio-box" id="s12" onclick="focus2(this);">
+     	    <input type="radio"  id="s3"   name="signup[optionid]" value="636" >
+     	    <label for="radio5">
+     	        <span class="element-group element-group-justified">
+     	        	<span class="element-group">
+     	        		<span class="title">3 Month Membership <small>Recurring every 3 months at $49.95*</small></span>
+     	        	</span>
+     	        	<span class="element-group">
+						<span class="price">$49.95</span>
+     	        	</span>
+     	        	<span class="element-group text-right">
+     	        		<span class="badge-tag badge-tag-primary">50% <br> Discount!</span>
+     	        	</span>
+     	        </span>
+     	    </label>
+     	</div>      
+		
+	
+
+		
+	
+
+		
+	
+
+		
+		     	<div class="radio radio-box" id="s13" onclick="focus2(this);">
+     	    <input type="radio"  id="s2"   name="signup[optionid]" value="635"  checked="checked">
+     	    <label for="radio6">
+     	        <span class="element-group element-group-justified">
+     	        	<span class="element-group">
+     	        		<span class="title">1 Month Membership <small>+ 7 Days Free! Recurring monthly at $29.95*</small></span>
+     	        	</span>
+     	        	<span class="element-group">
+						<span class="price">$29.95</span>
+     	        	</span>
+     	        	<span class="element-group text-right">
+     	        		<span class="badge-tag badge-tag-success">37 Days For <br> The Price Of 30</span>
+     	        	</span>
+     	        </span>
+     	    </label>
+     	</div>     
+		
+			
+			
+			
+	
+
+
+		
+			
+			
+			
+			
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+
+
+		
+
+		
+
+		
+
+		
+
+		
+
+
+	
+	
+	
+	
+	
+
+
+
+                                    </div>
+
+                                </div>
+
+                                <input type="hidden" id="pcheck" name="cascade[alt]" value="Cryptocurrency">
+                                <input type="hidden" id="pcard" name="cascade[alt]" value="Cryptocurrency">
+
+
+
+                                <div class="wrap_button">
+                                    <input style="-webkit-appearance: none;" name="btnSubmit" class="btn" type="button" value="Get Instant Access!" onclick="javascript:go();">
+
+                            </fieldset>
+                        </form>
+                    </div>
+                </div>
+
+			<div id="content_option_crypto" style="display: none;">
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                                                                <div class="radio radio-box"  id="s11" onclick="focus2(this);">
+                                            <input type="radio" id="s4"   name="signup[optionid]" value="715" >
+                                            <label for="radio4">
+    	        <span class="element-group element-group-justified">
+    	        	<span class="element-group">
+    	       <span class="title">12 Months Membership <small>One time only</small></span>
+    	        	</span>
+    	        	<span class="element-group">
+					<span class="price">$99.95</span>
+    	        	</span>
+    	        	<span class="element-group text-right">
+    	        	<span class="badge-tag badge-tag-danger">Best Value <br> You Save 70%</span>
+    	        	</span>
+    	        </span>
+                                            </label>
+                                        </div>
+                                        
+                                        
+                                        
+          
+
+                                                                                
+                                        <div class="radio radio-box" id="s14" onclick="focus2(this);">
+                                            <input type="radio" id="s1"   name="signup[optionid]" value="714" >
+                                            <label for="radio7">
+     	        <span class="element-group element-group-justified">
+     	        	<span class="element-group">
+     	        		<span class="title">1 Month Membership<small>One time only</small></span>
+     	        	</span>
+     	        	<span class="element-group">
+						<span class="price">$24.95</span>
+     	        	</span>
+     	        	<span class="element-group text-right">
+     	        		<span class="badge-tag badge-tag-primary">15% <br> Discount!</span>
+     	        	</span>
+     	        </span>
+                                            </label>
+                                        </div>
+                                        
+                                       
+                                                                                
+
+                                       
+                                                                                
+
+                                       
+                                                                                
+
+                                       
+                                                                                
+
+                                       
+                                        </div>
+
+                
+
+                <div class="tools">
+                    <div class="description">
+                        <p><span>Description:</span> It all started when I bought my 18 y.o. stepdaughter a few new sexy outfits she wanted to try on for me right away. She looked so hot and was so aroused at the moment I kinda caught her vibe too and just couldn't say NO when she offered to give me head as her sign of gratitude. Next day she did it again and eventually I fucked her. Man, I hope my wife never finds out I like her tight young pussy more and we can keep our secret naughty shenanigans.</p>
+                    </div>
+                    <div class="members_list">
+                        <div class="title_list">MEMBER BENEFITS</div>
+                        <div class="wrap_list">
+                            <ul class="list">
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-reload"></i>
+                                        </div>
+                                        <div class="text">Daily Updates</div>
+                                    </div>
+                                </li>
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-cam"></i>
+                                        </div>
+                                        <div class="text">True 4K Ultra &amp; 1080p HD Video</div>
+                                    </div>
+                                </li>
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-cross"></i>
+                                        </div>
+                                        <div class="text">Multiple Formats &amp; Mobile Ready</div>
+                                    </div>
+                                </li>
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-arrow-bottom"></i>
+                                        </div>
+                                        <div class="text">Fast Streaming &amp; Downloading</div>
+                                    </div>
+                                </li>
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-castle"></i>
+                                        </div>
+                                        <div class="text">Access To All Filth X Sites</div>
+                                    </div>
+                                </li>
+                                <li class="item">
+                                    <div class="wrap">
+                                        <div class="icon_wrap">
+                                            <i class="icon-shield"></i>
+                                        </div>
+                                        <div class="text">Safe &amp; Discreet Billing</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="sponsor_thumbs">
+            <div class="container inner">
+
+
+                <div class="link_sponsor">
+                    JOIN NOW AND GET ACCESS TO ALL <span class="text_primary">FILTH X</span> SITES
+                </div>
+                <div class="thumbs_inner">
+
+
+                    <div class="th_item">
+                        <a href="https://signup.privatecasting-x.com/strack/MDowOjQz/35/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/privcastx.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+					<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Private Casting - X</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                    <div class="th_item">
+                        <a href="https://signup.fuckingglasses.com/strack/MDowOjQz/28/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/glasses.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Fucking Glasses</h3>
+									</span>
+                        </a>
+                    </div>
+                    <div class="th_item">
+                        <a href="https://signup.makehimcuckold.com/strack/MDowOjQz/32/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/makehim.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Make Him Cuckold</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                    <div class="th_item">
+                        <a href="https://signup.trickyourgf.com/strack/MDowOjQz/30/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/tricky.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Trick Your GF</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+
+                    <div class="th_item">
+                        <a href="https://signup.youngcourtesans.com/strack/MDowOjQz/23/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/ycourtesans.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Young Courtesans</h3>
+									</span>
+                        </a>
+                    </div>
+                    <div class="th_item">
+                        <a href="https://signup.sheisnerdy.com/strack/MDowOjQz/36/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/sgeisnerdy.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">She Is Nerdy</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+
+
+
+
+                    <div class="th_item">
+                        <a href="https://signup.x-sensual.com/strack/MDowOjQz/37/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/XSensual_400_300.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">X-Sensual</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+
+                    <div class="th_item">
+                        <a href="https://signup.massage-x.com/strack/MDowOjQz/40/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/MassageX_400_300.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Massage-X</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                    <div class="th_item">
+                        <a href="https://signup.spypov.com/strack/MDowOjQz/42/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/SpyPOV_400_300.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">SpyPov</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                    <div class="th_item">
+                        <a href="https://signup.brutalx.com/strack/MDowOjQz/39/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/BrutalX_320_240.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Brutal-X</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                    <div class="th_item">
+                        <a href="https://signup.trickyagent.com/strack/MDowOjQz/31/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://cdn2.kinkyfamily.com/images/view_movie/agent.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Tricky Agent</h3>
+									</span>
+                        </a>
+                    </div>
+
+                    <div class="th_item">
+                        <a href="https://signup.disgracethatbitch.com/strack/MDowOjQz/34/0/1" class="thumb_wrap">
+									<span class="wrap_image">
+										<img src="https://kinkyfamily.com/images/view_movie/disgrace.jpg" height="300" width="400" alt="">
+									</span>
+                            <span class="title">
+
+										<h3 class="title_thumb" style="font-size: 12pt;width:100%;text-align:center;">Disgrace That Bitch</h3>
+									</span>
+                        </a>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="footer">
+        <div class="footer_holder">
+            <div class="container">
+                <div class="contain_footer">
+                    <div class="logo_footer">
+                        <a href="https://kinkyfamily.com"><span>Kinky</span>Family</a>
+                    </div>
+                    <div class="row">
+                        <ul class="nav_footer">
+                            <li><a href="https://members.kinkyfamily.com/en/support/page/terms">TERMS</a></li>
+                            <li><a href="https://members.kinkyfamily.com/en/support/help#question_8">LOST PASSWORD</a></li>
+                            <li><a href="https://members.kinkyfamily.com/en/support/help">CUSTOMER SERVICE</a></li>
+                            <li><a href="https://members.kinkyfamily.com/en/support/page/privacy">PRIVACY POLICY</a></li>
+                            <li><a href="https://nats.serious-cash.com/">WEBMASTERS</a></li>
+                            </li>
+                        </ul>
+
+
+                        <ul class="nav_footer">
+                            <li><a href="https://members.kinkyfamily.com/en/support/page/2257-compliance-statement">18 U.S.C. 2257 RECORD-KEEPING REQUIREMENTS COMPLIANCE STATEMENT</a>
+
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="row color">
+                        <p>ADULT WARNING</p>
+                        <p>If you are under 21 years of age, or if it is illegal to view adult material in your community, please leave now. We can't be held responsible for your actions. </p>
+                        <p>We are not acting in any way to send you this information; you are choosing to receive it! Continuing further means that you understand and accept responsibility for your own actions, <br>
+                            thus releasing the creators of this Web page and our service provider from all liability.</p>
+                    </div>
+                    <div class="row color">
+                        <p>UNDER 21? <a href="https://google.com" class="link">Exit Here</a></p>
+                    </div>
+                    <div class="row color">
+                        <p> &#169; 2015-2026 KinkyFamily Productions.</p>
+                        <div class="nav_footer">
+                            
+                        </div>
+                        <a style="color:#fff;" href="mailto:removal@discreetaccess.com">Report violatining content / appeal for content removal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
+
+
+<script type="text/javascript">
+
+    //var i_counter=0;
+    //end_flag=0;
+    //start_animation('pre', 12, 'https://kinkyfamily.com/images/animation/');
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+			//document.getElementById("pre").style.left  = "-26px";
+			//document.getElementById("pre").style.top  = "26px";
+		
+var i_counter=0;
+end_flag=0;
+
+	var i = new Image();
+	i.src = 'https://cdn2.kinkyfamily.com/content/thumbs/version1/twkf047-5b.jpg'; 
+	i.onload = function(){
+		document.getElementById('tmpimage').src  = i.src;
+		document.getElementById('tmpimage').style.opacity  = 1;
+
+		
+		start_animation('pre', 12, 'https://kinkyfamily.com/images/animation/');
+		document.getElementById('pre').style.display  = 'none';
+		
+		setTimeout(show_will, 300);
+		setTimeout(stop_it, 4500);
+	}
+
+	function show_will(){
+		document.getElementById('pre').style.display  = 'block';
+	}
+	
+	function stop_it(){
+
+		if(document.getElementById('theform'))
+			document.getElementById('theform').style.display  = 'block';
+
+		if(document.getElementById('modal'))
+			document.getElementById('modal').style.display  = 'block';
+		
+		stop_animation('pre');
+	}
+</script>
+
+
+
+
+

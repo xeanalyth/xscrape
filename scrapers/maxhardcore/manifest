@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - Max-Hardcore
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: d9c861672972281e37a5b2dadda0e04470529018acc83febeb8353507c7f08a0
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 9a5de2e8d5703b07f336921df57c25fc24a3f821d35b92082c94535db9dfe31a
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

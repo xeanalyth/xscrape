@@ -13,6 +13,15 @@ sceneByURL:
       - --stash
       - sceneByURL
 
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - hdporn_scraper.py
+    - --stash
+    - sceneByName
+
 sceneByFragment:
   action: script
   script:

@@ -16,9 +16,9 @@ metadata:
   - MyNakedDolls
   - My Naked Dolls
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 8c4f3bd242fb5300796cad8f4a9f1f46537d0525fb43fd5faf2f4623c2c0f993
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 92b51a0bb30feb57b8d1c9bf2b231f61615de3a4dd0f01c3ee1947ac5fde8ab7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

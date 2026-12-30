@@ -1,70 +1,72 @@
-import hashlib
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+
+_LOAD = importlib.util.spec_from_file_location(
+    "kinkyfamily_scraper", ROOT / "kinkyfamily_scraper.py")
+module = importlib.util.module_from_spec(_LOAD)
+_LOAD.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://kinkyfamily.com/index.php/main/view_movie/238/"
+    "daddy-stepdaughter-shenanigans")
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "kinkyfamily_scraper", ROOT / "kinkyfamily_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def test_parse_scene_fixture():
+    scene = module.parse_scene(
+        (FIXTURES / "scene.html").read_text(encoding="utf-8"), SCENE_URL)
+    assert scene["title"] == "Daddy-stepdaughter shenanigans"
+    assert scene["urls"] == [SCENE_URL]
+    assert scene["studio"] == {"name": "kinkyfamily"}
+    assert scene["image"] == (
+        "https://cdn2.kinkyfamily.com/content/thumbs/version1/"
+        "twkf047-5b.jpg")
+    assert scene["details"].startswith("It all started when I bought")
+    assert "Description:" not in scene["details"]
 
 
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+def test_parse_optional_metadata():
+    url = (
+        "https://kinkyfamily.com/index.php/main/view_movie/999/"
+        "sample-scene?utm_source=test")
+    scene = module.parse_scene(
+        (FIXTURES / "scene_extras.html").read_text(encoding="utf-8"), url)
+    assert scene["urls"] == [
+        "https://kinkyfamily.com/index.php/main/view_movie/999/sample-scene"]
+    assert scene["date"] == "2024-06-02"
+    assert scene["details"] == "A short scene description."
+    assert [p["name"] for p in scene["performers"]] == ["Jane Doe"]
+    assert scene["performers"][0]["urls"] == [
+        "https://kinkyfamily.com/models/jane-doe.html"]
+    assert [t["name"] for t in scene["tags"]] == ["Outdoor"]
 
 
-def test_manifest_metadata_fields():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: studio" in manifest
-    assert "  preferred_phase: 2" in manifest
-    assert "  trigger_words:" in manifest
-    assert "supersedes:" in manifest
-    assert "- " in manifest
+def test_routing_and_fragment(monkeypatch):
+    assert module.is_scene_url(SCENE_URL)
+    assert not module.is_scene_url("https://kinkyfamily.com/")
+    assert not module.is_scene_url("https://example.com/view_movie/238/x")
+    assert module.scene_fragment({"url": "https://example.com/x"}) == {}
+
+    markup = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    monkeypatch.setattr(module, "get_text", lambda *a, **k: markup)
+    scene = module.fetch_scene(SCENE_URL)
+    assert scene["title"] == "Daddy-stepdaughter shenanigans"
 
 
-def test_yaml_declares_expected_script_actions():
-    text = (ROOT / "kinkyfamily.yml").read_text(encoding="utf-8")
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment',):
-        assert f"{action}:" in text
-    assert "--stash" in text
-    assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
+def test_cli_fragment_miss(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"title": "unknown"}'))
+    assert module.main(["--stash", "sceneByFragment"]) == 0
+    assert json.loads(capsys.readouterr().out) == {}
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'kinkyfamily'
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
-
-
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="kinkyfamily") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="kinkyfamily") == {}
-
-
-def test_package_ships_no_ytdlp_extractor():
+def test_package_is_standalone():
+    source = (ROOT / "kinkyfamily_scraper.py").read_text(encoding="utf-8")
+    assert "run_stash_cli" in source
     assert not (ROOT / "yt_dlp_plugins").exists()

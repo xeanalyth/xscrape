@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - XXXBios
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 952b43a5edbcfb2eaa307c5ddc963c629796a8a92846a80685e10b2026c21df0
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: d53b3bc89d3e5092d55ae765a6d6c6866b1c11dcb30def68e6ae00cb473036db
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

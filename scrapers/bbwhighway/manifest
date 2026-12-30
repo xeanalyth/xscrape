@@ -13,9 +13,9 @@ metadata:
   - BBWHighway
   - BBW Highway
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 10da25ac67f9487c693b2d83cdae06ff5127a6a407671e9c67d419ae31ad884b
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 6c2f1011121eae834a90609879510c9b0e8b3b7cf1eccd05445b65465568486e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

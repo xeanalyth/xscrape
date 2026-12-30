@@ -1,70 +1,89 @@
-import hashlib
+import datetime as dt
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+SPEC = importlib.util.spec_from_file_location(
+    "slim4k_scraper", ROOT / "slim4k_scraper.py")
+module = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://www.slim4k.com/videos/110/"
+    "juicy-babe-getting-her-holes-fucked/")
+PERFORMER_URL = "https://www.slim4k.com/models/ally-horny/"
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "slim4k_scraper", ROOT / "slim4k_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def test_parse_scene_fixture():
+    now = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc)
+    scene = module.parse_scene(
+        (FIXTURES / "scene.html").read_text(encoding="utf-8"),
+        SCENE_URL, now=now)
+    assert scene["title"] == "Juicy babe getting her holes fucked"
+    assert scene["urls"] == [SCENE_URL]
+    assert scene["date"] == "2019-12-30"
+    assert scene["details"].startswith("When Carry Cherry is horny")
+    assert scene["image"] == (
+        "https://www.slim4k.com/contents/videos_screenshots/0/110/preview.jpg")
+    assert scene["studio"] == {"name": "Slim4K"}
+    assert {tag["name"] for tag in scene["tags"]} == {
+        "Anal", "DP", "Blowjob"}
+    assert scene["performers"] == [{
+        "name": "Carry Cherry",
+        "urls": ["https://www.slim4k.com/models/carry-cherry/"],
+    }]
 
 
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+def test_parse_performer_fixture():
+    performer = module.parse_performer(
+        (FIXTURES / "performer.html").read_text(encoding="utf-8"),
+        PERFORMER_URL)
+    assert performer["name"] == "Ally Horny"
+    assert performer["urls"] == [PERFORMER_URL]
+    assert performer["gender"] == "Female"
+    assert performer["image"] == (
+        "https://www.slim4k.com/contents2/models/s1_280_200.jpg")
+    assert performer["height"] == "164"
+    assert performer["weight"] == "53"
+    assert performer["measurements"] == "81-66-88"
+    assert performer["eye_color"] == "Green"
+    assert performer["hair_color"] == "Blonde"
+    assert performer["country"] == "Russia"
+    assert performer["birthdate"] == "2005-04-12"
+    assert "details" not in performer
 
 
-def test_manifest_metadata_fields():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: studio" in manifest
-    assert "  preferred_phase: 2" in manifest
-    assert "  trigger_words:" in manifest
-    assert "supersedes:" in manifest
-    assert "- " in manifest
+def test_relative_date_parser():
+    now = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc)
+    assert module._parse_date("3 days ago", now) == "2026-12-27"
+    assert module._parse_date("yesterday", now) == "2026-12-29"
 
 
-def test_yaml_declares_expected_script_actions():
-    text = (ROOT / "slim4k.yml").read_text(encoding="utf-8")
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'performerByURL', 'performerByFragment',):
-        assert f"{action}:" in text
-    assert "--stash" in text
-    assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
+def test_routing_and_fragments(monkeypatch):
+    assert module.is_scene_url(SCENE_URL)
+    assert module.is_performer_url(PERFORMER_URL)
+    assert not module.is_scene_url("https://www.slim4k.com/videos/")
+    assert not module.is_scene_url("https://example.com/videos/1/x/")
+    assert module.scene_fragment({"url": "https://example.com/x"}) == {}
+    assert module.performer_fragment({"url": "https://example.com/x"}) == {}
+    monkeypatch.setattr(module, "fetch_scene", lambda url: {"title": "S"})
+    monkeypatch.setattr(module, "fetch_performer", lambda url: {"name": "P"})
+    assert module.scene_fragment({"url": SCENE_URL}) == {"title": "S"}
+    assert module.performer_fragment({"url": PERFORMER_URL}) == {"name": "P"}
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'Slim4k'
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'performerByURL', 'performerByFragment',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
-
-
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="slim4k") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="slim4k") == {}
-
-
-def test_package_ships_no_ytdlp_extractor():
-    assert not (ROOT / "yt_dlp_plugins").exists()
+def test_cli_scene_by_url(monkeypatch, capsys):
+    markup = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    monkeypatch.setattr(module, "get_text", lambda url, **kw: markup)
+    monkeypatch.setattr(
+        sys, "stdin", io.StringIO(json.dumps({"url": SCENE_URL})))
+    assert module.main(["--stash", "sceneByURL"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["title"] == "Juicy babe getting her holes fucked"
+    assert result["urls"] == [SCENE_URL]

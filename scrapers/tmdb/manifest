@@ -14,9 +14,9 @@ metadata:
   - TheMovieDB
   - The Movie DB
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 719ae2e1d7d40fb72b5b903139997e4fb5a10c2ad5a0b18ba1aec0ed562bb345
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 2941e267f36b1af37304646c5adc7bbb570b742657a2049843be6f1709d41285
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

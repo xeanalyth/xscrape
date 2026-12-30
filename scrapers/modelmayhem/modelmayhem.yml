@@ -12,6 +12,14 @@ performerByURL:
       - --stash
       - performerByURL
 
+performerByName:
+  action: script
+  script:
+    - python3
+    - modelmayhem_scraper.py
+    - --stash
+    - performerByName
+
 performerByFragment:
   action: script
   script:

@@ -13,9 +13,9 @@ metadata:
   - AbuseMe
   - Abuse Me
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 2c3ff89faa0ecda10feaf2626917086fbeff03bdf2b32d4e808f076a0c868257
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 1478eb7d91f03e08b513eeefe4152222f9a422072e4f5d02fe0ab04a598e53ae
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

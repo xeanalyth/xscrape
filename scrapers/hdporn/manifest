@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - HDPorn
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 5bfdb53620967b9a3c05aaef076ee6b4e7472b6f23b979f2436a544640111221
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 64345dd567d0240efb01c186efb3e75dcadffd9bb0c1617b9dda2473200eb8b2
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

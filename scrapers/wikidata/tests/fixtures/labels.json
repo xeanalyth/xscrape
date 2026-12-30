@@ -1,0 +1,45 @@
+{
+ "entities": {
+  "Q6581072": {
+   "type": "item",
+   "id": "Q6581072",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "female"
+    }
+   }
+  },
+  "Q1922956": {
+   "type": "item",
+   "id": "Q1922956",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "black hair"
+    }
+   }
+  },
+  "Q17122740": {
+   "type": "item",
+   "id": "Q17122740",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "hazel"
+    }
+   }
+  },
+  "Q30": {
+   "type": "item",
+   "id": "Q30",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "United States"
+    }
+   }
+  }
+ },
+ "success": 1
+}

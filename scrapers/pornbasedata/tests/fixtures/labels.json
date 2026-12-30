@@ -1,0 +1,8 @@
+{
+  "entities": {
+    "Q200": {"id": "Q200", "labels": {"en": {"language": "en", "value": "Black"}}},
+    "Q454": {"id": "Q454", "labels": {"en": {"language": "en", "value": "Brown"}}},
+    "Q635": {"id": "Q635", "labels": {"en": {"language": "en", "value": "Asian"}}},
+    "Q6104": {"id": "Q6104", "labels": {"en": {"language": "en", "value": "Indonesia"}}}
+  }
+}

@@ -31,3 +31,10 @@ def test_stash_cli_dispatch_search_and_detail(capsys, monkeypatch):
     assert cli.run_stash_cli({"sceneByName": handler}, script_file="x.py",
                              argv=["--stash", "sceneByName"]) == 0
     assert capsys.readouterr().out.strip() == '{"title": "X"}'
+
+
+def test_looks_like_age_gate():
+    assert web.looks_like_age_gate(
+        '<button id="ageConfirmationButton">Yes, I am 18+</button>')
+    assert web.looks_like_age_gate("<h1>Confirm You are Over 18.</h1>")
+    assert not web.looks_like_age_gate("<h1>Scene title</h1>")

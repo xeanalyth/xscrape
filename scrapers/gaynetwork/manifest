@@ -93,9 +93,9 @@ metadata:
   - GayNetwork
   - Gay Network
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: d5fb451e427fb55efc06e39ea8812ee956aa21b21d0b0450bec9eb38a8dc8e9a
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: ed89211aaa151fa3a64612200c8f2ea77bd862143d0b05716766924b9372a096
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

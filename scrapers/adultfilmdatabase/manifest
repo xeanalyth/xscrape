@@ -12,9 +12,9 @@ metadata:
   - AdultFilmDatabase
   - Adult Film Database
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: a76bc58bc82aa28cd3af8e8f41d2cc7c9dac888f9706419c238f84ba24b7713f
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: cc77769c15fcc425443eaa162532d88c8d742e493839c8bb1087d14e0cebb066
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

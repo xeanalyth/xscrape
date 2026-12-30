@@ -17,9 +17,9 @@ metadata:
   - LetThemWatch
   - Let Them Watch
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 94769c70eb5e94f497aca1a3384709c852a9f716c443cf90fd58338432d53b19
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 5863dd9a4eabbe3ccb32f33ee4bb90de784988cdea3541200f60502a2570d72d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

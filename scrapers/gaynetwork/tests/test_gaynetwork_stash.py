@@ -1,70 +1,102 @@
-import hashlib
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+
+_LOAD = importlib.util.spec_from_file_location(
+    "gaynetwork_scraper", ROOT / "gaynetwork_scraper.py")
+module = importlib.util.module_from_spec(_LOAD)
+_LOAD.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://alphamales.com/en/videos/detail/17981-a-fuck-made-to-measure")
+GROUP_URL = (
+    "https://alphamales.com/en/dvd/detail/17630-out-on-the-con")
 
 
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "gaynetwork_scraper", ROOT / "gaynetwork_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def test_parse_scene_fixture():
+    scene = module.parse_scene(
+        (FIXTURES / "scene.html").read_text(encoding="utf-8"), SCENE_URL)
+    assert scene["title"] == "A fuck made to measure"
+    assert scene["urls"] == [
+        "https://www.alphamales.com/en/videos/detail/"
+        "17981-a-fuck-made-to-measure"]
+    assert scene["date"] == "2024-09-22"
+    assert scene["studio"] == {"name": "Alphamales"}
+    assert scene["image"].startswith("https://images.gayvideo.network/")
+    assert scene["details"].startswith("It's not always easy")
+    assert [p["name"] for p in scene["performers"]] == [
+        "Aitor Crash", "Mario de Lazarius"]
+    assert scene["performers"][0]["urls"] == [
+        "https://www.alphamales.com/en/modeles/detail/"
+        "33558-aitor-crash"]
+    assert scene["groups"][0]["name"] == "Out on the Con"
+    assert scene["groups"][0]["urls"] == [
+        "https://www.alphamales.com/en/dvd/detail/"
+        "17630-out-on-the-con"]
+    tags = {tag["name"] for tag in scene["tags"]}
+    assert {"BBC", "Muscled", "Rimming"} <= tags
 
 
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+def test_parse_group_fixture_includes_studio_and_duration():
+    group = module.parse_group(
+        (FIXTURES / "movie.html").read_text(encoding="utf-8"), GROUP_URL)
+    assert group["name"] == "Out on the Con"
+    assert group["urls"] == [GROUP_URL.replace(
+        "alphamales.com", "www.alphamales.com")]
+    assert group["date"] == "2014-08-24"
+    assert group["studio"] == {"name": "Alphamales"}
+    assert group["duration"] == 97 * 60
+    assert group["front_image"].endswith("out-on-the-con-us-cover.jpg")
+    assert group["synopsis"].startswith("Hard and hairy hunks")
 
 
-def test_manifest_metadata_fields():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    assert "  category: network" in manifest
-    assert "  preferred_phase: 2" in manifest
-    assert "  trigger_words:" in manifest
-    assert "supersedes:" in manifest
-    assert "- " in manifest
+def test_routing_and_fragment():
+    assert module.is_scene_url(SCENE_URL)
+    assert module.is_group_url(GROUP_URL)
+    assert not module.is_group_url(SCENE_URL)
+    assert not module.is_scene_url("https://example.com/en/videos/detail/1-x")
+    assert module.is_scene_url(
+        "https://www.hardkinks.com/en/videos/detail/42-sample")
+    assert module.scene_fragment({"url": "https://example.com/x"}) == {}
 
 
-def test_yaml_declares_expected_script_actions():
-    text = (ROOT / "gaynetwork.yml").read_text(encoding="utf-8")
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'groupByURL',):
-        assert f"{action}:" in text
-    assert "--stash" in text
-    assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
+def test_fetch_scene_and_group(monkeypatch):
+    scene_html = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    movie_html = (FIXTURES / "movie.html").read_text(encoding="utf-8")
+
+    def fake_get_text(url, **kwargs):
+        if "/dvd/detail/" in url:
+            return movie_html
+        return scene_html
+
+    monkeypatch.setattr(module, "get_text", fake_get_text)
+    scene = module.fetch_scene(SCENE_URL)
+    assert scene["title"] == "A fuck made to measure"
+    assert scene["groups"][0]["front_image"].endswith(
+        "out-on-the-con-us-cover.jpg")
+    group = module.fetch_group(GROUP_URL)
+    assert group["studio"] == {"name": "Alphamales"}
+    assert group["duration"] == 5820
+    assert module.fetch_group(SCENE_URL) == {}
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'GayNetwork'
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment', 'groupByURL',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
+def test_cli_fragment_miss(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"title": "missing"}'))
+    assert module.main(["--stash", "sceneByFragment"]) == 0
+    assert json.loads(capsys.readouterr().out) == {}
+    monkeypatch.setattr(sys, "stdin", io.StringIO("{}"))
+    assert module.main(["--stash", "groupByURL"]) == 0
+    assert json.loads(capsys.readouterr().out) == {}
 
 
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="gaynetwork") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="gaynetwork") == {}
-
-
-def test_package_ships_no_ytdlp_extractor():
+def test_package_is_standalone():
+    source = (ROOT / "gaynetwork_scraper.py").read_text(encoding="utf-8")
+    assert "run_stash_cli" in source
     assert not (ROOT / "yt_dlp_plugins").exists()

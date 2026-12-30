@@ -144,6 +144,62 @@ def get_text(url: str, *, site: Optional[str] = None,
         raise WebError(f"request failed for {url}: {exc}") from exc
 
 
+def looks_like_age_gate(text: str) -> bool:
+    """Return True for the AdultEmpire-style self-confirmation age gate."""
+    lowered = str(text or "").casefold()
+    return ("ageconfirmationbutton" in lowered
+            or "confirm you are over 18" in lowered)
+
+
+def get_text_with_age_confirmation(
+        url: str, *, site: Optional[str] = None,
+        headers: Optional[Mapping[str, str]] = None,
+        timeout: float = 30.0,
+        confirmation_path: str = "/Account/AgeConfirmation",
+        payload: Optional[Any] = None) -> str:
+    """Fetch *url*, confirming the self-certification age gate when present.
+
+    Some storefront sites answer the first request with an age-confirmation
+    page and rely on a follow-up AJAX POST to set their session cookie.  The
+    ordinary helper is stateless, so use one ``curl_cffi`` session for the
+    confirmation POST and the target request when a gate is detected.
+    """
+    text = get_text(url, site=site, headers=headers, timeout=timeout)
+    if not looks_like_age_gate(text):
+        return text
+    try:
+        from curl_cffi import requests as curl_requests  # type: ignore
+    except ImportError:
+        return text
+    parts = urllib.parse.urlsplit(url)
+    if not parts.scheme or not parts.netloc:
+        return text
+    proxy_url = proxy_for(site)
+    proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
+    session = curl_requests.Session(
+        impersonate="chrome", proxies=proxies)
+    request_headers = _header_map(headers, url, None)
+    request_headers.pop("Cookie", None)
+    confirm_headers = {
+        "User-Agent": request_headers.get("User-Agent", DEFAULT_USER_AGENT),
+        "X-Requested-With": "XMLHttpRequest",
+    }
+    try:
+        session.post(
+            f"{parts.scheme}://{parts.netloc}{confirmation_path}",
+            data=payload or {"ageConfirmationClicked": "true"},
+            headers=confirm_headers, timeout=timeout, allow_redirects=True)
+        response = session.get(
+            url, headers=request_headers, timeout=timeout,
+            allow_redirects=True)
+        status = int(getattr(response, "status_code", 0) or 0)
+        if 200 <= status < 300:
+            return str(getattr(response, "text", "") or "")
+    except Exception:
+        return text
+    return text
+
+
 def get_json(url: str, **kwargs: Any) -> Any:
     text = get_text(url, **kwargs)
     try:

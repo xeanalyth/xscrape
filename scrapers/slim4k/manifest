@@ -13,9 +13,9 @@ metadata:
   trigger_words:
   - Slim4k
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: eb455189ccb801a8ea2525b8fce5836fa9d03aea36af253fb86173c7de9982c7
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 2ac20a44fec28f807ab2de1a1ae2c0f099726eb62f665603a1781b45b9c4fb14
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

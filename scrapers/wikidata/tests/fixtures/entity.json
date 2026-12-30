@@ -1,0 +1,1037 @@
+{
+ "entities": {
+  "Q2709": {
+   "type": "item",
+   "id": "Q2709",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Sasha Grey"
+    },
+    "mul": {
+     "language": "mul",
+     "value": "Sasha Grey"
+    }
+   },
+   "aliases": {
+    "en": [
+     {
+      "language": "en",
+      "value": "Anna Karina"
+     },
+     {
+      "language": "en",
+      "value": "Sascha Grey"
+     }
+    ],
+    "mul": [
+     {
+      "language": "mul",
+      "value": "Marina Ann Hantzis"
+     },
+     {
+      "language": "mul",
+      "value": "Sasha Gray"
+     }
+    ]
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Sasha Grey",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Sasha_Grey"
+    }
+   },
+   "claims": {
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "hash": "e109198feb8dbd9f64454f1dc335d572b538b711",
+       "datavalue": {
+        "value": "Sasha Grey @ FIL, December 2013 GST GST 5798 (11293311844) (cropped).jpg",
+        "type": "string"
+       },
+       "datatype": "commonsMedia"
+      },
+      "type": "statement",
+      "qualifiers": {
+       "P585": [
+        {
+         "snaktype": "value",
+         "property": "P585",
+         "hash": "855a8eed43c6fa921a74f40a51e39de02de74ee0",
+         "datavalue": {
+          "value": {
+           "time": "+2013-12-05T00:00:00Z",
+           "timezone": 0,
+           "before": 0,
+           "after": 0,
+           "precision": 11,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+          },
+          "type": "time"
+         },
+         "datatype": "time"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "id": "q2709$A305C366-A128-419E-A376-81C2227F82CD",
+      "rank": "normal"
+     }
+    ],
+    "P569": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P569",
+       "hash": "471fc1a5a9400fd8443d6cef4c77794edce89c85",
+       "datavalue": {
+        "value": {
+         "time": "+1988-03-14T00:00:00Z",
+         "timezone": 0,
+         "before": 0,
+         "after": 0,
+         "precision": 11,
+         "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        },
+        "type": "time"
+       },
+       "datatype": "time"
+      },
+      "type": "statement",
+      "id": "Q2709$DFD7F383-943D-4A4B-8424-49FADAA5AFBD",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0f893392df946f3fcb577386b55fd6a3bafbd04d",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "8d47e4ff1432a81ed9918a0b2603e6b1d1af79ce",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 15706812,
+             "id": "Q15706812"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P2639": [
+          {
+           "snaktype": "value",
+           "property": "P2639",
+           "hash": "279160e19e6dbee491ae1b0549b207ee5785f756",
+           "datavalue": {
+            "value": "2bb972068e754016a16f37599767349e",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P1810": [
+          {
+           "snaktype": "value",
+           "property": "P1810",
+           "hash": "01a8297c95250a6dd2329d7224a224c03f6236a2",
+           "datavalue": {
+            "value": "Sasha Grey",
+            "type": "string"
+           },
+           "datatype": "string"
+          }
+         ],
+         "P813": [
+          {
+           "snaktype": "value",
+           "property": "P813",
+           "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+           "datavalue": {
+            "value": {
+             "time": "+2017-10-09T00:00:00Z",
+             "timezone": 0,
+             "before": 0,
+             "after": 0,
+             "precision": 11,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "type": "time"
+           },
+           "datatype": "time"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P2639",
+         "P1810",
+         "P813"
+        ]
+       },
+       {
+        "hash": "529e007553723e12925c04dd097d377b6d706b51",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "155e1a7322c5a7febad55feba5ba4c3a2656b1c4",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 2877812,
+             "id": "Q2877812"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P3630": [
+          {
+           "snaktype": "value",
+           "property": "P3630",
+           "hash": "0cf740e7d3a28e1b6202e431a413a9cd9b39ceee",
+           "datavalue": {
+            "value": "196023",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P1810": [
+          {
+           "snaktype": "value",
+           "property": "P1810",
+           "hash": "01a8297c95250a6dd2329d7224a224c03f6236a2",
+           "datavalue": {
+            "value": "Sasha Grey",
+            "type": "string"
+           },
+           "datatype": "string"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P3630",
+         "P1810"
+        ]
+       },
+       {
+        "hash": "48046edeecd1aab4f25db056f7f3edc613ffdbdb",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "c04fc0693267f634d34c8f832855e3593fff20b4",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 121335091,
+             "id": "Q121335091"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P854": [
+          {
+           "snaktype": "value",
+           "property": "P854",
+           "hash": "01e438a6a71e85b11d3ca20bc5efb5815ed750d0",
+           "datavalue": {
+            "value": "https://adultfilmindex.com/actor/45/sasha-grey",
+            "type": "string"
+           },
+           "datatype": "url"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P854"
+        ]
+       }
+      ]
+     }
+    ],
+    "P2048": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P2048",
+       "hash": "1508e01dde3216ab160e46f9b6f34c790a6b01d2",
+       "datavalue": {
+        "value": {
+         "amount": "+168",
+         "unit": "http://www.wikidata.org/entity/Q174728"
+        },
+        "type": "quantity"
+       },
+       "datatype": "quantity"
+      },
+      "type": "statement",
+      "id": "Q2709$1cddcf67-4373-00d6-9541-0f1c7993a14d",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d726d94f2a28f6f4bc1feb3f4d6e7915556e2fc6",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "3d23e26597756b4ee98aba1c09988f87817301af",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 379049,
+             "id": "Q379049"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P8718": [
+          {
+           "snaktype": "value",
+           "property": "P8718",
+           "hash": "3b0b23896bfa79893f2adc2feee3202815e6f890",
+           "datavalue": {
+            "value": "sasha-grey-255181",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P854": [
+          {
+           "snaktype": "value",
+           "property": "P854",
+           "hash": "ea6be0b961c23d81b19cdabd3eed633324f516f1",
+           "datavalue": {
+            "value": "https://avn.com/porn-stars/sasha-grey-255181.html",
+            "type": "string"
+           },
+           "datatype": "url"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P8718",
+         "P854"
+        ]
+       }
+      ]
+     }
+    ],
+    "P2067": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P2067",
+       "hash": "6dd1ca616abf20a6aab18f3d096ee93d6ef4b488",
+       "datavalue": {
+        "value": {
+         "amount": "+50",
+         "unit": "http://www.wikidata.org/entity/Q11570"
+        },
+        "type": "quantity"
+       },
+       "datatype": "quantity"
+      },
+      "type": "statement",
+      "id": "Q2709$57d0a12e-432c-f9c7-ced5-40eaba46900e",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "1911b2e6762e7abe0fa06cef837704ff1a7e58f8",
+        "snaks": {
+         "P12776": [
+          {
+           "snaktype": "value",
+           "property": "P12776",
+           "hash": "f53c845d1860182519377188d395ce0bd905edc8",
+           "datavalue": {
+            "value": "054f5d3f-9395-45ce-a550-558896fb2107",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P813": [
+          {
+           "snaktype": "value",
+           "property": "P813",
+           "hash": "207eee837bd6cbcb9596045fd18598dbfd0c5b0a",
+           "datavalue": {
+            "value": {
+             "time": "+2026-04-20T00:00:00Z",
+             "timezone": 0,
+             "before": 0,
+             "after": 0,
+             "precision": 11,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "type": "time"
+           },
+           "datatype": "time"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P12776",
+         "P813"
+        ]
+       }
+      ]
+     }
+    ],
+    "P21": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P21",
+       "hash": "5760796ff6ebc63aae12cdcbf509b07ebf0bd201",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 6581072,
+         "id": "Q6581072"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q2709$9D7318AC-D930-45C3-AEAD-7C05CFE1A0D5",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0c387befe2e1162991cf9e68b995bf9a7bc5c002",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 19938912,
+             "id": "Q19938912"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P268": [
+          {
+           "snaktype": "value",
+           "property": "P268",
+           "hash": "3f8cd962a535371dd2ba2f80ba38164602e0af61",
+           "datavalue": {
+            "value": "162260722",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P813": [
+          {
+           "snaktype": "value",
+           "property": "P813",
+           "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+           "datavalue": {
+            "value": {
+             "time": "+2015-10-10T00:00:00Z",
+             "timezone": 0,
+             "before": 0,
+             "after": 0,
+             "precision": 11,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "type": "time"
+           },
+           "datatype": "time"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P268",
+         "P813"
+        ]
+       }
+      ]
+     }
+    ],
+    "P1884": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1884",
+       "hash": "a50d7c4024add4acc42d84d8893a304dac4f24a7",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 1922956,
+         "id": "Q1922956"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q2709$A6E904BF-6F85-40C9-A938-E1A28B730113",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+        "snaks": {
+         "P143": [
+          {
+           "snaktype": "value",
+           "property": "P143",
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 206855,
+             "id": "Q206855"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ]
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1884",
+       "hash": "be7e8dd7c1d16ddb9180d820fdf58a52bbab4143",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 2367101,
+         "id": "Q2367101"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q2709$6013e141-4bef-8eaf-9095-985582fcb62c",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "48046edeecd1aab4f25db056f7f3edc613ffdbdb",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "c04fc0693267f634d34c8f832855e3593fff20b4",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 121335091,
+             "id": "Q121335091"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P854": [
+          {
+           "snaktype": "value",
+           "property": "P854",
+           "hash": "01e438a6a71e85b11d3ca20bc5efb5815ed750d0",
+           "datavalue": {
+            "value": "https://adultfilmindex.com/actor/45/sasha-grey",
+            "type": "string"
+           },
+           "datatype": "url"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P854"
+        ]
+       }
+      ]
+     }
+    ],
+    "P1340": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1340",
+       "hash": "a4aab3a4e22e117b77aae81910e0c54f1036a891",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 17122740,
+         "id": "Q17122740"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q2709$dce43b9d-415c-0127-296e-4c55c4269126",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "48046edeecd1aab4f25db056f7f3edc613ffdbdb",
+        "snaks": {
+         "P854": [
+          {
+           "snaktype": "value",
+           "property": "P854",
+           "hash": "01e438a6a71e85b11d3ca20bc5efb5815ed750d0",
+           "datavalue": {
+            "value": "https://adultfilmindex.com/actor/45/sasha-grey",
+            "type": "string"
+           },
+           "datatype": "url"
+          }
+         ],
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "c04fc0693267f634d34c8f832855e3593fff20b4",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 121335091,
+             "id": "Q121335091"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854",
+         "P248"
+        ]
+       }
+      ]
+     }
+    ],
+    "P27": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P27",
+       "hash": "52d0408c7915122e0519a22577f0cbdcb28f749b",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 30,
+         "id": "Q30"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "q2709$1aeaf83f-44cc-c489-8842-f22d31d6a4fb",
+      "rank": "normal"
+     }
+    ],
+    "P2003": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P2003",
+       "hash": "fdeb298c51094e9d2296a1d74c11816ffc507878",
+       "datavalue": {
+        "value": "sashagrey",
+        "type": "string"
+       },
+       "datatype": "external-id"
+      },
+      "type": "statement",
+      "qualifiers": {
+       "P12546": [
+        {
+         "snaktype": "value",
+         "property": "P12546",
+         "hash": "d93e25204449e24e4143dc6c39274b924f20f5b5",
+         "datavalue": {
+          "value": "28774093",
+          "type": "string"
+         },
+         "datatype": "external-id"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P12546"
+      ],
+      "id": "Q2709$C8BA5502-151B-4092-9F9E-F01BB90E4856",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "7cc21344fc695d42647d812d5500f3a34aade713",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "7164f2f39d8cbe1b53926da1f6bbfbfaee198ebf",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 209330,
+             "id": "Q209330"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       },
+       {
+        "hash": "326b7e7a6d273b0b291460fcc5467a0e814150fb",
+        "snaks": {
+         "P887": [
+          {
+           "snaktype": "value",
+           "property": "P887",
+           "hash": "f3e99660a4a99c505f45b32a146e9aba87ef75ef",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 1266546,
+             "id": "Q1266546"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "623cc8f0e2f65afe4d66b91962d354a2f3aa9a27",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 14005,
+             "id": "Q14005"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P434": [
+          {
+           "snaktype": "value",
+           "property": "P434",
+           "hash": "9547c1f9e0825a472907150bc6024f8c0ecb31a9",
+           "datavalue": {
+            "value": "2a33d974-ad9e-4b51-917e-fb9397bf82c6",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P813": [
+          {
+           "snaktype": "value",
+           "property": "P813",
+           "hash": "5bf6480fc1568af172b6c5e27c8ddc48f89c99d1",
+           "datavalue": {
+            "value": {
+             "time": "+2021-09-16T00:00:00Z",
+             "timezone": 0,
+             "before": 0,
+             "after": 0,
+             "precision": 11,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "type": "time"
+           },
+           "datatype": "time"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P887",
+         "P248",
+         "P434",
+         "P813"
+        ]
+       }
+      ]
+     }
+    ],
+    "P2002": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P2002",
+       "hash": "a9b9c036956e533b5ec3c7ea6762f0be100a1493",
+       "datavalue": {
+        "value": "sashagrey",
+        "type": "string"
+       },
+       "datatype": "external-id"
+      },
+      "type": "statement",
+      "qualifiers": {
+       "P6552": [
+        {
+         "snaktype": "value",
+         "property": "P6552",
+         "hash": "7c61cee6a3b269745a9d66774343804c84d597ae",
+         "datavalue": {
+          "value": "16089776",
+          "type": "string"
+         },
+         "datatype": "external-id"
+        }
+       ],
+       "P1552": [
+        {
+         "snaktype": "value",
+         "property": "P1552",
+         "hash": "62f0039d240f7eeba6c6908a0d8807a6188324a1",
+         "datavalue": {
+          "value": {
+           "entity-type": "item",
+           "numeric-id": 28378282,
+           "id": "Q28378282"
+          },
+          "type": "wikibase-entityid"
+         },
+         "datatype": "wikibase-item"
+        }
+       ],
+       "P3744": [
+        {
+         "snaktype": "value",
+         "property": "P3744",
+         "hash": "b6ae7abc68377ecfedad80ddced2a281ac475fcc",
+         "datavalue": {
+          "value": {
+           "amount": "+1382112",
+           "unit": "1"
+          },
+          "type": "quantity"
+         },
+         "datatype": "quantity"
+        }
+       ],
+       "P585": [
+        {
+         "snaktype": "value",
+         "property": "P585",
+         "hash": "7d6cb09fad609eba45b1ae8b272e4592c708c98b",
+         "datavalue": {
+          "value": {
+           "time": "+2020-04-14T00:00:00Z",
+           "timezone": 0,
+           "before": 0,
+           "after": 0,
+           "precision": 11,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+          },
+          "type": "time"
+         },
+         "datatype": "time"
+        }
+       ],
+       "P580": [
+        {
+         "snaktype": "value",
+         "property": "P580",
+         "hash": "f04324f2d872a751f8019579e12a9318d31aeeda",
+         "datavalue": {
+          "value": {
+           "time": "+2008-09-01T00:00:00Z",
+           "timezone": 0,
+           "before": 0,
+           "after": 0,
+           "precision": 10,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+          },
+          "type": "time"
+         },
+         "datatype": "time"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P6552",
+       "P1552",
+       "P3744",
+       "P585",
+       "P580"
+      ],
+      "id": "Q2709$8603194B-B870-4FA0-A41B-542E80A89759",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "64abc96b6946206e88ee47aed2e1679ac485a3d6",
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "c34208b35b041d6758e6b68814cd263cacdabb10",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 504063,
+             "id": "Q504063"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P1953": [
+          {
+           "snaktype": "value",
+           "property": "P1953",
+           "hash": "933dbd9e48a1e998794328c41550d38e6f650068",
+           "datavalue": {
+            "value": "1329903",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ],
+         "P813": [
+          {
+           "snaktype": "value",
+           "property": "P813",
+           "hash": "a8bb28cf40f2d9cfb878731c59c572eb224b09d2",
+           "datavalue": {
+            "value": {
+             "time": "+2021-10-19T00:00:00Z",
+             "timezone": 0,
+             "before": 0,
+             "after": 0,
+             "precision": 11,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "type": "time"
+           },
+           "datatype": "time"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P1953",
+         "P813"
+        ]
+       }
+      ]
+     }
+    ],
+    "P2031": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P2031",
+       "hash": "7cd03a31a40428f44bde08f9b31fed512fe29ada",
+       "datavalue": {
+        "value": {
+         "time": "+2006-00-00T00:00:00Z",
+         "timezone": 0,
+         "before": 0,
+         "after": 0,
+         "precision": 9,
+         "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        },
+        "type": "time"
+       },
+       "datatype": "time"
+      },
+      "type": "statement",
+      "id": "Q2709$6DB1F87B-81BB-4A45-BC61-FB940A7A3E2D",
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fde086a3505128811213f1290f3fa2b5350f63e4",
+        "snaks": {
+         "P143": [
+          {
+           "snaktype": "value",
+           "property": "P143",
+           "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 8449,
+             "id": "Q8449"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P4656": [
+          {
+           "snaktype": "value",
+           "property": "P4656",
+           "hash": "30ddfc37e306d8931ee3889001f0aaa1d0b8dca0",
+           "datavalue": {
+            "value": "https://es.wikipedia.org/w/index.php?title=Sasha_Grey&oldid=125701444",
+            "type": "string"
+           },
+           "datatype": "url"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

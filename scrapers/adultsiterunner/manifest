@@ -42,9 +42,9 @@ metadata:
   - AdultSiteRunner
   - Adult Site Runner
   preferred_phase: 2
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 7712a7b858967716d14a47b2218a890bd64c13a1524d4fa63db822aac34df848
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: e50f1ff846fb6adebe72c130db4720c8103c3f67a872c21e1fe1bbbea226d0ca
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

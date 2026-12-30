@@ -13,9 +13,9 @@ metadata:
   - EroProfile
   - Ero Profile
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 5c4b6e831fb49e896f85bca80b22284be32b551a709e6026e5b54ba6a83168cb
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: 85a92cd8035fd80c42fd169927bce7264c9e78f31fddfecd531069c945782178
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

@@ -6,6 +6,8 @@ performerByURL:
   - action: script
     url:
       - cruisingporn.com/tour/models/
+      - cruisingporn.com/verify/models/
+      - cruisingporn.com/models/
     script:
       - python3
       - cruisingporn_scraper.py

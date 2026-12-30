@@ -14,9 +14,9 @@ metadata:
   - ThisVid
   - This Vid
   preferred_phase: 3
-version: "20261229.115755"
-date: "2026-12-29 11:57:55"
-content_hash: 46cfaadb2a364a6381a74d8bcad555c0cc428292619a8acbbc206207b95d85a0
+version: "20261230.090524"
+date: "2026-12-30 09:05:24"
+content_hash: fc4c47f4222604206ead190482b3d190cf3c2ff25e471e032a4020dc3a77d10d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:
