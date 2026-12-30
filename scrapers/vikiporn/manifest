@@ -1,5 +1,5 @@
 id: vikiporn
-name: "VikiPorn (XS)"
+name: "VikiPorn"
 metadata:
   description: Scene and performer metadata for vikiporn.com (KVS flashvars).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - VikiPorn
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 63ab00d98404520b1f6524556850464d3be08347cbd6c41fc5d143de88a8d5c8
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b7151290bbd3687213970811b6f63212f128faad3ac9b3666a3029dde371fec9
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

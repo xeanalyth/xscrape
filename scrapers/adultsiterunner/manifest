@@ -1,5 +1,5 @@
 id: adultsiterunner
-name: "AdultSiteRunner (XS)"
+name: "AdultSiteRunner"
 metadata:
   description: "Metadata-only Stash scraper for AdultSiteRunner (adopted from the community AdultSiteRunner scraper); no local yt-dlp extractor is shipped."
   index_url: https://daddycarl.com/
@@ -42,9 +42,9 @@ metadata:
   - AdultSiteRunner
   - Adult Site Runner
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: e50f1ff846fb6adebe72c130db4720c8103c3f67a872c21e1fe1bbbea226d0ca
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: cf62ae9b0940e80c257e632602d5ad95aba73681e7fd57934a8343008020d1b3
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

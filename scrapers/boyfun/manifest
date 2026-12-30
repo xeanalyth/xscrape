@@ -1,5 +1,5 @@
 id: boyfun
-name: "BoyFun (XS)"
+name: "BoyFun"
 metadata:
   description: "Metadata-only Stash scraper for BoyFun (adopted from the community BoyFun scraper); no local yt-dlp extractor is shipped."
   index_url: https://boyfun.com/
@@ -16,9 +16,9 @@ metadata:
   - BoyFun
   - Boy Fun
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: c769a64532ab9134a94ee4f31513184c797003d904b579656825dae6f1031a61
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: be5379a8d06889b42210ba50821c2e062602a1447f1413a7a8a4911fb401621f
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

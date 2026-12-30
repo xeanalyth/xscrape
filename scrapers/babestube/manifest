@@ -1,5 +1,5 @@
 id: babestube
-name: "BabesTube (XS)"
+name: "BabesTube"
 metadata:
   description: Scene and performer metadata for babestube.com (KVS flashvars).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - Babes Tube
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 050dcaa92964a402ced3c1d921e5b0f808996cdf401126dfd557a1644f0ad135
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ae762b876e6966d521b2f37be9adb65d1946e15660aa2b3d6aa571732df134f5
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

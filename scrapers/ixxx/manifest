@@ -1,5 +1,5 @@
 id: ixxx
-name: "iXXX (XS)"
+name: "iXXX"
 metadata:
   description: Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD).
   index_url: https://ixxx.com/new
@@ -20,9 +20,9 @@ metadata:
   - i XXX
   preferred_phase: 3
 # First 8 characters of SHA-256(ixxx.yml + ixxx_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 07571ae8a4c792852a370a42f0c26b3155a1dedefea341c65e481ab40c0a4166
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 1924957d9d2e62fe15725e6ba19ffc9214a6c0cc86d628a3dc87f113d95e5b70
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

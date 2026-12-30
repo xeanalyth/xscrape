@@ -1,5 +1,5 @@
 id: nubiles
-name: "Nubiles (XS)"
+name: "Nubiles"
 metadata:
   description: Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only network package; full scenes require a membership and public pages may present a Cloudflare Turnstile challenge (set NUBILES_COOKIES to a verified browser Cookie header when available).
   scene_urls:
@@ -210,9 +210,9 @@ metadata:
   - Teacher Fucks Teens
   - Younger Mommy
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 116827c3b9ea5296d61d0a55510b93d8363f0efdb3ed03e618ed9ec12a0a4492
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: f5de78ec2a98ad26ed64dabd8961e1da6e1bbd1466a6924cc3f997e702833f23
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

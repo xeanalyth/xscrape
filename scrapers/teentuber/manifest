@@ -1,5 +1,5 @@
 id: teentuber
-name: "TeenTuber (XS)"
+name: "TeenTuber"
 metadata:
   description: Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards).
   scene_urls:
@@ -11,9 +11,9 @@ metadata:
   - TeenTuber
   - Teen Tuber
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 750c91c5934c87b0b6bf1d030fe9c218fc3af8f272b6280da9f27508ec4ae6f3
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c83d7b96f3166f0374cb1a8b94ebda4a51c6f32916c164e54742b000e0bf5907
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

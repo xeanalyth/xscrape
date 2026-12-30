@@ -1,5 +1,5 @@
 id: sweet-pornstars
-name: "Sweet Pornstars (XS)"
+name: "Sweet Pornstars"
 metadata:
   description: "Metadata-only scene, gallery and performer scraper for sweet-pornstars.com, an index of pornstar scene photo galleries served by the site JSON API; no yt-dlp extractor is shipped."
   index_url: https://sweet-pornstars.com/scenes/
@@ -17,9 +17,9 @@ metadata:
   - SweetPornstars
   - Sweet-Pornstars
   preferred_phase: 3
-version: "20261230.133213"
-date: "2026-12-30 13:32:13"
-content_hash: 9cfff6f9740cb04a4a239e759e03a9e20423b0175d7fa2fefdfd75ba322dbf08
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b13e1176c6cf1c4501733455eeff6fb5e4d1ca84037908cd4924602ac46656cf
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

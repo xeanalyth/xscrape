@@ -1,4 +1,4 @@
-name: "HDZog (XS)"
+name: "HDZog"
 
 # Stash script scraper. The Python script does exact-title matching and can
 # batch scrape from the CLI. Keep hdzog_scraper.py next to this file, or

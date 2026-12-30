@@ -1,4 +1,4 @@
-name: "Hegre (XS)"
+name: "Hegre"
 
 # hegre.com renders pages in a locale guessed from the requester's IP, so the
 # script forces ?locale=en on every page request. Final scene/gallery/performer

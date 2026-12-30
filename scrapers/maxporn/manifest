@@ -1,5 +1,5 @@
 id: maxporn
-name: "MAX.PORN (XS)"
+name: "MAX.PORN"
 metadata:
   description: Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor).
   index_url: https://max.porn/search/?q=hd
@@ -14,9 +14,9 @@ metadata:
   - MAX PORN
   - MAXPORN
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 5862dddbf1e4bd8521c258d91bb25df80c6834af7479eb3bc32060254558b7e2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 65558a7d82884eaaf1d7bed476f5544397a31da64107933db9a6b7b21ac6fb9f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

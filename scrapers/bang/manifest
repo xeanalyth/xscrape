@@ -1,5 +1,5 @@
 id: bang
-name: "Bang (XS)"
+name: "Bang"
 metadata:
   description: Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only).
   gallery_urls:
@@ -22,9 +22,9 @@ metadata:
   trigger_words:
   - Bang
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: c85d166b6949b44a73c3cb0c46decda2e1e8ef75e838fa003571eb1a2751cb6e
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a4eb3179e6ef1039cb8ec10b6a0ce760285936bc35d367d4705c348b9240a2fb
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

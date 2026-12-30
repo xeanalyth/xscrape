@@ -1,5 +1,5 @@
 id: youngtek
-name: "Youngtek (XS)"
+name: "Youngtek"
 metadata:
   description: Scene and performer metadata for the Youngtek tube aggregator (empflix.com and tnaflix.com; schema.org VideoObject, scene tags, profile pages and local yt-dlp extractors for the signed MP4 sources).
   performer_urls:
@@ -17,9 +17,9 @@ metadata:
   - TNAFlix
   - TNA Flix
   preferred_phase: 3
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: dcb3250d028637a4231e9164f3a9c60448fcee65723ca979c0a2f34923edb8e2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c25d68cd31f76e26c090a76811024e71fffc0d45cea4ca5e7b42b9e6b67caa11
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

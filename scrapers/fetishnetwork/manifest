@@ -1,5 +1,5 @@
 id: fetishnetwork
-name: "Fetishnetwork (XS)"
+name: "Fetishnetwork"
 metadata:
   description: "Metadata-only Stash scraper for Fetishnetwork (adopted from the community FetishNetwork scraper); no local yt-dlp extractor is shipped."
   index_url: https://fetishnetwork.com/
@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - Fetishnetwork
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 1b004a38e28cce00bff130fc640bb32aa4ea804afe3d260c42c0ff92a5d83ab0
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 30770ef0e4a1c476861f426a542900aa74fd332733ac2ad68c976d4fecd3f1fb
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

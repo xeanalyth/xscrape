@@ -1,5 +1,5 @@
 id: playvids
-name: "PlayVids (XS)"
+name: "PlayVids"
 metadata:
   description: Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - PlayVids
   - Play Vids
   preferred_phase: 3
-version: "20261230.124356"
-date: "2026-12-30 12:43:56"
-content_hash: b60a3558378eaeb410187645fced58fda38c6bac51e4dcdebd4106c0689ed6c2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 13f764acab0bc80c4c0f7fd54a9f5d34964f4f147029e89296e624da700d89f5
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

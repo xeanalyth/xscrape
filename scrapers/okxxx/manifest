@@ -1,5 +1,5 @@
 id: okxxx
-name: "OK.XXX (XS)"
+name: "OK.XXX"
 metadata:
   description: Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - OK XXX
   - OKXXX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 5ebe3bc430b6f31616887a526042ada0b633c34ad7ba6d2d3e362dc42ce400b2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c84b068ec10c59286a7f1822f81b2cc6abfd63dbc195fd64d75999bce7a39255
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

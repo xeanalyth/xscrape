@@ -51,7 +51,7 @@ def test_manifest_content_hash_matches_files():
 def test_manifest_metadata_fields():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     assert re.search(r"^id: bdsmstreak$", manifest, re.M)
-    assert 'name: "BDSMStreak (XS)"' in manifest
+    assert 'name: "BDSMStreak"' in manifest
     assert "  category: aggregator" in manifest
     assert "  preferred_phase: 3" in manifest
     assert "  - BDSMStreak" in manifest

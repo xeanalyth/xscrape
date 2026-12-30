@@ -1,5 +1,5 @@
 id: hegre
-name: "Hegre (XS)"
+name: "Hegre"
 metadata:
   description: Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).
   gallery_urls:
@@ -16,9 +16,9 @@ metadata:
   trigger_words:
   - Hegre
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: da4265a2f13cc8a8ceb3b08e18da1be6a2c6693dfc686ee9a290f0eadcdd0989
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d98da8746b7f8b1fe528b16ed78eae9b494fe3eb556da9978a55e21c323a2c09
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

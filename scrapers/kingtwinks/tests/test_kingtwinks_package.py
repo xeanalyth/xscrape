@@ -23,7 +23,7 @@ def manifest_text():
 
 def test_manifest_id_matches_directory():
     assert re.search(r"^id: kingtwinks$", manifest_text(), re.M)
-    assert re.search(r'^name: "King Twinks \(XS\)"$', manifest_text(), re.M)
+    assert re.search(r'^name: "King Twinks"$', manifest_text(), re.M)
 
 
 def test_manifest_lists_the_yaml_and_scraper():

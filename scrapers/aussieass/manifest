@@ -1,5 +1,5 @@
 id: aussieass
-name: "AussieAss (XS)"
+name: "AussieAss"
 metadata:
   description: "Metadata-only Stash scraper for AussieAss (adopted from the community AussieAss scraper); no local yt-dlp extractor is shipped."
   index_url: https://aussieass.com/
@@ -12,9 +12,9 @@ metadata:
   - AussieAss
   - Aussie Ass
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 3b231fc7d28b7cbd325c9878de94c36cf546081cae672c771ed54822c5b7cb14
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d63ef89f6fc181c54c3b7de71193135e7e63b59c00e668a1879dd33d1489383c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

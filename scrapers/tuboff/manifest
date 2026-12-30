@@ -1,5 +1,5 @@
 id: tuboff
-name: "Tuboff (XS)"
+name: "Tuboff"
 metadata:
   description: Scene and performer metadata for tuboff.com (title, description, artwork, date, duration, cast, tags, studio; pornstar pages). Direct MP4s are handled by yt-dlp's bundled generic extractor.
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   trigger_words:
   - Tuboff
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 0447ce426bf0d91fa975a295cfd7d465d59d0722c5ce782b89f0351e1cc8e356
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b67d8c28f7833e5fcbf82cbb384595f5e86a5485de386cbc52a489eb00561f2b
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

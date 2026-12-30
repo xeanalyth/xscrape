@@ -153,7 +153,7 @@ def test_scaffold_creates_valid_package_and_check_passes(tmp_path, capsys):
     assert result == 0
     package = repo / "scrapers" / "example"
     manifest = (package / "manifest").read_text(encoding="utf-8")
-    assert 'name: "Example Site (XS)"' in manifest
+    assert 'name: "Example Site"' in manifest
     assert "Metadata-only" in manifest
     assert "  category: aggregator" in manifest
     assert "  preferred_phase: 3" in manifest
@@ -167,7 +167,7 @@ def test_scaffold_creates_valid_package_and_check_passes(tmp_path, capsys):
                    "performerByName", "performerByFragment"):
         assert f"{action}:" in yaml_text
         assert yaml_text.count(f"--stash\n") >= 1
-    assert 'name: "Example Site (XS)"' in yaml_text
+    assert 'name: "Example Site"' in yaml_text
     assert (package / "README.md").is_file()
 
     live = tomllib.loads(

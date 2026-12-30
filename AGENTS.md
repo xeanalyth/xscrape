@@ -188,12 +188,12 @@ convention.
 The scraper YAML `name` carries the display name. Use the name as the site
 writes it, including its spacing and capitalisation (`Darkness Porn`, `Bang
 Bros`, `EPORNER`), rather than the domain string. Every scraper YAML and
-manifest `name` is quoted and suffixed with ` (XS)` (for example
-`name: "Darkness Porn (XS)"`) so xscrape scrapers sort alongside community
-scrapers in Stash and the Scrape Orchestrator while still standing out. The
-YAML filename stays lowercase and determines the installed Stash scraper ID.
-`--scrapers` accepts either the directory name or the manifest id,
-case-insensitively.
+manifest `name` is quoted and uses that plain display name, without an `(XS)`
+suffix (for example `name: "Darkness Porn"`); Scrape Orchestrator badges
+xscrape scrapers itself. Keep the name unchanged between the manifest and
+YAML so they sort together in Stash and Orchestrator. The YAML filename stays
+lowercase and determines the installed Stash scraper ID. `--scrapers` accepts
+either the directory name or the manifest id, case-insensitively.
 
 ## Community scraper adoption
 
@@ -300,9 +300,9 @@ process:
    family package when the site runs on that shared runtime; otherwise create a
    standalone package under `scrapers/<id>/` only for an independent site or
    brand outside a shared runtime. The package id is the lowercase
-   directory/manifest id, the Stash YAML name is the site display name plus
-   ` (XS)`, the YAML filename is lowercase and the site script is
-   `<id>_scraper.py`. Prefer shared helpers (`xscrape_common`) over
+   directory/manifest id, the Stash YAML name is the site display name
+   without an `(XS)` suffix, the YAML filename is lowercase and the site
+   script is `<id>_scraper.py`. Prefer shared helpers (`xscrape_common`) over
    site-specific copies.
 4. **Implement the scraper.** Include a standalone CLI and the
    `--stash <camelCaseOperation>` protocol; support every Stash action the

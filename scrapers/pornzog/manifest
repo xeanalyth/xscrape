@@ -1,5 +1,5 @@
 id: pornzog
-name: "PornZog (XS)"
+name: "PornZog"
 metadata:
   description: Scene and performer metadata for pornzog.com (HTML pages and partner players).
   performer_urls:
@@ -14,9 +14,9 @@ metadata:
   preferred_phase: 3
 # First 8 characters of SHA-256(pornzog.yml + pornzog_scraper.py), so script
 # changes also bump the package version.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 075c90f11a12260a2de47eecba7adf16484cebf9230c0908ad1432820915cfc9
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ae40b47d3538f804582ae8771185a62dbe545511dc168782294891ae94792375
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

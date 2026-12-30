@@ -1,5 +1,5 @@
 id: sexcom
-name: "Sex.com (XS)"
+name: "Sex.com"
 metadata:
   description: Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - Sex com
   - Sexcom
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 6c04c377bf5dc6220943910a31e548236474459581ffb9b5db3679cb39c7853b
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 1c5f7e8d248543bd779c73bfd088929ed664f0d7c90a76a3217b7ddb0927122d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

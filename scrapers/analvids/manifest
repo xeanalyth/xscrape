@@ -1,5 +1,5 @@
 id: analvids
-name: "AnalVids (XS)"
+name: "AnalVids"
 metadata:
   description: Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages.
   performer_urls:
@@ -16,9 +16,9 @@ metadata:
   - Anal Vids
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 121ee00653eefa9e4f94a631936c73dcb1e16b8ecf302ebfbf61ae9105b1b046
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a8634e34331571a2068457d4be55317adff2e745b502bfc42c5e08e0db051ccd
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

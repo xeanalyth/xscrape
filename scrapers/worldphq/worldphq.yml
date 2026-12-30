@@ -1,4 +1,4 @@
-name: "WorldPHQ (XS)"
+name: "WorldPHQ"
 
 # WorldPHQ is a free tube aggregator running a custom "phono" theme. Scene
 # URLs are query URLs, /?video=<id>&category=<name>, and search is /?k=<text>.

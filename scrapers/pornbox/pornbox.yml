@@ -1,4 +1,4 @@
-name: "Pornbox (XS)"
+name: "Pornbox"
 
 # Script scraper for Pornbox. Every operation accepts the explicit
 # --stash <camelCaseOperation> form. sceneByQueryFragment is required for

@@ -1,5 +1,5 @@
 id: yourvids
-name: "YourVids (XS)"
+name: "YourVids"
 metadata:
   description: "Metadata-only Stash scraper for YourVids (adopted from the community YourVids scraper); no local yt-dlp extractor is shipped."
   index_url: https://yourvids.com/
@@ -15,9 +15,9 @@ metadata:
   - YourVids
   - Your Vids
   preferred_phase: 3
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: a87fbee7561af0348d285ef2d19a3ac7ba97ff965c6c4f00d5fd12376eae0028
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: e3e36a834653ab8883db83897ce61605c5a765f32875c24477fbaded41787020
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

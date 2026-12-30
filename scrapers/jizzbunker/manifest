@@ -1,5 +1,5 @@
 id: jizzbunker
-name: "JizzBunker (XS)"
+name: "JizzBunker"
 metadata:
   description: Scene metadata for jizzbunker.com and jizzbunker2.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).
   scene_urls:
@@ -12,9 +12,9 @@ metadata:
   - JizzBunker
   - Jizz Bunker
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: c25b58ca064671addadb2928a1aafd5e7ca6778d92b1912598ae7d14c590bff3
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ae7c10734b8b82f3666d8557859d4de830addf3a7ba5399931c4d2b43c78598e
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

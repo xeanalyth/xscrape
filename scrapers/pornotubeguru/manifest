@@ -1,5 +1,5 @@
 id: pornotubeguru
-name: "PornoTubeguru (XS)"
+name: "PornoTubeguru"
 metadata:
   description: Scene metadata for pornotubeguru.com (free phono-theme tube aggregator; tags, HLS stream, Cloudflare solver fallback). No performer pages.
   performer_urls: []
@@ -11,9 +11,9 @@ metadata:
   - PornoTubeguru
   - Porn Tubeguru
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: acf99c434fbe1b673f64229435bae06103e21583b7c4828bc029098b1905d6fd
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: def04ee14e63beaf29672914dea1a91827560765dc40d7333de29545e8037f36
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,5 +1,5 @@
 id: boundheat
-name: "Bound Heat (XS)"
+name: "Bound Heat"
 metadata:
   description: "Metadata-only Stash scraper for Bound Heat (adopted from the community BoundHeat scraper); no local yt-dlp extractor is shipped."
   index_url: https://boundheat.com/
@@ -12,9 +12,9 @@ metadata:
   - BoundHeat
   - Bound Heat
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 7106312597ceb99600116d0e80895b23d1a9d1de791e407f960e0f0ca86bd392
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: eed6e4c6a17d4a0536a0481816da6129fe23cbab8b7c565892d01e664bc81704
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

@@ -1,5 +1,5 @@
 id: peekvids
-name: "PeekVids (XS)"
+name: "PeekVids"
 metadata:
   description: Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - PeekVids
   - Peek Vids
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 954d1fff21fac6a1c719f20eba5d987125b6104b30163cb179858cb37bf2fc05
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 7b8066418bd9ad1b9477772f69ff5400803a59068bd0e97b0fe98f5f25aa52b0
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

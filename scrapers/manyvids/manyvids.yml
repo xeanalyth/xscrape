@@ -1,4 +1,4 @@
-name: "ManyVids (XS)"
+name: "ManyVids"
 
 # ManyVids has a public BFF/API behind the storefront. The script reads the
 # same endpoints the community JSON scraper used. Search results intentionally

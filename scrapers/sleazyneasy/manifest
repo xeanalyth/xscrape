@@ -1,5 +1,5 @@
 id: sleazyneasy
-name: "Sleazy N Easy (XS)"
+name: "Sleazy N Easy"
 metadata:
   description: Scene and performer metadata for sleazyneasy.com (KVS flashvars).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - SleazyNEasy
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: b3d119290dff4434b6b26cd420808bdad124032247af0a160a4b8924e435e896
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ed78a97b95ca79662974023b13e530b4e5b10c227cac222c5ce8ba3af94deb85
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

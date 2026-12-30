@@ -1,5 +1,5 @@
 id: thisvid
-name: "ThisVid (XS)"
+name: "ThisVid"
 metadata:
   description: "Metadata-only Stash scraper for ThisVid (adopted from the community ThisVid scraper); no local yt-dlp extractor is shipped."
   index_url: https://thisvid.com/
@@ -14,9 +14,9 @@ metadata:
   - ThisVid
   - This Vid
   preferred_phase: 3
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: fc4c47f4222604206ead190482b3d190cf3c2ff25e471e032a4020dc3a77d10d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 20a9dec16e9a420c94eee68d888e18938c1783f2f5169b0a5b3d4e2d2c5da020
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

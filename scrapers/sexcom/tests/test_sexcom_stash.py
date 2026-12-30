@@ -283,7 +283,7 @@ def test_manifest_and_yaml():
     manifest = (PACKAGE / "manifest").read_text(encoding="utf-8")
     yml = (PACKAGE / "sexcom.yml").read_text(encoding="utf-8")
     assert "id: sexcom" in manifest
-    assert 'name: "Sex.com (XS)"' in manifest
+    assert 'name: "Sex.com"' in manifest
     assert "  - sex.com/en/videos/" in manifest
     assert "  - sex.com/en/pornstars/" in manifest
     assert "- sexcom.yml" in manifest

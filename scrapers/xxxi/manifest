@@ -1,5 +1,5 @@
 id: xxxi
-name: "XXXi.PORN (XS)"
+name: "XXXi.PORN"
 metadata:
   description: Scene and performer metadata for xxxi.porn (KVS flashvars, categories, tags and model pages).
   performer_urls:
@@ -14,9 +14,9 @@ metadata:
   - XXXi PORN
   - XXXiPORN
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 0e41fbf64c7ec2bd4773de5e98991516a196146a8e8fa1782f38cf3ede552f3b
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 8b271e1f437fe2ff75ee7da43dcbc0ef1505cefb8b19b87c6212fff586c70e6a
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

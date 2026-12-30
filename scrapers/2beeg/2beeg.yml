@@ -1,4 +1,4 @@
-name: "2beeg (XS)"
+name: "2beeg"
 
 # 2beeg serves scene pages at /video/<id>/<slug>.html with a direct MP4 source
 # in Open Graph metadata and <source>. Tag/search listings live at

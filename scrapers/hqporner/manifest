@@ -1,5 +1,5 @@
 id: hqporner
-name: "HQPorner (XS)"
+name: "HQPorner"
 metadata:
   description: Scene and performer metadata for hqporner.com (HTML pages and partner players).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   preferred_phase: 3
 # First 8 characters of SHA-256(hqporner.yml + hqporner_scraper.py), so script
 # changes also bump the package version.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: cbbe22caf3ce97c8c110dd070fe420e43c6aef6f116087b5c64921971c56796b
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 811d7c5f420cd2635cb1b4f1b8c410895baba66c15ccbab155019df4835d4f06
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

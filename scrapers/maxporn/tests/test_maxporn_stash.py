@@ -341,7 +341,7 @@ def test_no_proxy_private_hosts():
 def test_package_manifest_and_yaml_declare_all_actions():
     manifest = (PACKAGE / "manifest").read_text(encoding="utf-8")
     assert re.search(r"^id: maxporn$", manifest, re.M)
-    assert re.search(r'^name: "MAX\.PORN \(XS\)"$', manifest, re.M)
+    assert re.search(r'^name: "MAX\.PORN"$', manifest, re.M)
     assert "maxporn.yml" in manifest
     assert "maxporn_scraper.py" in manifest
 

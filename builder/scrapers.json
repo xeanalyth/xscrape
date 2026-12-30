@@ -44,7 +44,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for 01tube.com (JSON API based).",
     "disabled": false
   },
@@ -93,7 +93,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for 12milf.com (schema.org VideoObject, Clean Tube Player base64 sources and WordPress actors taxonomy). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -141,7 +141,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for 2beeg.me (Open Graph video pages, direct MP4 source and tag search).",
     "disabled": false
   },
@@ -191,7 +191,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for 3movs.com (KVS flashvars).",
     "disabled": false
   },
@@ -243,7 +243,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr).",
     "disabled": false
   },
@@ -291,7 +291,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for abbywinters.com amateur shoots. Metadata-only studio package; full videos require a membership.",
     "disabled": false
   },
@@ -342,7 +342,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AbuseMe (adopted from the community AbuseMe scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -395,7 +395,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, movie group and performer metadata for adultempire.com and adultdvdempire.com VOD titles and clips. Metadata-only marketplace package; media availability depends on the customer account/trailer.",
     "disabled": false
   },
@@ -774,7 +774,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Adult Time network, including Evil Angel, GenderXFilms, Taboo Heat, Female Submission, 21Sextury and Burning Angel (Algolia freetour API).",
     "disabled": false
   },
@@ -856,7 +856,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:16:04.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AdultEmpireCash (adopted from the community AdultEmpireCash scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -907,7 +907,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AdultFilmDatabase (adopted from the community AdultFilmDatabase scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -956,7 +956,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T10:30:45.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Group and performer metadata for adultfilmindex.com (Stash JSON API).",
     "disabled": false
   },
@@ -1011,7 +1011,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AdultPrime (adopted from the community AdultPrime scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1091,7 +1091,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AdultSiteRunner (adopted from the community AdultSiteRunner scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1140,7 +1140,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for alohatube.com (aggregator cards, /ktm redirects, destination OpenGraph fallback).",
     "disabled": false
   },
@@ -1188,7 +1188,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for analdin.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -1241,7 +1241,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for AnalVids, PissVids and BustyWorld (DDF network) via the public search API and server-rendered pages.",
     "disabled": false
   },
@@ -1290,7 +1290,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for anyporn.com (JSON-LD, HTML info block and site search, plus MP4 sources).",
     "disabled": false
   },
@@ -1340,7 +1340,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for apornvideo.com (title, artwork, date, duration, model, tags) plus /porn/ search-page performer lookup and a yt-dlp HLS extractor.",
     "disabled": false
   },
@@ -1387,7 +1387,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-30T13:35:14.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for assylum.com BDSM session pages. Metadata-only studio package; full scenes require a membership.",
     "disabled": false
   },
@@ -1437,7 +1437,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Aussie Fellatio Queens (adopted from the community AussieFelatioQueens scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1488,7 +1488,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for AussieAss (adopted from the community AussieAss scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1537,7 +1537,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and uploader metadata for avexxx.com (gtube layout; no performer search).",
     "disabled": false
   },
@@ -1587,7 +1587,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for aznude.com (HTML, celebrity catalogue and token-gated search).",
     "disabled": false
   },
@@ -1644,7 +1644,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Baberotica (adopted from the community Baberotica scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1694,7 +1694,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for babestube.com (KVS flashvars).",
     "disabled": false
   },
@@ -1752,7 +1752,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, performer, group and gallery metadata for bang.com, bangpremium.com and yngr.com (OpenGraph/JSON-LD, hydrated title search; member videos have previews only).",
     "disabled": false
   },
@@ -1819,7 +1819,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for the BangBros network via the Aylo catalogue API, with a BangUSA HTML fallback for promotional scene and performer pages that are not in the catalogue (title, studio, cast, description, image; no date or tags; full videos are membership-only).",
     "disabled": false
   },
@@ -1871,7 +1871,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for BBW Highway (adopted from the community BBWHighway scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -1921,7 +1921,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for bdsmhole.com (KVS flashvars).",
     "disabled": false
   },
@@ -1977,7 +1977,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T18:23:41.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for bdsmstreak.com BDSM tube videos (schema.org VideoObject, performer pages and a local yt-dlp extractor for the direct MP4 sources).",
     "disabled": false
   },
@@ -2031,7 +2031,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T18:30:31.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, performer and gallery metadata for bdsmvilla.com via its public JSON API.",
     "disabled": false
   },
@@ -2081,7 +2081,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for bdsmx-porn.com (JSON API based).",
     "disabled": false
   },
@@ -2129,7 +2129,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for beeg.com (Externulls fact API).",
     "disabled": false
   },
@@ -2179,7 +2179,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards).",
     "disabled": false
   },
@@ -2230,7 +2230,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for bigvideo.net (JSON-LD, source tube, categories and AJAX search).",
     "disabled": false
   },
@@ -2298,7 +2298,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for the Blurred Media network (HotGuysFuck, GayHoopla, SugarDaddyPorn, BiGuysFuck and HotGuysHouse). Metadata-only; full scenes are members-only and the public preview is a short trailer.",
     "disabled": false
   },
@@ -2349,7 +2349,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for BondageCafe (adopted from the community BondageCafe scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2400,7 +2400,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for BornToBeBound (adopted from the community BornToBeBound scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2451,7 +2451,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Bound Heat (adopted from the community BoundHeat scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2502,7 +2502,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for BoyCrush Network (adopted from the community BoyCrush scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2621,7 +2621,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).",
     "disabled": false
   },
@@ -2675,7 +2675,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for BoyFun (adopted from the community BoyFun scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -2739,7 +2739,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API.",
     "disabled": false
   },
@@ -2787,7 +2787,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for camsoda.com (recorded model clips, free exclusive videos and live model profiles; embedded JSON state, free HLS/MP4 media).",
     "disabled": false
   },
@@ -2835,7 +2835,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for classicretrosex.com (free tube aggregator with query scene URLs; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -2891,7 +2891,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and gallery metadata for clubseventeen.com and clubsweethearts.com. Metadata-only studio package; full videos and photosets require a membership; public scene URLs redirect to the /verify/ landing until a member session is supplied through CLUBSEVENTEEN_COOKIES.",
     "disabled": false
   },
@@ -2954,7 +2954,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for Corbin Fisher, Bi College Fucks and Hot College Fucks public trailer/model pages. Metadata-only network package; full scenes require a membership.",
     "disabled": false
   },
@@ -3004,7 +3004,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for crazyporn.xxx (KVS; Cloudflare via FlareSolverr; scenes embed the Love4Porn player).",
     "disabled": false
   },
@@ -3057,7 +3057,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:16:04.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for CruisingPorn (adopted from the community CruisingPorn scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3108,7 +3108,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for CuckoldWish (adopted from the community CuckoldWish scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3159,7 +3159,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for cumeatingcuckolds.com (OpenGraph/JSON-LD tour pages and model profiles; no title search, full scenes are members-only).",
     "disabled": false
   },
@@ -3219,7 +3219,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API.",
     "disabled": false
   },
@@ -3375,7 +3375,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T09:36:20.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only network package; public pages expose previews/trailers.",
     "disabled": false
   },
@@ -3425,7 +3425,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for darknessporn.com (JSON-LD).",
     "disabled": false
   },
@@ -3474,7 +3474,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for definebabe.com (script based).",
     "disabled": false
   },
@@ -3524,7 +3524,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for drtuber.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -3574,7 +3574,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for eastboys.com (JSON-LD).",
     "disabled": false
   },
@@ -3624,7 +3624,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for ENFHub (adopted from the community ENFHub scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3674,7 +3674,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for eporner.com via the public Eporner API v2.",
     "disabled": false
   },
@@ -3726,7 +3726,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for EroProfile (adopted from the community EroProfile scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -3776,7 +3776,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for eros.ws, which catalogues free previews and links full videos to external stores. Metadata only; full videos are paid or membership-gated on the hosting stores.",
     "disabled": false
   },
@@ -3825,7 +3825,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for exploitedteens.com public preview pages and members.exploitedteens.com scene pages (members pages use optional EXPLOITEDTEENS_COOKIES). Metadata-only studio package; full videos require a membership.",
     "disabled": false
   },
@@ -3880,7 +3880,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for ExploitedX (adopted from the community ExploitedX scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4233,7 +4233,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T10:30:45.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for the ExtremeMoviePass network of studio brands (public Next.js page data and search API).",
     "disabled": false
   },
@@ -4288,7 +4288,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for fakings.com (FAKNetworks API and Next.js preview pages).",
     "disabled": false
   },
@@ -4345,7 +4345,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for the Family Therapy XXX WordPress network (familytherapyxxx.com, analtherapyxxx.com, momcomesfirst.com and perfectgirlfriend.com). Metadata-only network package; free pages are trailers/previews.",
     "disabled": false
   },
@@ -4423,7 +4423,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for faphouse.com and fhchannel.com (view-state JSON, HTML and site search), including the 18Videoz/Discreet Access studio catalogue. Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -4471,7 +4471,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4).",
     "disabled": false
   },
@@ -4524,7 +4524,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel).",
     "disabled": false
   },
@@ -4574,7 +4574,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Femjoy (adopted from the community Femjoy scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4624,7 +4624,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Fetishnetwork (adopted from the community FetishNetwork scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -4674,7 +4674,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search).",
     "disabled": false
   },
@@ -4725,7 +4725,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, group and performer metadata for freeones.com (metadata-only; full media is paid or external). Rewritten from the community FreeonesCommunity scraper.",
     "disabled": false
   },
@@ -4774,7 +4774,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for fuxxx.com (JSON API based).",
     "disabled": false
   },
@@ -4822,7 +4822,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata).",
     "disabled": false
   },
@@ -4882,7 +4882,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API.",
     "disabled": false
   },
@@ -4934,7 +4934,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for gay.bingo (microdata, videoInfo JSON, linked models, tags, model profiles and title search).",
     "disabled": false
   },
@@ -4983,7 +4983,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for gay0day.com (KVS JSON-LD, info rows, model pages and title search).",
     "disabled": false
   },
@@ -5037,7 +5037,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:16:04.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for GayAdultEmpire (adopted from the community GayAdultEmpire scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5168,7 +5168,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5217,7 +5217,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme).",
     "disabled": false
   },
@@ -5265,7 +5265,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor).",
     "disabled": false
   },
@@ -5318,7 +5318,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T18:28:35.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for hcbdsm.com BDSM tube videos via its public JSON API, with a local yt-dlp extractor for the direct MP4 sources.",
     "disabled": false
   },
@@ -5369,7 +5369,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for HDPorn (adopted from the community HDPorn scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -5418,7 +5418,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for hdtube.porn (KVS flashvars).",
     "disabled": false
   },
@@ -5471,7 +5471,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for hdzog.com and hdzog.tube (JSON API based).",
     "disabled": false
   },
@@ -5521,7 +5521,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for heavyfetish.com (KVS flashvars, BunnyShield-aware, site search and fetish-model pages). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "disabled": false
   },
@@ -5574,7 +5574,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for hegre.com (OpenGraph pages, model profiles, galleries; full films are members-only).",
     "disabled": false
   },
@@ -5623,7 +5623,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).",
     "disabled": false
   },
@@ -5672,7 +5672,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T10:30:45.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, group and performer metadata for hotmovies.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },
@@ -5721,7 +5721,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4).",
     "disabled": false
   },
@@ -5770,7 +5770,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for hqporner.com (HTML pages and partner players).",
     "disabled": false
   },
@@ -5818,7 +5818,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Group, scene and performer metadata for iafd.com.",
     "disabled": false
   },
@@ -5869,7 +5869,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for iceporn.com (player JSON, HTML and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -5916,7 +5916,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Performer metadata for indexxx.com (model profiles, physical facts and name search).",
     "disabled": false
   },
@@ -5966,7 +5966,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for inporn.com (JSON API based).",
     "disabled": false
   },
@@ -6016,7 +6016,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages).",
     "disabled": false
   },
@@ -6069,7 +6069,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for iporntv.net (JSON-LD, data-setup models, KVS-style search). Stash script scraper (JSON-LD + data-setup models); YT-DLP: JW Player HLS.",
     "disabled": false
   },
@@ -6126,7 +6126,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for ixxx.com (outbound source links, cards and JSON-LD). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -6177,7 +6177,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for jizzbunker.com and jizzbunker2.com (VideoObject JSON-LD, tag row, title search and signed MP4 sources; no performer pages).",
     "disabled": false
   },
@@ -6226,7 +6226,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for justsextube.com (free phono-theme tube aggregator; tags, HLS stream and browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -6279,7 +6279,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for keporn.com (JSON API based).",
     "disabled": false
   },
@@ -6328,7 +6328,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for kingtwinks.com (gallery pages, tags/categories, linked pornstars, channel studio and title search).",
     "disabled": false
   },
@@ -6384,7 +6384,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for kink.com, kinkmen.com and kinktrans.com (server-rendered pages behind an age gate). Stash: script scraper with optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -6433,7 +6433,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for kinkytom.com (JSON-LD and page metadata).",
     "disabled": false
   },
@@ -6483,7 +6483,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for kinkyfamily (adopted from the community kinkyfamily scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6540,7 +6540,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for LetsDoeIt and DoeGirls via the Aylo catalogue API.",
     "disabled": false
   },
@@ -6596,7 +6596,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for LetThemWatch (adopted from the community LetThemWatch scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6657,7 +6657,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only network package; full videos require a membership.",
     "disabled": false
   },
@@ -6706,7 +6706,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived \"performers\" ignored).",
     "disabled": false
   },
@@ -6754,7 +6754,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for loyalfans.com via the public SPA JSON endpoints (public posts only).",
     "disabled": false
   },
@@ -6803,7 +6803,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for manporn.xxx (JSON-LD, KVS player).",
     "disabled": false
   },
@@ -6853,7 +6853,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, post and performer metadata for manyvids.com (BFF search API and store/feed APIs).",
     "disabled": false
   },
@@ -6903,7 +6903,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Max-Hardcore (adopted from the community MaxHardcore scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -6955,7 +6955,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for max.porn (JSON-LD, channel/model/tag rows and title search, plus a local yt-dlp extractor).",
     "disabled": false
   },
@@ -7004,7 +7004,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search).",
     "disabled": false
   },
@@ -7055,7 +7055,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for ModelMayhem (adopted from the community ModelMayhem scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -7127,7 +7127,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for the Mofos network via the Aylo catalogue API.",
     "disabled": false
   },
@@ -7176,7 +7176,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for mydirtyhobby.com and mydirtyhobby.de amateur profiles and videos. Metadata-only marketplace package; full videos require a membership.",
     "disabled": false
   },
@@ -7228,7 +7228,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for MyNakedDolls (adopted from the community MyNakedDolls scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -7279,7 +7279,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -7329,7 +7329,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for myvidster.com bookmarks (JSON-LD and page metadata). Name search is best-effort; profiles are bookmarkers, so no performer actions.",
     "disabled": false
   },
@@ -7390,7 +7390,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses.",
     "disabled": false
   },
@@ -7443,7 +7443,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for niceporn.tv (VideoObject JSON-LD, video_data object, source tube, categories and AJAX search; no performer pages).",
     "disabled": false
   },
@@ -7492,7 +7492,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for noaporn.com (public JSON API index of Pornhub and XVideos videos) plus a yt-dlp extractor delegating to the source tube.",
     "disabled": false
   },
@@ -7562,7 +7562,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-31T00:00:02.000Z",
+    "lastUpdate": "2026-12-31T00:00:03.000Z",
     "notes": "Scene metadata for the Noodlemagazine mirror network (noodlemagazine.com, mat6tube.com, ukdevilz.com, tyler-brown.com, exporntoons.net and actionviewphotography.com) with title, artwork, date, duration, tags and direct MP4.",
     "disabled": false
   },
@@ -7809,7 +7809,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for the Nubiles network (nubilesporn.com, nubiles.net, nubilefilms.com and the network studio sites). Metadata-only network package; full scenes require a membership and public pages may present a Cloudflare Turnstile challenge (set NUBILES_COOKIES to a verified browser Cookie header when available).",
     "disabled": false
   },
@@ -7857,7 +7857,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for nuvid.com (player config JSON and site search).",
     "disabled": false
   },
@@ -7908,7 +7908,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for ok.xxx (KernelTeam JSON-LD, info block, model pages and title search).",
     "disabled": false
   },
@@ -7957,7 +7957,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T09:36:20.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for oopsfamily.com stepfamily scenes. Metadata-only studio package; the free site exposes previews/trailers.",
     "disabled": false
   },
@@ -8007,7 +8007,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for peekvids.com (schema.org VideoObject, pornstar and channel rows).",
     "disabled": false
   },
@@ -8059,7 +8059,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pimpbunny.com (KVS flashvars + JSON-LD, BunnyShield-aware). Stash: curl_cffi impersonation required; YT-DLP: impersonation required.",
     "disabled": false
   },
@@ -8107,7 +8107,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-30T12:43:56.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for playvids.com (schema.org VideoObject, pornstar profiles, related-channel studio and local yt-dlp extractor for the direct MP4 sources).",
     "disabled": false
   },
@@ -8168,7 +8168,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:16:00.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for Porn Mega Load and the Score Group network.",
     "disabled": false
   },
@@ -8218,7 +8218,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornbaker.com (JSON-LD).",
     "disabled": false
   },
@@ -8269,7 +8269,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for PornBaseData (adopted from the community PornBaseData scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -8319,7 +8319,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornbimbo.com (KVS flashvars and model pages).",
     "disabled": false
   },
@@ -8371,7 +8371,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only scene and performer scraper for pornbox.com via its public GTFlix JSON API (scenes, performers, normalized tags and search); full media is paid/member-only, so no yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -8421,7 +8421,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for porndoe.com (JSON-LD, player API and site search). Stash: curl_cffi impersonation used; YT-DLP: impersonation used.",
     "disabled": false
   },
@@ -8470,7 +8470,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornflip.com (HTML pages, JSON-LD, HLS/DASH players). Stash: optional curl_cffi challenge fallback.",
     "disabled": false
   },
@@ -8520,7 +8520,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for porngem.com (KVS flashvars).",
     "disabled": false
   },
@@ -8570,7 +8570,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornhat.com (schema.org JSON-LD).",
     "disabled": false
   },
@@ -8626,7 +8626,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Local Stash scraper for Pornhub.",
     "disabled": false
   },
@@ -8675,7 +8675,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornicom.com (KVS flashvars).",
     "disabled": false
   },
@@ -8726,7 +8726,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search).",
     "disabled": false
   },
@@ -8775,7 +8775,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search).",
     "disabled": false
   },
@@ -8824,7 +8824,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornlux.com (index of Pornhub and xHamster videos; scene pages, title search and performer JSON search, plus a local yt-dlp extractor that delegates embeds to the source extractors).",
     "disabled": false
   },
@@ -8875,7 +8875,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and group metadata from PornoLab tracker release topics (Russian label/value post fields, cast, tags, studio, year and duration).",
     "disabled": false
   },
@@ -8923,7 +8923,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornone.com (JSON-LD, HTML and site search).",
     "disabled": false
   },
@@ -8973,7 +8973,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Pornopedia (adopted from the community Pornopedia scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -9023,7 +9023,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts).",
     "disabled": false
   },
@@ -9072,7 +9072,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for pornotubeguru.com (free phono-theme tube aggregator; tags, HLS stream, Cloudflare solver fallback). No performer pages.",
     "disabled": false
   },
@@ -9171,7 +9171,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornslash.com (JSON-LD, HLS).",
     "disabled": false
   },
@@ -9221,7 +9221,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for porntrex.com (KVS flashvars).",
     "disabled": false
   },
@@ -9271,7 +9271,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for porntry.com (KVS-style pages, models, categories and search cards).",
     "disabled": false
   },
@@ -9321,7 +9321,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for pornzog.com (HTML pages and partner players).",
     "disabled": false
   },
@@ -9371,7 +9371,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for privatehomeclips.com (KVS JSON API and search).",
     "disabled": false
   },
@@ -9419,7 +9419,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).",
     "disabled": false
   },
@@ -9468,7 +9468,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for punishworld.com (JSON-LD).",
     "disabled": false
   },
@@ -9517,7 +9517,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, performer and search metadata for qorno.com (aggregator redirects, schema.org/OpenGraph partner pages, age-gate aware). Stash: curl_cffi impersonation required behind Cloudflare.",
     "disabled": false
   },
@@ -9567,7 +9567,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for rat.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -9742,7 +9742,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only scene, gallery and performer scraping for the Reality Kings network via the Aylo catalogue API; no yt-dlp extractor because full media requires a membership.",
     "disabled": false
   },
@@ -9802,7 +9802,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for the RealityLovers network (Reality Lovers, Play Girl Stories, TS Virtual Lovers and We Are Crazy) via the shared engine JSON API.",
     "disabled": false
   },
@@ -9850,7 +9850,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for redtube.com (JSON-LD).",
     "disabled": false
   },
@@ -10315,7 +10315,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, performer and series metadata for the TeamSkeet/Reptyle/Gamma network sites including teamskeet.com, its substudios and the umbrella studio sites (JSON-LD, model profiles, substudio/umbrella catalogs and site search), with free public trailers via the bundled yt-dlp extractor.",
     "disabled": false
   },
@@ -10371,7 +10371,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery, group and performer metadata for roccosiffredifilms.com (Next.js RSC/JSON-LD) and legacy roccosiffredi.com (Gamma Algolia API).",
     "disabled": false
   },
@@ -10421,7 +10421,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and artist metadata for rule34video.com via schema.org JSON-LD, KVS category/tag markup and artist columns. DDoS-Guard may require browser cookies or FlareSolverr.",
     "disabled": false
   },
@@ -10471,7 +10471,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for sex.com (Next.js flight data and VideoObject JSON-LD, CloudFront-signed HLS, site search and auto-suggest performer lookup).",
     "disabled": false
   },
@@ -10520,7 +10520,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for sexvid.xxx (KVS flashvars).",
     "disabled": false
   },
@@ -10582,7 +10582,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only.",
     "disabled": false
   },
@@ -10678,7 +10678,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for sinx.com (server-rendered HTML; paid marketplace, metadata only with no yt-dlp extractor).",
     "disabled": false
   },
@@ -10728,7 +10728,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for sleazyneasy.com (KVS flashvars).",
     "disabled": false
   },
@@ -10779,7 +10779,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Slim4k (adopted from the community Slim4k scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -10832,7 +10832,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for some.porn (JSON-LD, HTML and site search).",
     "disabled": false
   },
@@ -10881,7 +10881,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for steproleplay.com (VideoObject JSON-LD).",
     "disabled": false
   },
@@ -10930,7 +10930,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for stiefmutter.com (Aylo/YouPorn watch pages, player mediaDefinitions and site search). Stash: optional curl_cffi impersonation fallback.",
     "disabled": false
   },
@@ -10978,7 +10978,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Performer metadata for straightnakedthugs.com (model profiles and physical details).",
     "disabled": false
   },
@@ -11027,7 +11027,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream).",
     "disabled": false
   },
@@ -11075,7 +11075,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for subspaceland.com BDSM sessions. Metadata-only studio package; full scenes require a membership.",
     "disabled": false
   },
@@ -11127,7 +11127,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T13:32:13.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only scene, gallery and performer scraper for sweet-pornstars.com, an index of pornstar scene photo galleries served by the site JSON API; no yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11178,7 +11178,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for sweetfemdom (adopted from the community SweetFemdom scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11232,7 +11232,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Teen Dreams (adopted from the community TeenDreams scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11282,7 +11282,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for teen21.com (JSON API based).",
     "disabled": false
   },
@@ -11332,7 +11332,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for teenporn24.net and mac.teenporn24.net (KVS flashvars, site rows, model pages and title search).",
     "disabled": false
   },
@@ -11382,7 +11382,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for teentuber.xxx (schema.org JSON-LD and data-attribute search cards).",
     "disabled": false
   },
@@ -11431,7 +11431,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for thefantazy.com (Next.js JSON-LD + media API).",
     "disabled": false
   },
@@ -11487,7 +11487,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).",
     "disabled": false
   },
@@ -11538,7 +11538,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for TheMovieDB (adopted from the community TMDB scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11589,7 +11589,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for ThisVid (adopted from the community ThisVid scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -11639,7 +11639,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-30T13:09:27.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for thumbzilla.com (Pornhub network JSON-LD and HTML).",
     "disabled": false
   },
@@ -11691,7 +11691,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for touchmywife.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -11746,7 +11746,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for tporn.xxx (video pages, search cards, model pages).",
     "disabled": false
   },
@@ -11797,7 +11797,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for trahkino.cc and trahkino.net (KVS flashvars).",
     "disabled": false
   },
@@ -11847,7 +11847,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for the tubebdsm.com aggregator.",
     "disabled": false
   },
@@ -11895,7 +11895,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for tubeon.com (player tags, paysite, relative date and search cards).",
     "disabled": false
   },
@@ -11943,7 +11943,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for tuboff.com (title, description, artwork, date, duration, cast, tags, studio; pornstar pages). Direct MP4s are handled by yt-dlp's bundled generic extractor.",
     "disabled": false
   },
@@ -12001,7 +12001,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for txxx.com, txxx.tube and txxx.me (KVS JSON API and search).",
     "disabled": false
   },
@@ -12052,7 +12052,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for uanal.com (JSON API based).",
     "disabled": false
   },
@@ -12106,7 +12106,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for upornia.com and upornia.tube (JSON API based).",
     "disabled": false
   },
@@ -12155,7 +12155,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for vidzx.org and performer profiles from the public model API (JSON, direct MP4). Scene-to-performer attachment is best effort only; VidZX titles and descriptions are anonymised, so it rarely resolves a model.",
     "disabled": false
   },
@@ -12204,7 +12204,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for vikiporn.com (KVS flashvars).",
     "disabled": false
   },
@@ -12280,7 +12280,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:16:00.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata and free trailer extraction for the VIP4K network (A-Z model index).",
     "disabled": false
   },
@@ -12331,7 +12331,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for vTubie (adopted from the community vTubie scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12381,7 +12381,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for vxxx.com (JSON API based).",
     "disabled": false
   },
@@ -12430,7 +12430,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for wapbold.net (legacy wapbold.com URLs mapped); JSON-LD, XVideos embeds.",
     "disabled": false
   },
@@ -12480,7 +12480,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback).",
     "disabled": false
   },
@@ -12530,7 +12530,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for WhoresHub (adopted from the community WhoresHub scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12581,7 +12581,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API.",
     "disabled": false
   },
@@ -12631,7 +12631,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for Wikidata (adopted from the community WikiData scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12679,7 +12679,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.",
     "disabled": false
   },
@@ -12731,7 +12731,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for X-Art (adopted from the community X-artcom scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -12781,7 +12781,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xcafe.com (KernelTeam pages, microdata and site search).",
     "disabled": false
   },
@@ -12831,7 +12831,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xcavy.com (KVS HTML).",
     "disabled": false
   },
@@ -12878,7 +12878,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for xfeed.com (VIDEO_INFO globals and site search).",
     "disabled": false
   },
@@ -12927,7 +12927,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xgroovy.com (KVS flashvars).",
     "disabled": false
   },
@@ -12981,7 +12981,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xhamster.com (window.initials JSON, with mobile fallback). YT-DLP: impersonation via curl_cffi.",
     "disabled": false
   },
@@ -13030,7 +13030,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xhamster.tv (server-rendered video pages, model profiles and search, plus a local yt-dlp extractor delegating to xHamster).",
     "disabled": false
   },
@@ -13084,7 +13084,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xnxx.com (HTML, JSON-LD and window.xv.conf based).",
     "disabled": false
   },
@@ -13133,7 +13133,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xozilla.com (KVS flashvars).",
     "disabled": false
   },
@@ -13181,7 +13181,7 @@
     },
     "ytdlp": true,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for xredwap.com (WAP HTML5 player, XVideos CDN).",
     "disabled": false
   },
@@ -13237,7 +13237,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xvideos.com (JSON-LD and window.xv.conf based).",
     "disabled": false
   },
@@ -13287,7 +13287,7 @@
     },
     "ytdlp": false,
     "partialTitle": "none",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for XXXBios (adopted from the community XXXBios scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -13335,7 +13335,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xxxbunker.com (JSON-LD, player page and /pornstars name index).",
     "disabled": false
   },
@@ -13387,7 +13387,7 @@
     },
     "ytdlp": false,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for xxxi.porn (KVS flashvars, categories, tags and model pages).",
     "disabled": false
   },
@@ -13437,7 +13437,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs.",
     "disabled": false
   },
@@ -13492,7 +13492,7 @@
     },
     "ytdlp": true,
     "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T08:48:02.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for the Youngtek tube aggregator (empflix.com and tnaflix.com; schema.org VideoObject, scene tags, profile pages and local yt-dlp extractors for the signed MP4 sources).",
     "disabled": false
   },
@@ -13542,7 +13542,7 @@
     },
     "ytdlp": false,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for youporn.com (schema.org video data plus studio, cast and tag links; performer biography stats). youporn.com blocks Australian traffic, so scraping needs an egress outside the blocked region.",
     "disabled": false
   },
@@ -13594,7 +13594,7 @@
     },
     "ytdlp": false,
     "partialTitle": "unknown",
-    "lastUpdate": "2026-12-30T09:05:24.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Metadata-only Stash scraper for YourVids (adopted from the community YourVids scraper); no local yt-dlp extractor is shipped.",
     "disabled": false
   },
@@ -13643,7 +13643,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene metadata for yousex.me (Article JSON-LD and page metadata).",
     "disabled": false
   },
@@ -13693,7 +13693,7 @@
     },
     "ytdlp": true,
     "partialTitle": "no",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
+    "lastUpdate": "2026-12-30T21:00:12.000Z",
     "notes": "Scene and performer metadata for zenporn.com (JSON-LD, partner source, tags and search).",
     "disabled": false
   },

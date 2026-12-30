@@ -1,5 +1,5 @@
 id: pornkut
-name: "PORNKUT (XS)"
+name: "PORNKUT"
 metadata:
   description: Scene and performer metadata for pornkut.com (KVS flashvars, model pages and title search).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - PORNKUT
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: ed67b89c250a6cdcd72db7cd97615a8683684b38e449d98859c722a8df6144e8
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9556e87dcafba7c93a99d9240cde125b8abb4763e6980a0a5498e2ae02db21c5
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

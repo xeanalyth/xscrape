@@ -1,5 +1,5 @@
 id: iafd
-name: "IAFD (XS)"
+name: "IAFD"
 metadata:
   description: Group, scene and performer metadata for iafd.com.
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - IAFD
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 83a7934897fc5f7c92b28fca62b987a01c28f2e2fd016871703eb4c38cd7cd32
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 5170dafa3ccd065dd7be5cbb0b3e08f2eb8d1998b58b015b3154403b6ba8dc38
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

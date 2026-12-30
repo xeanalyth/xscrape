@@ -1,5 +1,5 @@
 id: pornoreino
-name: "PornoReino (XS)"
+name: "PornoReino"
 metadata:
   description: Scene and performer metadata for pornoreino.com (KVS flashvars and JSON-LD, multiple language hosts).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - PornoReino
   - Porno Reino
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 87bcc68a61649e9d84a6659691420d2e8ccb37f24e263036ed10ae18bded277a
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b7eaf1bfecb708b2201e0eb21364c6bd036435fdf312721a9a2222998f628fe1
 requires:
 - _xscrape_kvs
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

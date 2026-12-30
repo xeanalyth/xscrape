@@ -1,4 +1,4 @@
-name: "PornoReino (XS)"
+name: "PornoReino"
 
 # PornoReino is a KVS site served on en./www./pt. subdomains. Scene pages use
 # /videos/<slug> (or /embed/<id>) and /search-porn/<query>. Performer pages

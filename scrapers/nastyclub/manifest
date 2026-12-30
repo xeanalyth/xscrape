@@ -1,5 +1,5 @@
 id: nastyclub
-name: "Nasty Club (XS)"
+name: "Nasty Club"
 metadata:
   description: Scene metadata for the Nasty Club network (Nasty Club, BangVan, Cuckold XXX, Homemade XXX, Mature Club and Pickup Club) via the public per-channel CSV feed, with a page fallback for feed misses.
   scene_urls:
@@ -23,9 +23,9 @@ metadata:
   - NastyClub
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 5f504db130a09db9e58320a45ff24acd987ff7aa603a37d875287c375ad1ae7d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 41485a15fe50d86f4db40fdc99d064800d788c6c7f71cb89ee841329e1cb573e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

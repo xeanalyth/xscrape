@@ -1,5 +1,5 @@
 id: indexxx
-name: "Indexxx (XS)"
+name: "Indexxx"
 metadata:
   description: Performer metadata for indexxx.com (model profiles, physical facts and name search).
   performer_urls:
@@ -9,9 +9,9 @@ metadata:
   trigger_words:
   - Indexxx
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 2dbedd9f3749ea764b8492281e155719979b303a51a8b372cedf45249281010a
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 8292363f89baeeb2acec7b5fa576062341d00f558326c39035d86a102c1e7a67
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

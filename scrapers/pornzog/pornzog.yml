@@ -1,4 +1,4 @@
-name: "PornZog (XS)"
+name: "PornZog"
 
 # PornZog is server-rendered, but Stash does not support the xpath action for
 # performerByFragment. This scraper therefore uses the Python script for every

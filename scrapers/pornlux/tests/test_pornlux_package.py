@@ -29,7 +29,7 @@ def manifest_files():
 
 def test_manifest_id_matches_directory():
     assert re.search(r"^id: pornlux$", manifest_text(), re.M)
-    assert re.search(r'^name: "PornLUX \(XS\)"$', manifest_text(), re.M)
+    assert re.search(r'^name: "PornLUX"$', manifest_text(), re.M)
 
 
 def test_manifest_lists_the_yaml_and_scraper():

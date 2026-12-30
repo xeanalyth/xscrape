@@ -1,5 +1,5 @@
 id: x-artcom
-name: "X-Art (XS)"
+name: "X-Art"
 metadata:
   description: "Metadata-only Stash scraper for X-Art (adopted from the community X-artcom scraper); no local yt-dlp extractor is shipped."
   index_url: https://x-art.com/
@@ -14,9 +14,9 @@ metadata:
   trigger_words:
   - X-Art
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: d6e22c58404b6b49955710b71f0a5c1c6073637ed1eaee8686e037bd08bd480c
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a80b822c8ea12a6fe1688c9086ec252e9eed17f8083615df487cfb0460817ae6
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

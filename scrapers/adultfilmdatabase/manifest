@@ -1,5 +1,5 @@
 id: adultfilmdatabase
-name: "AdultFilmDatabase (XS)"
+name: "AdultFilmDatabase"
 metadata:
   description: "Metadata-only Stash scraper for AdultFilmDatabase (adopted from the community AdultFilmDatabase scraper); no local yt-dlp extractor is shipped."
   index_url: https://adultfilmdatabase.com/
@@ -12,9 +12,9 @@ metadata:
   - AdultFilmDatabase
   - Adult Film Database
   preferred_phase: 3
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: cc77769c15fcc425443eaa162532d88c8d742e493839c8bb1087d14e0cebb066
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: fec115aa2cacb27d579a4ccb00247d20da34a95ac1e7b4199ea2cb41076dc656
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

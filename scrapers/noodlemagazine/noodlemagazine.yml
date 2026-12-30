@@ -1,4 +1,4 @@
-name: "Noodlemagazine (XS)"
+name: "Noodlemagazine"
 
 # The Noodlemagazine network serves one catalogue across mirror domains.
 # Scene pages live at /watch/<owner>_<video>; title search and tag listings

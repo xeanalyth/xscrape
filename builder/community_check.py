@@ -58,14 +58,11 @@ IGNORED_DIRS = {"__pycache__", "node_modules", ".git"}
 URL_RE = re.compile(
     r"""(?ix)\bhttps?://(?:www\.)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)""")
 NAME_SPLIT_RE = re.compile(r"[^a-z0-9]+")
-XS_SUFFIX = " (XS)"
 MULTI_PART_SUFFIXES = {"co", "com", "net", "org", "gov", "ac", "edu"}
 
 
 def normalize_name(value: Any) -> str:
     text = str(value or "").strip()
-    if text.endswith(XS_SUFFIX):
-        text = text[:-len(XS_SUFFIX)]
     return NAME_SPLIT_RE.sub("", text.casefold())
 
 

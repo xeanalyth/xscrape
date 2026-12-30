@@ -1,4 +1,4 @@
-name: "CamSoda (XS)"
+name: "CamSoda"
 
 # CamSoda pages embed a __PRELOADED_STATE__ JSON document plus JSON-LD.
 # Scene URLs are /<model>/media/<slug>/<id> for recorded model clips and

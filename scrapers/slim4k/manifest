@@ -1,5 +1,5 @@
 id: slim4k
-name: "Slim4k (XS)"
+name: "Slim4k"
 metadata:
   description: "Metadata-only Stash scraper for Slim4k (adopted from the community Slim4k scraper); no local yt-dlp extractor is shipped."
   index_url: https://slim4k.com/
@@ -13,9 +13,9 @@ metadata:
   trigger_words:
   - Slim4k
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 2ac20a44fec28f807ab2de1a1ae2c0f099726eb62f665603a1781b45b9c4fb14
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c600af123f0b71175822e6929c5c48593da21d3893a024e3213f9e33afcff298
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

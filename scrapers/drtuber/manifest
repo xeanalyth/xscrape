@@ -1,5 +1,5 @@
 id: drtuber
-name: "DrTuber (XS)"
+name: "DrTuber"
 metadata:
   description: Scene and performer metadata for drtuber.com (player JSON, HTML and site search).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - Dr Tuber
   preferred_phase: 3
 # First 8 characters of SHA-256(drtuber.yml + drtuber_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: f6a1c1df4905fc8e67e630993f8f70e1a6c12e1fbdd541dc1b36ba43fde6db62
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ffa164d4364ca9853a9cc0592ac4dfcd772d394681305648f7ad9d10429902f2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

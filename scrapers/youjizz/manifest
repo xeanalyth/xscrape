@@ -1,5 +1,5 @@
 id: youjizz
-name: "YouJizz (XS)"
+name: "YouJizz"
 metadata:
   description: Scene metadata for youjizz.com from the schema.org VideoObject block and the tag list; handles watch and embed URLs.
   scene_urls:
@@ -12,9 +12,9 @@ metadata:
   - You Jizz
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 28105fa52cc881e2fb131161b206e990ea6a12a860af474f13991d9f71310190
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a1667160b47132e82eb962d1818043265bc56093cf7952c51c851b1da8a6d393
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

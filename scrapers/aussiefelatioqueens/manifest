@@ -1,5 +1,5 @@
 id: aussiefelatioqueens
-name: "Aussie Fellatio Queens (XS)"
+name: "Aussie Fellatio Queens"
 metadata:
   description: "Metadata-only Stash scraper for Aussie Fellatio Queens (adopted from the community AussieFelatioQueens scraper); no local yt-dlp extractor is shipped."
   index_url: https://aussiefellatioqueens.com/
@@ -12,9 +12,9 @@ metadata:
   - AussieFellatioQueens
   - Aussie Fellatio Queens
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 8faaf6b96d637b18d60421da42fdc93517ad4a7921cdb041e6b4dfb89e70a73f
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: df6487ecb23b46bec7c067cc2ba1e3ecc5287630c70602c674728fe20193136e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

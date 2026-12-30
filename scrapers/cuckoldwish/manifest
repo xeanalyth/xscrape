@@ -1,5 +1,5 @@
 id: cuckoldwish
-name: "CuckoldWish (XS)"
+name: "CuckoldWish"
 metadata:
   description: "Metadata-only Stash scraper for CuckoldWish (adopted from the community CuckoldWish scraper); no local yt-dlp extractor is shipped."
   index_url: https://cuckoldwish.com/
@@ -12,9 +12,9 @@ metadata:
   - CuckoldWish
   - Cuckold Wish
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: d8d926244487d684fc30ac90e308a35a78c6b1221cfc1d7cd9ee4023f70e1465
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6ca6052047f0ef3877e3fa073333684c42551e00337172eb546631f49f2ae006
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

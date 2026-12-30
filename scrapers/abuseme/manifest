@@ -1,5 +1,5 @@
 id: abuseme
-name: "AbuseMe (XS)"
+name: "AbuseMe"
 metadata:
   description: "Metadata-only Stash scraper for AbuseMe (adopted from the community AbuseMe scraper); no local yt-dlp extractor is shipped."
   index_url: https://abuseme.net/
@@ -13,9 +13,9 @@ metadata:
   - AbuseMe
   - Abuse Me
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 1478eb7d91f03e08b513eeefe4152222f9a422072e4f5d02fe0ab04a598e53ae
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6cfcf5d73ba9c741cd6443c6279c2a3305e21e117c8d65b26f86056e1b53b6bd
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

@@ -84,7 +84,7 @@ def test_all_actions_are_scripts_and_cover_all_brands():
 def test_manifest_metadata_and_no_ytdlp_extractor():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     assert "id: blurredmedia" in manifest
-    assert 'name: "Blurred Media (XS)"' in manifest
+    assert 'name: "Blurred Media"' in manifest
     assert "  category: network" in manifest
     assert "  preferred_phase: 2" in manifest
     for word in ("BlurredMedia", "Blurred Media", "HotGuysFuck",

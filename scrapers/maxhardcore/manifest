@@ -1,5 +1,5 @@
 id: maxhardcore
-name: "Max-Hardcore (XS)"
+name: "Max-Hardcore"
 metadata:
   description: "Metadata-only Stash scraper for Max-Hardcore (adopted from the community MaxHardcore scraper); no local yt-dlp extractor is shipped."
   index_url: https://max-hardcore.com/
@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - Max-Hardcore
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 9a5de2e8d5703b07f336921df57c25fc24a3f821d35b92082c94535db9dfe31a
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 92091d79f8dd88aca9745c7aeb7837415a95ca2704f672a71c43c43d02d95a77
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

@@ -1,5 +1,5 @@
 id: justsextube
-name: "JustSexTube (XS)"
+name: "JustSexTube"
 metadata:
   description: Scene metadata for justsextube.com (free phono-theme tube aggregator; tags, HLS stream and browser impersonation). No performer pages.
   performer_urls: []
@@ -11,9 +11,9 @@ metadata:
   - JustSexTube
   - Just Sex Tube
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: e818c2adecb846937b93192680ce888bc9bf26e500cdbb41d3e4b28436833351
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: e242f6e97a81dcecff61e013e51680369c573aa32d9fef43a72fbe002780c1d2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

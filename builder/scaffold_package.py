@@ -2,7 +2,7 @@
 """Scaffold a new or adopted xscrape package.
 
 The generated package follows the repository conventions: lowercase package
-id, ``<name> (XS)`` display name, script-only Stash YAML using
+id, display name, script-only Stash YAML using
 ``--stash <camelCaseOperation>`` and ``--index`` support, README, tests and a
 valid manifest with its metadata (category, preferred phase and trigger words)
 and content hash already populated.  It never copies community scraper
@@ -114,9 +114,8 @@ def _toml_string(value: str) -> str:
 
 def _render_yaml(package_id: str, display: str, actions: Sequence[str],
                  patterns: Dict[str, List[str]]) -> str:
-    name = "{} (XS)".format(display)
     lines = [
-        "name: {}".format(_yaml_quote(name)),
+        "name: {}".format(_yaml_quote(display)),
         "",
         "# Script-only Stash actions using the explicit --stash protocol.",
         "# TODO: adjust URL patterns to the live site's canonical shapes.",
@@ -531,7 +530,7 @@ def _update_manifest(package_dir: Path, package_id: str, display: str,
                      index_url: Optional[str], files: List[str],
                      trigger_words: Sequence[str], category: str,
                      preferred_phase: int) -> None:
-    name = "{} (XS)".format(display)
+    name = display
     if description:
         desc = " ".join(description.split())
     else:
@@ -693,7 +692,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--id", required=True,
                         help="lowercase package id / directory name")
     parser.add_argument("--name", required=True,
-                        help="site display name (without the (XS) suffix)")
+                        help="site display name")
     parser.add_argument("--host", action="append", default=[],
                         help="site host/domain; repeatable (defaults: URL patterns)")
     parser.add_argument("--scene-url", action="append", default=[],
@@ -746,8 +745,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("error: --id must be a lowercase package directory name", file=sys.stderr)
         return 2
     display = " ".join(args.name.split())
-    if display.endswith(" (XS)"):
-        display = display[:-len(" (XS)")].strip()
     if not display:
         print("error: --name must not be empty", file=sys.stderr)
         return 2

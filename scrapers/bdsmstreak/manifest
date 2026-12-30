@@ -1,5 +1,5 @@
 id: bdsmstreak
-name: "BDSMStreak (XS)"
+name: "BDSMStreak"
 metadata:
   description: "Scene and performer metadata for bdsmstreak.com BDSM tube videos (schema.org VideoObject, performer pages and a local yt-dlp extractor for the direct MP4 sources)."
   index_url: https://v3.bdsmstreak.com/
@@ -18,9 +18,9 @@ metadata:
   - BDSMStreak
   - BDSM Streak
   preferred_phase: 3
-version: "20261230.182341"
-date: "2026-12-30 18:23:41"
-content_hash: 7c4e89f7b6afe7a5464d9ec5f07ba55f14a1aeb063d5545a8d49b3ac0fb4abbf
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 0379710055deb9512aeb69ab5f8b5ad3f982e151b1c54767d431e2bd0c7730e4
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

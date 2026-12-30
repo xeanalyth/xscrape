@@ -1,5 +1,5 @@
 id: sweetfemdom
-name: "sweetfemdom (XS)"
+name: "sweetfemdom"
 metadata:
   description: "Metadata-only Stash scraper for sweetfemdom (adopted from the community SweetFemdom scraper); no local yt-dlp extractor is shipped."
   index_url: https://sweetfemdom.com/
@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - sweetfemdom
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 692aa429c6c92546b7f7f2e480f1b0dd9841032c86e1d2ee1b270c02c58c7415
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c417ba46b22ac58ec9ad1fa9088de8d064f3e1327310b50af0c974fc0e0467bd
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

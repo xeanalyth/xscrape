@@ -1,4 +1,4 @@
-name: "BigFuck (XS)"
+name: "BigFuck"
 
 # BigFuck is an Astro-rendered tube. Scene pages live at /video/<id>/<slug>/
 # and embed pages at /embed/<id>/<slug>; performer pages live at

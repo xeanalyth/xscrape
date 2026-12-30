@@ -1,5 +1,5 @@
 id: xgroovy
-name: "XGroovy (XS)"
+name: "XGroovy"
 metadata:
   description: Scene and performer metadata for xgroovy.com (KVS flashvars).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - X Groovy
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 9cff694079f19a0929f695f4b825e792df00e315e4e8f127e236ffdff092014d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9404106f258d98a61c95b29dc6ffc20f63f26d3e86d139ee1c75853a545ad735
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

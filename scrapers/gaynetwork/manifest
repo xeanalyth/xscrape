@@ -1,5 +1,5 @@
 id: gaynetwork
-name: "GayNetwork (XS)"
+name: "GayNetwork"
 metadata:
   description: "Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped."
   index_url: https://alphamales.com/
@@ -93,9 +93,9 @@ metadata:
   - GayNetwork
   - Gay Network
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: ed89211aaa151fa3a64612200c8f2ea77bd862143d0b05716766924b9372a096
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9733466b234ba4eecd369efd76ecc48286f0729889f8283c75ad886606db020d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

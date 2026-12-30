@@ -1,5 +1,5 @@
 id: yousex
-name: "YouSexMe (XS)"
+name: "YouSexMe"
 metadata:
   description: Scene metadata for yousex.me (Article JSON-LD and page metadata).
   index_url: https://yousex.me/best
@@ -10,9 +10,9 @@ metadata:
   - YouSexMe
   - YouSex
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: d512b667fb7bed53e5ae02b30586a162aaa3eb8ff01aff4593b849ffa3b12da9
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ea20c3495e91fbb9710be77c00c4695bac7bc11bda768d4d61632f6d8cb4a012
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

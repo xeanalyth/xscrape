@@ -56,7 +56,7 @@ def test_manifest_content_hash_matches_files():
 def test_manifest_metadata_fields():
     manifest = (ROOT / "manifest").read_text(encoding="utf-8")
     assert re.search(r"^id: hcbdsm$", manifest, re.M)
-    assert 'name: "hcBDSM (XS)"' in manifest
+    assert 'name: "hcBDSM"' in manifest
     assert "  category: aggregator" in manifest
     assert "  preferred_phase: 3" in manifest
     assert "  trigger_words:" in manifest

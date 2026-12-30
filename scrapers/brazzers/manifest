@@ -1,5 +1,5 @@
 id: brazzers
-name: "Brazzers (XS)"
+name: "Brazzers"
 metadata:
   description: Scene, gallery, group and performer metadata for Brazzers network sites via the Aylo catalogue API.
   gallery_urls:
@@ -32,9 +32,9 @@ metadata:
   - Brazzers
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 5743a061a92d0eebee65824fa433de2d9a1347f3ea743c6fec72188bf0a9324f
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 4e346ae3571a8bf121c9a4c1e6ddd9b54a83ed8698515ecaefeab3b23fa36aa4
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

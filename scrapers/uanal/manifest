@@ -1,5 +1,5 @@
 id: uanal
-name: "UAnal (XS)"
+name: "UAnal"
 metadata:
   description: Scene and performer metadata for uanal.com (JSON API based).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - UAnal
   - U Anal
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 8730caacbc9143324a0e1774a297d045cb8f15040786129cf0d3e6e19d1a17d5
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 4fcab584e1a834a6d202a1c00a16ad9a8102634fcc86f7bb0508ecd5551e0b5f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

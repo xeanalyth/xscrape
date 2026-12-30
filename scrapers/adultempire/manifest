@@ -1,5 +1,5 @@
 id: adultempire
-name: "Adult Empire (XS)"
+name: "Adult Empire"
 metadata:
   description: Scene, movie group and performer metadata for adultempire.com and adultdvdempire.com VOD titles and clips. Metadata-only marketplace package; media availability depends on the customer account/trailer.
   scene_urls:
@@ -20,9 +20,9 @@ metadata:
   - AdultDVDXEmpire
   - Adult DVD Empire
   preferred_phase: 3
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 4795b87dd34927a4c4cd97592fcde571f366b23e3e01bbb04b8915669b6a760c
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 59a5abd744c29d07f68b601f96b560437fa8f9e556390a09ad8845a686f4f0f0
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

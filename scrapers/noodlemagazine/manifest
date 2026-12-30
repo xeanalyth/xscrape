@@ -1,5 +1,5 @@
 id: noodlemagazine
-name: "Noodlemagazine (XS)"
+name: "Noodlemagazine"
 metadata:
   description: Scene metadata for the Noodlemagazine mirror network (noodlemagazine.com, mat6tube.com, ukdevilz.com, tyler-brown.com, exporntoons.net and actionviewphotography.com) with title, artwork, date, duration, tags and direct MP4.
   index_url: https://noodlemagazine.com/
@@ -31,9 +31,9 @@ metadata:
   - ActionViewPhotography
   - Action View Photography
   preferred_phase: 3
-version: "20261231.000002"
-date: "2026-12-31 00:00:02"
-content_hash: 6465804f30734e6d07684b7f4bc122864dbcbdc35df5c2a4685b4dd2f0766660
+version: "20261231.000003"
+date: "2026-12-31 00:00:03"
+content_hash: 5fd3cc6aafdcfc9c1dd4f336233cfc095239f2915368ddbc7de3237b0f465f9f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

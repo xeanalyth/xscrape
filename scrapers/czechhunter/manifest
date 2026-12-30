@@ -1,5 +1,5 @@
 id: czechhunter
-name: "Czech Hunter (XS)"
+name: "Czech Hunter"
 metadata:
   description: Scene, gallery, group and performer metadata for Czech Hunter, Debt Dandy and Dirty Scout via the Aylo catalogue API.
   gallery_urls:
@@ -31,9 +31,9 @@ metadata:
   - CzechHunter
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: c2d083b388f38ea9604f181eae1dfc48c3f321c3662304fc98f36a3c748f9a79
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: e7371b404bdf157fe7ad8c8caca90ff51b91cc8b260e5004c791f5c820d5c444
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

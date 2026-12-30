@@ -1,4 +1,4 @@
-name: "PeekVids (XS)"
+name: "PeekVids"
 
 # PeekVids is a server-rendered tube at /v/<slug>/<short-id>. Scene pages carry
 # a schema.org VideoObject block plus a detail block with the pornstar(s),

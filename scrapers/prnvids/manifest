@@ -1,5 +1,5 @@
 id: prnvids
-name: "PRNVIDS (XS)"
+name: "PRNVIDS"
 metadata:
   description: Scene and performer metadata for prnvids.com (VideoObject microdata and WordPress taxonomy).
   scene_urls:
@@ -10,9 +10,9 @@ metadata:
   trigger_words:
   - PRNVIDS
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: d589ebf51a79ee1d717ceac12e84d062bf5b17abbc8e83f5f88f5c12f399e385
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 933c7dc1482a29d45b6ccaaf3c2b393225cd7f96e7eb3c6ac113df7583e13577
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

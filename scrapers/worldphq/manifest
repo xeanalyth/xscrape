@@ -1,5 +1,5 @@
 id: worldphq
-name: "WorldPHQ (XS)"
+name: "WorldPHQ"
 metadata:
   description: Scene metadata for worldphq.com (free phono-theme tube aggregator; HLS stream, Cloudflare-safe browser impersonation). No performer pages.
   performer_urls: []
@@ -10,9 +10,9 @@ metadata:
   - WorldPHQ
   - World PHQ
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: e1858c576dcba8e9163ffa8a023e20505c148442200f34507d258b036b46c6f9
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d03e289362ad12949c7c0187f3f9f74512836e1f01441d618a4de86b1bf0a2fa
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

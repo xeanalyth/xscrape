@@ -1,4 +1,4 @@
-name: "Bang (XS)"
+name: "Bang"
 
 # bang.com, bangpremium.com and yngr.com share one server-rendered catalogue.
 # All operations accept the explicit --stash <camelCaseOperation> form.

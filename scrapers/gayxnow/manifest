@@ -1,5 +1,5 @@
 id: gayxnow
-name: "GayXNow (XS)"
+name: "GayXNow"
 metadata:
   description: Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - Gay X Now
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 5dc710d14aea7e3c1c4570ca71baf134c6956babb805c30f16f1614dc6acf177
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9d839b8a313be893e6e783808f809ea4fadf108a52b6b687012bdfc87c6cc45d
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

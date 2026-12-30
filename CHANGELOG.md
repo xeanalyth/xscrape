@@ -5,6 +5,12 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **Scraper display names no longer use the `(XS)` suffix.** Every scraper
+  YAML and package manifest now uses the plain site display name, for example
+  `"Darkness Porn"` instead of `"Darkness Porn (XS)"`. Scrape Orchestrator now
+  adds its own xscrape badge, so the suffix is no longer needed to separate
+  packages from community scrapers. Package ids, YAML filenames and installed
+  scraper ids are unchanged.
 - **NEW SCRAPER: BdsmVilla.** Adds a Stash script scraper and local yt-dlp
   extractor for bdsmvilla.com, a Next.js BDSM tube backed by a public JSON
   API. Scene URL lookups cover `/video/<id>/<slug>` and the

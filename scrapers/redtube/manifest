@@ -1,5 +1,5 @@
 id: redtube
-name: "RedTube (XS)"
+name: "RedTube"
 metadata:
   description: Scene and performer metadata for redtube.com (JSON-LD).
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   trigger_words:
   - RedTube
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: cb317ff21573d04c00def1da1b809ccbdf54f617640e2d2da0f375631f6f15c4
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 60d26a1eac7ec857da7bf77784e14d9cac1e1673658d044d505135d69c4bdc38
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

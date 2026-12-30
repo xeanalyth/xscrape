@@ -1,5 +1,5 @@
 id: noaporn
-name: "Noa Porn (XS)"
+name: "Noa Porn"
 metadata:
   description: Scene and performer metadata for noaporn.com (public JSON API index of Pornhub and XVideos videos) plus a yt-dlp extractor delegating to the source tube.
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - Noa Porn
   - NoaPorn
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: ba80321647af5ef8a746957c59f7203596e9886ed4f171fd073f0c33a6ffef9e
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: dae4bd376be67843a3184a5c7f5299c804befd169c6709f464598d36e42e7766
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

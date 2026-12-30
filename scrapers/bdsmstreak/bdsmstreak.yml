@@ -1,4 +1,4 @@
-name: "BDSMStreak (XS)"
+name: "BDSMStreak"
 
 # Script-only Stash actions using the explicit --stash protocol.
 # Video pages are /video/<id>/<slug> (the /playertw/<id> embed links back to

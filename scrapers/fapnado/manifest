@@ -1,5 +1,5 @@
 id: fapnado
-name: "FapNado (XS)"
+name: "FapNado"
 metadata:
   description: Scene and performer metadata for fapnado.xxx (JSON-LD and HTML metadata panel).
   performer_urls:
@@ -16,9 +16,9 @@ metadata:
   - Fap Nado
   preferred_phase: 3
 # First 8 characters of SHA-256(fapnado.yml + fapnado_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: fc13fc82fa720a91ee35db336078b4e61ee2eb70fdd6623750f03a6afa367152
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 88cc5c9559fc946224cb8accbd4894d548492823fad5cc449c53513b3201fba8
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

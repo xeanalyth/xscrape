@@ -1,5 +1,5 @@
 id: eroprofile
-name: "EroProfile (XS)"
+name: "EroProfile"
 metadata:
   description: "Metadata-only Stash scraper for EroProfile (adopted from the community EroProfile scraper); no local yt-dlp extractor is shipped."
   index_url: https://eroprofile.com/
@@ -13,9 +13,9 @@ metadata:
   - EroProfile
   - Ero Profile
   preferred_phase: 3
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 85a92cd8035fd80c42fd169927bce7264c9e78f31fddfecd531069c945782178
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 2b837806a2cb07b3c760123123adf1c3501bc3eddafaf069b9fc1ae3f98e6c29
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

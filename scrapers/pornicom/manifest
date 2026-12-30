@@ -1,5 +1,5 @@
 id: pornicom
-name: "Pornicom (XS)"
+name: "Pornicom"
 metadata:
   description: Scene and performer metadata for pornicom.com (KVS flashvars).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - Pornicom
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: fa9b8394544313688f40e7c5f2a1cb0590cefb42584e279e77cf9a26385e1a81
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b4afd57b5a86c6f85c08acae984a00c5ad07d2fb2d56871ac9599a27ac49e1fd
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

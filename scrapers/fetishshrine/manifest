@@ -1,5 +1,5 @@
 id: fetishshrine
-name: "FetishShrine (XS)"
+name: "FetishShrine"
 metadata:
   description: Scene and performer metadata for fetishshrine.com (VideoObject, flashvars and site search).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - FetishShrine
   preferred_phase: 3
 # First 8 characters of SHA-256(fetishshrine.yml + fetishshrine_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: dab13957e7a6e1a4e15ff0ef626da28d86cccb15f140a5c92f0c5361568b9662
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: abe85ba2794a8c0ac3738abc59b3cc85666b830983019234b1c2171b44fb7e37
 requires: []
 # URL of the source index.yml this package is published from.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

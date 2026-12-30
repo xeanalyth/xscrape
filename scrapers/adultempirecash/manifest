@@ -1,5 +1,5 @@
 id: adultempirecash
-name: "AdultEmpireCash (XS)"
+name: "AdultEmpireCash"
 metadata:
   description: "Metadata-only Stash scraper for AdultEmpireCash (adopted from the community AdultEmpireCash scraper); no local yt-dlp extractor is shipped."
   index_url: https://18lust.com/
@@ -61,9 +61,9 @@ metadata:
   - AdultEmpireCash
   - Adult Empire Cash
   preferred_phase: 2
-version: "20261230.091604"
-date: "2026-12-30 09:16:04"
-content_hash: 9140243934f73f81f6ff128fb8dab544a46afa14b0d841770cdfabb92e3ed367
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6e8ed68810c8cce92f79be77008c316a1d785d01feacbce61d563709dde2fe53
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

@@ -1,5 +1,5 @@
 id: czechav
-name: "CzechAV (XS)"
+name: "CzechAV"
 metadata:
   description: Scene metadata for the CzechAV network of studio sites (Czech Casting, Czech Amateurs, Czech Streets, Czech Massage, Perverse Family and the other network domains). Metadata-only network package; public pages expose previews/trailers.
   scene_urls:
@@ -117,9 +117,9 @@ metadata:
   - PerverseFamily
   - Perverse Family
   preferred_phase: 2
-version: "20261229.093620"
-date: "2026-12-29 09:36:20"
-content_hash: 1f75a585ac56d14a6376a1afb03df0c08ab1866c22c502ae1b6c9d73e0a8c9e1
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b49af79b2c42d969df6f45683b354b364751abea9048c5552f73f2ab2a985de7
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

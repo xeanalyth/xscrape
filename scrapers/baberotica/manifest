@@ -1,5 +1,5 @@
 id: baberotica
-name: "Baberotica (XS)"
+name: "Baberotica"
 metadata:
   description: "Metadata-only Stash scraper for Baberotica (adopted from the community Baberotica scraper); no local yt-dlp extractor is shipped."
   index_url: https://avidolz.com/
@@ -27,9 +27,9 @@ metadata:
   trigger_words:
   - Baberotica
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 74fcaa462ea91ce6bc7b3c0dea87968e77f3d45772d2680855e42613f4bd12a2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6b009ebd8cff40f3f6f3766f5beda2363a2bd50d9711da47f6b364aec5f2e968
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

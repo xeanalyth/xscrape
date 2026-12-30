@@ -1,5 +1,5 @@
 id: sexvid
-name: "SexVid (XS)"
+name: "SexVid"
 metadata:
   description: Scene and performer metadata for sexvid.xxx (KVS flashvars).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - Sex Vid
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 2320510a20e7cd54aabeb11c4c33bd644906dc887f1a4418fbe0226df11388f0
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6fd571bf065cd274a9c879febb6f4007b9aaae301ace3a13f0903ccef41bc356
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

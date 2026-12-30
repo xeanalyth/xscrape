@@ -1,5 +1,5 @@
 id: gayhdporno
-name: "Gay HD Porno (XS)"
+name: "Gay HD Porno"
 metadata:
   description: Scene metadata for gayhdporno.com (server-rendered HTML and OpenGraph metadata).
   scene_urls:
@@ -9,9 +9,9 @@ metadata:
   - Gay HD Porno
   - GayHDPorno
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 237c3ad11e9c5c1bc5213f59467062abfd6f7a54d71815832bc2c8073108feeb
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 7fe70fec3b0b7eee142909927c2421320d359e9d88212488100ec352989d8838
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

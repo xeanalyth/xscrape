@@ -1,5 +1,5 @@
 id: sexyhub
-name: "SexyHub (XS)"
+name: "SexyHub"
 metadata:
   description: Scene, gallery and performer metadata for the SexyHub network via the Aylo catalogue API; no yt-dlp extractor because the API exposes trailers only.
   index_url: https://sexyhub.com/
@@ -28,9 +28,9 @@ metadata:
   - DaneJones
   - Dane Jones
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: b557081f58a7b0b103c2cf94c3972960071d6241b163e8383b6bee55633c5175
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 987797f87fcac398bc94f6e4ad871b62f4eabdb7ab5eb0b836acf0ef89298c1c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

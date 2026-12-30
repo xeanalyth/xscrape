@@ -1,5 +1,5 @@
 id: vidzx
-name: "VidZX (XS)"
+name: "VidZX"
 metadata:
   description: Scene metadata for vidzx.org and performer profiles from the public model API (JSON, direct MP4). Scene-to-performer attachment is best effort only; VidZX titles and descriptions are anonymised, so it rarely resolves a model.
   scene_urls:
@@ -11,9 +11,9 @@ metadata:
   - VidZX
   - Vid ZX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 09a4eba9df6e7d134bd59d9e1d6b7aba4feff0429a937a8f208aa22f3c95f6a6
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 8b70b532fad477085ff8080c5db1f3c128be61ece35921884db901229035a30c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

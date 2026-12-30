@@ -1,5 +1,5 @@
 id: trahkino
-name: "TrahKino (XS)"
+name: "TrahKino"
 metadata:
   description: Scene and performer metadata for trahkino.cc and trahkino.net (KVS flashvars).
   performer_urls:
@@ -14,9 +14,9 @@ metadata:
   - Trah Kino
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: b326b580434428f77ea15dd5e547ce30f8dddbba4146d06655e9ef9937d0fb24
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b7020446582fef8bf490725e52ee9e538cbc4ca9ca94de3cae22c81bbc4aa74a
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

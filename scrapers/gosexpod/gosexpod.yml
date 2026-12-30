@@ -1,4 +1,4 @@
-name: "Gosexpod (XS)"
+name: "Gosexpod"
 
 # Gosexpod is a free tube with schema.org VideoObject JSON-LD on scene pages
 # (/videos/<slug>--<id>.html), signed MP4 sources in the HTML5 player, and

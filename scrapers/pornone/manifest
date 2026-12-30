@@ -1,5 +1,5 @@
 id: pornone
-name: "PornOne (XS)"
+name: "PornOne"
 metadata:
   description: Scene and performer metadata for pornone.com (JSON-LD, HTML and site search).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - PornOne
   preferred_phase: 3
 # First 8 characters of SHA-256(pornone.yml + pornone_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: e8d695398b80753853d67c044d0507f4c6f842e23a0b61526b1ed9984dedea17
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6fe7ff150cd07c878778e2c2b768fec3e054018a4d08947f41ecd5e7f7057fc3
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

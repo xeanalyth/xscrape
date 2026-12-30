@@ -1,5 +1,5 @@
 id: inxxx
-name: "inXXX (XS)"
+name: "inXXX"
 metadata:
   description: Scene and performer metadata for inxxx.com (KVS flashvars, linked models, tags and performer pages).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   - inXXX
   - in XXX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 4371b6441c5cc8b6d4404c3edd9b2e16cb2c60cba9a8d2ec522c3fa7b5599180
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 4b8e3923e8a63e6e7f12f93b69ac1bb4ab8161590e96aad504f44d399e2a5bf4
 requires:
 - _xscrape_kvs
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

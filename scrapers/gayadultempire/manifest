@@ -1,5 +1,5 @@
 id: gayadultempire
-name: "GayAdultEmpire (XS)"
+name: "GayAdultEmpire"
 metadata:
   description: "Metadata-only Stash scraper for GayAdultEmpire (adopted from the community GayAdultEmpire scraper); no local yt-dlp extractor is shipped."
   index_url: https://gaydvdempire.com/
@@ -18,9 +18,9 @@ metadata:
   - GayAdultEmpire
   - Gay Adult Empire
   preferred_phase: 2
-version: "20261230.091604"
-date: "2026-12-30 09:16:04"
-content_hash: fda6555d9a7ab2752349e2e81cc2b70cb0c474d246bdfba9a7c214391e54d6b4
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 3c45398a6f307801999f935637b05fbe923a360efdfd4da51a26543d00341d01
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

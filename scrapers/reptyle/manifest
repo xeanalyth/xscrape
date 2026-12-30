@@ -1,5 +1,5 @@
 id: reptyle
-name: "Reptyle (XS)"
+name: "Reptyle"
 metadata:
   index_url: https://www.teamskeet.com/movies/
   description: Scene, performer and series metadata for the TeamSkeet/Reptyle/Gamma network sites including teamskeet.com, its substudios and the umbrella studio sites (JSON-LD, model profiles, substudio/umbrella catalogs and site search), with free public trailers via the bundled yt-dlp extractor.
@@ -429,9 +429,9 @@ metadata:
   - "Use POV"
   - "UsePOV"
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 660e7c343d8fae5b93da198ac322ae952eaba77205b35c6f15c33a726b22b508
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 126e1fc03c1c4b588b01f187e4af1a0083dbba98547b97575d4a3890d290e155
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

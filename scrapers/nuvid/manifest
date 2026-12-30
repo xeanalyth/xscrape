@@ -1,5 +1,5 @@
 id: nuvid
-name: "Nuvid (XS)"
+name: "Nuvid"
 metadata:
   description: Scene and performer metadata for nuvid.com (player config JSON and site search).
   performer_urls:
@@ -10,9 +10,9 @@ metadata:
   trigger_words:
   - Nuvid
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: b73405a3915700040338cb9c6bc8f0c0a2d180e8d79d25914817f35e33c15ab1
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 3f609410e27f2c84d275394867565f4529f542a3e9e53ca5391fb909d9a442a5
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

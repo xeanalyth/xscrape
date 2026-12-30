@@ -1,5 +1,5 @@
 id: faplane
-name: "Faplane (XS)"
+name: "Faplane"
 metadata:
   description: Scene metadata for faplane.com with best-effort performers from named models, plus performer profiles from the public model API (JSON, direct MP4).
   scene_urls:
@@ -10,9 +10,9 @@ metadata:
   trigger_words:
   - Faplane
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: f1f1689df1a329cbf397b587e72617b93f7bcbd59c27a649d9bf75b3422917e6
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b79fc7a6706b9e635ad31caad70bbf8fd0760c53416a9f8e4ee30a6f6bdd9ac9
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

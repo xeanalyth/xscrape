@@ -1,5 +1,5 @@
 id: avexxx
-name: "AveXXX (XS)"
+name: "AveXXX"
 metadata:
   description: Scene and uploader metadata for avexxx.com (gtube layout; no performer search).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - AveXXX
   - Ave XXX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: a666408592c424a109a7e3e7c3b8f2b12a812cd9d16b62ce2b9c0df08707534d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d7d9cd9c1fe300a6ff52d9944eae5360ef5eec188c13bda039c65397a85781ab
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

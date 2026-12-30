@@ -1,5 +1,5 @@
 id: abbywinters
-name: "Abby Winters (XS)"
+name: "Abby Winters"
 metadata:
   description: Scene metadata for abbywinters.com amateur shoots. Metadata-only studio package; full videos require a membership.
   scene_urls:
@@ -9,9 +9,9 @@ metadata:
   - AbbyWinters
   - Abby Winters
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 99506e989c665856cab623b470d0d43998f4789737bfdf77a7fdc865ad8b13aa
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 71b92b29ffd74c3431d7e8ff9ea6cc9451e5fcf55bdcfc927bd18be7791a652d
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

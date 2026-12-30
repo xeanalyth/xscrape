@@ -1,5 +1,5 @@
 id: 3movs
-name: "3Movs (XS)"
+name: "3Movs"
 metadata:
   description: Scene and performer metadata for 3movs.com (KVS flashvars).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - 3 Movs
   preferred_phase: 3
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: be0877e25339166ee425af0df17962144c4eb12f9dea40a2afbfb11e65b36f7d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 99ae98fe635c22c45a1faf9a594a11c9f63e872e8d459884a21b60dacc6682b0
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

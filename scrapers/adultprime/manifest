@@ -1,5 +1,5 @@
 id: adultprime
-name: "AdultPrime (XS)"
+name: "AdultPrime"
 metadata:
   description: "Metadata-only Stash scraper for AdultPrime (adopted from the community AdultPrime scraper); no local yt-dlp extractor is shipped."
   index_url: https://adultprime.com/
@@ -16,9 +16,9 @@ metadata:
   - AdultPrime
   - Adult Prime
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: e7b41d01b3c7382d978fa3054d52fd87f6bfdbe2c80700c50e05907d7bf6e178
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 1e1fa8bc04523d0ead60dfaaa45d61ce3bf25ce44d437372c7ee326096c6a746
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

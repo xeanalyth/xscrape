@@ -1,5 +1,5 @@
 id: hotntubes
-name: "HotNtubes (XS)"
+name: "HotNtubes"
 metadata:
   description: Scene metadata for hotntubes.com (title, artwork and tag links, direct MP4).
   scene_urls:
@@ -10,9 +10,9 @@ metadata:
   - HotNtubes
   - Hot Ntubes
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: ca61730864feaa2d85363c524e0d9ba51e966c297843967a52bafb2f316b0698
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 4dc2f177b018f46599ba6d651b12ff5d79dff56fc97996877c8ba5b0d0ed1f9f
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

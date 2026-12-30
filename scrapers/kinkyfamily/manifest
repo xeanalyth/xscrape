@@ -1,5 +1,5 @@
 id: kinkyfamily
-name: "kinkyfamily (XS)"
+name: "kinkyfamily"
 metadata:
   description: "Metadata-only Stash scraper for kinkyfamily (adopted from the community kinkyfamily scraper); no local yt-dlp extractor is shipped."
   index_url: https://kinkyfamily.com/
@@ -11,9 +11,9 @@ metadata:
   trigger_words:
   - kinkyfamily
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: db87aa792569ef87d094e221f777f4e143049157c2e35ad771e2c9d2c00e54d7
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 8948f54f03ac194157b73075de4b75eccab97b6b238f8e9287ad250e9a583465
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

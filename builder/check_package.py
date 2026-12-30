@@ -189,8 +189,8 @@ def _check_manifest(directory: Path, report: Report,
         if not (raw_name.startswith('"') and raw_name.endswith('"')):
             report.error("manifest name must be quoted")
         value = raw_name.strip('"\'')
-        if not value.endswith(" (XS)"):
-            report.error("manifest name must end with ' (XS)'")
+        if value.endswith(" (XS)"):
+            report.error("manifest name must not end with ' (XS)'")
 
     files = _manifest_files(text)
     if not files:
@@ -484,9 +484,7 @@ def _check_live_and_family(directory: Path, package_id: str, report: Report,
     display = directory.name
     manifest = directory / "manifest"
     if manifest.is_file():
-        raw = _manifest_names(_manifest_text(directory)).strip('"\'')
-        if raw.endswith(" (XS)"):
-            display = raw[:-len(" (XS)")]
+        display = _manifest_names(_manifest_text(directory)).strip('"\'')
     if changelog.is_file():
         text = changelog.read_text(encoding="utf-8")
         pattern = re.compile(

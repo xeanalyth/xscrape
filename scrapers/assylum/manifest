@@ -1,5 +1,5 @@
 id: assylum
-name: "Assylum (XS)"
+name: "Assylum"
 metadata:
   description: Scene metadata for assylum.com BDSM session pages. Metadata-only studio package; full scenes require a membership.
   scene_urls:
@@ -8,9 +8,9 @@ metadata:
   trigger_words:
   - Assylum
   preferred_phase: 2
-version: "20261230.133514"
-date: "2026-12-30 13:35:14"
-content_hash: c776498a2264b2540b49ea32cda454a8e83a87d204b2845ba5c23a88b660bec2
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 3fa0182c5f657efd2176810dd650a4756e3e3c91bd2e1d7ecb5c5690438cef47
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

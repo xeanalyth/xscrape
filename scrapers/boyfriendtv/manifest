@@ -1,5 +1,5 @@
 id: boyfriendtv
-name: "BoyFriendTV (XS)"
+name: "BoyFriendTV"
 metadata:
   description: Scene and performer metadata for boyfriend.tv / boyfriendtv.in, boyfriendtv.com and the BoyFriendTV mirror domains (JSON-LD; AU age verification needs a verified cookie or a warm FlareSolverr session through a non-gated proxy).
   performer_urls:
@@ -81,9 +81,9 @@ metadata:
   - BoyFriendTV
   - Boy Friend TV
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 69c2166775ada953b3d3c0645461eccf1372ad3d6016f4dedab7544fdf9ac7c7
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a15b50020538906628c9e8fd805e58660a2447b7bac957914bbd94cfbff2ff48
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

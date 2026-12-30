@@ -1,5 +1,5 @@
 id: letthemwatch
-name: "LetThemWatch (XS)"
+name: "LetThemWatch"
 metadata:
   description: "Metadata-only Stash scraper for LetThemWatch (adopted from the community LetThemWatch scraper); no local yt-dlp extractor is shipped."
   index_url: https://letthemwatch.com/
@@ -17,9 +17,9 @@ metadata:
   - LetThemWatch
   - Let Them Watch
   preferred_phase: 2
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 5863dd9a4eabbe3ccb32f33ee4bb90de784988cdea3541200f60502a2570d72d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: e0dcceef1ff156bc2426e7df9089d7cb289e0c59d331a591b0531177cab8f50e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

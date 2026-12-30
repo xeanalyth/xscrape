@@ -24,7 +24,7 @@ def manifest_text():
 def test_manifest_identity_and_files():
     text = manifest_text()
     assert re.search(r"^id: noaporn$", text, re.M)
-    assert re.search(r'^name: "Noa Porn \(XS\)"$', text, re.M)
+    assert re.search(r'^name: "Noa Porn"$', text, re.M)
     files = re.findall(r"^- (.+)$", text.split("files:", 1)[1], re.M)
     assert files == ["noaporn.yml", "noaporn_scraper.py"]
     assert "noaporn.com/video/" in text
@@ -35,7 +35,7 @@ def test_yml_declares_every_action_and_search_wrapper():
     text = (PACKAGE / "noaporn.yml").read_text(encoding="utf-8")
     for action in ACTIONS:
         assert action in text
-    assert 'name: "Noa Porn (XS)"' in text
+    assert 'name: "Noa Porn"' in text
     assert "noaporn_scraper.py" in text
     assert "../_xscrape_shared/search_images_scraper.py" in text
     assert "noaporn.com/video/" in text

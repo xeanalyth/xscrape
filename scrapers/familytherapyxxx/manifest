@@ -1,5 +1,5 @@
 id: familytherapyxxx
-name: "Family Therapy XXX (XS)"
+name: "Family Therapy XXX"
 metadata:
   description: Scene metadata for the Family Therapy XXX WordPress network (familytherapyxxx.com, analtherapyxxx.com, momcomesfirst.com and perfectgirlfriend.com). Metadata-only network package; free pages are trailers/previews.
   scene_urls:
@@ -18,9 +18,9 @@ metadata:
   - Perfect Girlfriend
   - PerfectGirlfriend
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: e8a7586d04660e59f1969ca64a3836c7b9314a9899859b69a8a14f725eea58ee
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6764b5746c7724d2b18cc0b7769178463ce4c36eeb8801b5bcd7ff739e1951cf
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

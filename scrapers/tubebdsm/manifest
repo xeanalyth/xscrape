@@ -1,5 +1,5 @@
 id: tubebdsm
-name: "Tube BDSM (XS)"
+name: "Tube BDSM"
 metadata:
   description: Scene and performer metadata for the tubebdsm.com aggregator.
   index_url: https://tubebdsm.com/new
@@ -12,9 +12,9 @@ metadata:
   - Tube BDSM
   - TubeBDSM
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: c1d649637d1951d3be77df910f7c35783256e520991dd2391eca37c0486eefc0
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 1d7fba85fcc912f631843fd5462e045e3abb0490a5574971c56144891a0feeba
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

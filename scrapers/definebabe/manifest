@@ -1,5 +1,5 @@
 id: definebabe
-name: "DefineBabe (XS)"
+name: "DefineBabe"
 metadata:
   description: Scene and performer metadata for definebabe.com (script based).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   preferred_phase: 3
 # First 8 characters of SHA-256(definebabe.yml + definebabe_scraper.py).
 # The script is included for the Stash script scraper.
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 49071774a938c6ce5bf69e230db3068b14433dde8dbced84da7a4c187596c1bd
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 2c537741b0d5619a686e9bcf384254f9a9da309f5ce19fb901cdfa8b6baf47de
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

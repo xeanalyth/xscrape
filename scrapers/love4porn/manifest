@@ -1,5 +1,5 @@
 id: love4porn
-name: "Love4Porn (XS)"
+name: "Love4Porn"
 metadata:
   description: Scene metadata for love4porn.com (KVS; Cloudflare via FlareSolverr; keyword-derived "performers" ignored).
   scene_urls:
@@ -10,9 +10,9 @@ metadata:
   - Love4Porn
   - Love4 Porn
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 7c785cea53005f7650533ff36667108e6a25a88f1e0331753a00ebad32195727
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 592c435e0c252d3e445d555ddd242832896de9069127497ab6f6e59cb1afa59f
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

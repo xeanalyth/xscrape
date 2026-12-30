@@ -1,5 +1,5 @@
 id: whynotbi
-name: "Why Not Bi (XS)"
+name: "Why Not Bi"
 metadata:
   description: Scene, gallery and performer metadata for whynotbi.com via the Aylo catalogue API.
   gallery_urls:
@@ -16,9 +16,9 @@ metadata:
   - Why Not Bi
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 5d23b821df446440a35157c48f90da57d125eade2fb1a235c08473e9220ae8d7
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: f4193f6ac317916949c90fa9aeae5127036fd363f70d90f100d6104a866efb79
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

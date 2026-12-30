@@ -1,4 +1,4 @@
-name: "Sinx (XS)"
+name: "Sinx"
 
 # Sinx serves scene pages at /<channel>/movie/<id>/<slug>, performer profiles
 # at /girls/<id>-<slug> and the performer directory at /performer/<letter>.

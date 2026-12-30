@@ -1,5 +1,5 @@
 id: upornia
-name: "Upornia (XS)"
+name: "Upornia"
 metadata:
   description: Scene and performer metadata for upornia.com and upornia.tube (JSON API based).
   performer_urls:
@@ -16,9 +16,9 @@ metadata:
   trigger_words:
   - Upornia
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: b98a74bc58d3356730dba6aeca80b140eb74bd8eeb59cd354b4ddc22483f54a1
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 0f246cccd8c5b160362610edfacf90e18cc441fc186c1deddc6f3dc28d3380ac
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

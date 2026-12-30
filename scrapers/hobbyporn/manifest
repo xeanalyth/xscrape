@@ -1,5 +1,5 @@
 id: hobbyporn
-name: "HobbyPorn (XS)"
+name: "HobbyPorn"
 metadata:
   description: Scene and performer metadata for hobby.porn (schema.org/OpenGraph pages, model profiles; videos play through partner players and there are no galleries or groups).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - HobbyPorn
   - Hobby Porn
   preferred_phase: 3
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: c343396afc3c3f0cf53d69786f912a5fedc92cf51ccae7814fa9cc3b69f23342
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: ac894c2a01b80dbc2e249c68792bbe9c093cc4eaa846b5a69ef6b69daf91161d
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

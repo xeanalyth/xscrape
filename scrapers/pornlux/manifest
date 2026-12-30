@@ -1,5 +1,5 @@
 id: pornlux
-name: "PornLUX (XS)"
+name: "PornLUX"
 metadata:
   description: Scene and performer metadata for pornlux.com (index of Pornhub and xHamster videos; scene pages, title search and performer JSON search, plus a local yt-dlp extractor that delegates embeds to the source extractors).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - PornLUX
   - Porn LUX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: d407a2c1b83b6d2a510827c1be5ecda38dd15e82095e15b4ca0f1a58b56cddfc
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 44daf3ddf83e0a16aa96c5968293afbc9cdeb0d8cf558d093ab820e357941fc8
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

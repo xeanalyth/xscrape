@@ -1,5 +1,5 @@
 id: pornid
-name: "PornID (XS)"
+name: "PornID"
 metadata:
   description: Scene and performer metadata for pornid.xxx and pornid.tv (KVS flashvars, site rows, model pages and title search).
   performer_urls:
@@ -13,9 +13,9 @@ metadata:
   - PornID
   - Porn ID
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 188d7d023515930b2060c998daf6719f3f93c47d48a34aa870438fdab1516d2b
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d8dbb828eefd516e4e93cbabdf6e60cef000e60720c20ce9f0655de97cac8731
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

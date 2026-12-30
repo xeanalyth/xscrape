@@ -1,4 +1,4 @@
-name: "Xfeed (XS)"
+name: "Xfeed"
 
 # Xfeed exposes its metadata and HLS media URL as JavaScript globals on the
 # watch page, and search results as window.VIDEOS_JSON on /s/?q= pages.

@@ -1,5 +1,5 @@
 id: thegay
-name: "TheGay (XS)"
+name: "TheGay"
 metadata:
   description: Scene and performer metadata for thegay.com, thegay.tube and thegay.cc (KVS JSON API, models, categories and title search).
   performer_urls:
@@ -18,9 +18,9 @@ metadata:
   - TheGay
   - The Gay
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: d644f2f44b3bca323b5014e3cabb54e551297d65b108218bc930a23d9012b039
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6008d691b4d1279cefb893e7be5a0b56475e1e07dd9021afdc0a18e025352880
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

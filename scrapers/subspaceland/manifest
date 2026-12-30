@@ -1,5 +1,5 @@
 id: subspaceland
-name: "Subspaceland (XS)"
+name: "Subspaceland"
 metadata:
   description: Scene metadata for subspaceland.com BDSM sessions. Metadata-only studio package; full scenes require a membership.
   scene_urls:
@@ -9,9 +9,9 @@ metadata:
   - Subspaceland
   - Subspace Land
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 4015965ed20ca6e5ea1ed86569605250e3c04811bde1b430e43927bc5ac8048f
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 126e933546c8e1b7c6306d7f9815300466d0d68c90b8bff140e7db559b0ed27a
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

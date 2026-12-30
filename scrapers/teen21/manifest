@@ -1,5 +1,5 @@
 id: teen21
-name: "Teen21 (XS)"
+name: "Teen21"
 metadata:
   description: Scene and performer metadata for teen21.com (JSON API based).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - Teen21
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 81c8a7d774822156788021a13d44475bbb311baf3514d39cdff891c44d82c696
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9c65b114c957a6c89a4928768e1c540472263105b583b25b1a15b25ec5d9a608
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

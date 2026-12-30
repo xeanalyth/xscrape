@@ -1,4 +1,4 @@
-name: "WAYBIG (XS)"
+name: "WAYBIG"
 
 # WAYBIG has tube video pages (/video/<slug>-<id>.html), blog review posts
 # (/blog/YYYY/MM/DD/<slug>/), bare player embeds (/embed/<id>) and performer

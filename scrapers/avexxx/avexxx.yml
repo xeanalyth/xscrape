@@ -1,4 +1,4 @@
-name: "AveXXX (XS)"
+name: "AveXXX"
 
 # AveXXX runs a gtube-rendered tube: scene pages are /watch/<slug>_<id>,
 # search is /search/<query>, and uploader profiles are /members/<id>.

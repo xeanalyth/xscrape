@@ -1,5 +1,5 @@
 id: camsoda
-name: "CamSoda (XS)"
+name: "CamSoda"
 metadata:
   description: Scene and performer metadata for camsoda.com (recorded model clips, free exclusive videos and live model profiles; embedded JSON state, free HLS/MP4 media).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - CamSoda
   - Cam Soda
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 3a0b0c12e131249f579e9f3caa2a8e6ca81633cd980d46c1c5672a2d29ca0de6
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d1389083e74d7d01c7950a23ab0db9f869ee52469fb8f7143f79fe03f01d4346
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

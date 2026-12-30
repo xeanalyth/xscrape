@@ -1,4 +1,4 @@
-name: "Blurred Media (XS)"
+name: "Blurred Media"
 
 # The Blurred Media network sites share api.hotguysfuck.com and one Next.js
 # template. The local blurredmedia_scraper.py selects the brand catalogue from

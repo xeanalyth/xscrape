@@ -1,5 +1,5 @@
 id: adulttime
-name: "Adult Time (XS)"
+name: "Adult Time"
 metadata:
   description: Scene, gallery, group and performer metadata for the Adult Time network, including Evil Angel, GenderXFilms, Taboo Heat, Female Submission, 21Sextury and Burning Angel (Algolia freetour API).
   gallery_urls:
@@ -350,9 +350,9 @@ metadata:
   - Taboo Heat
   - TabooHeat
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 35c22f7a8bb0b38d43ce1024c114c072f1351e3982e052777edb62d72e8cfc46
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6e7362634ec84d5e3947f557676a21b8c9f277bff85f49750cbe4d36a2e9a053
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

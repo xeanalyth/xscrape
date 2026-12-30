@@ -23,7 +23,7 @@ def manifest_text():
 
 def test_manifest_id_matches_directory():
     assert re.search(r"^id: sinx$", manifest_text(), re.M)
-    assert re.search(r'^name: "Sinx \(XS\)"$', manifest_text(), re.M)
+    assert re.search(r'^name: "Sinx"$', manifest_text(), re.M)
 
 
 def test_manifest_lists_the_yaml_and_scraper():

@@ -1,4 +1,4 @@
-name: "MegaTube (XS)"
+name: "MegaTube"
 
 # MegaTube is a KVS aggregator with a custom theme. Scene pages carry Open
 # Graph tags, player URLs on #mt-video and a server-rendered About block.

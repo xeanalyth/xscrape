@@ -15,7 +15,7 @@ Trigger words live only in the `metadata.trigger_words` list of the package
 
 ```yaml
 id: <package-id>
-name: "Example Site (XS)"
+name: "Example Site"
 metadata:
   description: Scene and performer metadata for example.com.
   category: studio

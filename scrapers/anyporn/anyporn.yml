@@ -1,4 +1,4 @@
-name: "AnyPorn (XS)"
+name: "AnyPorn"
 
 # AnyPorn serves scenes at /<id>/ (and /embed/<id>/), models at
 # /models/<slug>/, and title search at /search/<query>/. Scene pages carry a

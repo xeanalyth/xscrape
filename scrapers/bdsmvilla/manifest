@@ -1,5 +1,5 @@
 id: bdsmvilla
-name: "BdsmVilla (XS)"
+name: "BdsmVilla"
 metadata:
   description: "Scene, performer and gallery metadata for bdsmvilla.com via its public JSON API."
   index_url: https://bdsmvilla.com/
@@ -17,9 +17,9 @@ metadata:
   - BdsmVilla
   - Bdsm Villa
   preferred_phase: 3
-version: "20261230.183031"
-date: "2026-12-30 18:30:31"
-content_hash: 2d541ece774420794c30a1d5dd1c834d12aa14b3b1cd5e1f46197996b4995f18
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: a7c3e026df3a1b24aa10d25fecec0336d68e05c24d43b2583c8d001d263ab09e
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

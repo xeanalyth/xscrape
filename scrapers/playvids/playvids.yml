@@ -1,4 +1,4 @@
-name: "PlayVids (XS)"
+name: "PlayVids"
 
 # PlayVids is a server-rendered tube. Scene URLs are
 # /<locale>/<short-id>/<slug> (locale and /vf/ marker optional), with legacy

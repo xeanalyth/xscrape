@@ -1,5 +1,5 @@
 id: xfeed
-name: "Xfeed (XS)"
+name: "Xfeed"
 metadata:
   description: Scene metadata for xfeed.com (VIDEO_INFO globals and site search).
   scene_urls:
@@ -9,9 +9,9 @@ metadata:
   - Xfeed
   preferred_phase: 3
 # First 8 characters of SHA-256(xfeed.yml + xfeed_scraper.py).
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 471e29f7b80f5be7f2474276bee218a3138f3cd582a6d9b8a7e8e6fb2d87ed82
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: d5deab42ee0a815152a5240d6bf848ad0d024752f5357256422c40ee645674ef
 requires: []
 # URL of the source index.yml this package is published from.
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"

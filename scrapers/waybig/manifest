@@ -1,5 +1,5 @@
 id: waybig
-name: "WAYBIG (XS)"
+name: "WAYBIG"
 metadata:
   description: Scene and performer metadata for waybig.com (video pages, blog review posts, performer profiles, title/blog search and direct MP4 playback).
   scene_urls:
@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - WAYBIG
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: ad99d877eaf6a03607bd6dbd02980eeb3f7f17852065e10b44007ee0c3ba95e5
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: c53d4ca65387f05651c2a97269ef299f305bf76bcafcf41cd2af36a6fddf102a
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

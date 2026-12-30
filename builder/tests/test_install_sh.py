@@ -145,7 +145,7 @@ def test_local_install_disables_superseded_xscrape_package(tmp_path):
     (old / "hotguysfuck.yml").write_text(
         "name: old\n", encoding="utf-8")
     (old / "manifest").write_text(
-        "id: hotguysfuck\nname: \"HotGuysFuck (XS)\"\n", encoding="utf-8")
+        "id: hotguysfuck\nname: \"HotGuysFuck\"\n", encoding="utf-8")
     keep = tmp_path / "scrapers" / "xscrape" / "pornhub"
     keep.mkdir(parents=True)
     (keep / "pornhub.yml").write_text("name: keep\n", encoding="utf-8")

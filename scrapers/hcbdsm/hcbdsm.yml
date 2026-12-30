@@ -1,4 +1,4 @@
-name: "hcBDSM (XS)"
+name: "hcBDSM"
 
 # hcBDSM serves Next.js scene pages at /video/<id>/<slug>/ and /embed/<id>/.
 # The script reads the site's public /api/videos/<id> metadata endpoint.

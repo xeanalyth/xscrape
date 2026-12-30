@@ -1,5 +1,5 @@
 id: mypervyfamily
-name: "MyPervyFamily (XS)"
+name: "MyPervyFamily"
 metadata:
   description: Scene, gallery and performer metadata for mypervyfamily.com via the Aylo catalogue API.
   gallery_urls:
@@ -17,9 +17,9 @@ metadata:
   - MyPervyFamily
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 0ae5ee524654b6353dbd36051990ac645001cd420a285fa7d6945daccf6beb2c
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 6692f2892af00cb73c0a96deae7ffa8e6ef21d87734e2bf9de96d598afcf4198
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

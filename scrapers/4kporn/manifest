@@ -1,5 +1,5 @@
 id: 4kporn
-name: "4kPorn.XXX (XS)"
+name: "4kPorn.XXX"
 metadata:
   description: Scene and performer metadata for 4kporn.xxx (KVS flashvars, site rows, model pages and title search; Cloudflare via browser impersonation/FlareSolverr).
   performer_urls:
@@ -14,9 +14,9 @@ metadata:
   - 4kPorn XXX
   - 4kPornXXX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: 3ace8c28064b1b2d9ae0203ac136c7a59aaf0e057cea2adebdcb79f6f0076e3d
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: f1b5a285ecc60bd5c9832c80ffaa68c05d04f3f9ad7b136fe0e790f982e2dcd4
 requires:
 - _xscrape_kvs
 # URL of the source index.yml this package is published from. Set this when

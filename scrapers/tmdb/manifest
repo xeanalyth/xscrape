@@ -1,5 +1,5 @@
 id: tmdb
-name: "TheMovieDB (XS)"
+name: "TheMovieDB"
 metadata:
   description: "Metadata-only Stash scraper for TheMovieDB (adopted from the community TMDB scraper); no local yt-dlp extractor is shipped."
   index_url: https://themoviedb.org/
@@ -14,9 +14,9 @@ metadata:
   - TheMovieDB
   - The Movie DB
   preferred_phase: 3
-version: "20261230.090524"
-date: "2026-12-30 09:05:24"
-content_hash: 2941e267f36b1af37304646c5adc7bbb570b742657a2049843be6f1709d41285
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: fd79c5f5e84633d344eb02f5e75aaa2c3cec3d85a041051f7a56963ada24317c
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

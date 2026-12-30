@@ -1,5 +1,5 @@
 id: littlecapricedreams
-name: "Little Caprice Dreams (XS)"
+name: "Little Caprice Dreams"
 metadata:
   description: Scene and performer metadata for littlecaprice-dreams.com and its channels (POVdreams, ButtMuse, Caprice Divas, NASSTYx and others). Metadata-only network package; full videos require a membership.
   scene_urls:
@@ -23,9 +23,9 @@ metadata:
   - Wecumtoyou
   - Xpervo
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 9114b2ff7a4ba21517dc28df928dcbaafc11e5423d8004c612c760d98765f9fd
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: b26967f80d20d05010474f799192dfaaa2b4d33794f5cb677dd95de0bf9a38b2
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 supersedes:

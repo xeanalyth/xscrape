@@ -1,5 +1,5 @@
 id: bdsmx
-name: "BDSMX (XS)"
+name: "BDSMX"
 metadata:
   description: Scene and performer metadata for bdsmx-porn.com (JSON API based).
   performer_urls:
@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - BDSMX
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: cd5f34e80d707ed58ea70e73c722dd366adde14f10a65b2499a0e7c0954fe8f7
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 9a3f2fed27d63588bb1b310f02a41cd4233e1416b1025165ef8e18aacbefe5a3
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

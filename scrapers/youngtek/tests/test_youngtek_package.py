@@ -31,7 +31,7 @@ def manifest_files():
 def test_manifest_id_and_metadata():
     text = manifest_text()
     assert re.search(r"^id: youngtek$", text, re.M)
-    assert re.search(r'^name: "Youngtek \(XS\)"$', text, re.M)
+    assert re.search(r'^name: "Youngtek"$', text, re.M)
     assert "  category: aggregator\n" in text
     assert "  preferred_phase: 3\n" in text
     for word in ("Youngtek", "EMPFlix", "TNAFlix"):

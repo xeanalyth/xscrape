@@ -1,5 +1,5 @@
 id: roccosiffredifilms
-name: "Rocco Siffredi Films (XS)"
+name: "Rocco Siffredi Films"
 metadata:
   description: Scene, gallery, group and performer metadata for roccosiffredifilms.com (Next.js RSC/JSON-LD) and legacy roccosiffredi.com (Gamma Algolia API).
   gallery_urls:
@@ -21,9 +21,9 @@ metadata:
   - RoccoSiffredi
   - Rocco Siffredi
   preferred_phase: 2
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 644006be6869fbe5b736ac80eba5905be7140b2782a7a0e4a98d5209ec29a89f
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: fc58af70b8f0e109227f9216d1608f61a19698473b6f231c0dd36417ac1e18a9
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

@@ -1,5 +1,5 @@
 id: gaywire
-name: "Gay Wire (XS)"
+name: "Gay Wire"
 metadata:
   description: Scene, gallery, group and performer metadata for Gay Wire and Guy Selector via the Aylo catalogue API.
   gallery_urls:
@@ -31,9 +31,9 @@ metadata:
   - GayWire
   preferred_phase: 2
 # First 8 characters of SHA-256() over every file listed below.
-version: "20261229.084802"
-date: "2026-12-29 08:48:02"
-content_hash: 22a72707da3eaeb80ffb6df9a29cd73a8705497312c990ac39aa4e26d2f95f4e
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 066a2dd4e8918fc12bc75d1e84fd50bfa857ab1e91d139f14b7441f1374d48d2
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

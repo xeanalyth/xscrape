@@ -1,5 +1,5 @@
 id: megatube
-name: "MegaTube (XS)"
+name: "MegaTube"
 metadata:
   description: Scene and performer metadata for megatube.xxx (KVS custom theme, player attributes and site search).
   performer_urls:
@@ -11,9 +11,9 @@ metadata:
   - MegaTube
   - Mega Tube
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: b850fd57e2885bece5a1abe726d3dc07afb3d4963bf04099f26ca7e221e08da6
+version: "20261230.210012"
+date: "2026-12-30 21:00:12"
+content_hash: 4ee8539c251dd0e50a13619181d3591228505762d734481aeb4348a060608c90
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:
