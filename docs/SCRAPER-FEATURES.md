@@ -37,6 +37,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | BBW Highway | studio | 2 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | — | Metadata-only Stash scraper for BBW Highway (adopted from the community BBWHighway scraper); no local yt-dlp extractor is shipped. |
 | BDSMhole | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | — | Scene and performer metadata for bdsmhole.com (KVS flashvars). |
 | BDSMStreak | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for bdsmstreak.com BDSM tube videos (schema.org VideoObject, performer pages and a local yt-dlp extractor for the direct MP4 sources). |
+| BdsmVilla | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | ✓ | Scene, performer and gallery metadata for bdsmvilla.com via its public JSON API. |
 | BDSMX | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for bdsmx-porn.com (JSON API based). |
 | Beeg | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for beeg.com (Externulls fact API). |
 | BigFuck | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for bigfuck.tv (Astro JSON-LD, GalleryPlayer media props and search cards). |

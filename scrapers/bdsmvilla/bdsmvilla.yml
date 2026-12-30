@@ -1,0 +1,84 @@
+name: "BdsmVilla (XS)"
+
+# Script-only Stash actions for bdsmvilla.com (and bdsmstreak.com /embed/
+# alias URLs). Every page is backed by the site's public JSON API.
+
+sceneByURL:
+  - action: script
+    url:
+      - bdsmvilla.com/video/
+      - bdsmstreak.com/embed/
+    script:
+      - python3
+      - bdsmvilla_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - ../_xscrape_shared/search_images_scraper.py
+    - bdsmvilla_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - bdsmvilla_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - bdsmvilla_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - bdsmvilla.com/album/
+    script:
+      - python3
+      - bdsmvilla_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - bdsmvilla_scraper.py
+    - --stash
+    - galleryByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - bdsmvilla.com/models/
+    script:
+      - python3
+      - bdsmvilla_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - bdsmvilla_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - bdsmvilla_scraper.py
+    - --stash
+    - performerByFragment

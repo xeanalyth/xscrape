@@ -5,6 +5,17 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **NEW SCRAPER: BdsmVilla.** Adds a Stash script scraper and local yt-dlp
+  extractor for bdsmvilla.com, a Next.js BDSM tube backed by a public JSON
+  API. Scene URL lookups cover `/video/<id>/<slug>` and the
+  `bdsmstreak.com/embed/<id>` player alias, with title, date, runtime, poster,
+  description, performers and normalised categories/tags. Title and filename
+  lookups retry titles containing stopwords and return full metadata for the
+  best match; performer URL, name and fragment lookups return the profile,
+  image and biography; member photo albums are covered by gallery URL and
+  fragment actions. The `BdsmvillaIE` extractor returns the free direct MP4
+  (or resolves the embedded player's MP4) with metadata, and `--index` reads
+  the latest scenes from the API.
 - **NEW SCRAPER: hcBDSM.** Adds a Stash script scraper and local yt-dlp
   extractor for hcbdsm.com, a Next.js BDSM tube. Scene URL lookups cover
   `/video/<id>/<slug>/` and `/embed/<id>/` pages through the site's public JSON

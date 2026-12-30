@@ -1,0 +1,27 @@
+id: bdsmvilla
+name: "BdsmVilla (XS)"
+metadata:
+  description: "Scene, performer and gallery metadata for bdsmvilla.com via its public JSON API."
+  index_url: https://bdsmvilla.com/
+  scene_urls:
+  - bdsmvilla.com/video/
+  - bdsmstreak.com/embed/
+  performer_urls:
+  - bdsmvilla.com/models/
+  gallery_urls:
+  - bdsmvilla.com/album/
+  scrapes:
+  - BdsmVilla
+  category: aggregator
+  trigger_words:
+  - BdsmVilla
+  - Bdsm Villa
+  preferred_phase: 3
+version: "20261230.183031"
+date: "2026-12-30 18:30:31"
+content_hash: 2d541ece774420794c30a1d5dd1c834d12aa14b3b1cd5e1f46197996b4995f18
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- bdsmvilla.yml
+- bdsmvilla_scraper.py

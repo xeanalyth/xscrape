@@ -1982,6 +1982,60 @@
     "disabled": false
   },
   {
+    "name": "BdsmVilla",
+    "id": "bdsmvilla",
+    "filename": "bdsmvilla/bdsmvilla.yml",
+    "sites": [
+      "bdsmvilla.com/video/",
+      "bdsmstreak.com/embed/",
+      "bdsmvilla.com/models/",
+      "bdsmvilla.com/album/",
+      "bdsmvilla.com/"
+    ],
+    "scrapes": [
+      "BdsmVilla"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "BdsmVilla",
+      "Bdsm Villa"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-30T18:30:31.000Z",
+    "notes": "Scene, performer and gallery metadata for bdsmvilla.com via its public JSON API.",
+    "disabled": false
+  },
+  {
     "name": "BDSMX",
     "id": "bdsmx",
     "filename": "bdsmx/bdsmx.yml",

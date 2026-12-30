@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video Player</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        #video-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        #video-player {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+
+<div id="video-container">
+    <video id="video-player" controls autoplay muted poster="https://v3.bdsmstreak.com/media/videos/tmb/24889/default.jpg">
+        <source src="https://cdn1.mespeaks.com/24889.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<!-- FluidPlayer CDN -->
+<script src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var adConfig = {};
+
+    // Different ad configurations based on referrer
+    if (false) {
+        adConfig = {
+            "adList": [
+                {
+                    "roll": "preRoll",
+                    "vastTag": "https://tsyndicate.com/do2/0f23a4d90f6c426cb262e29b332cb10f/vast?", // smartfloralab 4794 removed 2026-11-06
+                    "fallbackVastTags": [
+                        "https://syndication.realsrv.com/splash.php?idzone=4660436",
+                        "https://impactserving.com/preroll.engine?id=9567b0ca-c178-4324-8dd9-e2e4aa04406b&zid=29639&cvs={ClientVideoSupport}&time={TimeOffset}&stdtime={StdTimeOffset}&abr={IsAdblockRequest}&pageurl={PageUrl}&tid={TrackingId}&res={Resolution}&bw={BrowserWidth}&bh={BrowserHeight}&kw={Keywords}&referrerUrl={ReferrerUrl}&pw={PlayerWidth}&ph={PlayerHeight}"
+                    ],
+                    "adText": ""
+                },
+                {
+                    "roll": "postRoll",
+                    "vastTag": "https://impactserving.com/preroll.engine?id=9567b0ca-c178-4324-8dd9-e2e4aa04406b&zid=29639&cvs={ClientVideoSupport}&time={TimeOffset}&stdtime={StdTimeOffset}&abr={IsAdblockRequest}&pageurl={PageUrl}&tid={TrackingId}&res={Resolution}&bw={BrowserWidth}&bh={BrowserHeight}&kw={Keywords}&referrerUrl={ReferrerUrl}&pw={PlayerWidth}&ph={PlayerHeight}",
+                    "fallbackVastTags": [
+                        "https://syndication.realsrv.com/splash.php?idzone=4660436"
+                    ],
+                    "adText": ""
+                }
+            ],
+            "adCTAText": false,
+            "adCTATextPosition": ""
+        };
+
+    } else {
+        adConfig = {
+            "adList": [
+                {
+                    "roll": "preRoll",
+                    "vastTag": "https://tsyndicate.com/do2/0f23a4d90f6c426cb262e29b332cb10f/vast?",
+                    "fallbackVastTags": ["https://tsyndicate.com/do2/7f253f35de5a49dd88d9c59804199946/vast?"],
+                    "adText": ""
+                },
+                {
+                    "roll": "postRoll",
+                    "vastTag": "https://syndication.realsrv.com/splash.php?idzone=4341196",
+                    "fallbackVastTags": ["https://ads.bullionyield.com/show/std?scid=517&pw=420&ph=315&vast=4.0"],
+                    "adText": ""
+                }
+            ],
+            "adCTAText": false,
+            "adCTATextPosition": ""
+        };
+    }
+
+    // Initialize FluidPlayer
+    var myFP = fluidPlayer('video-player', {
+        "layoutControls": {
+            "controlBar": {
+                "autoHideTimeout": 3,
+                "animated": true,
+                "autoHide": true
+            },
+            "keyboardControl": true,
+            "timelinePreview": {
+                "file": "https://v3.bdsmstreak.com/media/videos/thumbs/24889/thumbnails.vtt",
+                "sprite": "https://v3.bdsmstreak.com/media/videos/thumbs/24889/thumbnails.jpg",
+                "type": "VTT"
+            },
+            "htmlOnPauseBlock": {
+                "html": null,
+                "height": null,
+                "width": null
+            },
+            "autoPlay": true,
+            "mute": true,
+            "allowTheatre": true,
+            "playPauseAnimation": true,
+            "playbackRateEnabled": true,
+            "allowDownload": false,
+            "playButtonShowing": true,
+            "fillToContainer": true,
+            "posterImage": "https://v3.bdsmstreak.com/media/videos/tmb/24889/default.jpg"
+        },
+        "vastOptions": adConfig
+    });
+});
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-26672787-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-26672787-1');
+</script>
+
+</body>
+</html>
