@@ -14,6 +14,18 @@ changes are not listed here; see the commit history for those.
   Orchestrator candidates, final lookups embed artwork, `--index` discovers
   clean scene and performer links, and the extractor returns the free direct
   MP4 with metadata.
+- **NEW SCRAPER: Noodlemagazine.** Replaces the standalone UkDevilz package
+  with one scraper for the Noodlemagazine mirror network: noodlemagazine.com
+  (including the `adult.` subdomain), mat6tube.com, ukdevilz.com,
+  tyler-brown.com/BrownPorn (including the `18.` subdomain and legacy
+  waterdamagesandiego.org redirect), exporntoons.net (including the `hot.`
+  subdomain) and actionviewphotography.com. Scene URL, title-search, fragment
+  and query-fragment actions cover both the classic server-rendered template
+  and the newer actionviewphotography.com React layout, and search results
+  include thumbnails. The `NoodleMagazineIE` yt-dlp extractor handles
+  `window.playlist` on the classic pages and the inline bootstrap playlist on
+  actionviewphotography.com, returning signed MP4 renditions up to 1080p with
+  the page Referer.
 - **UPDATED SCRAPER: Assylum.** `sceneByName` search results now return each
   scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
   artwork instead of blank thumbnails.

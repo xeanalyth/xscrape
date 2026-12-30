@@ -7390,6 +7390,76 @@
     "disabled": false
   },
   {
+    "name": "Noodlemagazine",
+    "id": "noodlemagazine",
+    "filename": "noodlemagazine/noodlemagazine.yml",
+    "sites": [
+      "noodlemagazine.com/watch/",
+      "adult.noodlemagazine.com/watch/",
+      "mat6tube.com/watch/",
+      "ukdevilz.com/watch/",
+      "tyler-brown.com/watch/",
+      "18.tyler-brown.com/watch/",
+      "waterdamagesandiego.org/watch/",
+      "exporntoons.net/watch/",
+      "hot.exporntoons.net/watch/",
+      "actionviewphotography.com/watch/",
+      "noodlemagazine.com/"
+    ],
+    "scrapes": [],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Noodlemagazine",
+      "Noodle Magazine",
+      "Mat6Tube",
+      "Mat 6 Tube",
+      "UkDevilz",
+      "Uk Devilz",
+      "Tyler Brown",
+      "TylerBrown",
+      "BrownPorn",
+      "Brown Porn",
+      "ExPornToons",
+      "Ex Porn Toons",
+      "ActionViewPhotography",
+      "Action View Photography"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": false,
+        "name": false,
+        "fragment": false
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-31T00:00:02.000Z",
+    "notes": "Scene metadata for the Noodlemagazine mirror network (noodlemagazine.com, mat6tube.com, ukdevilz.com, tyler-brown.com, exporntoons.net and actionviewphotography.com) with title, artwork, date, duration, tags and direct MP4.",
+    "disabled": false
+  },
+  {
     "name": "Nubiles",
     "id": "nubiles",
     "filename": "nubiles/nubiles.yml",
@@ -11877,54 +11947,6 @@
     "partialTitle": "no",
     "lastUpdate": "2026-12-29T04:27:09.000Z",
     "notes": "Scene and performer metadata for uanal.com (JSON API based).",
-    "disabled": false
-  },
-  {
-    "name": "UkDevilz",
-    "id": "ukdevilz",
-    "filename": "ukdevilz/ukdevilz.yml",
-    "sites": [
-      "ukdevilz.com/watch/"
-    ],
-    "scrapes": [],
-    "category": "aggregator",
-    "preferredPhase": 3,
-    "triggerWords": [
-      "UkDevilz",
-      "Uk Devilz"
-    ],
-    "searchTypes": {
-      "scene": {
-        "url": true,
-        "name": true,
-        "fragment": true,
-        "queryFragment": true
-      },
-      "gallery": {
-        "url": false,
-        "fragment": false
-      },
-      "image": {
-        "url": false,
-        "fragment": false
-      },
-      "group": {
-        "url": false
-      },
-      "performer": {
-        "url": false,
-        "name": false,
-        "fragment": false
-      }
-    },
-    "requires": {
-      "python": true,
-      "cdp": false
-    },
-    "ytdlp": true,
-    "partialTitle": "yes",
-    "lastUpdate": "2026-12-29T04:27:09.000Z",
-    "notes": "Scene metadata for ukdevilz.com (title, artwork, date, duration, tags, direct MP4).",
     "disabled": false
   },
   {

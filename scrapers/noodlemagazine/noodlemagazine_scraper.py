@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Scrape scene metadata from ukdevilz.com.
+"""Scrape scene metadata from the Noodlemagazine mirror network.
+
+The network serves one catalogue on several independent domains:
+noodlemagazine.com (including ``adult.``), mat6tube.com, ukdevilz.com,
+tyler-brown.com (including ``18.`` and the historical waterdamagesandiego.org
+redirect), exporntoons.net (including ``hot.``) and
+actionviewphotography.com.  Watch pages use ``/watch/<owner>_<id>`` and have
+two front-end layouts: the classic server-rendered template and the newer
+actionviewphotography.com React/Next.js template.  Both publish OpenGraph and
+Yandex video metadata (title, thumbnail, upload date, duration, tags).
 
 Two ways to use the script:
 
@@ -7,16 +16,14 @@ Two ways to use the script:
 * Stash script scraper mode (``--stash <action>``) which reads a JSON fragment
   from stdin and writes a JSON fragment (or array of fragments) to stdout.
 
-ukdevilz.com serves server-rendered video pages at ``/watch/<owner>_<id>``.
-Each page publishes OpenGraph/Yandex video metadata (title, thumbnail, upload
-date, duration, tags) and a translated visible title.  The site has no
-performer or studio pages; search and tag listings share the ``/video/<term>``
-route and render cards with a title, thumbnail and duration.
+The network has no performer or studio pages; search and tag listings share
+the ``/video/<term>`` route and render cards with a title, thumbnail and
+duration.
 
-Proxy support follows the environment Stash runs in: ``UKDEVILZ_PROXY`` (or
-``--proxy``) overrides, then the standard ``HTTPS_PROXY``/``HTTP_PROXY``/
-``ALL_PROXY`` variables (upper or lower case).  SOCKS proxies are supported
-through ``curl``.
+Proxy support follows the environment Stash runs in: ``NOODLEMAGAZINE_PROXY``
+(legacy ``UKDEVILZ_PROXY`` also accepted) or ``--proxy`` overrides, then the
+standard ``HTTPS_PROXY``/``HTTP_PROXY``/``ALL_PROXY`` variables (upper or
+lower case).  SOCKS proxies are supported through ``curl``.
 """
 
 from __future__ import annotations
@@ -43,12 +50,32 @@ if _XSCRAPE_SHARED not in sys.path:
 from xscrape_common.tags import normalise_tag_list as _normalise_tag_list
 from xscrape_common.index import run_index_cli
 
-BASE = "https://ukdevilz.com"
+BASE = "https://noodlemagazine.com"
+SCENE_HOSTS = {
+    "noodlemagazine.com",
+    "www.noodlemagazine.com",
+    "adult.noodlemagazine.com",
+    "mat6tube.com",
+    "www.mat6tube.com",
+    "ukdevilz.com",
+    "www.ukdevilz.com",
+    "tyler-brown.com",
+    "www.tyler-brown.com",
+    "18.tyler-brown.com",
+    "exporntoons.net",
+    "www.exporntoons.net",
+    "hot.exporntoons.net",
+    "actionviewphotography.com",
+    "www.actionviewphotography.com",
+    "waterdamagesandiego.org",
+    "www.waterdamagesandiego.org",
+}
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 PROXY_ENV_VARS = (
+    "NOODLEMAGAZINE_PROXY",
     "UKDEVILZ_PROXY",
     "HTTPS_PROXY",
     "https_proxy",
@@ -61,13 +88,18 @@ TIMEOUT = 30
 
 SCENE_PATH_RE = re.compile(r"/watch/(?P<id>-?\d+_\d+)(?:/|$)")
 WATCH_HREF_RE = re.compile(
-    r"(?:https?://(?:www\.)?ukdevilz\.com)?/watch/-?\d+_\d+")
+    r"(?:https?://[^/\s\"']+)?/watch/-?\d+_\d+")
 EXTENSION_RE = re.compile(r"(?i)\.(mp4|mkv|avi|mov|wmv|m4v|webm|ts|flv|mpe?g)$")
 TITLE_NOISE_RE = re.compile(r"[\W_]+", re.UNICODE)
 EDGE_SEPARATORS_RE = re.compile(r"^[\s\-\u2013\u2014_|:]+|[\s\-\u2013\u2014_|:]+$")
 SITE_NOISE_RE = re.compile(
-    r"(?i)\s*[\[\(\{]*\s*(?:www\s*[.\-]?\s*)?ukdevilz(?:\s*[.\-]?\s*com)?"
-    r"\s*[\]\)\}]*\s*")
+    r"(?i)\s*[\[\(\{]*\s*(?:www\s*[.\-]?\s*)?(?:"
+    r"noodle\s*magazine|mat\s*6\s*tube|uk\s*devilz|tyler[\s\-]*brown"
+    r"|brown\s*porn|ex\s*porn\s*toons|action\s*view\s*photography"
+    r")(?:\s*[.\-]?\s*(?:com|net|org))?\s*[\]\)\}]*\s*")
+SITE_TITLE_SUFFIX_RE = re.compile(
+    r"(?i)\s*-\s*(?:best\s+xxx\s+tube|exporn\s*toons"
+    r"|the\s+porn\s+video\s+collection)\s*$")
 
 
 class ScraperError(RuntimeError):
@@ -110,7 +142,7 @@ def _curl_text(url: str, proxy: str) -> str:
     except FileNotFoundError as exc:  # pragma: no cover - environment specific
         raise ScraperError(
             "curl is required when a proxy is configured; install curl or unset "
-            "UKDEVILZ_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
+            "NOODLEMAGAZINE_PROXY/HTTPS_PROXY/HTTP_PROXY/ALL_PROXY"
         ) from exc
     if proc.returncode != 0:
         detail = proc.stderr.strip() or f"exit code {proc.returncode}"
@@ -148,7 +180,7 @@ def _urllib_text(url: str, proxy: Optional[str]) -> str:
             f"HTTP {exc.code} for {url}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise ScraperError(
-            f"Request failed for {url}: {exc.reason}. Set UKDEVILZ_PROXY, "
+            f"Request failed for {url}: {exc.reason}. Set NOODLEMAGAZINE_PROXY, "
             "HTTPS_PROXY or HTTP_PROXY if the site is blocked."
         ) from exc
     return body.decode("utf-8", "replace")
@@ -307,6 +339,21 @@ def _tag_names(html_text: str) -> List[str]:
         if label:
             names.append(label)
     if not names:
+        # ActionView has a page-wide tag rail of unrelated suggestions before
+        # the watch body; only read chips inside the video's own tag nav.
+        for nav in re.finditer(
+                r'<nav\b[^>]*class="[^"]*\bnm-watch-tags\b[^"]*"[^>]*>'
+                r'(.*?)</nav>',
+                html_text or "", re.S | re.I):
+            for match in re.finditer(
+                    r'<a\b[^>]*class="[^"]*\bnm-tag-rail__chip\b[^"]*"'
+                    r'[^>]*>(.*?)</a>',
+                    nav.group(1), re.S | re.I):
+                opening = _match(match.group(0), r"(<a\b[^>]*>)") or ""
+                label = _tag_label(opening, match.group(1))
+                if label:
+                    names.append(label)
+    if not names:
         keywords = _meta(html_text, "video:tag")
         if keywords:
             names = [part.strip() for part in keywords.split(",") if part.strip()]
@@ -321,15 +368,23 @@ def _page_title(html_text: str) -> Optional[str]:
         title = _strip_tags(match.group(1))
         if title:
             return title
+    match = re.search(
+        r'<h1\b[^>]*class="[^"]*\bnm-watch-title\b[^"]*"[^>]*>(.*?)</h1>',
+        html_text or "", re.S | re.I)
+    if match:
+        title = _strip_tags(match.group(1))
+        if title:
+            return title
     title = _clean_text(_meta(html_text, "og:title"))
     if title:
-        return title
+        return SITE_TITLE_SUFFIX_RE.sub("", title).strip()
     title = _strip_tags(_match(
         html_text or "", r"<h1\b[^>]*>(.*?)</h1>") or "")
     if title:
         return title
     raw_title = _strip_tags(_match(
         html_text or "", r"<title\b[^>]*>(.*?)</title>") or "")
+    raw_title = SITE_TITLE_SUFFIX_RE.sub("", raw_title).strip()
     return re.sub(r"(?i)\s+watch online\s*$", "", raw_title).strip() or None
 
 
@@ -341,13 +396,13 @@ def _page_title(html_text: str) -> Optional[str]:
 def is_scene_url(url: str) -> bool:
     parts = urllib.parse.urlsplit(str(url or ""))
     host = (parts.hostname or "").casefold()
-    if host not in ("ukdevilz.com", "www.ukdevilz.com"):
+    if host not in SCENE_HOSTS:
         return False
     return bool(SCENE_PATH_RE.search(parts.path))
 
 
 def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
-    """Convert a ukdevilz watch page into a Stash scene fragment."""
+    """Convert a network watch page into a Stash scene fragment."""
     canonical = _canonical(html_text, url)
     title = _page_title(html_text)
     if not title:
@@ -375,12 +430,18 @@ def parse_scene(html_text: str, url: str) -> Dict[str, Any]:
 
 def parse_scene_list(html_text: str, url: str = BASE,
                      limit: int = 20) -> List[Dict[str, Any]]:
-    """Parse scene cards from a search or tag listing page."""
+    """Parse scene cards from a search or tag listing page.
+
+    Classic mirror domains use ``a.item_link`` cards; the
+    actionviewphotography.com React layout uses ``a.nm-video-card`` cards.
+    """
     scenes: List[Dict[str, Any]] = []
     seen = set()
-    for match in re.finditer(
-            r'<a\b([^>]*class="[^"]*\bitem_link\b[^"]*"[^>]*)>(.*?)</a>',
-            html_text or "", re.S | re.I):
+    card_re = re.compile(
+        r'<a\b([^>]*\bclass="[^"]*\b(?:item_link|nm-video-card)\b[^"]*"[^>]*)'
+        r'>(.*?)</a>',
+        re.S | re.I)
+    for match in card_re.finditer(html_text or ""):
         opening = "<a " + match.group(1) + ">"
         inner = match.group(2)
         href = _attr(opening, "href")
@@ -389,25 +450,43 @@ def parse_scene_list(html_text: str, url: str = BASE,
         card_url = urllib.parse.urljoin(url, href)
         if card_url in seen:
             continue
-        title = _strip_tags(_match(
-            inner,
-            r'<div\b[^>]*class="[^"]*\btitle\b[^"]*"[^>]*>(.*?)</div>') or "")
-        if not title:
-            title = _clean_text(_attr(
-                _match(inner, r"(<div\b[^>]*\bdata-video-title-base\b[^>]*>)")
-                or "", "data-video-title-base"))
-        if not title:
-            continue
+        classes = _attr(opening, "class") or ""
+        if "nm-video-card" in classes.casefold():
+            title = _strip_tags(_match(
+                inner,
+                r'<div\b[^>]*class="[^"]*\bnm-video-card__title\b[^"]*"[^>]*>'
+                r'(.*?)</div>') or "")
+            img_tag = _match(
+                inner,
+                r'(<img\b[^>]*class="[^"]*\bnm-video-card__poster\b[^"]*"[^>]*>)'
+            ) or _match(inner, r"(<img\b[^>]*>)")
+            duration = _parse_duration(_strip_tags(_match(
+                inner,
+                r'<span\b[^>]*class="[^"]*\bnm-duration-badge\b[^"]*"[^>]*>'
+                r'(.*?)</span>') or ""))
+        else:
+            title = _strip_tags(_match(
+                inner,
+                r'<div\b[^>]*class="[^"]*\btitle\b[^"]*"[^>]*>(.*?)</div>') or "")
+            if not title:
+                title = _clean_text(_attr(
+                    _match(inner,
+                           r"(<div\b[^>]*\bdata-video-title-base\b[^>]*>)")
+                    or "", "data-video-title-base"))
+            img_tag = _match(inner, r"(<img\b[^>]*>)")
+            duration = _parse_duration(_strip_tags(_match(
+                inner,
+                r'<div\b[^>]*class="[^"]*\bm_time\b[^"]*"[^>]*>(.*?)</div>')
+                or ""))
         image = None
-        img_tag = _match(inner, r"(<img\b[^>]*>)")
         if img_tag:
             image = _attr(img_tag, "data-src") or _attr(img_tag, "src")
             if image and image.startswith("data:"):
+                image = _attr(img_tag, "data-src")
+            if image and image.startswith("data:"):
                 image = None
-        duration = _parse_duration(_strip_tags(_match(
-            inner,
-            r'<div\b[^>]*class="[^"]*\bm_time\b[^"]*"[^>]*>(.*?)</div>')
-            or ""))
+        if not title:
+            continue
         seen.add(card_url)
         scenes.append({
             key: value for key, value in {
@@ -421,14 +500,13 @@ def parse_scene_list(html_text: str, url: str = BASE,
             break
     return scenes
 
-
 def fetch_scene(value: Any) -> Dict[str, Any]:
     """Fetch and parse a scene from a watch URL."""
     text = str(value or "").strip()
     if not text:
         raise ScraperError("Scene URL is empty")
     if not is_scene_url(text):
-        raise ScraperError(f"Not a ukdevilz scene URL: {value!r}")
+        raise ScraperError(f"Not a supported network scene URL: {value!r}")
     return parse_scene(http_text(text), text)
 
 
@@ -566,11 +644,14 @@ def _cmd_batch(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Scrape ukdevilz.com metadata (Stash-compatible fragments).")
+        description=(
+            "Scrape Noodlemagazine network metadata "
+            "(Stash-compatible fragments)."))
     parser.add_argument(
         "--proxy",
         help=("Proxy URL, e.g. socks5h://user:pass@host:1080 "
-              "(default: UKDEVILZ_PROXY, HTTPS_PROXY, HTTP_PROXY or ALL_PROXY)"))
+              "(default: NOODLEMAGAZINE_PROXY, UKDEVILZ_PROXY, HTTPS_PROXY, "
+              "HTTP_PROXY or ALL_PROXY)"))
     parser.add_argument(
         "--stash",
         choices=[

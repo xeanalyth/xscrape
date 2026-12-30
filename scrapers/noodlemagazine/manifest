@@ -1,0 +1,47 @@
+id: noodlemagazine
+name: "Noodlemagazine (XS)"
+metadata:
+  description: Scene metadata for the Noodlemagazine mirror network (noodlemagazine.com, mat6tube.com, ukdevilz.com, tyler-brown.com, exporntoons.net and actionviewphotography.com) with title, artwork, date, duration, tags and direct MP4.
+  index_url: https://noodlemagazine.com/
+  scene_urls:
+  - noodlemagazine.com/watch/
+  - adult.noodlemagazine.com/watch/
+  - mat6tube.com/watch/
+  - ukdevilz.com/watch/
+  - tyler-brown.com/watch/
+  - 18.tyler-brown.com/watch/
+  - waterdamagesandiego.org/watch/
+  - exporntoons.net/watch/
+  - hot.exporntoons.net/watch/
+  - actionviewphotography.com/watch/
+  category: aggregator
+  trigger_words:
+  - Noodlemagazine
+  - Noodle Magazine
+  - Mat6Tube
+  - Mat 6 Tube
+  - UkDevilz
+  - Uk Devilz
+  - Tyler Brown
+  - TylerBrown
+  - BrownPorn
+  - Brown Porn
+  - ExPornToons
+  - Ex Porn Toons
+  - ActionViewPhotography
+  - Action View Photography
+  preferred_phase: 3
+version: "20261231.000002"
+date: "2026-12-31 00:00:02"
+content_hash: 6465804f30734e6d07684b7f4bc122864dbcbdc35df5c2a4685b4dd2f0766660
+requires: []
+# URL of the source index.yml this package is published from. Set this when
+# hosting the scraper as a Stash package source; leave empty for a package
+# managed directly on disk.
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+supersedes:
+  xscrape:
+    - ukdevilz
+files:
+- noodlemagazine.yml
+- noodlemagazine_scraper.py

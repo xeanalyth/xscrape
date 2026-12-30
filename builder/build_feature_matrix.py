@@ -112,7 +112,7 @@ PARTIAL_TITLE_AUDIT: Dict[str, Any] = {
     "subspaceland": True, "teen21": True, "teenporn24": True,
     "thegay": True, "thumbzilla": True, "touchmywife": True,
     "trahkino": True, "tubebdsm": True, "tubeon": True, "txxx": True,
-    "ukdevilz": True, "vidzx": True, "vikiporn": True, "vip4k": True,
+    "vidzx": True, "vikiporn": True, "vip4k": True,
     "whynotbi": True, "worldphq": True, "xcafe": True, "xgroovy": True,
     "xnxx": True, "xozilla": True, "xvideos": True, "xxxi": True,
     "youngtek": True,

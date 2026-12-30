@@ -1,9 +1,13 @@
-"""yt-dlp extractor plugin for ukdevilz.com.
+"""yt-dlp extractor plugin for the Noodlemagazine mirror network.
 
-ukdevilz.com watch pages embed a ``window.playlist`` JSON object whose
-``sources`` list holds signed MP4 URLs for each quality (144p through 720p)
-on the pvvstream CDN.  The page is always fetched first because those URLs
-expire quickly, and the page URL is sent as the Referer.
+Supports noodlemagazine.com, mat6tube.com, ukdevilz.com, tyler-brown.com,
+exporntoons.net, actionviewphotography.com and their known subdomain/legacy
+aliases.  Watch pages embed a playlist JSON object (``window.playlist`` on the
+classic template, ``const p = {"globals": {"playlist": ...}}`` on the newer
+actionviewphotography.com React layout) whose ``sources`` list holds signed
+MP4 URLs for each quality on the pvvstream CDN.  The page is always fetched
+first because those URLs expire quickly, and the page URL is sent as the
+Referer.
 
 Install from this folder:
 
@@ -21,7 +25,7 @@ import re
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError, determine_ext, urljoin
 
-__all__ = ["UkDevilzIE"]
+__all__ = ["NoodleMagazineIE"]
 
 
 def _clean_text(value):
@@ -59,6 +63,13 @@ def _page_title(webpage):
         title = _strip_tags(match.group(1))
         if title:
             return title
+    match = re.search(
+        r'<h1\b[^>]*class="[^"]*\bnm-watch-title\b[^"]*"[^>]*>(.*?)</h1>',
+        webpage or "", re.S | re.I)
+    if match:
+        title = _strip_tags(match.group(1))
+        if title:
+            return title
     title = _clean_text(_meta(webpage, "og:title"))
     if title:
         return title
@@ -69,15 +80,40 @@ def _page_title(webpage):
     return re.sub(r"(?i)\s+watch online\s*$", "", raw).strip() or None
 
 
-def _playlist(webpage):
-    match = re.search(r"window\.playlist\s*=\s*", webpage or "")
-    if not match:
-        return {}
+def _decode_json_at(webpage, offset):
     try:
-        data, _ = json.JSONDecoder().raw_decode(webpage[match.end():].lstrip())
+        data, _ = json.JSONDecoder().raw_decode(webpage[offset:].lstrip())
     except (TypeError, ValueError):
-        return {}
-    return data if isinstance(data, dict) else {}
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _playlist(webpage):
+    # Classic template: window.playlist = {...}
+    match = re.search(r"window\.playlist\s*=\s*", webpage or "")
+    if match:
+        data = _decode_json_at(webpage, match.end())
+        if data:
+            return data
+    # ActionView/Next.js template: const p = {..., "globals": {"playlist": ...}}
+    match = re.search(r"\bconst\s+p\s*=\s*", webpage or "")
+    if match:
+        data = _decode_json_at(webpage, match.end())
+        if data:
+            globals_data = data.get("globals")
+            if isinstance(globals_data, dict) and isinstance(
+                    globals_data.get("playlist"), dict):
+                return globals_data["playlist"]
+            if isinstance(data.get("playlist"), dict):
+                return data["playlist"]
+            if isinstance(data.get("sources"), list):
+                return data
+    # Fallback for any page carrying an unescaped playlist key.
+    for match in re.finditer(r'"playlist"\s*:\s*', webpage or ""):
+        data = _decode_json_at(webpage, match.end())
+        if data and isinstance(data.get("sources"), list):
+            return data
+    return {}
 
 
 def _formats(webpage, webpage_url):
@@ -132,10 +168,13 @@ def _formats(webpage, webpage_url):
     return formats
 
 
-class UkDevilzIE(InfoExtractor):
-    IE_NAME = "ukdevilz"
+class NoodleMagazineIE(InfoExtractor):
+    IE_NAME = "noodlemagazine"
     _VALID_URL = (
-        r"https?://(?:www\.)?ukdevilz\.com/watch/"
+        r"https?://(?:(?:www|adult|hot|18)\.)?"
+        r"(?:noodlemagazine\.com|mat6tube\.com|ukdevilz\.com"
+        r"|tyler-brown\.com|exporntoons\.net|actionviewphotography\.com"
+        r"|waterdamagesandiego\.org)/watch/"
         r"(?P<id>-?\d+_\d+)(?:[/?#].*)?$"
     )
     _TESTS = [
