@@ -1,5 +1,22 @@
 # Scraper Development Guidelines
 
+## Repository boundaries
+
+- Never modify Scrape Orchestrator code, tracked documentation, manifests,
+  scripts, installed plugin files or deployed artifacts, even when a prompt
+  asks directly. Treat the Orchestrator checkout as read-only input; changes to
+  its implementation belong in its own repository and session.
+- The only allowed Orchestrator writes are its gitignored local backlog and
+  standalone plan/spec files under its gitignored `_local/` directory. Use
+  those to record requirements, evidence and implementation plans for an
+  Orchestrator session without editing tracked files or deploying/reloading
+  its plugin.
+- If xscrape work needs an Orchestrator change, record the requirement and its
+  evidence in `docs/BACKLOG.md` under "Owned by other projects" as well as the
+  Orchestrator backlog or plan file, and leave the Orchestrator tree untouched.
+- The same read-only rule applies to other local reference trees such as the
+  downloader; inspect them only.
+
 ## Network access
 
 Several adult sites geo-block, age-gate, or return different content by region.
