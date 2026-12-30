@@ -1,0 +1,70 @@
+name: "BDSMStreak (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+# Video pages are /video/<id>/<slug> (the /playertw/<id> embed links back to
+# the same record); performer profiles are /performer/<slug>.  Both the bare
+# domain and v3 subdomain serve the same pages, so the patterns cover both.
+
+sceneByURL:
+  - action: script
+    url:
+      - bdsmstreak.com/video/
+      - v3.bdsmstreak.com/video/
+      - bdsmstreak.com/playertw/
+      - v3.bdsmstreak.com/playertw/
+    script:
+      - python3
+      - bdsmstreak_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - bdsmstreak_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - bdsmstreak_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - bdsmstreak_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - bdsmstreak.com/performer/
+      - v3.bdsmstreak.com/performer/
+    script:
+      - python3
+      - bdsmstreak_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - bdsmstreak_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - bdsmstreak_scraper.py
+    - --stash
+    - performerByFragment

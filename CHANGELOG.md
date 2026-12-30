@@ -5,6 +5,15 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **NEW SCRAPER: BDSMStreak.** Adds a Stash script scraper and local yt-dlp
+  extractor for bdsmstreak.com (bare domain and `v3` subdomain) BDSM tube
+  videos. Scene actions cover video and playertw URLs, title search, fragment
+  and query-fragment lookups with title, description, date, duration, artwork,
+  performers, category and tags; performer actions cover profile URLs, name
+  search and fragments. Search results include thumbnails for Scrape
+  Orchestrator candidates, final lookups embed artwork, `--index` discovers
+  clean scene and performer links, and the extractor returns the free direct
+  MP4 with metadata.
 - **UPDATED SCRAPER: Assylum.** `sceneByName` search results now return each
   scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
   artwork instead of blank thumbnails.
