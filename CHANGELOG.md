@@ -3,6 +3,13 @@
 User-facing changes to xscrape. Build, release and other internal tooling
 changes are not listed here; see the commit history for those.
 
+## 2026-12-31
+
+- **UPDATED SCRAPER: Thumbzilla.** `sceneByName` search results now return each
+  scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
+  artwork instead of blank thumbnails. The search action now runs the scraper
+  directly rather than through the image-stripping helper.
+
 ## 2026-12-30
 
 - **UPDATED SCRAPER: PlayVids.** `sceneByName` search results now return each

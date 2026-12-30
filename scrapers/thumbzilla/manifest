@@ -12,9 +12,9 @@ metadata:
   trigger_words:
   - Thumbzilla
   preferred_phase: 3
-version: "20261229.042709"
-date: "2026-12-29 04:27:09"
-content_hash: fae8d422bac97be1f4c084f5fd7730bed08fd25513e11a49f8c1145e1392baec
+version: "20261230.130927"
+date: "2026-12-30 13:09:27"
+content_hash: b5e3740fb549e10f40d7a84c759fb1e211b0288d4083d53fdfcf64ee73b4d2d3
 requires: []
 source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
 files:

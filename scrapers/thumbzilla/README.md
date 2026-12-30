@@ -27,7 +27,9 @@ Current scene URLs use `/watch/<numeric-id>/`; the scraper also accepts
 - `performerByFragment` — selected performer URL or name lookup.
 
 Scene metadata comes from the page's schema.org JSON-LD and video tag chips:
-title, date, duration, thumbnail, studio, performers and tags.
+title, date, duration, thumbnail, studio, performers and tags. Search results
+return each scene card's thumbnail URL so Scrape Orchestrator can display
+candidate artwork.
 
 ## yt-dlp
 

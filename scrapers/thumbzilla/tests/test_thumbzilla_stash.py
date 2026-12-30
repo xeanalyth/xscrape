@@ -69,6 +69,20 @@ def test_parse_scene_list():
     }]
 
 
+def test_stash_scene_by_name_exposes_thumbnail(monkeypatch):
+    monkeypatch.setattr(
+        tz, "http_text", lambda url, proxy=None: SEARCH_HTML)
+    results = tz.stash_action("sceneByName", {"name": "Pool Party Scene"})
+    assert results[0]["image"] == "https://cdn.example/thumb.jpg"
+    assert results[0]["url"] == "https://www.thumbzilla.com/watch/314883491/"
+
+
+def test_yml_does_not_strip_search_thumbnails():
+    text = (ROOT / "thumbzilla.yml").read_text(encoding="utf-8")
+    assert "thumbzilla_scraper.py" in text
+    assert "search_images_scraper.py" not in text
+
+
 def test_clean_title_strips_site_and_resolution():
     assert tz.clean_title("Pool Party Scene - Thumbzilla.com - 1080p.mp4") == (
         "Pool Party Scene"
