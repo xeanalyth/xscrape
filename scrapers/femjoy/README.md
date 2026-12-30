@@ -7,13 +7,13 @@ Stash metadata scraper for **femjoy.com** (metadata-only; no yt-dlp extractor).
 | Path | Purpose |
 | --- | --- |
 | `femjoy.yml` | Stash script scraper definition. |
-| `femjoy_scraper.py` | Embedded selectors and `--stash` CLI. |
+| `femjoy_scraper.py` | Standalone site parser and `--stash` CLI. |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline package tests. |
 
 ## Community check
 
-Adopted from the community scraper `Femjoy` as a script scraper rewrite. The original XPath/JSON mappings are compiled into the Python entry point and executed by the shared xscrape runtime; no community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
+Adopted from the community scraper as a standalone script scraper with explicit site parsers and action handlers. No community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
 
 ## Stash actions
 

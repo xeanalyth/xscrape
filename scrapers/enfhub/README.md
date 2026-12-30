@@ -7,13 +7,13 @@ Stash metadata scraper for **enfhub.com** (metadata-only; no yt-dlp extractor).
 | Path | Purpose |
 | --- | --- |
 | `enfhub.yml` | Stash script scraper definition. |
-| `enfhub_scraper.py` | Embedded selectors and `--stash` CLI. |
+| `enfhub_scraper.py` | Standalone site parser and `--stash` CLI. |
 | `manifest` | Stash package manifest. |
 | `tests/` | Offline package tests. |
 
 ## Community check
 
-Adopted from the community scraper `ENFHub` as a script scraper rewrite. The original XPath/JSON mappings are compiled into the Python entry point and executed by the shared xscrape runtime; no community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
+Adopted from the community scraper as a standalone script scraper with explicit site parsers and action handlers. No community YAML or `py_common` module is shipped. Deploying the package disables the community copy through `supersedes.community`.
 
 ## Stash actions
 

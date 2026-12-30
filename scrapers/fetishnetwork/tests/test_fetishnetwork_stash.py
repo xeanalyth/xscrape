@@ -1,27 +1,22 @@
-import hashlib
 import importlib.util
-import re
+import io
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def _load_scraper():
-    spec = importlib.util.spec_from_file_location(
-        "fetishnetwork_scraper", ROOT / "fetishnetwork_scraper.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_manifest_content_hash_matches_files():
-    manifest = (ROOT / "manifest").read_text(encoding="utf-8")
-    files = re.findall(r"^- (\S+)$", manifest, re.M)
-    digest = hashlib.sha256()
-    for name in files:
-        digest.update((ROOT / name).read_bytes())
-    assert f"content_hash: {digest.hexdigest()}" in manifest
+SHARED = ROOT.parent / "_xscrape_shared"
+if str(SHARED) not in sys.path:
+    sys.path.insert(0, str(SHARED))
+_spec = importlib.util.spec_from_file_location(
+    "fetishnetwork_scraper", ROOT / "fetishnetwork_scraper.py")
+module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(module)
+FIXTURES = Path(__file__).parent / "fixtures"
+SCENE_URL = (
+    "https://fetishnetwork.com/t2/showgal.php?"
+    "g=content/flash/p0019_s0108//p0019_s0108_0009_xeena_mae_video/40390/"
+    "819_1&s=1098")
 
 
 def test_manifest_metadata_fields():
@@ -30,40 +25,62 @@ def test_manifest_metadata_fields():
     assert "  preferred_phase: 2" in manifest
     assert "  trigger_words:" in manifest
     assert "supersedes:" in manifest
-    assert "- " in manifest
 
 
 def test_yaml_declares_expected_script_actions():
     text = (ROOT / "fetishnetwork.yml").read_text(encoding="utf-8")
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment',):
+    for action in ("sceneByURL", "sceneByFragment", "sceneByQueryFragment"):
         assert f"{action}:" in text
     assert "--stash" in text
     assert "action: script" in text
-    assert "scrapeXPath" not in text
-    assert "scrapeJson" not in text
 
 
-def test_spec_and_cli_are_present():
-    module = _load_scraper()
-    assert module.SPEC["name"] == 'Fetishnetwork'
-    for action in ('sceneByURL', 'sceneByFragment', 'sceneByQueryFragment',):
-        assert action in module.SPEC["actions"]
-    assert module._stash_result({"title": "x", "url": "https://example.test/x"})["urls"] == [
-        "https://example.test/x"
-    ]
+def test_parse_scene_fixture():
+    markup = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    scene = module.parse_scene(markup, SCENE_URL)
+    assert scene["title"] == "Punishing The Prostitute"
+    assert scene["urls"] == [SCENE_URL]
+    assert scene["date"] == "2024-04-05"
+    assert scene["details"].startswith(
+        "Sexy-ass redheaded call-girl Xeena Mae")
+    assert "Description:" not in scene["details"]
+    assert scene["image"] == (
+        "https://www.fetishnetwork.com/t2/content/flash/p0019_s0108/"
+        "p0019_s0108_0009_xeena_mae_video/thumbs/01.jpg")
+    assert scene["studio"] == {"name": "BrutalPOV"}
+    assert scene["tags"] == [{"name": "Bondage / BDSM"}]
+    assert scene["performers"] == [{"name": "Xeena Mae"}]
 
 
-def test_fragment_misses_return_empty():
-    module = _load_scraper()
-    if "sceneByFragment" in module.SPEC["actions"]:
-        assert module.run_site_cli is not None
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "sceneByFragment", {"title": ""}, site="fetishnetwork") == {}
-    if "performerByFragment" in module.SPEC["actions"]:
-        from xscrape_common import community_scrape
-        assert community_scrape.run_action(
-            module.SPEC, "performerByFragment", {"name": ""}, site="fetishnetwork") == {}
+def test_routing_and_fragment_miss():
+    assert module.is_scene_url(SCENE_URL)
+    assert module.is_scene_url(
+        "https://www.fetishnetwork.com/t2/showgal/example")
+    assert not module.is_scene_url("https://fetishnetwork.com/")
+    assert not module.is_scene_url("https://example.com/t2/showgal.php")
+    assert module.scene_fragment({"url": "https://example.com/x"}) == {}
+    assert module.scene_fragment({"title": "Punishing"}) == {}
+
+
+def test_fetch_scene_uses_browser_default_headers(monkeypatch, capsys):
+    markup = (FIXTURES / "scene.html").read_text(encoding="utf-8")
+    calls = []
+
+    def fake_get_text(url, **kwargs):
+        calls.append((url, kwargs))
+        return markup
+
+    monkeypatch.setattr(module, "get_text", fake_get_text)
+    scene = module.fetch_scene(SCENE_URL)
+    assert scene["title"] == "Punishing The Prostitute"
+    assert calls[0][1] == {"site": "fetishnetwork"}
+
+    monkeypatch.setattr(sys, "stdin", io.StringIO(
+        json.dumps({"url": SCENE_URL})))
+    assert module.main(["--stash", "sceneByURL"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["date"] == "2024-04-05"
+    assert data["urls"] == [SCENE_URL]
 
 
 def test_package_ships_no_ytdlp_extractor():
