@@ -1,0 +1,26 @@
+id: hcbdsm
+name: "hcBDSM (XS)"
+metadata:
+  description: "Scene and performer metadata for hcbdsm.com BDSM tube videos via its public JSON API, with a local yt-dlp extractor for the direct MP4 sources."
+  index_url: https://hcbdsm.com/latest-updates/
+  scene_urls:
+  - hcbdsm.com/video/
+  - hcbdsm.com/embed/
+  performer_urls:
+  - hcbdsm.com/models/
+  scrapes:
+  - hcBDSM
+  category: aggregator
+  trigger_words:
+  - hcBDSM
+  - hc BDSM
+  preferred_phase: 3
+version: "20261230.182835"
+date: "2026-12-30 18:28:35"
+content_hash: 69eb2277ba318643f3e8761a2d9c2548c95012dde740dd984cf32a668f0766c0
+requires: []
+source_repository: "https://xeanalyth.github.io/xscrape/main/index.yml"
+files:
+- hcbdsm.yml
+- hcbdsm_scraper.py
+- yt_dlp_plugins/extractor/hcbdsm.py

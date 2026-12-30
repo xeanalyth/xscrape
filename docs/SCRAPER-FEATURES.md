@@ -88,6 +88,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | GayNetwork | network | 2 | 🐍 | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | ✓ | ? | — | Metadata-only Stash scraper for GayNetwork (adopted from the community GayNetwork scraper); no local yt-dlp extractor is shipped. |
 | GayXNow | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | — | Scene and performer metadata for gayxnow.com (KVS flashvars, vxg theme). |
 | Gosexpod | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | ✓ | Scene and performer metadata for gosexpod.com (VideoObject JSON-LD, linked performers/categories/tags, title search and signed MP4 yt-dlp extractor). |
+| hcBDSM | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ? | ✓ | Scene and performer metadata for hcbdsm.com BDSM tube videos via its public JSON API, with a local yt-dlp extractor for the direct MP4 sources. |
 | HDPorn | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | — | Metadata-only Stash scraper for HDPorn (adopted from the community HDPorn scraper); no local yt-dlp extractor is shipped. |
 | HDTube | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | — | Scene and performer metadata for hdtube.porn (KVS flashvars). |
 | HDZog | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | — | Scene and performer metadata for hdzog.com and hdzog.tube (JSON API based). |

@@ -5216,6 +5216,59 @@
     "disabled": false
   },
   {
+    "name": "hcBDSM",
+    "id": "hcbdsm",
+    "filename": "hcbdsm/hcbdsm.yml",
+    "sites": [
+      "hcbdsm.com/video/",
+      "hcbdsm.com/embed/",
+      "hcbdsm.com/models/",
+      "hcbdsm.com/latest-updates/"
+    ],
+    "scrapes": [
+      "hcBDSM"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "hcBDSM",
+      "hc BDSM"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": false,
+        "fragment": false
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": true,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-30T18:28:35.000Z",
+    "notes": "Scene and performer metadata for hcbdsm.com BDSM tube videos via its public JSON API, with a local yt-dlp extractor for the direct MP4 sources.",
+    "disabled": false
+  },
+  {
     "name": "HDPorn",
     "id": "hdporn",
     "filename": "hdporn/hdporn.yml",

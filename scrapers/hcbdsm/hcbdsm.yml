@@ -1,0 +1,64 @@
+name: "hcBDSM (XS)"
+
+# hcBDSM serves Next.js scene pages at /video/<id>/<slug>/ and /embed/<id>/.
+# The script reads the site's public /api/videos/<id> metadata endpoint.
+sceneByURL:
+  - action: script
+    url:
+      - hcbdsm.com/video/
+      - hcbdsm.com/embed/
+    script:
+      - python3
+      - hcbdsm_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - hcbdsm_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - hcbdsm_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - hcbdsm_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+performerByURL:
+  - action: script
+    url:
+      - hcbdsm.com/models/
+    script:
+      - python3
+      - hcbdsm_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - hcbdsm_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - hcbdsm_scraper.py
+    - --stash
+    - performerByFragment

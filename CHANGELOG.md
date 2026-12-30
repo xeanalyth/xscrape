@@ -5,6 +5,18 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **NEW SCRAPER: hcBDSM.** Adds a Stash script scraper and local yt-dlp
+  extractor for hcbdsm.com, a Next.js BDSM tube. Scene URL lookups cover
+  `/video/<id>/<slug>/` and `/embed/<id>/` pages through the site's public JSON
+  API, with title, code, details, date, runtime, poster, performers, optional
+  studio and normalised categories/tags. Title, filename-fragment and
+  query-fragment looks return each search card's thumbnail for Scrape
+  Orchestrator candidates; performer URL, name and fragment lookups return the
+  profile name, portrait and full biography, using a direct slug lookup with a
+  paginated `/models/` index fallback. The `HCBDSMIE` extractor returns the
+  free direct MP4 source with metadata instead of the page's recommendation
+  videos, and `--index` reads the latest scenes from the site API. Photo albums
+  are login-gated community uploads, so no gallery/image actions are shipped.
 - **NEW SCRAPER: BDSMStreak.** Adds a Stash script scraper and local yt-dlp
   extractor for bdsmstreak.com (bare domain and `v3` subdomain) BDSM tube
   videos. Scene actions cover video and playertw URLs, title search, fragment
