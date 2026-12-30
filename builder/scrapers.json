@@ -10847,6 +10847,58 @@
     "disabled": false
   },
   {
+    "name": "Sweet Pornstars",
+    "id": "sweet-pornstars",
+    "filename": "sweet-pornstars/sweet-pornstars.yml",
+    "sites": [
+      "sweet-pornstars.com/",
+      "sweet-pornstars.com/scenes/"
+    ],
+    "scrapes": [
+      "Sweet Pornstars"
+    ],
+    "category": "aggregator",
+    "preferredPhase": 3,
+    "triggerWords": [
+      "Sweet Pornstars",
+      "SweetPornstars",
+      "Sweet-Pornstars"
+    ],
+    "searchTypes": {
+      "scene": {
+        "url": true,
+        "name": true,
+        "fragment": true,
+        "queryFragment": true
+      },
+      "gallery": {
+        "url": true,
+        "fragment": true
+      },
+      "image": {
+        "url": false,
+        "fragment": false
+      },
+      "group": {
+        "url": false
+      },
+      "performer": {
+        "url": true,
+        "name": true,
+        "fragment": true
+      }
+    },
+    "requires": {
+      "python": true,
+      "cdp": false
+    },
+    "ytdlp": false,
+    "partialTitle": "unknown",
+    "lastUpdate": "2026-12-30T13:32:13.000Z",
+    "notes": "Metadata-only scene, gallery and performer scraper for sweet-pornstars.com, an index of pornstar scene photo galleries served by the site JSON API; no yt-dlp extractor is shipped.",
+    "disabled": false
+  },
+  {
     "name": "sweetfemdom",
     "id": "sweetfemdom",
     "filename": "sweetfemdom/sweetfemdom.yml",

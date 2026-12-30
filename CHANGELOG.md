@@ -5,6 +5,15 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **NEW SCRAPER: Sweet Pornstars.** Adds a metadata-only Stash script scraper
+  for sweet-pornstars.com, an index of pornstar scene photo galleries served
+  by its JSON API. Scene and gallery actions cover URL, name, fragment and
+  query-fragment lookups with title, code, date, studio, performers, tags and
+  poster artwork; performer actions cover female model and male actor profiles
+  by URL, name and fragment. Search results include scene thumbnails for
+  Scrape Orchestrator candidates, final lookups embed artwork, and `--index`
+  reads the latest scenes from the API. No yt-dlp extractor is shipped because
+  the site does not host its own video stream.
 - **UPDATED SCRAPER: Thumbzilla.** `sceneByName` search results now return each
   scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
   artwork instead of blank thumbnails. The search action now runs the scraper

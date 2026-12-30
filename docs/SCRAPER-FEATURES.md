@@ -184,6 +184,7 @@ as a searchable page at <https://xeanalyth.github.io/xscrape>.
 | Straight Naked Thugs | studio | 2 | 🐍 | ✓ | — | — | — | — | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | Performer metadata for straightnakedthugs.com (model profiles and physical details). |
 | Subby Hubby | studio | 2 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✗ | — | Scene and performer metadata for subbyhubby.com (paid site, public tour; no free stream). |
 | Subspaceland | studio | 2 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | ✓ | — | Scene metadata for subspaceland.com BDSM sessions. Metadata-only studio package; full scenes require a membership. |
+| Sweet Pornstars | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | ? | — | Metadata-only scene, gallery and performer scraper for sweet-pornstars.com, an index of pornstar scene photo galleries served by the site JSON API; no yt-dlp extractor is shipped. |
 | sweetfemdom | studio | 2 | 🐍 | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | — | — | — | ? | — | Metadata-only Stash scraper for sweetfemdom (adopted from the community SweetFemdom scraper); no local yt-dlp extractor is shipped. |
 | Teen Dreams | network | 2 | 🐍 | ✓ | ✓ | — | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | — | ? | — | Metadata-only Stash scraper for Teen Dreams (adopted from the community TeenDreams scraper); no local yt-dlp extractor is shipped. |
 | Teen21 | tube | 3 | 🐍 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | ✓ | ✓ | Scene and performer metadata for teen21.com (JSON API based). |

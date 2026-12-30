@@ -1,0 +1,84 @@
+name: "Sweet Pornstars (XS)"
+
+# Script-only Stash actions using the explicit --stash protocol.
+# Scene and gallery pages are /<model-slug>/<scene-slug>/; model pages are
+# /<model-slug>/ and male actor pages are /actors/<actor-slug>/.  The script
+# validates each URL shape, so the broad host pattern covers all of them.
+
+sceneByURL:
+  - action: script
+    url:
+      - sweet-pornstars.com/
+    script:
+      - python3
+      - sweet-pornstars_scraper.py
+      - --stash
+      - sceneByURL
+
+sceneByName:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - sceneByName
+
+sceneByFragment:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - sceneByFragment
+
+sceneByQueryFragment:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - sceneByQueryFragment
+
+galleryByURL:
+  - action: script
+    url:
+      - sweet-pornstars.com/
+    script:
+      - python3
+      - sweet-pornstars_scraper.py
+      - --stash
+      - galleryByURL
+
+galleryByFragment:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - galleryByFragment
+
+performerByURL:
+  - action: script
+    url:
+      - sweet-pornstars.com/
+    script:
+      - python3
+      - sweet-pornstars_scraper.py
+      - --stash
+      - performerByURL
+
+performerByName:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - performerByName
+
+performerByFragment:
+  action: script
+  script:
+    - python3
+    - sweet-pornstars_scraper.py
+    - --stash
+    - performerByFragment
