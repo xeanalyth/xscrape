@@ -38,7 +38,30 @@ def test_search_fixture(monkeypatch):
     results = module.search_scenes("fleshmap")
     assert results[0]["urls"][0].endswith("/781")
     assert results[0]["title"] == "Fleshmap"
+    assert results[0]["image"] == (
+        "https://www.assylum.com/faceimages/faceimage21790986207.jpg")
     assert calls[1][1]["data"].startswith("sid=65")
+
+
+def test_search_skips_card_without_session_link(monkeypatch):
+    home = '<form id="form"><input type="hidden" name="sid" value="65"></form>'
+    search = (
+        '<div class="item"><a href="/?home">Home</a></div>'
+        '<div class="item"><a class="itemimg" href="./session/A/Title/1">'
+        '<img data-src="faceimages/lazy.jpg" alt="Title"></a>'
+        '<h4><a href="./session/A/Title/1">Title</a></h4></div>'
+    )
+
+    def fake_get(url, **kwargs):
+        return home if "?home" in url else search
+
+    monkeypatch.setattr(module, "get_text", fake_get)
+    results = module.search_scenes("title")
+    assert results == [{
+        "title": "Title",
+        "urls": ["https://www.assylum.com/session/A/Title/1"],
+        "image": "https://www.assylum.com/faceimages/lazy.jpg",
+    }]
 
 
 def test_routing_and_fragment_miss():

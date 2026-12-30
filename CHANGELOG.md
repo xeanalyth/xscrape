@@ -5,6 +5,9 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **UPDATED SCRAPER: Assylum.** `sceneByName` search results now return each
+  scene card's thumbnail URL so Scrape Orchestrator title-search candidates show
+  artwork instead of blank thumbnails.
 - **NEW SCRAPER: Sweet Pornstars.** Adds a metadata-only Stash script scraper
   for sweet-pornstars.com, an index of pornstar scene photo galleries served
   by its JSON API. Scene and gallery actions cover URL, name, fragment and

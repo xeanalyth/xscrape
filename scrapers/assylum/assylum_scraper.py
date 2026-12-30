@@ -186,6 +186,53 @@ def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     tree = parse_html(markup)
     if tree is None:
         return []
+    results: List[Dict[str, Any]] = []
+    seen = set()
+    cards = tree.xpath(
+        '//div[contains(concat(" ", normalize-space(@class), " "), " item ")]')
+    for card in cards:
+        anchors = card.xpath('.//a[contains(@href,"/session/")]')
+        href = ""
+        for anchor in anchors:
+            candidate = absolute_url(BASE, anchor.get("href"))
+            if is_scene_url(candidate):
+                href = candidate
+                break
+        if not href or href in seen:
+            continue
+        titles = [
+            clean_text(anchor.text_content()) for anchor in anchors
+            if clean_text(anchor.text_content())
+        ]
+        if not titles:
+            titles = [clean_text(node.text_content()) for node in card.xpath(
+                './/h4//text()') if clean_text(node.text_content())]
+        title = max(titles, key=len) if titles else ""
+        if not title:
+            image_node = card.xpath('.//img/@alt')
+            title = clean_text(image_node[0]) if image_node else ""
+        if not title:
+            continue
+        seen.add(href)
+        entry: Dict[str, Any] = {"title": title, "urls": [href]}
+        image = ""
+        for img in card.xpath('.//img'):
+            for attr in ("data-src", "data-original", "data-lazy-src", "src"):
+                candidate = str(img.get(attr) or "").strip()
+                if candidate and not candidate.startswith("data:"):
+                    image = absolute_url(BASE, candidate)
+                    break
+            if image:
+                break
+        if image:
+            entry["image"] = image
+        results.append(entry)
+        if len(results) >= limit:
+            break
+    if results:
+        return results
+
+    # Fallback for card markup without div.item wrappers.
     grouped: Dict[str, List[str]] = {}
     order: List[str] = []
     for anchor in tree.xpath('//a[contains(@href,"/session/")]'):
@@ -198,7 +245,6 @@ def search_scenes(query: str, limit: int = 20) -> List[Dict[str, Any]]:
         label = clean_text(anchor.text_content())
         if label:
             grouped[href].append(label)
-    results: List[Dict[str, Any]] = []
     for href in order:
         title = max(grouped[href], key=len) if grouped[href] else ""
         results.append({"title": title, "urls": [href]})

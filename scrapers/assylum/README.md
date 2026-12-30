@@ -22,6 +22,9 @@ Adopted from the community `Assylum` scraper. The YAML/XPath logic was rewritten
 - `sceneByFragment`
 - `sceneByQueryFragment`
 
+Search results return each scene card's thumbnail URL so Scrape Orchestrator
+title-search candidates show artwork instead of blank thumbnails.
+
 ## Media
 
 Full media is paid/member-only. Only public metadata and trailers are available, so this package is metadata-only and ships no yt-dlp extractor.
