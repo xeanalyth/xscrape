@@ -5,6 +5,10 @@ changes are not listed here; see the commit history for those.
 
 ## 2026-12-31
 
+- **UPDATED SCRAPER: EPORNER.** Scene URL lookups now recognise the
+  `/hd-porn/<id>/<slug>/` watch URL shape in both Stash URL matching and the
+  scraper ID parser. Direct URL searches using that shape previously returned
+  no candidates even though the Eporner API lookup worked for the extracted ID.
 - **Scraper display names no longer use the `(XS)` suffix.** Every scraper
   YAML and package manifest now uses the plain site display name, for example
   `"Darkness Porn"` instead of `"Darkness Porn (XS)"`. Scrape Orchestrator now

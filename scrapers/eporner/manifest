@@ -4,6 +4,7 @@ metadata:
   description: Scene and performer metadata for eporner.com via the public Eporner API v2.
   scene_urls:
   - eporner.com/video-
+  - eporner.com/hd-porn/
   - eporner.com/embed/
   - eporner.com/porno-video/
   performer_urls:
@@ -12,9 +13,9 @@ metadata:
   trigger_words:
   - Eporner
   preferred_phase: 3
-version: "20261230.210012"
-date: "2026-12-30 21:00:12"
-content_hash: 3a67d58b1c4ac65b460c926f1674e0c5941546f7812995358f3288a054f89a51
+version: "20261231.034000"
+date: "2026-12-31 03:40:00"
+content_hash: 81cb08d99317a3eb1a5a52a5a04d333e6216835f4ff480e3e6443df6dc9a8173
 requires: []
 # URL of the source index.yml this package is published from. Set this when
 # hosting the scraper as a Stash package source; leave empty for a package

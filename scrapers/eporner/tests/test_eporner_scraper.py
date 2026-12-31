@@ -49,6 +49,9 @@ def test_video_id_from_urls_and_ids():
         "https://www.eporner.com/video-hpv3subbya1/slug/"
     ) == video_id
     assert ep.video_id_from(
+        "https://www.eporner.com/hd-porn/hpv3subbya1/slug/"
+    ) == video_id
+    assert ep.video_id_from(
         "https://www.eporner.com/embed/hpv3subbya1/"
     ) == video_id
     assert ep.video_id_from(

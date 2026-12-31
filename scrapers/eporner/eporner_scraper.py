@@ -66,7 +66,8 @@ RETRY_STATUSES = (429, 503)
 RETRY_BACKOFF_SECONDS = 2.0
 
 VIDEO_PATH_RE = re.compile(
-    r"/(?:video-|embed/|porno-video/)(?P<id>[A-Za-z0-9]+)", re.I)
+    r"/(?:video-|embed/|porno-video/|hd-porn/)(?P<id>[A-Za-z0-9]+)",
+    re.I)
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9]{5,}$")
 FILENAME_ID_RE = re.compile(
     r"(?:video-|embed/|\[)([A-Za-z0-9]{5,})(?:\]|[/_.\s-]|$)", re.I)

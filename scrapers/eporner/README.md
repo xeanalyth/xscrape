@@ -32,7 +32,8 @@ without the age gate.
 
 ## Stash actions
 
-- `sceneByURL` — `/video-<id>/`, `/embed/<id>/` and `/porno-video/` URLs.
+- `sceneByURL` — `/video-<id>/<slug>/`, `/hd-porn/<id>/<slug>/`,
+  `/embed/<id>/` and `/porno-video/` URLs.
 - `sceneByName` — API title search for the query dialog.
 - `sceneByQueryFragment` — refetch the chosen URL, or search by title.
 - `sceneByFragment` — use an embedded video id when present, otherwise search by
